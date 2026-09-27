@@ -43,14 +43,35 @@ async def send_draft_notification(job_id: str):
 
     from telegram import Bot
     bot = Bot(token=BOT_TOKEN)
+
+    video_path = Path(meta.get("file_path", ""))
+    # If video file exists and is under 50MB, upload directly to Telegram
+    if video_path.exists() and video_path.stat().st_size < 50 * 1024 * 1024:
+        try:
+            with open(video_path, "rb") as vf:
+                await bot.send_video(
+                    chat_id=CHAT_ID,
+                    video=vf,
+                    caption=(
+                        f"🎬 <b>New Draft Ready:</b> {meta['title']}\n\n"
+                        f"Watch above and tap <b>🚀 GO - Publish</b> below to release!"
+                    ),
+                    parse_mode="HTML",
+                    supports_streaming=True,
+                    reply_markup=InlineKeyboardMarkup(keyboard)
+                )
+            return
+        except Exception as e:
+            print(f"[!] Direct video upload notice: {e}. Falling back to text notification.")
+
     await bot.send_message(
         chat_id=CHAT_ID,
         text=(
-            f"🎬 *New Video Draft Ready for Review!*\n\n"
-            f"📌 *Title:* {meta['title']}\n\n"
-            f"Tap below to watch and trigger publish."
+            f"🎬 <b>New Video Draft Ready for Review!</b>\n\n"
+            f"📌 <b>Title:</b> {meta['title']}\n\n"
+            f"Tap below to watch on your phone and trigger publish."
         ),
-        parse_mode="Markdown",
+        parse_mode="HTML",
         reply_markup=InlineKeyboardMarkup(keyboard)
     )
 
