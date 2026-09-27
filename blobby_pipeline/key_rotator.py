@@ -1,6 +1,12 @@
 import os
+import sys
 import re
 from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 from dotenv import load_dotenv
 from google import genai
 
@@ -51,10 +57,12 @@ class KeyRotator:
                 return func(client, *args, **kwargs)
             except Exception as e:
                 err_msg = str(e).lower()
-                if "429" in err_msg or "quota" in err_msg or "resource_exhausted" in err_msg or "rate limit" in err_msg:
-                    print(f"Quota reached on key #{self.current_idx}. Rotating...")
+                if any(k in err_msg for k in ["429", "503", "quota", "resource_exhausted", "rate limit", "rate_limit", "unavailable", "high demand"]):
+                    print(f"Temporary issue ({err_msg[:60]}...) on key #{self.current_idx}. Rotating...")
                     self.rotate_key()
                     attempts += 1
+                    import time
+                    time.sleep(1)
                 else:
                     raise e
         raise RuntimeError("All configured Google Gemini API keys exhausted their quotas!")

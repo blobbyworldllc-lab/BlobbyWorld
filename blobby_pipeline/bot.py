@@ -3,6 +3,11 @@ import sys
 import json
 import subprocess
 from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 from dotenv import load_dotenv
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler, ContextTypes
@@ -18,32 +23,39 @@ BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 WORK_DIR = SCRIPT_DIR / "workspace"
 
-async def notify_new_draft(app, job_id: str):
+async def send_draft_notification(job_id: str):
     job_file = WORK_DIR / f"job_{job_id}.json"
     if not job_file.exists():
         print(f"[!] Job manifest not found: {job_file}")
         return
 
-    with open(job_file, "r") as f:
+    with open(job_file, "r", encoding="utf-8") as f:
         meta = json.load(f)
 
-    keyboard = [
-        [InlineKeyboardButton("▶️ Watch Video", url=meta["preview_url"])],
-        [
-            InlineKeyboardButton("🚀 GO - Publish", callback_data=f"publish_{job_id}"),
-            InlineKeyboardButton("🗑️ Discard", callback_data=f"discard_{job_id}")
-        ]
-    ]
-    await app.bot.send_message(
+    keyboard = []
+    if meta.get("preview_url", "").startswith("http"):
+        keyboard.append([InlineKeyboardButton("▶️ Watch Video", url=meta["preview_url"])])
+    
+    keyboard.append([
+        InlineKeyboardButton("🚀 GO - Publish", callback_data=f"publish_{job_id}"),
+        InlineKeyboardButton("🗑️ Discard", callback_data=f"discard_{job_id}")
+    ])
+
+    from telegram import Bot
+    bot = Bot(token=BOT_TOKEN)
+    await bot.send_message(
         chat_id=CHAT_ID,
         text=(
             f"🎬 *New Video Draft Ready for Review!*\n\n"
             f"📌 *Title:* {meta['title']}\n\n"
-            f"Tap below to watch on your phone and trigger publish."
+            f"Tap below to watch and trigger publish."
         ),
         parse_mode="Markdown",
         reply_markup=InlineKeyboardMarkup(keyboard)
     )
+
+async def notify_new_draft(app, job_id: str):
+    await send_draft_notification(job_id)
 
 async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
