@@ -1,0 +1,24 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_04",
+  "start": "00:21",
+  "end": "00:29",
+  "characters": [
+    "Blobbies"
+  ],
+  "kling_prompt": "Blobbies (small soft pastel jelly blob creatures (pink, blue, yellow, peach) with rosy cheeks, tiny arms, and happy dot eyes), camera glides low across the floor past colorful wooden blocks scattered on a round rug and an open picture book, a plush teddy bear peeking from behind the door, pastel blob plushies giggling among the mess, setting: sweeping tour of the mess: wooden blocks on the rug, an open picture book on the floor, camera: low gliding dolly across the floor, toy-level perspective, mood: whimsical inventory, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "There are blocks on the rug, and a book on the floor, and a big stuffed bear hiding right by the door"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

@@ -1,0 +1,25 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_03",
+  "start": "00:13",
+  "end": "00:21",
+  "characters": [
+    "Herpet",
+    "Zoom-Bot"
+  ],
+  "kling_prompt": "Herpet (Herpet, 6-year-old boy, brown skin, messy dark hair, big eyes, green t-shirt), Zoom-Bot (Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes), Herpet kneels and presses the big glowing button on top of Zoom-Bot the robot vacuum; the robot's LED eyes blink awake, blue laser light flares on, and it does an excited wiggle - countdown energy, three two one power up, setting: playroom corner where the robot vacuum sits on its charging dock, camera: close on the button press, then pull back as the robot lights up, mood: anticipation, spark of magic, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "Don't worry Mom, Zoom-Bot is ready to go... three, two, one, power up!"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

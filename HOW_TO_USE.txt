@@ -1,0 +1,19 @@
+BLOBBY WORLD VIDEO GENERATOR — HOW TO USE
+
+Step 1. Go to colab.research.google.com on your laptop.
+Step 2. Click File then Upload Notebook.
+Step 3. Upload BlobbyWorld_VideoGenerator.ipynb from this folder.
+Step 4. Click Runtime at the top menu.
+Step 5. Click Change Runtime Type.
+Step 6. Select T4 GPU and click Save.
+Step 7. Click Runtime again then click Run All.
+Step 8. Wait for each cell to finish. Takes about 3 minutes for model to load.
+Step 9. Each clip generates in about 3 to 5 minutes.
+Step 10. Each clip downloads automatically to your Downloads folder.
+Step 11. Open CapCut. Put all 3 clips in order. Add your song. Export.
+
+IMPORTANT NOTES.
+You get about 12 hours of free GPU time per day on Google Colab.
+Each clip takes about 5 minutes so you can generate many clips per day.
+If Colab disconnects just reconnect and run from Cell 4 again.
+The model only needs to download once. After that it is cached.

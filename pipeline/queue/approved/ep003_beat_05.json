@@ -1,0 +1,24 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_05",
+  "start": "00:29",
+  "end": "00:37",
+  "characters": [
+    "Zoom-Bot"
+  ],
+  "kling_prompt": "Zoom-Bot (cute round robot vacuum, shiny white and mint body, spinning green wheel accents, glowing blue laser light strip, big friendly LED eyes on its dome, one big glowing start button on top), hero shot of Zoom-Bot the robot vacuum gleaming proudly, green wheel accents spinning, blue laser light sweeping the floor ahead, tiny sparkles reflecting off its shiny white-mint body, setting: playroom, hero shot of the robot vacuum, camera: slow orbit around the robot, low heroic angle, mood: proud, shiny, delightful, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "But we have a helper who is shiny and bright, with a spinning green wheel and a blue laser light"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

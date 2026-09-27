@@ -1,0 +1,339 @@
+{
+  "episode_id": "ep_blobby_helps_wobble_feel",
+  "episode_title": "Blobby and Friends: Blobby Helps Wobble Feel Better When She Is Sad",
+  "version": 1,
+  "created_at": "2026-05-31T01:22:55.519561Z",
+  "source_idea": "Blobby helps Wobble feel better when she is sad",
+  "lesson": "All feelings are valid, and it is okay to feel sad sometimes",
+  "duration_target_seconds": 305,
+  "viral_ingredients_validated": false,
+  "safety_check_passed": true,
+  "layout_check_passed": true,
+  "song": {
+    "title": "Feelings Song",
+    "lyrics": "It is okay to feel sad sometimes, that is okay!\nIt is okay to need a friend sometimes, that is okay!\nAll your feelings are your own, your very own!\nFeelings make you, you alone! That is okay!",
+    "mood": "gentle",
+    "duration_seconds": 55,
+    "song_theme": "feelings_are_ok"
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_001",
+      "scene_type": "signature_card",
+      "slot": "signature_card",
+      "duration_seconds": 5,
+      "assets": {
+        "signature_image": "branding/blobby_world_signature.png",
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    },
+    {
+      "scene_id": "scene_002",
+      "scene_type": "story",
+      "scene_name": "Title Card",
+      "slot": "title_card",
+      "duration_seconds": 12,
+      "background": "house_interior",
+      "characters": [
+        {
+          "name": "Blobby",
+          "emotion": "happy",
+          "position": "center"
+        }
+      ],
+      "action": "Blobby waves to the camera as the episode title appears.",
+      "narration": "Hello friends! Welcome to Blobby World! Today's adventure is: Blobby helps Wobble feel better when she is sad.",
+      "music_mood": "happy",
+      "voice_type": "narrator",
+      "interactive": null,
+      "transition_in": "fade_from_white",
+      "transition_out": "fade_to_white",
+      "assets": {
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    },
+    {
+      "scene_id": "scene_003",
+      "scene_type": "story",
+      "scene_name": "Opening Hook",
+      "slot": "opening_hook",
+      "duration_seconds": 40,
+      "background": "house_interior",
+      "characters": [
+        {
+          "name": "Blobby",
+          "emotion": "happy",
+          "position": "left"
+        },
+        {
+          "name": "Wobble",
+          "emotion": "curious",
+          "position": "right"
+        }
+      ],
+      "action": "Blobby and Wobble explore the setting together, discovering something interesting.",
+      "narration": "It was a beautiful day in Blobby World! Blobby and his friend Wobble were out exploring when something caught their eye. Today was going to be a very special day!",
+      "music_mood": "gentle",
+      "voice_type": "narrator",
+      "interactive": null,
+      "transition_in": "fade_from_white",
+      "transition_out": "fade_to_white",
+      "assets": {
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    },
+    {
+      "scene_id": "scene_004",
+      "scene_type": "story",
+      "scene_name": "Problem Introduction",
+      "slot": "problem_introduction",
+      "duration_seconds": 35,
+      "background": "house_interior",
+      "characters": [
+        {
+          "name": "Blobby",
+          "emotion": "curious",
+          "position": "left"
+        },
+        {
+          "name": "Wobble",
+          "emotion": "sad",
+          "position": "right"
+        }
+      ],
+      "action": "The challenge or situation arises that connects to the episode idea.",
+      "narration": "But then, Blobby noticed something. Blobby helps Wobble feel better when she is sad. Blobby looked at Wobble and thought: how can I help? This was the very question that would start their adventure today.",
+      "music_mood": "gentle",
+      "voice_type": "narrator",
+      "interactive": null,
+      "transition_in": "fade_from_white",
+      "transition_out": "fade_to_white",
+      "assets": {
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    },
+    {
+      "scene_id": "scene_005",
+      "scene_type": "story",
+      "scene_name": "Exploration",
+      "slot": "exploration",
+      "duration_seconds": 45,
+      "background": "meadow",
+      "characters": [
+        {
+          "name": "Blobby",
+          "emotion": "curious",
+          "position": "left"
+        },
+        {
+          "name": "Wobble",
+          "emotion": "curious",
+          "position": "center"
+        },
+        {
+          "name": "Tiny",
+          "emotion": "excited",
+          "position": "right"
+        }
+      ],
+      "action": "The friends explore, try different approaches, and discuss the situation.",
+      "narration": "So Blobby, Wobble, and little Tiny decided to explore together. They tried one thing... and then another. Each step brought them closer to understanding the important lesson of the day: All feelings are valid, and it is okay to feel sad sometimes.",
+      "music_mood": "playful",
+      "voice_type": "narrator",
+      "interactive": null,
+      "transition_in": "fade_from_white",
+      "transition_out": "fade_to_white",
+      "assets": {
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    },
+    {
+      "scene_id": "scene_006",
+      "scene_type": "song",
+      "scene_name": "Song Moment",
+      "slot": "song_moment",
+      "duration_seconds": 55,
+      "background": "house_interior",
+      "characters": [
+        {
+          "name": "Blobby",
+          "emotion": "excited",
+          "position": "left"
+        },
+        {
+          "name": "Wobble",
+          "emotion": "happy",
+          "position": "center"
+        },
+        {
+          "name": "Zap",
+          "emotion": "excited",
+          "position": "right"
+        },
+        {
+          "name": "Tiny",
+          "emotion": "excited",
+          "position": "right_back"
+        }
+      ],
+      "action": "All blobs dance and sing together! The song fills the air with joy.",
+      "narration": "It is okay to feel sad sometimes, that is okay!\nIt is okay to need a friend sometimes, that is okay!\nAll your feelings are your own, your very own!\nFeelings make you, you alone! That is okay!",
+      "song_lyrics": "It is okay to feel sad sometimes, that is okay!\nIt is okay to need a friend sometimes, that is okay!\nAll your feelings are your own, your very own!\nFeelings make you, you alone! That is okay!",
+      "music_mood": "celebration",
+      "voice_type": "singing",
+      "interactive": null,
+      "transition_in": "fade_from_white",
+      "transition_out": "fade_to_white",
+      "assets": {
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    },
+    {
+      "scene_id": "scene_007",
+      "scene_type": "story",
+      "scene_name": "Resolution",
+      "slot": "resolution",
+      "duration_seconds": 40,
+      "background": "house_interior",
+      "characters": [
+        {
+          "name": "Blobby",
+          "emotion": "loving",
+          "position": "left"
+        },
+        {
+          "name": "Wobble",
+          "emotion": "happy",
+          "position": "right"
+        }
+      ],
+      "action": "The lesson is learned. The situation is resolved with warmth and smiles.",
+      "narration": "And just like that, everything felt better! Blobby and Wobble hugged each other warmly. Because they had learned something very important today. All feelings are valid, and it is okay to feel sad sometimes.",
+      "music_mood": "gentle",
+      "voice_type": "narrator",
+      "interactive": null,
+      "transition_in": "fade_from_white",
+      "transition_out": "fade_to_white",
+      "assets": {
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    },
+    {
+      "scene_id": "scene_008",
+      "scene_type": "story",
+      "scene_name": "Lesson Recap",
+      "slot": "lesson_recap",
+      "duration_seconds": 25,
+      "background": "house_interior",
+      "characters": [
+        {
+          "name": "Blobby",
+          "emotion": "loving",
+          "position": "center"
+        }
+      ],
+      "action": "Blobby faces the camera and shares the lesson warmly and directly.",
+      "narration": "Friends, today Blobby learned something so important. All feelings are valid, and it is okay to feel sad sometimes. And Blobby wants you to remember that too!",
+      "music_mood": "calm",
+      "voice_type": "narrator",
+      "interactive": null,
+      "transition_in": "fade_from_white",
+      "transition_out": "fade_to_white",
+      "assets": {
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    },
+    {
+      "scene_id": "scene_009",
+      "scene_type": "story",
+      "scene_name": "Interactive Moment",
+      "slot": "interactive_moment",
+      "duration_seconds": 20,
+      "background": "house_interior",
+      "characters": [
+        {
+          "name": "Blobby",
+          "emotion": "excited",
+          "position": "center"
+        }
+      ],
+      "action": "Blobby looks directly at the viewer with a warm pause for their answer.",
+      "narration": "Can you show me your happy face? Now your sad face? Blobby says all feelings are okay! ... Blobby is waiting for you!",
+      "music_mood": "gentle",
+      "voice_type": "narrator",
+      "interactive": "Can you show me your happy face? Now your sad face? Blobby says all feelings are okay!",
+      "transition_in": "fade_from_white",
+      "transition_out": "fade_to_white",
+      "assets": {
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    },
+    {
+      "scene_id": "scene_010",
+      "scene_type": "story",
+      "scene_name": "Goodbye",
+      "slot": "goodbye",
+      "duration_seconds": 20,
+      "background": "house_interior",
+      "characters": [
+        {
+          "name": "Blobby",
+          "emotion": "happy",
+          "position": "left"
+        },
+        {
+          "name": "Wobble",
+          "emotion": "happy",
+          "position": "center"
+        },
+        {
+          "name": "Zap",
+          "emotion": "happy",
+          "position": "right"
+        }
+      ],
+      "action": "All blobs wave goodbye together with big smiles.",
+      "narration": "Goodbye friends! See you next time in Blobby World! Remember to be kind, be brave, and keep learning every single day. Bye bye!",
+      "music_mood": "happy",
+      "voice_type": "narrator",
+      "interactive": null,
+      "transition_in": "fade_from_white",
+      "transition_out": "fade_to_white",
+      "assets": {
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    },
+    {
+      "scene_id": "scene_011",
+      "scene_type": "outro_card",
+      "slot": "outro_card",
+      "duration_seconds": 8,
+      "assets": {
+        "signature_image": "branding/blobby_world_signature.png",
+        "audio_path": "",
+        "video_path": "",
+        "generated": false
+      }
+    }
+  ]
+}

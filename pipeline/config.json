@@ -1,0 +1,59 @@
+{
+  "project": {
+    "name": "Blobby World Official",
+    "base_dir": "C:/Users/movov/Videos/BlobbyWorld",
+    "episodes_dir": "pipeline/episodes",
+    "queue_approved_dir": "pipeline/queue/approved",
+    "queue_flagged_dir": "pipeline/queue/flagged",
+    "queue_retry_dir": "pipeline/queue/retry",
+    "downloads_dir": "pipeline/downloads",
+    "ledger_file": "pipeline/token_ledger.json",
+    "character_bible": "pipeline/character_bible.json"
+  },
+  "models": {
+    "creative_director": "claude-fable-5",
+    "qa_vision": "claude-fable-5",
+    "fallback": "claude-opus-4-8",
+    "fallback_beta": "server-side-fallback-2026-06-01",
+    "max_tokens_script": 32000,
+    "max_tokens_vision": 2000
+  },
+  "kling": {
+    "url": "https://klingai.com",
+    "monthly_token_limit": 3000,
+    "tokens_per_generation": 120,
+    "aspect_ratio": "16:9",
+    "motion": "high",
+    "clip_seconds": 10,
+    "quality": "high"
+  },
+  "prompt_rules": {
+    "max_words": 130,
+    "max_characters_per_scene": 3,
+    "style_suffix": "original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+    "ending_anchor": "final shot: Mom, Vroom, and Zoom-Bot all together clearly visible in frame with the playroom background behind them",
+    "banned_terms": [
+      "disney", "pixar", "dreamworks", "mickey", "elsa", "peppa", "bluey",
+      "cocomelon", "pokemon", "mario", "minion", "baby shark", "paw patrol",
+      "sesame", "elmo", "spongebob", "hello kitty", "sanrio", "nintendo",
+      "marvel", "spiderman", "batman", "moana"
+    ]
+  },
+  "qa": {
+    "keyframes_per_clip": 4,
+    "max_regeneration_attempts": 2,
+    "reference_image": "branding/title_characters.png"
+  },
+  "video": {
+    "width": 3840,
+    "height": 2160,
+    "fps": 30,
+    "codec": "libx264",
+    "crf": 18
+  },
+  "education": {
+    "grade_level": 2,
+    "spelling_words_per_episode": 3,
+    "math_concepts": ["counting to 100", "skip counting by 2s", "simple addition", "simple subtraction", "shapes", "comparing numbers"]
+  }
+}

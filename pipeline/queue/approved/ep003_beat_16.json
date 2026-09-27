@@ -1,0 +1,26 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_16",
+  "start": "02:25",
+  "end": "02:35",
+  "characters": [
+    "Herpet",
+    "Mom",
+    "Zoom-Bot"
+  ],
+  "kling_prompt": "Herpet (Herpet, 6-year-old boy, brown skin, messy dark hair, big eyes, green t-shirt), Mom (mom, brown skin, dark ponytail, green smiley t-shirt), Zoom-Bot (Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes), Herpet and Mom high five over the sparkling spotless floor, then Zoom-Bot rolls onto its charging dock, LED eyes going sleepy as it powers down, Herpet waves bye-bye, setting: the finished playroom - spotless, glowing, golden evening light, camera: warm wide shot settling into a cozy still, slow gentle zoom out, mood: proud, cozy, sleepy-sweet ending, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "High five, Mom! We are the best team ever. Task complete. Powering down. Beep boop. Bye-bye, Zoom-Bot!"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

@@ -1,0 +1,26 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_08",
+  "start": "01:01",
+  "end": "01:11",
+  "characters": [
+    "Herpet",
+    "Mom",
+    "Zoom-Bot"
+  ],
+  "kling_prompt": "Herpet (Herpet, 6-year-old boy, brown skin, messy dark hair, big eyes, green t-shirt), Mom (mom, brown skin, dark ponytail, green smiley t-shirt), Zoom-Bot (Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes), CHORUS: Herpet and Mom pick up toy pieces and drop them into bins in rhythm while Zoom-Bot polishes a sunbeam-lit patch of floor so shiny it reflects like a mirror, setting: playroom, sunlight catching the newly shiny floor, camera: medium shot, playful rhythm cuts feel, mood: satisfying teamwork, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "Pick up the pieces, it's easy to see - cleaning our home makes the floor shine"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

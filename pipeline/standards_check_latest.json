@@ -1,0 +1,17 @@
+{
+  "checked": "2026-07-10",
+  "method": "live web search (HARD RULE: before every render)",
+  "findings": [
+    "July 2025: 'repetitious content' policy renamed 'inauthentic content'; monetization standards now target mass-produced AI video.",
+    "April 2026: 200+ organizations urged YouTube to ban AI-generated Made-for-Kids content; several large AI kids channels demonetized or removed. YouTube Kids limits AI content to a small set of high-quality channels.",
+    "May 2026: YouTube auto-detects significantly AI-generated photorealistic content and applies the AI label automatically if not self-disclosed.",
+    "April 22 2026: amended COPPA rule in force; FTC enforcing (penalties up to $53,088/violation). Made-for-Kids flag mandatory; contextual ads only; no comments/end-screens/personalized ads."
+  ],
+  "pipeline_implications": [
+    "ALWAYS self-disclose altered/synthetic content at upload (ai_disclosure=true in upload_package).",
+    "Human editorial review is REQUIRED before any upload - the 'inauthentic content' policy punishes mass-produced, low-editorial AI video. Do not batch-publish; keep a human sign-off gate.",
+    "Keep episode cadence modest and quality high: distinct stories, original songs, real educational structure per episode (already enforced by the Creative Director prompt).",
+    "Mark every upload Made for Kids; expect contextual-ads-only revenue."
+  ],
+  "risk_note": "Fully AI-generated kids content is currently the highest-scrutiny category on YouTube. This pipeline mitigates via original characters, per-episode editorial scripting, vision QA, and a mandatory human review step - but 'never demonetized' cannot be guaranteed; review each upload against the latest policy."
+}

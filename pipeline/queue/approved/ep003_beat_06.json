@@ -1,0 +1,25 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_06",
+  "start": "00:37",
+  "end": "00:51",
+  "characters": [
+    "Zoom-Bot",
+    "Herpet"
+  ],
+  "kling_prompt": "Zoom-Bot (Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes), Herpet (Herpet, 6-year-old boy, brown skin, messy dark hair, big eyes, green t-shirt), Zoom-Bot rolls left then spins right chasing sparkly dust puffs, Herpet presses the big button again and cheers as the robot races off, a huge smile spreading across his face, setting: open playroom floor, camera: dynamic tracking following the robot's zigzag, ending on Herpet's smiling face, mood: kinetic fun, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "He rolls to the left and he spins to the right... press the big button to start up the race"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

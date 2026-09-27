@@ -1,0 +1,25 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_02",
+  "start": "00:05",
+  "end": "00:13",
+  "characters": [
+    "Herpet",
+    "Mom"
+  ],
+  "kling_prompt": "Herpet (Herpet, 6-year-old boy, brown skin, messy dark hair, big eyes, green t-shirt), Mom (mom, brown skin, dark ponytail, green smiley t-shirt), Herpet stands in the middle of a wildly messy playroom gesturing at the chaos with both arms while Mom appears at the doorway with amused hands on hips, pastel blob plushies tumbled among the toys, setting: bright cozy playroom hit by a 'toy tornado' - toys scattered everywhere, warm morning light through the window, camera: wide reveal of the messy room, slow push toward Herpet, mood: playful chaos, comedic, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "Look at the floor, it's a toy tornado"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

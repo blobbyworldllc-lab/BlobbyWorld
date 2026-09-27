@@ -1,0 +1,66 @@
+{
+  "month": "2026-07",
+  "spent": 1440,
+  "committed": [
+    {
+      "beat_id": "ep001_beat_01",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_02",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_03",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_04",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_05",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_06",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_07",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_08",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_09",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_10",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_13",
+      "cost": 120,
+      "date": "2026-07-10"
+    },
+    {
+      "beat_id": "ep003_beat_16",
+      "cost": 120,
+      "date": "2026-07-10"
+    }
+  ]
+}

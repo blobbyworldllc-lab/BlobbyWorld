@@ -1,0 +1,28 @@
+{
+  "episode_id": "ep001",
+  "beat_id": "ep001_beat_07",
+  "start": "01:00",
+  "end": "01:12",
+  "characters": [
+    "Blobby",
+    "Wobble",
+    "Zoom-Bot"
+  ],
+  "kling_prompt": "Blobby (round teal-blue jelly blob, big oval eyes, curly antenna), Wobble (pear-shaped lavender jelly blob, droopy antennae, glitter freckles), Zoom-Bot (small mint-green round robot, glowing blue chest light, wheel-ball base), the ten glowing clouds arrange into a smiling arc and the three friends sway together as the cloud choir sings the counting song, musical notes made of sparkles floating past, setting: the sky softly dims to sunset colors, stars twinkling in rhythm around the glowing clouds, camera: slow dreamy circle around the swaying trio under the singing clouds, mood: magical song moment, cozy sunset glow, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "Blobby",
+      "line": "[singing] Two, four, six, up in the sky, fluffy clouds go floating by!"
+    },
+    {
+      "speaker": "Wobble",
+      "line": "[singing] Eight and ten, now don't you stop, count with me to the very top!"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 35
+}

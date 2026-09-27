@@ -1,0 +1,25 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_09",
+  "start": "01:11",
+  "end": "01:21",
+  "characters": [
+    "Herpet",
+    "Blobbies"
+  ],
+  "kling_prompt": "Herpet (Herpet, 6-year-old boy, brown skin, messy dark hair, big eyes, green t-shirt), Blobbies (cute pastel jelly blob mascots with rosy cheeks), Herpet tosses colorful wooden blocks into a big plastic toy box like basketball shots, blob plushies cheering with tiny raised arms on each successful toss, confetti sparkles popping, setting: toy corner with a big clear plastic toy box, camera: arc shot following a block's toss into the box, mood: game-like triumph, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "Now where do the blocks go? In the big plastic box with a cheer and a shout!"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

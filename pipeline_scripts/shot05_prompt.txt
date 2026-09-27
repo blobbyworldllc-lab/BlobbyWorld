@@ -1,0 +1,30 @@
+Shot 05 "Wait... Where's My Toy?" for Blobby World Episode 3 "MESS ATTACK! THE GREAT ROOM RESCUE." Use the attached reference image as the PRIMARY CHARACTER IDENTITY REFERENCE for all characters throughout the entire shot.
+
+>>> REFERENCE IMAGE NOTE: This shot's reference image must be the SCREENSHOT/FRAME-GRAB of the FINAL close-up frame from Shot 04 (Vroom and Mom together, clean room visible behind them). Do not restart from the original title-characters.png.
+
+CHARACTERS: Vroom, Mom, and Zoom-Bot (background presence).
+VROOM CANON: 6-year-old boy, warm tan skin, rosy cheeks, enormous sparkling brown eyes, huge joyful smile with visible teeth, thick chestnut-brown hair swooped to the side, dark-green shirt with no added badge or graphic, khaki-tan pants.
+MOM CANON: Adult woman in her early 30s, warm tan-brown skin, thick dark eyebrows, large warm brown eyes, gentle smile, dark brown hair swept back into a low side ponytail over one shoulder, deep-green t-shirt with a light-green outlined smiley face.
+ZOOM-BOT CANON: Small, compact, rounded cleanup robot, knee-height to Vroom, cheerful pastel colors, large expressive digital eyes, wide storage compartment, occasionally emits a soft electronic "beep." Personality: enthusiastic, literal-minded, competent.
+
+CONTINUITY: Follows directly from the high-speed cleanup race and Zoom-Bot's last-second save. The room is now nearly spotless. Maintain the same warm pastel Blobby World visual style, lighting, character proportions, clothing, hair, and environment as the reference image.
+
+ACTION: The frantic energy suddenly stops. Vroom and Mom stand still, breathing hard, looking around the room in amazed relief — it's beautifully organized. They share a triumphant, relieved smile. Then a faint rhythmic "beep... beep... beep..." sound draws their attention. Vroom's smile fades into confusion as he pats his pockets and scans the room. His expression shifts from relief to sudden concern: his favorite toy is missing. He looks toward Zoom-Bot's storage compartment with dawning suspicion — Zoom-Bot collected "everything" earlier, including things it shouldn't have. Mom notices Vroom's worry and follows his gaze. End the shot with Vroom and Mom exchanging a curious, slightly worried look, framed as a medium close-up with the clean room clearly visible behind them, setting up Grandma's call in the next shot while the missing-toy question stays unresolved.
+
+Do NOT resolve the missing-toy question in this shot — it must remain an open, intriguing mystery that carries into the next two shots. Do NOT play this as a full celebration; the celebration is interrupted by the beeping/missing-toy realization partway through.
+
+CAMERA: Rapid deceleration from the previous shot's speed — action stops almost instantly. Short camera push through the clean room toward Vroom and Mom as they catch their breath. A subtle reframe/tilt toward Vroom as the beeping sound draws attention and his expression changes. Final ~2 seconds settle into the required medium close-up.
+
+COHESION REQUIREMENT (CRITICAL): Both Vroom and Mom must stay visibly present in frame together for the ENTIRE shot, start to finish — do not let either character drop out of frame for an extended stretch and then suddenly reappear later. No jump cuts where a character pops back in without a visible, motivated camera move getting them there.
+
+ANIMATION: Vroom: relieved heavy breathing and a triumphant grin that fades into confusion, then concern, as he realizes something is missing. Mom: relieved smile that shifts into gentle curiosity/concern as she notices Vroom's worry. Zoom-Bot (background): idle, occasionally emitting a small beep from within its compartment, innocently unaware anything is wrong.
+
+BACKGROUND: The playroom should read as fully organized and clean. Soft ambient sparkle/dust particles drift through warm light for continued life in the frame. A faint glow or small sound-wave visual cue near Zoom-Bot's compartment can hint at the source of the beeping without fully revealing it.
+
+STYLE: High-end original 3D children's animation. Warm, cinematic, magical, expressive. Rounded appealing character and robot design. Rich pastel colors. Soft global illumination. Beautiful volumetric morning light. Polished emotionally readable animation without copying any specific copyrighted character, robot, or studio style. Every frame should feel designed rather than generic AI footage.
+
+RETENTION: The first seconds must read as "we survived!" before pivoting into a genuine new mystery — "wait, something's wrong." This is a curiosity-gap beat, not a resolution, so the viewer wants to keep watching to find out what's missing.
+
+ENDING REQUIREMENT (CRITICAL — CONTINUITY RULE): The final ~2 seconds MUST be a medium close-up of Vroom and Mom together, both clearly in frame, with a curious/slightly worried expression, and the clean room background clearly visible behind them. Do NOT end on a wide shot, Zoom-Bot alone, or an empty room. HOLD this final close-up as a brief, near-static pause for the last 0.5-1 second — minimal camera motion, minimal character motion, no fast blur — so a single clean, sharp frame can be grabbed from anywhere in that last beat. This end frame will be screenshotted and used as the starting reference image for Shot 06.
+
+NEGATIVE REQUIREMENTS: No character morphing. No extra fingers/limbs. No duplicated characters. No changing clothing. No changing hairstyles. No facial identity drift. No random text, gibberish lettering, or any writing printed on Vroom's or Mom's clothing (shirts stay plain/graphic-only per their canon). No distorted or malformed robot geometry. No floating objects without cause. No horror/scary expressions. No photorealism. No generic human characters. No static posing. No slow empty camera movement beyond the intended deceleration beat. No shot ending on anything other than the required Vroom+Mom close-up.

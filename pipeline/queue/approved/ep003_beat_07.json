@@ -1,0 +1,26 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_07",
+  "start": "00:51",
+  "end": "01:01",
+  "characters": [
+    "Zoom-Bot",
+    "Herpet",
+    "Mom"
+  ],
+  "kling_prompt": "Zoom-Bot (Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes), Herpet (Herpet, 6-year-old boy, brown skin, messy dark hair, big eyes, green t-shirt), Mom (mom, brown skin, dark ponytail, green smiley t-shirt), CHORUS: Zoom-Bot zooms in happy loops around the room while Herpet and Mom dance-sweep alongside like they're holding invisible brooms, toys hopping into place, floor starting to gleam, setting: playroom transforming - floor beginning to shine, camera: joyful wide shot, gentle bounce to the beat, mood: chorus energy, celebration, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "Go, go, Zoom-Bot, zoom 'round the room, whirring and sweeping just like a big broom"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

@@ -1,0 +1,26 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_10",
+  "start": "01:21",
+  "end": "01:31",
+  "characters": [
+    "Mom",
+    "Herpet",
+    "Zoom-Bot"
+  ],
+  "kling_prompt": "Mom (mom, brown skin, dark ponytail, green smiley t-shirt), Herpet (Herpet, 6-year-old boy, brown skin, messy dark hair, big eyes, green t-shirt), Zoom-Bot (Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes), Mom hands crayons and coloring sheets to Herpet who lines them up neatly on the corner shelf, while Zoom-Bot traces a proud zigzag then a perfectly straight line across the floor below, setting: corner shelf with art supplies, camera: tilt from shelf down to the robot's floor pattern, mood: orderly satisfaction, buddy warmth, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "Crayons and coloring sheets on the shelf in the corner so tidy and neat... he moves in a zigzag, he moves in a line"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

@@ -1,0 +1,27 @@
+{
+  "episode_id": "ep001",
+  "beat_id": "ep001_beat_06",
+  "start": "00:50",
+  "end": "01:00",
+  "characters": [
+    "Wobble",
+    "Zoom-Bot"
+  ],
+  "kling_prompt": "Wobble (pear-shaped lavender-purple jelly blob with long droopy antennae, freckles of glitter, slightly taller than Blobby, shy smile), Zoom-Bot (small friendly rounded robot with a mint-green chassis, neon blue glowing chest light, wheel-ball base, expressive rectangular LED eyes, tiny propeller hat), Wobble bravely boops the biggest cloud, which giggles and glows; Zoom-Bot projects 8 and 10 as two more cloud pairs light up, setting: deeper in the cloud field, clouds glowing brighter as they hum, camera: gentle upward tilt as the clouds light up in sequence, mood: triumphant, warm, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "Wobble",
+      "line": "Eight... and TEN! We did it!"
+    },
+    {
+      "speaker": "Zoom-Bot",
+      "line": "Beep-beep! Ten clouds, counted by twos - you're a super counter!"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 35
+}

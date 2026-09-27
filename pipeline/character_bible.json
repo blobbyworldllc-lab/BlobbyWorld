@@ -1,0 +1,55 @@
+{
+  "identity_anchor": {
+    "image": "branding/title_characters.png",
+    "rule": "EVERY generation featuring Mom or Vroom MUST be image-to-video conditioned on this image (or on the previous clip's last frame, which chains back to it). Text descriptions alone cause identity drift - these two faces are the channel's title characters and must never change."
+  },
+  "world": {
+    "name": "Blobby World",
+    "description": "A warm, cozy family home that opens into bursts of imagination. Soft pastel 'blobby' creatures appear as friendly mascots and plush toys. Everything is rounded, glowing, and gentle - perpetual golden-hour warmth.",
+    "visual_anchor": "warm golden-pastel palette, soft 3D clay-jelly render, cozy home interiors, cute pastel blob mascots with rosy cheeks, gentle floating sparkle particles",
+    "originality_note": "All characters, music, and settings are 100% original creations of Blobby World Official. No third-party IP may ever be referenced in prompts, scripts, or lyrics."
+  },
+  "characters": {
+    "mom": {
+      "name": "Mom",
+      "role": "parent guide",
+      "visual": "the exact mother from the Blobby World title image: early 30s, warm tan-brown skin, thick dark eyebrows, large warm brown eyes, gentle smile, dark brown hair swept back into a low side ponytail over her shoulder, deep-green t-shirt with a light-green outlined smiley face",
+      "visual_short": "the Blobby World title mom: low side ponytail, deep-green smiley-outline tee, warm brown eyes",
+      "personality": "energetic, loving, never lectures - always invites wonder; sings to guide",
+      "voice": "adult female, warm",
+      "notes": "In Episode 1 she wore a flowing flower-motif dress; the channel intro look (green smiley tee) is the canonical everyday look."
+    },
+    "vroom": {
+      "name": "Vroom",
+      "aliases": ["Herpet"],
+      "role": "protagonist child",
+      "visual": "the exact boy from the Blobby World title image: 6 years old, warm tan skin, rosy cheeks, enormous sparkling brown eyes, huge joyful smile with visible teeth, thick chestnut-brown hair swooped to the side, dark-green graphic t-shirt, khaki-tan pants",
+      "visual_short": "the Blobby World title boy Vroom: swoopy chestnut hair, huge brown eyes, dark-green tee, khaki pants",
+      "personality": "curious, full of mischief, genuinely good-hearted, learns one big lesson per episode",
+      "voice": "child",
+      "canon_note": "Renamed from 'Herpet' to 'Vroom' per explicit canon decision (see 00_AUDIT/VROOM_CANON_MIGRATION.md). Visual design, personality, and voice are unchanged - name only. 'Herpet' is retained in `aliases` solely so QA and other lookups can still match legacy production files (e.g. ep003) that used the old name; it is not a public/canonical name and must not be used in new content. Do not use the name 'Vivaan' anywhere in this file or any public-facing content - it is a real person's name, unrelated to this rename."
+    },
+    "zoombot": {
+      "name": "Zoom-Bot",
+      "role": "robot helper",
+      "visual": "cute round robot vacuum, shiny white and mint body, spinning green wheel accents, glowing blue laser light strip, big friendly LED eyes on its dome, one big glowing start button on top",
+      "visual_short": "Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes",
+      "personality": "eager helper, communicates in happy beeps ('beep boop'), loves cleaning and games",
+      "voice": "robotic beeps + occasional synthesized words"
+    },
+    "blobbies": {
+      "name": "Blobbies",
+      "role": "mascot ensemble",
+      "visual": "small soft pastel jelly blob creatures (pink, blue, yellow, peach) with rosy cheeks, tiny arms, and happy dot eyes",
+      "visual_short": "cute pastel jelly blob mascots with rosy cheeks",
+      "personality": "playful background friends; peek from corners, cheer, and mimic the action",
+      "voice": "giggles"
+    }
+  },
+  "recurring_motifs": {
+    "channel_intro": "branding/channel_intro.mp4 - first ~5 seconds of EVERY episode, never modified",
+    "sparkle_burst": "golden sparkle burst on achievements and correct answers",
+    "interactive_moment": "one participation beat per episode (freeze dance, answer aloud, count along)",
+    "song_first": "episodes are built around one original song; visuals illustrate the lyrics"
+  }
+}

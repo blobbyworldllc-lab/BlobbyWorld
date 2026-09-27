@@ -1,0 +1,26 @@
+{
+  "episode_id": "ep003",
+  "beat_id": "ep003_beat_13",
+  "start": "01:51",
+  "end": "02:04",
+  "characters": [
+    "Zoom-Bot",
+    "Herpet",
+    "Mom"
+  ],
+  "kling_prompt": "Zoom-Bot (Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes), Herpet (Herpet, 6-year-old boy, brown skin, messy dark hair, big eyes, green t-shirt), Mom (mom, brown skin, dark ponytail, green smiley t-shirt), FREEZE DANCE: Zoom-Bot beeps and everyone freezes mid-pose like statues, then Herpet spins in place like a vacuum and hops like a mop while Mom copies him laughing, blob plushies frozen mid-jump, setting: center of the half-tidy playroom, spotlight feel, camera: locked wide shot so kids can copy the moves, mood: interactive game, giggly suspense, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+  "asset": null,
+  "reuse_of": null,
+  "aspect_ratio": "16:9",
+  "motion": "high",
+  "clip_seconds": 10,
+  "dialogue": [
+    {
+      "speaker": "song",
+      "line": "Beep boop, detecting dust... when Zoom-Bot says beep you must freeze! Spin like a vacuum and hop like a mop!"
+    }
+  ],
+  "status": "approved",
+  "attempts": 0,
+  "token_cost": 120
+}

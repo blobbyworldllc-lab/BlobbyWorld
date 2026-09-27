@@ -1,0 +1,135 @@
+{
+  "episode_title": "Vroom and the Tiny Friends",
+  "environmental_theme": "garden",
+  "episode_id": "vroom_and_the_tiny_friends",
+  "topic": "An upbeat song about treating insects and bugs kindly",
+  "lesson": "Every creature, no matter how small, deserves kindness and gentleness.",
+  "target_duration_seconds": 152,
+  "characters_featured": [
+    "vroom",
+    "mom",
+    "zoombot",
+    "blobbies"
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_00_signature",
+      "beat_type": "signature_card",
+      "voiceover_text": "",
+      "is_song_lyrics": false,
+      "kling_ai_visual_prompt": "Blobby World animated signature card, glowing logo bursting with golden sparkles, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+      "duration_seconds": 5,
+      "characters_in_shot": []
+    },
+    {
+      "scene_id": "scene_01_title",
+      "beat_type": "title_card",
+      "voiceover_text": "Vroom and the Tiny Friends!",
+      "is_song_lyrics": false,
+      "kling_ai_visual_prompt": "Title card, the Blobby World title boy Vroom: swoopy chestnut hair, huge brown eyes, dark-green tee, khaki pants waving joyfully at camera in a sunlit cozy playroom, title text card appears, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+      "duration_seconds": 6,
+      "characters_in_shot": [
+        "vroom"
+      ]
+    },
+    {
+      "scene_id": "scene_02_hook",
+      "beat_type": "opening_hook",
+      "voiceover_text": "One sunny morning, Vroom spotted something small and wiggly in the garden, and everything was about to get very interesting!",
+      "is_song_lyrics": false,
+      "kling_ai_visual_prompt": "the Blobby World title boy Vroom: swoopy chestnut hair, huge brown eyes, dark-green tee, khaki pants crouching low in a bright garden, eyes wide with wonder, looking closely at the ground, cute pastel jelly blob mascots with rosy cheeks peeking curiously from behind a leaf, dappled morning sunlight, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+      "duration_seconds": 12,
+      "characters_in_shot": [
+        "vroom",
+        "blobbies"
+      ]
+    },
+    {
+      "scene_id": "scene_03_problem",
+      "beat_type": "problem_introduction",
+      "voiceover_text": "\"Ew, a bug!\" said Vroom, raising his foot. But Mom gently knelt beside him. \"Wait, sweetie — every tiny creature is somebody's friend too.\"",
+      "is_song_lyrics": false,
+      "kling_ai_visual_prompt": "the Blobby World title boy Vroom: swoopy chestnut hair, huge brown eyes, dark-green tee, khaki pants hesitating mid-step over a small ladybug on a garden path, the Blobby World title mom: low side ponytail, deep-green smiley-outline tee, warm brown eyes kneeling beside him with a warm gentle expression, hand resting softly on his shoulder, golden garden light, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+      "duration_seconds": 14,
+      "characters_in_shot": [
+        "vroom",
+        "mom"
+      ]
+    },
+    {
+      "scene_id": "scene_04_exploration",
+      "beat_type": "exploration",
+      "voiceover_text": "Zoom-Bot rolled up with a magnifying glass attachment. \"Beep boop! Let's look closer!\" Together they watched the ladybug climb a leaf, a bee visit a flower, and a worm help the garden grow.",
+      "is_song_lyrics": false,
+      "kling_ai_visual_prompt": "the Blobby World title boy Vroom: swoopy chestnut hair, huge brown eyes, dark-green tee, khaki pants and Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes looking through a glowing sparkly magnifying lens at a ladybug on a leaf, a bee near a flower and a worm in soft soil visible nearby, cute pastel jelly blob mascots with rosy cheeks watching excitedly, magical golden garden, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+      "duration_seconds": 20,
+      "characters_in_shot": [
+        "vroom",
+        "zoombot",
+        "blobbies"
+      ]
+    },
+    {
+      "scene_id": "scene_05_song",
+      "beat_type": "original_song",
+      "voiceover_text": "Little bug, little bug, crawling on your way,\nYou've got somewhere to be today!\nI won't stomp and I won't shout,\nI'll help you find your way back out.\nEvery creature big or small,\nHas a place, has a home, matters to us all!\nBug or bee or worm so tiny,\nBlobby World is big and shiny,\nRoom for every friend to play,\nKindness grows here every day!",
+      "is_song_lyrics": true,
+      "kling_ai_visual_prompt": "the Blobby World title boy Vroom: swoopy chestnut hair, huge brown eyes, dark-green tee, khaki pants, the Blobby World title mom: low side ponytail, deep-green smiley-outline tee, warm brown eyes, Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes and cute pastel jelly blob mascots with rosy cheeks dancing joyfully together in a sparkling garden full of friendly cartoon bugs, ladybugs and butterflies twirling in golden light, sparkle particles floating, cheerful synchronized movement, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+      "duration_seconds": 55,
+      "characters_in_shot": [
+        "vroom",
+        "mom",
+        "zoombot",
+        "blobbies"
+      ]
+    },
+    {
+      "scene_id": "scene_06_resolution",
+      "beat_type": "resolution",
+      "voiceover_text": "Vroom gently cupped his hands around the ladybug and carried it to a soft patch of flowers. \"There you go, little friend!\" he smiled.",
+      "is_song_lyrics": false,
+      "kling_ai_visual_prompt": "the Blobby World title boy Vroom: swoopy chestnut hair, huge brown eyes, dark-green tee, khaki pants gently cupping hands together, carefully releasing a ladybug onto a flower petal, warm proud smile, the Blobby World title mom: low side ponytail, deep-green smiley-outline tee, warm brown eyes smiling beside him, soft golden-hour glow, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+      "duration_seconds": 14,
+      "characters_in_shot": [
+        "vroom",
+        "mom"
+      ]
+    },
+    {
+      "scene_id": "scene_07_recap",
+      "beat_type": "lesson_recap",
+      "voiceover_text": "Every tiny bug has a job to do and a home too, just like us. Being gentle with small creatures is a big kind of kindness!",
+      "is_song_lyrics": false,
+      "kling_ai_visual_prompt": "the Blobby World title boy Vroom: swoopy chestnut hair, huge brown eyes, dark-green tee, khaki pants facing camera directly, warm encouraging expression, speaking straight to viewer, soft playroom background, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+      "duration_seconds": 10,
+      "characters_in_shot": [
+        "vroom"
+      ]
+    },
+    {
+      "scene_id": "scene_08_interactive",
+      "beat_type": "interactive_moment",
+      "voiceover_text": "Can you think of a tiny creature you might see outside? Say it out loud! ... Great job, friend!",
+      "is_song_lyrics": false,
+      "kling_ai_visual_prompt": "the Blobby World title boy Vroom: swoopy chestnut hair, huge brown eyes, dark-green tee, khaki pants leaning toward camera with a hand cupped to his ear, playful waiting expression, cute pastel jelly blob mascots with rosy cheeks mimicking the pose in background, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+      "duration_seconds": 8,
+      "characters_in_shot": [
+        "vroom",
+        "blobbies"
+      ]
+    },
+    {
+      "scene_id": "scene_09_goodbye",
+      "beat_type": "goodbye_outro",
+      "voiceover_text": "Bye bye, friends! See you next time in Blobby World!",
+      "is_song_lyrics": false,
+      "kling_ai_visual_prompt": "final frame shows Mom, Vroom, and Zoom-Bot all, all waving warmly at camera, golden sparkle particles drifting, original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
+      "duration_seconds": 8,
+      "characters_in_shot": [
+        "vroom",
+        "mom",
+        "zoombot"
+      ]
+    }
+  ]
+}

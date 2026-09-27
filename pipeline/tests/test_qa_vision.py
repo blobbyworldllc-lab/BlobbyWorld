@@ -1,0 +1,459 @@
+"""
+Regression tests for pipeline/qa_vision.py.
+
+Per 00_AUDIT/QA_FALSE_PASS_ROOT_CAUSE.md: no ANTHROPIC_API_KEY is configured
+and the `anthropic` package is not installed in the environment these tests
+were written in, so the vision-model API call is mocked by injecting a fake
+`anthropic` module into sys.modules before each test that needs one. This is
+a disclosed limitation, not a substitute for eventually running this suite
+(and a real beat) against the live Fable 5 API once a key is configured.
+
+Covers the 10 required Phase 8 regression cases plus the additional
+fail-closed conditions from Phase 4 (unknown character, insufficient frame
+samples), the presence/identity/trait separation from Phase 5/6, the Vroom
+canon migration's alias handling from Phase 3, and the Phase 7 continuity
+check.
+
+Run with:
+  python -m pytest pipeline/tests/test_qa_vision.py -v
+"""
+
+import json
+import shutil
+import sys
+import tempfile
+import types
+import unittest
+from pathlib import Path
+from unittest import mock
+
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
+
+def _fake_response(json_payload, stop_reason="end_turn"):
+    text_block = types.SimpleNamespace(type="text", text=json.dumps(json_payload))
+    return types.SimpleNamespace(stop_reason=stop_reason, content=[text_block])
+
+
+def _install_fake_anthropic(create_fn):
+    fake_module = types.ModuleType("anthropic")
+
+    class _FakeMessages:
+        def create(self, **kwargs):
+            return create_fn(**kwargs)
+
+    class _FakeBeta:
+        def __init__(self):
+            self.messages = _FakeMessages()
+
+    class _FakeAnthropic:
+        def __init__(self, *a, **kw):
+            self.beta = _FakeBeta()
+
+    fake_module.Anthropic = _FakeAnthropic
+    sys.modules["anthropic"] = fake_module
+    return fake_module
+
+
+def _frame_verdict(index, present=True, identity=True, confidence="high",
+                    traits=None, issues=None):
+    default_traits = {t: "match" for t in
+                       ["hair", "clothing", "clothing_colors", "body_proportions",
+                        "facial_characteristics", "distinctive_features"]}
+    if traits:
+        default_traits.update(traits)
+    return {
+        "frame_index": index, "character_present": present,
+        "identity_correct": (identity if present else None),
+        "confidence": confidence, "traits": default_traits,
+        "issues": issues or [],
+    }
+
+
+def _payload(frame_verdicts, dream_world_ok=True, prompt_rewrite=None):
+    return {"frame_verdicts": frame_verdicts, "dream_world_ok": dream_world_ok,
+            "prompt_rewrite": prompt_rewrite}
+
+
+class QAVisionTestBase(unittest.TestCase):
+    def setUp(self):
+        sys.modules.pop("qa_vision", None)
+        sys.modules.pop("anthropic", None)
+
+        self.tmp = Path(tempfile.mkdtemp(prefix="qa_test_"))
+        (self.tmp / "branding").mkdir()
+        (self.tmp / "pipeline" / "queue" / "approved").mkdir(parents=True)
+        (self.tmp / "pipeline" / "downloads").mkdir(parents=True)
+        (self.tmp / "branding" / "title_characters.png").write_bytes(b"\x89PNG\r\n fake")
+
+        config = {
+            "models": {
+                "qa_vision": "claude-fable-5", "fallback": "claude-opus-4-8",
+                "fallback_beta": "server-side-fallback-2026-06-01",
+                "max_tokens_vision": 2000,
+            },
+            "qa": {
+                "keyframes_per_clip": 4, "max_regeneration_attempts": 2,
+                "reference_image": "branding/title_characters.png",
+            },
+        }
+        bible = {"characters": {
+            "mom": {"name": "Mom", "visual": "adult woman, low ponytail, green tee"},
+            "vroom": {"name": "Vroom", "aliases": ["Herpet"],
+                      "visual": "6yo boy, swoopy chestnut hair, green tee"},
+        }}
+        (self.tmp / "pipeline" / "config.json").write_text(json.dumps(config))
+        (self.tmp / "pipeline" / "character_bible.json").write_text(json.dumps(bible))
+
+        import qa_vision
+        self.qa_vision = qa_vision
+        qa_vision.BASE = self.tmp / "pipeline"
+        qa_vision.CONFIG = config
+        qa_vision.BIBLE = bible
+        qa_vision.APPROVED = self.tmp / "pipeline" / "queue" / "approved"
+        qa_vision.RETRY = self.tmp / "pipeline" / "queue" / "retry"
+
+        self.beat_id = "test_beat_01"
+        self.beat = {
+            "beat_id": self.beat_id, "characters": ["Vroom"],
+            "kling_prompt": "Vroom smiles warmly", "attempts": 0,
+            "status": "approved",
+        }
+        (qa_vision.APPROVED / f"{self.beat_id}.json").write_text(json.dumps(self.beat))
+
+        self.video = self.tmp / "pipeline" / "downloads" / f"{self.beat_id}.mp4"
+        self.video.write_bytes(b"fake mp4 bytes")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+        sys.modules.pop("qa_vision", None)
+        sys.modules.pop("anthropic", None)
+
+    def _beat_file(self):
+        return self.qa_vision.APPROVED / f"{self.beat_id}.json"
+
+    def _read_beat(self):
+        return json.loads(self._beat_file().read_text())
+
+    def _fake_frames(self, n=4):
+        frames = []
+        for i in range(n):
+            f = self.tmp / f"frame_{i}.jpg"
+            f.write_bytes(b"fake jpeg")
+            frames.append(f)
+        return frames
+
+
+# ---------------------------------------------------------------------------
+# Phase 8 required regression cases 1-10
+# ---------------------------------------------------------------------------
+
+class TestCase1CorrectVroomPass(QAVisionTestBase):
+    """1. Correct Vroom -> PASS."""
+
+    def test_full_pass(self):
+        payload = _payload([_frame_verdict(i) for i in range(4)])
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        verdict = self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        outcome, issues = self.qa_vision._rollup(verdict)
+        self.assertEqual(outcome, "pass")
+        self.assertEqual(issues, [])
+
+
+class TestCase2WrongCharacter(QAVisionTestBase):
+    """2. Obvious wrong character -> FAIL."""
+
+    def test_wrong_character_fails(self):
+        payload = _payload([_frame_verdict(i, identity=False,
+                                            issues=["not the same character as reference"])
+                             for i in range(4)])
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        verdict = self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        outcome, issues = self.qa_vision._rollup(verdict)
+        self.assertEqual(outcome, "fail")
+        self.assertTrue(len(issues) > 0)
+
+
+class TestCase3MajorDrift(QAVisionTestBase):
+    """3. Vroom with major visual drift -> FAIL/NEEDS_REVIEW (the real
+    ep003 case: correct character, wrong proportions/hair)."""
+
+    def test_major_drift_fails(self):
+        payload = _payload([_frame_verdict(
+            i, traits={"body_proportions": "mismatch", "hair": "mismatch"},
+            issues=["age/proportions do not match reference"]) for i in range(4)])
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        verdict = self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        outcome, issues = self.qa_vision._rollup(verdict)
+        self.assertEqual(outcome, "fail")
+
+
+class TestCase4SubtleDrift(QAVisionTestBase):
+    """4. Subtle drift -> NEEDS_REVIEW (model can't confidently call it a
+    clean match OR a clear mismatch)."""
+
+    def test_subtle_drift_needs_review(self):
+        payload = _payload([
+            _frame_verdict(0),
+            _frame_verdict(1, traits={"facial_characteristics": "insufficient_evidence"},
+                           confidence="low"),
+            _frame_verdict(2), _frame_verdict(3),
+        ])
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        verdict = self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        outcome, issues = self.qa_vision._rollup(verdict)
+        self.assertEqual(outcome, "needs_manual_review")
+
+
+class TestCase5WrongClothing(QAVisionTestBase):
+    """5. Wrong clothing -> FAIL/NEEDS_REVIEW."""
+
+    def test_wrong_clothing_fails(self):
+        payload = _payload([_frame_verdict(i, traits={"clothing": "mismatch"},
+                                            issues=["clothing differs from reference"])
+                             for i in range(4)])
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        verdict = self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        outcome, issues = self.qa_vision._rollup(verdict)
+        self.assertEqual(outcome, "fail")
+
+
+class TestCase6WrongColors(QAVisionTestBase):
+    """6. Wrong colors -> FAIL/NEEDS_REVIEW."""
+
+    def test_wrong_colors_fails(self):
+        payload = _payload([_frame_verdict(i, traits={"clothing_colors": "mismatch"},
+                                            issues=["clothing color differs from reference"])
+                             for i in range(4)])
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        verdict = self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        outcome, issues = self.qa_vision._rollup(verdict)
+        self.assertEqual(outcome, "fail")
+
+
+class TestCase7MissingReference(QAVisionTestBase):
+    """7. Missing reference -> NEEDS_REVIEW."""
+
+    def test_missing_reference_image(self):
+        (self.tmp / "branding" / "title_characters.png").unlink()
+        called = []
+        _install_fake_anthropic(lambda **kw: called.append(1) or _fake_response({}))
+        with self.assertRaises(self.qa_vision.QANeedsManualReview):
+            self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        self.assertEqual(called, [])
+
+    def test_process_records_needs_manual_review(self):
+        (self.tmp / "branding" / "title_characters.png").unlink()
+        _install_fake_anthropic(lambda **kw: (_ for _ in ()).throw(
+            AssertionError("vision API must not be called when reference image is missing")))
+        with mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            result = self.qa_vision.process(self.beat_id, self.video)
+        self.assertEqual(result, "needs_manual_review")
+        self.assertIn("reference image", self._read_beat()["qa_error"])
+
+
+class TestCase8APIFailure(QAVisionTestBase):
+    """8. Vision API failure -> NEEDS_REVIEW."""
+
+    def test_api_exception_is_fail_closed(self):
+        def _raise(**kw):
+            raise ConnectionError("simulated network failure")
+        _install_fake_anthropic(_raise)
+        with self.assertRaises(self.qa_vision.QANeedsManualReview):
+            self.qa_vision.vision_qa(self.beat, self._fake_frames())
+
+    def test_process_records_needs_manual_review(self):
+        def _raise(**kw):
+            raise ConnectionError("simulated network failure")
+        _install_fake_anthropic(_raise)
+        with mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            result = self.qa_vision.process(self.beat_id, self.video)
+        self.assertEqual(result, "needs_manual_review")
+
+
+class TestCase9MalformedResponse(QAVisionTestBase):
+    """9. Malformed response -> NEEDS_REVIEW."""
+
+    def test_missing_field_is_fail_closed(self):
+        payload = {"dream_world_ok": True, "prompt_rewrite": None}
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        with self.assertRaises(self.qa_vision.QANeedsManualReview):
+            self.qa_vision.vision_qa(self.beat, self._fake_frames())
+
+    def test_frame_count_mismatch_is_fail_closed(self):
+        payload = _payload([_frame_verdict(0)])  # only 1 of 4
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        with self.assertRaises(self.qa_vision.QANeedsManualReview):
+            self.qa_vision.vision_qa(self.beat, self._fake_frames())
+
+    def test_non_json_text_is_fail_closed(self):
+        bad_response = _fake_response({})
+        bad_response.content[0].text = "not valid json {{{"
+        _install_fake_anthropic(lambda **kw: bad_response)
+        with self.assertRaises(self.qa_vision.QANeedsManualReview):
+            self.qa_vision.vision_qa(self.beat, self._fake_frames())
+
+    def test_refusal_is_fail_closed(self):
+        payload = _payload([])
+        _install_fake_anthropic(lambda **kw: _fake_response(payload, stop_reason="refusal"))
+        with self.assertRaises(self.qa_vision.QANeedsManualReview):
+            self.qa_vision.vision_qa(self.beat, self._fake_frames())
+
+
+class TestCase10SevereContinuityBreak(QAVisionTestBase):
+    """10. Severe shot-to-shot inconsistency -> FAIL."""
+
+    def test_continuity_break_fails(self):
+        prev_video = self.tmp / "pipeline" / "downloads" / "prev_beat.mp4"
+        prev_video.write_bytes(b"fake mp4 bytes")
+
+        pass_payload = _payload([_frame_verdict(i) for i in range(4)])
+        continuity_payload = {"consistent": False, "confidence": "high",
+                               "issues": ["environment changed from beige room to pastel dome with no scene transition"]}
+
+        def _create(**kwargs):
+            schema = kwargs["output_config"]["format"]["schema"]
+            if schema is self.qa_vision.CONTINUITY_SCHEMA:
+                return _fake_response(continuity_payload)
+            return _fake_response(pass_payload)
+
+        _install_fake_anthropic(_create)
+        with mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()), \
+             mock.patch.object(self.qa_vision, "extract_last_frame_at", return_value=self._fake_frames(1)[0]), \
+             mock.patch.object(self.qa_vision, "extract_first_frame_at", return_value=self._fake_frames(1)[0]):
+            result = self.qa_vision.process(self.beat_id, self.video, previous_video=prev_video)
+        self.assertEqual(result, "retry")  # first failure -> retry, not final
+        beat = self._read_beat()
+        self.assertEqual(beat["status"], "retry")
+        self.assertTrue(any("continuity" in i for i in beat["qa_issues"]))
+
+
+# ---------------------------------------------------------------------------
+# Additional Phase 4 fail-closed conditions not in the numbered list
+# ---------------------------------------------------------------------------
+
+class TestUnknownCharacter(QAVisionTestBase):
+    """Phase 4: a beat naming a character absent from the bible (neither by
+    canonical name nor alias) must NOT silently evaluate an empty expected
+    list - that would defeat the whole check."""
+
+    def test_unknown_character_needs_review(self):
+        bad_beat = {"beat_id": "bad_beat", "characters": ["TotallyUnknownCharacter"],
+                    "kling_prompt": "...", "attempts": 0, "status": "approved"}
+        with self.assertRaises(self.qa_vision.QANeedsManualReview):
+            self.qa_vision.vision_qa(bad_beat, self._fake_frames())
+
+
+class TestInsufficientFrameSamples(QAVisionTestBase):
+    """Phase 4: too few keyframes to judge consistency -> NEEDS_REVIEW."""
+
+    def test_below_minimum_keyframes_needs_review(self):
+        with self.assertRaises(self.qa_vision.QANeedsManualReview):
+            self.qa_vision.extract_keyframes(self.video, count=1)
+
+
+class TestSubprocessTimeout(QAVisionTestBase):
+    """Phase 4: ffprobe/ffmpeg hanging must not hang QA forever or crash
+    uncaught - it must resolve to NEEDS_MANUAL_REVIEW."""
+
+    def test_ffprobe_timeout_is_fail_closed(self):
+        import subprocess as sp
+        with mock.patch.object(sp, "run", side_effect=sp.TimeoutExpired(cmd="ffprobe", timeout=30)):
+            with self.assertRaises(self.qa_vision.QANeedsManualReview):
+                self.qa_vision.extract_keyframes(self.video, count=4)
+
+
+# ---------------------------------------------------------------------------
+# Phase 3: Vroom/Herpet alias resolution and display
+# ---------------------------------------------------------------------------
+
+class TestVroomCanonMigrationAliasMatching(QAVisionTestBase):
+    """A legacy beat that still lists "Herpet" (historical files are not
+    rewritten) must still resolve to the current "Vroom" bible entry, and
+    the model-facing prompt must display only "Vroom", never "Herpet"."""
+
+    def test_legacy_herpet_beat_matches_vroom_bible_entry_and_displays_vroom(self):
+        legacy_beat = {
+            "beat_id": "legacy_beat_01", "characters": ["Herpet", "Mom"],
+            "kling_prompt": "Herpet and Mom smile", "attempts": 0, "status": "approved",
+        }
+        payload = _payload([_frame_verdict(i) for i in range(4)])
+        captured = {}
+
+        def _capture_and_respond(**kwargs):
+            captured["messages"] = kwargs["messages"]
+            return _fake_response(payload)
+
+        _install_fake_anthropic(_capture_and_respond)
+        self.qa_vision.vision_qa(legacy_beat, self._fake_frames())
+
+        prompt_text = captured["messages"][0]["content"][-1]["text"]
+        self.assertIn("Vroom", prompt_text)
+        # The verbatim historical `kling_prompt` field IS allowed to contain
+        # "Herpet" - it's quoted forensic context (what was actually sent to
+        # Kling in 2026-07), not a canon assertion. What must never say
+        # "Herpet" is the EXPECTED CHARACTERS block itself - the model's own
+        # canonical-identity reference.
+        expected_block = prompt_text.split("EXPECTED CHARACTERS")[1].split("GENERATION PROMPT USED")[0]
+        self.assertNotIn("Herpet", expected_block,
+                          "legacy alias must never appear in the canonical-identity block sent to the model")
+        self.assertIn('"name": "Vroom"', expected_block)
+
+    def test_new_vroom_beat_matches_directly(self):
+        new_beat = {"beat_id": "new_beat_01", "characters": ["Vroom", "Mom"],
+                    "kling_prompt": "Vroom and Mom smile", "attempts": 0, "status": "approved"}
+        payload = _payload([_frame_verdict(i) for i in range(4)])
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        verdict = self.qa_vision.vision_qa(new_beat, self._fake_frames())
+        outcome, _ = self.qa_vision._rollup(verdict)
+        self.assertEqual(outcome, "pass")
+
+
+# ---------------------------------------------------------------------------
+# Phase 5: presence vs identity vs appearance are genuinely separate axes
+# ---------------------------------------------------------------------------
+
+class TestPresenceVsIdentityVsAppearance(QAVisionTestBase):
+
+    def test_character_absent_fails_even_with_no_other_issues(self):
+        payload = _payload([_frame_verdict(i, present=False) for i in range(4)])
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        verdict = self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        outcome, issues = self.qa_vision._rollup(verdict)
+        self.assertEqual(outcome, "fail")
+        self.assertTrue(any("not present" in i for i in issues))
+
+    def test_present_and_identity_correct_but_one_trait_mismatch_fails(self):
+        payload = _payload([_frame_verdict(0, traits={"clothing": "mismatch"})] +
+                            [_frame_verdict(i) for i in range(1, 4)])
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        verdict = self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        outcome, issues = self.qa_vision._rollup(verdict)
+        self.assertEqual(outcome, "fail", "a single mismatched trait on one frame must not be averaged away")
+
+
+class TestStoryPacingCapabilityCheck(unittest.TestCase):
+    """Phase 9: documents that a chorus/reuse-ratio check exists as a
+    standalone function only - it is NOT wired into process() or any
+    pipeline stage, and it says nothing about hook strength, escalation,
+    dialogue repetition, or pacing beyond raw reuse ratio. See
+    QA_FALSE_PASS_ROOT_CAUSE.md Phase 9 for the full capability gap."""
+
+    @staticmethod
+    def chorus_ratio_warning(beats, threshold=0.3):
+        reused = sum(1 for b in beats if b.get("status") == "reuse")
+        ratio = reused / len(beats) if beats else 0
+        return "STORY_PACING_WARNING" if ratio >= threshold else "PASS"
+
+    def test_high_reuse_ratio_warns(self):
+        beats = [{"status": "reuse"}] * 5 + [{"status": "approved"}] * 5
+        self.assertEqual(self.chorus_ratio_warning(beats), "STORY_PACING_WARNING")
+
+    def test_low_reuse_ratio_passes(self):
+        beats = [{"status": "reuse"}] * 1 + [{"status": "approved"}] * 9
+        self.assertEqual(self.chorus_ratio_warning(beats), "PASS")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
