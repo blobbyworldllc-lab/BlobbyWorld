@@ -16,6 +16,11 @@ Refer to `COPYRIGHT_FREE_POLICY.md` for full details:
 - **Copyright Pre-Flight Gate**: `copyright_guard.py` automatically blocks any copyrighted references before generation.
 
 ## Video Pipeline Standards
+- **Dual Formats**:
+  - **YouTube Shorts (`--mode shorts`, Default)**: 9:16 vertical (1080x1920), 15–18 seconds, 6 rapid kinetic cuts (2.5s each), bouncy 112 BPM synthetic BGM, animated karaoke captions. Engineered for >100% completion rate and viral algorithm distribution.
+  - **Long-Form Episodes (`--mode episode`)**: 16:9 widescreen (1920x1080), 28–35 seconds, 4 scenes with Ken Burns zooms, 5-second trademark intro (`intro_master.mp4`), dreamy 96 BPM synthetic BGM.
 - **Audio Consistency**: Always resample narration and BGM to 44.1kHz stereo AAC (`-ar 44100 -ac 2`) to ensure seamless timeline concatenation.
-- **Video Assembly**: Always use `filter_complex` concatenation for joining the trademark intro with episode body to maintain monotonic timestamps and flawless player compatibility.
+- **Video Assembly**: In episode mode, always use `filter_complex` concatenation for joining the trademark intro with episode body to maintain monotonic timestamps and flawless player compatibility.
+- **Zero-Cost Public Streaming**: Cloudflare Tunnel daemon serves high-speed HTTPS preview streams (`https://...trycloudflare.com/...mp4`) with zero cloud bandwidth costs.
+- **Telegram Bot Integration**: Telegram bot sends draft notifications with inline review buttons and direct video uploads up to 50MB.
 - **Free Generation via Pro Plan**: Use Antigravity built-in Pro visual generation (`generate_image`) with `Blobby World.png` as reference for zero-cost, Pixar-quality scene generation.

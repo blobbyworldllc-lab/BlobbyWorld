@@ -19,6 +19,7 @@ SAMPLE_RATE = 44100
 PROGRESSIONS = {
     "gentle":      [261.63, 311.13, 392.00, 466.16],   # Cm gentle
     "happy":       [261.63, 329.63, 392.00, 523.25],   # C major
+    "bouncy":      [261.63, 392.00, 440.00, 349.23],   # C - G - Am - F (upbeat pop loop)
     "playful":     [261.63, 329.63, 415.30, 523.25],   # C major + aug
     "calm":        [261.63, 293.66, 349.23, 392.00],   # Csus2
     "dreamy":      [293.66, 349.23, 440.00, 523.25],   # D pentatonic
@@ -29,6 +30,7 @@ PROGRESSIONS = {
 MELODY_PATTERNS = {
     "gentle":      [1.0, 1.125, 1.25, 1.5, 1.25, 1.0],
     "happy":       [1.0, 1.25, 1.5, 2.0, 1.5, 1.25, 1.0, 0.75],
+    "bouncy":      [1.0, 1.25, 1.5, 2.0, 1.5, 1.25, 1.0, 1.5],
     "playful":     [1.0, 1.5, 2.0, 1.5, 1.25, 1.0, 1.5, 2.0],
     "calm":        [1.0, 1.125, 1.25, 1.125, 1.0],
     "dreamy":      [1.0, 1.25, 1.5, 1.875, 1.5, 1.25],
@@ -75,10 +77,11 @@ def generate_background_music(duration_s: float, mood: str = "dreamy", out_path:
 
     # 2. Pentatonic pluck melody
     pattern = MELODY_PATTERNS.get(mood, MELODY_PATTERNS["dreamy"])
-    note_dur_s = 0.55
+    bpm = 112 if mood == "bouncy" else 84
+    note_dur_s = 0.35 if mood == "bouncy" else 0.55
     note_dur = int(sr * note_dur_s)
-    beat_gap = int(sr * 0.05)
-    note_start = int(sr * 0.3)
+    beat_gap = int(sr * (0.02 if mood == "bouncy" else 0.05))
+    note_start = int(sr * 0.2)
 
     loops = int(duration_s / (note_dur_s * len(pattern))) + 2
     for i, ratio in enumerate(pattern * loops):
@@ -95,20 +98,22 @@ def generate_background_music(duration_s: float, mood: str = "dreamy", out_path:
         )
         mono_audio[ns:ns + note_dur] += note
 
-    # 3. Soft gentle heartbeat rhythm (~84 BPM)
-    beat_interval = int(sr * 60 / 84)
+    # 3. Soft gentle heartbeat/bouncy rhythm
+    beat_interval = int(sr * 60 / bpm)
     beat_len = min(1000, n)
+    kick_gain = 0.12 if mood == "bouncy" else 0.08
     for bs in range(0, max(0, n - beat_len), beat_interval):
-        env = np.exp(-np.linspace(0, 8, beat_len)) * 0.08
+        env = np.exp(-np.linspace(0, 8, beat_len)) * kick_gain
         sweep = np.sin(2 * np.pi * np.linspace(80, 38, beat_len) * np.linspace(0, beat_len / sr, beat_len))
         mono_audio[bs:bs + beat_len] += env * sweep
 
-    # 4. Soft shaker on off-beats
-    shaker_interval = beat_interval * 2
+    # 4. Soft shaker / clap on off-beats
+    shaker_interval = beat_interval * (1 if mood == "bouncy" else 2)
     shaker_len = min(300, n)
     rng_state = np.random.default_rng(42)
+    shaker_gain = 0.025 if mood == "bouncy" else 0.015
     for ss in range(beat_interval // 2, max(0, n - shaker_len), shaker_interval):
-        env = np.exp(-np.linspace(0, 25, shaker_len)) * 0.015
+        env = np.exp(-np.linspace(0, 25, shaker_len)) * shaker_gain
         noise = rng_state.uniform(-1, 1, shaker_len).astype(np.float32)
         mono_audio[ss:ss + shaker_len] += env * noise
 

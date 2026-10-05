@@ -37,7 +37,7 @@ def publish(job_id: str):
         'snippet': {
             'title': meta['title'],
             'description': meta['description'],
-            'tags': ['Kids Song', 'Blobby World', 'Educational', 'Cartoon for Kids', 'Toddler Videos'],
+            'tags': meta.get('tags', ['Kids Song', 'Blobby World', 'Educational', 'Cartoon for Kids', 'Toddler Videos', 'Shorts']),
             'categoryId': '27' # Education
         },
         'status': {

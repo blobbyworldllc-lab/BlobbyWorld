@@ -34,11 +34,23 @@ Achieving 1,000,000+ views on YouTube Kids requires optimizing for the two metri
 
 ---
 
-### 3. Search & Suggested Algorithm Engine (`viral_engine.py`)
+### 3. YouTube Shorts 1M+ Views Formula (`shorts_engine.py`)
+
+YouTube Shorts is the fastest growth vector to reach 1,000,000+ views rapidly:
+1. **Vertical 9:16 (1080x1920)**: Fullscreen immersion on mobile devices.
+2. **Rapid Kinetic Pacing**: 6 dynamic scene cuts (2.0–2.5 seconds per cut) alternating punch-in zooms, punch-outs, and pans so toddlers never swipe away.
+3. **Animated Karaoke Captions**: High-contrast yellow typography (`&H003CFFFF`) synchronized to snappy rhyming couplets for both child reading engagement and sound-off autoplay.
+4. **Upbeat Bouncy BGM (112 BPM)**: Mathematical synthetic BGM produced via `music_engine.py` tuned to cheerful pop chord progressions ($C \rightarrow G \rightarrow Am \rightarrow F$).
+5. **Instant Hook (0.5s)**: Immediate music and rhyming chant with zero slow intro cards to maximize the YouTube Shorts "Viewed vs. Swiped Away" metric (>80%).
+
+---
+
+### 4. Search & Suggested Algorithm Engine (`viral_engine.py`)
 
 * **SEO Title Structure**:
-  `[Emotional Hook / Action]! 🌟 [Theme with Mom & Viv] | Blobby World`
+  `[Emotional Hook / Action]! 🌟 [Theme with Mom & Viv] #Shorts | Blobby World`
 * **Metadata Tags**:
-  `#BlobbyWorld #KidsSongs #Cartoon #ToddlerStories #BedtimeStories #3DAnimation #PixarStyle #CocomelonStyle`
+  `#BlobbyWorld #KidsSongs #Cartoon #ToddlerStories #BedtimeStories #3DAnimation #PixarStyle #CocomelonStyle #Shorts`
 * **COPPA & Parent Safety**:
   Content is designed to be 100% wholesome, gentle, and family-approved.
+
