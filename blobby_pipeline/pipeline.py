@@ -423,10 +423,10 @@ def build_video_job(idea: str, mode: str = "shorts"):
 
     if mode == "shorts":
         lyrics = storyboard.get("lyrics", storyboard["voiceover_script"])
-        intro_v = os.path.join(str(SCRIPT_DIR), "assets", "intro_master_vertical.mp4")
+        intro_v = os.path.join(str(SCRIPT_DIR), "assets", "intro_snappy_hook.mp4")
         if not os.path.exists(intro_v):
-            intro_v = os.path.join(str(SCRIPT_DIR), "assets", "intro_master.mp4")
-        print(f"[*] Assembling 1M+ views vertical YouTube Short with trademark intro and animated karaoke captions...")
+            intro_v = os.path.join(str(SCRIPT_DIR), "assets", "intro_master_vertical.mp4")
+        print(f"[*] Assembling 1M+ views vertical YouTube Short with snappy brand hook and animated karaoke captions...")
         shorts_engine.assemble_vertical_short(scene_clips, audio_file, bgm_file, lyrics, final_mp4, intro_path=intro_v)
     else:
         intro_mp4 = os.path.join(str(SCRIPT_DIR), "assets", "intro_master.mp4")

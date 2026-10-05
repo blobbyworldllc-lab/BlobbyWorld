@@ -125,7 +125,8 @@ def assemble_vertical_short(shot_clips: list, voice_path: str, bgm_path: str, ly
 
     body_subbed = str(work_dir / "vertical_body_subbed.mp4")
     safe_srt = Path(srt_file).resolve().as_posix().replace(":", "\\:")
-    sub_style = "FontSize=18,PrimaryColour=&H003CFFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=3,Shadow=0,Alignment=2,MarginV=120"
+    # Clean viral lower-third karaoke text: bright yellow (&H003CFFFF), bold stroke (BorderStyle=1), MarginV=260 (safe from UI)
+    sub_style = "FontSize=20,PrimaryColour=&H003CFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=2,Alignment=2,MarginV=260"
     
     cmd_sub = [
         "ffmpeg", "-y", "-threads", "2",
