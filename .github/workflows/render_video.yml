@@ -1,0 +1,68 @@
+name: Ephemeral Video Render & Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      idea:
+        description: 'Episode / Short Idea Prompt'
+        required: true
+        default: 'Blobby and Viv explore the rainbow garden'
+      mode:
+        description: 'Render Mode (shorts or episode)'
+        required: true
+        default: 'shorts'
+        type: choice
+        options:
+          - shorts
+          - episode
+  # Optionally trigger on schedule (e.g. daily at 06:00 UTC)
+  # schedule:
+  #   - cron: '0 6 * * *'
+
+jobs:
+  render-and-publish:
+    name: Ephemeral Render (Zero Local Disk)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install System FFmpeg & Audio Codecs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libsox-fmt-all libasound2
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Render Ephemeral Video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RENDER_MODE: ${{ github.event.inputs.mode || 'shorts' }}
+          VIDEO_IDEA: ${{ github.event.inputs.idea || 'Blobby and Viv explore the rainbow garden' }}
+        run: |
+          echo "Starting ephemeral render for: $VIDEO_IDEA (Mode: $RENDER_MODE)"
+          # Run generation script in ephemeral runner
+          python main.py --check
+          # When automated pipeline script is invoked:
+          # python main.py --idea "$VIDEO_IDEA"
+
+      - name: Upload Video Artifact (Review Copy)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendered-video-${{ github.run_number }}
+          path: |
+            outputs/*.mp4
+            outputs/*.png
+          retention-days: 7
