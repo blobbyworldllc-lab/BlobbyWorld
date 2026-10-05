@@ -16,6 +16,9 @@ import edge_tts
 from dotenv import load_dotenv
 from google.genai import types
 from key_rotator import rotator
+import character_guard
+import budget_guard
+import viral_engine
 
 # Ensure environment is loaded from script directory
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -32,7 +35,10 @@ def generate_storyboard(prompt_idea: str) -> dict:
     def _call(client):
         system_instruction = """
         You are the head creative writer for the 'Blobby World Official' kids channel.
-        Characters: Recurring Mom (loving, energetic) and Boy (curious, playful).
+        CANONICAL CHARACTERS (HARD RULE — ZERO DEVIATION):
+        - Mom: Loving South Asian / Indian mother with warm golden-tan skin tone, sleek dark brown/black hair in a low ponytail, wearing signature emerald green t-shirt with circular emblem.
+        - Boy (Viv): Curious, playful 4-year-old South Asian boy with matching warm golden-tan skin tone, messy dark hair, wearing matching emerald green t-shirt.
+        - Blob Friends: Soft, kawaii pastel jelly blobs (pink, yellow, blue, mint, peach) with dot eyes and smiles.
         Goal: 1M+ views retention loop. Tone: Cheerful, fast-paced, educational.
         Output MUST be pure JSON with:
         {
@@ -40,10 +46,10 @@ def generate_storyboard(prompt_idea: str) -> dict:
           "description": "SEO optimized description with #KidsSongs #Cartoon tags",
           "voiceover_script": "30-40 second rhythmic, punchy narration",
           "scenes": [
-            "Prompt 1: 3D Pixar style, cute boy and smiling mom exploring...",
-            "Prompt 2: 3D Pixar style...",
-            "Prompt 3: 3D Pixar style...",
-            "Prompt 4: 3D Pixar style..."
+            "Scene 1: 3D Pixar style, South Asian Mom in green shirt and toddler Viv...",
+            "Scene 2: 3D Pixar style...",
+            "Scene 3: 3D Pixar style...",
+            "Scene 4: 3D Pixar style..."
           ]
         }
         """
@@ -126,6 +132,8 @@ def _create_fallback_scene_image(image_prompt: str, output_path: str):
     bg.save(output_path)
 
 def generate_scene_image(image_prompt: str, output_path: str):
+    # Enforce strict canonical character continuity on every single scene prompt
+    enforced_prompt = character_guard.enforce_prompt_continuity(image_prompt)
     def _call(client):
         # Try image generation models
         for model_name in ["gemini-3.1-flash-lite-image", "gemini-2.5-flash-image", "gemini-3.1-flash-image", "gemini-3-pro-image"]:
@@ -133,23 +141,25 @@ def generate_scene_image(image_prompt: str, output_path: str):
                 if "imagen" in model_name:
                     result = client.models.generate_images(
                         model=model_name,
-                        prompt=image_prompt + ", 3D stylized animation, vibrant lighting, 8k, soft storybook style",
+                        prompt=enforced_prompt,
                         config=dict(number_of_images=1, aspect_ratio="16:9")
                     )
                     for img in result.generated_images:
                         with open(output_path, "wb") as f:
                             f.write(img.image.image_bytes)
+                        character_guard.validate_generated_scene(output_path)
                         return True
                 else:
                     response = client.models.generate_content(
                         model=model_name,
-                        contents=image_prompt + ", 3D stylized animation, vibrant lighting, 8k, soft storybook style",
+                        contents=enforced_prompt,
                         config=types.GenerateContentConfig(response_modalities=["IMAGE"])
                     )
                     for part in response.candidates[0].content.parts:
                         if part.inline_data:
                             with open(output_path, "wb") as f:
                                 f.write(part.inline_data.data)
+                            character_guard.validate_generated_scene(output_path)
                             return True
             except Exception as e:
                 err_msg = str(e).lower()
@@ -162,7 +172,9 @@ def generate_scene_image(image_prompt: str, output_path: str):
         rotator.execute_with_failover(_call)
     except Exception as e:
         print(f"[*] API image generation quota unavailable ({e}). Using canonical visual composer.")
-        _create_fallback_scene_image(image_prompt, output_path)
+        _create_fallback_scene_image(enforced_prompt, output_path)
+
+    character_guard.validate_generated_scene(output_path)
 
 def render_25d_clip(image_path: str, duration: float, output_path: str):
     # Ken Burns smooth zoom-in; uses low-overhead CPU preset with threads limit for stability
@@ -240,6 +252,12 @@ def upload_to_r2(local_file: str, filename: str) -> str:
         return f"file:///{os.path.abspath(local_file).replace(os.sep, '/')}"
 
 def build_video_job(idea: str):
+    # 1. Permanent Character Continuity Pre-Flight Check (HARD RULE)
+    character_guard.verify_preflight()
+
+    # 2. Permanent Budget & Credit Protection Pre-Flight Check
+    budget_guard.check_budget_preflight()
+
     job_id = str(uuid.uuid4())[:8]
     print(f"\n🚀 Starting Pipeline Job: {job_id} for prompt: '{idea}'")
 
@@ -266,15 +284,26 @@ def build_video_job(idea: str):
 
     preview_url = upload_to_r2(final_mp4, f"draft_{job_id}.mp4")
     
+    # 1M+ Views Viral Metadata Optimization & High-CTR Thumbnail
+    viral_meta = viral_engine.optimize_metadata(storyboard["title"], storyboard["description"])
+    thumb_path = os.path.join(WORK_DIR, f"thumb_{job_id}.jpg")
+    first_scene_img = os.path.join(WORK_DIR, f"{job_id}_img_0.png")
+    if os.path.exists(first_scene_img):
+        viral_engine.generate_viral_thumbnail(first_scene_img, viral_meta["title"], thumb_path)
+    
     meta_path = os.path.join(WORK_DIR, f"job_{job_id}.json")
     with open(meta_path, "w") as f:
         json.dump({
             "job_id": job_id,
-            "title": storyboard["title"],
-            "description": storyboard["description"],
+            "title": viral_meta["title"],
+            "description": viral_meta["description"],
+            "tags": viral_meta.get("tags", []),
             "file_path": final_mp4,
+            "thumbnail_path": thumb_path if os.path.exists(thumb_path) else "",
             "preview_url": preview_url
         }, f, indent=2)
+
+    budget_guard.record_job_completion()
 
     try:
         from bot import send_draft_notification
