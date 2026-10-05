@@ -19,6 +19,8 @@ from key_rotator import rotator
 import character_guard
 import budget_guard
 import viral_engine
+import copyright_guard
+import music_engine
 
 # Ensure environment is loaded from script directory
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -33,15 +35,18 @@ os.makedirs(WORK_DIR, exist_ok=True)
 
 def generate_storyboard(prompt_idea: str) -> dict:
     def _call(client):
-        system_instruction = """
+        system_instruction = f"""
         You are the head creative writer for the 'Blobby World Official' kids channel.
         CANONICAL CHARACTERS (HARD RULE — ZERO DEVIATION):
         - Mom: Loving South Asian / Indian mother with warm golden-tan skin tone, sleek dark brown/black hair in a low ponytail, wearing signature emerald green t-shirt with circular emblem.
         - Boy (Viv): Curious, playful 4-year-old South Asian boy with matching warm golden-tan skin tone, messy dark hair, wearing matching emerald green t-shirt.
         - Blob Friends: Soft, kawaii pastel jelly blobs (pink, yellow, blue, mint, peach) with dot eyes and smiles.
+
+        {copyright_guard.COPYRIGHT_FREE_SYSTEM_DIRECTIVE}
+
         Goal: 1M+ views retention loop. Tone: Cheerful, fast-paced, educational.
         Output MUST be pure JSON with:
-        {
+        {{
           "title": "Engaging YouTube Title",
           "description": "SEO optimized description with #KidsSongs #Cartoon tags",
           "voiceover_script": "30-40 second rhythmic, punchy narration",
@@ -51,7 +56,7 @@ def generate_storyboard(prompt_idea: str) -> dict:
             "Scene 3: 3D Pixar style...",
             "Scene 4: 3D Pixar style..."
           ]
-        }
+        }}
         """
         models = [
             "gemini-3.5-flash-lite",
@@ -186,7 +191,7 @@ def render_25d_clip(image_path: str, duration: float, output_path: str):
     ]
     subprocess.run(cmd, check=True)
 
-def assemble_final_video(scene_clips: list, audio_path: str, intro_path: str, output_mp4: str):
+def assemble_final_video(scene_clips: list, audio_path: str, bgm_path: str, intro_path: str, output_mp4: str):
     # 1. Concat dynamic scenes
     concat_txt = os.path.join(WORK_DIR, "scenes.txt")
     with open(concat_txt, "w") as f:
@@ -197,15 +202,26 @@ def assemble_final_video(scene_clips: list, audio_path: str, intro_path: str, ou
     temp_body = os.path.join(WORK_DIR, "temp_body.mp4")
     subprocess.run(["ffmpeg", "-y", "-threads", "2", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c", "copy", temp_body], check=True)
 
-    # 2. Add Audio track (normalize to 44.1kHz stereo AAC for clean muxing)
+    # 2. Add Audio track: Mix Voice narration + 100% Original Synthetic BGM
     body_with_audio = os.path.join(WORK_DIR, "body_audio.mp4")
-    subprocess.run([
-        "ffmpeg", "-y", "-threads", "2",
-        "-i", temp_body, "-i", audio_path,
-        "-c:v", "copy",
-        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
-        "-shortest", body_with_audio
-    ], check=True)
+    if bgm_path and os.path.exists(bgm_path):
+        subprocess.run([
+            "ffmpeg", "-y", "-threads", "2",
+            "-i", temp_body, "-i", audio_path, "-i", bgm_path,
+            "-filter_complex",
+            "[1:a]volume=1.0[v_voice];[2:a]volume=0.18[v_bgm];[v_voice][v_bgm]amix=inputs=2:duration=first:dropout_transition=2,aformat=sample_rates=44100:channel_layouts=stereo[aout]",
+            "-map", "0:v", "-map", "[aout]",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+            "-shortest", body_with_audio
+        ], check=True)
+    else:
+        subprocess.run([
+            "ffmpeg", "-y", "-threads", "2",
+            "-i", temp_body, "-i", audio_path,
+            "-c:v", "copy",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+            "-shortest", body_with_audio
+        ], check=True)
 
     # 3. Prepend Trademark Intro with filter_complex to ensure synchronized timestamps and identical sample rates
     if os.path.exists(intro_path):
@@ -262,12 +278,22 @@ def build_video_job(idea: str):
     print(f"\n🚀 Starting Pipeline Job: {job_id} for prompt: '{idea}'")
 
     storyboard = generate_storyboard(idea)
+
+    # 3. Permanent Zero-Copyright & Content ID Pre-Flight Check
+    copyright_guard.enforce_copyright_preflight(storyboard)
+
     audio_file = os.path.join(WORK_DIR, f"{job_id}_voice.mp3")
     print(f"[*] Generating Edge-TTS narration audio...")
     asyncio.run(generate_audio(storyboard["voiceover_script"], audio_file))
 
-    scene_clips = []
+    # 4. Generate 100% Original Synthetic Background Music (Zero Copyright)
     duration_per_scene = 7.0  # seconds
+    total_body_duration = len(storyboard["scenes"]) * duration_per_scene
+    bgm_file = os.path.join(WORK_DIR, f"{job_id}_bgm.wav")
+    print(f"[*] Synthesizing 100% original copyright-free BGM...")
+    music_engine.generate_background_music(duration_s=total_body_duration, mood="dreamy", out_path=bgm_file)
+
+    scene_clips = []
     for idx, prompt in enumerate(storyboard["scenes"]):
         img_path = os.path.join(WORK_DIR, f"{job_id}_img_{idx}.png")
         clip_path = os.path.join(WORK_DIR, f"{job_id}_clip_{idx}.mp4")
@@ -279,8 +305,8 @@ def build_video_job(idea: str):
 
     final_mp4 = os.path.join(WORK_DIR, f"final_{job_id}.mp4")
     intro_mp4 = os.path.join(str(SCRIPT_DIR), "assets", "intro_master.mp4")
-    print(f"[*] Assembling final video with trademark intro...")
-    assemble_final_video(scene_clips, audio_file, intro_mp4, final_mp4)
+    print(f"[*] Assembling final video with trademark intro and original BGM soundtrack...")
+    assemble_final_video(scene_clips, audio_file, bgm_file, intro_mp4, final_mp4)
 
     preview_url = upload_to_r2(final_mp4, f"draft_{job_id}.mp4")
     
