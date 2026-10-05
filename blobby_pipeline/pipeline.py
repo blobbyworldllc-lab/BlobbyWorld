@@ -115,16 +115,20 @@ def _create_fallback_scene_image(image_prompt: str, output_path: str):
             print(f"[!] Error loading character image: {e}")
 
     # Add scene text banner
-    draw.rectangle([(0, h - 140), (w, h)], fill=(74, 144, 226, 200))
-    prompt_snippet = image_prompt[:100] + ("..." if len(image_prompt) > 100 else "")
-    draw.text((40, h - 90), f"Blobby World — {prompt_snippet}", fill=(255, 255, 255))
+    draw.rectangle([(0, h - 140), (w, h)], fill=(74, 144, 226, 220))
+    prompt_snippet = image_prompt[:110] + ("..." if len(image_prompt) > 110 else "")
+    try:
+        font = ImageFont.truetype("arial.ttf", 34)
+    except Exception:
+        font = ImageFont.load_default()
+    draw.text((40, h - 90), f"Blobby World — {prompt_snippet}", fill=(255, 255, 255), font=font)
 
     bg.save(output_path)
 
 def generate_scene_image(image_prompt: str, output_path: str):
     def _call(client):
         # Try image generation models
-        for model_name in ["imagen-3.0-generate-002", "gemini-2.5-flash-image", "gemini-3.1-flash-image"]:
+        for model_name in ["gemini-3.1-flash-lite-image", "gemini-2.5-flash-image", "gemini-3.1-flash-image", "gemini-3-pro-image"]:
             try:
                 if "imagen" in model_name:
                     result = client.models.generate_images(
@@ -181,26 +185,32 @@ def assemble_final_video(scene_clips: list, audio_path: str, intro_path: str, ou
     temp_body = os.path.join(WORK_DIR, "temp_body.mp4")
     subprocess.run(["ffmpeg", "-y", "-threads", "2", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c", "copy", temp_body], check=True)
 
-    # 2. Add Audio track
+    # 2. Add Audio track (normalize to 44.1kHz stereo AAC for clean muxing)
     body_with_audio = os.path.join(WORK_DIR, "body_audio.mp4")
-    subprocess.run(["ffmpeg", "-y", "-threads", "2", "-i", temp_body, "-i", audio_path, "-c:v", "copy", "-c:a", "aac", "-shortest", body_with_audio], check=True)
+    subprocess.run([
+        "ffmpeg", "-y", "-threads", "2",
+        "-i", temp_body, "-i", audio_path,
+        "-c:v", "copy",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+        "-shortest", body_with_audio
+    ], check=True)
 
-    # 3. Prepend Trademark Intro
+    # 3. Prepend Trademark Intro with filter_complex to ensure synchronized timestamps and identical sample rates
     if os.path.exists(intro_path):
-        final_join_txt = os.path.join(WORK_DIR, "join.txt")
-        with open(final_join_txt, "w") as f:
-            f.write(f"file '{os.path.abspath(intro_path).replace('\\', '/')}'\n")
-            f.write(f"file '{os.path.abspath(body_with_audio).replace('\\', '/')}'\n")
-
-        try:
-            subprocess.run(["ffmpeg", "-y", "-threads", "2", "-f", "concat", "-safe", "0", "-i", final_join_txt, "-c", "copy", output_mp4], check=True)
-        except subprocess.CalledProcessError:
-            print("[*] Stream mismatch in copy concat; falling back to re-encode join...")
-            subprocess.run([
-                "ffmpeg", "-y", "-threads", "2", "-i", intro_path, "-i", body_with_audio,
-                "-filter_complex", "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]",
-                "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac", output_mp4
-            ], check=True)
+        subprocess.run([
+            "ffmpeg", "-y", "-threads", "2",
+            "-i", intro_path, "-i", body_with_audio,
+            "-filter_complex",
+            "[0:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=25[v0];"
+            "[1:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=25[v1];"
+            "[0:a]aformat=sample_rates=44100:channel_layouts=stereo[a0];"
+            "[1:a]aformat=sample_rates=44100:channel_layouts=stereo[a1];"
+            "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
+            "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k",
+            output_mp4
+        ], check=True)
     else:
         import shutil
         shutil.copyfile(body_with_audio, output_mp4)
