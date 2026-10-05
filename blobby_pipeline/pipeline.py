@@ -23,6 +23,7 @@ import character_guard
 import budget_guard
 import viral_engine
 import copyright_guard
+import quality_gate as quality_gate_module
 import music_engine
 import shorts_engine
 import argparse
@@ -354,6 +355,12 @@ def build_video_job(idea: str, mode: str = "shorts"):
     # 3. Permanent Zero-Copyright & Content ID Pre-Flight Check
     copyright_guard.enforce_copyright_preflight(storyboard)
 
+    # 3b. Tier-1 Quality Gate: child-safety / third-party-IP screen on every scene prompt (fail before spending credits)
+    for n, scene_prompt in enumerate(storyboard["scenes"], 1):
+        gate_ok, gate_msg, _ = quality_gate_module.quality_gate.pre_flight_prompt_check(scene_prompt)
+        if not gate_ok:
+            raise RuntimeError(f"Quality Gate rejected scene {n}: {gate_msg}")
+
     audio_file = os.path.join(WORK_DIR, f"{job_id}_voice.mp3")
     print(f"[*] Generating Edge-TTS narration audio...")
     asyncio.run(generate_audio(storyboard["voiceover_script"], audio_file))
@@ -417,15 +424,21 @@ def build_video_job(idea: str, mode: str = "shorts"):
             else:
                 print(f"[*] Rendering 2.5D Ken Burns zoom for scene {idx + 1}...")
                 render_25d_clip(visual_source, duration_per_scene, clip_path)
+        # Tier-2 Quality Gate (advisory): flag blank/off-palette scene sources without aborting the render
+        gate_ok, gate_msg = quality_gate_module.quality_gate.post_flight_visual_check(visual_source)
+        if not gate_ok:
+            print(f"[!] Quality Gate warning (scene {idx + 1}): {gate_msg}")
         scene_clips.append(clip_path)
 
     final_mp4 = os.path.join(WORK_DIR, f"final_{job_id}.mp4")
 
     if mode == "shorts":
         lyrics = storyboard.get("lyrics", storyboard["voiceover_script"])
-        intro_v = os.path.join(str(SCRIPT_DIR), "assets", "intro_snappy_hook.mp4")
-        if not os.path.exists(intro_v):
-            intro_v = os.path.join(str(SCRIPT_DIR), "assets", "intro_master_vertical.mp4")
+        assets_dir = os.path.join(str(SCRIPT_DIR), "assets")
+        intro_v = os.path.join(assets_dir, "intro_snappy_hook.mp4")
+        master_v = os.path.join(assets_dir, "intro_master_vertical.mp4")
+        if not shorts_engine.ensure_snappy_hook(intro_v, master_v):
+            intro_v = master_v if os.path.exists(master_v) else os.path.join(assets_dir, "intro_master.mp4")
         print(f"[*] Assembling 1M+ views vertical YouTube Short with snappy brand hook and animated karaoke captions...")
         shorts_engine.assemble_vertical_short(scene_clips, audio_file, bgm_file, lyrics, final_mp4, intro_path=intro_v)
     else:

@@ -14,6 +14,8 @@ credentials.json
 # Large media files and build outputs
 *.mp4
 !blobby_pipeline/assets/intro_master.mp4
+!blobby_pipeline/assets/intro_master_vertical.mp4
+!blobby_pipeline/assets/intro_snappy_hook.mp4
 *.wav
 *.mp3
 output/
@@ -22,3 +24,6 @@ pipeline/downloads/
 pipeline/episodes/
 workspace/
 blobby_pipeline/workspace/
+
+# Dedicated Playwright browser profile (holds Google session cookies)
+.browser_profile/

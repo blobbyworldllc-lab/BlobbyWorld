@@ -5,6 +5,7 @@ kinetic punch zooms, glowing particle overlays, and animated karaoke captions.
 """
 
 import os
+import re
 import sys
 import subprocess
 from pathlib import Path
@@ -83,6 +84,33 @@ def generate_karaoke_subtitles(lyrics: str, duration_per_chunk: float, output_sr
         f.write("\n".join(lines))
     return output_srt
 
+def srt_to_vertical_ass(srt_path: str, ass_path: str, width: int = 1080, height: int = 1920) -> str:
+    """Converts an SRT to ASS and pins PlayRes to the real frame size so style pixels are true pixels."""
+    subprocess.run(["ffmpeg", "-y", "-i", srt_path, ass_path], check=True, capture_output=True)
+    text = Path(ass_path).read_text(encoding="utf-8")
+    text = re.sub(r"(?m)^PlayResX:.*$", f"PlayResX: {width}", text)
+    text = re.sub(r"(?m)^PlayResY:.*$", f"PlayResY: {height}", text)
+    Path(ass_path).write_text(text, encoding="utf-8")
+    return ass_path
+
+def ensure_snappy_hook(hook_path: str, master_path: str, duration: float = 1.2) -> bool:
+    """
+    Builds the short brand hook from the full vertical intro if it is missing.
+    Re-encodes (no stream copy) so the cut lands on exactly `duration` seconds with clean start frames.
+    Returns True when hook_path exists afterwards.
+    """
+    if os.path.exists(hook_path):
+        return True
+    if not os.path.exists(master_path):
+        return False
+    subprocess.run([
+        "ffmpeg", "-y", "-i", master_path, "-t", f"{duration}",
+        "-c:v", "libx264", "-preset", "fast", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+        hook_path
+    ], check=True, capture_output=True)
+    return os.path.exists(hook_path)
+
 def assemble_vertical_short(shot_clips: list, voice_path: str, bgm_path: str, lyrics: str, output_mp4: str, intro_path: str = None):
     """
     Concatenates vertical shots, mixes bouncy kids BGM + narration,
@@ -124,14 +152,18 @@ def assemble_vertical_short(shot_clips: list, voice_path: str, bgm_path: str, ly
     generate_karaoke_subtitles(lyrics, total_duration, srt_file)
 
     body_subbed = str(work_dir / "vertical_body_subbed.mp4")
-    safe_srt = Path(srt_file).resolve().as_posix().replace(":", "\\:")
-    # Clean viral lower-third karaoke text: bright yellow (&H003CFFFF), bold stroke (BorderStyle=1), MarginV=260 (safe from UI)
-    sub_style = "FontSize=20,PrimaryColour=&H003CFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=2,Alignment=2,MarginV=260"
-    
+    # SRT is converted to ASS with an explicit 1080x1920 script resolution. Left as SRT, libass
+    # lays styles out on a 384x288 canvas, so MarginV/FontSize would be scaled wildly off.
+    ass_file = srt_to_vertical_ass(srt_file, str(work_dir / "shorts_subtitles.ass"))
+    safe_ass = Path(ass_file).resolve().as_posix().replace(":", "\\:")
+    # Lower-third karaoke text: bright yellow (&H003CFFFF), black stroke (BorderStyle=1),
+    # MarginV=420px keeps it clear of the Shorts UI (bottom ~20%) and off the characters' faces.
+    sub_style = "FontSize=64,Bold=1,PrimaryColour=&H003CFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=5,Shadow=3,Alignment=2,MarginV=420"
+
     cmd_sub = [
         "ffmpeg", "-y", "-threads", "2",
         "-i", body_audio,
-        "-vf", f"subtitles='{safe_srt}':force_style='{sub_style}'",
+        "-vf", f"subtitles='{safe_ass}':force_style='{sub_style}'",
         "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
         "-c:a", "copy",
         body_subbed
