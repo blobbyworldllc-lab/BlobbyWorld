@@ -15,27 +15,39 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-def render_vertical_shot(image_path: str, duration: float, shot_idx: int, output_path: str):
+def render_vertical_shot(visual_path: str, duration: float, shot_idx: int, output_path: str):
     """
-    Renders an image into 1080x1920 (9:16) with dynamic kinetic punch zoom & subtle motion.
-    Alternates zoom-in, zoom-out, and pan for high retention.
+    Renders visual asset into 1080x1920 (9:16 vertical).
+    If visual_path is a video (.mp4), extracts real 3D animated character motion cropped to 9:16.
+    If visual_path is an image (.png/.jpg), applies dynamic kinetic punch zoom and motion.
     """
     total_frames = int(duration * 25)
+    visual_str = str(visual_path).lower()
 
-    # Dynamic zoom expressions alternating by shot
+    if visual_str.endswith(".mp4"):
+        # Real 3D Animated Video: Center-crop to 9:16, 25fps, ultrafast encoding
+        cmd = [
+            "ffmpeg", "-y", "-threads", "2",
+            "-i", visual_path,
+            "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=25",
+            "-t", str(duration),
+            "-an",
+            "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+            output_path
+        ]
+        subprocess.run(cmd, check=True)
+        return
+
+    # Dynamic zoom expressions alternating by shot for static images
     if shot_idx % 3 == 0:
-        # Punchy zoom in
         zoom_expr = f"min(zoom+0.0025,1.25)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)"
     elif shot_idx % 3 == 1:
-        # Dynamic zoom out
         zoom_expr = f"max(1.22-0.0022*on,1.0)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)"
     else:
-        # Subtle horizontal pan
         zoom_expr = f"1.15':x='(iw-iw/zoom)*((1+sin(on/20))/2)':y='ih/2-(ih/zoom/2)"
 
-    # Scale to fill 1080x1920 vertically (crop horizontally to focus on center characters)
     cmd = [
-        "ffmpeg", "-y", "-threads", "2", "-loop", "1", "-i", image_path,
+        "ffmpeg", "-y", "-threads", "2", "-loop", "1", "-i", visual_path,
         "-vf",
         f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
         f"zoompan=z='{zoom_expr}':d={total_frames}:s=1080x1920:fps=25",
@@ -71,10 +83,10 @@ def generate_karaoke_subtitles(lyrics: str, duration_per_chunk: float, output_sr
         f.write("\n".join(lines))
     return output_srt
 
-def assemble_vertical_short(shot_clips: list, voice_path: str, bgm_path: str, lyrics: str, output_mp4: str):
+def assemble_vertical_short(shot_clips: list, voice_path: str, bgm_path: str, lyrics: str, output_mp4: str, intro_path: str = None):
     """
     Concatenates vertical shots, mixes bouncy kids BGM + narration,
-    and applies animated bold karaoke typography with high contrast.
+    applies animated bold karaoke typography, and prepends the trademark intro.
     """
     work_dir = Path(output_mp4).parent
     concat_txt = work_dir / "vertical_shots.txt"
@@ -107,12 +119,11 @@ def assemble_vertical_short(shot_clips: list, voice_path: str, bgm_path: str, ly
         ], check=True)
 
     # Burn Bold Yellow Captions (TikTok/Shorts style)
-    # Using drawtext filter for guaranteed cross-platform stability
     srt_file = str(work_dir / "shorts_subtitles.srt")
     total_duration = len(shot_clips) * 2.5
     generate_karaoke_subtitles(lyrics, total_duration, srt_file)
 
-    # Subtitles burn-in via subtitles filter
+    body_subbed = str(work_dir / "vertical_body_subbed.mp4")
     safe_srt = Path(srt_file).resolve().as_posix().replace(":", "\\:")
     sub_style = "FontSize=18,PrimaryColour=&H003CFFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=3,Shadow=0,Alignment=2,MarginV=120"
     
@@ -122,15 +133,36 @@ def assemble_vertical_short(shot_clips: list, voice_path: str, bgm_path: str, ly
         "-vf", f"subtitles='{safe_srt}':force_style='{sub_style}'",
         "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
         "-c:a", "copy",
-        output_mp4
+        body_subbed
     ]
     try:
         subprocess.run(cmd_sub, check=True)
     except Exception:
         # Fallback if subtitles filter has fontconfig issue
-        print("[*] Subtitles filter notice: copying directly without burned captions.")
+        print("[*] Subtitles filter notice: continuing without burned captions.")
         import shutil
-        shutil.copyfile(body_audio, output_mp4)
+        shutil.copyfile(body_audio, body_subbed)
+
+    # Prepend Trademark Intro if available
+    if intro_path and os.path.exists(intro_path):
+        print(f"[*] Prepending trademark 3D intro to vertical short: {intro_path}")
+        subprocess.run([
+            "ffmpeg", "-y", "-threads", "2",
+            "-i", intro_path, "-i", body_subbed,
+            "-filter_complex",
+            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=25[v0];"
+            "[1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=25[v1];"
+            "[0:a]aformat=sample_rates=44100:channel_layouts=stereo[a0];"
+            "[1:a]aformat=sample_rates=44100:channel_layouts=stereo[a1];"
+            "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
+            "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k",
+            output_mp4
+        ], check=True)
+    else:
+        import shutil
+        shutil.copyfile(body_subbed, output_mp4)
 
     print(f"🎬 1M+ Views Vertical YouTube Short Assembled -> {output_mp4} ({os.path.getsize(output_mp4)} bytes)")
     return output_mp4

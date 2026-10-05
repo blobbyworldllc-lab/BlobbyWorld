@@ -181,16 +181,6 @@ def _create_fallback_scene_image(image_prompt: str, output_path: str, is_vertica
         except Exception as e:
             print(f"[!] Error loading character image: {e}")
 
-    # Add scene text banner
-    banner_h = 180 if is_vertical else 140
-    draw.rectangle([(0, h - banner_h), (w, h)], fill=(74, 144, 226, 220))
-    prompt_snippet = image_prompt[:95] + ("..." if len(image_prompt) > 95 else "")
-    try:
-        font = ImageFont.truetype("arial.ttf", 36 if is_vertical else 34)
-    except Exception:
-        font = ImageFont.load_default()
-    draw.text((30, h - banner_h + 40), f"Blobby World — {prompt_snippet}", fill=(255, 255, 255), font=font)
-
     bg.save(output_path)
 
 IMAGE_MODELS_EXHAUSTED = False
@@ -383,26 +373,61 @@ def build_video_job(idea: str, mode: str = "shorts"):
 
     scene_clips = []
     is_vertical = (mode == "shorts")
+
+    # High-quality 3D CGI video pool for full animated character motion
+    asset_video_dir = Path(SCRIPT_DIR).parent / "output" / "Episode 2"
+    cgi_video_candidates = [
+        asset_video_dir / "c01_trim2.mp4",
+        asset_video_dir / "c02t.mp4",
+        asset_video_dir / "c03t.mp4",
+        asset_video_dir / "c04t.mp4",
+        asset_video_dir / "c05_trim4.mp4",
+        asset_video_dir / "c06t_normal.mp4",
+    ]
+    cgi_videos = [str(v) for v in cgi_video_candidates if v.exists()]
+
     for idx, prompt in enumerate(storyboard["scenes"]):
         img_path = os.path.join(WORK_DIR, f"{job_id}_img_{idx}.png")
         clip_path = os.path.join(WORK_DIR, f"{job_id}_clip_{idx}.mp4")
         print(f"[*] Generating scene {idx + 1}/{len(storyboard['scenes'])} (Vertical: {is_vertical})...")
         generate_scene_image(prompt, img_path, is_vertical=is_vertical)
-        
+
+        # If API image generation is exhausted, switch visual source to genuine 3D animated CGI video
+        visual_source = img_path
+        if IMAGE_MODELS_EXHAUSTED and cgi_videos:
+            visual_source = cgi_videos[idx % len(cgi_videos)]
+            print(f"[*] Utilizing genuine 3D CGI animated footage ({os.path.basename(visual_source)}) for scene {idx + 1}")
+
         if mode == "shorts":
             print(f"[*] Rendering kinetic vertical short shot {idx + 1}...")
-            shorts_engine.render_vertical_shot(img_path, duration_per_scene, idx, clip_path)
+            shorts_engine.render_vertical_shot(visual_source, duration_per_scene, idx, clip_path)
         else:
-            print(f"[*] Rendering 2.5D Ken Burns zoom for scene {idx + 1}...")
-            render_25d_clip(img_path, duration_per_scene, clip_path)
+            if visual_source.endswith(".mp4"):
+                # Cut clip from 3D CGI video
+                cmd = [
+                    "ffmpeg", "-y", "-threads", "2",
+                    "-i", visual_source,
+                    "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=25",
+                    "-t", str(duration_per_scene),
+                    "-an",
+                    "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+                    clip_path
+                ]
+                subprocess.run(cmd, check=True)
+            else:
+                print(f"[*] Rendering 2.5D Ken Burns zoom for scene {idx + 1}...")
+                render_25d_clip(visual_source, duration_per_scene, clip_path)
         scene_clips.append(clip_path)
 
     final_mp4 = os.path.join(WORK_DIR, f"final_{job_id}.mp4")
 
     if mode == "shorts":
         lyrics = storyboard.get("lyrics", storyboard["voiceover_script"])
-        print(f"[*] Assembling 1M+ views vertical YouTube Short with animated karaoke captions...")
-        shorts_engine.assemble_vertical_short(scene_clips, audio_file, bgm_file, lyrics, final_mp4)
+        intro_v = os.path.join(str(SCRIPT_DIR), "assets", "intro_master_vertical.mp4")
+        if not os.path.exists(intro_v):
+            intro_v = os.path.join(str(SCRIPT_DIR), "assets", "intro_master.mp4")
+        print(f"[*] Assembling 1M+ views vertical YouTube Short with trademark intro and animated karaoke captions...")
+        shorts_engine.assemble_vertical_short(scene_clips, audio_file, bgm_file, lyrics, final_mp4, intro_path=intro_v)
     else:
         intro_mp4 = os.path.join(str(SCRIPT_DIR), "assets", "intro_master.mp4")
         print(f"[*] Assembling final episode with trademark intro and original BGM soundtrack...")
