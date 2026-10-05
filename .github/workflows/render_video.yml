@@ -6,7 +6,7 @@ on:
       idea:
         description: 'Episode / Short Idea Prompt'
         required: true
-        default: 'Blobby and Viv explore the rainbow garden'
+        default: 'Zoombot zooms round the room cleaning with Mom and Viv'
       mode:
         description: 'Render Mode (shorts or episode)'
         required: true
@@ -15,9 +15,10 @@ on:
         options:
           - shorts
           - episode
-  # Optionally trigger on schedule (e.g. daily at 06:00 UTC)
-  # schedule:
-  #   - cron: '0 6 * * *'
+      audio_path:
+        description: 'Optional path to original song track'
+        required: false
+        default: 'output/Episode 3/zoom_around_the_room.mp4'
 
 jobs:
   render-and-publish:
@@ -44,18 +45,19 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install google-genai edge-tts pydantic
 
-      - name: Render Ephemeral Video
+      - name: Render Video via Automated Pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           RENDER_MODE: ${{ github.event.inputs.mode || 'shorts' }}
-          VIDEO_IDEA: ${{ github.event.inputs.idea || 'Blobby and Viv explore the rainbow garden' }}
+          VIDEO_IDEA: ${{ github.event.inputs.idea || 'Zoombot zooms round the room cleaning with Mom and Viv' }}
+          AUDIO_TRACK: ${{ github.event.inputs.audio_path || 'output/Episode 3/zoom_around_the_room.mp4' }}
         run: |
           echo "Starting ephemeral render for: $VIDEO_IDEA (Mode: $RENDER_MODE)"
-          # Run generation script in ephemeral runner
-          python main.py --check
-          # When automated pipeline script is invoked:
-          # python main.py --idea "$VIDEO_IDEA"
+          python blobby_pipeline/pipeline.py --mode "$RENDER_MODE" "$VIDEO_IDEA"
 
       - name: Upload Video Artifact (Review Copy)
         uses: actions/upload-artifact@v4
@@ -63,6 +65,7 @@ jobs:
         with:
           name: rendered-video-${{ github.run_number }}
           path: |
-            outputs/*.mp4
-            outputs/*.png
+            blobby_pipeline/workspace/final_*.mp4
+            blobby_pipeline/workspace/thumb_*.jpg
+            blobby_pipeline/workspace/job_*.json
           retention-days: 7
