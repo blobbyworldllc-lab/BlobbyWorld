@@ -18,6 +18,10 @@ except ImportError:
 import edge_tts
 from dotenv import load_dotenv
 from google.genai import types
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
 from key_rotator import rotator
 import character_guard
 import budget_guard
