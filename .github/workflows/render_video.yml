@@ -39,7 +39,7 @@ jobs:
       - name: Install System FFmpeg & Audio Codecs
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg libsox-fmt-all libasound2
+          sudo apt-get install -y ffmpeg libsox-fmt-all libasound2t64
 
       - name: Install Python Dependencies
         run: |
