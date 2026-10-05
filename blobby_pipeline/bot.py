@@ -42,7 +42,9 @@ async def send_draft_notification(job_id: str):
     ])
 
     from telegram import Bot
-    bot = Bot(token=BOT_TOKEN)
+    from telegram.request import HTTPXRequest
+    req = HTTPXRequest(read_timeout=180, write_timeout=180, connect_timeout=30)
+    bot = Bot(token=BOT_TOKEN, request=req)
 
     video_path = Path(meta.get("file_path", ""))
     thumb_path = Path(meta.get("thumbnail_path", ""))
@@ -64,6 +66,8 @@ async def send_draft_notification(job_id: str):
                         ),
                         parse_mode="HTML",
                         supports_streaming=True,
+                        read_timeout=180,
+                        write_timeout=180,
                         reply_markup=InlineKeyboardMarkup(keyboard)
                     )
                 finally:
