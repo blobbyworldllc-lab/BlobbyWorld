@@ -13,6 +13,20 @@ Every successful children's entertainment hit (CoComelon, Super Simple Songs, Ba
 
 ---
 
+## 1.1 Multi-Agent Screenplay Collaboration & Toddler Comedy Gate (HARD RULE)
+To prevent boring repetitions, generic dancing walls, and lyrical mismatches, all scripts and prompts MUST pass through peer agent collaboration (`animation_showrunner`):
+1. **1:1 Audio-Lyric Action Synchronization**:
+   - If the lyrics sing an action (*"Steer the wheel left! Steer the wheel right!"*, *"STOP AND FREEZE!"*, *"Spray the hose"*), the animation prompt MUST command that exact physical action at that exact timestamp. Never permit passive generic dancing over action lyrics.
+2. **Mandatory 5-7s Dopamine Gags (Zero Boring Walls)**:
+   - Every 15-20s sequence must contain a slapstick visual surprise or comedy gag (e.g., bouncy gelatin bubble helmets, dizzy drone loops, wobbly one-foot freezes, trampoline blob hops).
+   - Standing and repetitive dancing loops are strictly forbidden.
+3. **Vehicles & High-Tech Focus**:
+   - Maximize chunky toy vehicle driving (fire engines, ambulances) and flying drone gadgets (rotors, holographic scans), which drive the highest toddler view-duration on YouTube.
+4. **Permanent Peer-Agent Verification**:
+   - The primary agent must collaborate with the dedicated `animation_showrunner` subagent to cross-audit prompts before presenting them to the user.
+
+---
+
 ## 2. YouTube Shorts 1M+ Formula Standards
 - **Aspect Ratio**: 9:16 Vertical (`1080x1920`).
 - **Target Duration**: 15–20 seconds (engineered for >100% loop retention).
