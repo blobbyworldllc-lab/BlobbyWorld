@@ -1,34 +1,76 @@
-# Blobby World — Workspace Guidelines & Rules
+# Blobby World — Workspace Guidelines, Architecture & Strategic Plan
 
 ## Project Overview
-Blobby World is a high-retention 3D animated children's channel combining lovable recurring characters, educational music, and Pixar-tier visuals.
+Blobby World is a high-retention 3D animated children's channel combining lovable recurring characters, educational music, and Pixar-tier visuals engineered for YouTube Shorts (1M+ view velocity) and long-form episodes.
 
-## Strict Character Continuity (HARD RULE)
-Refer to `CHARACTER_CONTINUITY_RULES.md` for full details:
-- **Canonical Characters**: Mom (loving South Asian mother, dark sleek ponytail, warm tan skin, signature emerald green shirt) and Viv (4yo South Asian toddler, messy dark hair, matching green shirt).
-- **Blob Friends**: Kawaii pastel jelly creatures (blue, yellow, pink, mint, peach) with simple dot eyes and happy smiles.
-- **Reference Anchor**: Always supply `Blobby World.png` as reference for any visual generation. Never deviate from their established designs.
+---
 
-## Zero-Copyright Policy (HARD RULE)
-Refer to `COPYRIGHT_FREE_POLICY.md` for full details:
-- **Original Music Only**: All background music must be 100% mathematically synthesized via `music_engine.py` (zero external audio samples, zero Content ID risk).
-- **Original Gemini Poetry & Scripts**: Never adapt or borrow melodies/lyrics from existing nursery rhymes or commercial franchises. Gemini must write 100% original rhymes and narration.
-- **Copyright Pre-Flight Gate**: `copyright_guard.py` automatically blocks any copyrighted references before generation.
+## 1. Core Production Strategy: Music-First, Animation-Second (HARD RULE)
+Every successful children's entertainment hit (CoComelon, Super Simple Songs, Baby Shark) is designed **music-first**:
+1. **The Song Dictates the Narrative**: High-energy, peppy original songs with clear lyrical actions (e.g. *"Zoom around the room"*, *"Pick up the pieces"*, *"Blue laser scanning"*, *"Robot dance"*).
+2. **Musical Downbeat Cuts**: Visual scenes transition strictly on lyrical punchlines and musical downbeats, never on arbitrary fixed timers.
+3. **No Recycled Patchworks**: Animations are generated natively for the specific song actions rather than slicing existing finished videos with unrelated motions.
 
-## Video Pipeline Standards
-- **Dual Formats**:
-  - **YouTube Shorts (`--mode shorts`, Default)**: 9:16 vertical (1080x1920), 15–18 seconds, 6 rapid kinetic cuts (2.5s each), bouncy 112 BPM synthetic BGM, animated karaoke captions. Engineered for >100% completion rate and viral algorithm distribution. Includes a snappy 1.2s trademark hook (`intro_snappy_hook.mp4`), automatically built on demand from `intro_master_vertical.mp4` if missing.
-  - **Long-Form Episodes (`--mode episode`)**: 16:9 widescreen (1920x1080), 28–35 seconds, 4 scenes with Ken Burns zooms, 5-second trademark intro (`intro_master.mp4`), dreamy 96 BPM synthetic BGM.
-- **Two-Tier Quality & Continuity Gate (`quality_gate.py`)**:
-  - **Pre-Flight Prompt Screen**: Automatically blocks safety violations (violence, dark, scary, weapons) and third-party IP references, while preserving canonical phrases (e.g. "dark sleek ponytail"). Enriches prompts with canonical character tokens (Mom, Viv, Zoombot, Blobs) only when characters are actually referenced.
-  - **Post-Flight Visual Audit**: Evaluates rendered images and video clips against the repo anchor `Blobby World.png` using Bhattacharyya histogram divergence, verifies minimum resolution and contrast, and confirms the signature emerald-green shirt hue. Integrated into `pipeline.py` (pre-flight blocks jobs; post-flight advises).
-- **Karaoke Subtitle Scaling**:
-  - SRT subtitles are converted to ASS with explicit script resolution (`PlayResX: 1080`, `PlayResY: 1920`) ensuring precise pixel sizing (`FontSize=64`, `MarginV=420`) in the safe lower-third of vertical Shorts.
-- **Browser-Driven Generation Bridge (`gemini_web_engine.py`)**:
-  - Autonomous Playwright bridge for web-based generation using an isolated user profile (`.browser_profile/gemini`), validated MP4 header checks, and automatic post-flight quality gate auditing.
-- **Audio Consistency**: Always resample narration and BGM to 44.1kHz stereo AAC (`-ar 44100 -ac 2`) to ensure seamless timeline concatenation.
-- **Video Assembly**: In episode mode, always use `filter_complex` concatenation for joining the trademark intro with episode body to maintain monotonic timestamps and flawless player compatibility.
-- **Zero-Cost Public Streaming**: Cloudflare Tunnel daemon serves high-speed HTTPS preview streams (`https://...trycloudflare.com/...mp4`) with zero cloud bandwidth costs.
-- **Telegram Bot Integration**: Telegram bot sends draft notifications with inline review buttons and direct video uploads up to 50MB.
-- **Free Generation via Pro Plan**: Use Antigravity built-in Pro visual generation (`generate_image`) with `Blobby World.png` as reference for zero-cost, Pixar-quality scene generation.
+---
 
+## 2. YouTube Shorts 1M+ Formula Standards
+- **Aspect Ratio**: 9:16 Vertical (`1080x1920`).
+- **Target Duration**: 15–20 seconds (engineered for >100% loop retention).
+- **The 1.2s Snappy Brand Hook (`intro_snappy_hook.mp4`)**:
+  - Starts at `0:00` with the explosive, snappy logo burst and character wave from Video #1.
+  - Zero slow-motion lag, zero motion blur. Instant thumb-stopping hook.
+- **Lower-Third Viral Karaoke Subtitles**:
+  - Yellow high-contrast text (`PrimaryColour=&H003CFFFF`) with clean black outline (`BorderStyle=1, Outline=3, Shadow=2`).
+  - Placed strictly in the lower third (`MarginV=260`), completely clear of character faces and YouTube Shorts UI controls.
+  - Zero dark or opaque rectangular blocking boxes over character faces.
+- **Zero Debug Text Policy**: Never render internal prompt strings, bounding boxes, or debug banners onto video frames.
+
+---
+
+## 3. Strict Character & Visual Continuity (HARD RULE)
+All scenes must maintain strict 1:1 continuity anchored against `Blobby World.png`:
+- **Mom**: Loving South Asian mother, dark sleek ponytail, signature emerald-green shirt (`#0D7B5F`), blue jeans, warm tan skin, gentle eyes.
+- **Viv**: 4-year-old South Asian boy, matching emerald-green t-shirt with smiley emblem, messy dark hair, warm tan skin.
+- **Zoombot**: Cute Pixar-style rounded white/silver companion robot with friendly neon cyan/blue laser scanning sensor eyes.
+- **Pastel Blobs**: Kawaii pastel jelly creatures (Pink `#FFB7B2`, Mint `#B5EAD7`, Yellow `#FFF1B5`, Blue `#C7CEEA`) with dot eyes and smiles.
+
+---
+
+## 4. Two-Tier Quality & Continuity Gate (`blobby_pipeline/quality_gate.py`)
+### Tier 1: Pre-Flight Prompt Screen
+- Blocks safety violations (violence, dark, scary, weapons, crying).
+- Blocks third-party commercial IP (Wall-E, Roomba, CoComelon, Disney).
+- Enforces wholesome kids habits (teamwork, tidying up, sharing, dancing).
+- Automatically enriches prompts with canonical physical continuity tokens.
+
+### Tier 2: Post-Flight Visual Audit
+- OpenCV analyzes key frames across the render.
+- Evaluates color histogram against `Blobby World.png` to prevent skin/shirt hue drift.
+- Verifies resolution, contrast, and discards blank or corrupted frames.
+
+---
+
+## 5. Ephemeral Cloud Execution: GitHub Actions (Zero Local Disk/RAM Load)
+- **Account**: `blobbyworldllc-lab/BlobbyWorld` (`blobbyworldllc@gmail.com`).
+- **Workflow**: [`.github/workflows/render_video.yml`](.github/workflows/render_video.yml).
+- **Architecture**:
+  - Headless cloud Ubuntu runners execute FFmpeg compositing, audio synchronization, and subtitle burn-in.
+  - Zero disk storage consumed on local user VM (preserves the 48 GB local free space).
+  - Automatically uploads finished MP4s, thumbnails, and metadata as downloadable artifacts.
+- **Secrets Configured**:
+  - `GEMINI_API_KEY`: Google Gemini API key for prompt generation.
+  - `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID`: Instant notification of draft videos.
+
+---
+
+## 6. Autonomous Gemini Pro Browser Bridge (`blobby_pipeline/gemini_web_engine.py`)
+- Employs Playwright with persistent Chrome user data profile.
+- Submits 3D video generation prompts to Gemini Pro's native Veo model on `gemini.google.com`.
+- Downloads fresh, moving 3D character animation clips directly into `output/Episode 3/raw_clips/`.
+- Maximizes daily Pro plan reset quota at $0 extra cost.
+
+---
+
+## 7. Zero-Copyright Policy (HARD RULE)
+- **100% Original Music**: Mathematical synthetic BGM (`music_engine.py`) or verified original songs generated by Gemini (e.g. `zoom_around_the_room.mp4`).
+- **Zero Content ID Risk**: No third-party melody adaptations or commercial nursery rhymes.
