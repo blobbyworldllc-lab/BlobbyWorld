@@ -23,7 +23,7 @@ def authenticate():
     )
     
     print("Launching browser for YouTube authorization...")
-    creds = flow.run_local_server(port=8090, prompt="consent")
+    creds = flow.run_local_server(port=0, prompt="consent")
     
     with open(TOKEN_FILE, "w", encoding="utf-8") as token:
         token.write(creds.to_json())
