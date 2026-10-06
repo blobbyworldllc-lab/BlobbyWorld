@@ -139,9 +139,10 @@ class GeminiWebEngine:
                 if "accounts.google.com" in page.url:
                     raise GeminiEngineError("Not signed in. Run: python gemini_web_engine.py --login")
 
-                await page.wait_for_load_state("networkidle", timeout=15000)
                 input_locator = page.locator(INPUT_SELECTOR).first
-                await input_locator.wait_for(state="visible", timeout=20000)
+                await input_locator.wait_for(state="attached", timeout=30000)
+                await input_locator.scroll_into_view_if_needed()
+                await asyncio.sleep(2)
 
                 videos_before = await page.locator(VIDEO_SELECTOR).count()
                 print("[*] Submitting video generation prompt...")
