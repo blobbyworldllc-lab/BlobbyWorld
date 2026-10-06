@@ -94,12 +94,12 @@ def fit_filter(src):
     w, h = (int(v) for v in probe(src, "stream=width,height").split(",")[:2])
     if abs((w / h) - (W / H)) < 0.03:
         return (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
-                f"crop={W}:{H},setsar=1,fps={FPS}")
+                f"crop={W}:{H},setsar=1,fps={FPS},settb=AVTB")
     return (f"split[bg][fg];"
             f"[bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
             f"boxblur=30:2,eq=brightness=-0.03[bgb];"
             f"[fg]scale={W}:{H}:force_original_aspect_ratio=decrease:flags=lanczos[fgs];"
-            f"[bgb][fgs]overlay=(W-w)/2:(H-h)/2,setsar=1,fps={FPS}")
+            f"[bgb][fgs]overlay=(W-w)/2:(H-h)/2,setsar=1,fps={FPS},settb=AVTB")
 
 
 def render_segments():
@@ -147,17 +147,22 @@ def assemble(segs, audio_len):
         inputs += ["-i", str(p)]
     durs = [duration(p) for p, _ in segs]
 
-    cur, cur_len = "[0:v]", durs[0]
+    # Normalize timebases for all inputs explicitly
+    for i in range(len(segs)):
+        chains.append(f"[{i}:v]settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+
+    cur, cur_len = "[v0]", durs[0]
     for i in range(1, len(segs)):
         join = segs[i][1]
         label = f"[j{i}]"
+        nxt = f"[v{i}]"
         if join == "cut":
-            chains.append(f"{cur}[{i}:v]concat=n=2:v=1:a=0{label}")
+            chains.append(f"{cur}{nxt}concat=n=2:v=1:a=0{label}")
             cur_len += durs[i]
         else:
             d = INTRO_XFADE if i == 1 else XFADE
             off = cur_len - d
-            chains.append(f"{cur}[{i}:v]xfade=transition=fade:duration={d}:offset={off:.3f}{label}")
+            chains.append(f"{cur}{nxt}xfade=transition=fade:duration={d}:offset={off:.3f}{label}")
             cur_len = off + durs[i]
         cur = label
 
