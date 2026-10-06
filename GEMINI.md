@@ -50,6 +50,11 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 - **Viv**: 4-year-old South Asian boy, matching emerald-green t-shirt with smiley emblem, neat parted dark hair, warm tan skin, large dark brown animated eyes, identical face to `Blobby World.png`.
 - **Zoombot**: Cute Pixar-style rounded white/silver companion robot with friendly neon cyan/blue laser scanning sensor eyes.
 - **Pastel Blobs**: Exact kawaii pastel jelly creatures from `Blobby World.png` (Pink `#FFB7B2`, Mint `#B5EAD7`, Yellow `#FFF1B5`, Blue `#C7CEEA`) with dot eyes and smiles.
+- **ZERO CHARACTER DUPLICATION POLICY (HARD RULE)**:
+  - There is strictly **ONE Mom** and **ONE Viv** in the scene.
+  - Video models frequently hallucinate duplicate clone characters during multi-character ensemble dances (e.g. two Moms clapping, second toddler appearing in background).
+  - Every clip audit MUST verify character head-counts across all sampled keyframes.
+  - If a clone/duplicate appears (e.g., Shot D @ 16-20s), the corrupted tail must be trimmed off or rejected immediately before reaching the final timeline assembly.
 
 ---
 
