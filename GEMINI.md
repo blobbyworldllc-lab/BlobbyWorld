@@ -33,10 +33,17 @@ To prevent boring repetitions, generic dancing walls, and lyrical mismatches, al
 - **The 1.2s Snappy Brand Hook (`intro_snappy_hook.mp4`)**:
   - Starts at `0:00` with the explosive, snappy logo burst and character wave from Video #1.
   - Zero slow-motion lag, zero motion blur. Instant thumb-stopping hook.
+- **ANTI-ABRUPT HOOK & MUSICAL CONTEXT GATE (HARD RULE)**:
+  - **Zero Mid-Bar / High-Intensity Audio Slams**: Slicing arbitrarily into the middle of a high-energy bar or loud vocal waveform without context is strictly prohibited.
+  - **Musical Downbeat & Phrase Alignment**: Every Short body cut MUST start strictly at the natural downbeat of a lyrical sentence or musical phrase (e.g. verse opening, game callout).
+  - **Seamless Audio Ingress**: Audio must utilize a 0.25s `acrossfade` with the 1.2s brand hook plus a 0.25s `afade=t=in` micro-fade to eliminate any sudden volume pop or jarring shock for toddlers.
+  - **Contextual On-Screen Banner (0:00 – 2:30)**: The opening 2–2.5 seconds must feature a bold, high-contrast hook banner (e.g. *"CAN YOU STEER?"*, *"STOP & FREEZE!"*, *"ZOOMBOT DRONE POWER!"*) to immediately give toddlers and parents the game/action context before the high-energy dance kicks off.
+  - **Gentle Tail Resolution**: Master Shorts must terminate with a 0.6s gentle audio/video fade-out (`afade=t=out, fade=t=out`) rather than cutting off abruptly mid-word or mid-chord.
 - **Lower-Third Viral Karaoke Subtitles**:
   - Yellow high-contrast text (`PrimaryColour=&H003CFFFF`) with clean black outline (`BorderStyle=1, Outline=3, Shadow=2`).
-  - Placed strictly in the lower third (`MarginV=260`), completely clear of character faces and YouTube Shorts UI controls.
+  - Placed strictly in the lower third (`MarginV=260` to `360`), completely clear of character faces and YouTube Shorts UI controls.
   - Zero dark or opaque rectangular blocking boxes over character faces.
+  - Zero raw unicode emoji strings that trigger missing font boxes in video rendering filters.
 - **Zero Debug Text Policy**: Never render internal prompt strings, bounding boxes, or debug banners onto video frames.
 
 ---

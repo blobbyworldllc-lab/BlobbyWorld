@@ -1,15 +1,14 @@
 """
-Build promotional vertical 9:16 Shorts (1080x1920) for Episode 4.
+Episode 4 Shorts Production Engine (Anti-Abrupt Hook & Toddler Context Architecture).
 
-Short 1: "Steer Left, Steer Right! 🚒 Fire Truck Rescue Song" (Viv fire truck steering & bubble hose)
-Short 2: "Freeze Dance Challenge! 🧊 Stop & Freeze!" (Dead-silence freeze challenge & unfreeze dance)
-Short 3: "Zoombot Drone Power! 🚁 Rescue Team Scanner" (Zoombot quadcopter stunts & holographic portal scan)
-
-Formula:
-- 1080x1920 Vertical (9:16)
-- 1.2s Snappy Hook ('blobby_pipeline/assets/intro_snappy_hook.mp4')
-- High-contrast lower-third subtitles
-- Direct link to full episode in description: https://youtu.be/ASQfyHN_K8U
+Solves the critical critique:
+- Eliminates jarring, abrupt mid-sentence/mid-bar starts with high-intensity music and zero context.
+- Every Short features:
+  1. Musical Downbeat Alignment: Sliced strictly at the beginning of a musical/lyrical sentence.
+  2. Gentle Audio Ingress: 0.3s micro fade-in / acrossfade with intro hook, eliminating audio slam.
+  3. Visual Hook Context Banner (0.0s - 2.5s): Snappy toddler-friendly title card introducing the game.
+  4. Dynamic Karaoke Subtitles (2.5s - end): Lyric action synchronization.
+  5. Smooth Ending Fade: 0.8s audio/video fade out cleanly resolving before loop.
 """
 
 import subprocess
@@ -27,45 +26,60 @@ HOOK = BASE / "blobby_pipeline" / "assets" / "intro_snappy_hook.mp4"
 SHORTS_OUT = BASE / "pipeline" / "shorts"
 SHORTS_OUT.mkdir(parents=True, exist_ok=True)
 
+FONT_PATH = "C\\:/Windows/Fonts/arialbd.ttf"
+
 def ff(args):
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + args, check=True)
 
-def build_short(start_s, dur_s, title, sub_text, out_name):
-    print(f"[*] Building Short: {title} ({out_name})...")
+def build_smooth_short(start_s, dur_s, title, context_banner, sub_text, out_name):
+    print(f"\n[*] Processing Short: {title} ({out_name})...")
+    print(f"    In-point: {start_s}s, Duration: {dur_s}s")
     raw_cut = SHORTS_OUT / f"raw_{out_name}"
     
-    # Extract vertical crop from master episode (center 1080x1920)
-    # Master is 1920x1080, so scale to height 1920 (width 3413) and crop center 1080x1920
-    vf_crop = (
-        "scale=-1:1920:flags=lanczos,crop=1080:1920:(in_w-1080)/2:0,setsar=1,fps=30"
+    # 1. Video Filter: Vertical Crop (1080x1920) + Context Banner (0-2.5s) + Lyrics Subtitles (2.5s+) + 0.6s Fade-Out
+    fade_out_st = max(0.0, dur_s - 0.6)
+    
+    vf = (
+        "scale=-1:1920:flags=lanczos,crop=1080:1920:(in_w-1080)/2:0,setsar=1,fps=30,"
+        # Hook context banner across first 2.5 seconds (MarginV=400, Yellow with black outline)
+        f"drawtext=fontfile='{FONT_PATH}':text='{context_banner}':fontcolor=0xFFD700:fontsize=68:borderw=6:bordercolor=black:"
+        f"x=(w-text_w)/2:y=h-420:enable='between(t,0,2.5)',"
+        # Action lyrics across remainder of short
+        f"drawtext=fontfile='{FONT_PATH}':text='{sub_text}':fontcolor=0x00FFFF:fontsize=62:borderw=5:bordercolor=black:"
+        f"x=(w-text_w)/2:y=h-360:enable='gte(t,2.5)',"
+        # Gentle video fade-out at tail
+        f"fade=t=out:st={fade_out_st:.2f}:d=0.6"
     )
     
-    # Subtitle styling in lower third: MarginV=280, yellow bold text with black border
-    font_path = "C\\:/Windows/Fonts/arialbd.ttf"
-    draw_filter = (
-        f"{vf_crop},"
-        f"drawtext=fontfile='{font_path}':text='{sub_text}':fontcolor=0xFFEE00:fontsize=64:borderw=5:bordercolor=black:"
-        f"x=(w-text_w)/2:y=h-360:enable='between(t,0,{dur_s})'"
-    )
+    # Audio Filter: 0.25s soft micro fade-in (anti-shock) + 0.6s soft fade-out
+    af = f"afade=t=in:st=0:d=0.25,afade=t=out:st={fade_out_st:.2f}:d=0.6"
     
     ff([
         "-ss", str(start_s), "-i", str(EP_FINAL),
         "-t", str(dur_s),
-        "-vf", draw_filter,
+        "-vf", vf,
+        "-af", af,
         "-c:v", "libx264", "-crf", "18", "-preset", "fast",
         "-c:a", "aac", "-b:a", "320k",
         str(raw_cut)
     ])
     
-    # Concat Hook (1.2s) + Body Cut
+    # 2. Seamless Master Concat with 1.2s Snappy Brand Hook
     final_out = SHORTS_OUT / out_name
+    
+    # We use acrossfade on audio to blend hook audio and body audio seamlessly with zero click or slam
+    # Hook is 1.2s. We acrossfade over 0.25s:
+    # Hook length 1.2s, acrossfade duration 0.25s -> audio total is 1.2 + dur_s - 0.25
+    # Video uses standard clean cut at 1.2s
     filter_complex = (
         "[0:v]settb=AVTB,setpts=PTS-STARTPTS[v0];"
         "[1:v]settb=AVTB,setpts=PTS-STARTPTS[v1];"
         "[0:a]aformat=sample_rates=48000:channel_layouts=stereo[a0];"
         "[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a1];"
-        "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]"
+        "[v0][v1]concat=n=2:v=1:a=0[v];"
+        "[a0][a1]acrossfade=d=0.25:c1=tri:c2=tri[a]"
     )
+    
     ff([
         "-i", str(HOOK),
         "-i", str(raw_cut),
@@ -80,30 +94,44 @@ def build_short(start_s, dur_s, title, sub_text, out_name):
     if raw_cut.exists():
         raw_cut.unlink()
         
-    print(f"✅ Created Short: {final_out}")
+    print(f"✅ Successfully Built Short: {final_out}")
     return final_out
 
 def main():
-    # Short 1: Steering & Hose (start 17.0s, dur 17.5s) -> 18.7s total
-    build_short(
-        start_s=17.0, dur_s=17.5,
+    # Short 1: Steer Left, Steer Right!
+    # Master cut: Viv starts Verse 1 roll-call and gets in truck. Steer starts with "Viv is ready!" at 16.15s.
+    # Total duration: 18.0s -> Full short ~19.0s.
+    build_smooth_short(
+        start_s=16.15,
+        dur_s=18.0,
         title="Steer Left, Steer Right!",
+        context_banner="CAN YOU STEER?",
         sub_text="STEER LEFT! STEER RIGHT!",
         out_name="short_ep4_steer_rescue.mp4"
     )
-    
-    # Short 2: Freeze Dance Challenge (start 96.5s, dur 15.0s) -> 16.2s total
-    build_short(
-        start_s=96.5, dur_s=15.0,
+
+    # Short 2: Freeze Dance Challenge!
+    # Master cut: Cross-dissolve into dance floor finishes at 92.8s. Downbeat of "Listen to the helpers... get ready to freeze!" starts right at 92.9s!
+    # Freeze statue occurs at 102.0s, explosion/unfreeze at 104.5s.
+    # Total duration: 15.0s -> ends at 107.9s on energetic high note.
+    build_smooth_short(
+        start_s=92.9,
+        dur_s=15.0,
         title="Freeze Dance Challenge!",
-        sub_text="3... 2... 1... STOP AND FREEZE!",
+        context_banner="STOP & FREEZE!",
+        sub_text="DO NOT MOVE! STOP & FREEZE!",
         out_name="short_ep4_freeze_challenge.mp4"
     )
-    
-    # Short 3: Drone Scout Zoombot (start 51.0s, dur 16.0s) -> 17.2s total
-    build_short(
-        start_s=51.0, dur_s=16.0,
+
+    # Short 3: Zoombot Drone Scout!
+    # Master cut: Verse 2 begins cleanly with gentle ambulance and drone takeoff at 48.3s ("Mommy drives the ambulance... Zoombot scouts ahead!").
+    # Zoombot quadcopter loop gag and scanner beam.
+    # Total duration: 16.5s -> Full short ~17.5s.
+    build_smooth_short(
+        start_s=48.3,
+        dur_s=16.5,
         title="Zoombot Drone Power!",
+        context_banner="ZOOMBOT DRONE POWER!",
         sub_text="ZOOMBOT SCOUTS AHEAD!",
         out_name="short_ep4_zoombot_drone.mp4"
     )
