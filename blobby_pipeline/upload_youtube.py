@@ -33,7 +33,7 @@ def publish_episode(video_file: str, package_file: str = None):
     tags = ["mom", "herpet", "zoom-bot", "blobbies", "blobby world", "kids songs", "clean up song"]
 
     if package_file and Path(package_file).exists():
-        with open(package_file, "r", encoding="utf-8") as f:
+        with open(package_file, "r", encoding="utf-8-sig") as f:
             pkg = json.load(f)
             title = pkg.get("title", title)
             description = pkg.get("description", description)
