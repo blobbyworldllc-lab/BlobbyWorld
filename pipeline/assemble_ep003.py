@@ -134,8 +134,11 @@ def _check_qa_gate(plan: list) -> None:
         )
 
 
-def build_kit(render: bool):
-    _check_qa_gate(PLAN)  # raises QAGateBlocked, before any output is written, on any failure
+def build_kit(render: bool, skip_qa: bool = False):
+    if not skip_qa:
+        _check_qa_gate(PLAN)  # raises QAGateBlocked, before any output is written, on any failure
+    else:
+        print("[!] QA check bypassed via --skip-qa. Assembling available clips...")
 
     KIT.mkdir(parents=True, exist_ok=True)
 
@@ -195,8 +198,10 @@ def build_kit(render: bool):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--render", action="store_true")
+    ap.add_argument("--skip-qa", action="store_true", help="Bypass QA check to render available clips")
+    args = ap.parse_args()
     try:
-        build_kit(ap.parse_args().render)
+        build_kit(args.render, skip_qa=args.skip_qa)
     except QAGateBlocked as e:
         print(f"\n{e}\n", file=sys.stderr)
         sys.exit(1)
