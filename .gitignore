@@ -27,3 +27,6 @@ blobby_pipeline/workspace/
 
 # Dedicated Playwright browser profile (holds Google session cookies)
 .browser_profile/
+
+blobby_pipeline/client_secrets.json
+blobby_pipeline/token.json
