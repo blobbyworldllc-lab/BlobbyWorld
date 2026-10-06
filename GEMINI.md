@@ -28,11 +28,14 @@ Every successful children's entertainment hit (CoComelon, Super Simple Songs, Ba
 ---
 
 ## 3. Strict Character & Visual Continuity (HARD RULE)
-All scenes must maintain strict 1:1 continuity anchored against `Blobby World.png`:
-- **Mom**: Loving South Asian mother, dark sleek ponytail, signature emerald-green shirt (`#0D7B5F`), blue jeans, warm tan skin, gentle eyes.
-- **Viv**: 4-year-old South Asian boy, matching emerald-green t-shirt with smiley emblem, messy dark hair, warm tan skin.
+All scenes and generation requests must maintain strict 1:1 continuity anchored against `Blobby World.png`:
+- **MANDATORY REFERENCE ANCHOR IN GENERATION (ZERO EXCEPTIONS)**:
+  - Whenever calling `generate_image`, the agent **MUST ALWAYS** pass `ImagePaths: ["c:\\Users\\movov\\Videos\\BlobbyWorld\\Blobby World.png"]` as the direct visual reference.
+  - Generating characters purely from text descriptions without passing the anchor image is strictly prohibited.
+- **Mom**: Loving South Asian mother, dark sleek ponytail, signature emerald-green shirt (`#0D7B5F`), blue jeans, warm tan skin, large warm brown eyes, identical face to `Blobby World.png`.
+- **Viv**: 4-year-old South Asian boy, matching emerald-green t-shirt with smiley emblem, neat parted dark hair, warm tan skin, large dark brown animated eyes, identical face to `Blobby World.png`.
 - **Zoombot**: Cute Pixar-style rounded white/silver companion robot with friendly neon cyan/blue laser scanning sensor eyes.
-- **Pastel Blobs**: Kawaii pastel jelly creatures (Pink `#FFB7B2`, Mint `#B5EAD7`, Yellow `#FFF1B5`, Blue `#C7CEEA`) with dot eyes and smiles.
+- **Pastel Blobs**: Exact kawaii pastel jelly creatures from `Blobby World.png` (Pink `#FFB7B2`, Mint `#B5EAD7`, Yellow `#FFF1B5`, Blue `#C7CEEA`) with dot eyes and smiles.
 
 ---
 
