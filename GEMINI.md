@@ -51,7 +51,7 @@ All scenes must maintain strict 1:1 continuity anchored against `Blobby World.pn
 ---
 
 ## 5. Ephemeral Cloud Execution: GitHub Actions (Zero Local Disk/RAM Load)
-- **Account**: `blobbyworldllc-lab/BlobbyWorld` (`blobbyworldllc@gmail.com`).
+- **Primary Account**: `05vijayjio-stack/BlobbyWorld` (`05vijayjio@gmail.com`).
 - **Workflow**: [`.github/workflows/render_video.yml`](.github/workflows/render_video.yml).
 - **Architecture**:
   - Headless cloud Ubuntu runners execute FFmpeg compositing, audio synchronization, and subtitle burn-in.
