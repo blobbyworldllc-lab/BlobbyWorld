@@ -12,47 +12,62 @@ env_path = SCRIPT_DIR / ".env"
 if env_path.exists():
     load_dotenv(dotenv_path=env_path)
 
-def publish(job_id: str):
-    manifest_path = SCRIPT_DIR / "workspace" / f"job_{job_id}.json"
-    if not manifest_path.exists():
-        print(f"Error: Job manifest '{manifest_path}' not found.")
-        sys.exit(1)
-
-    with open(manifest_path, "r", encoding="utf-8") as f:
-        meta = json.load(f)
-
+def publish_episode(video_file: str, package_file: str = None):
     token_path = SCRIPT_DIR / "token.json"
     if not token_path.exists():
         token_path = Path("token.json")
 
     if not token_path.exists():
         print(f"Error: YouTube OAuth credentials 'token.json' not found at {token_path}.")
-        print("Please authenticate with Google OAuth to generate 'token.json' with scope: https://www.googleapis.com/auth/youtube.upload")
+        print("Please authenticate with Google OAuth to generate 'token.json': python blobby_pipeline/auth_youtube.py")
         sys.exit(1)
 
-    creds = Credentials.from_authorized_user_file(str(token_path), ['https://www.googleapis.com/auth/youtube.upload'])
+    creds = Credentials.from_authorized_user_file(str(token_path), [
+        'https://www.googleapis.com/auth/youtube.upload',
+        'https://www.googleapis.com/auth/youtube'
+    ])
     youtube = build('youtube', 'v3', credentials=creds)
+
+    title = "Zoom Around the Room! 🤖 Clean-Up Song for Kids + Freeze Dance | Blobby World"
+    description = "Clean-up song for kids with Zoom-Bot! #BlobbyWorld #KidsSongs #EducationalVideos"
+    tags = ["mom", "herpet", "zoom-bot", "blobbies", "blobby world", "kids songs", "clean up song"]
+
+    if package_file and Path(package_file).exists():
+        with open(package_file, "r", encoding="utf-8") as f:
+            pkg = json.load(f)
+            title = pkg.get("title", title)
+            description = pkg.get("description", description)
+            tags = pkg.get("tags", tags)
 
     body = {
         'snippet': {
-            'title': meta['title'],
-            'description': meta['description'],
-            'tags': meta.get('tags', ['Kids Song', 'Blobby World', 'Educational', 'Cartoon for Kids', 'Toddler Videos', 'Shorts']),
+            'title': title,
+            'description': description,
+            'tags': tags,
             'categoryId': '27' # Education
         },
         'status': {
             'privacyStatus': 'public',
-            'selfDeclaredMadeForKids': True  # Essential for kids audience
+            'selfDeclaredMadeForKids': True
         }
     }
 
-    media = MediaFileUpload(meta['file_path'], chunksize=-1, resumable=True)
+    print(f"[*] Uploading '{video_file}' to YouTube...")
+    media = MediaFileUpload(video_file, chunksize=-1, resumable=True)
     request = youtube.videos().insert(part=','.join(body.keys()), body=body, media_body=media)
     response = request.execute()
-    print(f"Successfully published: https://youtu.be/{response['id']}")
+    url = f"https://youtu.be/{response['id']}"
+    print(f"[*] Successfully published: {url}")
+    return url
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python upload_youtube.py <job_id>")
-        sys.exit(1)
-    publish(sys.argv[1])
+    if len(sys.argv) > 1 and sys.argv[1].endswith(".mp4"):
+        pkg = sys.argv[2] if len(sys.argv) > 2 else None
+        publish_episode(sys.argv[1], pkg)
+    elif len(sys.argv) > 1:
+        publish(sys.argv[1])
+    else:
+        ep_video = "pipeline/episodes/ep003/BlobbyWorld_Episode3_v1.mp4"
+        ep_pkg = "pipeline/episodes/ep003/upload_package.json"
+        publish_episode(ep_video, ep_pkg)
+
