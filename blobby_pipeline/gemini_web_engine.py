@@ -63,7 +63,11 @@ class GeminiWebEngine:
             channel=self.channel,
             headless=headless,
             accept_downloads=True,
-            args=["--disable-blink-features=AutomationControlled"],
+            ignore_default_args=["--disable-component-update"],
+            args=[
+                "--disable-blink-features=AutomationControlled",
+                "--no-sandbox",
+            ],
         )
 
     async def login(self):
@@ -179,8 +183,17 @@ class GeminiWebEngine:
 gemini_web_engine = GeminiWebEngine()
 
 if __name__ == "__main__":
-    if "--login" in sys.argv:
+    import argparse
+    parser = argparse.ArgumentParser(description="Gemini Web Engine Video Clip Generator")
+    parser.add_argument("--login", action="store_true", help="Launch visible browser for login")
+    parser.add_argument("--clip", type=str, default="zoombot_scene_1_test", help="Clip output name")
+    parser.add_argument("prompt", nargs="?", default="Herpet lifts the toy chest lid and toys erupt like a volcano, Mom ducks, bright cozy playroom, original 3D cartoon animation, 4K, kid-friendly", help="Video generation prompt")
+    args = parser.parse_args()
+
+    if args.login:
         asyncio.run(gemini_web_engine.login())
     else:
-        test_prompt = "Zoombot turns on its glowing cyan blue laser light, scanning the clean living room rug cheerfully"
-        print(asyncio.run(gemini_web_engine.generate_3d_clip(test_prompt, "zoombot_scene_1_test")) or "rejected")
+        print(f"[*] Generating clip: {args.clip}")
+        result = asyncio.run(gemini_web_engine.generate_3d_clip(args.prompt, args.clip))
+        print(f"[*] Result: {result or 'REJECTED'}")
+
