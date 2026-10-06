@@ -139,15 +139,14 @@ class GeminiWebEngine:
                 if "accounts.google.com" in page.url:
                     raise GeminiEngineError("Not signed in. Run: python gemini_web_engine.py --login")
 
-                try:
-                    input_elem = await page.wait_for_selector(INPUT_SELECTOR, timeout=20000)
-                except Exception:
-                    raise GeminiEngineError("Could not find the Gemini chat input box (UI may have changed).")
+                await page.wait_for_load_state("networkidle", timeout=15000)
+                input_locator = page.locator(INPUT_SELECTOR).first
+                await input_locator.wait_for(state="visible", timeout=20000)
 
                 videos_before = await page.locator(VIDEO_SELECTOR).count()
                 print("[*] Submitting video generation prompt...")
-                await input_elem.click()
-                await input_elem.fill(f"Generate a video: {enriched_prompt}")
+                await input_locator.click()
+                await input_locator.fill(f"Generate a video: {enriched_prompt}")
                 await page.keyboard.press("Enter")
 
                 print(f"[*] Waiting up to {timeout_seconds}s for the new video...")
