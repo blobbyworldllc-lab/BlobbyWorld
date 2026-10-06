@@ -142,12 +142,20 @@ def build_kit(render: bool, skip_qa: bool = False):
 
     KIT.mkdir(parents=True, exist_ok=True)
 
-    # 01: intro normalized to 1920x1080 30fps (source is 1928x1076)
+    # 01: intro normalized to 1920x1080 30fps with its original trademark audio
     intro_out = KIT / "01_intro.mp4"
-    ff(["-i", str(INTRO),
-        "-vf", "scale=1920:1080:flags=lanczos,fps=30,setsar=1",
-        "-an", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
-        "-pix_fmt", "yuv420p", str(intro_out)])
+    intro_audio = ROOT / "blobby_pipeline" / "assets" / "intro_master.mp4"
+    if intro_audio.exists():
+        ff(["-i", str(INTRO), "-i", str(intro_audio),
+            "-filter_complex", "[0:v]scale=1920:1080:flags=lanczos,fps=30,setsar=1[v];[1:a]aformat=sample_rates=44100:channel_layouts=stereo[a]",
+            "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-c:a", "aac", "-b:a", "192k",
+            "-pix_fmt", "yuv420p", "-shortest", str(intro_out)])
+    else:
+        ff(["-i", str(INTRO),
+            "-vf", "scale=1920:1080:flags=lanczos,fps=30,setsar=1",
+            "-an", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+            "-pix_fmt", "yuv420p", str(intro_out)])
     print(f"kit: {intro_out.name}")
 
     for name, beat, trim, setpts in PLAN:
@@ -188,10 +196,21 @@ def build_kit(render: bool, skip_qa: bool = False):
         video_only = KIT / "_video_joined.mp4"
         ff(["-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", str(video_only)])
         final = BASE / "episodes" / "ep003" / "BlobbyWorld_Episode3_v1.mp4"
-        # song offset by intro duration (5.04s); intro has no audio in kit
-        ff(["-i", str(video_only), "-itsoffset", "5.04", "-i", str(SONG),
-            "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k",
-            "-shortest", str(final)])
+        # Concatenate intro audio + song so intro music is fully included
+        intro_wav = ROOT / "blobby_pipeline" / "assets" / "intro_audio.wav"
+        song_wav = ROOT / "output" / "Episode 3" / "song.wav"
+        soundtrack_wav = KIT / "full_soundtrack.wav"
+        if intro_wav.exists() and song_wav.exists():
+            ff(["-i", str(intro_wav), "-i", str(song_wav),
+                "-filter_complex", "[0:0][1:0]concat=n=2:v=0:a=1[aout]",
+                "-map", "[aout]", str(soundtrack_wav)])
+            ff(["-i", str(video_only), "-i", str(soundtrack_wav),
+                "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k",
+                "-shortest", str(final)])
+        else:
+            ff(["-i", str(video_only), "-itsoffset", "5.04", "-i", str(SONG),
+                "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k",
+                "-shortest", str(final)])
         print(f"reference cut: {final}")
 
 

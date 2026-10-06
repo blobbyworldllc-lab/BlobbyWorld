@@ -61,13 +61,16 @@ def publish_episode(video_file: str, package_file: str = None):
     return url
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1].endswith(".mp4"):
-        pkg = sys.argv[2] if len(sys.argv) > 2 else None
-        publish_episode(sys.argv[1], pkg)
-    elif len(sys.argv) > 1:
-        publish(sys.argv[1])
-    else:
-        ep_video = "pipeline/episodes/ep003/BlobbyWorld_Episode3_v1.mp4"
-        ep_pkg = "pipeline/episodes/ep003/upload_package.json"
-        publish_episode(ep_video, ep_pkg)
+    import argparse
+    parser = argparse.ArgumentParser(description="Upload Blobby World video to YouTube")
+    parser.add_argument("video_pos", nargs="?", help="Positional video file path")
+    parser.add_argument("pkg_pos", nargs="?", help="Positional upload package path")
+    parser.add_argument("--video", "-v", help="Video file path")
+    parser.add_argument("--package", "-p", help="Upload package JSON path")
+    args = parser.parse_args()
+
+    v_path = args.video or args.video_pos or "pipeline/episodes/ep003/BlobbyWorld_Episode3_v1.mp4"
+    p_path = args.package or args.pkg_pos or "pipeline/episodes/ep003/upload_package.json"
+
+    publish_episode(v_path, p_path)
 
