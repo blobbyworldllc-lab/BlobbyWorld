@@ -38,10 +38,16 @@ Achieving 1,000,000+ views on YouTube Kids requires optimizing for the two metri
 
 YouTube Shorts is the fastest growth vector to reach 1,000,000+ views rapidly:
 1. **Vertical 9:16 (1080x1920)**: Fullscreen immersion on mobile devices.
-2. **Rapid Kinetic Pacing**: 6 dynamic scene cuts (2.0–2.5 seconds per cut) alternating punch-in zooms, punch-outs, and pans so toddlers never swipe away.
-3. **Animated Karaoke Captions**: High-contrast yellow typography (`&H003CFFFF`) synchronized to snappy rhyming couplets for both child reading engagement and sound-off autoplay.
-4. **Upbeat Bouncy BGM (112 BPM)**: Mathematical synthetic BGM produced via `music_engine.py` tuned to cheerful pop chord progressions ($C \rightarrow G \rightarrow Am \rightarrow F$).
-5. **Instant Hook (0.5s)**: Immediate music and rhyming chant with zero slow intro cards to maximize the YouTube Shorts "Viewed vs. Swiped Away" metric (>80%).
+2. **Snappy Brand Hook (1.2s)**: Instant thumb-stopping burst from `intro_snappy_hook.mp4`.
+3. **Anti-Abrupt Ingress & Downbeat Alignment (Universal Hard Rule)**:
+   * **Zero Mid-Bar Audio Slams**: Never cut arbitrarily into the middle of a loud bar or mid-word vocal phrase.
+   * **Lyrical Phrase & Downbeat In-Points**: Shorts bodies MUST begin strictly on the natural downbeat of a musical sentence or game prompt.
+   * **Seamless Audio Blend**: Utilize a 0.25s `acrossfade` between hook and body audio, plus a 0.25s `afade=t=in` micro-fade to eliminate volume shocks for toddlers.
+4. **Contextual On-Screen Hook Banner (0:00 – 2:30)**:
+   * Bold lower-third context title card (e.g. *"CAN YOU STEER?"*, *"STOP & FREEZE!"*, *"ZOOMBOT DRONE POWER!"*) to immediately ground the toddler and parent in the activity before the high-energy dance kicks off.
+5. **Rapid Kinetic Pacing & Dopamine Gags**: 6 dynamic scene cuts (2.0–2.5 seconds per cut) with visual slapstick surprises (bubble hats, drone flips, bouncy jellies).
+6. **Animated Karaoke Captions**: High-contrast yellow typography (`&H003CFFFF`) placed in lower-third (`MarginV=360`), clear of faces and YouTube UI.
+7. **Gentle Tail Resolution**: 0.6s gentle audio/video fade-out (`afade=t=out, fade=t=out`) preventing abrupt cutoffs before loop.
 
 ---
 

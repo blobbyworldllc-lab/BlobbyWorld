@@ -176,26 +176,50 @@ def assemble_vertical_short(shot_clips: list, voice_path: str, bgm_path: str, ly
         import shutil
         shutil.copyfile(body_audio, body_subbed)
 
-    # Prepend Trademark Intro if available
+    # Prepend Trademark Snappy Intro Hook with Universal Anti-Abrupt Ingress & Acrossfade
     if intro_path and os.path.exists(intro_path):
-        print(f"[*] Prepending trademark 3D intro to vertical short: {intro_path}")
+        print(f"[*] Prepending trademark 3D intro hook with smooth audio ingress: {intro_path}")
+        # Universal Anti-Abrupt Hook Formula:
+        # 1. 0.25s audio acrossfade between snappy hook and body audio
+        # 2. 0.25s afade=t=in micro fade-in on body audio to eliminate audio slams
+        # 3. 0.6s gentle audio/video fade-out at the short tail for smooth looping
+        # 4. Strict 1080x1920 (9:16) vertical scaling and setsar=1
+        filter_complex = (
+            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30[v0];"
+            "[1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,"
+            f"fade=t=out:st={max(0.0, total_duration - 0.6):.2f}:d=0.6[v1];"
+            "[0:a]aformat=sample_rates=48000:channel_layouts=stereo[a0];"
+            "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+            f"afade=t=in:st=0:d=0.25,afade=t=out:st={max(0.0, total_duration - 0.6):.2f}:d=0.6[a1];"
+            "[v0][v1]concat=n=2:v=1:a=0[v];"
+            "[a0][a1]acrossfade=d=0.25:c1=tri:c2=tri[a]"
+        )
         subprocess.run([
             "ffmpeg", "-y", "-threads", "2",
             "-i", intro_path, "-i", body_subbed,
-            "-filter_complex",
-            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=25[v0];"
-            "[1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=25[v1];"
-            "[0:a]aformat=sample_rates=44100:channel_layouts=stereo[a0];"
-            "[1:a]aformat=sample_rates=44100:channel_layouts=stereo[a1];"
-            "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
+            "-filter_complex", filter_complex,
             "-map", "[v]", "-map", "[a]",
-            "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "192k",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "320k",
+            "-movflags", "+faststart",
             output_mp4
         ], check=True)
     else:
-        import shutil
-        shutil.copyfile(body_subbed, output_mp4)
+        # Apply gentle tail fade out if standalone short
+        filter_complex = (
+            f"[0:v]fade=t=out:st={max(0.0, total_duration - 0.6):.2f}:d=0.6[v];"
+            f"[0:a]afade=t=in:st=0:d=0.25,afade=t=out:st={max(0.0, total_duration - 0.6):.2f}:d=0.6[a]"
+        )
+        subprocess.run([
+            "ffmpeg", "-y", "-threads", "2",
+            "-i", body_subbed,
+            "-filter_complex", filter_complex,
+            "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "320k",
+            "-movflags", "+faststart",
+            output_mp4
+        ], check=True)
 
     print(f"🎬 1M+ Views Vertical YouTube Short Assembled -> {output_mp4} ({os.path.getsize(output_mp4)} bytes)")
     return output_mp4
