@@ -78,8 +78,17 @@ def upload_ep4_shorts():
         time.sleep(3)
 
     print("\n=== ALL EPISODE 4 SHORTS PUBLISHED ===")
+    lines = ["📱 <b>New Episode 4 Promotional Shorts Published!</b>\n"]
     for title, url in uploaded_urls:
         print(f"- {title}: {url}")
+        lines.append(f"• <a href='{url}'>{title}</a>")
+    lines.append("\n🎬 <i>Full Episode 4:</i> https://youtu.be/ASQfyHN_K8U")
+
+    try:
+        from telegram_notify import send_blobby_notification
+        send_blobby_notification("\n".join(lines))
+    except Exception as e:
+        print(f"[!] Notification dispatch notice: {e}")
 
 if __name__ == "__main__":
     upload_ep4_shorts()

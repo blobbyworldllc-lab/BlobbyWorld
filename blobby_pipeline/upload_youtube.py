@@ -58,6 +58,18 @@ def publish_episode(video_file: str, package_file: str = None):
     response = request.execute()
     url = f"https://youtu.be/{response['id']}"
     print(f"[*] Successfully published: {url}")
+
+    try:
+        from telegram_notify import send_blobby_notification
+        send_blobby_notification(
+            f"🎬 <b>New Episode Published to YouTube!</b>\n\n"
+            f"📌 <b>Title:</b> {title}\n"
+            f"🔗 <b>Watch:</b> {url}\n\n"
+            f"✨ <i>Blobby World Pipeline</i>"
+        )
+    except Exception as e:
+        print(f"[!] Notification dispatch notice: {e}")
+
     return url
 
 if __name__ == "__main__":

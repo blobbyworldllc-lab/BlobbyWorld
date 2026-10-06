@@ -15,12 +15,12 @@ from telegram.ext import Application, CallbackQueryHandler, CommandHandler, Cont
 SCRIPT_DIR = Path(__file__).resolve().parent
 env_path = SCRIPT_DIR / ".env"
 if env_path.exists():
-    load_dotenv(dotenv_path=env_path)
+    load_dotenv(dotenv_path=env_path, override=True)
 else:
-    load_dotenv()
+    load_dotenv(override=True)
 
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "8776642470")
 WORK_DIR = SCRIPT_DIR / "workspace"
 
 async def send_draft_notification(job_id: str):
