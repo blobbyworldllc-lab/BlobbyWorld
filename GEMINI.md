@@ -140,3 +140,36 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
      3. Companion Gadget / Drone Loop Stunt.
    - Each Short must include the 1.2s snappy hook, lower-third yellow karaoke subtitles, and a direct link to the full YouTube episode.
 
+---
+
+## 10. Mandatory Intro, Anti-Freeze Pre/Post-Checks & 2026 Smooth Transition Architecture (HARD RULE)
+1. **Mandatory Official Channel Intro (ZERO EXCEPTIONS)**:
+   - Every episode MUST open with the official Blobby World intro (`blobby_pipeline/assets/intro_master.mp4`), featuring Mom, Viv, Zoombot, and the pastel blobs waving hello with the trademark logo and theme chime.
+   - The intro must bridge smoothly into Scene 01 via a warm 2026 optical transition (Sunlight Flare / Iris Reveal).
+2. **Anti-Freeze & Zero-Lag Gate (`audit_clip_motion_continuity`)**:
+   - Automated pre-flight inspection runs on every raw generated clip to detect any static/cloned frame holds (`cv2.absdiff < 0.5`).
+   - If a clip contains padded clone frames (e.g. the generator stopping early and holding a frame), the pipeline automatically identifies and trims the frozen tail before timeline assembly.
+3. **Anti-Abrupt Jump Cuts & Varied 2026 Transitions (`blobby_pipeline/transition_engine.py`)**:
+   - Raw hard cuts between narrative scenes are strictly prohibited.
+   - Every transition must use a distinct 2026 motion-aligned style from the transition library:
+     - `whip_pan` (horizontal motion blur)
+     - `comic_pop` (bounded 1.12x punch zoom)
+     - `directional_slide` (kinetic color streak wipe)
+     - `sunlight_flare` (optical bloom)
+     - `speed_blur_whip` (velocity blur)
+     - `radial_iris` (cartoon circle reveal)
+     - `ice_shimmer` (frosty crystal blend)
+     - `golden_impact_shockwave` (metallic impact pulse)
+     - `confetti_victory_flash` (finish line sparkle)
+     - `donut_spin_blur` (rotational swirl)
+     - `sky_boost_launch` (upward kinetic takeoff)
+   - **Zero-Identical-Transition Rule**: No two adjacent transitions in any episode can share the same style.
+4. **Toddler Comfort & Zero-Parallax Gate (`audit_toddler_motion_safety`)**:
+   - Severe camera wobble, rapid parallax jitter, and disorienting 3D shake are strictly forbidden to ensure visual comfort and prevent motion sickness in toddlers (ages 2–7).
+   - All camera movements must remain smooth, grounded, and readable.
+5. **Joyous Climax & Clean Closure Gate**:
+   - Children's episodes must NEVER terminate with sad, disappointed, sleepy, or abandoned characters.
+   - The finale must deliver a celebratory, triumphant climax (e.g. soaring into the sunset with glittering confetti).
+   - Terminate with an active joyful gesture followed by a gentle 1.5–2.0s cinematic audio/video fade-out to black on the final fading musical note.
+
+

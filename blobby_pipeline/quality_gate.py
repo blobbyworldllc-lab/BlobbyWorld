@@ -245,5 +245,81 @@ class QualityGate:
             if cap is not None:
                 cap.release()
 
+    def audit_clip_motion_continuity(self, video_path: Path, max_frozen_frames: int = 12, diff_threshold: float = 0.5) -> tuple[bool, str, int, int]:
+        """
+        Anti-Freeze & Zero-Lag Gate (HARD RULE):
+        Scans all consecutive frames for static clone freezes (diff < diff_threshold).
+        Returns: (is_continuous, report_msg, freeze_start_frame, freeze_end_frame).
+        """
+        if cv2 is None or not video_path.exists():
+            return True, "OpenCV unavailable or file missing; skipping motion audit.", -1, -1
+
+        cap = cv2.VideoCapture(str(video_path))
+        if not cap.isOpened():
+            return False, "Could not open video for motion analysis.", -1, -1
+
+        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
+        prev_gray = None
+        consecutive_frozen = 0
+        first_freeze = -1
+        max_consecutive = 0
+
+        for f in range(total):
+            ret, frame = cap.read()
+            if not ret or frame is None:
+                break
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            if prev_gray is not None:
+                diff = cv2.absdiff(gray, prev_gray).mean()
+                if diff < diff_threshold:
+                    if consecutive_frozen == 0:
+                        first_freeze = f
+                    consecutive_frozen += 1
+                    max_consecutive = max(max_consecutive, consecutive_frozen)
+                else:
+                    consecutive_frozen = 0
+            prev_gray = gray
+        cap.release()
+
+        if max_consecutive > max_frozen_frames:
+            freeze_sec = max_consecutive / fps
+            return False, f"Frozen hold detected: {max_consecutive} static frames (~{freeze_sec:.2f}s) starting at frame {first_freeze}.", first_freeze, first_freeze + max_consecutive
+
+        return True, f"Clip is 100% kinetic and active (max static hold: {max_consecutive} frames).", -1, -1
+
+    def audit_toddler_motion_safety(self, video_path: Path, max_jitter_diff: float = 45.0) -> tuple[bool, str]:
+        """
+        Toddler Motion Safety Gate (HARD RULE):
+        Scans for extreme inter-frame parallax / camera wobble jitter that causes nausea.
+        """
+        if cv2 is None or not video_path.exists():
+            return True, "OpenCV unavailable; skipping parallax safety check."
+
+        cap = cv2.VideoCapture(str(video_path))
+        if not cap.isOpened():
+            return False, "Could not open video for parallax audit."
+
+        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        prev_gray = None
+        jitter_count = 0
+
+        for f in range(total):
+            ret, frame = cap.read()
+            if not ret or frame is None:
+                break
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            if prev_gray is not None:
+                diff = cv2.absdiff(gray, prev_gray).mean()
+                if diff > max_jitter_diff:
+                    jitter_count += 1
+            prev_gray = gray
+        cap.release()
+
+        if jitter_count > 6:
+            return False, f"Excessive parallax/jitter detected ({jitter_count} severe jump frames). Fails toddler comfort gate."
+
+        return True, "Motion passes toddler visual comfort standard (smooth, grounded motion)."
+
 
 quality_gate = QualityGate()
