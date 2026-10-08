@@ -20,6 +20,9 @@
 2. **Stunt 02 (Hydraulic Lowrider & Pogo Jump):**  
    - Master Trimmed: [`pipeline/episodes/ep005/stunt2_master_trimmed.mp4`](file:///c:/Users/movov/Videos/BlobbyWorld/pipeline/episodes/ep005/stunt2_master_trimmed.mp4) (12.29s)  
    - First 3 seconds trimmed out; starts directly on two-wheel hydraulic tilt bounce, pogo-jump over cones, and ends with Roombas high-fiving.
+3. **Stunt 03 (Marshmallow Barrier Squish & Hydraulic Springs):**  
+   - Master Raw: [`pipeline/episodes/ep005/fast-track-15s-stunt3-marshmallow-locked.mp4`](file:///c:/Users/movov/Videos/BlobbyWorld/pipeline/episodes/ep005/fast-track-15s-stunt3-marshmallow-locked.mp4) (15.29s)  
+   - 100% flawless from frame 0 to frame 366: rear hydraulic spring bounce (0–5.1s) + marshmallow barrier squish (5.1–10.2s) + rosy-cheeked Roomba laughing celebration with cheering marshmallow crowd (10.2–15.29s).
 
 ---
 
