@@ -188,20 +188,27 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 
 ---
 
-## 11. Episode 5 Downbeat Alignment Matrix & Assembly Standards (`pipeline/assemble_ep005.py`)
+## 11. Episode 5 Downbeat Alignment Matrix & Assembly Standards (`pipeline/assemble_ep005_best_of_both_worlds.py`)
 - **Song:** *"Oops, We Won"* (`152.87s` / `02:32.87`).
-- **Official Intro:** Prepend 5.04s `intro_master.mp4` with 0.5s `acrossfade`.
-- **Lyrical Downbeat Synchronization (1:1 Visual-to-Audio Locks)**:
-  1. `0:00 - 0:05` (Video: `0:00 - 0:05`): Official Blobby World intro hook (`intro_master.mp4`).
-  2. `0:05 - 0:25` (Song: `0:00 - 0:20`): `scene01-v3.mp4` (Starting grid, cockpit headbonk, steering wheel pop, 360° spin).
-  3. `0:25 - 0:40` (Song: `0:20 - 0:35`): `scene02-v2.mp4` (Launch, helmet catch, cone slalom; static tail trimmed).
-  4. `0:40 - 1:00` (Song: `0:35 - 0:55`): `scene03-v3.mp4` (Leaderboard arch, lowrider hydraulic bounce, purple cube bumper tap).
-  5. `1:00 - 1:20` (Song: `0:55 - 1:15`): `scene04-v2.mp4` (*"Sending them over a big giant jump!"* lands at 1:19s on mint blob trampoline launch).
-  6. `1:20 - 1:38` (Song: `1:15 - 1:33`): `scene05.mp4` (*"Brushes are spinning and cleaning the track"* matches twin rotary brushes polishing ice; cup spotted).
-  7. `1:38 - 1:58` (Song: `1:33 - 1:53`): `scene06.mp4` (Funk solo drift; bumper taps trophy pedestal + comic bronze gong chime + gold cup helmet dome on *"Crashed right into it!"*).
-  8. `1:58 - 2:18` (Song: `1:53 - 2:13`): `scene07-v4.mp4` (Checkered line crossing, fist bump through trophy handle, 5 pastel blobs victory pack; clean rubber tires, zero springs).
-  9. `2:18 - 2:28` (Song: `2:13 - 2:23`): `scene08.mp4` v1 (Victory burnout donut spin, tire smoke, checkered flag wave).
-  10. `2:28 - 2:33` (Song: `2:23 - 2:32.87`): `scene08-v3.mp4` frames 366–488 (Flying climax soaring into golden sunset clouds with rainbow confetti trail on *"Zooming away into bright day!"* + gentle 1.8s starry fade-to-black).---
+- **Official Intro:** Prepend 5.04s `intro_master.mp4` with 0.5s `acrossfade`. Total master: 157.417s (3,778 frames @ 24fps).
+- **Master Cut: "Best of Both Worlds" 16-Scene Downbeat Synchronization**:
+  1. `0:00 - 0:05` (Video: `0.00s - 5.04s`, 121f): **Official Channel Intro** (`intro_master.mp4`). Trademark brand chime, Mom, Viv, Zoombot wave hello.
+  2. `0:05 - 0:17` (Video: `4.71s - 19.96s`, 366f): **Stunt 04: Carwash Bubble Bath & Wiper Wink** (`stunt4-carwash-locked.mp4`). Carwash FIRST before race kicks off (*"Driving a car that's shining and bright"*).
+  3. `0:17 - 0:24` (Video: `19.62s - 26.12s`, 156f): **Starting Grid Rev-Up & Dizzy Cockpit Bonk** (`scene01-v3.mp4`, 2.0-8.5s). Starting grid scoreboard, comic headbonk & spiral eyes (*"Out on the speedway not in a home"*).
+  4. `0:24 - 0:30` (Video: `25.79s - 31.62s`, 140f): **Speedway Launch & 360 Spin onto Track** (`scene01-v3.mp4`, 14.5-20.33s). Tire smoke, dizzy 360 drift recovery, race launch (*"Vroom vroom goes the engine, we're ready to roll!"*).
+  5. `0:30 - 0:42` (Video: `31.29s - 46.29s`, 360f): **Stunt 01: Monster Truck Hydraulic Backflip** (`stunt1_master_composite.mp4`). Obstacle cone dodge, monster truck chase, backflip, "WOOHOO!" celebration (*"Dodging and weaving, taking the lead"*).
+  6. `0:42 - 0:52` (Video: `45.96s - 56.46s`, 252f): **Stunt 02: Lowrider Hydraulic Tilt & Pogo Cone Jump** (`stunt2_master_trimmed.mp4`). Lowrider two-wheel hop, pogo leap over cones, Roomba high-five (*"Bouncing and bopping and spinning around!"*).
+  7. `0:52 - 0:57` (Video: `56.12s - 60.42s`, 103f): **Zoombot Acrobatic Aerial Drone Loop Stunt** (`06_drone_stunt.mp4`). Zoombot flies overhead doing loop-the-loop with cyan sparkles (*"The fastest little racers ever were found!"*).
+  8. `0:57 - 1:08` (Video: `60.08s - 73.50s`, 322f): **Stunt 03: Marshmallow Barrier Squish & Spring Bounce** (`fast-track-15s-stunt3-marshmallow-locked.mp4`). Squishy marshmallow bumper collision, laughing spring recoil (*"Hee-hee! Ow! See us go fast"*).
+  9. `1:08 - 1:17` (Video: `73.17s - 82.67s`, 228f): **Stunt 05: Water Puddle Splash & Rubber Ducky Shower** (`stunt5-puddle-locked.mp4`). Massive puddle splash, ducky shower & helmet bonk, squeaky wipers (*"Here come the blobs, round and wide"*).
+  10. `1:17 - 1:23` (Video: `82.33s - 88.17s`, 140f): **Mint Pastel Blob Trampoline Launch Airborne!** (`scene04-v2.mp4`, 14.5-20.33s). Mint blob cushions car, acting like a bouncy trampoline launching car high into air (*"Sending them over a big giant jump!"*).
+  11. `1:23 - 1:36` (Video: `87.83s - 101.33s`, 324f): **Stunt 06: Ice Turn Drift, Vacuum Grip & Track Rush** (`stunt6-icespin-locked.mp4`). Slick ice 360 drift, vacuum undercarriage grip, hands-up cheer, victory straight rush (*"Water and ice... Vacuum bot goes... Cleaning the track"*).
+  12. `1:36 - 1:47` (Video: `101.00s - 110.92s`, 238f): **Stunt 07: Finish Line Crossing & Giant Gold Trophy Dome Crash** (`fast-track-15s-stunt7-trophydome-locked.mp4`). Checkered finish line crossing, collision with trophy podium + comic bronze gong chime on impact at 110.0s, giant gold trophy landing as helmet dome (*"Wait where's the finish? Oh look at that cup! We crashed right into it, we picked it right up! With a shiny gold trophy all over our face!"*).
+  13. `1:47 - 2:03` (Video: `110.58s - 127.08s`, 396f): **Victory Parade & Comical Trophy Fist-Bump** (`scene07-v4.mp4`). Car parades down victory lane with trophy, Roombas look comically through trophy handle, celebratory fist-bump (*"The crowd is all cheering... Won without even using our brain"*).
+  14. `2:03 - 2:14` (Video: `126.75s - 137.75s`, 264f): **Victory Donut Burnout Spin** (`scene08.mp4`). Burnout donut spin with billowing white tire smoke, banners flashing "VICTORY GO 54! CHAMPION" (*"Bouncing and bopping... Fastest little racers... Giggle & grin"*).
+  15. `2:14 - 2:27` (Video: `137.42s - 152.67s`, 366f): **Stunt 08: Pop-Out Wings, Rocket Thrusters & Sunset Flight** (`fast-track-15s-stunt8-sunset-locked.mp4`). Pop-out wings and jet thrusters deploy, car takes flight over the stadium, Bot 54 winks and waves at camera, Bot 45 cheers (*"Vroom vroom zip zap zooming away into bright day!"*).
+  16. `2:27 - 2:32` (Video: `152.33s - 157.42s`, 122f): **Grand Flying Sunset Finale Resolution** (`scene08-v3.mp4`, frames 366-488). Car zooms away into golden sunset pink clouds leaving a glittering rainbow confetti trail, with gentle 1.8s fade-to-black on the final fading musical note.
+---
 
 ## 12. Muse Video Prompt Architecture & Absolute Preservation Mandate (HARD RULE)
 1. **Never Re-Describe Established Visual Entities**:
