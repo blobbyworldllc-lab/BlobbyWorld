@@ -172,16 +172,16 @@ def assemble():
     c_stunt4 = load_frames(EP_DIR / "stunt4-carwash-locked.mp4", 0.0, exact_count=366)
 
     # 3. Starting Grid Rev-Up & Dizzy Cockpit Bonk
-    print("[03/15] Loading Starting Grid Rev-Up & Cockpit Bonk (132 frames)...")
-    c_grid = load_frames(EP_DIR / "scene01-v3.mp4", 2.0, exact_count=132)
+    print("[03/14] Loading Starting Grid Rev-Up & Cockpit Bonk (144 frames)...")
+    c_grid = load_frames(EP_DIR / "scene01-v3.mp4", 2.0, exact_count=144)
 
     # 4. Speedway Launch & 360 Spin
-    print("[04/15] Loading Speedway Launch & 360 Spin (144 frames)...")
+    print("[04/14] Loading Speedway Launch & 360 Spin (144 frames)...")
     c_launch = load_frames(EP_DIR / "scene01-v3.mp4", 14.333, exact_count=144)
 
     # 5. Helmet Flying Off & Hand-off Replacement Gag
-    print("[05/15] Loading Helmet Fly-Off & Hand-off Replacement Gag (132 frames)...")
-    c_helmet = load_frames(EP_DIR / "scene02-v2.mp4", 0.0, exact_count=132)
+    print("[05/14] Loading Helmet Fly-Off & Hand-off Replacement Gag (144 frames)...")
+    c_helmet = load_frames(EP_DIR / "scene02-v2.mp4", 0.0, exact_count=144)
 
     # 6. Stunt 01: Monster Truck Backflip WITH SMOKING BROKEN TRUCK ON SIDE (NO RED TIRES)
     print("[06/15] Loading Stunt 01: Monster Truck Backflip & Broken Smoking Truck (366 frames)...")
