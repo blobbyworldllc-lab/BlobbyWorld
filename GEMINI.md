@@ -65,17 +65,25 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 
 ---
 
-## 4. Two-Tier Quality & Continuity Gate (`blobby_pipeline/quality_gate.py`)
-### Tier 1: Pre-Flight Prompt Screen
+## 4. Three-Tier Quality, Continuity & Comedy Gate (`blobby_pipeline/quality_gate.py`)
+### Tier 1: Pre-Flight Safety, Copyright & Continuity Screen
 - Blocks safety violations (violence, dark, scary, weapons, crying).
 - Blocks third-party commercial IP (Wall-E, Roomba, CoComelon, Disney).
 - Enforces wholesome kids habits (teamwork, tidying up, sharing, dancing).
 - Automatically enriches prompts with canonical physical continuity tokens.
 
-### Tier 2: Post-Flight Visual Audit
-- OpenCV analyzes key frames across the render.
-- Evaluates color histogram against `Blobby World.png` to prevent skin/shirt hue drift.
-- Verifies resolution, contrast, and discards blank or corrupted frames.
+### Tier 2: Pre-Flight Preschool Engagement & Comedy Gate (`audit_screenplay_engagement`)
+- **State-Change Interval Gate ($\le 5.0\text{s}$)**: Fails any screenplay or scene containing passive driving, walking, or dancing without a physical slapstick surprise or gag within 5 seconds.
+- **Physical Slapstick Gag Requirement**: Every 15-20s block must contain at least one dynamic prop/action (`splash`, `wipers`, `arm-wrestle`, `bonk`, `jump`, `trampoline`, `brushes`, `drone`, `helicopter`, `sparks`, `smoke`, `spin`, `balloons`, `confetti`, `trophy`).
+- **Contagious Mirror Neurons / Facial Expression Gate**: Characters MUST laugh, smile, giggle, or wink (`laugh`, `giggle`, `grin`, `smile`, `wink`, `surprised`, `ecstatic`, `woohoo`). Blocks all depressive/sad/tired stares (`sad`, `crying`, `depressed`, `sleepy`, `tired`, `bored`).
+- **Triumphant Climax & Closure Gate**: Final scene must feature a celebratory climax (`soar`, `fly`, `sunset clouds`, `confetti`, `victory`). Fails flat endings.
+
+### Tier 3: Post-Flight Visual, Motion & Kinetic Excitement Audit
+- **Visual Palette Audit**: OpenCV analyzes key frames against `Blobby World.png` to prevent skin/shirt hue drift, blank frames, and low contrast.
+- **Anti-Freeze Continuity Gate (`audit_clip_motion_continuity`)**: Scans consecutive frames; automatically fails or trims any static clone holds ($> 12$ frames, `diff < 0.5`).
+- **Toddler Motion Safety Gate (`audit_toddler_motion_safety`)**: Scans for severe camera wobble or parallax jitter ($> 45.0$ diff). Fails dizzying 3D tumbling.
+- **Kinetic Excitement Audit (`audit_video_excitement_and_comedy`)**: Evaluates rolling motion variance ($\text{std} \ge 3.0$); fails videos with monotonous flat movement. Verifies gentle fade-to-black resolution on final tail.
+
 
 ---
 

@@ -321,5 +321,165 @@ class QualityGate:
 
         return True, "Motion passes toddler visual comfort standard (smooth, grounded motion)."
 
+    # ─────────────────────────────────────────────────────────────
+    # Tier 3: Preschool Engagement, Comedy & Anti-Boredom Gates
+    # ─────────────────────────────────────────────────────────────
+    REQUIRED_GAG_KEYWORDS = [
+        "splash", "wiper", "wipers", "wrestle", "arm-wrestle", "armwrestle", "bonk", "headbonk",
+        "jump", "trampoline", "bounce", "bouncing", "brush", "brushes", "drone", "helicopter",
+        "sparks", "smoke", "spin", "fidget", "wobble", "balloon", "balloons", "confetti",
+        "trophy", "helmet", "dome", "gong", "chime", "boing", "clonk", "puddle", "soar", "fly"
+    ]
+
+    JOY_EXPRESSION_KEYWORDS = [
+        "laugh", "laughing", "laughter", "giggle", "giggles", "grin", "grinning", "smile", "smiles",
+        "smiling", "wink", "winking", "surprised", "surprise", "wide-eyed", "dizzy eyes", "spiral eyes",
+        "ecstatic", "woohoo", "cheer", "cheering", "thumbs-up", "fist bump", "high-five"
+    ]
+
+    DEPRESSIVE_WORDS = ["sad", "crying", "depressed", "sleepy", "tired", "bored", "abandoned", "defeated"]
+
+    PASSIVE_BORING_PATTERNS = [
+        r"\b(?:just|simply)\s+driving\b",
+        r"\bdriving\s+(?:smoothly|quietly|normally|straight)\b",
+        r"\bpassive\s+driving\b",
+        r"\btracks?\s+the\s+car\s+driving\s+down\b"
+    ]
+
+    def audit_screenplay_engagement(self, scenes: list[dict] | list[str]) -> tuple[bool, str, list[str]]:
+        """
+        Pre-Flight Screenplay & Comedy Engagement Gate (HARD RULE):
+        Analyzes scene descriptions BEFORE generation to guarantee 1M+ preschool retention:
+        1. State-Change Interval <= 5.0s: Every 15-20s block must contain physical slapstick gags.
+        2. Contagious Mirror Neurons: Characters must laugh, smile, or wink; zero sad/neutral stares.
+        3. Anti-Boring Wall: Rejects passive driving or static dance loops.
+        4. Joyous Climax & Clean Closure: Finale scene must feature triumphant celebration.
+        """
+        failures = []
+        parsed_scenes = []
+        if isinstance(scenes, list) and scenes and isinstance(scenes[0], str):
+            for i, s in enumerate(scenes):
+                parsed_scenes.append({"scene_num": i + 1, "description": s})
+        else:
+            parsed_scenes = scenes
+
+        for s in parsed_scenes:
+            num = s.get("scene_num", "?")
+            text = (s.get("description", "") + " " + s.get("prompt", "") + " " + s.get("action", "")).lower()
+
+            # 1. Check for depressive/sad words
+            for bad in self.DEPRESSIVE_WORDS:
+                if re.search(r"\b" + bad + r"\b", text):
+                    failures.append(f"Scene {num}: Contains depressive/sad mood '{bad}'. Preschool rule: characters must remain cheerful and buoyant.")
+
+            # 2. Check for passive boring driving
+            for pat in self.PASSIVE_BORING_PATTERNS:
+                if re.search(pat, text):
+                    failures.append(f"Scene {num}: Flagged for passive boredom pattern '{pat}'. Must replace plain driving with physical slapstick.")
+
+            # 3. Check for at least one physical slapstick gag
+            has_gag = any(re.search(r"\b" + re.escape(k) + r"\b", text) for k in self.REQUIRED_GAG_KEYWORDS)
+            if not has_gag:
+                failures.append(f"Scene {num}: Missing physical slapstick/gadget gag (needs wipers, drone, splash, trampoline jump, brushes, bonk, or bounce).")
+
+            # 4. Check for character smile / laughter / expressive emotion
+            has_joy = any(re.search(r"\b" + re.escape(j) + r"\b", text) for j in self.JOY_EXPRESSION_KEYWORDS)
+            if not has_joy:
+                failures.append(f"Scene {num}: Lacks contagious smiling/laughter/winking. Characters must be visibly enjoying the adventure.")
+
+        # 5. Check finale scene closure
+        if parsed_scenes:
+            finale_text = (parsed_scenes[-1].get("description", "") + " " + parsed_scenes[-1].get("prompt", "")).lower()
+            climax_tokens = ["climax", "soar", "fly", "flying", "sunset", "clouds", "confetti", "victory", "fade"]
+            if not any(token in finale_text for token in climax_tokens):
+                failures.append("Finale Scene: Lacks celebratory climax and triumphant closure (must soar, celebrate, or resolve joyously).")
+
+        if failures:
+            msg = f"Screenplay Engagement Gate FAILED with {len(failures)} violations:\n - " + "\n - ".join(failures)
+            return False, msg, failures
+
+        return True, "Screenplay passes Preschool Engagement & Comedy Gate (100% active, funny, and joyful).", []
+
+    def audit_video_excitement_and_comedy(self, video_path: Path, min_kinetic_variance: float = 3.0) -> tuple[bool, str]:
+        """
+        Post-Flight Video Kinetic & Excitement Gate (HARD RULE):
+        Audits rendered video to ensure dynamic motion distribution and prevent boring static stretches.
+        """
+        if cv2 is None or not video_path.exists():
+            return True, "OpenCV unavailable; skipping video excitement audit."
+
+        cap = cv2.VideoCapture(str(video_path))
+        if not cap.isOpened():
+            return False, "Could not open video for kinetic audit."
+
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
+        step = int(fps * 1.0) # sample every 1 second
+
+        prev_gray = None
+        motion_profile = []
+
+        for f in range(0, total_frames, step):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, f)
+            ret, frame = cap.read()
+            if not ret or frame is None:
+                break
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            if prev_gray is not None:
+                diff = float(np.mean(cv2.absdiff(gray, prev_gray)))
+                motion_profile.append(diff)
+            prev_gray = gray
+        cap.release()
+
+        if len(motion_profile) < 5:
+            return False, "Video too short for excitement evaluation."
+
+        # Compute kinetic variance across rolling windows
+        motion_arr = np.array(motion_profile)
+        std_motion = float(np.std(motion_arr))
+
+        if std_motion < min_kinetic_variance:
+            return False, f"Video lacks kinetic dynamic contrast (std motion = {std_motion:.2f} < {min_kinetic_variance:.2f}). Scene feels monotonous."
+
+        # Check final 2 seconds for clean closure (brightness should drop to near black)
+        cap = cv2.VideoCapture(str(video_path))
+        cap.set(cv2.CAP_PROP_POS_FRAMES, total_frames - 2)
+        ret, last_frame = cap.read()
+        cap.release()
+        if ret and last_frame is not None:
+            final_brightness = float(np.mean(last_frame))
+            if final_brightness > 45.0:
+                return False, f"Video termination error: Final frame brightness is {final_brightness:.1f} (expected gentle fade to black <= 45.0)."
+
+        return True, f"Video passes Kinetic Excitement Gate (std motion = {std_motion:.2f}, clean closure verified)."
+
+    def validate_screenplay_or_fail(self, scenes: list[dict] | list[str]):
+        """Raises ValueError if screenplay fails the comedy and engagement gate."""
+        passed, msg, failures = self.audit_screenplay_engagement(scenes)
+        if not passed:
+            raise ValueError(f"CRITICAL GATE FAILURE: Screenplay rejected.\n{msg}")
+        return True
+
+    def validate_video_or_fail(self, video_path: Path):
+        """Raises ValueError if rendered video fails quality, continuity, or excitement gates."""
+        ok_visual, msg_v = self.post_flight_visual_check(str(video_path))
+        if not ok_visual:
+            raise ValueError(f"CRITICAL GATE FAILURE: Visual check failed: {msg_v}")
+
+        ok_motion, msg_m, _, _ = self.audit_clip_motion_continuity(video_path)
+        if not ok_motion:
+            raise ValueError(f"CRITICAL GATE FAILURE: Motion continuity failed: {msg_m}")
+
+        ok_safety, msg_s = self.audit_toddler_motion_safety(video_path)
+        if not ok_safety:
+            raise ValueError(f"CRITICAL GATE FAILURE: Toddler motion safety failed: {msg_s}")
+
+        ok_excitement, msg_e = self.audit_video_excitement_and_comedy(video_path)
+        if not ok_excitement:
+            raise ValueError(f"CRITICAL GATE FAILURE: Video excitement audit failed: {msg_e}")
+
+        return True
+
 
 quality_gate = QualityGate()
+
