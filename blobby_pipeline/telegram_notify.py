@@ -37,7 +37,7 @@ def send_blobby_notification(text: str, reply_markup=None):
         )
         data = res.json()
         if data.get("ok"):
-            print("[✅] Notification sent to @blobby_world_bot")
+            print("[OK] Notification sent to @blobby_world_bot")
             return True
         else:
             print(f"[!] Telegram API error: {data}")

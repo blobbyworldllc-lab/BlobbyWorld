@@ -206,6 +206,13 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
   12. `1:54 - 2:09` (Video: `113.67s - 128.92s`, 366f): **Stunt 09: Trophy Dome Reveal, Laughing Victory Celebration & Parade** (`fast-track-15s-stunt9-trophyreveal-locked.mp4`, full 15s). Roombas pop out laughing hysterically under the cup, mount gold trophy on car hood, high-five, and parade down victory lane in 'Wheel Buddy Racing' with cheering crowds (*"The crowd is all cheering... Won without even using our brain"*).
   13. `2:08 - 2:23` (Video: `128.58s - 142.58s`, 336f): **Stunt 10: Puzzled Judges, TV Cameraman & Blobs Scratching Heads Then Cheering** (`fast-track-20s-stunt10-winnerscircle-v2-locked.mp4`, 0-14s). Head Judge drops jaw in shock, referee scratches head looking at photo-finish screen, TV cameraman with spiral dizzy eyes, pastel blobs scratching heads in confusion then erupting into laughter, cheering, and waving victory flags! Replaces the old depressed red-tires shot (*"We won without even using our brain! It's a total surprise! Look at the giant gold cup in our eyes!"*).
   14. `2:22 - 2:37` (Video: `142.25s - 157.42s`, 364f): **Stunt 08: THE ONE AND ONLY TAKEOFF — Pop-Out Wings, Rocket Thrusters & Sunset Cloud Flight Finale** (`fast-track-15s-stunt8-sunset-locked.mp4`). Strictly the single and definitive takeoff in the episode. Pop-out wings and jet thrusters deploy, car takes flight over the stadium, Bot 54 winks and waves at camera, Bot 45 cheers as they soar into the golden pink sunset clouds. Definitive final resolution with gentle 1.8s audio/video fade-out (*"Vroom vroom zip zap zooming away into bright day!"*).
+
+### Official Live YouTube Releases
+- **Full Master Episode 5**: [https://youtu.be/q5CPPyLpKfU](https://youtu.be/q5CPPyLpKfU)
+- **Short 1 (Race Launch & Backflip)**: [https://youtube.com/shorts/V_a2zt72ix4](https://youtube.com/shorts/V_a2zt72ix4)
+- **Short 2 (Trophy Dome Crash)**: [https://youtube.com/shorts/lg6kicZ-BqI](https://youtube.com/shorts/lg6kicZ-BqI)
+- **Short 3 (Flying Rocket Race Car)**: [https://youtube.com/shorts/CwMfvVnIdTQ](https://youtube.com/shorts/CwMfvVnIdTQ)
+- **Official Channel Playlist**: `Blobby World Songs & Freeze Dances for Kids` (`PLfzRdkqjvvw0`)
 ---
 
 ## 12. Muse Video Prompt Architecture & Absolute Preservation Mandate (HARD RULE)

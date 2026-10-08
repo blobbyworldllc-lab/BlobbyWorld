@@ -59,6 +59,22 @@ def publish_episode(video_file: str, package_file: str = None):
     url = f"https://youtu.be/{response['id']}"
     print(f"[*] Successfully published: {url}")
 
+    # Set custom thumbnail if available
+    thumb_path = None
+    if package_file and Path(package_file).exists():
+        p_dir = Path(package_file).parent
+        for cand in [p_dir / "thumbnail_ep005.jpg", p_dir / "thumbnail.jpg", p_dir / "thumbnail.png"]:
+            if cand.exists():
+                thumb_path = cand
+                break
+    if thumb_path and thumb_path.exists():
+        try:
+            print(f"[*] Setting custom thumbnail from {thumb_path}...")
+            youtube.thumbnails().set(videoId=response['id'], media_body=MediaFileUpload(str(thumb_path))).execute()
+            print("[*] Custom thumbnail set successfully!")
+        except Exception as te:
+            print(f"[!] Thumbnail upload notice: {te}")
+
     try:
         from telegram_notify import send_blobby_notification
         send_blobby_notification(
