@@ -49,7 +49,7 @@ SAFE_PHRASES = [
 
 BANNED_COPYRIGHT_WORDS = [
     "cocomelon", "disney", "mickey", "paw patrol", "peppa", "baby shark", "pinkfong",
-    "bluey", "blippi", "roomba", "wall-e", "r2-d2", "iron man", "transformers",
+    "bluey", "blippi", "wall-e", "r2-d2", "iron man", "transformers",
 ]
 
 EMERALD_HSV_RANGE = ((70, 100, 50), (95, 255, 220))  # OpenCV hue 0-180; matches #0D7B5F-ish greens
