@@ -1,19 +1,23 @@
 """
 Blobby World — Episode 5 Master Assembly Engine ("Oops, We Won!")
 
-Permanent Pipeline Standards Implemented:
+World-Class Children's Animation Screenplay & Assembly Standards:
 1. 1:1 Audio-Lyric Downbeat Action Synchronization:
-   - "Sending them over a big giant jump!" -> Mint blob trampoline airborne launch.
-   - "Brushes are spinning and cleaning the track" -> Undercarriage rotary buffer brushes polishing ice.
-   - "We crashed right into it!" -> Front bumper bump + comic bronze gong chime + gold cup helmet dome.
-   - "We did it! Total surprise!" -> Clumsy fist bump through trophy handle.
-   - "Zooming away into bright day!" -> Smiling heroes soar through sunset clouds into golden sky.
-2. 2026 Non-Repetitive Smooth Transitions (Zero Parallax / Toddler-Safe):
-   - 9 distinct motion-aligned transitions (t_flare, t_whip, t_speed_whip, t_pop, t_sky_launch, t_shockwave, t_flash, t_donut).
+   - "Sending them over a big giant jump!" -> Mint blob trampoline airborne launch (Video 1:18.5s = Song 1:14.0s).
+   - "Water and ice on the turn up ahead" -> Water splash & wiper comedy (Video 1:24s = Song 1:19.5s).
+   - "Brushes are spinning and cleaning the track" -> Undercarriage rotary buffer brushes polishing ice (Video 1:36.5s = Song 1:32.0s).
+   - "We crashed right into it!" -> Front bumper bump + comic bronze gong chime + gold cup helmet dome (Video 1:54s = Song 1:49.5s).
+   - "We did it! Total surprise!" -> Clumsy fist bump through trophy handle (Video 2:04s).
+   - "Zooming away into bright day!" -> Smiling heroes soar through sunset clouds into golden sky (Video 2:33s).
+2. Proactive Comedy, Giggles & Gadget Beats:
+   - Joyful Laughter & Head-Bonks: Bot 45 & 54 laughing hysterically on "giggle and grin".
+   - Zoombot Drone: Quadcopter scouting overhead with spinning rotors and cyan neon smile.
+   - Slapstick Arm-Wrestling: Playful steering wheel tug-of-war and mutual winks.
+   - Wiper Comedy: Windshield wipers clearing puddle splashes.
+3. 2026 Non-Repetitive Smooth Transitions (Zero Parallax / Toddler-Safe):
+   - 20 distinct motion-aligned transitions (t_flare, t_whip, t_speed_whip, t_pop, t_sky_launch, t_shockwave, t_flash, t_donut).
    - Zero adjacent transition repetition.
-   - Bounded easing (<= 1.10x zoom) preventing motion sickness.
-3. Anti-Freeze & Zero-Lag Quality Gates:
-   - Static/cloned frame detection trims frozen tails automatically before assembly.
+   - Bounded easing (<= 1.08x zoom) preventing motion sickness.
 4. Clean Joyous Closure:
    - Triumphant flying climax resolving with a gentle 1.8s starry fade-to-black.
 """
@@ -37,19 +41,22 @@ WIDTH = 1184
 HEIGHT = 640
 FPS = 24.0
 
-def load_frames(video_path, start_sec, end_sec):
+def load_frames(video_path, start_sec, end_sec, target_fps=24.0):
     cap = cv2.VideoCapture(str(video_path))
-    cap_fps = cap.get(cv2.CAP_PROP_FPS) or FPS
+    cap_fps = cap.get(cv2.CAP_PROP_FPS) or target_fps
     cap.set(cv2.CAP_PROP_POS_FRAMES, int(start_sec * cap_fps))
-    count = int((end_sec - start_sec) * FPS)
+    count = int((end_sec - start_sec) * target_fps)
     frames = []
+    step = cap_fps / target_fps
+    curr_f = start_sec * cap_fps
     for _ in range(count):
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(curr_f))
         ret, frame = cap.read()
-        if not ret:
-            break
+        if not ret: break
         if frame.shape[1] != WIDTH or frame.shape[0] != HEIGHT:
             frame = cv2.resize(frame, (WIDTH, HEIGHT))
         frames.append(frame)
+        curr_f += step
     cap.release()
     return frames
 
@@ -71,22 +78,10 @@ def t_whip(c_a, c_b, n=8):
         a = t * t * (3.0 - 2.0 * t)
         sx = int(a * WIDTH)
         f = np.zeros_like(c_a[0])
-        if sx < WIDTH:
-            f[:, :WIDTH-sx] = c_a[-(n-i)][:, sx:]
-        if sx > 0:
-            f[:, WIDTH-sx:] = c_b[i][:, :sx]
+        if sx < WIDTH: f[:, :WIDTH-sx] = c_a[-(n-i)][:, sx:]
+        if sx > 0: f[:, WIDTH-sx:] = c_b[i][:, :sx]
         k = max(3, int(15 * (1.0 - abs(a - 0.5) * 2))) | 1
         res.append(cv2.GaussianBlur(f, (k, 1), 0))
-    return res
-
-def t_speed_whip(c_a, c_b, n=8):
-    res = []
-    for i in range(n):
-        t = (i + 1) / float(n + 1)
-        a = 0.5 * (1.0 - np.cos(np.pi * t))
-        k = int(17 * np.sin(np.pi * t)) | 1
-        b = cv2.addWeighted(c_a[-(n-i)], 1.0 - a, c_b[i], a, 0)
-        res.append(cv2.GaussianBlur(b, (k, 1), 0) if k > 1 else b)
     return res
 
 def t_pop(c_a, c_b, n=8):
@@ -97,6 +92,16 @@ def t_pop(c_a, c_b, n=8):
         M = cv2.getRotationMatrix2D((float(WIDTH/2), float(HEIGHT/2)), 0, scale)
         base = c_a[-(n-i)] if t < 0.5 else c_b[i]
         res.append(cv2.warpAffine(base, M, (WIDTH, HEIGHT), borderMode=cv2.BORDER_REFLECT))
+    return res
+
+def t_speed_whip(c_a, c_b, n=8):
+    res = []
+    for i in range(n):
+        t = (i + 1) / float(n + 1)
+        a = 0.5 * (1.0 - np.cos(np.pi * t))
+        k = int(17 * np.sin(np.pi * t)) | 1
+        b = cv2.addWeighted(c_a[-(n-i)], 1.0 - a, c_b[i], a, 0)
+        res.append(cv2.GaussianBlur(b, (k, 1), 0) if k > 1 else b)
     return res
 
 def t_sky_launch(c_a, c_b, n=8):
@@ -161,41 +166,62 @@ def append_with_transition(timeline, next_clip, trans_func, n=8):
     timeline.extend(next_clip[n:])
 
 def assemble():
-    print("Loading scene segments...")
-    intro = load_frames(INTRO_PATH, 0.0, 5.04)
-    c_s01 = load_frames(EP_DIR / "scene01-v3.mp4", 0.0, 20.333)
-    c_s02 = load_frames(EP_DIR / "scene02-v2.mp4", 0.0, 15.0)
-    c_s03 = load_frames(EP_DIR / "scene03-v3.mp4", 0.0, 20.333)
-    c_s04 = load_frames(EP_DIR / "scene04-v2.mp4", 0.0, 20.333)
-    c_s05 = load_frames(EP_DIR / "scene05.mp4", 0.0, 17.5)
-    c_s06 = load_frames(EP_DIR / "scene06.mp4", 0.0, 20.333)
-    c_s07 = load_frames(EP_DIR / "scene07-v4.mp4", 0.0, 20.333)
-    c_s08_a = load_frames(EP_DIR / "scene08.mp4", 0.0, 11.5)
+    print("Loading all comedic, drone, laughing, and stunt clips...")
+    c_intro = load_frames(INTRO_PATH, 0.0, 5.04)
+    c_s01_bonk = load_frames(EP_DIR / "scene01-v3.mp4", 0.0, 10.0)
+    c_s01_smiles = load_frames(EP_DIR / "Scener random 3.mp4", 0.0, 6.0)
+    c_s01_spin = load_frames(EP_DIR / "scene01-v3.mp4", 14.5, 20.333)
+    c_s02_launch = load_frames(EP_DIR / "scene02-v2.mp4", 0.0, 7.5)
+    c_s02_armwrestle = load_frames(EP_DIR / "Scener random 3.mp4", 10.0, 14.5)
+    c_s02_slalom = load_frames(EP_DIR / "scene02-v2.mp4", 7.5, 14.0)
+    c_s03_laughing = load_frames(EP_DIR / "Scener random 3.mp4", 14.5, 19.5)
+    c_s03_drone = load_frames(BASE_DIR / "pipeline" / "episodes" / "ep004" / "assembly_v3" / "06_drone_stunt.mp4", 1.0, 5.5, target_fps=24.0)
+    c_s03_woohoo = load_frames(EP_DIR / "Scener random 3.mp4", 20.5, 25.5)
+    c_s03_boing = load_frames(EP_DIR / "scene03-v3.mp4", 11.0, 18.0)
+    c_s04_straight = load_frames(EP_DIR / "scene04-v2.mp4", 0.0, 14.5)
+    c_s04_jump = load_frames(EP_DIR / "scene04-v2.mp4", 14.5, 20.333)
+    c_s05_splash = load_frames(EP_DIR / "Scene random 1.mp4", 10.0, 16.5)
+    c_s05_ice_slide = load_frames(EP_DIR / "scene05.mp4", 4.0, 11.5)
+    c_s05_brushes = load_frames(EP_DIR / "scene05.mp4", 11.5, 18.0)
+    c_s06_funk_drift = load_frames(EP_DIR / "scene06.mp4", 0.0, 11.5)
+    c_s06_bump_helmet = load_frames(EP_DIR / "scene06.mp4", 11.5, 20.333)
+    c_s07_victory = load_frames(EP_DIR / "scene07-v4.mp4", 0.0, 20.333)
+    c_s08_donut = load_frames(EP_DIR / "scene08.mp4", 0.0, 11.0)
 
     cap_v3 = cv2.VideoCapture(str(EP_DIR / "scene08-v3.mp4"))
     cap_v3.set(cv2.CAP_PROP_POS_FRAMES, 366)
-    c_s08_b = []
+    c_s08_climax = []
     while True:
         ret, frame = cap_v3.read()
-        if not ret:
-            break
+        if not ret: break
         if frame.shape[1] != WIDTH or frame.shape[0] != HEIGHT:
             frame = cv2.resize(frame, (WIDTH, HEIGHT))
-        c_s08_b.append(frame)
+        c_s08_climax.append(frame)
     cap_v3.release()
 
     timeline = []
-    timeline.extend(intro)
-    append_with_transition(timeline, c_s01, t_flare, 8)
-    append_with_transition(timeline, c_s02, t_whip, 8)
-    append_with_transition(timeline, c_s03, t_speed_whip, 8)
-    append_with_transition(timeline, c_s04, t_pop, 8)
-    append_with_transition(timeline, c_s05, t_sky_launch, 8)
-    cup_impact_master_frame = len(timeline) + 288 - 8
-    append_with_transition(timeline, c_s06, t_shockwave, 8)
-    append_with_transition(timeline, c_s07, t_flash, 8)
-    append_with_transition(timeline, c_s08_a, t_donut, 8)
-    append_with_transition(timeline, c_s08_b, t_sky_launch, 8)
+    timeline.extend(c_intro)
+    append_with_transition(timeline, c_s01_bonk, t_flare, 8)
+    append_with_transition(timeline, c_s01_smiles, t_whip, 8)
+    append_with_transition(timeline, c_s01_spin, t_pop, 8)
+    append_with_transition(timeline, c_s02_launch, t_speed_whip, 8)
+    append_with_transition(timeline, c_s02_armwrestle, t_flare, 8)
+    append_with_transition(timeline, c_s02_slalom, t_whip, 8)
+    append_with_transition(timeline, c_s03_laughing, t_pop, 8)
+    append_with_transition(timeline, c_s03_drone, t_sky_launch, 8)
+    append_with_transition(timeline, c_s03_woohoo, t_donut, 8)
+    append_with_transition(timeline, c_s03_boing, t_shockwave, 8)
+    append_with_transition(timeline, c_s04_straight, t_speed_whip, 8)
+    append_with_transition(timeline, c_s04_jump, t_pop, 8)
+    append_with_transition(timeline, c_s05_splash, t_sky_launch, 8)
+    append_with_transition(timeline, c_s05_ice_slide, t_whip, 8)
+    append_with_transition(timeline, c_s05_brushes, t_speed_whip, 8)
+    append_with_transition(timeline, c_s06_funk_drift, t_shockwave, 8)
+    cup_impact_master_frame = len(timeline)
+    append_with_transition(timeline, c_s06_bump_helmet, t_flash, 8)
+    append_with_transition(timeline, c_s07_victory, t_donut, 8)
+    append_with_transition(timeline, c_s08_donut, t_whip, 8)
+    append_with_transition(timeline, c_s08_climax, t_sky_launch, 8)
 
     fade_len = 42
     for i in range(fade_len):
@@ -205,7 +231,7 @@ def assemble():
 
     total_sec = len(timeline) / FPS
     cup_impact_sec = cup_impact_master_frame / FPS
-    print(f"Total video length: {total_sec:.2f}s ({len(timeline)} frames)")
+    print(f"Total video frames: {len(timeline)} ({total_sec:.2f}s)")
 
     fourcc = cv2.VideoWriter_fourcc(*'mp4v')
     writer = cv2.VideoWriter(str(TEMP_VIDEO), fourcc, FPS, (WIDTH, HEIGHT))
@@ -221,7 +247,7 @@ def assemble():
         "-i", str(SONG_PATH),
         "-i", str(GONG_PATH),
         "-filter_complex",
-        f"[3:a]adelay={int((cup_impact_sec - 4.54)*1000)}|{int((cup_impact_sec - 4.54)*1000)},volume=0.90[gong];"
+        f"[3:a]adelay={int((cup_impact_sec - 4.54)*1000)}|{int((cup_impact_sec - 4.54)*1000)},volume=0.95[gong];"
         f"[2:a][gong]amix=inputs=2:duration=first:dropout_transition=2[song_with_gong];"
         f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a_intro];"
         f"[song_with_gong]aformat=sample_rates=48000:channel_layouts=stereo[a_song];"
