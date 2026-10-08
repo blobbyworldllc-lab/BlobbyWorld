@@ -42,7 +42,10 @@ BANNED_UNSAFE_WORDS = [
 ]
 
 # Canonical phrases that legitimately contain a banned word; stripped before the safety scan.
-SAFE_PHRASES = ["dark sleek ponytail", "messy dark hair", "dark hair", "dark ponytail", "dark brown hair"]
+SAFE_PHRASES = [
+    "dark sleek ponytail", "messy dark hair", "dark hair", "dark ponytail", "dark brown hair",
+    "monster truck", "monster-truck", "zero angry", "no angry", "without angry", "zero bored", "no bored"
+]
 
 BANNED_COPYRIGHT_WORDS = [
     "cocomelon", "disney", "mickey", "paw patrol", "peppa", "baby shark", "pinkfong",
@@ -357,7 +360,7 @@ class QualityGate:
         r"\btracks?\s+the\s+car\s+driving\s+down\b"
     ]
 
-    def audit_screenplay_engagement(self, scenes: list[dict] | list[str]) -> tuple[bool, str, list[str]]:
+    def audit_screenplay_engagement(self, scenes: list[dict] | list[str], check_finale: bool = True) -> tuple[bool, str, list[str]]:
         """
         Pre-Flight Screenplay & Comedy Engagement Gate (HARD RULE):
         Analyzes scene descriptions BEFORE generation to guarantee 1M+ preschool retention:
@@ -365,7 +368,7 @@ class QualityGate:
         2. Mirror-Neuron Joy Lock: Characters must laugh, smile, giggle, or wink; zero bored/angry/serious faces.
         3. Stunt Joy Gate: Bumping bumpers or jumping MUST trigger explicit ecstatic laughter/cheering.
         4. Anti-Boring Wall: Rejects passive driving or static drone gliding without gags.
-        5. Joyous Climax & Clean Closure: Finale scene must feature triumphant celebration.
+        5. Joyous Climax & Clean Closure: Finale scene must feature triumphant celebration (when checking multi-scene screenplay).
         """
         failures = []
         parsed_scenes = []
@@ -404,8 +407,8 @@ class QualityGate:
             if has_stunt and not has_joy:
                 failures.append(f"Scene {num}: STUNT JOY FAILURE. Scene contains bumper bumps or jumps, but characters lack explicit ecstatic laughing/giggling reaction.")
 
-        # 6. Check finale scene closure
-        if parsed_scenes:
+        # 6. Check finale scene closure (for full multi-scene screenplay)
+        if check_finale and len(parsed_scenes) > 1:
             finale_text = (parsed_scenes[-1].get("description", "") + " " + parsed_scenes[-1].get("prompt", "")).lower()
             climax_tokens = ["climax", "soar", "fly", "flying", "sunset", "clouds", "confetti", "victory", "fade"]
             if not any(token in finale_text for token in climax_tokens):
@@ -508,7 +511,7 @@ def precheck_prompt_or_fail(prompt: str, scene_type: str = "general") -> str:
         raise ValueError(f"CRITICAL GATE FAILURE: Prompt rejected: {msg}")
     
     # Audit single prompt text against engagement and banned expressions
-    res_ok, res_msg, _ = quality_gate.audit_screenplay_engagement([{"scene_num": 1, "prompt": prompt}])
+    res_ok, res_msg, _ = quality_gate.audit_screenplay_engagement([{"scene_num": 1, "prompt": prompt}], check_finale=False)
     if not res_ok:
         raise ValueError(f"CRITICAL GATE FAILURE: Prompt failed engagement audit:\n{res_msg}")
     return enriched

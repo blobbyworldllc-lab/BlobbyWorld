@@ -1,96 +1,123 @@
 # 🎬 Blobby World Episode 5 — Master AI Video Generation Prompts (V2)
-## "Oops, We Won!" — High-Retention Toddler Comedy Slate (Ages 2–6)
+## "Oops, We Won!" — Hydraulic Stunts & Toddler Comedy Slate (Ages 2–6)
+
+> **Muse Model Note:** The cherry-red toy convertible car and the two vacuum bots (Bot 54 & Bot 45) are already confirmed and known to the model. Prompts focus 100% on **hydraulic stunts, slapstick comedy, and explosive joyful expressions**.
 
 ---
 
 ### 🚨 Critical Showrunner Rule: The Mirror-Neuron Joy Lock
 > **Why Angry/Bored Faces Kill Retention:**  
-> When toddler characters look bored, angry, or serious during stunts, kids (ages 2–6) subconsciously register danger, frustration, or emotional flatlining and scroll away.  
-> **The Pixar/Illumination Mandate:** Every bounce, jump, drift, and collision MUST radiate **pure rollercoaster euphoria**—open D-shaped laughing mouths, eyes crinkled with delight, hands in the air shouting *"WOOHOO!"*, squishy cheek giggles, and playful winks. Zero frowns, zero deadpan boredom.
+> When toddler characters look bored, angry, or serious during stunts, kids (ages 2–6) subconsciously register danger or boredom and scroll away.  
+> **The Mandate:** Every bounce, hydraulic hop, jump, backflip, drift, and collision MUST radiate **pure rollercoaster euphoria**—open D-shaped laughing mouths, eyes crinkled with delight, hands in the air shouting *"WOOHOO!"*, squishy giggles, and playful winks. Zero frowns, zero deadpan boredom.
 
 ---
 
-## ⚡ Option A (Recommended): 5 Targeted High-Energy Comedy Clips (12–15s each)
-*Shorter 12–15s generations give the AI generator tighter focus, maximizing explosive slapstick and continuous laughing expressions without decaying into passive driving. We will edit and stitch these seamlessly into the master timeline.*
+## ⚡ High-Octane Hydraulic Stunt Slate (12–15s Focused Clips)
 
-### 🎯 Clip A1: The Bouncy Marshmallow Bumper & Lowrider Giggles (12s)
-- **Fixes:** The bored/angry faces during bumper hits.
-- **Timestamp Target:** Song `00:38 – 00:50` (*"We're bouncing and bopping and spinning around!"*)
+---
+
+### 🚀 Stunt 1: The Monster Truck Hydraulic Backflip (15s)
+- **Concept:** A giant goofy cartoon monster truck chases the cherry-red car, which uses super-hydraulics to backflip clean over it!
+- **Target Song Timestamp:** Song `00:26 – 00:40` (*"Dodging and weaving, taking the lead! / Roaring crowd"*)
 - **Action Flow:**
-  - 0–4s: Red toy car hits rhythmic track bumps; suspension hops like a toddler lowrider.
-  - 4–8s: Both robot vacuums pop up in their seats with arms in the air shouting "WOOHOO!", heads thrown back in hysterical belly laughs, beaming wide open smiling digital eyes.
-  - 8–12s: Car gently taps a squishy purple cube marshmallow bumper with a cartoon **BOING!** Rival purple blob waves happily; robots do an ecstatic high-five.
-- **Copy-Paste Prompt:**
+  - 0–5s: A giant, goofy cartoon monster truck with bouncy oversized tires playfully revs up right behind the cherry-red car.
+  - 5–10s: Just as the monster truck pulls close, the red car's spring-loaded hydraulics fire: **BOING!** The car launches 20 feet airborne, executing a majestic slow-motion backflip directly over the giant monster truck!
+  - 10–15s: Upside down in mid-air, both robot vacuums look down, laughing hysterically, winking and waving goodbye with wide grinning digital eyes! The red car lands smoothly ahead on bouncy hydraulic shocks, both robots throwing their hands in the air shouting *"WOOHOO!"*.
+- **Copy-Paste Prompt for Muse:**
 ```text
-Cinematic 3D animation, Pixar and Illumination style, 4K family comedy. A shiny cherry-red toy convertible car bounces rhythmically along a colorful raceway with exaggerated squash-and-stretch lowrider hydraulics. Inside the cockpit, two cute robot vacuums (matte-black Bot 54 and charcoal Bot 45 with glowing emerald-green eyes) are having the absolute time of their lives—throwing their mechanical arms in the air like on a rollercoaster, heads thrown back in contagious belly laughs, huge open-mouthed grinning smiles, eyes crinkling with pure delight. The car gently bumper-taps a squishy purple marshmallow cube racer with an elastic cartoon boing. The purple racer giggles and waves; both robots high-five each other ecstatically. Bright sunny stadium lighting, zero bored, angry, or neutral expressions, 100% joyful toddler laughter.
+Cinematic 3D animation, Pixar and Illumination style, 4K family comedy. A giant goofy cartoon monster truck with oversized bouncing tires playfully chases the cherry-red toy convertible car on the raceway. Just as the monster truck pulls close, the red car activates super spring-loaded hydraulic suspension—BOING! The red car launches 20 feet high into the air, executing a majestic slow-motion backflip directly over the giant monster truck! Upside down in mid-air, both cute robot vacuums inside look down, laughing hysterically, winking and waving goodbye with wide grinning digital eyes. The red car lands smoothly ahead on bouncy hydraulic shocks, while both robots celebrate with rollercoaster hands in the air shouting woohoo. Sunny raceway, pure joyous preschool slapstick.
 ```
 
 ---
 
-### 🎯 Clip A2: The Pastel Jelly Trampoline Mega-Jump (12s)
-- **Fixes:** The flat/serious faces during the airborne jump.
-- **Timestamp Target:** Song `01:12 – 01:24` (*"Sending them over a big giant jump!"*)
+### 🦘 Stunt 2: Hydraulic Lowrider Funk Bounce & Bumper Hop (12s)
+- **Concept:** Car dances and hops on 2/3 wheels to the funk beat, then pogo-jumps over track bumper cones.
+- **Target Song Timestamp:** Song `00:38 – 00:50` (*"We're bouncing and bopping and spinning around!"*)
 - **Action Flow:**
-  - 0–4s: Red car gently nudges giant squishy Mint-Green Blob from behind. The blob compresses into an elastic trampoline cushion.
-  - 4–8s: **BOING!** The car catapults 25 feet into the air in majestic slow motion over a rainbow track banner.
-  - 8–12s: Weightless apex! Both robots throw their hands up cheering with pure unadulterated joy, huge ecstatic open-mouthed laughs, wobbling squishy cheeks, catching floating candy confetti mid-air, giggling uncontrollably before a smooth cushioned touchdown.
-- **Copy-Paste Prompt:**
+  - 0–5s: Cherry-red car rocks high-tech bouncy hydraulic suspension, hopping rhythmically down the track like a funny lowrider on two wheels and three wheels to the funk rhythm.
+  - 5–8s: Both robot vacuums bounce happily out of their seats to the musical beat, heads thrown back in contagious belly laughs, arms waving in the air shouting *"WOOHOO!"*.
+  - 8–12s: The car uses a quick hydraulic front-end pogo jump to cleanly leap right over a colorful row of track bumper cones, landing with an elastic squishy bounce and high-fiving.
+- **Copy-Paste Prompt for Muse:**
 ```text
-High-end 3D animated toddler comedy, Pixar quality. A cute cherry-red cartoon racecar gently nudges a giant squishy mint-green pastel jelly blob on the track. The blob compresses like an elastic trampoline cushion with a funny rubber boing, launching the red car 25 feet high into the clear blue sunny sky! In mid-air slow-motion weightlessness, two cute robot racers throw their hands up cheering with pure unadulterated joy, huge open D-shaped laughing mouths, eyes squeezed in delighted giggles, cheeks wobbling happily in the wind. Floating pastel confetti sparkles around the car. Safe, thrilling, euphoric children's rollercoaster moment, bright colorful sky, zero fear, zero frowns, purely ecstatic celebration.
+3D Pixar-style toddler action comedy. The cherry-red toy convertible car rocks high-tech bouncy hydraulic suspension, hopping rhythmically down the track like a funny lowrider on two wheels and three wheels! Both robot vacuums inside bounce happily out of their seats to the musical beat, heads thrown back in contagious belly laughs, mechanical arms waving in the air shouting woohoo with huge beaming smiles. The car uses a quick hydraulic front-end pogo jump to cleanly leap right over a colorful row of track bumper cones, landing with a satisfying squishy bounce. Bright sunny lighting, ecstatic preschool joy.
 ```
 
 ---
 
-### 🎯 Clip A3: Track Puddle Splash & Windshield Wiper Comedy (12s)
-- **Fixes:** Passive driving stretches; injects sensory water slapstick.
-- **Timestamp Target:** Song `01:06 – 01:18` (*"Here come the blobs / Sliding and slipping"*)
+### 🏎️ Stunt 3: Two-Wheel Hydraulic Tilt Slalom & Marshmallow Boing (12s)
+- **Concept:** Car tilts onto two side wheels to squeeze through tight marshmallow barriers with giggles.
+- **Target Song Timestamp:** Song `00:50 – 01:02` (*"Fastest little racers / Built to last"*)
 - **Action Flow:**
-  - 0–4s: Car speeds toward a giant, sparkling track water puddle with colorful rubber ducks floating in it.
-  - 4–8s: **SPLASH!** A giant cartoon sheet of warm bubbly water sprays up in slow motion across the windshield.
-  - 8–12s: Oversized cartoon wipers go *SWISH-SWISH-SWISH* with funny rubber squeaks. Looking through the glass, both robots wear silly bubble beards on their visors, making funny giggling faces and winking directly at the toddler audience.
-- **Copy-Paste Prompt:**
+  - 0–4s: Red car hits hydraulic switch and tilts up onto its two right wheels, gliding effortlessly through a narrow gap between bouncing marshmallow track walls!
+  - 4–8s: Both robot vacuums lean with the tilt, giggling uncontrollably and exchanging an ecstatic high-five.
+  - 8–12s: Car drops back onto four wheels, gently bumper-tapping a squishy purple marshmallow cube with an elastic **BOING!** Both robots celebrate with wide smiling digital eyes.
+- **Copy-Paste Prompt for Muse:**
 ```text
-Cinematic 3D cartoon animation, vibrant Illumination style. A glossy cherry-red toy convertible races through a giant crystal-clear track puddle with a colossal, bubbly cartoon water SPLASH! In slow motion, playful warm water droplets and tiny floating yellow rubber ducks spray into the air. Oversized cartoon windshield wipers rapidly squeak back and forth across the glass. Behind the windshield, two cute robot vacuums sport silly soap bubble beards and foam hats, laughing hysterically at each other, pressing funny grinning faces against the glass and winking happily at the camera. Sunny daylight, sparkling water refraction, highly readable expressive slapstick, contagious preschool laughter.
+Vibrant 3D animated comedy, Illumination entertainment style. The cherry-red toy convertible car hits a hydraulic switch and tilts up onto its two right wheels, gliding effortlessly through a narrow gap between bouncing marshmallow track walls! Both robot vacuums inside lean with the tilt, giggling uncontrollably and high-fiving. The car drops back onto four wheels, gently bumper-tapping a squishy purple marshmallow cube racer with a cartoon boing! Both robots laugh with pure joyful preschool laughter and wide smiling eyes.
 ```
 
 ---
 
-### 🎯 Clip A4: Ice Hazard 360 Spin & Whirring Rotary Buffer Brushes (15s)
-- **Fixes:** Audio downbeat lock for *"Brushes are spinning and cleaning the track"*.
-- **Timestamp Target:** Song `01:24 – 01:38`
+### 🧼 Stunt 4: Track Carwash Bubble Bath & Windshield Wiper Comedy (12s)
+- **Concept:** Giant soap bubble mountain + squeaky wiper comedy with bubble beards.
+- **Target Song Timestamp:** Song `01:06 – 01:18` (*"Here come the blobs / Sliding and slipping"*)
 - **Action Flow:**
-  - 0–5s: Car hits sparkling blue ice curve, entering a comical 360-degree fidget-spinner spin. Robots spin their steering wheel like a carousel, laughing with silly spiral eyes.
-  - 5–10s: Bot 45's undercarriage emergency vacuum activates—twin giant fuzzy rotary buffer brushes drop down onto the ice, whirring and spinning furiously, kicking up harmless glitter snow.
-  - 10–15s: The spinning brushes polish a crystal-clear, high-traction mirror path directly down the ice track! The car grips and shoots forward like a rocket. Robots spot a colossal golden championship trophy cup on the horizon, eyes bulging in comical happy surprise.
-- **Copy-Paste Prompt:**
+  - 0–4s: Red car speeds under an open-air track carwash arch; giant mounds of pastel rainbow bubbles cover the car.
+  - 4–8s: Both robots sport silly soap bubble beards and bubble hats on their casings, throwing arms in the air, laughing hysterically.
+  - 8–12s: Oversized cartoon wipers squeak across the windshield with rubbery sounds; robots press smiling faces to the glass and wink directly at the audience.
+- **Copy-Paste Prompt for Muse:**
 ```text
-3D animated children's comedy, Pixar style. A cherry-red toy convertible slides onto a sparkling crystal-blue ice track curve, executing a smooth, comical 360-degree flat spin like a giant fidget spinner. Two cute robot vacuums inside laugh gleefully, turning the loose steering wheel and holding on for a fun ride. Suddenly, twin oversized fuzzy rotary cleaning buffer brushes deploy beneath the car chassis, whirring and spinning rapidly against the ice, buffing the frozen surface into a squeaky-clean, mirror-polished high-grip road with showers of harmless glitter snow. The car snaps out of the spin and accelerates forward with traction. Looking ahead, both robots spot a gigantic 15-foot golden trophy cup sitting on the track, their glowing green digital eyes widening in hilarious happy astonishment.
+Cinematic 3D animation, Pixar and Illumination style, 4K family comedy. Two cute robot vacuums drive their shiny cherry-red toy convertible car into a whimsical open-air track carwash. Fluffy mounds of warm pastel rainbow soap bubbles cover the windshield. Both robots sport silly soap bubble beards and foam hats on their casings, throwing their mechanical arms in the air, laughing hysterically with wide grinning digital smiles. Oversized cartoon windshield wipers squeak across the glass, clearing a path as the robots wink cheerfully directly at the toddler audience. Bright sunny daylight, zero bored, angry, or serious expressions, pure contagious preschool laughter.
 ```
 
 ---
 
-### 🎯 Clip A5: Flying Climax — Rocket Wings Soaring into Sunset Clouds (12s)
-- **Fixes:** Episode finale energy; provides the ultimate triumphant climax.
-- **Timestamp Target:** Song `02:22 – 02:32` (*"Zooming away into bright day!"*)
+### 🦆 Stunt 5: Water Puddle Splash & Rubber Ducky Bonk (12s)
+- **Concept:** Giant puddle splash + rubber ducky bounces onto robot head with giggles.
+- **Target Song Timestamp:** Song `01:12 – 01:24` (*"Give 'em a nudge, give 'em a bump"*)
 - **Action Flow:**
-  - 0–4s: Red car revs up on golden glitter track surrounded by cheering pastel blobs.
-  - 4–8s: Pop! Sleek cartoon wings sprout from the car doors and twin cyan jet thrusters ignite. The car lifts off the tarmac, soaring up into golden sunset clouds.
-  - 8–12s: Flying high into the sky trailing a rainbow confetti wake. Both robots wave out the cockpit shouting goodbye with giant beaming grins. Gentle cinematic fade to black.
-- **Copy-Paste Prompt:**
+  - 0–4s: Red car races toward a sparkling track puddle filled with floating yellow rubber duckies.
+  - 4–8s: **SPLASH!** Colossal warm cartoon water sheet sprays into the air in slow motion.
+  - 8–12s: A tiny rubber ducky lands on Bot 54's head with a gentle squeak; Bot 45 points and doubles over in laughter. Both robots throw their hands up shouting *"WOOHOO!"*.
+- **Copy-Paste Prompt for Muse:**
+```text
+High-end 3D animated toddler comedy, Pixar quality. The shiny cherry-red toy convertible car driven by two cute robot vacuums hits a giant crystal-clear track puddle with an enormous, bubbly cartoon water SPLASH! In slow motion, warm water droplets and tiny floating yellow rubber duckies spray into the air. One rubber ducky lands on the robot vacuum's casing with a gentle cartoon squeak; the other robot points at it and doubles over in joyful giggles. Both robots laugh ecstatically with open-mouthed delight, throwing their hands up shouting woohoo. Sparkling sunny lighting, zero frowns or boredom, 100% euphoric toddler comedy.
+```
+
+---
+
+### 🌀 Stunt 6: Ice Hazard 360 Spin & Whirring Rotary Buffer Brushes (15s)
+- **Concept:** 1:1 lyric downbeat sync for *"Brushes are spinning and cleaning the track"*.
+- **Target Song Timestamp:** Song `01:24 – 01:38`
+- **Action Flow:**
+  - 0–5s: Car hits blue ice curve, entering a comical 360-degree fidget-spinner spin while robots laugh gleefully.
+  - 5–10s: Undercarriage rotary buffer brushes deploy onto the ice, whirring furiously and buffing a squeaky mirror-grip path with glitter snow.
+  - 10–15s: Car grips and rockets forward. Looking ahead, robots spot the giant 15-foot gold championship trophy cup on the track, eyes widening in comical happy astonishment.
+- **Copy-Paste Prompt for Muse:**
+```text
+3D animated children's comedy, Pixar style. The cherry-red toy convertible car slides onto a glittering crystal-blue ice track curve, executing a smooth, comical 360-degree flat spin like a giant fidget spinner. Two cute robot vacuums inside laugh gleefully, turning the loose steering wheel and holding on for a fun ride. Suddenly, twin oversized fuzzy rotary cleaning buffer brushes deploy beneath the car chassis, whirring and spinning rapidly against the ice, buffing the frozen surface into a squeaky-clean, mirror-polished high-grip road with showers of harmless glitter snow. The car snaps out of the spin and accelerates forward with traction while both robots celebrate with cheerful giggles and winks.
+```
+
+---
+
+### 🏆 Stunt 7: Giant Gold Trophy Helmet Dome & Finish Line (15s)
+- **Concept:** Car bumper taps trophy pedestal (**GONG!**) $\to$ trophy topples over car like an oversized golden bell helmet $\to$ motors across finish line on tiny wheels!
+- **Target Song Timestamp:** Song `01:44 – 02:00` (*"Crashed right into it / Shiny gold trophy all over our face"*)
+- **Action Flow:**
+  - 0–5s: Car slides sideways toward podium; front bumper taps trophy pedestal with a comic bronze gong chime.
+  - 5–10s: Giant golden cup topples inverted in ultra-slow motion, landing squarely over the car like an oversized golden dome helmet.
+  - 10–15s: Two pairs of glowing green digital eyes blink open through the trophy handles, laughing as tiny red wheels underneath motor across the checkered line to win!
+- **Copy-Paste Prompt for Muse:**
+```text
+Grand celebratory finale 3D animation, Pixar tier. The shiny cherry-red toy convertible car with two cute robot vacuums approaches the finish line and gently bumper-taps the pedestal of a colossal 15-foot golden championship trophy cup with a comic gong chime. The giant golden trophy slowly topples inverted, landing squarely over the car like an oversized golden bell helmet dome! Two pairs of glowing green digital eyes blink open through the trophy handles, laughing joyously as the tiny red wheels underneath motor across the checkered line. Giant rainbow confetti bursts overhead; both robots give proud thumbs-up to the toddler audience, cheering in victory.
+```
+
+---
+
+### ☁️ Stunt 8: Flying Rocket Wings Finale Climax (12s)
+- **Concept:** Car sprouts wings and soars into golden sunset clouds trailing rainbow confetti.
+- **Target Song Timestamp:** Song `02:22 – 02:32` (*"Zooming away into bright day!"*)
+- **Copy-Paste Prompt for Muse:**
 ```text
 Grand celebratory finale 3D animation, Pixar tier. Center stage on a golden stadium raceway, the cherry-red toy car revs up among cheering pastel blob fans. Cartoon glider wings smoothly deploy from the car doors and glowing cyan thrusters ignite beneath the rear bumper. The car gracefully lifts off into the air, soaring up into breathtaking warm golden-hour sunset clouds. A brilliant rainbow confetti and sparkling star trail streams behind the flying car. Both robot vacuums lean out waving cheerfully with giant ecstatic smiles and joyous winks to the toddler audience. Cinematic camera tracking, warm golden backlighting, uplifting triumphant closure, gentle fade to black.
 ```
-
----
-
-## 🏎️ Option B: Complete 8-Scene Master Suite (20s Each)
-*If you prefer generating full continuous 20-second blocks from start to finish:*
-
-1. **Scene 01 (00:00–00:20):** Starting Grid Wheel Tug-of-War, head bonk, steering wheel pops off, scramble triggers accidental 360° spin launch with giant open laughs.
-2. **Scene 02 (00:20–00:40):** High-speed slalom between candy cones; helmet flies off & caught deadpan; playful cockpit arm-wrestling & winking banter; takes 1st place on stadium jumbotron.
-3. **Scene 03 (00:40–01:00):** *[Includes Clip A1]* Lowrider hydraulic bounces; arms in the air shouting "WOOHOO!"; Zoombot flying drone loop-de-loop; purple cube marshmallow bumper boing.
-4. **Scene 04 (01:00–01:20):** *[Includes Clips A2 & A3]* Pastel blobs chase; giant puddle SPLASH & squeaky wiper comedy; mint blob trampoline launches car 25ft airborne with ecstatic cheers.
-5. **Scene 05 (01:20–01:38):** *[Includes Clip A4]* Fidget spinner ice slide; twin rotary buffer brushes polish track locked to *"Brushes are spinning"*; giant golden championship trophy looms ahead.
-6. **Scene 06 (01:38–01:56):** Sideways funk drift; comic freeze-frame look; front bumper taps trophy pedestal (**GONG!**); giant trophy topples over car like an oversized gold helmet dome.
-7. **Scene 07 (01:56–02:16):** Golden trophy car motors across finish line on tiny wheels; black-and-white checkered line snaps; robots peek through trophy handles with clumsy high-five; cheering victory lap with pastel blobs.
-8. **Scene 08 (02:16–02:32):** *[Includes Clip A5]* Trophy victory donut; checkered flag wave; wings deploy and car soars into sunset clouds trailing rainbow confetti; gentle 2s fade to black.
