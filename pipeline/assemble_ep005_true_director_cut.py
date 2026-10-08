@@ -216,9 +216,9 @@ def assemble():
     print("[13/15] Loading Stunt 07: Finish Line Crossing & Trophy Dome Crash (240 frames)...")
     c_stunt7 = load_frames(EP_DIR / "fast-track-15s-stunt7-trophydome-locked.mp4", 0.0, exact_count=240)
 
-    # 14. Victory Lane Parade & Comical Fist-Bump Through Trophy Handle
-    print("[14/15] Loading Victory Parade & Fist-Bump Through Trophy Handle (294 frames)...")
-    c_parade = load_frames(EP_DIR / "scene07-v4.mp4", 7.75, exact_count=294)
+    # 14. Stunt 09: Trophy Dome Reveal, Laughing Celebration & Victory Lane Parade
+    print("[14/15] Loading Stunt 09: Trophy Reveal & Victory Parade (294 frames)...")
+    c_stunt9 = load_frames(EP_DIR / "fast-track-15s-stunt9-trophyreveal-locked.mp4", 0.0, exact_count=294)
 
     # 15. Stunt 08: THE TRUE FINAL SCENE — Pop-Out Wings & Rocket Sunset Flight
     print("[15/15] Loading Stunt 08: THE TRUE FINAL SCENE Rocket Wings Sunset Flight (366 frames)...")
@@ -268,8 +268,8 @@ def assemble():
     # In stunt 7, cup crashes at frame 216:
     cup_impact_master_frame = trophy_impact_start_frame + 216 - 8
     
-    # 13 -> 14: Confetti flash into Victory Parade through Trophy Handle
-    append_with_transition(timeline, c_parade, t_flash, 8)
+    # 13 -> 14: Confetti flash into Stunt 09 Trophy Reveal & Victory Parade
+    append_with_transition(timeline, c_stunt9, t_flash, 8)
     
     # 14 -> 15: Sky boost launch into THE TRUE FINAL SCENE: Rocket Wings Sunset Flight
     append_with_transition(timeline, c_stunt8, t_sky_launch, 8)
