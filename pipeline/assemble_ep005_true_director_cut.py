@@ -1,13 +1,16 @@
 """
-assemble_ep005_true_director_cut.py — Definitive Master Cut with All User Critiques Fixed
+assemble_ep005_true_director_cut.py — Definitive Master Cut with Stunts 11 & 12
 ========================================================================================
-1. REMOVED the bad red tires driving shot completely.
-2. RESTORED the smoking broken monster truck on the side with detached wheel (from stunt1-backflip-v3).
-3. RESTORED the toy duck on Bot 45's head with Bot 54 pointing and laughing (stunt5 full clip).
-4. INCLUDED the helmet blowing off and the bot handing over replacement (scene02-v2).
-5. INCLUDED pastel blobs blocking the road before the mint trampoline jump (scene04-v2).
-6. SEAMLESS CLIMAX: Cup crashes -> Roombas look through trophy handle and fist-bump ->
-   ONE DEFINITIVE TAKEOFF into the golden sunset with pop-out wings and winking Roomba (stunt8).
+1. STUNTS 11 & 12 INTEGRATED: Replaced old awkward donut clips (0:21-0:23 and 0:31-0:33)
+   with Stunt 11 (Arena Entry, Cheering crowds, starting grid lineup, steering wheel comedy)
+   and Stunt 12 (Traffic lights turn green, race launch, helmet blow-off gag & "WOOHOO!" celebration).
+2. REMOVED the bad red tires driving shot completely.
+3. RESTORED the smoking broken monster truck on the side with detached wheel (stunt1-backflip-v3).
+4. RESTORED the toy duck on Bot 45's head with Bot 54 pointing and laughing (stunt5).
+5. INCLUDED pastel blobs roadblock before the full mint blob airborne trampoline jump (scene04-v2).
+6. SEAMLESS CLIMAX: Cup crashes @ exact 112.67s downbeat -> Roombas victory parade (stunt9) ->
+   Puzzled judges, TV cameraman with spiral eyes & blobs cheering (stunt10) ->
+   ONE AND ONLY TAKEOFF into the golden sunset with pop-out wings and winking Roomba (stunt8).
 7. ZERO artificial duplicate takeoffs. Stunt 8 IS the final scene.
 """
 
@@ -186,64 +189,60 @@ def assemble():
     print("=========================================================================")
 
     # 1. Official Channel Intro
-    print("[01/15] Loading official channel intro (121 frames)...")
+    print("[01/14] Loading official channel intro (121 frames)...")
     c_intro = load_frames(INTRO_PATH, 0.0, 5.04, exact_count=121)
 
     # 2. Stunt 04: Carwash Bubble Bath (FIRST before race)
-    print("[02/15] Loading Stunt 04: Carwash Bubble Bath & Wiper Wink (312 frames)...")
+    print("[02/14] Loading Stunt 04: Carwash Bubble Bath & Wiper Wink (312 frames)...")
     c_stunt4 = load_frames(EP_DIR / "stunt4-carwash-locked.mp4", 0.0, exact_count=312)
 
-    # 3. Starting Grid Rev-Up & Dizzy Cockpit Bonk
-    print("[03/15] Loading Starting Grid Rev-Up & Cockpit Bonk (132 frames)...")
-    c_grid = load_frames(EP_DIR / "scene01-v3.mp4", 2.0, exact_count=132)
+    # 3. Stunt 11: Arena Entry, Waving to Cheering Crowd & Starting Grid Lineup
+    print("[03/14] Loading Stunt 11: Arena Entry & Starting Grid Lineup (224 frames)...")
+    c_stunt11 = load_frames(EP_DIR / "fast-track-10s-stunt11-arena-locked.mp4", 0.0, exact_count=224)
 
-    # 4. Speedway Launch & 360 Spin
-    print("[04/15] Loading Speedway Launch & 360 Spin (132 frames)...")
-    c_launch = load_frames(EP_DIR / "scene01-v3.mp4", 14.333, exact_count=132)
+    # 4. Stunt 12: Race Launch, Green Lights, Helmet Blow-Off Gag & WOOHOO Acceleration!
+    print("[04/14] Loading Stunt 12: Race Launch & Helmet Blow-Off Gag (224 frames)...")
+    c_stunt12 = load_frames(EP_DIR / "fast-track-10s-stunt12-launch-locked.mp4", 0.0, exact_count=224)
 
-    # 5. Helmet Flying Off & Hand-off Replacement Gag
-    print("[05/15] Loading Helmet Fly-Off & Hand-off Replacement Gag (132 frames)...")
-    c_helmet = load_frames(EP_DIR / "scene02-v2.mp4", 0.0, exact_count=132)
+    # 5. Stunt 01: Monster Truck Backflip WITH SMOKING BROKEN TRUCK ON SIDE (NO RED TIRES)
+    print("[05/14] Loading Stunt 01: Monster Truck Backflip & Broken Smoking Truck (303 frames)...")
+    c_stunt1_v3 = load_frames(EP_DIR / "stunt1-backflip-v3-locked.mp4", 0.0, exact_count=303)
 
-    # 6. Stunt 01: Monster Truck Backflip WITH SMOKING BROKEN TRUCK ON SIDE (NO RED TIRES)
-    print("[06/15] Loading Stunt 01: Monster Truck Backflip & Broken Smoking Truck (312 frames)...")
-    c_stunt1_v3 = load_frames(EP_DIR / "stunt1-backflip-v3-locked.mp4", 0.0, exact_count=312)
+    # 6. Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump (START AT 1.0s: 1S PORSCHE MISMATCH REMOVED)
+    print("[06/14] Loading Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump (232 frames, start 1.0s)...")
+    c_stunt2 = load_frames(EP_DIR / "stunt2-lowrider-locked.mp4", 1.0, exact_count=232)
 
-    # 7. Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump (START AT 1.0s: 1S PORSCHE MISMATCH REMOVED)
-    print("[07/15] Loading Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump (240 frames, start 1.0s)...")
-    c_stunt2 = load_frames(EP_DIR / "stunt2-lowrider-locked.mp4", 1.0, exact_count=240)
+    # 7. Stunt 03: Marshmallow Barrier Squish & Spring Bounce
+    print("[07/14] Loading Stunt 03: Marshmallow Barrier Squish (200 frames)...")
+    c_stunt3 = load_frames(EP_DIR / "fast-track-15s-stunt3-marshmallow-locked.mp4", 0.0, exact_count=200)
 
-    # 8. Stunt 03: Marshmallow Barrier Squish & Spring Bounce
-    print("[08/15] Loading Stunt 03: Marshmallow Barrier Squish (204 frames)...")
-    c_stunt3 = load_frames(EP_DIR / "fast-track-15s-stunt3-marshmallow-locked.mp4", 0.0, exact_count=204)
+    # 8. Pastel Blobs Roadblock & Mint Blob Trampoline Launch Airborne! (FULL AIRBORNE SKY LAUNCH RESTORED)
+    print("[08/14] Loading Pastel Blobs Roadblock & Full Mint Trampoline Launch (384 frames)...")
+    c_blobs = load_frames(EP_DIR / "scene04-v2.mp4", 4.0, exact_count=384)
 
-    # 9. Pastel Blobs Roadblock & Mint Blob Trampoline Launch Airborne! (FULL AIRBORNE SKY LAUNCH RESTORED)
-    print("[09/15] Loading Pastel Blobs Roadblock & Full Mint Trampoline Launch (392 frames)...")
-    c_blobs = load_frames(EP_DIR / "scene04-v2.mp4", 4.0, exact_count=392)
+    # 9. Stunt 05: Water Puddle Splash, Rubber Duck on Head & Laughing Bot (PERFECT LYRICAL MATCH)
+    print("[09/14] Loading Stunt 05: Water Puddle Splash & Ducky on Bot's Head (288 frames)...")
+    c_stunt5 = load_frames(EP_DIR / "stunt5-puddle-locked.mp4", 0.0, exact_count=288)
 
-    # 10. Stunt 05: Water Puddle Splash, Rubber Duck on Head & Laughing Bot (PERFECT LYRICAL MATCH)
-    print("[10/15] Loading Stunt 05: Water Puddle Splash & Ducky on Bot's Head (296 frames)...")
-    c_stunt5 = load_frames(EP_DIR / "stunt5-puddle-locked.mp4", 0.0, exact_count=296)
+    # 10. Stunt 06: Ice Turn Drift, Rotary Vacuum Brushes Cleaning Track (PERFECT LYRICAL MATCH)
+    print("[10/14] Loading Stunt 06: Ice Turn Drift & Vacuum Brushes Cleaning Track (288 frames)...")
+    c_stunt6 = load_frames(EP_DIR / "stunt6-icespin-locked.mp4", 0.0, exact_count=288)
 
-    # 11. Stunt 06: Ice Turn Drift, Rotary Vacuum Brushes Cleaning Track (PERFECT LYRICAL MATCH)
-    print("[11/15] Loading Stunt 06: Ice Turn Drift & Vacuum Brushes Cleaning Track (309 frames)...")
-    c_stunt6 = load_frames(EP_DIR / "stunt6-icespin-locked.mp4", 0.0, exact_count=309)
-
-    # 12. Stunt 07: Finish Line Crossing & Giant Gold Trophy Dome Crash (PERFECT LYRICAL MATCH: CRASH @ 112.67s)
-    print("[12/15] Loading Stunt 07: Finish Line Crossing & Trophy Dome Crash (240 frames)...")
+    # 11. Stunt 07: Finish Line Crossing & Giant Gold Trophy Dome Crash (PERFECT LYRICAL MATCH: CRASH @ 112.67s)
+    print("[11/14] Loading Stunt 07: Finish Line Crossing & Trophy Dome Crash (240 frames)...")
     c_stunt7 = load_frames(EP_DIR / "fast-track-15s-stunt7-trophydome-locked.mp4", 0.0, exact_count=240)
 
-    # 13. Stunt 09: Trophy Dome Reveal, Laughing Celebration & Victory Lane Parade
-    print("[13/15] Loading Stunt 09: Trophy Reveal & Victory Parade (366 frames)...")
+    # 12. Stunt 09: Trophy Dome Reveal, Laughing Celebration & Victory Lane Parade
+    print("[12/14] Loading Stunt 09: Trophy Reveal & Victory Parade (366 frames)...")
     c_stunt9 = load_frames(EP_DIR / "fast-track-15s-stunt9-trophyreveal-locked.mp4", 0.0, exact_count=366)
 
-    # 14. Stunt 10: Puzzled Judges, TV Cameraman with Spiral Eyes & Pastel Blobs Scratching Heads & Cheering
-    print("[14/15] Loading Stunt 10: Puzzled Judges, Cameraman & Blobs Cheering (336 frames)...")
+    # 13. Stunt 10: Puzzled Judges, TV Cameraman with Spiral Eyes & Pastel Blobs Scratching Heads & Cheering
+    print("[13/14] Loading Stunt 10: Puzzled Judges, Cameraman & Blobs Cheering (336 frames)...")
     c_stunt10 = load_frames(EP_DIR / "fast-track-20s-stunt10-winnerscircle-v2-locked.mp4", 0.0, exact_count=336)
 
-    # 15. Stunt 08: THE ONE AND ONLY TAKEOFF — Pop-Out Wings & Rocket Sunset Flight
-    print("[15/15] Loading Stunt 08: THE ONLY TAKEOFF Rocket Wings Sunset Flight (366 frames)...")
-    c_stunt8 = load_frames(EP_DIR / "fast-track-15s-stunt8-sunset-locked.mp4", 0.0, exact_count=366)
+    # 14. Stunt 08: THE ONE AND ONLY TAKEOFF — Pop-Out Wings & Rocket Sunset Flight
+    print("[14/14] Loading Stunt 08: THE ONLY TAKEOFF Rocket Wings Sunset Flight (364 frames)...")
+    c_stunt8 = load_frames(EP_DIR / "fast-track-15s-stunt8-sunset-locked.mp4", 0.0, exact_count=364)
 
     timeline = []
     print("\nStitching master timeline with seamless 2026 transitions...")
@@ -252,47 +251,44 @@ def assemble():
     # 1 -> 2: Sunlight flare into Carwash FIRST
     append_with_transition(timeline, c_stunt4, t_flare, 8)
     
-    # 2 -> 3: Whip pan into Starting Grid Rev-Up
-    append_with_transition(timeline, c_grid, t_whip, 8)
+    # 2 -> 3: Whip pan into Stunt 11: Arena Entry & Starting Grid Lineup
+    append_with_transition(timeline, c_stunt11, t_whip, 8)
     
-    # 3 -> 4: Comic pop into Speedway Launch & 360 Spin
-    append_with_transition(timeline, c_launch, t_pop, 8)
+    # 3 -> 4: Comic pop into Stunt 12: Race Launch, Green Lights & Helmet Blow-Off Gag
+    append_with_transition(timeline, c_stunt12, t_pop, 8)
     
-    # 4 -> 5: Speed blur whip into Helmet Fly-Off & Replacement Hand-Off
-    append_with_transition(timeline, c_helmet, t_speed_whip, 8)
+    # 4 -> 5: Speed blur whip into Stunt 01 Backflip & Broken Smoking Monster Truck
+    append_with_transition(timeline, c_stunt1_v3, t_speed_whip, 8)
     
-    # 5 -> 6: Comic pop into Stunt 01 Backflip & Broken Smoking Monster Truck
-    append_with_transition(timeline, c_stunt1_v3, t_pop, 8)
-    
-    # 6 -> 7: Comic pop bounce into Lowrider Pogo Jump
+    # 5 -> 6: Comic pop bounce into Lowrider Pogo Jump
     append_with_transition(timeline, c_stunt2, t_pop, 8)
     
-    # 7 -> 8: Donut swirl into Marshmallow Barrier Squish
+    # 6 -> 7: Donut swirl into Marshmallow Barrier Squish
     append_with_transition(timeline, c_stunt3, t_donut, 8)
     
-    # 8 -> 9: Comic pop into Blobs Roadblock & Full Mint Blob Trampoline Jump
+    # 7 -> 8: Comic pop into Blobs Roadblock & Full Mint Blob Trampoline Jump
     append_with_transition(timeline, c_blobs, t_pop, 8)
     
-    # 9 -> 10: Speed blur whip into Full Water Puddle Splash & Ducky On Head Laugh
+    # 8 -> 9: Speed blur whip into Full Water Puddle Splash & Ducky On Head Laugh
     append_with_transition(timeline, c_stunt5, t_speed_whip, 8)
     
-    # 10 -> 11: Whip pan into Ice Turn Drift & Vacuum Brushes Cleaning Track
+    # 9 -> 10: Whip pan into Ice Turn Drift & Vacuum Brushes Cleaning Track
     append_with_transition(timeline, c_stunt6, t_whip, 8)
     
-    # 11 -> 12: Metallic shockwave into Finish Line Trophy Collision
+    # 10 -> 11: Metallic shockwave into Finish Line Trophy Collision
     trophy_impact_start_frame = len(timeline)
     append_with_transition(timeline, c_stunt7, t_shockwave, 8)
     
     # In stunt 7, cup crashes at frame 216:
     cup_impact_master_frame = trophy_impact_start_frame + 216 - 8
     
-    # 12 -> 13: Confetti flash into Stunt 09 Trophy Reveal & Victory Parade
+    # 11 -> 12: Confetti flash into Stunt 09 Trophy Reveal & Victory Parade
     append_with_transition(timeline, c_stunt9, t_flash, 8)
     
-    # 13 -> 14: Comic pop into Stunt 10 Puzzled Judges, Cameraman & Blobs Cheering
+    # 12 -> 13: Comic pop into Stunt 10 Puzzled Judges, Cameraman & Blobs Cheering
     append_with_transition(timeline, c_stunt10, t_pop, 8)
 
-    # 14 -> 15: Sky boost launch into THE ONE AND ONLY TAKEOFF: Rocket Wings Sunset Flight
+    # 13 -> 14: Sky boost launch into THE ONE AND ONLY TAKEOFF: Rocket Wings Sunset Flight
     append_with_transition(timeline, c_stunt8, t_sky_launch, 8)
 
     # Gentle 1.8s fade to black on the final fading musical note
