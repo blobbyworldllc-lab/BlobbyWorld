@@ -209,27 +209,27 @@ def assemble():
     print("[06/15] Loading Stunt 01: Monster Truck Backflip & Broken Smoking Truck (312 frames)...")
     c_stunt1_v3 = load_frames(EP_DIR / "stunt1-backflip-v3-locked.mp4", 0.0, exact_count=312)
 
-    # 7. Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump
-    print("[07/15] Loading Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump (264 frames)...")
-    c_stunt2 = load_frames(EP_DIR / "stunt2-lowrider-locked.mp4", 0.0, exact_count=264)
+    # 7. Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump (START AT 1.0s: 1S PORSCHE MISMATCH REMOVED)
+    print("[07/15] Loading Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump (240 frames, start 1.0s)...")
+    c_stunt2 = load_frames(EP_DIR / "stunt2-lowrider-locked.mp4", 1.0, exact_count=240)
 
     # 8. Stunt 03: Marshmallow Barrier Squish & Spring Bounce
     print("[08/15] Loading Stunt 03: Marshmallow Barrier Squish (204 frames)...")
     c_stunt3 = load_frames(EP_DIR / "fast-track-15s-stunt3-marshmallow-locked.mp4", 0.0, exact_count=204)
 
-    # 9. Pastel Blobs Roadblock & Mint Blob Trampoline Launch Airborne! (PERFECT LYRICAL MATCH)
-    print("[09/15] Loading Pastel Blobs Roadblock & Mint Trampoline Launch (336 frames)...")
-    c_blobs = load_frames(EP_DIR / "scene04-v2.mp4", 4.5, exact_count=336)
+    # 9. Pastel Blobs Roadblock & Mint Blob Trampoline Launch Airborne! (FULL AIRBORNE SKY LAUNCH RESTORED)
+    print("[09/15] Loading Pastel Blobs Roadblock & Full Mint Trampoline Launch (392 frames)...")
+    c_blobs = load_frames(EP_DIR / "scene04-v2.mp4", 4.0, exact_count=392)
 
     # 10. Stunt 05: Water Puddle Splash, Rubber Duck on Head & Laughing Bot (PERFECT LYRICAL MATCH)
-    print("[10/15] Loading Stunt 05: Water Puddle Splash & Ducky on Bot's Head (288 frames)...")
-    c_stunt5 = load_frames(EP_DIR / "stunt5-puddle-locked.mp4", 0.0, exact_count=288)
+    print("[10/15] Loading Stunt 05: Water Puddle Splash & Ducky on Bot's Head (296 frames)...")
+    c_stunt5 = load_frames(EP_DIR / "stunt5-puddle-locked.mp4", 0.0, exact_count=296)
 
     # 11. Stunt 06: Ice Turn Drift, Rotary Vacuum Brushes Cleaning Track (PERFECT LYRICAL MATCH)
-    print("[11/15] Loading Stunt 06: Ice Turn Drift & Vacuum Brushes Cleaning Track (319 frames)...")
-    c_stunt6 = load_frames(EP_DIR / "stunt6-icespin-locked.mp4", 0.0, exact_count=319)
+    print("[11/15] Loading Stunt 06: Ice Turn Drift & Vacuum Brushes Cleaning Track (309 frames)...")
+    c_stunt6 = load_frames(EP_DIR / "stunt6-icespin-locked.mp4", 0.0, exact_count=309)
 
-    # 12. Stunt 07: Finish Line Crossing & Giant Gold Trophy Dome Crash (PERFECT LYRICAL MATCH: CRASH @ 110.71s)
+    # 12. Stunt 07: Finish Line Crossing & Giant Gold Trophy Dome Crash (PERFECT LYRICAL MATCH: CRASH @ 112.67s)
     print("[12/15] Loading Stunt 07: Finish Line Crossing & Trophy Dome Crash (240 frames)...")
     c_stunt7 = load_frames(EP_DIR / "fast-track-15s-stunt7-trophydome-locked.mp4", 0.0, exact_count=240)
 
@@ -237,12 +237,12 @@ def assemble():
     print("[13/15] Loading Stunt 09: Trophy Reveal & Victory Parade (366 frames)...")
     c_stunt9 = load_frames(EP_DIR / "fast-track-15s-stunt9-trophyreveal-locked.mp4", 0.0, exact_count=366)
 
-    # 14. Victory Donut Burnout Spin ('bouncing and bopping' celebration)
-    print("[14/15] Loading Victory Donut Burnout Spin (366 frames)...")
-    c_donut = load_frames(EP_DIR / "scene08.mp4", 0.0, exact_count=366)
+    # 14. Stunt 10: Puzzled Judges, TV Cameraman with Spiral Eyes & Pastel Blobs Scratching Heads & Cheering
+    print("[14/15] Loading Stunt 10: Puzzled Judges, Cameraman & Blobs Cheering (336 frames)...")
+    c_stunt10 = load_frames(EP_DIR / "fast-track-20s-stunt10-winnerscircle-v2-locked.mp4", 0.0, exact_count=336)
 
-    # 15. Stunt 08: THE TRUE FINAL SCENE — Pop-Out Wings & Rocket Sunset Flight
-    print("[15/15] Loading Stunt 08: THE TRUE FINAL SCENE Rocket Wings Sunset Flight (366 frames)...")
+    # 15. Stunt 08: THE ONE AND ONLY TAKEOFF — Pop-Out Wings & Rocket Sunset Flight
+    print("[15/15] Loading Stunt 08: THE ONLY TAKEOFF Rocket Wings Sunset Flight (366 frames)...")
     c_stunt8 = load_frames(EP_DIR / "fast-track-15s-stunt8-sunset-locked.mp4", 0.0, exact_count=366)
 
     timeline = []
@@ -270,7 +270,7 @@ def assemble():
     # 7 -> 8: Donut swirl into Marshmallow Barrier Squish
     append_with_transition(timeline, c_stunt3, t_donut, 8)
     
-    # 8 -> 9: Comic pop into Blobs Roadblock & Mint Blob Trampoline Jump
+    # 8 -> 9: Comic pop into Blobs Roadblock & Full Mint Blob Trampoline Jump
     append_with_transition(timeline, c_blobs, t_pop, 8)
     
     # 9 -> 10: Speed blur whip into Full Water Puddle Splash & Ducky On Head Laugh
@@ -289,10 +289,10 @@ def assemble():
     # 12 -> 13: Confetti flash into Stunt 09 Trophy Reveal & Victory Parade
     append_with_transition(timeline, c_stunt9, t_flash, 8)
     
-    # 13 -> 14: Donut swirl into Victory Donut Burnout Spin
-    append_with_transition(timeline, c_donut, t_donut, 8)
+    # 13 -> 14: Comic pop into Stunt 10 Puzzled Judges, Cameraman & Blobs Cheering
+    append_with_transition(timeline, c_stunt10, t_pop, 8)
 
-    # 14 -> 15: Sky boost launch into THE TRUE FINAL SCENE: Rocket Wings Sunset Flight
+    # 14 -> 15: Sky boost launch into THE ONE AND ONLY TAKEOFF: Rocket Wings Sunset Flight
     append_with_transition(timeline, c_stunt8, t_sky_launch, 8)
 
     # Gentle 1.8s fade to black on the final fading musical note
