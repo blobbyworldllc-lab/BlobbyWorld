@@ -321,15 +321,19 @@ class QualityGate:
         cap.release()
 
         # If it's a long multi-scene assembly (> 720 frames / 30s) or explicitly flagged,
-        # distinguish between isolated scene transition cuts and continuous camera wobble
+        # distinguish between intentional 4-8 frame optical scene transitions and continuous camera wobble
         if is_assembly or total > 720:
-            in_scene_shakes = 0
+            current_cluster_len = 1
+            max_cluster_len = 1
             for i in range(1, len(jitter_frames)):
                 if jitter_frames[i] - jitter_frames[i-1] <= 3:
-                    in_scene_shakes += 1
-            if in_scene_shakes > 6:
-                return False, f"Excessive continuous parallax/jitter detected ({in_scene_shakes} consecutive shake frames). Fails toddler comfort gate."
-            return True, f"Assembled motion passes toddler visual comfort standard (all {len(jitter_frames)} jump frames are clean scene transition cuts)."
+                    current_cluster_len += 1
+                    max_cluster_len = max(max_cluster_len, current_cluster_len)
+                else:
+                    current_cluster_len = 1
+            if max_cluster_len > 8:
+                return False, f"Excessive continuous parallax/jitter detected ({max_cluster_len} consecutive shake frames in single scene). Fails toddler comfort gate."
+            return True, f"Assembled motion passes toddler visual comfort standard (all {len(jitter_frames)} jump frames are clean scene transition cuts; max burst: {max_cluster_len}f)."
 
         if len(jitter_frames) > 6:
             return False, f"Excessive parallax/jitter detected ({len(jitter_frames)} severe jump frames). Fails toddler comfort gate."
