@@ -201,7 +201,18 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
   7. `1:38 - 1:58` (Song: `1:33 - 1:53`): `scene06.mp4` (Funk solo drift; bumper taps trophy pedestal + comic bronze gong chime + gold cup helmet dome on *"Crashed right into it!"*).
   8. `1:58 - 2:18` (Song: `1:53 - 2:13`): `scene07-v4.mp4` (Checkered line crossing, fist bump through trophy handle, 5 pastel blobs victory pack; clean rubber tires, zero springs).
   9. `2:18 - 2:28` (Song: `2:13 - 2:23`): `scene08.mp4` v1 (Victory burnout donut spin, tire smoke, checkered flag wave).
-  10. `2:28 - 2:33` (Song: `2:23 - 2:32.87`): `scene08-v3.mp4` frames 366–488 (Flying climax soaring into golden sunset clouds with rainbow confetti trail on *"Zooming away into bright day!"* + gentle 1.8s starry fade-to-black).
+  10. `2:28 - 2:33` (Song: `2:23 - 2:32.87`): `scene08-v3.mp4` frames 366–488 (Flying climax soaring into golden sunset clouds with rainbow confetti trail on *"Zooming away into bright day!"* + gentle 1.8s starry fade-to-black).---
 
-
-
+## 12. Muse Video Prompt Architecture & Absolute Preservation Mandate (HARD RULE)
+1. **Never Re-Describe Established Visual Entities**:
+   - When generating from reference images or prior video generations, NEVER re-describe body specs, car colors, skin tones, or textures. Redundant descriptions cause model hallucination, color drift, and inconsistency.
+   - Use clean, locked reference names (e.g., "the car with roombas", "the roombas", "Mom", "Viv").
+2. **Mandatory Locking Prefix (ZERO EXCEPTIONS)**:
+   - Every single Muse prompt MUST start with:
+     `Keep the same [primary entity with key finish/texture], and keep the [secondary entity] exactly the same from all angles, 100% unchanged as shown in the picture or from previous video generated above. Then generate this:`
+   - For Roombas / Racecar:
+     `Keep the same silver Roomba with the matte finish, and keep the car and the other Roomba exactly the same from all angles, 100% unchanged as shown in the picture or from previous video generated above. Then generate this:`
+   - For Mom & Viv:
+     `Keep Mom, Viv, and Zoombot exactly the same from all angles, 100% unchanged as shown in the picture or from previous video generated above. Then generate this:`
+3. **Pure Action, Slapstick & Mirror-Neuron Focus**:
+   - Devote 100% of the prompt text to physical stunts (hydraulics, jumps, backflips, barrier squishes), comedic cause-and-effect props (bubble carwash, wipers, rubber duckies), and contagious toddler facial expressions (wide D-shaped laughing open mouths, closed joyful eyes, eye crinkles, winks, hands in the air shouting "WOOHOO!").
