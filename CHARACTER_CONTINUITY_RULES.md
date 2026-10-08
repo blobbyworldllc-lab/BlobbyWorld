@@ -44,3 +44,5 @@ All visual generation across the entire Blobby World project (including pipeline
 2. ❌ **NEVER** change Mom's sleek dark ponytail to loose blonde/light-brown waves.
 3. ❌ **NEVER** alter their signature green attire unless an episode explicitly dictates pajamas/costumes that strictly retain all facial and ethnic features.
 4. ❌ **NEVER** generate scenes without referencing `Blobby World.png`.
+5. ❌ **NEVER** permit bored, angry, neutral, or deadpan facial expressions during stunts, bumper collisions, or jumps. All characters must radiate contagious preschool joy (open-mouthed laughing grins, "WOOHOO!" rollercoaster arms, cheek-pinching giggles).
+6. ❌ **NEVER** generate passive straight driving or static dancing without physical slapstick surprises every 5–7 seconds.

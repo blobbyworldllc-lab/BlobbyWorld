@@ -331,13 +331,24 @@ class QualityGate:
         "trophy", "helmet", "dome", "gong", "chime", "boing", "clonk", "puddle", "soar", "fly"
     ]
 
+    STUNT_KEYWORDS = [
+        "jump", "jumping", "trampoline", "bounce", "bouncing", "bumper", "bumpers",
+        "bump", "bumping", "boing", "launch", "airborne", "soar", "skid", "drift", "spin"
+    ]
+
     JOY_EXPRESSION_KEYWORDS = [
         "laugh", "laughing", "laughter", "giggle", "giggles", "grin", "grinning", "smile", "smiles",
         "smiling", "wink", "winking", "surprised", "surprise", "wide-eyed", "dizzy eyes", "spiral eyes",
-        "ecstatic", "woohoo", "cheer", "cheering", "thumbs-up", "fist bump", "high-five"
+        "ecstatic", "woohoo", "cheer", "cheering", "thumbs-up", "fist bump", "high-five",
+        "hands in the air", "rollercoaster hands", "delight", "glee", "joyful", "euphoria"
     ]
 
-    DEPRESSIVE_WORDS = ["sad", "crying", "depressed", "sleepy", "tired", "bored", "abandoned", "defeated"]
+    # Strictly banned character expressions — kills mirror-neuron preschool engagement
+    BANNED_EXPRESSION_PATTERNS = [
+        "bored", "boredom", "angry", "anger", "frown", "frowning", "furrowed", "grim", "serious",
+        "deadpan", "unmoved", "stoic", "blank stare", "neutral expression", "gloomy", "grumpy",
+        "unimpressed", "crying", "depressed", "sleepy", "tired", "abandoned", "defeated"
+    ]
 
     PASSIVE_BORING_PATTERNS = [
         r"\b(?:just|simply)\s+driving\b",
@@ -351,9 +362,10 @@ class QualityGate:
         Pre-Flight Screenplay & Comedy Engagement Gate (HARD RULE):
         Analyzes scene descriptions BEFORE generation to guarantee 1M+ preschool retention:
         1. State-Change Interval <= 5.0s: Every 15-20s block must contain physical slapstick gags.
-        2. Contagious Mirror Neurons: Characters must laugh, smile, or wink; zero sad/neutral stares.
-        3. Anti-Boring Wall: Rejects passive driving or static dance loops.
-        4. Joyous Climax & Clean Closure: Finale scene must feature triumphant celebration.
+        2. Mirror-Neuron Joy Lock: Characters must laugh, smile, giggle, or wink; zero bored/angry/serious faces.
+        3. Stunt Joy Gate: Bumping bumpers or jumping MUST trigger explicit ecstatic laughter/cheering.
+        4. Anti-Boring Wall: Rejects passive driving or static drone gliding without gags.
+        5. Joyous Climax & Clean Closure: Finale scene must feature triumphant celebration.
         """
         failures = []
         parsed_scenes = []
@@ -367,10 +379,10 @@ class QualityGate:
             num = s.get("scene_num", "?")
             text = (s.get("description", "") + " " + s.get("prompt", "") + " " + s.get("action", "")).lower()
 
-            # 1. Check for depressive/sad words
-            for bad in self.DEPRESSIVE_WORDS:
-                if re.search(r"\b" + bad + r"\b", text):
-                    failures.append(f"Scene {num}: Contains depressive/sad mood '{bad}'. Preschool rule: characters must remain cheerful and buoyant.")
+            # 1. Check for banned bored/angry/depressive expressions
+            for bad in self.BANNED_EXPRESSION_PATTERNS:
+                if re.search(r"\b" + re.escape(bad) + r"\b", text):
+                    failures.append(f"Scene {num}: Contains banned facial/emotional state '{bad}'. Preschool rule: characters must NEVER look bored, angry, serious, or neutral; must radiate ecstatic joy.")
 
             # 2. Check for passive boring driving
             for pat in self.PASSIVE_BORING_PATTERNS:
@@ -382,12 +394,17 @@ class QualityGate:
             if not has_gag:
                 failures.append(f"Scene {num}: Missing physical slapstick/gadget gag (needs wipers, drone, splash, trampoline jump, brushes, bonk, or bounce).")
 
-            # 4. Check for character smile / laughter / expressive emotion
+            # 4. Check for character smile / laughter / expressive joy
             has_joy = any(re.search(r"\b" + re.escape(j) + r"\b", text) for j in self.JOY_EXPRESSION_KEYWORDS)
             if not has_joy:
                 failures.append(f"Scene {num}: Lacks contagious smiling/laughter/winking. Characters must be visibly enjoying the adventure.")
 
-        # 5. Check finale scene closure
+            # 5. Stunt Joy Gate: If scene has bumps or jumps, characters MUST react with laughter or cheer
+            has_stunt = any(re.search(r"\b" + re.escape(st) + r"\b", text) for st in self.STUNT_KEYWORDS)
+            if has_stunt and not has_joy:
+                failures.append(f"Scene {num}: STUNT JOY FAILURE. Scene contains bumper bumps or jumps, but characters lack explicit ecstatic laughing/giggling reaction.")
+
+        # 6. Check finale scene closure
         if parsed_scenes:
             finale_text = (parsed_scenes[-1].get("description", "") + " " + parsed_scenes[-1].get("prompt", "")).lower()
             climax_tokens = ["climax", "soar", "fly", "flying", "sunset", "clouds", "confetti", "victory", "fade"]
@@ -478,8 +495,25 @@ class QualityGate:
         if not ok_excitement:
             raise ValueError(f"CRITICAL GATE FAILURE: Video excitement audit failed: {msg_e}")
 
-        return True
-
-
 quality_gate = QualityGate()
+
+def precheck_screenplay_or_fail(scenes: list[dict] | list[str]):
+    """Enforces pre-flight quality gate on screenplay before presentation to user."""
+    return quality_gate.validate_screenplay_or_fail(scenes)
+
+def precheck_prompt_or_fail(prompt: str, scene_type: str = "general") -> str:
+    """Enforces safety, anti-boredom, and continuity tokens on prompt before generation."""
+    ok, msg, enriched = quality_gate.pre_flight_prompt_check(prompt, scene_type)
+    if not ok:
+        raise ValueError(f"CRITICAL GATE FAILURE: Prompt rejected: {msg}")
+    
+    # Audit single prompt text against engagement and banned expressions
+    res_ok, res_msg, _ = quality_gate.audit_screenplay_engagement([{"scene_num": 1, "prompt": prompt}])
+    if not res_ok:
+        raise ValueError(f"CRITICAL GATE FAILURE: Prompt failed engagement audit:\n{res_msg}")
+    return enriched
+
+def postcheck_video_or_fail(video_path: str | Path):
+    """Enforces post-flight quality, continuity, kinetic, and safety gate on rendered video."""
+    return quality_gate.validate_video_or_fail(Path(video_path))
 

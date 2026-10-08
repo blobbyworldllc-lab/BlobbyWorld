@@ -16,13 +16,17 @@ Every successful children's entertainment hit (CoComelon, Super Simple Songs, Ba
 ## 1.1 Multi-Agent Screenplay Collaboration & Toddler Comedy Gate (HARD RULE)
 To prevent boring repetitions, generic dancing walls, and lyrical mismatches, all scripts and prompts MUST pass through peer agent collaboration (`animation_showrunner`):
 1. **1:1 Audio-Lyric Action Synchronization**:
-   - If the lyrics sing an action (*"Steer the wheel left! Steer the wheel right!"*, *"STOP AND FREEZE!"*, *"Spray the hose"*), the animation prompt MUST command that exact physical action at that exact timestamp. Never permit passive generic dancing over action lyrics.
+   - If the lyrics sing an action (*"Steer the wheel left! Steer the wheel right!"*, *"STOP AND FREEZE!"*, *"Spray the hose"*, *"Brushes are spinning"*), the animation prompt MUST command that exact physical action at that exact timestamp. Never permit passive generic dancing over action lyrics.
 2. **Mandatory 5-7s Dopamine Gags (Zero Boring Walls)**:
-   - Every 15-20s sequence must contain a slapstick visual surprise or comedy gag (e.g., bouncy gelatin bubble helmets, dizzy drone loops, wobbly one-foot freezes, trampoline blob hops).
-   - Standing and repetitive dancing loops are strictly forbidden.
-3. **Vehicles & High-Tech Focus**:
-   - Maximize chunky toy vehicle driving (fire engines, ambulances) and flying drone gadgets (rotors, holographic scans), which drive the highest toddler view-duration on YouTube.
-4. **Permanent Peer-Agent Verification**:
+   - Every 15-20s sequence must contain a slapstick visual surprise or comedy gag (e.g., bouncy gelatin bubble helmets, dizzy drone loops, wobbly one-foot freezes, trampoline blob hops, water puddle splashes with squeaky wipers).
+   - Standing, repetitive dancing loops, and passive straight driving stretches are strictly forbidden.
+3. **STUNT JOY & MIRROR-NEURON MANDATE (ZERO BORED/ANGRY FACES - HARD RULE)**:
+   - Characters must **NEVER** look bored, angry, serious, deadpan, stoic, or neutral during bumper bumps, collisions, or jumps.
+   - For ages 2–6, toddler mirror neurons require **rollercoaster euphoria**: every bumper collision and airborne jump MUST command wide open D-shaped laughing mouths, eyes crinkled with delight, hands in the air shouting *"WOOHOO!"*, cheek-pinching giggles, and ecstatic celebration.
+   - Any screenplay or prompt with bored or serious reactions during stunts is rejected immediately.
+4. **Vehicles & High-Tech Focus**:
+   - Maximize chunky toy vehicle driving (fire engines, ambulances, cartoon racecars) and flying drone gadgets (rotors, holographic cyan laser scans), which drive the highest toddler view-duration on YouTube.
+5. **Permanent Peer-Agent Verification**:
    - The primary agent must collaborate with the dedicated `animation_showrunner` subagent to cross-audit prompts before presenting them to the user.
 
 ---
@@ -66,23 +70,25 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 ---
 
 ## 4. Three-Tier Quality, Continuity & Comedy Gate (`blobby_pipeline/quality_gate.py`)
-### Tier 1: Pre-Flight Safety, Copyright & Continuity Screen
+### Tier 1: Pre-Flight Safety, Copyright & Continuity Screen (`precheck_prompt_or_fail`)
 - Blocks safety violations (violence, dark, scary, weapons, crying).
 - Blocks third-party commercial IP (Wall-E, Roomba, CoComelon, Disney).
 - Enforces wholesome kids habits (teamwork, tidying up, sharing, dancing).
 - Automatically enriches prompts with canonical physical continuity tokens.
 
-### Tier 2: Pre-Flight Preschool Engagement & Comedy Gate (`audit_screenplay_engagement`)
+### Tier 2: Pre-Flight Preschool Engagement, Stunt Joy & Comedy Gate (`precheck_screenplay_or_fail`)
 - **State-Change Interval Gate ($\le 5.0\text{s}$)**: Fails any screenplay or scene containing passive driving, walking, or dancing without a physical slapstick surprise or gag within 5 seconds.
-- **Physical Slapstick Gag Requirement**: Every 15-20s block must contain at least one dynamic prop/action (`splash`, `wipers`, `arm-wrestle`, `bonk`, `jump`, `trampoline`, `brushes`, `drone`, `helicopter`, `sparks`, `smoke`, `spin`, `balloons`, `confetti`, `trophy`).
-- **Contagious Mirror Neurons / Facial Expression Gate**: Characters MUST laugh, smile, giggle, or wink (`laugh`, `giggle`, `grin`, `smile`, `wink`, `surprised`, `ecstatic`, `woohoo`). Blocks all depressive/sad/tired stares (`sad`, `crying`, `depressed`, `sleepy`, `tired`, `bored`).
+- **Banned Expression Gate**: Automatically FAILS any prompt or scene describing characters as `bored`, `angry`, `serious`, `deadpan`, `stoic`, `unmoved`, `frowning`, `furrowed`, or `neutral`.
+- **Stunt Joy Mandatory Gate**: Bumping into bumpers or launching airborne MUST explicitly command laughing, giggling, cheering, or "WOOHOO!" rollercoaster arms. Stunts with flat reactions fail automatically.
+- **Physical Slapstick Gag Requirement**: Every 15-20s block must contain dynamic props/actions (`splash`, `wipers`, `arm-wrestle`, `bonk`, `jump`, `trampoline`, `brushes`, `drone`, `helicopter`, `sparks`, `smoke`, `spin`, `balloons`, `confetti`, `trophy`).
+- **Contagious Mirror Neurons**: Characters MUST laugh, smile, giggle, or wink (`laugh`, `giggle`, `grin`, `smile`, `wink`, `surprised`, `ecstatic`, `woohoo`).
 - **Triumphant Climax & Closure Gate**: Final scene must feature a celebratory climax (`soar`, `fly`, `sunset clouds`, `confetti`, `victory`). Fails flat endings.
 
-### Tier 3: Post-Flight Visual, Motion & Kinetic Excitement Audit
+### Tier 3: Post-Flight Visual, Motion & Kinetic Excitement Audit (`postcheck_video_or_fail`)
 - **Visual Palette Audit**: OpenCV analyzes key frames against `Blobby World.png` to prevent skin/shirt hue drift, blank frames, and low contrast.
 - **Anti-Freeze Continuity Gate (`audit_clip_motion_continuity`)**: Scans consecutive frames; automatically fails or trims any static clone holds ($> 12$ frames, `diff < 0.5`).
 - **Toddler Motion Safety Gate (`audit_toddler_motion_safety`)**: Scans for severe camera wobble or parallax jitter ($> 45.0$ diff). Fails dizzying 3D tumbling.
-- **Kinetic Excitement Audit (`audit_video_excitement_and_comedy`)**: Evaluates rolling motion variance ($\text{std} \ge 3.0$); fails videos with monotonous flat movement. Verifies gentle fade-to-black resolution on final tail.
+- **Kinetic Excitement Audit (`audit_video_excitement_and_comedy`)**: Evaluates rolling motion variance ($\text{std} \ge 3.0$); fails videos with monotonous flat movement. Verifies gentle fade-to-black resolution on final tail ($\le 45.0$).
 
 
 ---
