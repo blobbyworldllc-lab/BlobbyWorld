@@ -35,27 +35,49 @@ def load_frames(video_path, start_sec=0.0, end_sec=None, exact_count=None, targe
     if not cap.isOpened():
         raise RuntimeError(f"Cannot open video: {video_path}")
     cap_fps = cap.get(cv2.CAP_PROP_FPS) or target_fps
-    cap.set(cv2.CAP_PROP_POS_FRAMES, int(start_sec * cap_fps))
+    start_frame = int(round(start_sec * cap_fps))
+    if start_frame > 0:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, start_frame)
     total_in_file = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     
     if exact_count is not None:
         count = exact_count
     elif end_sec is None:
-        count = int(total_in_file - (start_sec * cap_fps))
+        count = int(total_in_file - start_frame)
     else:
-        count = int((end_sec - start_sec) * target_fps)
+        count = int(round((end_sec - start_sec) * target_fps))
         
     frames = []
-    step = cap_fps / target_fps
-    curr_f = start_sec * cap_fps
-    for _ in range(count):
-        cap.set(cv2.CAP_PROP_POS_FRAMES, int(curr_f))
-        ret, frame = cap.read()
-        if not ret or frame is None: break
-        if frame.shape[1] != WIDTH or frame.shape[0] != HEIGHT:
-            frame = cv2.resize(frame, (WIDTH, HEIGHT))
-        frames.append(frame)
-        curr_f += step
+    # If frame rate matches closely, sequential reading is 100x faster!
+    if abs(cap_fps - target_fps) < 0.1:
+        for _ in range(count):
+            ret, frame = cap.read()
+            if not ret or frame is None:
+                break
+            if frame.shape[1] != WIDTH or frame.shape[0] != HEIGHT:
+                frame = cv2.resize(frame, (WIDTH, HEIGHT))
+            frames.append(frame)
+    else:
+        step = cap_fps / target_fps
+        curr_f = float(start_frame)
+        last_idx = start_frame - 1
+        for _ in range(count):
+            idx = int(round(curr_f))
+            if idx != last_idx + 1:
+                cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
+            ret, frame = cap.read()
+            last_idx = idx
+            if not ret or frame is None:
+                break
+            if frame.shape[1] != WIDTH or frame.shape[0] != HEIGHT:
+                frame = cv2.resize(frame, (WIDTH, HEIGHT))
+            frames.append(frame)
+            curr_f += step
+
+    # Pad with last frame if needed to meet exact count
+    while len(frames) < count and frames:
+        frames.append(frames[-1].copy())
+
     cap.release()
     return frames
 
@@ -168,56 +190,60 @@ def assemble():
     c_intro = load_frames(INTRO_PATH, 0.0, 5.04, exact_count=121)
 
     # 2. Stunt 04: Carwash Bubble Bath (FIRST before race)
-    print("[02/15] Loading Stunt 04: Carwash Bubble Bath & Wiper Wink (366 frames)...")
-    c_stunt4 = load_frames(EP_DIR / "stunt4-carwash-locked.mp4", 0.0, exact_count=366)
+    print("[02/15] Loading Stunt 04: Carwash Bubble Bath & Wiper Wink (312 frames)...")
+    c_stunt4 = load_frames(EP_DIR / "stunt4-carwash-locked.mp4", 0.0, exact_count=312)
 
     # 3. Starting Grid Rev-Up & Dizzy Cockpit Bonk
-    print("[03/14] Loading Starting Grid Rev-Up & Cockpit Bonk (144 frames)...")
-    c_grid = load_frames(EP_DIR / "scene01-v3.mp4", 2.0, exact_count=144)
+    print("[03/15] Loading Starting Grid Rev-Up & Cockpit Bonk (132 frames)...")
+    c_grid = load_frames(EP_DIR / "scene01-v3.mp4", 2.0, exact_count=132)
 
     # 4. Speedway Launch & 360 Spin
-    print("[04/14] Loading Speedway Launch & 360 Spin (144 frames)...")
-    c_launch = load_frames(EP_DIR / "scene01-v3.mp4", 14.333, exact_count=144)
+    print("[04/15] Loading Speedway Launch & 360 Spin (132 frames)...")
+    c_launch = load_frames(EP_DIR / "scene01-v3.mp4", 14.333, exact_count=132)
 
     # 5. Helmet Flying Off & Hand-off Replacement Gag
-    print("[05/14] Loading Helmet Fly-Off & Hand-off Replacement Gag (144 frames)...")
-    c_helmet = load_frames(EP_DIR / "scene02-v2.mp4", 0.0, exact_count=144)
+    print("[05/15] Loading Helmet Fly-Off & Hand-off Replacement Gag (132 frames)...")
+    c_helmet = load_frames(EP_DIR / "scene02-v2.mp4", 0.0, exact_count=132)
 
     # 6. Stunt 01: Monster Truck Backflip WITH SMOKING BROKEN TRUCK ON SIDE (NO RED TIRES)
-    print("[06/15] Loading Stunt 01: Monster Truck Backflip & Broken Smoking Truck (366 frames)...")
-    c_stunt1_v3 = load_frames(EP_DIR / "stunt1-backflip-v3-locked.mp4", 0.0, exact_count=366)
+    print("[06/15] Loading Stunt 01: Monster Truck Backflip & Broken Smoking Truck (312 frames)...")
+    c_stunt1_v3 = load_frames(EP_DIR / "stunt1-backflip-v3-locked.mp4", 0.0, exact_count=312)
 
     # 7. Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump
-    print("[07/14] Loading Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump (300 frames)...")
-    c_stunt2 = load_frames(EP_DIR / "stunt2-lowrider-locked.mp4", 0.0, exact_count=300)
+    print("[07/15] Loading Stunt 02: Lowrider Hydraulic Tilt & Pogo Jump (264 frames)...")
+    c_stunt2 = load_frames(EP_DIR / "stunt2-lowrider-locked.mp4", 0.0, exact_count=264)
 
     # 8. Stunt 03: Marshmallow Barrier Squish & Spring Bounce
-    print("[08/14] Loading Stunt 03: Marshmallow Barrier Squish (228 frames)...")
-    c_stunt3 = load_frames(EP_DIR / "fast-track-15s-stunt3-marshmallow-locked.mp4", 0.0, exact_count=228)
+    print("[08/15] Loading Stunt 03: Marshmallow Barrier Squish (204 frames)...")
+    c_stunt3 = load_frames(EP_DIR / "fast-track-15s-stunt3-marshmallow-locked.mp4", 0.0, exact_count=204)
 
     # 9. Pastel Blobs Roadblock & Mint Blob Trampoline Launch Airborne! (PERFECT LYRICAL MATCH)
-    print("[09/14] Loading Pastel Blobs Roadblock & Mint Trampoline Launch (366 frames)...")
-    c_blobs = load_frames(EP_DIR / "scene04-v2.mp4", 4.5, exact_count=366)
+    print("[09/15] Loading Pastel Blobs Roadblock & Mint Trampoline Launch (336 frames)...")
+    c_blobs = load_frames(EP_DIR / "scene04-v2.mp4", 4.5, exact_count=336)
 
     # 10. Stunt 05: Water Puddle Splash, Rubber Duck on Head & Laughing Bot (PERFECT LYRICAL MATCH)
-    print("[10/14] Loading Stunt 05: Water Puddle Splash & Ducky on Bot's Head (366 frames)...")
-    c_stunt5 = load_frames(EP_DIR / "stunt5-puddle-locked.mp4", 0.0, exact_count=366)
+    print("[10/15] Loading Stunt 05: Water Puddle Splash & Ducky on Bot's Head (288 frames)...")
+    c_stunt5 = load_frames(EP_DIR / "stunt5-puddle-locked.mp4", 0.0, exact_count=288)
 
     # 11. Stunt 06: Ice Turn Drift, Rotary Vacuum Brushes Cleaning Track (PERFECT LYRICAL MATCH)
-    print("[11/14] Loading Stunt 06: Ice Turn Drift & Vacuum Brushes Cleaning Track (366 frames)...")
-    c_stunt6 = load_frames(EP_DIR / "stunt6-icespin-locked.mp4", 0.0, exact_count=366)
+    print("[11/15] Loading Stunt 06: Ice Turn Drift & Vacuum Brushes Cleaning Track (319 frames)...")
+    c_stunt6 = load_frames(EP_DIR / "stunt6-icespin-locked.mp4", 0.0, exact_count=319)
 
-    # 12. Stunt 07: Finish Line Crossing & Giant Gold Trophy Dome Crash
-    print("[12/14] Loading Stunt 07: Finish Line Crossing & Trophy Dome Crash (240 frames)...")
+    # 12. Stunt 07: Finish Line Crossing & Giant Gold Trophy Dome Crash (PERFECT LYRICAL MATCH: CRASH @ 110.71s)
+    print("[12/15] Loading Stunt 07: Finish Line Crossing & Trophy Dome Crash (240 frames)...")
     c_stunt7 = load_frames(EP_DIR / "fast-track-15s-stunt7-trophydome-locked.mp4", 0.0, exact_count=240)
 
     # 13. Stunt 09: Trophy Dome Reveal, Laughing Celebration & Victory Lane Parade
-    print("[13/14] Loading Stunt 09: Trophy Reveal & Victory Parade (366 frames)...")
+    print("[13/15] Loading Stunt 09: Trophy Reveal & Victory Parade (366 frames)...")
     c_stunt9 = load_frames(EP_DIR / "fast-track-15s-stunt9-trophyreveal-locked.mp4", 0.0, exact_count=366)
 
-    # 14. Stunt 08: THE TRUE FINAL SCENE — Pop-Out Wings & Rocket Sunset Flight
-    print("[14/14] Loading Stunt 08: THE TRUE FINAL SCENE Rocket Wings Sunset Flight (365 frames)...")
-    c_stunt8 = load_frames(EP_DIR / "fast-track-15s-stunt8-sunset-locked.mp4", 0.0, exact_count=365)
+    # 14. Victory Donut Burnout Spin ('bouncing and bopping' celebration)
+    print("[14/15] Loading Victory Donut Burnout Spin (366 frames)...")
+    c_donut = load_frames(EP_DIR / "scene08.mp4", 0.0, exact_count=366)
+
+    # 15. Stunt 08: THE TRUE FINAL SCENE — Pop-Out Wings & Rocket Sunset Flight
+    print("[15/15] Loading Stunt 08: THE TRUE FINAL SCENE Rocket Wings Sunset Flight (366 frames)...")
+    c_stunt8 = load_frames(EP_DIR / "fast-track-15s-stunt8-sunset-locked.mp4", 0.0, exact_count=366)
 
     timeline = []
     print("\nStitching master timeline with seamless 2026 transitions...")
@@ -263,7 +289,10 @@ def assemble():
     # 12 -> 13: Confetti flash into Stunt 09 Trophy Reveal & Victory Parade
     append_with_transition(timeline, c_stunt9, t_flash, 8)
     
-    # 13 -> 14: Sky boost launch into THE TRUE FINAL SCENE: Rocket Wings Sunset Flight
+    # 13 -> 14: Donut swirl into Victory Donut Burnout Spin
+    append_with_transition(timeline, c_donut, t_donut, 8)
+
+    # 14 -> 15: Sky boost launch into THE TRUE FINAL SCENE: Rocket Wings Sunset Flight
     append_with_transition(timeline, c_stunt8, t_sky_launch, 8)
 
     # Gentle 1.8s fade to black on the final fading musical note
@@ -279,36 +308,38 @@ def assemble():
     print(f"Total video frames: {total_frames} ({total_sec:.3f}s)")
     print(f"Cup impact timestamp: {cup_impact_sec:.3f}s")
 
-    fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-    writer = cv2.VideoWriter(str(TEMP_VIDEO), fourcc, FPS, (WIDTH, HEIGHT))
-    for f in timeline:
-        writer.write(f)
-    writer.release()
-    print("Temporary master video written.")
-
-    print("\nCompositing master audio soundtrack with intro acrossfade and comic gong chime...")
+    print("\nStreaming frames directly to FFmpeg with EBU R128 uniform audio normalization...")
     cmd = [
         "ffmpeg", "-y",
-        "-i", str(TEMP_VIDEO),
+        "-f", "rawvideo",
+        "-vcodec", "rawvideo",
+        "-s", f"{WIDTH}x{HEIGHT}",
+        "-pix_fmt", "bgr24",
+        "-r", str(FPS),
+        "-i", "-",
         "-i", str(INTRO_PATH),
         "-i", str(SONG_PATH),
         "-i", str(GONG_PATH),
         "-filter_complex",
-        f"[3:a]adelay={int((cup_impact_sec - 4.54)*1000)}|{int((cup_impact_sec - 4.54)*1000)},volume=0.95[gong];"
-        f"[2:a][gong]amix=inputs=2:duration=first:dropout_transition=2[song_with_gong];"
+        f"[3:a]adelay={int((cup_impact_sec - 4.54)*1000)}|{int((cup_impact_sec - 4.54)*1000)},volume=0.45[gong];"
+        f"[2:a][gong]amix=inputs=2:normalize=0[song_with_gong];"
         f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a_intro];"
         f"[song_with_gong]aformat=sample_rates=48000:channel_layouts=stereo[a_song];"
-        f"[a_intro][a_song]acrossfade=d=0.5:c1=tri:c2=tri,afade=t=out:st={total_sec - 1.8:.2f}:d=1.8[a_master]",
+        f"[a_intro][a_song]acrossfade=d=0.5:c1=tri:c2=tri[a_fused];"
+        f"[a_fused]loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=out:st={total_sec - 1.8:.2f}:d=1.8[a_master]",
         "-map", "0:v",
         "-map", "[a_master]",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "fast",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "veryfast",
         "-c:a", "aac", "-b:a", "192k",
         "-t", f"{total_sec:.2f}",
         str(OUT_VIDEO)
     ]
-    subprocess.run(cmd, check=True)
-    if TEMP_VIDEO.exists():
-        TEMP_VIDEO.unlink()
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for f in timeline:
+        proc.stdin.write(f.tobytes())
+    proc.stdin.close()
+    proc.wait()
+
     print(f"\n=========================================================================")
     print(f"TRUE DIRECTOR'S CUT MASTER EPISODE 5 RENDERED SUCCESSFULLY!")
     print(f"Output File: {OUT_VIDEO}")

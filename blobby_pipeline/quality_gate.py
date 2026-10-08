@@ -248,7 +248,7 @@ class QualityGate:
             if cap is not None:
                 cap.release()
 
-    def audit_clip_motion_continuity(self, video_path: Path, max_frozen_frames: int = 12, diff_threshold: float = 0.5) -> tuple[bool, str, int, int]:
+    def audit_clip_motion_continuity(self, video_path: Path, max_frozen_frames: int = 12, diff_threshold: float = 0.5, is_assembly: bool = False) -> tuple[bool, str, int, int]:
         """
         Anti-Freeze & Zero-Lag Gate (HARD RULE):
         Scans all consecutive frames for static clone freezes (diff < diff_threshold).
@@ -267,12 +267,18 @@ class QualityGate:
         consecutive_frozen = 0
         first_freeze = -1
         max_consecutive = 0
+        fade_tail_start = total - int(2.0 * fps) if is_assembly else total
 
         for f in range(total):
             ret, frame = cap.read()
             if not ret or frame is None:
                 break
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            if is_assembly and f >= fade_tail_start and gray.mean() < 5.0:
+                # Terminal fade to black in master assembly is expected and valid
+                consecutive_frozen = 0
+                prev_gray = gray
+                continue
             if prev_gray is not None:
                 diff = cv2.absdiff(gray, prev_gray).mean()
                 if diff < diff_threshold:
