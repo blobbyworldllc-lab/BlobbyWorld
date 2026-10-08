@@ -27,6 +27,10 @@
    - Master Raw: [`pipeline/episodes/ep005/stunt4-carwash-locked.mp4`](file:///c:/Users/movov/Videos/BlobbyWorld/pipeline/episodes/ep005/stunt4-carwash-locked.mp4) (15.29s)  
    - Best placement: **Start of race** at `00:10 – 00:23` locked to *"They're driving a car that's shining and bright!"*.  
    - Visual beats: driving out of Carwash station (0–5.1s) + bubble beards & bubble hats laughing (5.1–10.2s) + silver Roomba winking comically at the camera as wipers squeak (10.2–15.29s).
+5. **Stunt 05 (Water Puddle Splash & Rubber Ducky Bonk):**  
+   - Master Raw: [`pipeline/episodes/ep005/stunt5-puddle-locked.mp4`](file:///c:/Users/movov/Videos/BlobbyWorld/pipeline/episodes/ep005/stunt5-puddle-locked.mp4) (15.29s)  
+   - Best placement: **Mid-race blob encounter** at `01:06 – 01:21` locked to *"Sliding and slipping with nowhere to hide / Give 'em a nudge and a bump!"*.  
+   - Visual beats: colossal cartoon foam splash (0–5.1s) + slow-motion yellow rubber ducky shower with sparkling droplets (5.1–10.2s) + rubber ducky bounces on black Roomba's head while both laugh hysterically with hands in the air (10.2–15.29s).
 
 ---
 
