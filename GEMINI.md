@@ -172,4 +172,22 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
    - The finale must deliver a celebratory, triumphant climax (e.g. soaring into the sunset with glittering confetti).
    - Terminate with an active joyful gesture followed by a gentle 1.5–2.0s cinematic audio/video fade-out to black on the final fading musical note.
 
+---
+
+## 11. Episode 5 Downbeat Alignment Matrix & Assembly Standards (`pipeline/assemble_ep005.py`)
+- **Song:** *"Oops, We Won"* (`152.87s` / `02:32.87`).
+- **Official Intro:** Prepend 5.04s `intro_master.mp4` with 0.5s `acrossfade`.
+- **Lyrical Downbeat Synchronization (1:1 Visual-to-Audio Locks)**:
+  1. `0:00 - 0:05` (Video: `0:00 - 0:05`): Official Blobby World intro hook (`intro_master.mp4`).
+  2. `0:05 - 0:25` (Song: `0:00 - 0:20`): `scene01-v3.mp4` (Starting grid, cockpit headbonk, steering wheel pop, 360° spin).
+  3. `0:25 - 0:40` (Song: `0:20 - 0:35`): `scene02-v2.mp4` (Launch, helmet catch, cone slalom; static tail trimmed).
+  4. `0:40 - 1:00` (Song: `0:35 - 0:55`): `scene03-v3.mp4` (Leaderboard arch, lowrider hydraulic bounce, purple cube bumper tap).
+  5. `1:00 - 1:20` (Song: `0:55 - 1:15`): `scene04-v2.mp4` (*"Sending them over a big giant jump!"* lands at 1:19s on mint blob trampoline launch).
+  6. `1:20 - 1:38` (Song: `1:15 - 1:33`): `scene05.mp4` (*"Brushes are spinning and cleaning the track"* matches twin rotary brushes polishing ice; cup spotted).
+  7. `1:38 - 1:58` (Song: `1:33 - 1:53`): `scene06.mp4` (Funk solo drift; bumper taps trophy pedestal + comic bronze gong chime + gold cup helmet dome on *"Crashed right into it!"*).
+  8. `1:58 - 2:18` (Song: `1:53 - 2:13`): `scene07-v4.mp4` (Checkered line crossing, fist bump through trophy handle, 5 pastel blobs victory pack; clean rubber tires, zero springs).
+  9. `2:18 - 2:28` (Song: `2:13 - 2:23`): `scene08.mp4` v1 (Victory burnout donut spin, tire smoke, checkered flag wave).
+  10. `2:28 - 2:33` (Song: `2:23 - 2:32.87`): `scene08-v3.mp4` frames 366–488 (Flying climax soaring into golden sunset clouds with rainbow confetti trail on *"Zooming away into bright day!"* + gentle 1.8s starry fade-to-black).
+
+
 
