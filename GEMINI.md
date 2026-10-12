@@ -69,6 +69,9 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
   - Video models frequently hallucinate duplicate clone characters during multi-character ensemble dances (e.g. two Moms clapping, second toddler appearing in background).
   - Every clip audit MUST verify character head-counts across all sampled keyframes.
   - If a clone/duplicate appears (e.g., Shot D @ 16-20s), the corrupted tail must be trimmed off or rejected immediately before reaching the final timeline assembly.
+- **CONTINUOUS COMPETITOR ROOMBAS DURING RACE (HARD RULE)**:
+  - Once the main race begins, the background of EVERY racetrack scene MUST feature the pack of colorful competitor racing roombas (green, yellow, orange, blue, pink, purple) zooming, drafting, and racing along the dirt speedway.
+  - Racetrack scenes must never become an empty, lonely road once the grand race is underway. Competitor roombas maintain visual momentum, high stakes, and logical race consistency throughout Act 2.
 
 ---
 
