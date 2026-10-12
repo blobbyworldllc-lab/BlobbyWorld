@@ -61,6 +61,9 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 - **Viv**: 4-year-old South Asian boy, matching emerald-green t-shirt with smiley emblem, neat parted dark hair, warm tan skin, large dark brown animated eyes, identical face to `Blobby World.png`.
 - **Zoombot**: Cute Pixar-style rounded white/silver companion robot with friendly neon cyan/blue laser scanning sensor eyes.
 - **Pastel Blobs**: Exact kawaii pastel jelly creatures from `Blobby World.png` (Pink `#FFB7B2`, Mint `#B5EAD7`, Yellow `#FFF1B5`, Blue `#C7CEEA`) with dot eyes and smiles.
+- **Astrid**: Cute, friendly, winged baby blue dragon with light belly, horns, and big expressive dark eyes.
+- **Flamewhelp**: Spunky, cute, winged baby red dragon with cream belly, golden horns, and friendly playful personality (NEVER call Turbo; official canonical name is strictly Flamewhelp).
+- **Grumplesnort**: Chubby, lovable purple villain dragon with small wings, orange horns, big belly, who learns good sportsmanship.
 - **ZERO CHARACTER DUPLICATION POLICY (HARD RULE)**:
   - There is strictly **ONE Mom** and **ONE Viv** in the scene.
   - Video models frequently hallucinate duplicate clone characters during multi-character ensemble dances (e.g. two Moms clapping, second toddler appearing in background).
