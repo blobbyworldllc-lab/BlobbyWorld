@@ -234,3 +234,41 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
      `Keep Mom, Viv, and Zoombot exactly the same from all angles, 100% unchanged as shown in the picture or from previous video generated above. Then generate this:`
 3. **Pure Action, Slapstick & Mirror-Neuron Focus**:
    - Devote 100% of the prompt text to physical stunts (hydraulics, jumps, backflips, barrier squishes), comedic cause-and-effect props (bubble carwash, wipers, rubber duckies), and contagious toddler facial expressions (wide D-shaped laughing open mouths, closed joyful eyes, eye crinkles, winks, hands in the air shouting "WOOHOO!").
+
+---
+
+## 13. Episode 6 Downbeat Alignment Matrix & Assembly Standards (`pipeline/episodes/ep006/assemble_ep006_supercool.py`)
+- **Master Video Output**: `output/Episode 6/BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p.mp4` (175.15s / 2:55.15 @ 24fps 1080p stereo).
+- **100% 16:9 Widescreen Mandate**: Excluded `Opening.mp4` (`02_02_astrid_cloud_morning`), which was portrait `896x912`. All 21 micro-beats are native widescreen 16:9 (`1920x1080`).
+- **Elimination of Mid-Race Meadow Cut (2:02 Illogical Fix)**:
+  - In previous cuts, `dragons-fly-woohoo` (Mom and Viv driving a white Porsche in a grassy country meadow) was placed mid-race at ~2:00.
+  - This has been completely purged from Act 2. Act 2 stays 100% on the dirt stadium speedway with crowd stands and racing roombas throughout.
+- **Bubble Trap & Haystack Drop Combination (ZERO DUPLICATE CHARACTERS)**:
+  - Previous `09-bubble-trap.mp4` had Grumplesnort on a meadow path with straw already on his horns before touching any haystack (illogical).
+  - Previous `v3` rendition of haystack drop had duplicate red dragons (two Flamewhelps) and duplicate purple dragons randomly popping into frame.
+  - **Canonical Solution**: Spliced best 5.5s from `bubble-trap-push-10s` (Astrid blows iridescent bubble, traps Grumplesnort safely inside, dragons push bubble off speedway track toward hay bales) directly into best 8.5s of `bubble-haystack-drop-10s-v2` (Flamewhelp tail spark pops bubble right over haystack, Grumplesnort lands in soft hay, sneezes straw out of his snout, dragons laugh delightedly). ZERO DUPLICATES!
+- **2-Stage Grumplesnort Ambush & Fire Fizzle Gag**:
+  - Part 1 (4.5s): Leaps onto track in front of 54, 45, and 12 Roombas, puffing cheeks to blow them up (`grumple-blocks-10s-v2`).
+  - Part 2 (5.5s): Puffs cheeks like an enormous balloon, fizzles into harmless sparkles and a comical squeak; purple roomba droops, Grumplesnort blushes sheepishly (`fire-fizzle-backfire-10s-v2`).
+- **21 Curated Micro-Beats Manifest**:
+  1. `0:00 - 0:05` (5.04s): **Official Channel Intro** (`intro_master.mp4`). Mom, Viv, Zoombot wave hello with brand chime.
+  2. `0:05 - 0:14` (9.50s): **Act 1: Grumplesnort Morning Wake** (`grumple-intro-20s.mp4`). Wakes up yawning in the warm morning sun.
+  3. `0:14 - 0:24` (9.50s): **Astrid & Flamewhelp Meadow Snuggle** (`01-bubble-hook.mp4`). Cute baby dragons wake up and snuggle.
+  4. `0:24 - 0:33` (9.50s): **Burnt Marshmallow Gag** (`06-marshmallow-bleh.mp4`). Campfire breakfast, Grumple burns marshmallow.
+  5. `0:33 - 0:43` (9.50s): **Golden Toasted Marshmallow Share** (`10-good-marshmallow.mp4`). Astrid & Flamewhelp share golden treat.
+  6. `0:43 - 0:52` (9.50s): **Pre-Race Practice Session Callout** (`practice-lap-10s-v5`). Roombas 54 & 45 weave through slalom cones.
+  7. `0:52 - 1:02` (9.50s): **Mud Puddle Practice Splat** (`03-mud-splat.mp4`). Roombas slide through mud puddle.
+  8. `1:02 - 1:11` (9.50s): **Pre-Race Carwash Clean Up** (`carwash-scene-v3`). Soapy bubbles and spinning brushes clean Roombas sparkling bright.
+  9. `1:11 - 1:21` (9.50s): **Villain Tree Scheming** (`grumple-plotting-10s-v3`). Grumplesnort schemes tricks from the tree.
+  10. `1:21 - 1:28` (7.00s): **Car Transport to Speedway Arena** (`car-role-transport-10s-v2`). Mom, Viv, dragons drive to stadium with flags.
+  11. `1:28 - 1:37` (9.50s): **Act 2: Race Starting Grid Lineup** (`race-setup-20s.mp4`). Speedway arena crowds, competitor lineup.
+  12. `1:37 - 1:47` (9.50s): **Flag Drop & Bridge Launch** (`02-race-start.mp4`). Green flag drops, roar of engines!
+  13. `1:47 - 1:56` (9.50s): **Massive Speedway Pack Sprint** (`massive-race-pack-10s-v6`). Colorful competitor Roombas zooming the speedway.
+  14. `1:56 - 2:02` (6.00s): **Purple Roomba Bumper Ram Duel** (`bumper-duel-10s-v3`). Aggressive Roomba #12 shoves 54 and 45.
+  15. `2:02 - 2:07` (4.50s): **Grumplesnort Ambush Leap** (`grumple-blocks-10s-v2`). Leaps onto track blocking Roombas, ready to blow them up!
+  16. `2:07 - 2:12` (5.50s): **Cheek Balloon Fire Fizzle & Squeak** (`fire-fizzle-backfire-10s-v2`). Puffs cheeks, fizzles into harmless squeak.
+  17. `2:12 - 2:18` (5.50s): **Dragons Bubble Trap & Speedway Push** (`bubble-trap-push-10s`). Iridescent bubble trap, guided toward hay.
+  18. `2:18 - 2:26` (8.50s): **Bubble Pop, Haystack Drop & Sneeze Gag** (`bubble-haystack-drop-10s-v2`). Pops over hay, sneeze straw, dragons laugh.
+  19. `2:26 - 2:36` (9.50s): **Act 3: Grumplesnort Redemption & Fair Play** (`grumple-redemption-10s-v3`). High-fives dragons, learns fair play.
+  20. `2:36 - 2:45` (9.50s): **Finish Line Neck-and-Neck Tie** (`11-finish-line.mp4`). 54 and 45 cross together with confetti!
+  21. `2:45 - 2:55` (9.50s): **"We All Win" Celebratory Finale** (`12-we-all-win.mp4`). Joyous dance, bubbles, balloons, and 1.5s gentle outro fade.
