@@ -274,3 +274,18 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
   20. `2:15 - 2:25` (9.50s): **"We All Win" Celebratory Finale** (`12-we-all-win.mp4`). Joyous dance, bubbles, and balloons.
   21. `2:25 - 2:35` (9.50s): **Scenic Drive Home** (`ending.mp4`). Mom, Viv, and dragons cruising home with gentle 1.5s outro fade-to-black.
 
+---
+
+## 14. Episode 6 Official Master Cut with Gemini Soundtrack (`output/Episode 6/BlobbyWorld_Episode6_Official_Gemini_Master_1080p.mp4`)
+- **Official Gemini Soundtrack**: `Blobby World Speedway` (`output/Episode 6/ep006_official_gemini_soundtrack.wav`).
+  - **Album**: *Trophies and Candy Canes* | **Genre**: Kids Pop / Disney Musical Theatre.
+  - **Loudness**: Broadcast-standard `-14.4 dB` mean volume, `-0.1 dB` max true peak.
+  - **Cover Art**: `output/Episode 6/ep006_gemini_track2.mp4` embedded 1024x1024 retro cartoon album art.
+- **Master Video Specs**:
+  - **File**: `output/Episode 6/BlobbyWorld_Episode6_Official_Gemini_Master_1080p.mp4` (201.98 MB).
+  - **Duration**: `00:02:25.50` (145.50s / 3,492 frames @ 24fps).
+  - **Resolution & Aspect**: Full-bleed edge-to-edge `1920x1080` (16:9 widescreen).
+  - **Codec & Pixel Format**: `libx264` High Profile Level 4.1, `yuv420p` progressive (universal Windows Media Player, iOS, Android, and YouTube playback).
+  - **Audio Format**: AAC-LC stereo, 48,000 Hz @ 256 kb/s.
+  - **Visual Flow**: 20 curated visual beats and 19 motion-aligned transitions seamlessly synchronized to the musical downbeats, resolving into a gentle 2.0s closing fade-to-black.
+
