@@ -1,7 +1,7 @@
 import os
 import subprocess
 
-WORK_DIR = r"c:\Users\movov\Videos\BlobbyWorld\pipeline\episodes\ep006\master_render_v3"
+WORK_DIR = r"c:\Users\movov\Videos\BlobbyWorld\pipeline\episodes\ep006\master_render_v5"
 SRC_DIR = r"c:\Users\movov\Videos\BlobbyWorld\output\Episode 6"
 INTRO_SRC = r"c:\Users\movov\Videos\BlobbyWorld\blobby_pipeline\assets\intro_master.mp4"
 FINAL_OUT = os.path.join(SRC_DIR, "BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p.mp4")
@@ -16,40 +16,41 @@ beats = [
     ("01_grumple_wakes", os.path.join(SRC_DIR, "grumple-intro-20s.mp4"), 0, 9.50),
     ("02_meadow_cuddle", os.path.join(SRC_DIR, "01-bubble-hook.mp4"), 0, 9.50),
     ("03_marshmallow_burnt_gag", os.path.join(SRC_DIR, "06-marshmallow-bleh.mp4"), 0, 9.50),
-    ("04_grumple_golden_toast", os.path.join(SRC_DIR, "10-good-marshmallow.mp4"), 0, 9.50),
     
     # EXPLICIT PRACTICE SESSION & PRE-RACE CLEANUP
-    ("05_practice_callout", os.path.join(SRC_DIR, "media-generation-practice-lap-10s-v5-0-895548ef-5c29-4d85-a439-68cd13138ffc.mp4"), 0, 9.50),
-    ("06_mud_puddle_splat", os.path.join(SRC_DIR, "03-mud-splat.mp4"), 0, 9.50),
-    ("07_carwash_soapy_clean", os.path.join(SRC_DIR, "media-generation-carwash-scene-v3-10s-0-ecb05005-f609-49fb-96b0-8d6ab173f76f (1).mp4"), 0, 9.50),
+    ("04_practice_callout", os.path.join(SRC_DIR, "media-generation-practice-lap-10s-v5-0-895548ef-5c29-4d85-a439-68cd13138ffc.mp4"), 0, 9.50),
+    ("05_mud_puddle_splat", os.path.join(SRC_DIR, "03-mud-splat.mp4"), 0, 9.50),
+    ("06_carwash_soapy_clean", os.path.join(SRC_DIR, "media-generation-carwash-scene-v3-10s-0-ecb05005-f609-49fb-96b0-8d6ab173f76f (1).mp4"), 0, 9.50),
 
     # ================= PRE-RACE VILLAIN SCHEME (VILLAIN -1 & VILLAIN -1 PT 2) =================
-    ("08a_villain_1_scheme", os.path.join(SRC_DIR, "villain -1.mp4"), 0.0, 5.50),
-    ("08b_villain_1_pt2_launch", os.path.join(SRC_DIR, "vilain - 1 pt 2.mp4"), 2.5, 5.50),
+    ("07a_villain_1_scheme", os.path.join(SRC_DIR, "villain -1.mp4"), 0.0, 5.50),
+    ("07b_villain_1_pt2_launch", os.path.join(SRC_DIR, "vilain - 1 pt 2.mp4"), 2.5, 5.50),
 
     # ================= ACT 2: THE GRAND SPEEDWAY RACE (NO DOUBLE FLAG-OFF) =================
     # 1. Mom & Viv cheering on starting grid before race start (6.5s)
-    ("09_race_setup_cheering", os.path.join(SRC_DIR, "race-setup-20s.mp4"), 0.0, 6.50),
+    ("08_race_setup_cheering", os.path.join(SRC_DIR, "race-setup-20s.mp4"), 0.0, 6.50),
     # 2. Direct cut to race begin & pack lead! (9.5s) - 54, 45, and 12 launch and take lead with massive pack
-    ("10_race_begin_pack_lead", os.path.join(SRC_DIR, "race-begin.mp4"), 0.0, 9.50),
+    ("09_race_begin_pack_lead", os.path.join(SRC_DIR, "race-begin.mp4"), 0.0, 9.50),
 
     # ================= RACE DUEL & SABOTAGE (VILLAIN -2 & VILLAIN 2 - PT 2) =================
     # 3. Purple Roomba 12 fighting, ramming & trying to veer them off unsuccessfully (6.0s)
-    ("11_villain_2_bumper_duel", os.path.join(SRC_DIR, "villain -2.mp4"), 0.0, 6.00),
+    ("10_villain_2_bumper_duel", os.path.join(SRC_DIR, "villain -2.mp4"), 0.0, 6.00),
     # 4. Grumplesnort leaps down to blow up Roombas, balloon cheeks fizzles into squeak & sparkles (6.0s)
-    ("12_villain_2_pt2_fire_fizzle", os.path.join(SRC_DIR, "villain 2 - pt 2.mp4"), 2.5, 6.00),
+    ("11_villain_2_pt2_fire_fizzle", os.path.join(SRC_DIR, "villain 2 - pt 2.mp4"), 2.5, 6.00),
 
-    # ================= BUBBLE TRAP & CLEAN HAYSTACK DROP (ZERO DUPLICATES) =================
-    # 5. Astrid traps Grumplesnort in iridescent bubble, dragons push bubble off track (5.5s)
-    ("13_bubble_trap_push", os.path.join(SRC_DIR, "media-generation-bubble-trap-push-10s-0-dbf0d074-b0f7-400a-900f-36f0533bc272.mp4"), 0.5, 5.50),
-    # 6. Pop over haystack, Grumple lands in soft hay, sneezes straw, dragons laugh (8.5s)
-    ("14_bubble_haystack_drop", os.path.join(SRC_DIR, "media-generation-bubble-haystack-drop-10s-v2-0-ea8639c8-17f2-4a35-b810-a8cf16e5b22d.mp4"), 1.0, 8.50),
+    # ================= BUBBLE TRAP & CLEAN HAYSTACK DROP (ZERO DUPLICATES, INSIDE BUBBLE UNTIL POP) =================
+    # 5. Astrid traps Grumplesnort in iridescent bubble, dragons push bubble toward hay (4.0s)
+    ("12_bubble_trap_push", os.path.join(SRC_DIR, "media-generation-bubble-trap-push-10s-0-dbf0d074-b0f7-400a-900f-36f0533bc272.mp4"), 0.5, 4.00),
+    # 6a. Bubble directly over haystack with Grumple inside; Flamewhelp pops bubble with flame, bubble breaks (2.5s)
+    ("13a_bubble_pop_break", os.path.join(SRC_DIR, "media-generation-bubble-haystack-drop-10s-v4-0-df7ba465-7014-476e-beb0-d5fa0a92ab93.mp4"), 3.5, 2.50),
+    # 6b. Grumple immediately drops into haystack, sneezes bubbles/straw, dragons laugh - ZERO DUPLICATES (5.5s)
+    ("13b_bubble_haystack_landing", os.path.join(SRC_DIR, "media-generation-bubble-haystack-drop-10s-v2-0-ea8639c8-17f2-4a35-b810-a8cf16e5b22d.mp4"), 4.0, 5.50),
 
     # ================= ACT 3: LESSON LEARNED & VICTORY RESOLUTION =================
-    ("15_grumple_lesson_redemption", os.path.join(SRC_DIR, "media-generation-grumple-redemption-10s-v3-0-2af6a1e8-26e3-40fc-863f-147b50a984f4.mp4"), 0, 9.50),
-    ("16_finish_line_tie", os.path.join(SRC_DIR, "11-finish-line.mp4"), 0, 9.50),
-    ("17_victory_bubble_dance", os.path.join(SRC_DIR, "12-we-all-win.mp4"), 0, 9.50),
-    ("18_ending_drive_home", os.path.join(SRC_DIR, "ending.mp4"), 0, 9.50),
+    ("14_grumple_lesson_redemption", os.path.join(SRC_DIR, "media-generation-grumple-redemption-10s-v3-0-2af6a1e8-26e3-40fc-863f-147b50a984f4.mp4"), 0, 9.50),
+    ("15_finish_line_tie", os.path.join(SRC_DIR, "11-finish-line.mp4"), 0, 9.50),
+    ("16_victory_bubble_dance", os.path.join(SRC_DIR, "12-we-all-win.mp4"), 0, 9.50),
+    ("17_ending_drive_home", os.path.join(SRC_DIR, "ending.mp4"), 0, 9.50),
 ]
 
 print(f"Total curated micro-beats: {len(beats)}")
