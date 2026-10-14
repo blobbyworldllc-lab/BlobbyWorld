@@ -108,7 +108,7 @@ for idx, (tag, src_path, start_t, dur, trans) in enumerate(beats):
             "-i", src_path,
             "-vf", vf,
             "-af", af,
-            "-c:v", "libx264", "-preset", "faster", "-crf", "18",
+            "-c:v", "libx264", "-preset", "faster", "-crf", "18", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k",
             str(out_clip)
         ]
@@ -163,7 +163,7 @@ if not seamless_video_file.exists():
         *inputs,
         "-filter_complex_script", str(graph_path),
         "-map", "[vout]", "-map", "[aout]",
-        "-c:v", "libx264", "-preset", "faster", "-crf", "18",
+        "-c:v", "libx264", "-preset", "faster", "-crf", "18", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k",
         str(seamless_video_file)
     ]
