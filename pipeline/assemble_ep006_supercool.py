@@ -1,14 +1,15 @@
 import os
+import shutil
 import subprocess
 
-WORK_DIR = r"c:\Users\movov\Videos\BlobbyWorld\pipeline\episodes\ep006\master_render_v6"
+WORK_DIR = r"c:\Users\movov\Videos\BlobbyWorld\pipeline\episodes\ep006\master_render_v7"
 SRC_DIR = r"c:\Users\movov\Videos\BlobbyWorld\output\Episode 6"
 INTRO_SRC = r"c:\Users\movov\Videos\BlobbyWorld\blobby_pipeline\assets\intro_master.mp4"
 FINAL_OUT = os.path.join(SRC_DIR, "BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p.mp4")
 
 os.makedirs(WORK_DIR, exist_ok=True)
 
-# Master Curated Micro-Beats Manifest (Zero Duplicate Laughs, Continuous Pack Roombas, Tight Downbeats):
+# Master Curated Micro-Beats Manifest:
 # (Tag, FilePath, StartTime, Duration)
 beats = [
     # ================= ACT 1: MORNING PICNIC & PRE-RACE PRACTICE =================
@@ -17,47 +18,48 @@ beats = [
     ("02_meadow_cuddle", os.path.join(SRC_DIR, "01-bubble-hook.mp4"), 0, 9.50),
     ("03_marshmallow_burnt_gag", os.path.join(SRC_DIR, "06-marshmallow-bleh.mp4"), 0, 9.50),
     
-    # EXPLICIT PRACTICE SESSION & PRE-RACE CLEANUP
+    # EXPLICIT PRACTICE SESSION WITH WHITE CONVERTIBLE CAR
     ("04_practice_callout", os.path.join(SRC_DIR, "media-generation-practice-lap-10s-v5-0-895548ef-5c29-4d85-a439-68cd13138ffc.mp4"), 0, 9.50),
+    # Mom, Viv, Astrid & Flamewhelp waving from white convertible alongside practicing roombas (5.0s)
+    ("04b_convertible_car_wave", os.path.join(SRC_DIR, "media-generation-car-role-transport-10s-v2-0-3ea844ec-1fef-4726-bfa4-a9356cbefc92.mp4"), 1.0, 5.00),
     ("05_mud_puddle_splat", os.path.join(SRC_DIR, "03-mud-splat.mp4"), 0, 9.50),
     ("06_carwash_soapy_clean", os.path.join(SRC_DIR, "media-generation-carwash-scene-v3-10s-0-ecb05005-f609-49fb-96b0-8d6ab173f76f (1).mp4"), 0, 9.50),
 
-    # ================= PRE-RACE VILLAIN SCHEME (SINGLE NATURAL LAUGH + LAUNCH) =================
-    # Grumple whispers secret plan with competitor roombas warming up in background, single chuckle, Purple 12 revs & launches to track (9.5s)
+    # ================= PRE-RACE VILLAIN SCHEME (SINGLE NATURAL LAUGH) =================
     ("07_villain_scheme_launch", os.path.join(SRC_DIR, "villain -1.mp4"), 0.0, 9.50),
 
     # ================= ACT 2: THE GRAND SPEEDWAY RACE =================
-    # 1. Mom & Viv cheering on starting grid before race start (5.5s, cuts before flag drop to prevent double flag-off)
-    ("08_race_setup_cheering", os.path.join(SRC_DIR, "race-setup-20s.mp4"), 0.0, 5.50),
-    # 2. Starting Lights Countdown & Burnout: Red 1 -> Red 2 -> Green flash + cyan spark tire burnout launch (7.0s)
-    ("09_starting_lights_burnout", os.path.join(SRC_DIR, "scene_starting_lights_10s.mp4"), 0.0, 7.00),
-    # 3. Direct cut to race begin & pack lead with DOZENS OF BACKGROUND COMPETITOR ROOMBAS surging (8.0s)
-    ("10_race_begin_pack_lead", os.path.join(SRC_DIR, "race-begin.mp4"), 0.0, 8.00),
-    # 4. 3-Way Speedway Battle: Purple 12 attempts to veer Roombas into hay bales, 54 & 45 skillfully dodge (5.0s)
-    ("11_speedway_battle_dodge", os.path.join(SRC_DIR, "scene_battle_dodge_10s.mp4"), 0.0, 5.00),
+    # Starting Lights Countdown & Burnout: Red 1 -> Red 2 -> Green flash + cyan spark tire burnout launch, Mom & Viv cheering from railing (7.0s)
+    ("08_starting_lights_burnout", os.path.join(SRC_DIR, "scene_starting_lights_10s.mp4"), 0.0, 7.00),
+    # Direct cut to race begin & pack lead with DOZENS OF BACKGROUND COMPETITOR ROOMBAS surging (8.0s)
+    ("09_race_begin_pack_lead", os.path.join(SRC_DIR, "race-begin.mp4"), 0.0, 8.00),
+    # 3-Way Speedway Battle: Purple 12 attempts to veer Roombas into hay bales, 54 & 45 skillfully dodge (5.0s)
+    ("10_speedway_battle_dodge", os.path.join(SRC_DIR, "scene_battle_dodge_10s.mp4"), 0.0, 5.00),
 
-    # ================= RACE SABOTAGE & FIZZLE (WITH CONTINUOUS BACKGROUND ROOMBAS) =================
-    # 5. Background competitor roombas rounding curve; Grumplesnort leaps down, balloon cheeks puff, fire fizzles into sparkles (5.0s)
-    ("12_villain_fire_fizzle", os.path.join(SRC_DIR, "villain 2 - pt 2.mp4"), 2.5, 5.00),
+    # ================= RACE SABOTAGE & BUBBLE TRAP BRIDGE =================
+    # Grumplesnort flying behind Roombas on track trying to sabotage (4.0s)
+    ("11_flying_sabotage_bridge", os.path.join(SRC_DIR, "scene_flying_sabotage_bubble_trap_10s.mp4"), 0.0, 4.00),
 
-    # ================= BUBBLE TRAP & CLEAN HAYSTACK DROP (ZERO DUPLICATES, INSIDE BUBBLE UNTIL POP) =================
-    # 6. Astrid traps Grumplesnort in iridescent bubble, dragons push bubble toward hay (4.0s)
-    ("13_bubble_trap_push", os.path.join(SRC_DIR, "media-generation-bubble-trap-push-10s-0-dbf0d074-b0f7-400a-900f-36f0533bc272.mp4"), 0.5, 4.00),
-    # 7a. Bubble directly over haystack with Grumple inside; Flamewhelp pops bubble with flame, bubble breaks (2.5s)
-    ("14a_bubble_pop_break", os.path.join(SRC_DIR, "media-generation-bubble-haystack-drop-10s-v4-0-df7ba465-7014-476e-beb0-d5fa0a92ab93.mp4"), 3.5, 2.50),
-    # 7b. Grumple immediately drops into haystack, sneezes bubbles/straw, dragons laugh - ZERO DUPLICATES (5.5s)
-    ("14b_bubble_haystack_landing", os.path.join(SRC_DIR, "media-generation-bubble-haystack-drop-10s-v2-0-ea8639c8-17f2-4a35-b810-a8cf16e5b22d.mp4"), 4.0, 5.50),
+    # ================= BUBBLE TRAP & CLEAN HAYSTACK DROP =================
+    # Astrid and Flamewhelp push trapped Grumplesnort bubble toward hay (4.0s)
+    ("12_bubble_trap_push", os.path.join(SRC_DIR, "media-generation-bubble-trap-push-10s-0-dbf0d074-b0f7-400a-900f-36f0533bc272.mp4"), 0.5, 4.00),
+    # Bubble directly over haystack with Grumple inside; Flamewhelp pops bubble with flame (2.5s)
+    ("13_bubble_pop_break", os.path.join(SRC_DIR, "media-generation-bubble-haystack-drop-10s-v4-0-df7ba465-7014-476e-beb0-d5fa0a92ab93.mp4"), 3.5, 2.50),
+    # Grumple immediately drops into haystack, sneezes bubbles/straw (5.5s)
+    ("14_bubble_haystack_landing", os.path.join(SRC_DIR, "media-generation-bubble-haystack-drop-10s-v2-0-ea8639c8-17f2-4a35-b810-a8cf16e5b22d.mp4"), 4.0, 5.50),
 
     # ================= ACT 3: LESSON LEARNED & VICTORY RESOLUTION =================
-    ("15_grumple_lesson_redemption", os.path.join(SRC_DIR, "media-generation-grumple-redemption-10s-v3-0-2af6a1e8-26e3-40fc-863f-147b50a984f4.mp4"), 0, 9.50),
-    ("16_finish_line_tie", os.path.join(SRC_DIR, "11-finish-line.mp4"), 0, 9.50),
-    ("17_victory_bubble_dance", os.path.join(SRC_DIR, "12-we-all-win.mp4"), 0, 9.50),
-    ("18_ending_drive_home", os.path.join(SRC_DIR, "ending.mp4"), 0, 9.50),
+    # Grumple stuck in hay calling for help, Astrid & Flamewhelp rescue him, teach fair play lesson, Grumple reforms warmly! (10.0s)
+    ("15_grumple_lesson_redemption", os.path.join(SRC_DIR, "scene_haystack_redemption_lesson_10s.mp4"), 0.0, 10.00),
+    # Grand Speedway Finish Line Victory: 54 & 45 tie, full competitor pack right behind, confetti cannons & cheers! (10.0s)
+    ("16_finish_line_pack_victory", os.path.join(SRC_DIR, "scene_finish_line_pack_victory_10s.mp4"), 0.0, 10.00),
+    ("17_victory_bubble_dance", os.path.join(SRC_DIR, "12-we-all-win.mp4"), 0.0, 9.50),
+    ("18_ending_drive_home", os.path.join(SRC_DIR, "ending.mp4"), 0.0, 9.50),
 ]
 
 print(f"Total curated micro-beats: {len(beats)}")
 
-# Step 1: Normalize each beat to 1920x1080 24fps stereo (Edge-to-edge full bleed widescreen)
+# Step 1: Normalize each beat to 1920x1080 24fps stereo
 norm_files = []
 for idx, (tag, src_path, start_t, dur) in enumerate(beats):
     out_clip = os.path.join(WORK_DIR, f"{idx:02d}_{tag}.mp4")
@@ -116,4 +118,5 @@ subprocess.run([
 print("\n=======================================================")
 print(f"SUPER COOL DIRECTOR'S CUT (PERFECTED USER LOGIC) COMPLETE:")
 print(FINAL_OUT)
+print(f"File size: {os.path.getsize(FINAL_OUT) / (1024*1024):.2f} MB")
 print("=======================================================")
