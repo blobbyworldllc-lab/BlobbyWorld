@@ -25,6 +25,7 @@ pipeline/episodes/
 pipeline/shorts/
 workspace/
 blobby_pipeline/workspace/
+scratch/
 
 # Dedicated Playwright browser profile (holds Google session cookies)
 .browser_profile/
