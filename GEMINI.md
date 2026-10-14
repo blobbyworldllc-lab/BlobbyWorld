@@ -237,20 +237,24 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 
 ---
 
-## 13. Episode 6 Downbeat Alignment Matrix & Assembly Standards (`pipeline/episodes/ep006/assemble_ep006_supercool.py`)
-- **Master Video Output**: `output/Episode 6/BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p.mp4` (175.15s / 2:55.15 @ 24fps 1080p stereo).
-- **100% 16:9 Widescreen Mandate**: Excluded `Opening.mp4` (`02_02_astrid_cloud_morning`), which was portrait `896x912`. All 21 micro-beats are native widescreen 16:9 (`1920x1080`).
-- **Elimination of Mid-Race Meadow Cut (2:02 Illogical Fix)**:
-  - In previous cuts, `dragons-fly-woohoo` (Mom and Viv driving a white Porsche in a grassy country meadow) was placed mid-race at ~2:00.
-  - This has been completely purged from Act 2. Act 2 stays 100% on the dirt stadium speedway with crowd stands and racing roombas throughout.
+## 13. Episode 6 Downbeat Alignment Matrix & Assembly Standards (`pipeline/assemble_ep006_supercool.py`)
+- **Master Video Output**: `output/Episode 6/BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p.mp4` (162.65s / 2:42.65 @ 24fps 1080p stereo).
+- **100% 16:9 Widescreen Mandate**: Excluded `Opening.mp4` (`02_02_astrid_cloud_morning`), which was portrait `896x912`. All 20 micro-beats are scaled and cropped to full-bleed edge-to-edge 16:9 (`1920x1080`) with zero letterboxing or pillarboxing.
+- **Pre-Race Practice & Cleanup Clarity**:
+  - Roombas 54 & 45 explicitly practice weaving slalom cones (`practice-lap-10s-v5`), splash through a practice mud puddle (`03-mud-splat.mp4`), and get cleaned in a soapy carwash (`carwash-scene-v3`) before the race starts.
+- **Pre-Race Villain Scheming Sequence (`villain -1.mp4` & `vilain - 1 pt 2.mp4`)**:
+  - Replaced older redundant scheming cuts with user's dedicated 2-part sequence:
+  - Part 1 (5.5s): Grumplesnort hides behind a tree, pointing to the track and giving secret orders to Purple Roomba #12 (`villain -1.mp4`).
+  - Part 2 (5.5s): Grumplesnort laughs maliciously behind the trunk as Roomba #12 rolls out with angry, determined eyebrows (`vilain - 1 pt 2.mp4`).
+- **Elimination of Double Flag-Off & Smooth Starting Grid Transition**:
+  - Eliminated redundant `02-race-start.mp4` flag-off.
+  - Cut directly from Mom and Viv cheering "RACE DAY!" on the starting grid (`race-setup-20s.mp4`, 6.5s) into the explosive start and race pack sprint (`race-begin.mp4`, 9.5s), where Roombas 54, 45, and villain Roomba 12 launch into the lead with the colorful pack charging behind.
+- **Race Duel & Sabotage Sequence (`villain -2.mp4` & `villain 2 - pt 2.mp4`)**:
+  - Part 1 (6.0s): Roomba #12 charges in, aggressively ramming and trying to veer Roombas 54 & 45 off the dirt speedway unsuccessfully (`villain -2.mp4`).
+  - Part 2 (6.0s): Grumplesnort leaps down to blow up the Roombas; puffs cheeks like an enormous balloon, but fizzles into a comical squeak and harmless sparkles as Roomba 12 droops and Grumple blushes sheepishly (`villain 2 - pt 2.mp4`).
 - **Bubble Trap & Haystack Drop Combination (ZERO DUPLICATE CHARACTERS)**:
-  - Previous `09-bubble-trap.mp4` had Grumplesnort on a meadow path with straw already on his horns before touching any haystack (illogical).
-  - Previous `v3` rendition of haystack drop had duplicate red dragons (two Flamewhelps) and duplicate purple dragons randomly popping into frame.
-  - **Canonical Solution**: Spliced best 5.5s from `bubble-trap-push-10s` (Astrid blows iridescent bubble, traps Grumplesnort safely inside, dragons push bubble off speedway track toward hay bales) directly into best 8.5s of `bubble-haystack-drop-10s-v2` (Flamewhelp tail spark pops bubble right over haystack, Grumplesnort lands in soft hay, sneezes straw out of his snout, dragons laugh delightedly). ZERO DUPLICATES!
-- **2-Stage Grumplesnort Ambush & Fire Fizzle Gag**:
-  - Part 1 (4.5s): Leaps onto track in front of 54, 45, and 12 Roombas, puffing cheeks to blow them up (`grumple-blocks-10s-v2`).
-  - Part 2 (5.5s): Puffs cheeks like an enormous balloon, fizzles into harmless sparkles and a comical squeak; purple roomba droops, Grumplesnort blushes sheepishly (`fire-fizzle-backfire-10s-v2`).
-- **21 Curated Micro-Beats Manifest**:
+  - Spliced best 5.5s of `bubble-trap-push-10s` (Astrid blows iridescent bubble, traps Grumplesnort safely inside, dragons push bubble off track toward hay bales) directly into best 8.5s of `bubble-haystack-drop-10s-v2` (Flamewhelp tail spark pops bubble right over haystack, Grumple lands in soft hay, sneezes straw out of snout, dragons laugh delightedly). ZERO DUPLICATES! Straw only appears after landing in hay.
+- **Curated 20 Micro-Beats Manifest**:
   1. `0:00 - 0:05` (5.04s): **Official Channel Intro** (`intro_master.mp4`). Mom, Viv, Zoombot wave hello with brand chime.
   2. `0:05 - 0:14` (9.50s): **Act 1: Grumplesnort Morning Wake** (`grumple-intro-20s.mp4`). Wakes up yawning in the warm morning sun.
   3. `0:14 - 0:24` (9.50s): **Astrid & Flamewhelp Meadow Snuggle** (`01-bubble-hook.mp4`). Cute baby dragons wake up and snuggle.
@@ -259,16 +263,15 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
   6. `0:43 - 0:52` (9.50s): **Pre-Race Practice Session Callout** (`practice-lap-10s-v5`). Roombas 54 & 45 weave through slalom cones.
   7. `0:52 - 1:02` (9.50s): **Mud Puddle Practice Splat** (`03-mud-splat.mp4`). Roombas slide through mud puddle.
   8. `1:02 - 1:11` (9.50s): **Pre-Race Carwash Clean Up** (`carwash-scene-v3`). Soapy bubbles and spinning brushes clean Roombas sparkling bright.
-  9. `1:11 - 1:21` (9.50s): **Villain Tree Scheming** (`grumple-plotting-10s-v3`). Grumplesnort schemes tricks from the tree.
-  10. `1:21 - 1:28` (7.00s): **Car Transport to Speedway Arena** (`car-role-transport-10s-v2`). Mom, Viv, dragons drive to stadium with flags.
-  11. `1:28 - 1:37` (9.50s): **Act 2: Race Starting Grid Lineup** (`race-setup-20s.mp4`). Speedway arena crowds, competitor lineup.
-  12. `1:37 - 1:47` (9.50s): **Flag Drop & Bridge Launch** (`02-race-start.mp4`). Green flag drops, roar of engines!
-  13. `1:47 - 1:56` (9.50s): **Massive Speedway Pack Sprint** (`massive-race-pack-10s-v6`). Colorful competitor Roombas zooming the speedway.
-  14. `1:56 - 2:02` (6.00s): **Purple Roomba Bumper Ram Duel** (`bumper-duel-10s-v3`). Aggressive Roomba #12 shoves 54 and 45.
-  15. `2:02 - 2:07` (4.50s): **Grumplesnort Ambush Leap** (`grumple-blocks-10s-v2`). Leaps onto track blocking Roombas, ready to blow them up!
-  16. `2:07 - 2:12` (5.50s): **Cheek Balloon Fire Fizzle & Squeak** (`fire-fizzle-backfire-10s-v2`). Puffs cheeks, fizzles into harmless squeak.
-  17. `2:12 - 2:18` (5.50s): **Dragons Bubble Trap & Speedway Push** (`bubble-trap-push-10s`). Iridescent bubble trap, guided toward hay.
-  18. `2:18 - 2:26` (8.50s): **Bubble Pop, Haystack Drop & Sneeze Gag** (`bubble-haystack-drop-10s-v2`). Pops over hay, sneeze straw, dragons laugh.
-  19. `2:26 - 2:36` (9.50s): **Act 3: Grumplesnort Redemption & Fair Play** (`grumple-redemption-10s-v3`). High-fives dragons, learns fair play.
-  20. `2:36 - 2:45` (9.50s): **Finish Line Neck-and-Neck Tie** (`11-finish-line.mp4`). 54 and 45 cross together with confetti!
-  21. `2:45 - 2:55` (9.50s): **"We All Win" Celebratory Finale** (`12-we-all-win.mp4`). Joyous dance, bubbles, balloons, and 1.5s gentle outro fade.
+  9. `1:11 - 1:17` (5.50s): **Pre-Race Villain Scheme Part 1** (`villain -1.mp4`). Grumplesnort behind tree giving secret orders to Roomba #12.
+  10. `1:17 - 1:22` (5.50s): **Pre-Race Villain Scheme Part 2** (`vilain - 1 pt 2.mp4`). Grumple laughs as Roomba #12 rolls out with determined eyebrows.
+  11. `1:22 - 1:29` (6.50s): **Act 2: Starting Grid Cheering** (`race-setup-20s.mp4`). Mom and Viv cheer on starting grid behind 54 & 45.
+  12. `1:29 - 1:38` (9.50s): **Race Blast-Off & Pack Lead** (`race-begin.mp4`). Starting grid launch; 54, 45, and 12 lead the roaring pack (zero double flag-off!).
+  13. `1:38 - 1:44` (6.00s): **Purple Roomba Ramming Duel** (`villain -2.mp4`). Roomba #12 rams and tries to veer 54 & 45 off track unsuccessfully.
+  14. `1:44 - 1:50` (6.00s): **Grumplesnort Fire Fizzle Gag** (`villain 2 - pt 2.mp4`). Puffs balloon cheeks, fizzles into comical squeak and sparkles.
+  15. `1:50 - 1:56` (5.50s): **Dragons Bubble Trap & Speedway Push** (`bubble-trap-push-10s`). Iridescent bubble trap, guided toward hay.
+  16. `1:56 - 2:04` (8.50s): **Bubble Pop, Haystack Drop & Sneeze Gag** (`bubble-haystack-drop-10s-v2`). Pops over hay, sneeze straw, dragons laugh.
+  17. `2:04 - 2:14` (9.50s): **Act 3: Grumplesnort Redemption & Fair Play** (`grumple-redemption-10s-v3`). High-fives dragons, learns fair play.
+  18. `2:14 - 2:23` (9.50s): **Finish Line Neck-and-Neck Tie** (`11-finish-line.mp4`). 54 and 45 cross together with confetti!
+  19. `2:23 - 2:33` (9.50s): **"We All Win" Celebratory Finale** (`12-we-all-win.mp4`). Joyous dance, bubbles, and balloons.
+  20. `2:33 - 2:42` (9.50s): **Scenic Drive Home** (`ending.mp4`). Mom, Viv, and dragons cruising home with gentle 1.5s outro fade-to-black.
