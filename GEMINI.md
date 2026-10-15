@@ -276,16 +276,26 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 
 ---
 
-## 14. Episode 6 Official Master Cut with Gemini Soundtrack (`output/Episode 6/BlobbyWorld_Episode6_Official_Gemini_Master_1080p.mp4`)
-- **Official Gemini Soundtrack**: `Blobby World Speedway` (`output/Episode 6/ep006_official_gemini_soundtrack.wav`).
+## 14. Episode 6 True Final Master Cut with Synchronized Gemini Soundtrack & Dialogue Pauses (`output/Episode 6/BlobbyWorld_Episode6_True_Final_Master_1080p.mp4`)
+- **Official Gemini Soundtrack**: `Blobby World Speedway` (`output/Episode 6/ep006_official_gemini_soundtrack.wav`), generated via Gemini's "Create music" model from user link `https://share.gemini.google/xn1adFaohcTE`.
   - **Album**: *Trophies and Candy Canes* | **Genre**: Kids Pop / Disney Musical Theatre.
-  - **Loudness**: Broadcast-standard `-14.4 dB` mean volume, `-0.1 dB` max true peak.
-  - **Cover Art**: `output/Episode 6/ep006_gemini_track2.mp4` embedded 1024x1024 retro cartoon album art.
-- **Master Video Specs**:
-  - **File**: `output/Episode 6/BlobbyWorld_Episode6_Official_Gemini_Master_1080p.mp4` (201.98 MB).
-  - **Duration**: `00:02:25.50` (145.50s / 3,492 frames @ 24fps).
+  - **Cover Art**: Embedded 1024x1024 retro cartoon album cover featuring Astrid, pastel blobs, roombas, and rainbow speedway.
+- **Master Video Specifications**:
+  - **File**: `output/Episode 6/BlobbyWorld_Episode6_True_Final_Master_1080p.mp4` (210.24 MB).
+  - **Duration**: `00:02:35.58` (155.58s / 3,734 frames @ 24fps).
   - **Resolution & Aspect**: Full-bleed edge-to-edge `1920x1080` (16:9 widescreen).
   - **Codec & Pixel Format**: `libx264` High Profile Level 4.1, `yuv420p` progressive (universal Windows Media Player, iOS, Android, and YouTube playback).
-  - **Audio Format**: AAC-LC stereo, 48,000 Hz @ 256 kb/s.
-  - **Visual Flow**: 20 curated visual beats and 19 motion-aligned transitions seamlessly synchronized to the musical downbeats, resolving into a gentle 2.0s closing fade-to-black.
+  - **Audio Format**: AAC-LC stereo, 48,000 Hz @ 248 kb/s.
+- **Narrative Audio Synchronization & Dialogue Stems**:
+  1. `0:00 - 0:05`: Official brand hook chime (`intro_master.mp4`).
+  2. `0:05 - 0:29`: Song Part 1 begins with morning wake-up and baby dragon snuggles.
+  3. `0:29 - 0:34`: Marshmallow taste test, song ducks smoothly for Viv's comedic *"Bleh!"* dialogue.
+  4. `0:38 - 0:72`: Roombas revving, slalom practice, convertible escort, mud puddle splat, and soapy carwash.
+  5. `1:12 - 1:21` (72.0s - 81.5s): **Villain Scheming Dialogue Solo**: The song completely pauses; Grumplesnort whispers his secret orders to Roomba #12 with his signature laugh (*"Over there, that's our target! Hehehe..."*).
+  6. `1:22` (81.54s): **Speedway Blast-Off Downbeat**: Song Part 2 erupts with *"Three! Two! One! Let's go! Watch the little racers zoom and glow!"* as the overhead starting lights turn green and the roomba pack roars across the dirt track.
+  7. `1:29 - 1:55`: 3-way speedway battle, villain fizzle, Astrid bubble trap, bubble transport, pop, and haystack drop with straw sneeze.
+  8. `1:56 - 2:06` (116.5s - 126.5s): **Haystack Redemption Lesson**: Song ducks down (-18 dB) so Grumplesnort's cry for help, dragons' rescue, and fair play lesson are crisp and intelligible.
+  9. `2:06 - 2:16`: Finish line triumph with competitor pack crossing under confetti cannons (*"Wave the chequered flag high up in the air! Victory is sweet when we're playing so fair!"*).
+  10. `2:16 - 2:35.58`: "We All Win" celebration and scenic drive home into the sunset, with gentle 2.0s audio/video fade-to-black resolution.
+- **Pipeline Script**: [`assemble_ep006_perfect_sync_master.py`](assemble_ep006_perfect_sync_master.py).
 
