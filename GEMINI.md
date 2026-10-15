@@ -291,11 +291,11 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
   2. `0:05 - 0:29`: Song Part 1 begins with morning wake-up and baby dragon snuggles.
   3. `0:29 - 0:34`: Marshmallow taste test, song ducks smoothly for Viv's comedic *"Bleh!"* dialogue.
   4. `0:38 - 0:72`: Roombas revving, slalom practice, convertible escort, mud puddle splat, and soapy carwash.
-  5. `1:12 - 1:21` (72.0s - 81.5s): **Villain Scheming Dialogue Solo**: The song completely pauses; Grumplesnort whispers his secret orders to Roomba #12 with his signature laugh (*"Over there, that's our target! Hehehe..."*).
-  6. `1:22` (81.54s): **Speedway Blast-Off Downbeat**: Song Part 2 erupts with *"Three! Two! One! Let's go! Watch the little racers zoom and glow!"* as the overhead starting lights turn green and the roomba pack roars across the dirt track.
+  5. `1:12 - 1:21` (71.0s - 81.5s): **Villain Scheme Dialogue Bed**: The continuous song smoothly dips down into a low background cushion (-16.5 dB) so Grumplesnort's scheming whisper and laugh (*"Over there, that's our target! Hehehe..."*) are crystal clear without interrupting the musical momentum.
+  6. `1:22` (81.54s): **Speedway Blast-Off Swell**: Song naturally swells back to full volume as the overhead starting lights turn green and the competitor pack roars across the dirt speedway.
   7. `1:29 - 1:55`: 3-way speedway battle, villain fizzle, Astrid bubble trap, bubble transport, pop, and haystack drop with straw sneeze.
-  8. `1:56 - 2:06` (116.5s - 126.5s): **Haystack Redemption Lesson**: Song ducks down (-18 dB) so Grumplesnort's cry for help, dragons' rescue, and fair play lesson are crisp and intelligible.
+  8. `1:56 - 2:06` (115.5s - 126.0s): **Haystack Redemption Lesson**: Continuous song smoothly cushions down (-15 dB) so Grumplesnort's cry for help, dragons' rescue, and fair play lesson are intimate and intelligible, then swells into the finish line triumph.
   9. `2:06 - 2:16`: Finish line triumph with competitor pack crossing under confetti cannons (*"Wave the chequered flag high up in the air! Victory is sweet when we're playing so fair!"*).
   10. `2:16 - 2:35.58`: "We All Win" celebration and scenic drive home into the sunset, with gentle 2.0s audio/video fade-to-black resolution.
-- **Pipeline Script**: [`assemble_ep006_perfect_sync_master.py`](assemble_ep006_perfect_sync_master.py).
+- **Pipeline Script**: [`assemble_ep006_continuous_ducking.py`](assemble_ep006_continuous_ducking.py).
 
