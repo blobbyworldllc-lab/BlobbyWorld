@@ -316,6 +316,8 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
   - **Ambient Visual Sound Effects**: Native video track sound effects (marshmallow flame sizzle, bubble pop, straw sneeze, tire squeaks, confetti) tucked gently underneath at -16.5 dB (weight 0.2, volume 0.15) to heighten physical comedy without competing with the musical song.
   - **Ending Resolution**: Smooth 2.0s audio/video cinematic fade-to-black resolution from 153.5s to 155.5s on the fading final chord.
 - **Pipeline Script**: [`pipeline/assemble_ep006_disney_master.py`](pipeline/assemble_ep006_disney_master.py).
+- **Official Live YouTube Release**: [https://youtu.be/R9zIf2NyD1U](https://youtu.be/R9zIf2NyD1U)
+- **Official Channel Playlist**: Added to `Blobby World Songs & Freeze Dances for Kids` (`PLfzRdkqjvvw0`).
 
 ---
 
