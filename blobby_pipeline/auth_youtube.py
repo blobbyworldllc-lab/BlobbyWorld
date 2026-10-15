@@ -22,13 +22,13 @@ def authenticate():
         scopes=SCOPES
     )
     
-    print("Launching browser for YouTube authorization...")
-    creds = flow.run_local_server(port=0, prompt="consent")
+    print("Launching local server and browser for YouTube authorization...", flush=True)
+    creds = flow.run_local_server(port=8095, prompt="consent", success_message="YouTube authorization successful! You can close this tab and return to the terminal.")
     
     with open(TOKEN_FILE, "w", encoding="utf-8") as token:
         token.write(creds.to_json())
         
-    print(f"Successfully generated YouTube upload token at: {TOKEN_FILE}")
+    print(f"Successfully generated YouTube upload token at: {TOKEN_FILE}", flush=True)
 
 if __name__ == "__main__":
     authenticate()
