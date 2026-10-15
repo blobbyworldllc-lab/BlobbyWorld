@@ -299,3 +299,21 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
   10. `2:16 - 2:35.58`: "We All Win" celebration and scenic drive home into the sunset, with gentle 2.0s audio/video fade-to-black resolution.
 - **Pipeline Script**: [`assemble_ep006_continuous_ducking.py`](assemble_ep006_continuous_ducking.py).
 
+---
+
+## 15. Episode 6 Disney World-Class Master Cut with Native Sung Dialogues (`BlobbyWorld_Episode6_DisneyMaster_1080p.mp4`)
+- **Official All-In-One Musical Soundtrack**: `ep006_gemini_track3_musical.wav` (155.55s / 02:35.55 @ 48kHz stereo, -11.1 LUFS), generated via Gemini's musical creation engine from user shared link `https://share.gemini.google/bUUgPPkb2mqx`.
+  - **Musical Format**: Disney / Pixar theatrical musical where dialogues are natively sung in key (Grumplesnort whispering orders to Roomba 12, Viv's "Bleh!", Astrid's bubble callout, haystack rescue lesson).
+  - **Zero Dropouts / Continuous Flow**: Continuous audio stream across all 155.55s with zero artificial step ducking or volume dropouts.
+- **Master Video Specifications**:
+  - **Local Laptop Master**: `C:\Users\movov\Videos\BlobbyWorld\output\Episode 6\BlobbyWorld_Episode6_DisneyMaster_1080p.mp4` (197.94 MB).
+  - **Chat Preview (720p)**: `C:\Users\movov\.gemini\antigravity\brain\f1e4ec37-170a-4a1a-b822-0cf6071ddfe5\BlobbyWorld_Episode6_Master_Preview.mp4` (55.25 MB).
+  - **Duration**: `00:02:35.55` (155.55s / 3,733 frames @ 24fps).
+  - **Resolution**: Edge-to-edge full-bleed `1920x1080` (16:9 widescreen).
+  - **Codec**: `libx264` High Profile Level 4.1, `yuv420p` progressive.
+- **Disney Audio Mixing Hierarchy**:
+  - **Hero Musical Soundtrack**: Full volume (weight 1.0, volume 0.95) with crystal-clear vocal intelligibility.
+  - **Ambient Visual Sound Effects**: Native video track sound effects (marshmallow flame sizzle, bubble pop, straw sneeze, tire squeaks, confetti) tucked gently underneath at -16.5 dB (weight 0.2, volume 0.15) to heighten physical comedy without competing with the musical song.
+  - **Ending Resolution**: Smooth 2.0s audio/video cinematic fade-to-black resolution from 153.5s to 155.5s on the fading final chord.
+- **Pipeline Script**: [`pipeline/assemble_ep006_disney_master.py`](pipeline/assemble_ep006_disney_master.py).
+
