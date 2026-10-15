@@ -318,6 +318,11 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 - **Pipeline Script**: [`pipeline/assemble_ep006_disney_master.py`](pipeline/assemble_ep006_disney_master.py).
 - **Official Live YouTube Release**: [https://youtu.be/R9zIf2NyD1U](https://youtu.be/R9zIf2NyD1U)
 - **Official Channel Playlist**: Added to `Blobby World Songs & Freeze Dances for Kids` (`PLfzRdkqjvvw0`).
+- **Official Episode 6 Promotional Shorts Triad (Live)**:
+  1. **Short 1 (Race Surge & Launch)**: [https://youtube.com/shorts/sJwQHnAQlEk](https://youtube.com/shorts/sJwQHnAQlEk)
+  2. **Short 2 (Giant Bubble Trap Challenge)**: [https://youtube.com/shorts/kHfOkllm01U](https://youtube.com/shorts/kHfOkllm01U)
+  3. **Short 3 (Marshmallow Fire Gag & Bleh!)**: [https://youtube.com/shorts/HHHgxgszPyA](https://youtube.com/shorts/HHHgxgszPyA)
+- **Automated Shorts Extraction Script**: [`pipeline/build_and_upload_ep006_shorts.py`](pipeline/build_and_upload_ep006_shorts.py) (auto-triggered by [`pipeline/upload_ep006_master.py`](pipeline/upload_ep006_master.py)).
 
 ---
 

@@ -123,7 +123,16 @@ def upload():
         )
         print("[+] Telegram alert sent to @blobby_world_bot!")
     except Exception as te:
-        print(f"[!] Telegram notification notice: {te}")
+    # Automatic Shorts Promotional Triad Launch (1M+ Formula)
+    try:
+        print("\n[*] Automatically launching Episode 6 Shorts Promotional Triad...", flush=True)
+        import subprocess
+        shorts_script = PROJECT_ROOT / "pipeline" / "build_and_upload_ep006_shorts.py"
+        if shorts_script.exists():
+            subprocess.run(["python", "-u", str(shorts_script)])
+            print("[+] Episode 6 Shorts Triad automatically built and published!")
+    except Exception as se:
+        print(f"[!] Shorts launch notice: {se}")
 
     return url
 
