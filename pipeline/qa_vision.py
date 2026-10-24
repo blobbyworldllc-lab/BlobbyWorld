@@ -70,6 +70,9 @@ TRAIT_NAMES = [
 ]
 TRAIT_RESULTS = ["match", "mismatch", "insufficient_evidence", "not_applicable"]
 CORE_TRAITS = ("face", "hair", "top")
+# Did the clip actually show the scripted action / end on the scripted state?
+# A clip with perfect characters doing the wrong thing breaks the story.
+SHOWN = ["yes", "partly", "no", "unclear"]
 
 # Judged PER CHARACTER inside each frame: with Mom and Viv in one shot, a
 # single frame-level "hair: match" could not say whose hair. Also asks for a
@@ -114,9 +117,13 @@ VERDICT_SCHEMA = {
             },
         },
         "dream_world_ok": {"type": "boolean"},
+        "action_shown": {"type": "string", "enum": SHOWN},
+        "end_state_shown": {"type": "string", "enum": SHOWN},
+        "story_issues": {"type": "array", "items": {"type": "string"}},
         "prompt_rewrite": {"type": ["string", "null"]},
     },
-    "required": ["frame_verdicts", "dream_world_ok", "prompt_rewrite"],
+    "required": ["frame_verdicts", "dream_world_ok", "action_shown", "end_state_shown",
+                 "story_issues", "prompt_rewrite"],
     "additionalProperties": False,
 }
 
@@ -431,7 +438,19 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
             + "\n".join(canon.lock_text(e["name"], BIBLE) for e in expected)
             + ("\n" + (canon.height_line([e["name"] for e in expected], BIBLE) or ""))
             + f"\n\nGENERATION PROMPT USED:\n{beat.get('prompt') or beat['kling_prompt']}\n\n"
-            "Also report dream_world_ok: whether the overall clip meets the "
+            + (f"SCRIPTED SHOT (the story needs exactly this):\n- action: {beat['action']}\n"
+               f"- must end on: {beat.get('end_state', '')}\n"
+               "Report action_shown: did the frames clearly show this action, so a "
+               "3-year-old could follow it with the sound off ('yes'), only some of it or "
+               "something else alongside it ('partly'), or not at all / a different action "
+               "('no')? end_state_shown: does the clip end in that state (the next shot "
+               "continues from it)? Use 'unclear' honestly when the frames can't tell. "
+               "story_issues: what the clip shows instead, concretely (e.g. 'Viv dances "
+               "instead of flicking the switch').\n\n"
+               if beat.get("action") else
+               "No scripted action given: report action_shown and end_state_shown as "
+               "'yes' and story_issues as [].\n\n")
+            + "Also report dream_world_ok: whether the overall clip meets the "
             "dream-world standard (warm lighting, sparkle particles, depth layers, "
             "no dark/scary/off-model content) - a clip-level judgment.\n"
             "If any frame has a real (not just uncertain) mismatch or duplicate, "
@@ -491,7 +510,8 @@ def continuity_qa(prev_frame: Path, curr_frame: Path) -> dict:
 
 
 def _rollup(verdict: dict, expected: list[str] | None = None,
-            may_be_absent: set[str] | None = None) -> tuple[str, list[str]]:
+            may_be_absent: set[str] | None = None,
+            check_story: bool = False) -> tuple[str, list[str]]:
     """Beat-level result from per-frame, per-character verdicts. Returns
     ('pass' | 'fail' | 'needs_manual_review', issues).
 
@@ -567,6 +587,22 @@ def _rollup(verdict: dict, expected: list[str] | None = None,
     if not verdict["dream_world_ok"]:
         any_fail = True
         issues.append("dream-world standard not met (lighting/sparkle/depth/tone)")
+
+    if check_story:
+        detail = "; ".join(verdict.get("story_issues") or []) or "not as scripted"
+        if len(detail) > 300:
+            detail = detail[:297].rsplit(" ", 1)[0] + "..."
+        explained = False
+        for key, label in (("action_shown", "action not shown"),
+                           ("end_state_shown", "ending not as scripted")):
+            shown = verdict.get(key, "unclear")
+            if shown in ("no", "partly"):
+                any_fail = True  # a toddler can't follow a shot that shows the wrong thing
+                issues.append(label if explained else f"{label}: {detail}")
+                explained = True  # say what happened once; it goes to Muse as a correction
+            elif shown != "yes":
+                any_uncertain = True
+                issues.append(f"{label}: unclear from the frames")
 
     if any_fail:
         return "fail", issues
@@ -653,7 +689,7 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
             moving.add(canon.canonical_name(n, BIBLE))
         except KeyError:
             pass
-    outcome, issues = _rollup(verdict, expected_names, moving)
+    outcome, issues = _rollup(verdict, expected_names, moving, check_story=bool(beat.get("action")))
 
     if continuity_result is not None:
         if continuity_result["confidence"] == "low":
