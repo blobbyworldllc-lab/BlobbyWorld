@@ -31,7 +31,7 @@
     "max_words": 130,
     "max_characters_per_scene": 3,
     "style_suffix": "original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
-    "ending_anchor": "final shot: Mom, Vroom, and Zoom-Bot all together clearly visible in frame with the playroom background behind them",
+    "ending_anchor": "final shot: Mom, Viv, and Zoom-Bot all together clearly visible in frame with the playroom background behind them",
     "banned_terms": [
       "disney", "pixar", "dreamworks", "mickey", "elsa", "peppa", "bluey",
       "cocomelon", "pokemon", "mario", "minion", "baby shark", "paw patrol",
@@ -46,7 +46,8 @@
     "clip_seconds_min": 10,
     "clip_seconds_max": 20,
     "aspect_ratio": "16:9",
-    "takes_per_beat": 2
+    "takes_per_beat": 2,
+    "max_prompt_words": 450
   },
   "qa": {
     "keyframes_per_clip": 4,

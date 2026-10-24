@@ -137,6 +137,33 @@ A second model pass scores the script against `PRODUCTION_RULES.md` and
   viewers" and "what held them" into the concept score and script review.
 - Use YouTube's thumbnail Test & Compare on every long-form upload.
 
+## 5b. Character consistency and clean flow — built
+
+The two things a viewer notices first: characters that change looks between
+shots, and a story that is hard to follow. Root causes found in the repo:
+
+- **Five different descriptions** of the same characters (bible, two guards,
+  `GEMINI.md`, continuity rules): Viv was 4 or 6, chestnut or dark hair,
+  shorts or long pants; Mom's shirt three different greens. Every prompt used
+  whichever copy its script had. Now: one canon in
+  `pipeline/character_bible.json` (`locks`), read by everything through
+  `pipeline/canon.py`, pasted word for word into every prompt. A test fails
+  if a guard carries its own character text again.
+- **Waist-up reference only**: legs, shoes and height were invented each
+  shot. Now: a one-time full-body character sheet
+  (`docs/CHARACTER_SHEET_PROMPT.md`) is required before any shot is queued.
+- **Shots planned independently**: now each Muse prompt starts from the
+  previous shot's `end_state` and its last frame, unless the script has an
+  explicit transition, and ends on a held frame that seeds the next shot.
+- **No story check**: `pipeline/story_lint.py` now rejects scripts with
+  location jumps without a transition, characters popping in or out,
+  more than one action per shot, repeated shots, more than 3 characters, or
+  a story that goes backwards (hook → setup → problem → attempt/setback →
+  solution → celebration).
+- **Vision QA judged frames, not characters**: now each character in each
+  frame is scored on face, skin, eyes, hair, top, bottoms, shoes, relative
+  height, proportions and accessories, plus a clone/duplicate check.
+
 ## 5a. Prerequisites — Phase A (done)
 
 Fixed in Phase A, from your own audits (`00_AUDIT/`):
@@ -166,8 +193,9 @@ by the single `assemble_episode.py` in Phase D rather than patched one by one.
 | Phase | Deliverable | Result |
 |---|---|---|
 | A ✅ | Clip gate, fail-closed compile, repo-relative paths, state file, secrets out, CI | Safe foundation |
-| B | Muse profile in `timeline_parser.py` + drop-folder watcher + Muse browser bridge (laptop) | Script → clips without copy/paste |
-| C | Quality planning: `concept_score` + `script_review` stage (§5.1–5.2) | Only strong ideas and scripts reach Muse |
+| B ✅ | Character canon, story flow gate, chained Muse shot prompts, per-character QA | Consistent characters, followable story |
+| B2 | **You:** generate `branding/character_sheet.png` once in Muse | Unblocks shot queue |
+| C | Muse browser bridge (laptop) + drop-folder watcher; model-based story review (logic, humour, hook) on top of the deterministic gate | Script → clips without copy/paste |
 | D | `assemble_episode.py` (replaces per-episode scripts) + cut review checks (§5.4) | Clips → finished master automatically |
 | E | Package + Shorts + Telegram approval + `publish_episode.py` | One-tap publish |
 | F | Analytics loop (§5.5) + idea queue + cron | Each release improves the next |

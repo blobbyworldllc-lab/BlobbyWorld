@@ -42,6 +42,21 @@ def stage_parse_and_gate(episode: str):
     run_gate(episode)
 
 
+def stage_story_review(episode: str):
+    """Story flow gate: reject an illogical or hard-to-follow script before
+    any prompt is built or any Muse token is spent."""
+    from story_lint import lint_episode
+    result = lint_episode(episode)
+    for w in result["warnings"]:
+        print(f"WARNING {w}")
+    if result["errors"]:
+        raise SystemExit(
+            f"Story gate FAILED ({len(result['errors'])} errors). Rewrite the script "
+            f"(episodes/{episode}/story_review.json lists every problem):\n  - "
+            + "\n  - ".join(result["errors"]))
+    print("Story gate PASSED")
+
+
 def stage_compile(episode: str):
     """Concatenate clips in beat order, upscale to 4K.
 
@@ -115,6 +130,8 @@ def main():
         with state.stage("script", note=args.idea):
             stage_generate(args.episode, args.idea)
 
+    with state.stage("script_review"):
+        stage_story_review(args.episode)
     with state.stage("parse_gate"):
         stage_parse_and_gate(args.episode)
     print("\nNext: generate each queue/approved/ prompt in Muse, save clips to "

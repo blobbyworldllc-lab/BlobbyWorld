@@ -41,6 +41,17 @@ MASTER_SCRIPT_SCHEMA = {
             "required": ["spelling_words", "math_concept"],
             "additionalProperties": False,
         },
+        "story": {
+            "type": "object",
+            "properties": {
+                "goal": {"type": "string"},
+                "obstacle": {"type": "string"},
+                "resolution": {"type": "string"},
+                "lesson": {"type": "string"},
+            },
+            "required": ["goal", "obstacle", "resolution", "lesson"],
+            "additionalProperties": False,
+        },
         "song": {
             "type": "object",
             "properties": {
@@ -58,9 +69,17 @@ MASTER_SCRIPT_SCHEMA = {
                     "id": {"type": "integer"},
                     "start": {"type": "string"},
                     "end": {"type": "string"},
-                    "setting": {"type": "string"},
+                    "location": {"type": "string"},
+                    "purpose": {"type": "string", "enum": [
+                        "hook", "setup", "problem", "attempt", "setback",
+                        "song", "solution", "celebration"]},
+                    "transition": {"type": "string"},
                     "characters": {"type": "array", "items": {"type": "string"}},
+                    "enters": {"type": "array", "items": {"type": "string"}},
+                    "exits": {"type": "array", "items": {"type": "string"}},
+                    "props": {"type": "array", "items": {"type": "string"}},
                     "action": {"type": "string"},
+                    "end_state": {"type": "string"},
                     "dialogue": {
                         "type": "array",
                         "items": {
@@ -76,13 +95,14 @@ MASTER_SCRIPT_SCHEMA = {
                     "camera": {"type": "string"},
                     "mood": {"type": "string"},
                 },
-                "required": ["id", "start", "end", "setting", "characters",
-                             "action", "dialogue", "camera", "mood"],
+                "required": ["id", "start", "end", "location", "purpose", "transition",
+                             "characters", "enters", "exits", "props", "action",
+                             "end_state", "dialogue", "camera", "mood"],
                 "additionalProperties": False,
             },
         },
     },
-    "required": ["episode_id", "title", "logline", "educational_hooks", "song", "scenes"],
+    "required": ["episode_id", "title", "logline", "story", "educational_hooks", "song", "scenes"],
     "additionalProperties": False,
 }
 
@@ -106,11 +126,30 @@ HARD RULES:
    {', '.join(CONFIG['education']['math_concepts'])}. Zoom-Bot delivers the
    learning moments; leave a 2-second pause beat after each question so
    children can answer aloud (drives retention).
-4. STRUCTURE. 8-12 scenes, each 8-12 seconds (Kling clips are ~10s), total
-   90-140 seconds. First scene must hook within 3 seconds (bright motion +
+4. STRUCTURE. 8-12 scenes, each 10-20 seconds (one Muse clip per scene),
+   total 120-200 seconds, timeline continuous (each scene starts where the
+   previous one ends). First scene must hook within 3 seconds (bright motion +
    direct question to the viewer). Include exactly one song moment.
+   Fill `story` first: one clear goal, one obstacle, the resolution, the lesson.
+   Scene `purpose` must follow the arc: hook -> setup -> problem ->
+   attempt/setback (at least one) -> solution -> celebration ("song" may sit
+   anywhere). The story never goes backwards.
 5. SAFETY. No fear, no peril beyond mild suspense, no flashing imagery,
-   conflict always resolved with kindness."""
+   conflict always resolved with kindness.
+6. CLEAN FLOW (a 3-year-old must follow it with the sound off):
+   - ONE action per scene, in one or two short sentences. No "then ... then".
+   - `end_state` says exactly where everyone is, what they hold and what they
+     are doing in the last second. The next scene starts from that state.
+   - Same `location` as the previous scene unless `transition` explains the
+     move (e.g. "Viv and Mom run through the door into the garden").
+     `transition` is "" when there is no change of place.
+   - Nobody pops in or out: a character new to the scene is listed in
+     `enters` and shown arriving; one who leaves is listed in `exits`.
+   - A prop is shown arriving the first time it is used and listed in `props`.
+   - Max 3 characters on screen. Every shot is new: never reuse a shot.
+   - Character names exactly as in the bible (Mom, Viv, Zoom-Bot, Blobbies).
+     Never describe their looks in `action`; the bible locks are added
+     automatically to every prompt."""
 
 
 def generate_master_script(episode_id: str, idea: str) -> dict:

@@ -12,6 +12,7 @@ broken, or wildly off-palette renders; they cannot prove a specific character is
 """
 
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -27,13 +28,13 @@ PROJECT_DIR = SCRIPT_DIR.parent
 # The anchor lives at the repo root; assets/ is checked as a fallback.
 ANCHOR_CANDIDATES = [PROJECT_DIR / "Blobby World.png", SCRIPT_DIR / "assets" / "Blobby World.png"]
 
-# Canonical tokens (reference only; enrichment below uses these exact phrases).
-MANDATORY_CHARACTERS = {
-    "Mom": ["loving south asian mother", "emerald green shirt", "dark sleek ponytail", "warm tan skin"],
-    "Viv": ["4yo boy viv", "matching emerald green shirt", "messy dark hair", "warm tan skin"],
-    "Zoombot": ["zoombot", "rounded robot", "white and silver chassis", "blue laser scanning sensor"],
-    "Blobs": ["cute pastel jelly blobs", "pink, mint, yellow, blue", "simple dot eyes and smiles"],
-}
+# Canonical character text comes from pipeline/character_bible.json via
+# pipeline/canon.py - never a private copy here (copies drifted apart).
+sys.path.append(str(PROJECT_DIR / "pipeline"))
+import canon  # noqa: E402
+
+MANDATORY_CHARACTERS = {n: canon.lock_text(n, compact=True)
+                        for n in ("Mom", "Viv", "Zoom-Bot", "Blobbies")}
 
 # Matched as whole words with common suffixes (s/es/ed/ing), so "monsters" and "fights" are caught.
 BANNED_UNSAFE_WORDS = [
@@ -52,7 +53,10 @@ BANNED_COPYRIGHT_WORDS = [
     "bluey", "blippi", "wall-e", "r2-d2", "iron man", "transformers",
 ]
 
-EMERALD_HSV_RANGE = ((70, 100, 50), (95, 255, 220))  # OpenCV hue 0-180; matches #0D7B5F-ish greens
+# OpenCV hue 0-180. Centred on the shirt greens measured from Blobby World.png
+# (#4D875F Mom, #3E7A51 Viv: hue ~69, sat ~110). The old (70,100,50) floor
+# targeted #0D7B5F and sat right on the edge for the real shirts.
+EMERALD_HSV_RANGE = ((58, 60, 40), (95, 255, 230))
 # Bhattacharyya divergence (0 identical .. 1 disjoint). Loose on purpose: frames of different
 # scenes legitimately differ from the anchor.
 COLOR_DRIFT_THRESHOLD = 0.88
@@ -126,15 +130,18 @@ class QualityGate:
         if "3d stylized" not in lower:
             enriched = f"3D stylized animation, {enriched}"
 
-        has_emerald = "emerald green" in lower
-        if _MOM_RE.search(lower) and not has_emerald:
-            enriched += ", South Asian Mom in signature emerald green shirt and dark sleek ponytail"
-        if _VIV_RE.search(lower) and not has_emerald:
-            enriched += ", 4yo boy Viv in matching emerald green shirt with friendly smile"
-        if _ZOOMBOT_RE.search(lower) and "blue laser" not in lower:
-            enriched += ", Zoombot friendly rounded white and silver robot with gentle cyan blue laser sensor"
-        if _BLOB_RE.search(lower) and "pastel" not in lower:
-            enriched += ", cute kawaii pastel jelly blobs (pink, mint, yellow, blue) with happy dot eyes"
+        # Append each mentioned character's canonical lock, word for word, so
+        # every prompt describes them identically.
+        mentioned = []
+        for name, rx in (("Mom", _MOM_RE), ("Viv", _VIV_RE),
+                         ("Zoom-Bot", _ZOOMBOT_RE), ("Blobbies", _BLOB_RE)):
+            if rx.search(lower):
+                mentioned.append(name)
+                if MANDATORY_CHARACTERS[name] not in enriched:
+                    enriched += f". {MANDATORY_CHARACTERS[name]}"
+        size = canon.height_line([n for n in mentioned if n != "Blobbies"])
+        if size and size not in enriched:
+            enriched += f". {size}"
 
         enriched += ", vibrant warm studio lighting, 4K resolution, consistent character design, zero artifacts"
         return True, "Pre-flight prompt passed with canonical continuity tokens.", enriched

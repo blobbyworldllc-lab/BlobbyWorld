@@ -57,8 +57,8 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 - **MANDATORY REFERENCE ANCHOR IN GENERATION (ZERO EXCEPTIONS)**:
   - Whenever calling `generate_image`, the agent **MUST ALWAYS** pass `ImagePaths: ["c:\\Users\\movov\\Videos\\BlobbyWorld\\Blobby World.png"]` as the direct visual reference.
   - Generating characters purely from text descriptions without passing the anchor image is strictly prohibited.
-- **Mom**: Loving South Asian mother, dark sleek ponytail, signature emerald-green shirt (`#0D7B5F`), blue jeans, warm tan skin, large warm brown eyes, identical face to `Blobby World.png`.
-- **Viv**: 4-year-old South Asian boy, matching emerald-green t-shirt with smiley emblem, neat parted dark hair, warm tan skin, large dark brown animated eyes, identical face to `Blobby World.png`.
+- **Mom**: early 30s South Asian mother, near-black low ponytail over her right shoulder, medium green smiley tee (`#4D875F`), blue jeans, white sneakers, warm tan-brown skin, large warm brown eyes, identical face to `Blobby World.png`. Full locks: `pipeline/character_bible.json`.
+- **Viv**: 6-year-old South Asian boy (head reaches Mom's chest), matching medium green tee (`#3E7A51`), khaki-tan long pants, white sneakers, short tousled dark brown hair with side-swept fringe, warm tan skin, rosy cheeks, enormous brown eyes, identical face to `Blobby World.png`. Full locks: `pipeline/character_bible.json`.
 - **Zoombot**: Cute Pixar-style rounded white/silver companion robot with friendly neon cyan/blue laser scanning sensor eyes.
 - **Pastel Blobs**: Exact kawaii pastel jelly creatures from `Blobby World.png` (Pink `#FFB7B2`, Mint `#B5EAD7`, Yellow `#FFF1B5`, Blue `#C7CEEA`) with dot eyes and smiles.
 - **Astrid**: Cute, friendly, winged baby blue dragon with light belly, horns, and big expressive dark eyes.

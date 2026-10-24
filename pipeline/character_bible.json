@@ -1,7 +1,11 @@
 {
   "identity_anchor": {
-    "image": "branding/title_characters.png",
-    "rule": "EVERY generation featuring Mom or Vroom MUST be image-to-video conditioned on this image (or on the previous clip's last frame, which chains back to it). Text descriptions alone cause identity drift - these two faces are the channel's title characters and must never change."
+    "images": [
+      "branding/character_sheet.png",
+      "branding/title_characters.png"
+    ],
+    "required": "branding/character_sheet.png",
+    "rule": "EVERY Muse generation is conditioned on branding/character_sheet.png (full body, height locked) plus the previous shot's last frame. branding/title_characters.png (= 'Blobby World.png') is the face reference. Text alone causes identity drift."
   },
   "world": {
     "name": "Blobby World",
@@ -13,21 +17,63 @@
     "mom": {
       "name": "Mom",
       "role": "parent guide",
-      "visual": "the exact mother from the Blobby World title image: early 30s, warm tan-brown skin, thick dark eyebrows, large warm brown eyes, gentle smile, dark brown hair swept back into a low side ponytail over her shoulder, deep-green t-shirt with a light-green outlined smiley face",
-      "visual_short": "the Blobby World title mom: low side ponytail, deep-green smiley-outline tee, warm brown eyes",
+      "locks": {
+        "age": "early 30s adult woman",
+        "height": "adult, the tallest character",
+        "build": "slim, friendly rounded 3D cartoon proportions",
+        "skin": "warm tan-brown South Asian skin",
+        "face": "soft oval face, gentle warm smile, small nose",
+        "eyes": "large warm brown eyes with dark lashes",
+        "brows": "thick dark eyebrows",
+        "hair": "near-black dark brown hair swept back from the forehead into a low ponytail at the nape, hanging over her right shoulder",
+        "top": "medium green crew-neck t-shirt (#4D875F) with a light-green outlined smiley face on the chest",
+        "bottom": "blue denim jeans",
+        "shoes": "white sneakers",
+        "accessories": "none (no glasses, no hat, no jewellery)"
+      },
+      "never": [
+        "different shirt colour or print",
+        "loose or open hair",
+        "hair bun",
+        "dress or skirt",
+        "glasses",
+        "hat"
+      ],
       "personality": "energetic, loving, never lectures - always invites wonder; sings to guide",
-      "voice": "adult female, warm",
-      "notes": "In Episode 1 she wore a flowing flower-motif dress; the channel intro look (green smiley tee) is the canonical everyday look."
+      "voice": "adult female, warm"
     },
-    "vroom": {
-      "name": "Vroom",
-      "aliases": ["Herpet"],
+    "viv": {
+      "name": "Viv",
+      "aliases": [
+        "Vroom",
+        "Herpet"
+      ],
       "role": "protagonist child",
-      "visual": "the exact boy from the Blobby World title image: 6 years old, warm tan skin, rosy cheeks, enormous sparkling brown eyes, huge joyful smile with visible teeth, thick chestnut-brown hair swooped to the side, dark-green graphic t-shirt, khaki-tan pants",
-      "visual_short": "the Blobby World title boy Vroom: swoopy chestnut hair, huge brown eyes, dark-green tee, khaki pants",
+      "locks": {
+        "age": "6-year-old boy",
+        "height": "the top of his head reaches Mom's chest (about two-thirds of her height)",
+        "build": "small, chubby-cheeked rounded 3D cartoon child proportions",
+        "skin": "warm tan South Asian skin with rosy cheeks",
+        "face": "round face, huge joyful open smile showing teeth, visible ears",
+        "eyes": "enormous sparkling brown eyes",
+        "brows": "thick dark eyebrows",
+        "hair": "short dark brown hair, tousled, with a side-swept fringe and a small cowlick tuft at the crown",
+        "top": "medium green crew-neck t-shirt (#3E7A51), same green as Mom's, small light-green print on the chest",
+        "bottom": "khaki-tan long pants",
+        "shoes": "white sneakers",
+        "accessories": "none (no glasses, no hat, no backpack unless the scene says so)"
+      },
+      "never": [
+        "older or younger than 6",
+        "long hair",
+        "neatly parted hair",
+        "shorts",
+        "different shirt colour",
+        "second boy in the scene"
+      ],
       "personality": "curious, full of mischief, genuinely good-hearted, learns one big lesson per episode",
       "voice": "child",
-      "canon_note": "Renamed from 'Herpet' to 'Vroom' per explicit canon decision (see 00_AUDIT/VROOM_CANON_MIGRATION.md). Visual design, personality, and voice are unchanged - name only. 'Herpet' is retained in `aliases` solely so QA and other lookups can still match legacy production files (e.g. ep003) that used the old name; it is not a public/canonical name and must not be used in new content. Do not use the name 'Vivaan' anywhere in this file or any public-facing content - it is a real person's name, unrelated to this rename."
+      "canon_note": "Canon name is Viv, age 6 (decided 2026-10-24). 'Vroom' and 'Herpet' are legacy names kept in aliases only so QA can match older production files (ep003). Do not use the name 'Vivaan' anywhere - it is a real person's name."
     },
     "zoombot": {
       "name": "Zoom-Bot",
@@ -35,7 +81,18 @@
       "visual": "cute round robot vacuum, shiny white and mint body, spinning green wheel accents, glowing blue laser light strip, big friendly LED eyes on its dome, one big glowing start button on top",
       "visual_short": "Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes",
       "personality": "eager helper, communicates in happy beeps ('beep boop'), loves cleaning and games",
-      "voice": "robotic beeps + occasional synthesized words"
+      "voice": "robotic beeps + occasional synthesized words",
+      "locks": {
+        "height": "knee-high to Mom, about the size of a large round floor cushion",
+        "body": "cute round robot vacuum, shiny white and mint body",
+        "face": "big friendly LED eyes on its dome",
+        "details": "spinning green wheel accents, glowing blue laser light strip, one big glowing start button on top"
+      },
+      "never": [
+        "arms or legs unless the scene says so",
+        "humanoid shape",
+        "different colours"
+      ]
     },
     "blobbies": {
       "name": "Blobbies",
@@ -43,7 +100,17 @@
       "visual": "small soft pastel jelly blob creatures (pink, blue, yellow, peach) with rosy cheeks, tiny arms, and happy dot eyes",
       "visual_short": "cute pastel jelly blob mascots with rosy cheeks",
       "personality": "playful background friends; peek from corners, cheer, and mimic the action",
-      "voice": "giggles"
+      "voice": "giggles",
+      "locks": {
+        "height": "small, fits in Viv's hands",
+        "body": "soft pastel jelly blob creatures in pink, blue, yellow and peach",
+        "face": "rosy cheeks and happy dot eyes",
+        "details": "tiny arms"
+      },
+      "never": [
+        "scary faces",
+        "sharp teeth"
+      ]
     }
   },
   "recurring_motifs": {
@@ -51,5 +118,15 @@
     "sparkle_burst": "golden sparkle burst on achievements and correct answers",
     "interactive_moment": "one participation beat per episode (freeze dance, answer aloud, count along)",
     "song_first": "episodes are built around one original song; visuals illustrate the lyrics"
-  }
+  },
+  "prompt_rules": {
+    "same_words_every_time": "Character lock text is generated from the 'locks' below by pipeline/canon.py and pasted verbatim into every prompt. Never paraphrase it by hand: changing the wording between shots is itself a cause of drift.",
+    "one_of_each": "Exactly one Mom and one Viv on screen. Never clones, twins, or background copies."
+  },
+  "height_order": [
+    "mom",
+    "viv",
+    "zoombot",
+    "blobbies"
+  ]
 }
