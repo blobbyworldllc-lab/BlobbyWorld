@@ -1,0 +1,159 @@
+{
+  "episode_id": "ep001",
+  "title": "The Singing Clouds",
+  "logline": "When the clouds over Blobby World start humming a mystery melody, Blobby, Wobble, and Zoom-Bot skip-count them by twos to discover the song hiding in the sky.",
+  "educational_hooks": {
+    "spelling_words": ["cloud", "team", "smile"],
+    "math_concept": "skip counting by 2s"
+  },
+  "song": {
+    "title": "Count the Clouds With Me",
+    "lyrics": [
+      "Two, four, six, up in the sky,",
+      "Fluffy clouds go floating by,",
+      "Eight and ten, now don't you stop,",
+      "Count with me to the very top!",
+      "Wibble-wobble, friends agree,",
+      "Counting's fun when you count with me!"
+    ]
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "start": "00:00",
+      "end": "00:10",
+      "setting": "sunrise over the floating pastel jelly islands, rainbow bridges glowing",
+      "characters": ["Blobby"],
+      "action": "Blobby bounces excitedly on a jelly hill, points up at humming pink clouds, and waves hello directly at the viewer",
+      "dialogue": [
+        {"speaker": "Blobby", "line": "Wibble-wobble, let's go! Can YOU hear the clouds singing?"}
+      ],
+      "camera": "fast dolly-in from the sky down to Blobby, then gentle bounce with him",
+      "mood": "bright, playful, instantly inviting"
+    },
+    {
+      "id": 2,
+      "start": "00:10",
+      "end": "00:20",
+      "setting": "Wobble's flower garden on a lavender island, petals drifting",
+      "characters": ["Blobby", "Wobble"],
+      "action": "Blobby tugs Wobble's stubby arm gently while Wobble peeks up from behind a giant glowing daisy at the humming clouds",
+      "dialogue": [
+        {"speaker": "Wobble", "line": "Oh my wobbles! Clouds can't sing... can they?"},
+        {"speaker": "Blobby", "line": "Let's find out together!"}
+      ],
+      "camera": "soft pan across the garden, settling on the two friends",
+      "mood": "curious, gentle wonder"
+    },
+    {
+      "id": 3,
+      "start": "00:20",
+      "end": "00:30",
+      "setting": "Zoom-Bot's cozy round workshop with glowing gears and bubble windows",
+      "characters": ["Blobby", "Wobble", "Zoom-Bot"],
+      "action": "Zoom-Bot spins on his wheel-ball, his neon blue chest light projecting the glowing word C-L-O-U-D letter by letter into the air",
+      "dialogue": [
+        {"speaker": "Zoom-Bot", "line": "Beep-boop, brain power up! Singing clouds? Let's spell it: C... L... O... U... D. Cloud!"},
+        {"speaker": "Blobby", "line": "Can you spell CLOUD too? Say it with us!"}
+      ],
+      "camera": "slow orbit around the projected glowing letters",
+      "mood": "sparkly learning excitement"
+    },
+    {
+      "id": 4,
+      "start": "00:30",
+      "end": "00:40",
+      "setting": "a rainbow jelly bridge arcing up into the peach sky",
+      "characters": ["Blobby", "Wobble", "Zoom-Bot"],
+      "action": "the three friends bounce up the springy rainbow bridge toward the humming clouds, sparkles trailing behind each bounce",
+      "dialogue": [
+        {"speaker": "Zoom-Bot", "line": "To count the clouds, we can skip count by twos! It's faster - watch!"}
+      ],
+      "camera": "side-scrolling tracking shot following the bounces upward",
+      "mood": "adventurous, uplifting"
+    },
+    {
+      "id": 5,
+      "start": "00:40",
+      "end": "00:50",
+      "setting": "high in the warm peach sky, surrounded by round humming pink clouds",
+      "characters": ["Blobby", "Zoom-Bot"],
+      "action": "Zoom-Bot projects glowing numbers 2, 4, 6 that pop above pairs of clouds while Blobby taps each pair, golden sparkle bursts on each number",
+      "dialogue": [
+        {"speaker": "Blobby", "line": "Two... four... six! Count with me - what comes next?"},
+        {"speaker": "Zoom-Bot", "line": "..."}
+      ],
+      "camera": "wide shot of the cloud field, slow push toward the glowing numbers",
+      "mood": "focused fun, inviting participation"
+    },
+    {
+      "id": 6,
+      "start": "00:50",
+      "end": "01:00",
+      "setting": "deeper in the cloud field, clouds glowing brighter as they hum",
+      "characters": ["Wobble", "Zoom-Bot"],
+      "action": "Wobble bravely boops the biggest cloud, which giggles and glows; Zoom-Bot projects 8 and 10 as two more cloud pairs light up",
+      "dialogue": [
+        {"speaker": "Wobble", "line": "Eight... and TEN! We did it!"},
+        {"speaker": "Zoom-Bot", "line": "Beep-beep! Ten clouds, counted by twos - you're a super counter!"}
+      ],
+      "camera": "gentle upward tilt as the clouds light up in sequence",
+      "mood": "triumphant, warm"
+    },
+    {
+      "id": 7,
+      "start": "01:00",
+      "end": "01:12",
+      "setting": "the sky softly dims to sunset colors, stars twinkling in rhythm around the glowing clouds",
+      "characters": ["Blobby", "Wobble", "Zoom-Bot"],
+      "action": "the ten glowing clouds arrange into a smiling arc and the three friends sway together as the cloud choir sings the counting song, musical notes made of sparkles floating past",
+      "dialogue": [
+        {"speaker": "Blobby", "line": "[singing] Two, four, six, up in the sky, fluffy clouds go floating by!"},
+        {"speaker": "Wobble", "line": "[singing] Eight and ten, now don't you stop, count with me to the very top!"}
+      ],
+      "camera": "slow dreamy circle around the swaying trio under the singing clouds",
+      "mood": "magical song moment, cozy sunset glow"
+    },
+    {
+      "id": 8,
+      "start": "01:12",
+      "end": "01:22",
+      "setting": "back on the jelly hill under the sunset, clouds still humming softly above",
+      "characters": ["Blobby", "Wobble", "Zoom-Bot"],
+      "action": "Zoom-Bot projects the glowing word T-E-A-M while the three friends stack into a wobbly happy tower and balance together",
+      "dialogue": [
+        {"speaker": "Zoom-Bot", "line": "We solved it as a team! T... E... A... M spells TEAM!"},
+        {"speaker": "Wobble", "line": "Can you spell TEAM? You're on our team too!"}
+      ],
+      "camera": "low angle looking up at the friendly blob tower",
+      "mood": "togetherness, giggly warmth"
+    },
+    {
+      "id": 9,
+      "start": "01:22",
+      "end": "01:32",
+      "setting": "the whole floating archipelago glowing under early stars",
+      "characters": ["Blobby"],
+      "action": "Blobby beams at the viewer as the glowing word S-M-I-L-E appears in soft golden letters across the sky, sparkles raining gently",
+      "dialogue": [
+        {"speaker": "Blobby", "line": "S... M... I... L... E - smile! Counting clouds always makes me SMILE. Did it make you smile too?"}
+      ],
+      "camera": "slow pull-back from Blobby's happy face to the glittering sky word",
+      "mood": "warm, affirming, gentle wind-down"
+    },
+    {
+      "id": 10,
+      "start": "01:32",
+      "end": "01:42",
+      "setting": "night settling over Blobby World, islands glowing like lanterns, clouds humming a lullaby version of the song",
+      "characters": ["Blobby", "Wobble", "Zoom-Bot"],
+      "action": "the three friends wave goodbye from the jelly hill as sparkle fireflies spell a soft glowing heart above them",
+      "dialogue": [
+        {"speaker": "Blobby", "line": "See you next time, friend! Wibble-wobble, goodnight!"},
+        {"speaker": "Zoom-Bot", "line": "Beep-boop... goodnight, super counter."}
+      ],
+      "camera": "slow rising crane shot away from the waving trio into the starry sky",
+      "mood": "cozy, safe, sleepy-sweet ending"
+    }
+  ]
+}

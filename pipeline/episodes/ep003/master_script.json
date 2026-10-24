@@ -1,0 +1,246 @@
+{
+  "episode_id": "ep003",
+  "version": 2,
+  "title": "Zoom Around the Room",
+  "logline": "A toy volcano erupts in the playroom! Herpet and Mom wake up their robot buddy Zoom-Bot and turn cleanup into the funniest game ever - conga lines, block basketball, a freeze dance, and one very proud shiny floor.",
+  "message": "Cleaning up is fun when you do it together - and every toy has a home.",
+  "production_notes": {
+    "identity_anchor": "branding/title_characters.png - EVERY clip with Mom/Herpet is image-to-video conditioned on this image or the previous clip's last frame (chain). Never text-only.",
+    "no_slowdowns": "Never stretch clips with slow motion (v1 lag complaint). All clips play at native speed; cover long song sections with MORE shots, trim clips shorter as needed.",
+    "clip_length": "8 seconds per shot (Gemini Veo). Comedy is VISUAL - the song is the only audio.",
+    "generator": "Google Gemini (Veo), logged-in browser session"
+  },
+  "educational_hooks": {
+    "spelling_words": [],
+    "math_concept": "tidying up: every toy has a home (blocks in the box, crayons on the shelf)"
+  },
+  "song": {
+    "title": "Zoom Around the Room",
+    "file": "output/Episode 3/zoom_around_the_room.mp3",
+    "duration_seconds": 149.55,
+    "starts_at": "00:05",
+    "transcript_file": "pipeline/episodes/ep003_song_transcript.json"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "start": "00:00", "end": "00:05",
+      "asset": "branding/channel_intro.mp4",
+      "setting": "channel intro", "characters": ["Mom", "Herpet", "Blobbies"],
+      "action": "CHANNEL INTRO - existing asset, never modified",
+      "dialogue": [], "camera": "as-is", "mood": "as-is"
+    },
+    {
+      "id": 2,
+      "start": "00:05", "end": "00:13",
+      "setting": "bright cozy playroom, warm morning light",
+      "characters": ["Herpet", "Mom"],
+      "action": "GAG - toy volcano: Herpet lifts the toy chest lid and toys ERUPT like a volcano, a teddy bear flies past Mom who calmly ducks without looking, then both turn to the camera with wide 'uh-oh' grins as one last toy bounces off Herpet's head",
+      "dialogue": [{"speaker": "song", "line": "Look at the floor, it's a toy tornado"}],
+      "camera": "static wide so the eruption reads clearly, tiny push-in on the grins",
+      "mood": "explosive slapstick opener"
+    },
+    {
+      "id": 3,
+      "start": "00:13", "end": "00:21",
+      "setting": "playroom corner, robot vacuum asleep on its charging dock",
+      "characters": ["Herpet", "Zoom-Bot", "Mom"],
+      "action": "GAG - dramatic wake-up: Herpet drumrolls his hands on Zoom-Bot's dome like a tiny drummer, the robot's LED eyes blink awake one at a time, it stretches by tilting side to side like a yawning puppy and its brushes twirl like a mustache, Mom counts down on her fingers 3-2-1 and the robot's blue light flares",
+      "dialogue": [{"speaker": "song", "line": "Don't worry Mom, Zoom-Bot is ready to go... three, two, one, power up!"}],
+      "camera": "close on the dome drumroll, pull back for the flare",
+      "mood": "anticipation, puppy-cute"
+    },
+    {
+      "id": 4,
+      "start": "00:21", "end": "00:29",
+      "setting": "gliding across the messy floor, toy-level view",
+      "characters": ["Blobbies"],
+      "action": "GAG - bad hiding: camera glides past blocks on the rug and an open book, then finds the big teddy bear 'hiding' by the door wearing a lampshade on its head, while three blob plushies stand stacked on each other pretending to be a floor lamp, wobbling",
+      "dialogue": [{"speaker": "song", "line": "Blocks on the rug, a book on the floor, a big stuffed bear hiding right by the door"}],
+      "camera": "low smooth dolly, pause on the terrible disguises",
+      "mood": "deadpan silly"
+    },
+    {
+      "id": 5,
+      "start": "00:29", "end": "00:37",
+      "setting": "playroom floor, sunbeam spotlight",
+      "characters": ["Zoom-Bot"],
+      "action": "GAG - vain hero: Zoom-Bot rolls into a sunbeam like a spotlight, polishes a patch of floor so shiny it sees its own reflection, admires itself, winks one LED eye at its reflection, green wheels spinning proudly, blue laser sweeping",
+      "dialogue": [{"speaker": "song", "line": "We have a helper who is shiny and bright, with a spinning green wheel and a blue laser light"}],
+      "camera": "slow heroic orbit ending on the wink",
+      "mood": "proud, comic vanity"
+    },
+    {
+      "id": 6,
+      "start": "00:37", "end": "00:45",
+      "setting": "open playroom floor",
+      "characters": ["Zoom-Bot"],
+      "action": "GAG - dust bunny chase: Zoom-Bot chases a giant fluffy dust bunny that bounces away like a real rabbit, robot skids around a corner leaving a sparkle-clean trail, drifts like a race car, dust bunny dives under the couch and the robot's antenna periscopes up to look for it",
+      "dialogue": [{"speaker": "song", "line": "He rolls to the left and he spins to the right, he chases the dust with a robotic might"}],
+      "camera": "fast tracking chase, comedic skid stop",
+      "mood": "cartoon chase energy"
+    },
+    {
+      "id": 7,
+      "start": "00:45", "end": "00:51",
+      "setting": "playroom, race-start moment",
+      "characters": ["Herpet", "Zoom-Bot", "Mom"],
+      "action": "GAG - race start: Herpet slams the big glowing button, a blue blobby drops a tiny checkered flag, Zoom-Bot revs in place spinning sparkles like burning rubber then rockets off, Herpet's hair blows back in the wind, Mom cheers (trim clip to 6s)",
+      "dialogue": [{"speaker": "song", "line": "Just press the big button to start up the race, and watch how he puts a big smile on my face"}],
+      "camera": "low angle on the button slam, whip-pan following the launch",
+      "mood": "race-day excitement"
+    },
+    {
+      "id": 8,
+      "start": "00:51", "end": "00:59",
+      "setting": "playroom transforming, floor starting to gleam",
+      "characters": ["Zoom-Bot", "Herpet", "Mom"],
+      "action": "CHORUS A - conga line: Zoom-Bot leads a conga line with Herpet and Mom dancing behind it in rhythm, sweeping with invisible brooms, while toys hop into bins BY THEMSELVES in perfect beat like popcorn popping",
+      "dialogue": [{"speaker": "song", "line": "Go, go, Zoom-Bot, zoom 'round the room, whirring and sweeping just like a big broom"}],
+      "camera": "joyful wide shot bouncing to the beat",
+      "mood": "chorus party"
+    },
+    {
+      "id": 9,
+      "start": "00:59", "end": "01:07",
+      "setting": "playroom, toy bins",
+      "characters": ["Herpet", "Mom", "Zoom-Bot"],
+      "action": "CHORUS B - alley-oop: Mom tosses a plush toy across the room, Herpet headers it like a soccer star straight into the bin, Zoom-Bot spins in celebration with confetti sparkles, all three strike a quick pose",
+      "dialogue": [{"speaker": "song", "line": "Pick up the pieces, it's easy to see, cleaning our home makes us glad"}],
+      "camera": "arc following the toy's flight, snap to the pose",
+      "mood": "sports-highlight teamwork"
+    },
+    {
+      "id": 10,
+      "start": "01:07", "end": "01:11",
+      "setting": "gleaming mirror-shiny floor",
+      "characters": ["Blobbies", "Zoom-Bot"],
+      "action": "CHORUS C - ice rink: the floor is polished SO shiny it reflects like a mirror and the blob plushies slide across it like ice skaters, one spins on its head, Zoom-Bot does a figure-eight (trim clip to 4s)",
+      "dialogue": [{"speaker": "song", "line": "The floor shines, everything's tidy and everything's fine"}],
+      "camera": "low reflective-floor shot",
+      "mood": "magical payoff"
+    },
+    {
+      "id": 11,
+      "start": "01:11", "end": "01:18",
+      "setting": "toy corner with the big clear toy box",
+      "characters": ["Herpet", "Blobbies"],
+      "action": "GAG - block basketball: Herpet sinks a behind-the-back trick shot with a wooden block, then a bounce shot off Zoom-Bot's dome into the box, blobbies hold up little score cards reading 10, confetti pop (trim to 7s)",
+      "dialogue": [{"speaker": "song", "line": "Where do the blocks go? In the big plastic box with a cheer and a shout!"}],
+      "camera": "sports-broadcast arc on the trick shot",
+      "mood": "game-show triumph"
+    },
+    {
+      "id": 12,
+      "start": "01:18", "end": "01:24",
+      "setting": "corner shelf with art supplies",
+      "characters": ["Mom", "Herpet"],
+      "action": "GAG - crayon parade: Mom conducts like an orchestra maestro with a paintbrush baton while crayons march in a line up onto the shelf like tiny soldiers, Herpet salutes them, the last crayon trips and hops back in line (trim to 6s)",
+      "dialogue": [{"speaker": "song", "line": "Crayons and coloring sheets, on the shelf in the corner so tidy and neat"}],
+      "camera": "tilt following the marching crayons",
+      "mood": "whimsical precision"
+    },
+    {
+      "id": 13,
+      "start": "01:24", "end": "01:31",
+      "setting": "open floor below the shelf",
+      "characters": ["Zoom-Bot", "Herpet", "Mom"],
+      "action": "GAG - zigzag artist: Zoom-Bot traces a perfect zigzag then a straight line across the floor leaving a sparkling clean trail, then proudly draws a giant heart around Herpet and Mom's feet, Herpet hugs the robot and its LED eyes turn into little hearts (trim to 7s)",
+      "dialogue": [{"speaker": "song", "line": "He moves in a zigzag, he moves in a line, he's my best robot buddy and doing just fine"}],
+      "camera": "overhead for the heart reveal, close for the hug",
+      "mood": "buddy warmth"
+    },
+    {
+      "id": 14,
+      "start": "01:31", "end": "01:39",
+      "reuse_of": "ep003_beat_08",
+      "setting": "chorus repeat", "characters": ["Zoom-Bot", "Herpet", "Mom"],
+      "action": "CHORUS 2 - reuse conga line clip",
+      "dialogue": [{"speaker": "song", "line": "Go, go, Zoom-Bot, zoom 'round the room..."}],
+      "camera": "reuse", "mood": "reuse"
+    },
+    {
+      "id": 15,
+      "start": "01:39", "end": "01:47",
+      "reuse_of": "ep003_beat_09",
+      "setting": "chorus repeat", "characters": ["Herpet", "Mom", "Zoom-Bot"],
+      "action": "CHORUS 2 - reuse alley-oop clip",
+      "dialogue": [{"speaker": "song", "line": "Pick up the pieces, it's easy to see..."}],
+      "camera": "reuse", "mood": "reuse"
+    },
+    {
+      "id": 16,
+      "start": "01:47", "end": "01:51",
+      "reuse_of": "ep003_beat_10",
+      "setting": "chorus repeat", "characters": ["Blobbies", "Zoom-Bot"],
+      "action": "CHORUS 2 - reuse ice-rink clip (4s)",
+      "dialogue": [{"speaker": "song", "line": "Everything's tidy and everything's fine"}],
+      "camera": "reuse", "mood": "reuse"
+    },
+    {
+      "id": 17,
+      "start": "01:51", "end": "01:59",
+      "setting": "center of the room, spotlight feel",
+      "characters": ["Zoom-Bot", "Herpet", "Mom", "Blobbies"],
+      "action": "FREEZE DANCE part 1: Zoom-Bot beeps like a referee and everyone FREEZES mid-move - Herpet balanced on one leg with arms out, Mom frozen mid-twirl with her ponytail still swinging, one blobby frozen in mid-air refusing to come down - hold the freeze, eyes darting, trying not to giggle",
+      "dialogue": [{"speaker": "song", "line": "Beep boop, detecting dust! When Zoom-Bot says beep you must freeze in your tracks, stand still like a statue"}],
+      "camera": "locked wide shot so kids at home can copy",
+      "mood": "suspense comedy, play-along"
+    },
+    {
+      "id": 18,
+      "start": "01:59", "end": "02:04",
+      "setting": "center of the room",
+      "characters": ["Herpet", "Mom", "Zoom-Bot"],
+      "action": "FREEZE DANCE part 2: Herpet spins in place like a vacuum until his eyes go swirly and he wobbles like jelly, Mom hops like a mop with her ponytail bouncing, Zoom-Bot bounces along copying them, all three stop in a ta-da pose (trim to 5s)",
+      "dialogue": [{"speaker": "song", "line": "Spin like a vacuum and hop like a mop! We dance to the left and then we stop - we did it!"}],
+      "camera": "locked wide shot, energy high",
+      "mood": "dizzy giggles"
+    },
+    {
+      "id": 19,
+      "start": "02:04", "end": "02:12",
+      "reuse_of": "ep003_beat_08",
+      "setting": "chorus repeat", "characters": ["Zoom-Bot", "Herpet", "Mom"],
+      "action": "CHORUS 3 - reuse conga line clip",
+      "dialogue": [{"speaker": "song", "line": "Go, go, Zoom-Bot, zoom 'round the room..."}],
+      "camera": "reuse", "mood": "reuse"
+    },
+    {
+      "id": 20,
+      "start": "02:12", "end": "02:20",
+      "reuse_of": "ep003_beat_09",
+      "setting": "chorus repeat", "characters": ["Herpet", "Mom", "Zoom-Bot"],
+      "action": "CHORUS 3 - reuse alley-oop clip",
+      "dialogue": [{"speaker": "song", "line": "Pick up the pieces, it's easy to see..."}],
+      "camera": "reuse", "mood": "reuse"
+    },
+    {
+      "id": 21,
+      "start": "02:20", "end": "02:25",
+      "reuse_of": "ep003_beat_10",
+      "setting": "chorus repeat", "characters": ["Blobbies", "Zoom-Bot"],
+      "action": "CHORUS 3 - reuse ice-rink clip (5s)",
+      "dialogue": [{"speaker": "song", "line": "Everything's tidy and everything's fine"}],
+      "camera": "reuse", "mood": "reuse"
+    },
+    {
+      "id": 22,
+      "start": "02:25", "end": "02:33",
+      "setting": "the spotless playroom glowing in golden evening light",
+      "characters": ["Herpet", "Mom", "Zoom-Bot"],
+      "action": "ENDING - Herpet and Mom high-five so hard they both wobble like jelly, then Zoom-Bot backs onto its charging dock like a car parallel parking (perfectly on the third try), its LED eyes droop sleepy, Herpet tucks a tiny blanket over it and waves bye-bye at the camera with Mom's arm around him",
+      "dialogue": [{"speaker": "song", "line": "High five, Mom! Best team ever. Task complete... powering down... beep boop... bye-bye, Zoom-Bot"}],
+      "camera": "warm wide shot, slow gentle settle, end on the wave",
+      "mood": "proud, cozy, goodnight"
+    },
+    {
+      "id": 23,
+      "start": "02:33", "end": "02:35",
+      "asset": "hold last frame of scene 22 with gentle fade to the Blobby World logo",
+      "setting": "end card", "characters": [],
+      "action": "EDIT NOTE: freeze final frame ~2s under the song's last beep, fade out",
+      "dialogue": [], "camera": "still", "mood": "goodnight"
+    }
+  ]
+}
