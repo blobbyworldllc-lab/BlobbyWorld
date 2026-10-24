@@ -232,6 +232,28 @@ class TestHumanAndRecovery(BridgeTestBase):
         self.assertEqual(self.beat(1)["take"], 2)
         self.assertEqual(self.beat(2)["status"], "qa_passed")
 
+    def test_checker_down_stops_then_rechecks_same_takes(self):
+        self.add_beats(2)
+        real_qa = self.fake_qa
+
+        def qa_down(beat_id, clip, previous):
+            f = self.approved / f"{beat_id}.json"
+            beat = json.loads(f.read_text())
+            beat.update(status="needs_manual_review", qa_unavailable=True,
+                        qa_error="Claude usage limit reached")
+            f.write_text(json.dumps(beat))
+            return "needs_manual_review"
+
+        with self.assertRaises(mb.BridgeStopped) as cm:
+            mb.run_episode("ep950", qa=qa_down, sleep=self.muse.run_once)
+        self.assertIn("could not run", str(cm.exception))
+        self.assertIn("run the same command again", str(cm.exception))
+
+        mb.run_episode("ep950", qa=real_qa, sleep=self.muse.run_once)
+        self.assertEqual(len(self.muse.seen_jobs), 2, "shot 1 re-checked, not regenerated")
+        self.assertEqual(self.beat(1)["status"], "qa_passed")
+        self.assertEqual(self.beat(2)["status"], "qa_passed")
+
     def test_restart_reuses_in_flight_job(self):
         self.add_beats(1)
 

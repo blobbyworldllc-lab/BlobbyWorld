@@ -229,13 +229,16 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
         beat = _load_beat(beat["beat_id"])
         if beat.get("status") == "qa_passed":
             return beat
-        if beat.get("status") in ("needs_manual_review", "qa_failed_final", "rejected"):
+        # The checker could not run last time (usage limit, offline): the takes
+        # were never judged, so re-check the same takes instead of asking a human.
+        recheck = beat.get("status") == "needs_manual_review" and beat.get("qa_unavailable")
+        if beat.get("status") in ("needs_manual_review", "qa_failed_final", "rejected") and not recheck:
             raise BridgeStopped(_stop_message(beat))
 
         # Reuse an in-flight job after a restart instead of submitting twice.
         rec = jobs.get(beat["beat_id"])
         if rec and rec.get("prompt") == (beat.get("prompt") or beat["kling_prompt"]) \
-                and not rec.get("consumed"):
+                and (not rec.get("consumed") or recheck):
             job_id = rec["job_id"]
         else:
             job = build_job(beat, images, resume_from, takes)
@@ -288,6 +291,8 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
                 return beat
             if outcome == "qa_failed_final":
                 raise BridgeStopped(_stop_message(_load_beat(beat["beat_id"])))
+            if outcome == "needs_manual_review" and _load_beat(beat["beat_id"]).get("qa_unavailable"):
+                raise BridgeStopped(_stop_message(_load_beat(beat["beat_id"])))  # checker down: stop now
             unsure = unsure or outcome == "needs_manual_review"
         if unsure:  # no take passed and QA could not decide on at least one
             raise BridgeStopped(_stop_message(_load_beat(beat["beat_id"])))
@@ -311,6 +316,10 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
 
 def _stop_message(beat: dict) -> str:
     why = beat.get("qa_error") or "; ".join(beat.get("qa_issues", [])) or beat.get("status")
+    if beat.get("qa_unavailable"):
+        return (f"{beat['beat_id']}: the quality check could not run ({why}).\n"
+                "  Nothing was judged. If you hit your Claude plan's usage limit, wait for it to "
+                "reset, then run the same command again: it re-checks the same takes.")
     return (f"{beat['beat_id']} needs a human ({beat.get('status')}): {why}\n"
             f"  Watch pipeline/downloads/{beat['beat_id']}_take*.mp4, then either\n"
             f"  python pipeline/muse_bridge.py approve {beat['beat_id']} --take K --note \"...\"\n"

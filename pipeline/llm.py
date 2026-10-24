@@ -1,0 +1,97 @@
+"""
+Runs the pipeline's AI steps (script writing, vision QA) through the Claude
+Code CLI signed in with your Claude subscription (Pro/Max), so they use your
+plan's usage limits instead of a pay-per-token API key.
+
+    config.json -> "llm": {"backend": "claude_code"}   (default; subscription)
+                           {"backend": "api"}          (pay-per-token API key)
+
+One-time setup on the machine that runs the pipeline:
+    npm install -g @anthropic-ai/claude-code   # if `claude` isn't installed yet
+    claude                                       # sign in with your Claude account, then /exit
+
+ANTHROPIC_API_KEY / ANTHROPIC_AUTH_TOKEN are removed from the CLI's
+environment: if either were set, the CLI would bill that key instead of
+using the subscription.
+"""
+
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+# Variables that would make the CLI bill an API account instead of the plan.
+BILLING_ENV = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
+
+
+class LLMUnavailable(Exception):
+    """The AI step could not run (not installed, not signed in, usage limit,
+    timeout, bad output). Callers must treat this as 'not checked', never as
+    a pass."""
+
+
+def backend(config: dict) -> str:
+    return (config.get("llm") or {}).get("backend", "api")
+
+
+def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None,
+                     system: str | None = None, model: str | None = None,
+                     timeout: int = 900, runner=subprocess.run) -> dict:
+    """Ask Claude Code for one JSON answer matching `schema`.
+
+    Images are passed as file paths; Claude Code opens them with its Read
+    tool (the only tool it gets). Returns the parsed structured output."""
+    exe = shutil.which("claude")
+    if not exe:
+        raise LLMUnavailable("the `claude` command is not installed; see pipeline/llm.py setup")
+
+    images = [Path(p).resolve() for p in images or []]
+    for p in images:
+        if not p.exists():
+            raise LLMUnavailable(f"image not found: {p}")
+
+    cmd = [exe, "-p", prompt,
+           "--output-format", "json",
+           "--json-schema", json.dumps(schema),
+           "--no-session-persistence",
+           "--permission-mode", "dontAsk"]
+    if images:
+        cmd += ["--tools", "Read", "--allowedTools", "Read"]
+        for d in sorted({str(p.parent) for p in images}):
+            cmd += ["--add-dir", d]
+    else:
+        cmd += ["--tools", ""]
+    if system:
+        cmd += ["--system-prompt", system]
+    if model:
+        cmd += ["--model", model]
+
+    env = {k: v for k, v in os.environ.items() if k not in BILLING_ENV}
+    try:
+        out = runner(cmd, capture_output=True, text=True, timeout=timeout, env=env)
+    except subprocess.TimeoutExpired:
+        raise LLMUnavailable(f"Claude Code did not answer within {timeout}s")
+    except OSError as e:
+        raise LLMUnavailable(f"could not start Claude Code: {e}")
+
+    try:
+        data = json.loads(out.stdout or "")
+    except json.JSONDecodeError:
+        detail = (out.stderr or out.stdout or "").strip()[:300]
+        raise LLMUnavailable(f"Claude Code returned no JSON (exit {out.returncode}): {detail}")
+
+    if data.get("is_error") or data.get("subtype") != "success":
+        detail = str(data.get("result") or data.get("subtype") or "unknown error")[:300]
+        raise LLMUnavailable(f"Claude Code error: {detail}")
+    answer = data.get("structured_output")
+    if not isinstance(answer, dict):
+        raise LLMUnavailable("Claude Code answered without structured output")
+    return answer
+
+
+def image_list_text(labelled: list[tuple[str, Path]]) -> str:
+    """Prompt section telling Claude Code which files to open, in order."""
+    lines = ["Open each of these image files with the Read tool before answering, in this order:"]
+    lines += [f"- {label}: {Path(p).resolve()}" for label, p in labelled]
+    return "\n".join(lines)

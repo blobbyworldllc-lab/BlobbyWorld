@@ -585,5 +585,49 @@ class TestPerCharacterRollup(unittest.TestCase):
         self.assertEqual(self.qa._rollup(self._v(frames), ["Viv"])[0], "needs_manual_review")
 
 
+class TestClaudeCodeBackendPath(QAVisionTestBase):
+    """QA through the Claude subscription (Claude Code CLI) instead of the API."""
+
+    def setUp(self):
+        super().setUp()
+        self.qa_vision.CONFIG["llm"] = {"backend": "claude_code"}
+        self.addCleanup(self.qa_vision.CONFIG.pop, "llm", None)
+
+    def test_sends_reference_then_frames_as_files(self):
+        captured = {}
+
+        def fake(prompt, schema, images, **kw):
+            captured.update(prompt=prompt, schema=schema, images=images)
+            return _payload([_frame_verdict(i) for i in range(4)])
+
+        frames = self._fake_frames()
+        with mock.patch.object(self.qa_vision.llm, "claude_code_json", side_effect=fake):
+            verdict = self.qa_vision.vision_qa(self.beat, frames)
+        self.assertEqual(len(verdict["frame_verdicts"]), 4)
+        self.assertEqual(captured["images"][0].name, "title_characters.png")
+        self.assertEqual(captured["images"][1:], frames)
+        self.assertIs(captured["schema"], self.qa_vision.VERDICT_SCHEMA)
+        self.assertIn("CHARACTER LOCKS", captured["prompt"])
+        self.assertIn("CLIP FRAME 3", captured["prompt"])
+
+    def test_checker_down_is_recorded_as_unchecked_not_passed(self):
+        err = self.qa_vision.llm.LLMUnavailable("Claude usage limit reached")
+        with mock.patch.object(self.qa_vision.llm, "claude_code_json", side_effect=err), \
+             mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video), "needs_manual_review")
+        beat = self._read_beat()
+        self.assertTrue(beat["qa_unavailable"])
+        self.assertIn("usage limit", beat["qa_error"])
+
+    def test_real_judgement_clears_unavailable_flag(self):
+        b = self._read_beat(); b["qa_unavailable"] = True
+        self._beat_file().write_text(json.dumps(b))
+        payload = _payload([_frame_verdict(i) for i in range(4)])
+        with mock.patch.object(self.qa_vision.llm, "claude_code_json", return_value=payload), \
+             mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video), "qa_passed")
+        self.assertNotIn("qa_unavailable", self._read_beat())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

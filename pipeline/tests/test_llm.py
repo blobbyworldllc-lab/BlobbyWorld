@@ -1,0 +1,107 @@
+"""llm.py: the Claude Code CLI backend that runs AI steps on the Claude
+subscription instead of a pay-per-token API key."""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
+import llm  # noqa: E402
+
+SCHEMA = {"type": "object", "properties": {"ok": {"type": "boolean"}},
+          "required": ["ok"], "additionalProperties": False}
+
+
+class FakeRun:
+    def __init__(self, stdout=None, returncode=0, raise_exc=None):
+        self.stdout = stdout if stdout is not None else json.dumps(
+            {"type": "result", "subtype": "success", "is_error": False,
+             "result": '{"ok": true}', "structured_output": {"ok": True}})
+        self.returncode, self.raise_exc = returncode, raise_exc
+        self.cmd = self.env = None
+
+    def __call__(self, cmd, **kw):
+        self.cmd, self.env = cmd, kw.get("env")
+        if self.raise_exc:
+            raise self.raise_exc
+        return subprocess.CompletedProcess(cmd, self.returncode, self.stdout, "")
+
+
+class TestClaudeCodeBackend(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.object(llm.shutil, "which", return_value="/usr/bin/claude")
+        p.start()
+        self.addCleanup(p.stop)
+        self.tmp = Path(tempfile.mkdtemp(prefix="llm_"))
+
+    def test_returns_structured_output(self):
+        run = FakeRun()
+        self.assertEqual(llm.claude_code_json("hi", SCHEMA, runner=run), {"ok": True})
+        self.assertIn("--json-schema", run.cmd)
+        self.assertEqual(json.loads(run.cmd[run.cmd.index("--json-schema") + 1]), SCHEMA)
+
+    def test_never_bills_an_api_key(self):
+        run = FakeRun()
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "sk-x", "ANTHROPIC_AUTH_TOKEN": "t"}):
+            llm.claude_code_json("hi", SCHEMA, runner=run)
+        self.assertNotIn("ANTHROPIC_API_KEY", run.env)
+        self.assertNotIn("ANTHROPIC_AUTH_TOKEN", run.env)
+
+    def test_images_get_read_tool_and_their_folders(self):
+        img = self.tmp / "frame.jpg"
+        img.write_bytes(b"x")
+        run = FakeRun()
+        llm.claude_code_json("look", SCHEMA, [img], runner=run)
+        self.assertEqual(run.cmd[run.cmd.index("--tools") + 1], "Read")
+        self.assertEqual(run.cmd[run.cmd.index("--add-dir") + 1], str(self.tmp.resolve()))
+
+    def test_no_images_means_no_tools(self):
+        run = FakeRun()
+        llm.claude_code_json("hi", SCHEMA, runner=run)
+        self.assertEqual(run.cmd[run.cmd.index("--tools") + 1], "")
+
+    def test_system_prompt_and_model_passed(self):
+        run = FakeRun()
+        llm.claude_code_json("hi", SCHEMA, system="be brief", model="opus", runner=run)
+        self.assertEqual(run.cmd[run.cmd.index("--system-prompt") + 1], "be brief")
+        self.assertEqual(run.cmd[run.cmd.index("--model") + 1], "opus")
+
+    def test_failures_are_unavailable_never_a_pass(self):
+        cases = [
+            FakeRun(stdout=json.dumps({"subtype": "success", "is_error": True,
+                                       "result": "Claude usage limit reached"})),
+            FakeRun(stdout=json.dumps({"subtype": "error_max_turns", "is_error": False})),
+            FakeRun(stdout=json.dumps({"subtype": "success", "is_error": False, "result": "hi"})),
+            FakeRun(stdout="not json", returncode=1),
+            FakeRun(raise_exc=subprocess.TimeoutExpired("claude", 5)),
+        ]
+        for run in cases:
+            with self.assertRaises(llm.LLMUnavailable):
+                llm.claude_code_json("hi", SCHEMA, runner=run)
+
+    def test_missing_cli_is_unavailable(self):
+        with mock.patch.object(llm.shutil, "which", return_value=None):
+            with self.assertRaises(llm.LLMUnavailable) as cm:
+                llm.claude_code_json("hi", SCHEMA, runner=FakeRun())
+        self.assertIn("not installed", str(cm.exception))
+
+    def test_missing_image_is_unavailable(self):
+        with self.assertRaises(llm.LLMUnavailable):
+            llm.claude_code_json("hi", SCHEMA, [self.tmp / "nope.jpg"], runner=FakeRun())
+
+    def test_backend_default_and_setting(self):
+        self.assertEqual(llm.backend({}), "api")
+        self.assertEqual(llm.backend({"llm": {"backend": "claude_code"}}), "claude_code")
+        live = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
+        self.assertEqual(llm.backend(live), "claude_code", "pipeline must default to the subscription")
+
+
+if __name__ == "__main__":
+    unittest.main()

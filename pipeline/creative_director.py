@@ -23,6 +23,11 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = Path(__file__).parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
+
+import llm  # noqa: E402
+
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 BIBLE = json.loads((BASE / "character_bible.json").read_text(encoding="utf-8-sig"))
 
@@ -152,7 +157,24 @@ HARD RULES:
      automatically to every prompt."""
 
 
+def _user_prompt(episode_id: str, idea: str) -> str:
+    return (f"Write the master script for episode '{episode_id}'.\n"
+            f"Episode idea: {idea}\n"
+            f"Set episode_id to '{episode_id}'.")
+
+
 def generate_master_script(episode_id: str, idea: str) -> dict:
+    if llm.backend(CONFIG) == "claude_code":
+        # Runs on your Claude subscription via the Claude Code CLI (no API bill).
+        settings = CONFIG.get("llm") or {}
+        try:
+            return llm.claude_code_json(_user_prompt(episode_id, idea), MASTER_SCRIPT_SCHEMA,
+                                        system=build_system_prompt(),
+                                        model=settings.get("model"),
+                                        timeout=int(settings.get("script_timeout_seconds", 1800)))
+        except llm.LLMUnavailable as e:
+            raise RuntimeError(f"Script generation could not run: {e}")
+
     import anthropic
 
     client = anthropic.Anthropic()
@@ -170,11 +192,7 @@ def generate_master_script(episode_id: str, idea: str) -> dict:
         },
         messages=[{
             "role": "user",
-            "content": (
-                f"Write the master script for episode '{episode_id}'.\n"
-                f"Episode idea: {idea}\n"
-                f"Set episode_id to '{episode_id}'."
-            ),
+            "content": _user_prompt(episode_id, idea),
         }],
     ) as stream:
         response = stream.get_final_message()

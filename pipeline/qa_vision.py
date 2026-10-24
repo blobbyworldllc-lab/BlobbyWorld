@@ -46,6 +46,7 @@ if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
 import canon  # noqa: E402
+import llm  # noqa: E402
 from clip_gate import technical_qa  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
@@ -139,7 +140,72 @@ class QANeedsManualReview(Exception):
     Caught exactly once, at the top of process(), and converted into a
     recorded "needs_manual_review" status. Never caught-and-ignored, never
     allowed to become a silent PASS.
+
+    `unavailable=True` means the checker itself could not run (usage limit,
+    not signed in, network): the clip was not judged, so it can simply be
+    re-checked later without a human decision.
     """
+
+    def __init__(self, message: str, unavailable: bool = False):
+        super().__init__(message)
+        self.unavailable = unavailable
+
+
+def _image_block(path: Path, media_type: str) -> dict:
+    """API image block; '_path' lets the Claude Code backend open the file
+    instead (stripped before anything is sent to the API)."""
+    return {"type": "image", "_path": str(path),
+            "source": {"type": "base64", "media_type": media_type,
+                       "data": base64.standard_b64encode(Path(path).read_bytes()).decode()}}
+
+
+def _ask(content: list[dict], schema: dict, what: str) -> dict:
+    """Send one QA question via the configured backend; returns parsed JSON.
+    Failing to get an answer at all is QANeedsManualReview(unavailable=True)."""
+    if llm.backend(CONFIG) == "claude_code":
+        labelled, texts, label = [], [], "image"
+        for block in content:
+            if block["type"] == "text":
+                texts.append(block["text"])
+                label = block["text"].rstrip(":")
+            else:
+                labelled.append((label, Path(block["_path"])))
+        prompt = llm.image_list_text(labelled) + "\n\n" + "\n".join(texts)
+        settings = CONFIG.get("llm") or {}
+        try:
+            return llm.claude_code_json(prompt, schema, [p for _, p in labelled],
+                                        model=settings.get("model"),
+                                        timeout=int(settings.get("timeout_seconds", 900)))
+        except llm.LLMUnavailable as e:
+            raise QANeedsManualReview(f"{what} could not run: {e}", unavailable=True)
+
+    import anthropic
+    client = anthropic.Anthropic()
+    models = CONFIG["models"]
+    api_content = [{k: v for k, v in b.items() if k != "_path"} for b in content]
+    try:
+        response = client.beta.messages.create(
+            model=models["qa_vision"],
+            max_tokens=models["max_tokens_vision"],
+            betas=[models["fallback_beta"]],
+            fallbacks=[{"model": models["fallback"]}],
+            output_config={"format": {"type": "json_schema", "schema": schema}},
+            messages=[{"role": "user", "content": api_content}],
+            timeout=API_TIMEOUT_SECONDS,
+        )
+    except Exception as e:
+        # Any API-layer failure (network, auth, rate limit, timeout, server
+        # error, model unavailable) is fail-closed, not fail-open.
+        raise QANeedsManualReview(f"{what} API call failed: {e}", unavailable=True)
+
+    if response.stop_reason == "refusal":
+        raise QANeedsManualReview(f"{what} request was declined by safety classifiers")
+
+    try:
+        text_block = next(b.text for b in response.content if b.type == "text")
+        return json.loads(text_block)
+    except (StopIteration, json.JSONDecodeError) as e:
+        raise QANeedsManualReview(f"{what} response missing/invalid JSON text block: {e}")
 
 
 def extract_keyframes(video: Path, count: int) -> list[Path]:
@@ -243,6 +309,7 @@ def _load_reference_image() -> dict:
     media_type = "image/png" if ref_path.suffix.lower() == ".png" else "image/jpeg"
     return {
         "type": "image",
+        "_path": str(ref_path),
         "source": {
             "type": "base64",
             "media_type": media_type,
@@ -297,11 +364,6 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
     # requiring a live API/import to even reach that check.
     expected = _resolve_expected_characters(beat["characters"])
 
-    import anthropic
-
-    client = anthropic.Anthropic()
-    models = CONFIG["models"]
-
     # Present the model with ONLY the canonical name, never the legacy alias
     # list, so nothing in the prompt or the eventual response can surface
     # "Herpet" as the displayed identity (Phase 3).
@@ -318,19 +380,11 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
     if sheet.exists():
         content += [
             {"type": "text", "text": "REFERENCE — full-body character sheet (outfit, shoes, relative heights):"},
-            {"type": "image", "source": {"type": "base64", "media_type": "image/png",
-                                         "data": base64.standard_b64encode(sheet.read_bytes()).decode()}},
+            _image_block(sheet, "image/png"),
         ]
     for i, frame in enumerate(frames):
         content.append({"type": "text", "text": f"CLIP FRAME {i} — verify against the reference above:"})
-        content.append({
-            "type": "image",
-            "source": {
-                "type": "base64",
-                "media_type": "image/jpeg",
-                "data": base64.standard_b64encode(frame.read_bytes()).decode(),
-            },
-        })
+        content.append(_image_block(frame, "image/jpeg"))
     content.append({
         "type": "text",
         "text": (
@@ -372,29 +426,7 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
         ),
     })
 
-    try:
-        response = client.beta.messages.create(
-            model=models["qa_vision"],
-            max_tokens=models["max_tokens_vision"],
-            betas=[models["fallback_beta"]],
-            fallbacks=[{"model": models["fallback"]}],
-            output_config={"format": {"type": "json_schema", "schema": VERDICT_SCHEMA}},
-            messages=[{"role": "user", "content": content}],
-            timeout=API_TIMEOUT_SECONDS,
-        )
-    except Exception as e:
-        # Any API-layer failure (network, auth, rate limit, timeout, server
-        # error, model unavailable) is fail-closed, not fail-open.
-        raise QANeedsManualReview(f"vision API call failed: {e}")
-
-    if response.stop_reason == "refusal":
-        raise QANeedsManualReview("vision QA request was declined by safety classifiers")
-
-    try:
-        text_block = next(b.text for b in response.content if b.type == "text")
-        verdict = json.loads(text_block)
-    except (StopIteration, json.JSONDecodeError) as e:
-        raise QANeedsManualReview(f"vision response missing/invalid JSON text block: {e}")
+    verdict = _ask(content, VERDICT_SCHEMA, "vision QA")
 
     # Schema-level validation even though output_config should enforce this —
     # a provider-side schema bug or partial response must not silently pass.
@@ -414,18 +446,11 @@ def continuity_qa(prev_frame: Path, curr_frame: Path) -> dict:
     hair, body proportions, facial appearance, accessories, environment,
     props). Optional - only called when a previous beat's video is supplied,
     since not every beat is adjacent to another in the same scene."""
-    import anthropic
-
-    client = anthropic.Anthropic()
-    models = CONFIG["models"]
-
     content = [
         {"type": "text", "text": "PREVIOUS BEAT — last frame:"},
-        {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
-                                      "data": base64.standard_b64encode(prev_frame.read_bytes()).decode()}},
+        _image_block(prev_frame, "image/jpeg"),
         {"type": "text", "text": "CURRENT BEAT — first frame:"},
-        {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
-                                      "data": base64.standard_b64encode(curr_frame.read_bytes()).decode()}},
+        _image_block(curr_frame, "image/jpeg"),
         {"type": "text", "text": (
             "These two frames are the end of one shot and the start of the very "
             "next shot in the same children's animated episode. Where the "
@@ -442,27 +467,7 @@ def continuity_qa(prev_frame: Path, curr_frame: Path) -> dict:
         )},
     ]
 
-    try:
-        response = client.beta.messages.create(
-            model=models["qa_vision"],
-            max_tokens=models["max_tokens_vision"],
-            betas=[models["fallback_beta"]],
-            fallbacks=[{"model": models["fallback"]}],
-            output_config={"format": {"type": "json_schema", "schema": CONTINUITY_SCHEMA}},
-            messages=[{"role": "user", "content": content}],
-            timeout=API_TIMEOUT_SECONDS,
-        )
-    except Exception as e:
-        raise QANeedsManualReview(f"continuity vision API call failed: {e}")
-
-    if response.stop_reason == "refusal":
-        raise QANeedsManualReview("continuity QA request was declined by safety classifiers")
-
-    try:
-        text_block = next(b.text for b in response.content if b.type == "text")
-        verdict = json.loads(text_block)
-    except (StopIteration, json.JSONDecodeError) as e:
-        raise QANeedsManualReview(f"continuity response missing/invalid JSON text block: {e}")
+    verdict = _ask(content, CONTINUITY_SCHEMA, "continuity QA")
 
     if "consistent" not in verdict or "confidence" not in verdict:
         raise QANeedsManualReview(f"continuity response missing required fields: {verdict!r}")
@@ -569,9 +574,13 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
 
     beat = json.loads(beat_file.read_text(encoding="utf-8-sig"))
 
-    def _mark_needs_review(reason: str) -> str:
+    def _mark_needs_review(reason: str, unavailable: bool = False) -> str:
         beat["status"] = "needs_manual_review"
         beat["qa_error"] = reason
+        if unavailable:
+            beat["qa_unavailable"] = True  # not judged: safe to re-check later
+        else:
+            beat.pop("qa_unavailable", None)
         beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"NEEDS_MANUAL_REVIEW - {beat_id}: {reason}")
         return "needs_manual_review"
@@ -603,7 +612,9 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
         print(f"Extracting {CONFIG['qa']['keyframes_per_clip']} keyframes from {video.name}...")
         frames = extract_keyframes(video, CONFIG["qa"]["keyframes_per_clip"])
 
-        print(f"Vision QA ({CONFIG['models']['qa_vision']})...")
+        via = ("Claude Code (subscription)" if llm.backend(CONFIG) == "claude_code"
+               else f"API {CONFIG['models']['qa_vision']}")
+        print(f"Vision QA via {via}...")
         verdict = vision_qa(beat, frames)
 
         continuity_result = None
@@ -613,7 +624,7 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
             curr_first = extract_first_frame_at(video)
             continuity_result = continuity_qa(prev_last, curr_first)
     except QANeedsManualReview as e:
-        return _mark_needs_review(str(e))
+        return _mark_needs_review(str(e), unavailable=e.unavailable)
     except Exception as e:
         # Catch-all is intentional and is the fail-closed backstop: an
         # exception type nobody anticipated must still not fall through to
@@ -645,6 +656,7 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
         beat["status"] = "qa_passed"
         beat["video_file"] = str(video)
         beat.pop("qa_error", None)
+        beat.pop("qa_unavailable", None)
         beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"PASS - {beat_id} approved for final compile")
         return "qa_passed"

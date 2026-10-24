@@ -63,8 +63,11 @@ is not the limit here (each job is 2 takes).
    with `VIDEO_BRIDGE_DIR`, or `muse.bridge_dir` in `pipeline/config.json`.
 3. Generate `branding/character_sheet.png` once
    (`docs/CHARACTER_SHEET_PROMPT.md`). The bridge refuses to start without it.
-4. `ANTHROPIC_API_KEY` set for vision QA. Without it every shot stops for
-   manual approval, which still works but is slow.
+4. Claude Code installed and signed in with your Claude account on the same
+   machine (run `claude` once). Vision QA runs on your subscription, not an
+   API key. If you hit your plan's usage limit mid-episode, the run stops
+   with "the quality check could not run"; run the same command again after
+   the limit resets and it re-checks the same takes (nothing regenerated).
 
 ## Settings (`pipeline/config.json` → `muse`)
 

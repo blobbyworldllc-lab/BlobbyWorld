@@ -10,6 +10,13 @@
     "ledger_file": "pipeline/token_ledger.json",
     "character_bible": "pipeline/character_bible.json"
   },
+  "llm": {
+    "backend": "claude_code",
+    "note": "claude_code = runs on your Claude subscription via the `claude` CLI (no API bill). api = pay-per-token ANTHROPIC_API_KEY using `models` below.",
+    "model": null,
+    "timeout_seconds": 900,
+    "script_timeout_seconds": 1800
+  },
   "models": {
     "creative_director": "claude-fable-5",
     "qa_vision": "claude-fable-5",

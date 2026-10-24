@@ -54,6 +54,10 @@ Each `queue/approved/<beat_id>.json` contains:
 
 ## Setup
 
-- `ANTHROPIC_API_KEY` must be set for creative_director.py and qa_vision.py.
+- Script writing and vision QA run on your **Claude subscription** through the Claude Code
+  CLI (`config.json` → `llm.backend: "claude_code"`, the default). One-time: install Claude
+  Code, run `claude`, sign in with your Claude account. No API key, no extra bill; it counts
+  toward your plan's usage limits. Any `ANTHROPIC_API_KEY` is ignored for these calls so
+  nothing is billed by accident. (`llm.backend: "api"` switches to pay-per-token instead.)
 - Chrome logged into Blobby World Official + Kling AI (for the Cowork stage).
 - ffmpeg on PATH (already installed).
