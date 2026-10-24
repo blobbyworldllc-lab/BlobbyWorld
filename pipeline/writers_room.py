@@ -40,7 +40,7 @@ if str(BASE) not in sys.path:
 from story_lint import lint  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
-DEFAULTS = {"enabled": True, "rounds": 2, "writer": "chatgpt",
+DEFAULTS = {"enabled": True, "rounds": 1, "writer": "chatgpt",
             "bridge_url": "http://127.0.0.1:5000", "timeout_seconds": 600}
 
 PUNCH_UP_NOTES = """Make this episode impossible to stop watching for a 3-7 year old:
