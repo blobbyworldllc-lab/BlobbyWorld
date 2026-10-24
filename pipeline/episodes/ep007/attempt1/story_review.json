@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "warnings": [
+    "scene 2: prop 'glowing letter display' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 3: prop 'tiny harmless fire puff' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 5: prop 'giant soap bubble' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 5: prop 'bubble stars' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 6: prop 'cup of water with a straw' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 8: prop 'glowing number display' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 13: prop 'birthday cake with lit candles' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere"
+  ],
+  "verdict": "pass"
+}

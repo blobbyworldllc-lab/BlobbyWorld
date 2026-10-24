@@ -1,0 +1,564 @@
+{
+  "episode_id": "ep007",
+  "title": "Hiccup Fire! Viv's Birthday",
+  "logline": "On Viv's birthday, baby dragon Flamewelp gets the hiccups before he can light the candles, and only a friend's hug and slow breaths can stop them before the big hand reaches the star and Mom walks in with the cake.",
+  "story": {
+    "goal": "Stop Flamewelp's hiccups before the big hand reaches the gold star, so he can light the candles when Mom comes back with Viv's birthday cake.",
+    "obstacle": "Every HIC makes a golden spark-puff that sends something flying. Each cure Viv imagines goes wrong in a bigger way: a marshmallow snowstorm that turns Zoom-Bot into a balloon, a giant bubble that fills Flamewelp's head and pinballs out the window, and a silly BOO that makes him leap and sticks two robots together. Each time the clock star flashes and the big hand jumps closer.",
+    "resolution": "Viv stays beside Flamewelp, hugs him and shows him how to breathe slowly with a paw on his belly. They breathe in and out for ten glowing dots, a golden hic-cloud floats off and pops, and Mom walks in as the hand clicks onto the star. Flamewelp takes one calm breath and gently puffs the candles alight, with Astrid breathing along beside him.",
+    "lesson": "When something bubbles up and nothing is working, stay close to a friend, slow down and breathe."
+  },
+  "educational_hooks": {
+    "spelling_words": [
+      "again",
+      "friend",
+      "breathe"
+    ],
+    "math_concept": "counting to 100 (practising the first steps: counting from 1 to 10 along the glowing dots)"
+  },
+  "song": {
+    "title": "Breathe and Count to Ten",
+    "lyrics": [
+      "Breathe in slow, one, two, three, four, five,",
+      "Hold it, hold it, feel alive!",
+      "Six, seven, eight, nine, breathe out slow,",
+      "Ten! Hiccups, off you go!"
+    ]
+  },
+  "cold_open_scene_id": 2,
+  "scenes": [
+    {
+      "id": 1,
+      "start": "00:00",
+      "end": "00:10",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "hook",
+      "transition": "",
+      "characters": [
+        "Mom",
+        "Viv",
+        "Flamewelp"
+      ],
+      "enters": [],
+      "exits": [
+        "Mom"
+      ],
+      "props": [
+        "round wall clock with a glowing gold star at the top mark",
+        "birthday banner",
+        "party table with a bare cake stand",
+        "cake icon with six dark candles",
+        "front door"
+      ],
+      "action": "Flamewelp sneezes a tiny flame-puff that pops the birthday banner so it flaps wildly, and Viv bounces into frame. Mom taps the clock's gold star, a cake icon with six dark candles glows over it, and she waves out the front door.",
+      "end_state": "Mom has gone out the front door. Viv stands beside Flamewelp with fists up and a grin, both looking up at the clock. The big hand is far from the sparkling gold star, and the cake stand on the party table is bare.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Mom",
+          "line": "Can you spot the star?"
+        },
+        {
+          "speaker": "Mom",
+          "line": "When the big hand reaches the star, I'll bring the cake!"
+        },
+        {
+          "speaker": "Mom",
+          "line": "Puff the candles, Flamewelp!"
+        }
+      ],
+      "camera": "Instant bright pop: low shot of the banner flapping, a quick bounce-follow of Viv, then a push-in on Mom's finger tapping the star as the cake icon appears, ending on her wave",
+      "mood": "bright, bouncy, excited"
+    },
+    {
+      "id": 2,
+      "start": "00:10",
+      "end": "00:20",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "problem",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Zoom-Bot"
+      ],
+      "enters": [
+        "Zoom-Bot"
+      ],
+      "exits": [],
+      "props": [
+        "blue laser light",
+        "golden spark-puff",
+        "sofa cushions",
+        "bag of fluffy marshmallows on the party table",
+        "kitchen door"
+      ],
+      "action": "Zoom-Bot rolls in from the kitchen and traces its blue laser circle around Flamewelp's belly, which glows gold with a comic 'blup'. Flamewelp's HIC sends a tiny golden spark-puff that boings Viv high onto the sofa cushions.",
+      "end_state": "Viv sits in the cushions giggling with his arms up and one finger pointing at the marshmallow bag on the party table. Flamewelp covers his mouth with both wings. Zoom-Bot sits on the rug beside him. The clock star flashes gold and the big hand jumps one big step closer.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Zoom-Bot",
+          "line": "Beep boop?"
+        },
+        {
+          "speaker": "Flamewelp",
+          "line": "Hic!"
+        },
+        {
+          "speaker": "Viv",
+          "line": "Hee hee hee!"
+        }
+      ],
+      "camera": "Close-up on Flamewelp's glowing belly with the 'blup' wobble, a quick whip up with Viv's flight, ending on his soft landing in the cushions and a quick cut to the clock star flashing",
+      "mood": "funny, surprised, light"
+    },
+    {
+      "id": 3,
+      "start": "00:20",
+      "end": "00:30",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "attempt",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Zoom-Bot"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "thought bubble showing a marshmallow plugging a hic",
+        "bag of fluffy marshmallows",
+        "golden spark-puff"
+      ],
+      "action": "Viv's thought bubble shows a marshmallow plugging a hic, so he hops down, grabs the bag and holds out one marshmallow. Flamewelp's HIC pops the bag and marshmallows snow down over the room.",
+      "end_state": "Marshmallows cover the rug and sofa. Viv stands beside Flamewelp holding the empty bag with a marshmallow on his head like a hat. Flamewelp looks sorry. Zoom-Bot sits nearby, eyes wide, facing the heaps of marshmallows.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Viv",
+          "line": "Sweet fixes hiccups! Open wide!"
+        },
+        {
+          "speaker": "Flamewelp",
+          "line": "Hic!"
+        }
+      ],
+      "camera": "Close-up on the thought bubble above Viv, then a wide overhead as marshmallows tumble like soft snow, ending on Viv's marshmallow hat",
+      "mood": "silly, sweet, cheerful"
+    },
+    {
+      "id": 4,
+      "start": "00:30",
+      "end": "00:40",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "setback",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Zoom-Bot"
+      ],
+      "enters": [],
+      "exits": [
+        "Zoom-Bot"
+      ],
+      "props": [
+        "marshmallow heaps on the rug",
+        "round wall clock with a glowing gold star at the top mark",
+        "kitchen door"
+      ],
+      "action": "Zoom-Bot rolls through the marshmallows slurping them up, puffs up round like a balloon and floats up and out through the kitchen door.",
+      "end_state": "Zoom-Bot has floated out through the kitchen door like a round balloon. Viv and Flamewelp stand on the rug looking up at the doorway with open mouths, and a few marshmallows still dot the rug. The clock star flashes gold and the big hand jumps another big step.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Zoom-Bot",
+          "line": "Beep boop... whoa!"
+        },
+        {
+          "speaker": "Viv",
+          "line": "Zoom-Bot, you're a balloon!"
+        }
+      ],
+      "camera": "Low floor slide following Zoom-Bot's slurping path, then a slow tilt up as it rises toward the kitchen door, ending on a close-up of the flashing clock star",
+      "mood": "silly, surprised, bouncy"
+    },
+    {
+      "id": 5,
+      "start": "00:40",
+      "end": "00:50",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "attempt",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Astrid"
+      ],
+      "enters": [
+        "Astrid"
+      ],
+      "exits": [],
+      "props": [
+        "open window",
+        "shimmering bubbles",
+        "thought bubble showing a bubble catching a hic"
+      ],
+      "action": "Astrid pops in through the open window already blowing bubbles, and Viv's thought bubble shows a bubble catching a hic, so he points at Flamewelp. Astrid's biggest bubble fills Flamewelp's head like a fishbowl with a tiny hic bouncing inside.",
+      "end_state": "Flamewelp's head is inside a big shimmering bubble, cheeks round and rosy, a tiny hic bouncing inside. Viv and Astrid stand beside him with giggly gasps.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Astrid",
+          "line": "Bubble time!"
+        },
+        {
+          "speaker": "Viv",
+          "line": "Bubbles in, hiccup out!"
+        }
+      ],
+      "camera": "Smooth tracking shot following Astrid in from the window, a quick close-up on Viv's thought bubble, ending on the fishbowl bubble around Flamewelp's head",
+      "mood": "hopeful, dreamy, sparkly"
+    },
+    {
+      "id": 6,
+      "start": "00:50",
+      "end": "01:00",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "setback",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Astrid"
+      ],
+      "enters": [],
+      "exits": [
+        "Astrid",
+        "Viv"
+      ],
+      "props": [
+        "giant shimmering bubble",
+        "golden spark-puff",
+        "open window",
+        "garden door"
+      ],
+      "action": "Flamewelp's HIC sends the bubble pinging around the room like a pinball off the sofa, the party table and the banner, and out the open window with Astrid flying after it. Viv shouts for help and runs out the garden door.",
+      "end_state": "The bubble and Astrid are gone out the window, and Viv has run out the garden door. Flamewelp stands alone on the rug, hiccuping. The clock star flashes gold and the big hand jumps closer.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Astrid",
+          "line": "Whee! Catch my bubble!"
+        },
+        {
+          "speaker": "Viv",
+          "line": "Turbo! Bolt! Come quick!"
+        }
+      ],
+      "camera": "Fast zig-zag follow of the bubble bouncing between objects, ending on Viv's back as he runs through the garden door and a cut to the flashing clock star",
+      "mood": "chaotic fun, bouncy, hurried"
+    },
+    {
+      "id": 7,
+      "start": "01:00",
+      "end": "01:10",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "setback",
+      "transition": "",
+      "characters": [
+        "Flamewelp",
+        "Turbo",
+        "Bolt"
+      ],
+      "enters": [
+        "Turbo",
+        "Bolt"
+      ],
+      "exits": [
+        "Turbo",
+        "Bolt"
+      ],
+      "props": [
+        "garden door",
+        "marshmallows on the rug",
+        "golden spark-puff",
+        "floating letters A-G-A-I-N"
+      ],
+      "action": "Turbo and Bolt race in through the garden door, vacuum the last marshmallows and pop up behind Flamewelp with silly wide-eyed BOO faces. He leaps a full body-length, and his landing HIC sticks the two robots bumper-to-bumper with golden sparkle glue.",
+      "end_state": "Letters A-G-A-I-N shimmer in the sparkle as Flamewelp lands hiccuping on the rug. Turbo and Bolt, stuck bumper-to-bumper, spin in a slow circle and roll out the garden door. The rug is clear of marshmallows. The big hand is close to the star.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Turbo",
+          "line": "Beep-beep! Boo!"
+        },
+        {
+          "speaker": "Flamewelp",
+          "line": "Hic... again!"
+        }
+      ],
+      "camera": "Low racing shot along the floor as the robots zoom in, a soft creep behind Flamewelp, then a quick tilt up as he leaps and the letters sparkle",
+      "mood": "mischievous, speedy, giggly"
+    },
+    {
+      "id": 8,
+      "start": "01:10",
+      "end": "01:20",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "solution",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Zoom-Bot"
+      ],
+      "enters": [
+        "Viv",
+        "Zoom-Bot"
+      ],
+      "exits": [],
+      "props": [
+        "garden door",
+        "kitchen door",
+        "ring of small golden sparks",
+        "round wall clock with a glowing gold star at the top mark",
+        "glowing letters F-R-I-E-N-D"
+      ],
+      "action": "Viv runs back in through the garden door as Zoom-Bot floats in through the kitchen door and bobs near the ceiling. Flamewelp's faster hiccups send a ring of small sparks that pushes Viv back; he scoots forward on his knees and hugs Flamewelp, who stops mid-hic, calmed.",
+      "end_state": "Viv kneels hugging Flamewelp, who is calm with his eyes closed. A soft golden glow wraps the hug with letters F-R-I-E-N-D shimmering in it. Zoom-Bot, bobbing near the ceiling, shines its laser on the letters. The big hand is just below the star.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Viv",
+          "line": "I'm right here."
+        },
+        {
+          "speaker": "Zoom-Bot",
+          "line": "Can you spell friend?"
+        },
+        {
+          "speaker": "Zoom-Bot",
+          "line": "F-R-I-E-N-D! Friend!"
+        }
+      ],
+      "camera": "Opens on a close-up of the clock hand near the flashing star, then Viv running in through the garden door, a low follow of him scooting forward, a close warm hug, and a slow tilt up to Zoom-Bot above. Hold a 2-second silent beat on the shimmering letters after Zoom-Bot's question so children can answer aloud.",
+      "mood": "worried but tender"
+    },
+    {
+      "id": 9,
+      "start": "01:20",
+      "end": "01:30",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "solution",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Zoom-Bot"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "sparkle breath letters B-R-E-A-T-H-E",
+        "ten dim blue dots on the wall"
+      ],
+      "action": "Viv puts Flamewelp's paw on his own belly and breathes in slowly; Flamewelp copies him, belly rising and falling, and sparkle letters B-R-E-A-T-H-E float out of the breath. Zoom-Bot drifts down with a deflating 'pffft' and lights ten dim blue dots on the wall.",
+      "end_state": "Ten dim blue dots sit in a row on the wall. Viv and Flamewelp sit side by side on the rug, calm, paws and hands on their tummies, Viv pointing at the dots. Zoom-Bot is back to its slim shape on the rug beside them. The big hand is a hair below the star.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Viv",
+          "line": "In... and out. See?"
+        },
+        {
+          "speaker": "Zoom-Bot",
+          "line": "Pffft! Beep boop!"
+        },
+        {
+          "speaker": "Viv",
+          "line": "Count with me!"
+        }
+      ],
+      "camera": "Gentle close-up on Viv's hand guiding the paw, a soft rise with the floating letters, then a slow pan to the dim dots",
+      "mood": "calm, discovering, hopeful"
+    },
+    {
+      "id": 10,
+      "start": "01:30",
+      "end": "01:40",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "song",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Zoom-Bot"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "ten glowing blue dots on the wall"
+      ],
+      "action": "On each count one dot lights as Viv points at it, and Viv and Flamewelp swell their bellies with arms rising up on 'in'. On 'Hold it' they freeze with puffed cheeks, and on 'feel alive' sparkles pop and they bounce.",
+      "end_state": "Dots one to five glow bright and six to ten are still dim. Viv and Flamewelp sit side by side with arms up and puffed cheeks, sparkles drifting around them.",
+      "lyrics": [
+        "Breathe in slow, one, two, three, four, five,",
+        "Hold it, hold it, feel alive!"
+      ],
+      "dialogue": [],
+      "camera": "Medium shot of the two friends with a close-up inset on each dot lighting with a pointing finger, ending on a gentle push-in as sparkles pop",
+      "mood": "magical, calm, musical"
+    },
+    {
+      "id": 11,
+      "start": "01:40",
+      "end": "01:50",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "song",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Zoom-Bot"
+      ],
+      "enters": [],
+      "exits": [
+        "Zoom-Bot"
+      ],
+      "props": [
+        "ten glowing blue dots on the wall",
+        "golden hic-cloud",
+        "kitchen door"
+      ],
+      "action": "Dots six to nine light one per beat as arms lower on 'out' and the bellies deflate with a small 'pfff' cloud each time. On 'Ten' a golden hic-cloud floats off Flamewelp's head and pops with a wave from both friends.",
+      "end_state": "All ten dots glow. The hic-cloud has popped into sparkles. Viv and Flamewelp sit side by side with relieved smiles and arms down, waving. Zoom-Bot has rolled out through the kitchen door. The big hand is just below the star.",
+      "lyrics": [
+        "Six, seven, eight, nine, breathe out slow,",
+        "Ten! Hiccups, off you go!"
+      ],
+      "dialogue": [],
+      "camera": "Close-up on each dot lighting with a belly deflating beside it, then a rising shot following the hic-cloud up to its pop",
+      "mood": "triumphant, relieved, glowing"
+    },
+    {
+      "id": 12,
+      "start": "01:50",
+      "end": "02:00",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "celebration",
+      "transition": "",
+      "characters": [
+        "Mom",
+        "Viv",
+        "Flamewelp"
+      ],
+      "enters": [
+        "Mom"
+      ],
+      "exits": [
+        "Mom"
+      ],
+      "props": [
+        "round wall clock with a glowing gold star at the top mark",
+        "front door",
+        "big glowing birthday cake with six unlit candles"
+      ],
+      "action": "The big hand clicks onto the gold star, the front door opens, and Mom walks in with a big glowing cake, sets it down on the party table and steps back out the front door to fetch her camera.",
+      "end_state": "The big hand rests on the gold star. The cake with six unlit candles glows on the party table. Mom has stepped out the front door. Viv and Flamewelp stand grinning in front of the cake. From the garden comes a tiny 'pop!' and two happy beeps.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Mom",
+          "line": "Happy birthday, Viv!"
+        },
+        {
+          "speaker": "Viv",
+          "line": "No more hiccups, Mom!"
+        }
+      ],
+      "camera": "Close-up of the hand clicking onto the star, then a warm reveal of the door opening and Mom's smile, ending on the glowing cake",
+      "mood": "warm, relieved, joyful"
+    },
+    {
+      "id": 13,
+      "start": "02:00",
+      "end": "02:10",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "celebration",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Astrid"
+      ],
+      "enters": [
+        "Astrid"
+      ],
+      "exits": [],
+      "props": [
+        "birthday cake with six unlit candles",
+        "open window",
+        "gentle flame puff"
+      ],
+      "action": "Astrid glides in through the open window, drawn by the cake's glow, and breathes in beside Flamewelp as Viv rests a hand on his belly. Flamewelp's calm breath becomes a gentle flame puff that lights the six candles one at a time.",
+      "end_state": "The cake sits on the party table with six glowing candles. Flamewelp stands proudly on the table edge with Astrid beside him, and Viv stands in front with his hand on Flamewelp's belly, all looking at the candles.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Astrid",
+          "line": "In... and puff!"
+        }
+      ],
+      "camera": "Warm low-angle on the cake, then a slow push-in as each candle lights in turn",
+      "mood": "proud, glowing, tender"
+    },
+    {
+      "id": 14,
+      "start": "02:10",
+      "end": "02:20",
+      "location": "Cozy golden living room with a big round wall clock, a birthday banner and a party table",
+      "purpose": "celebration",
+      "transition": "Astrid hops up onto the window sill, out of frame, to give room for the hug.",
+      "characters": [
+        "Viv",
+        "Mom",
+        "Flamewelp"
+      ],
+      "enters": [
+        "Mom"
+      ],
+      "exits": [
+        "Astrid"
+      ],
+      "props": [
+        "birthday cake with six glowing candles",
+        "front door",
+        "small camera",
+        "confetti",
+        "marshmallow hat"
+      ],
+      "action": "Mom hurries back in through the front door with her small camera and joins Viv and Flamewelp, and the three take one breath together and blow the candles out on three, and confetti bursts.",
+      "end_state": "The candles are out and confetti is falling. Viv, Mom and Flamewelp are in a big group hug with arms up, and Viv's marshmallow hat drops into his hands. From just out of frame comes a final tiny 'hic' from Zoom-Bot.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Mom",
+          "line": "Breathe in... one, two, three!"
+        },
+        {
+          "speaker": "Viv",
+          "line": "Hip hip hooray!"
+        },
+        {
+          "speaker": "Zoom-Bot",
+          "line": "Hic!"
+        }
+      ],
+      "camera": "Quick close-up on three puffed cheeks, then a wide pull-back as confetti bursts, ending on a group hug under falling confetti",
+      "mood": "loving, joyful, cheering"
+    }
+  ]
+}

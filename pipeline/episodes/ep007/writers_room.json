@@ -1,0 +1,6 @@
+[
+  {
+    "round": 1,
+    "skipped": "ChatGPT bridge not running at http://127.0.0.1:5000 (<urlopen error [Errno 111] Connection refused>)"
+  }
+]

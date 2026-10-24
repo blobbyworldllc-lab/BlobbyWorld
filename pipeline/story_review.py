@@ -197,8 +197,9 @@ def main():
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
     revise = None
     if args.revise:
+        import writers_room
         from creative_director import revise_master_script
-        revise = revise_master_script
+        revise = writers_room.reviser(revise_master_script)  # ChatGPT writes when its bridge is up
     try:
         script, result, history = review_and_revise(args.episode, script, revise)
     except ReviewUnavailable as e:
