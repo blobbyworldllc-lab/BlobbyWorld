@@ -34,6 +34,7 @@ def good_outline():
     s = json.loads(FIXTURE.read_text(encoding="utf-8"))
     return {"title": s["title"], "logline": s["logline"], "story": s["story"],
             "song_hook": "Pop pop bubbles", "cold_open_beat": 5,
+            "running_gags": ["the bubble machine", "Zoom-Bot slurping"],
             "beats": [{"n": sc["id"], "purpose": sc["purpose"], "what_happens": sc["action"],
                        "who": sc["characters"], "where": sc["location"], "because": "after the last beat"}
                       for sc in s["scenes"]] + [
@@ -92,6 +93,9 @@ class TestOutlineLint(TmpCaps):
             "no 'because'": lambda o: o["beats"][4].update(because=""),
             "give away the ending": lambda o: o.update(cold_open_beat=10),
             "goes backwards": lambda o: o["beats"][2].update(purpose="celebration"),
+            "too busy": lambda o: o["beats"][3].update(
+                what_happens="Zoom-Bot zooms in, then slurps bubbles, spins, bumps the sofa and beeps."),
+            "running gags": lambda o: o.update(running_gags=["a", "b", "c", "d"]),
         }
         for why, change in cases.items():
             with self.subTest(why):
