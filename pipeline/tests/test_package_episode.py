@@ -32,6 +32,8 @@ META = {
 
 
 def fake_ask(prompt, schema, images=None):
+    if schema is pe.CROP_SCHEMA:
+        return {"centers": [{"index": i, "center_x": 0.3 + 0.4 * i} for i in range(len(images))]}
     if schema is pe.PICK_SCHEMA:
         assert images and len(images) == 2
         return {"best_index": 1, "text_position": "top", "reason": "big smile"}
@@ -51,6 +53,14 @@ class TestPackaging(unittest.TestCase):
         wins = pe.pick_short_windows(META, spans, pe.settings())
         self.assertEqual([(w["start"], w["end"]) for w in wins], [(5.0, 25.0)],
                          "overlap dropped; a single 10 s scene is below the minimum")
+
+    def test_crop_follows_each_shot(self):
+        expr = pe.crop_x_expr([(0.0, 0.3), (10.0, 0.7), (20.0, 0.5)])
+        self.assertEqual(expr,
+                         "if(lt(t,10.000),min(max(0.3000*iw-ow/2,0),iw-ow),"
+                         "if(lt(t,20.000),min(max(0.7000*iw-ow/2,0),iw-ow),"
+                         "min(max(0.5000*iw-ow/2,0),iw-ow)))")
+        self.assertEqual(pe.crop_x_expr([(0.0, 0.5)]), "min(max(0.5000*iw-ow/2,0),iw-ow)")
 
     def test_caption_shift_into_short(self):
         cues = [(4.0, 6.0, "before"), (6.0, 9.0, "inside"), (30.0, 31.0, "after")]
@@ -108,6 +118,8 @@ class TestPackageEndToEnd(unittest.TestCase):
         # 1.2 s hook - 0.25 s crossfade + 20 s body
         self.assertAlmostEqual(float(data["format"]["duration"]), 20.95, delta=0.3)
         self.assertFalse((folder / "work").exists())
+        self.assertEqual(pkg["shorts"][0]["layout"], "follow_crop")
+        self.assertEqual(pkg["shorts"][0]["crop_centers"], [0.3, 0.7])  # one per shot
         self.assertTrue(pkg["made_for_kids"])
 
     def test_refuses_master_that_failed_cut_review(self):

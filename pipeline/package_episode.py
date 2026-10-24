@@ -9,10 +9,11 @@ run on the Claude subscription (llm.py):
   2. Thumbnail: a frame from each candidate shot; the AI picks the most
      clickable one (expressive faces, characters clear, bright); 3-4 bold
      words are added. 1280x720 JPEG under 2 MB.
-  3. Shorts (playbook rules): 9:16 1080x1920, 1.2 s snappy brand hook with a
-     0.25 s crossfade, the full 16:9 action over a blurred backdrop (no
-     characters cropped), a hook banner for the first 2.5 s, yellow captions
-     in the lower third, 0.6 s fade-out; under 60 s.
+  3. Shorts: 9:16 1080x1920, 1.2 s snappy brand hook with a 0.25 s
+     crossfade, a full-height crop that follows the characters shot by shot
+     (AI finds them; "fit_blur" layout keeps the whole frame instead), a
+     hook banner for the first 2.5 s, yellow captions in the lower third,
+     0.6 s fade-out; under 60 s.
   4. Package check against YouTube's limits. Nothing is uploaded here.
 
 Output: episodes/<ep>/package/ (package.json, thumbnail.jpg, short_1..3.mp4)
@@ -48,6 +49,10 @@ DEFAULTS = {
                             "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,"
                             "Alignment=2,MarginV=60"),
     "banner_seconds": 2.5,
+    # "follow_crop": full-height 9:16 window centred on the characters, one
+    # position per shot (AI picks it). "fit_blur": whole 16:9 frame over a
+    # blurred backdrop, nothing cropped (the earlier playbook layout).
+    "short_layout": "follow_crop",
     "fade_out_seconds": 0.6,
     "hashtags": ["#BlobbyWorld", "#KidsSongs", "#KidsCartoon"],
     "footer": ("Blobby World is a 100% original animated series for kids aged 2-6: funny "
@@ -83,6 +88,15 @@ META_SCHEMA = {
     },
     "required": ["title", "description_hook", "tags", "chapters", "thumbnail", "shorts"],
     "additionalProperties": False,
+}
+CROP_SCHEMA = {
+    "type": "object",
+    "properties": {"centers": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"index": {"type": "integer"},
+                       "center_x": {"type": "number", "minimum": 0, "maximum": 1}},
+        "required": ["index", "center_x"], "additionalProperties": False}}},
+    "required": ["centers"], "additionalProperties": False,
 }
 PICK_SCHEMA = {
     "type": "object",
@@ -290,16 +304,56 @@ def banner_png(text: str, out: Path):
     img.save(out)
 
 
+FIT_BLUR = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,"
+            "crop=1080:1920,boxblur=24:2,eq=brightness=-0.05[bg];"
+            "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,format=yuv420p[v]")
+
+
+def crop_x_expr(cuts: list[tuple[float, float]]) -> str:
+    """ffmpeg expression for the crop window's left edge: one position per
+    shot. cuts = [(time from Short-body start, centre 0..1), ...] in order."""
+    def x(c):
+        return f"min(max({c:.4f}*iw-ow/2,0),iw-ow)"
+    expr = x(cuts[-1][1])
+    for (t_next, _), (_, c) in zip(reversed(cuts[1:]), reversed(cuts[:-1])):
+        expr = f"if(lt(t,{t_next:.3f}),{x(c)},{expr})"
+    return expr
+
+
+def follow_crop_filter(cuts: list[tuple[float, float]]) -> str:
+    return (f"[0:v]crop=w=trunc(ih*9/16/2)*2:h=ih:x='{crop_x_expr(cuts)}':y=0,"
+            "scale=1080:1920:flags=lanczos,setsar=1,fps=30,format=yuv420p[v]")
+
+
+def character_centers(master: Path, start: float, end: float, spans: dict, work: Path,
+                      tag: str, ask=_ask) -> list[tuple[float, float]]:
+    """One frame per shot inside [start, end]; the AI says where the
+    characters are so the 9:16 window can follow them."""
+    shots = [(a, b) for a, b in sorted(spans.values()) if b > start and a < end]
+    frames = []
+    for i, (a, b) in enumerate(shots):
+        f = work / f"{tag}_crop_{i}.jpg"
+        mid = (max(a, start) + min(b, end)) / 2
+        _ff(["-ss", f"{mid:.2f}", "-i", str(master), "-frames:v", "1", "-vf", "scale=960:-2", str(f)])
+        frames.append(f)
+    res = ask("Each image is one shot of a kids' cartoon that will be cropped to a tall 9:16 "
+              "phone frame (about a third of the width). For each image give center_x, the "
+              "horizontal centre (0 = left edge, 1 = right edge) of what must stay in frame: "
+              "the main characters' faces and the key action. If two characters are far "
+              "apart, centre on the one doing the action. index is 0-based in image order.",
+              CROP_SCHEMA, frames)
+    centers = {c["index"]: min(max(float(c["center_x"]), 0.0), 1.0) for c in res["centers"]}
+    return [(max(a, start) - start, centers.get(i, 0.5)) for i, (a, _) in enumerate(shots)]
+
+
 def make_short(master: Path, start: float, end: float, banner: str, cues, out: Path,
-               work: Path, s: dict) -> float:
+               work: Path, s: dict, cuts: list[tuple[float, float]] | None = None) -> float:
     hook = ROOT / s["short_hook"]
     n = out.stem
     body = work / f"{n}_body.mp4"
-    # 16:9 action centred over a blurred, zoomed copy of itself: nothing cropped.
+    layout = follow_crop_filter(cuts) if cuts else FIT_BLUR
     _ff(["-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(master), "-filter_complex",
-         "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,"
-         "crop=1080:1920,boxblur=24:2,eq=brightness=-0.05[bg];"
-         "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,format=yuv420p[v]",
+         layout,
          "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "20", "-preset", "medium",
          "-c:a", "aac", "-ar", "48000", "-ac", "2", str(body)])
     body_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -418,8 +472,12 @@ def package(episode: str, episodes_dir: Path | None = None, ask=_ask) -> dict:
     shorts = []
     for n, sh in enumerate(pick_short_windows(meta, spans, s), 1):
         out = folder / f"short_{n}.mp4"
-        secs = make_short(master, sh["start"], sh["end"], sh["hook_banner"], cues, out, work, s)
+        cuts = (character_centers(master, sh["start"], sh["end"], spans, work, out.stem, ask=ask)
+                if s["short_layout"] == "follow_crop" else None)
+        secs = make_short(master, sh["start"], sh["end"], sh["hook_banner"], cues, out, work, s, cuts)
         shorts.append({"file": out.name, "title": sh["title"].strip(), "seconds": round(secs, 2),
+                       "layout": s["short_layout"],
+                       "crop_centers": [round(c, 3) for _, c in cuts] if cuts else None,
                        "hook_banner": sh["hook_banner"], "source_start": sh["start"],
                        "source_end": sh["end"]})
 
