@@ -1,0 +1,42 @@
+{
+  "updated": "2026-10-24T21:45:00+00:00",
+  "based_on_videos": 6,
+  "source": "public view counts on 2026-10-24 (no Analytics API data yet); replace with analytics.py once it runs",
+  "what_holds_viewers": [
+    "The only video with real reach (465 views vs 13-59 for the rest) is 'Don't Kill Bugs, Herpet!': a behaviour lesson parents look for, built around one named character's mistake in the title. Do more episodes like that.",
+    "Pick topics parents already search for: everyday routines and behaviour (brushing teeth, bedtime, sharing, washing hands, being gentle, trying new food, potty, first day of school).",
+    "One character, one clear problem, said in the title as a direct line to that character (the 'Don't Kill Bugs, Herpet!' shape)."
+  ],
+  "what_loses_viewers": [
+    "Concept/action premises with no search demand (robot vacuum races, speedways, clean-up stunts) got 13-59 views each.",
+    "Changing topic every episode (bugs, camp, clean-up, rescue, race, race): no series promise a parent can come back for."
+  ],
+  "title_thumbnail_lessons": [
+    "Title formula that worked: '<Instruction or problem>, <Character>!' + the lesson in plain words + 'Kids Song' (e.g. 'Brush Your Teeth, Flamewelp! Kids Song About Brushing Teeth | Blobby World').",
+    "Put the parent search phrase in the first 50 characters (brush teeth song, bedtime song, sharing song); never a brand or product name like Roomba.",
+    "Thumbnail: one big face with a clear emotion and the problem visible (dirty teeth, crying over a toy), at most 3 words of text."
+  ],
+  "shorts_lessons": [
+    "Shorts got 0-4 views each: they were uploaded 3-6 at a time on the same day as the episode. Release one a day, each a complete 15-30 s song hook, not a cut from the middle.",
+    "Don't post more than one upload per day; bursts compete with each other."
+  ],
+  "next_episode_ideas": [
+    {
+      "idea": "Brush Your Teeth, Flamewelp! Baby dragon Flamewelp won't brush, so every yawn puffs a cloud of stinky green smoke that wilts Mom's flowers and makes Astrid's bubbles pop; Viv and Zoom-Bot turn brushing into a 2-minute counting dance (top, bottom, left, right) and Flamewelp's sparkly clean smile lights up the room.",
+      "why": "Same shape as the one video that found viewers (a named character's behaviour mistake), and 'brush teeth song for kids' is one of the biggest evergreen parent searches."
+    },
+    {
+      "idea": "Bedtime, Viv! Viv keeps popping out of bed for one more thing (water, a toy, a story) while the Blobbies yawn and fall asleep one by one; Mom and Flamewelp's soft glow lead a calm counting-down bedtime song.",
+      "why": "Bedtime songs are searched every night and get replayed; calm ending suits the evening routine."
+    },
+    {
+      "idea": "Share the Bubbles, Astrid! Astrid wants every bubble for herself, her bubble gets so big it floats her away, and sharing bubbles with Viv and Flamewelp brings her down to the best bubble party ever.",
+      "why": "Sharing is a top parent-searched behaviour lesson; uses Astrid's signature bubbles."
+    },
+    {
+      "idea": "Wash Your Hands, Viv! Muddy garden hands leave handprints everywhere; Zoom-Bot's bubble-sink and a 20-second scrub song (count to 20) save the birthday cookies.",
+      "why": "Hand-washing songs are an evergreen school and parent search; counting to 20 fits the math goal."
+    }
+  ],
+  "used_ideas": []
+}
