@@ -1,3 +1,5 @@
+> **Read AGENTS.md first.** Its rules (no invented metrics, idea gate, story lock, hard script limits) override anything below.
+
 # Blobby World — Workspace Guidelines, Architecture & Strategic Plan
 
 ## Project Overview

@@ -137,3 +137,51 @@ class TestScriptHardLimits(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTypedIdea(unittest.TestCase):
+    """--idea "..." gets the same gate as --idea auto."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="typed_"))
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def _ask(self, cand_, low=8):
+        def ask(prompt, schema, **kw):
+            if "candidates" in schema["properties"]:
+                return {"candidates": [cand_]}
+            return {"scores": [{"index": 0, **{k: low for k in idf.CRITERIA}, "evidence": "465 views"}]}
+        return ask
+
+    def test_good_typed_idea_passes(self):
+        out = idf.check_idea("Brush your teeth Flamewelp", ask=self._ask(cand()), log=self.tmp / "l.json")
+        self.assertEqual(out["title"], "Brush Your Teeth, Flamewelp!")
+
+    def test_repeat_theme_typed_idea_is_rejected(self):
+        race = cand(title="Speedway Rescue, Turbo!", lead="Turbo", themes=["race", "vehicles"])
+        with self.assertRaises(RuntimeError) as e:
+            idf.check_idea("Zoom-Bot and Viv's Speedway Rescue", ask=self._ask(race), log=self.tmp / "l.json")
+        self.assertIn("repeats recent themes", str(e.exception))
+
+    def test_low_score_typed_idea_is_rejected(self):
+        with self.assertRaises(RuntimeError) as e:
+            idf.check_idea("x", ask=self._ask(cand(), low=5), log=self.tmp / "l.json")
+        self.assertIn("5/10", str(e.exception))
+
+
+class TestDataFilesHoldEvidence(unittest.TestCase):
+    """CI fails if anyone (person or AI) commits lessons or episode facts
+    without the numbers behind them."""
+
+    def test_every_lesson_quotes_a_number(self):
+        learn = json.loads(idf.LEARNINGS.read_text(encoding="utf-8"))
+        for key in ("what_holds_viewers", "what_loses_viewers", "title_thumbnail_lessons", "shorts_lessons"):
+            for lesson in learn.get(key, []):
+                self.assertRegex(lesson, r"\d", f"{key}: lesson with no number from the data: {lesson!r}")
+
+    def test_registry_episodes_are_well_formed(self):
+        reg = json.loads(idf.REGISTRY.read_text(encoding="utf-8"))
+        for e in reg["episodes"]:
+            self.assertTrue(e.get("title") and e.get("video_id"), e)
+            self.assertTrue(e.get("views") is None or isinstance(e["views"], int), e)
+            self.assertIsInstance(e.get("themes"), list, e)

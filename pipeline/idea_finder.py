@@ -161,6 +161,53 @@ def find(ask=llm.claude_code_json, n: int = 6, log: Path = LOG) -> dict:
     reg = _read(REGISTRY, {"episodes": []})
     recent = {t.lower() for e in reg["episodes"][-RECENT:] for t in e.get("themes", [])}
     cands = propose(n, ask)
+    _judge(cands, recent, ask)
+    ok = [c for c in cands if not c["gate"] and c.get("scores")
+          and min(c["scores"].values()) >= MIN_SCORE]
+    ok.sort(key=lambda c: sum(c["scores"].values()), reverse=True)
+    pick = ok[0] if ok else None
+    _log(log, pick, cands)
+    if not pick:
+        raise RuntimeError("No idea passed the idea gate and scored >= 7 everywhere; see "
+                           f"{log.name} for why each was rejected")
+    return pick
+
+
+def check_idea(text: str, ask=llm.claude_code_json, log: Path = LOG) -> dict:
+    """The same gate and scores for an idea a person or agent typed in
+    (run_pipeline.py --idea "..."). Returns it structured, or raises with why."""
+    prompt = ("Restate this ONE episode idea for Blobby World in the candidate fields, "
+              "faithfully: don't improve it, don't swap the lead or the topic, list every "
+              "character it needs that is not in the cast under new_characters. Return exactly "
+              f"one candidate with queued_index -1.\nCast: {_cast()}.\n\nIDEA: {text}")
+    try:
+        cands = _ask(prompt, CANDIDATE_SCHEMA, ask)["candidates"][:1]
+    except llm.LLMUnavailable as e:
+        raise RuntimeError(f"Idea check could not run: {e}")
+    if not cands:
+        raise RuntimeError("Idea check returned nothing")
+    reg = _read(REGISTRY, {"episodes": []})
+    _judge(cands, {t.lower() for e in reg["episodes"][-RECENT:] for t in e.get("themes", [])}, ask)
+    c = cands[0]
+    passed = not c["gate"] and c.get("scores") and min(c["scores"].values()) >= MIN_SCORE
+    _log(log, c if passed else None, cands)
+    if not passed:
+        why = c["gate"] or [f"{k} {v}/10" for k, v in (c.get("scores") or {}).items() if v < MIN_SCORE]
+        raise RuntimeError(f"Idea rejected by the idea gate: {'; '.join(why)}. "
+                           "Use --idea auto for an evidence-checked idea.")
+    return c
+
+
+def _log(log: Path, pick: dict | None, cands: list) -> None:
+    entry = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "pick": pick["title"] if pick else None, "candidates": cands}
+    history = _read(log, [])
+    history.append(entry)
+    log.write_text(json.dumps(history, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def _judge(cands: list, recent: set, ask) -> None:
+    """Gate every candidate in code, then score the ones that pass (one AI call)."""
     for c in cands:
         c["gate"] = gate(c, recent)
     passing = [i for i, c in enumerate(cands) if not c["gate"]]
@@ -181,19 +228,6 @@ def find(ask=llm.claude_code_json, n: int = 6, log: Path = LOG) -> dict:
             if sc["index"] in passing:
                 cands[sc["index"]]["scores"] = {k: sc[k] for k in CRITERIA}
                 cands[sc["index"]]["evidence"] = sc["evidence"]
-    ok = [c for c in cands if not c["gate"] and c.get("scores")
-          and min(c["scores"].values()) >= MIN_SCORE]
-    ok.sort(key=lambda c: sum(c["scores"].values()), reverse=True)
-    pick = ok[0] if ok else None
-    entry = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "pick": pick["title"] if pick else None, "candidates": cands}
-    history = _read(log, [])
-    history.append(entry)
-    log.write_text(json.dumps(history, indent=2, ensure_ascii=False), encoding="utf-8")
-    if not pick:
-        raise RuntimeError("No idea passed the idea gate and scored >= 7 everywhere; see "
-                           f"{log.name} for why each was rejected")
-    return pick
 
 
 def record_pick(episode: str, pick: dict, episodes_dir: Path | None = None) -> None:

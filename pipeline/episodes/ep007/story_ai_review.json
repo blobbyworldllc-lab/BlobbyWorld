@@ -1,0 +1,193 @@
+{
+  "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "logic": 6,
+    "comedy": 7,
+    "characters": 7,
+    "stakes": 8,
+    "payoff": 7,
+    "freshness": 4,
+    "song_sync": 6
+  },
+  "scene_notes": [
+    {
+      "scene_id": 1,
+      "problem": "Strong yawn-smack opener, but the shot packs four actions (yawn, smack, hold nose and wave, flower flops, sun drops). Dialogue 'Would YOU yawn like that?' is a viewer-directed question, which the scene-1 rule bars. The sun-dot clock is too tiny for a 3-year-old to read.",
+      "fix": "Keep the yawn and the green cloud smacking Viv's face, then the pink flower flop. Cut the sun drop and the wave. Replace Viv's line with 'Pee-yew!' only. Make the sun-dot countdown one big readable glow, not 8 dots."
+    },
+    {
+      "scene_id": 2,
+      "problem": "Mom enters, points at the sun, points at the cake, offers the brush, Flamewelp dives, Mom winks, hands over the brush, and exits. That is far more than one action. The sun-and-cake clock is the key setup and is easy to miss. Mom leaves with a deadline and a 'no' left unresolved.",
+      "fix": "Split the beats. Show Mom pointing sun then cake (the deadline), and Flamewelp diving under the cushion shaking his head. Move the hand-off and exit into a short beat, or drop the sun/cake pointing and show the cake icon glowing on the ledge only."
+    },
+    {
+      "scene_id": 3,
+      "problem": "Astrid's bubble-turning-green gag is fun, but the shot is overloaded (enter, bubbles, yawn, each bubble pops, flower wilts, Astrid exits). It is also a repeat of the 'yawn, wilt' beat from scene 1. Astrid does not try to help, so the attempt is not an attempt.",
+      "fix": "Make it one gag: Flamewelp yawns, the green puff turns the whole bubble chain green and the bubbles pop one by one. Leave out the flower wilt here or leave it to the end. Have Astrid try blowing a bubble-toothbrush-cleaning bubble at his mouth, so it is a real try."
+    },
+    {
+      "scene_id": 4,
+      "problem": "The star-sticker bribe is the weakest attempt. A banner 'wilting' onto Viv is illogical (banners do not wilt), and the pay-off is a repeat of the yawn gag. The sticker lands on Flamewelp's nose, which is cute but makes the bribe seem to work.",
+      "fix": "Have Flamewelp snatch the star and clamp his mouth shut, so the green puff leaks out his ears and inflates the banner, which flops over Viv. Keep the sticker on his nose as the laugh, but make the banner droop from weight of smoke, not wilt."
+    },
+    {
+      "scene_id": 5,
+      "problem": "The sneak attempt is the funniest idea, but one shot holds tiptoe, slide, eyes pop, clamp, balloon, rocket around the room, and Pffft. All three flowers droop after only the blue one is hit, which conflicts with scenes 3 and 4 only if the pink and yellow were already down. Fine on logic, but too dense.",
+      "fix": "Show only: Viv sneaks the brush, Flamewelp's eyes pop open and his cheeks balloon. Move the rocket spin and the Pffft that flattens the last flower into a separate 10-second shot."
+    },
+    {
+      "scene_id": 6,
+      "problem": "Strong turning point. The transition says Viv calls Zoom-Bot, but Zoom-Bot is never set up earlier, so he arrives from nowhere. The reveal also stacks entrance, beam, wall reveal, gasp. A 'blue laser beam' near a child's mouth is also a safety flag for a kids channel.",
+      "fix": "Plant Zoom-Bot in scene 1 or 2 as a glowing robot parked by the sofa. Rename the beam a 'soft blue flashlight glow'. Spend the full 10 seconds on the wall reveal of the fuzzy monsters sticking out their tongues and Flamewelp's gasp."
+    },
+    {
+      "scene_id": 7,
+      "problem": "Too much in one shot (foam burst, P-A-S-T-E letters popping, B-R-U-S-H glowing, point at wall, point at brush, take it). Zoom-Bot's line is 14 words of lecture plus a quiz and breaks the 22-word limit risk and 'show, not lecture'. Spelling letter by letter is only allowed in the song, so P-A-S-T-E and B-R-U-S-H here (and S-M-I-L-E in scene 12) break the story_lint rule. The skip-counting question is also not paid off, since Flamewelp says 'Six' alone.",
+      "fix": "Remove all letter spelling from non-song scenes. Show only Flamewelp pointing at the wall monster, then the brush, then taking it with a grin. Cut Zoom-Bot's speech to 'Chase them away!'. Keep the 'Six!' beat if it lands inside the song counting."
+    },
+    {
+      "scene_id": 8,
+      "problem": "Song scene claims a stroke on each of 'Two, four, six, eight, ten' with number bubbles popping, which is five actions plus the tiptoe stretch and the monster running away. Lyrics do not name the monster, and 'brush the top' is shown on a giant wall tooth, not on Flamewelp's mouth, so a child will not link the song to their own teeth.",
+      "fix": "Use one clear picture: Flamewelp reaches up and brushes his top teeth, one number bubble per stroke. Make the monster pop off at 'pop!'. Cut the clapping."
+    },
+    {
+      "scene_id": 9,
+      "problem": "Almost the same shot as scene 8 with a squat instead of a stretch (the same wall tooth, the same bubbles, the same monster leaving). The squat is a good move for 'down low' but the brushing action is a repeat.",
+      "fix": "Make the move the star: the whole group crouches low on 'down low', and the brush goes under the bottom teeth. Give each direction a different visual, such as the bottom monster sliding down a slide of foam."
+    },
+    {
+      "scene_id": 10,
+      "problem": "Muddled. Zoom-Bot toppling over is a good gag but it is unrelated to 'swish' and 'make a wish'. A gold star appearing on a wish is a new idea that is never paid off. 'Overhead view of a leaning tower' is a confusing camera choice for a toddler.",
+      "fix": "Show the whole group leaning left with the brush swishing left three times on 'swish, swish, swish', Zoom-Bot tipping over on the third. On 'make a wish' show them with eyes shut, and drop the star or pay it off in the finale."
+    },
+    {
+      "scene_id": 11,
+      "problem": "Fourth song verse in a row with the same lean-and-brush pattern. Also, end_state says the flowers still droop while the monsters are gone, fine, but Zoom-Bot rolling into Viv's lap is an extra action. Four near-identical 10-second song scenes (40 seconds) are the main freshness problem.",
+      "fix": "Mirror scene 10 in the right direction but add one new, different gag: the shining teeth ping with a star flash on 'bright' and the last monster slides out on 'sight'. Cut Zoom-Bot's lap."
+    },
+    {
+      "scene_id": 12,
+      "problem": "Too much: golden yawn, three flowers spring up, S-M-I-L-E spelled, Zoom-Bot waves and exits. Spelling here breaks the song-only spelling rule. Zoom-Bot's exit to fetch the party tray is a pointless new thread.",
+      "fix": "Show only the golden sparkle yawn and the three flowers boinging up one by one just as the sun touches the ledge. Replace S-M-I-L-E with a big toothy smile. Keep Zoom-Bot in the room."
+    },
+    {
+      "scene_id": 13,
+      "problem": "Mom's 'minty fresh' sniff is warm and the sun timing works, but Flamewelp's 'I brushed!' tells the lesson instead of showing it. It also reuses the same living-room static framing as 12 and 14.",
+      "fix": "Show Mom sniffing, with her eyebrows rising and her face happily surprised, and Flamewelp breathing a gentle puff that makes a flower sway. Let Flamewelp say nothing."
+    },
+    {
+      "scene_id": 14,
+      "problem": "Final scene repeats the golden yawn from 12 and the toothy grin from 13. The bubble-popping is fun but the party was only mentioned and never shown, so the freeze-frame lacks the cake payoff.",
+      "fix": "Skip the second sparkle yawn. Show the whole party: the cake, golden bubbles popped with confetti, then a final toothy grin. Cut 13 and 14 into one celebration."
+    }
+  ],
+  "overall_notes": [
+    "Restructure the middle. 14 scenes in one location with four near-identical song scenes and three celebration scenes feel repetitive. Compress to about 10 distinct shots, give each song direction a different gag, and merge 12-14 into a single celebration.",
+    "Fix the lint breaks and overload. Remove letter-by-letter spelling (P-A-S-T-E, B-R-U-S-H, S-M-I-L-E) outside the song, trim scene 1 to under 12 words of dialogue and no viewer-directed question, and cut each shot to one action. Several shots hold 5-7 actions, which a 3-year-old watching with the sound off cannot follow.",
+    "Simplify the clock. The 8-dot sun countdown, the 3 flowers, the cake icon, and number bubbles are too many tracking devices. Use one glowing sun and one flower count the child can read. Make each failed attempt visibly distinct and let the third failure feel earned.",
+    "The topic is strong and matches the real-viewer lesson. Brushing teeth is a parent-searched routine, the title is a line to a character, and Flamewelp makes the mistake like Herpet did. Keep this and the series label 'Flamewelp's Habits'. Avoid the 'blue laser beam' wording and plant Zoom-Bot earlier."
+  ],
+  "strongest_moment": "The scene 5 sneak attempt, where Flamewelp's cheeks balloon, he rockets around the room, and a Pffft blows the last flower flat. It is the funniest physical gag. Close behind is the scene 6 reveal of fuzzy green monsters on the wall, which turns the lesson into a picture.",
+  "weak": [
+    "clarity",
+    "logic",
+    "freshness",
+    "song_sync"
+  ],
+  "verdict": "fail",
+  "history": [
+    {
+      "attempt": 0,
+      "scores": {
+        "hook": 6,
+        "clarity": 6,
+        "logic": 4,
+        "comedy": 6,
+        "characters": 6,
+        "stakes": 6,
+        "payoff": 4,
+        "freshness": 5,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "hook",
+        "clarity",
+        "logic",
+        "comedy",
+        "characters",
+        "stakes",
+        "payoff",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 1,
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "logic": 6,
+        "comedy": 7,
+        "characters": 6,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 5,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "characters",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 2,
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "logic": 5,
+        "comedy": 7,
+        "characters": 6,
+        "stakes": 6,
+        "payoff": 7,
+        "freshness": 4,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "characters",
+        "stakes",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 3,
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "logic": 6,
+        "comedy": 7,
+        "characters": 7,
+        "stakes": 8,
+        "payoff": 7,
+        "freshness": 4,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "freshness",
+        "song_sync"
+      ]
+    }
+  ]
+}

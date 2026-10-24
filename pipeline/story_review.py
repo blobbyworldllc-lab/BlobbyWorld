@@ -118,6 +118,41 @@ def build_prompt(script: dict) -> str:
     )
 
 
+class StoryNotPassed(Exception):
+    """The script about to be produced is not the one the story editor passed."""
+
+
+def script_sha(script: dict) -> str:
+    import hashlib
+    return hashlib.sha256(json.dumps(script, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def save_review(ep_dir: Path, script: dict, review: dict, history: list) -> None:
+    """Write story_ai_review.json, locked to this exact script."""
+    (Path(ep_dir) / "story_ai_review.json").write_text(json.dumps(
+        {**review, "history": history, "script_sha": script_sha(script)},
+        indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def require_passed(ep_dir: Path) -> None:
+    """Fail closed unless the story editor passed the current master_script.json.
+    Called before Muse prompts are built and before any shot is generated, so
+    a script that skipped the review, or was edited after it, never reaches Muse."""
+    ep_dir = Path(ep_dir)
+    review_file = ep_dir / "story_ai_review.json"
+    if not review_file.exists():
+        raise StoryNotPassed(f"{ep_dir.name}: no story review yet; run "
+                             f"python pipeline/run_pipeline.py --episode {ep_dir.name} --skip-generate")
+    review = json.loads(review_file.read_text(encoding="utf-8"))
+    if review.get("verdict") != "pass":
+        raise StoryNotPassed(f"{ep_dir.name}: the story editor has not passed this script "
+                             f"(scores {review.get('scores')})")
+    script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    if review.get("script_sha") != script_sha(script):
+        raise StoryNotPassed(f"{ep_dir.name}: master_script.json changed after the story review "
+                             "passed; review it again")
+
+
 def review(script: dict, ask=llm.claude_code_json) -> dict:
     settings = CONFIG.get("llm") or {}
     try:
@@ -207,8 +242,7 @@ def main():
         sys.exit(2)
     (ep_dir / "master_script.json").write_text(
         json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ep_dir / "story_ai_review.json").write_text(
-        json.dumps({**result, "history": history}, indent=2, ensure_ascii=False), encoding="utf-8")
+    save_review(ep_dir, script, result, history)
     for k, v in result["scores"].items():
         print(f"  {k:11s} {v}/10" + ("  <- below bar" if k in result["weak"] else ""))
     print(f"AI story review: {result['verdict'].upper()}")

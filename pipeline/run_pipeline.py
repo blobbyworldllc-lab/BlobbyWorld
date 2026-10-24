@@ -102,8 +102,7 @@ def stage_story_review(episode: str):
                          "usage resets. The script is not passed until it's reviewed.")
     (ep_dir / "master_script.json").write_text(
         json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ep_dir / "story_ai_review.json").write_text(
-        json.dumps({**review, "history": history}, indent=2, ensure_ascii=False), encoding="utf-8")
+    story_review.save_review(ep_dir, script, review, history)
     scores = ", ".join(f"{k} {v}" for k, v in review["scores"].items())
     if review["verdict"] != "pass":
         raise SystemExit(f"AI story review FAILED after revisions ({scores}). Notes in "
@@ -163,6 +162,8 @@ def main():
                     help="build the master, thumbnail and Shorts from QA-passed shots")
     ap.add_argument("--publish", action="store_true",
                     help="send the Telegram preview, wait for approval, upload")
+    ap.add_argument("--force-idea", action="store_true",
+                    help="skip the idea gate for a typed --idea (owner's decision only)")
     ap.add_argument("--skip-generate", action="store_true",
                     help="master_script.json already exists")
     ap.add_argument("--status", action="store_true",
@@ -206,6 +207,19 @@ def main():
             args.idea = f"{pick['title']}: {pick['idea']} Song move: {pick['playable_move']}. " \
                         f"First 3 seconds: {pick['first_3_seconds']}"
             print(f"Idea finder pick: {pick['title']} {pick['scores']}")
+        elif args.force_idea:
+            print("WARNING: --force-idea skips the idea gate (owner's call only)")
+            (BASE / "episodes" / args.episode).mkdir(parents=True, exist_ok=True)
+            (BASE / "episodes" / args.episode / "idea.json").write_text(
+                json.dumps({"idea": args.idea, "forced": True}, indent=2), encoding="utf-8")
+        else:
+            import idea_finder
+            try:
+                checked = idea_finder.check_idea(args.idea)
+            except RuntimeError as e:
+                raise SystemExit(str(e))
+            idea_finder.record_pick(args.episode, checked)
+            print(f"Idea passed the idea gate: {checked['title']} {checked['scores']}")
         with state.stage("script", note=args.idea):
             stage_generate(args.episode, args.idea)
 

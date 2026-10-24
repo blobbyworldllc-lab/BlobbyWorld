@@ -1,41 +1,41 @@
 {
   "episode_id": "ep007",
-  "title": "Brush Your Teeth, Flamewelp!",
-  "logline": "Baby dragon Flamewelp won't brush, so every yawn puffs stinky green smoke that wilts Mom's flowers and pops Astrid's bubbles, until Viv and Zoom-Bot turn brushing into a top-bottom-left-right counting dance.",
+  "title": "Brush Your Teeth, Flamewelp! (Flamewelp's Habits)",
+  "logline": "Flamewelp's Habits, episode 1: Baby dragon Flamewelp won't brush, so every yawn puffs stinky green smoke that wilts Mom's three flowers. When Zoom-Bot's blue light shows the fuzzy monsters on his teeth, he decides to brush, and his next yawn is golden sparkles that spring the flowers back just as the big bubble sun touches the ledge.",
   "story": {
-    "goal": "Fix Flamewelp's stinky yawn-smoke before the setting sun touches the window ledge and the bubble party starts, so Mom's three flowers and Astrid's bubbles are saved.",
-    "obstacle": "Flamewelp says brushing is boring and refuses, and every try to trap or suck up the smoke (a giant bubble, a vacuum) only buys a moment before the next yawn.",
-    "resolution": "Zoom-Bot's blue laser shows fuzzy green spots on Flamewelp's teeth. Viv and Zoom-Bot turn brushing into a dance with four spots (top, bottom, left, right), counting by twos to ten at each. The fuzz fades, and Flamewelp's next yawn puffs golden sparkles that bring the flowers back and keep the bubbles floating.",
-    "lesson": "Brush your teeth for two minutes every day (top, bottom, left and right) to keep your smile clean and your breath fresh. Counting and dancing make it fun."
+    "goal": "Stop Flamewelp's stinky yawn-smoke and save Mom's three flowers before the big bubble sun rides its ring of 8 gold dots down to the window ledge, when Mom returns with the cake for the Bubble Party.",
+    "obstacle": "Flamewelp says brushing is boring and refuses. Three different attempts backfire: Astrid's party bubbles turn green and pop and the yellow flower wilts; Viv's gold star bribe makes Flamewelp lunge and yawn, and the green cloud wilts the party banner onto Viv; Viv's sneak with the brush makes Flamewelp clamp shut, balloon, rocket round the room, and a Pffft wilts the last flower.",
+    "resolution": "Zoom-Bot's blue light throws Flamewelp's huge teeth on the wall, where fuzzy green monsters stick out their tongues. Flamewelp points at the monster, then at the brush, and takes it himself. He brushes up, down, left and right while counting by twos. His next yawn is golden sparkles that spring all three flowers back up as the sun touches the ledge and Mom walks in.",
+    "lesson": "Brushing your teeth chases away the fuzzy monsters that make stinky breath."
   },
   "educational_hooks": {
     "spelling_words": [
-      "clean",
       "brush",
+      "paste",
       "smile"
     ],
     "math_concept": "skip counting by 2s"
   },
   "song": {
-    "title": "Top, Bottom, Left, Right",
+    "title": "Up, Down, Left, Right",
     "lyrics": [
-      "Reach up high, brush the top, top, top!",
-      "Two, four, six, eight, ten, don't stop!",
-      "Squat down low, bottom teeth, go, go, go!",
-      "Two, four, six, eight, ten, nice and slow!",
-      "Lean to the left, swish, swish, swish!",
+      "Up high, brush the top!",
+      "Two, four, six, eight, ten, pop!",
+      "Down low, brush below!",
+      "Two, four, six, eight, ten, go, go, go!",
+      "Lean left, swish, swish, swish!",
       "Two, four, six, eight, ten, make a wish!",
-      "Lean to the right, brush, brush, bright!",
+      "Lean right, brush so bright!",
       "Two, four, six, eight, ten, what a sight!"
     ]
   },
-  "cold_open_scene_id": 4,
+  "cold_open_scene_id": 1,
   "scenes": [
     {
       "id": 1,
       "start": "0:00",
       "end": "0:10",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
       "purpose": "hook",
       "transition": "",
       "characters": [
@@ -45,12 +45,13 @@
       "enters": [],
       "exits": [],
       "props": [
-        "vase with three flowers",
+        "vase with three flowers (pink, yellow, blue)",
         "Bubble Party banner",
-        "setting sun just above the window ledge"
+        "big bubble-shaped sun with a bright glowing ring on gold ring-dot 8",
+        "glowing cartoon cake icon over the window ledge"
       ],
-      "action": "Flamewelp is already mid-yawn as a big stinky green puff rolls across the room and wilts the first of three flowers, while Viv pinches his nose and bounces to the camera, asking the viewer if they can smell it. The sun sits just above the window ledge, and the party starts when it touches the ledge.",
-      "end_state": "Viv pinches his nose and points at the drooping first flower. Flamewelp sits on the rug with his mouth closed. Two flowers still stand, and the sun is still above the ledge.",
+      "action": "Flamewelp's mouth gapes in a huge yawn and a big green cloud smacks Viv in the face. Viv holds his nose and waves the cloud away, it drifts to the vase and the pink flower flops, and the sun bubble drops to ring-dot 7.",
+      "end_state": "Viv holds his nose with one hand and turns to the viewer. Flamewelp sits on the rug, mouth closed, looking sheepish. The pink flower droops while the yellow and blue stand. The sun sits on ring-dot 7 above the glowing cake icon on the ledge.",
       "lyrics": [],
       "dialogue": [
         {
@@ -59,17 +60,17 @@
         },
         {
           "speaker": "Viv",
-          "line": "Pee-yew! Can you smell that?"
+          "line": "Pee-yew! Would YOU yawn like that?"
         }
       ],
-      "camera": "Opens already on the green puff rolling toward the vase, whip-pans to Viv bouncing into a quick push-in as he pinches his nose.",
+      "camera": "Opens wide on the mid-yawn gape with the green cloud rushing at the lens, smacks into Viv's face, then follows the cloud as it drifts to the wilting pink flower, and ends on the sun bubble dropping a dot.",
       "mood": "playful, funny, urgent"
     },
     {
       "id": 2,
       "start": "0:10",
       "end": "0:20",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
       "purpose": "setup",
       "transition": "",
       "characters": [
@@ -86,33 +87,30 @@
       "props": [
         "toothbrush",
         "sparkle paste tube",
-        "sofa cushion"
+        "sofa cushion",
+        "glowing cartoon cake icon over the window ledge"
       ],
-      "action": "Mom walks in from the kitchen door and holds out a toothbrush to Flamewelp, who ducks behind a sofa cushion. Mom points at the sun, hands the toothbrush and sparkle paste to Viv and heads back to the kitchen.",
-      "end_state": "Viv holds the toothbrush and the sparkle paste tube. Flamewelp peeks over the cushion on the sofa. Mom has left through the kitchen door, and the sun sits a little lower.",
+      "action": "Mom walks in, points at the sun, then at the cake icon on the ledge, and holds out the toothbrush as Flamewelp dives under the sofa cushion with his tail wagging no. Mom winks, hands Viv the brush and paste, and walks out through the kitchen door.",
+      "end_state": "Viv holds the toothbrush and paste tube and bends down to peek under the sofa cushion, where Flamewelp's tail wags. Mom has gone through the kitchen door. The sun sits on ring-dot 7. The pink flower droops, the other two stand.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Mom",
-          "line": "Brush time, Flamewelp!"
+          "line": "Brush time, Flamewelp! Then cake!"
         },
         {
           "speaker": "Flamewelp",
           "line": "No! Boring!"
-        },
-        {
-          "speaker": "Mom",
-          "line": "Make it a dance, Viv! I'll bring the cups when the sun touches the ledge."
         }
       ],
-      "camera": "Wide two-shot as Mom enters, then a low angle behind the cushion as Flamewelp hides, ending on a close-up of the toothbrush changing hands.",
+      "camera": "Wide shot as Mom enters, a quick pan from her pointing finger to the sun to the cake icon, a low shot of the wagging tail, ending on a close-up of the brush changing hands and Mom's wink.",
       "mood": "warm, gentle, light mischief"
     },
     {
       "id": 3,
       "start": "0:20",
       "end": "0:30",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
       "purpose": "problem",
       "transition": "",
       "characters": [
@@ -123,77 +121,102 @@
       "enters": [
         "Astrid"
       ],
-      "exits": [],
+      "exits": [
+        "Astrid"
+      ],
       "props": [
         "bubble wand",
         "chain of rainbow bubbles"
       ],
-      "action": "Astrid flaps in through the open window blowing a long chain of rainbow bubbles. Flamewelp yawns on the sofa, and the stinky puff pops every bubble and drifts on to wilt the second flower.",
-      "end_state": "Astrid hovers by the window, pinching her nose and holding an empty bubble wand. Viv stands holding the toothbrush. Flamewelp is on the sofa. The second flower droops, and one flower is left standing.",
+      "action": "Astrid flaps in through the window blowing a chain of rainbow bubbles for the party. Flamewelp yawns, a green puff floats along the bubble chain turning each bubble green with a pop, then reaches the vase where the yellow flower wilts, and Astrid covers her wide eyes and flaps out the window.",
+      "end_state": "Astrid has flown out the window. Viv stands with the toothbrush and paste, mouth open. Flamewelp sits on the rug. The pink and yellow flowers droop and the blue stands. The sun sits on ring-dot 6.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Astrid",
-          "line": "Bubbles for the party! Whee... pop, pop, pop! Pee-yew, my bubbles!"
-        },
-        {
-          "speaker": "Flamewelp",
-          "line": "Sorry... haaa-yawn."
+          "line": "Bubbles for the party! Whee!"
         },
         {
           "speaker": "Viv",
-          "line": "The smoke is ruining everything!"
+          "line": "Oh no, the bubbles!"
         }
       ],
-      "camera": "Follow Astrid's bubble chain in a gentle arc across the room, cut close to the pops one after another, then follow the green puff to the drooping flower.",
+      "camera": "Follows the bubble chain in a gentle arc, cuts to each bubble turning green and popping, tracks the green puff across to the vase for the yellow flower's wilt, then Astrid's wide eyes.",
       "mood": "cheerful turning to comic dismay"
     },
     {
       "id": 4,
       "start": "0:30",
       "end": "0:40",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
-      "purpose": "setback",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
+      "purpose": "attempt",
       "transition": "",
       "characters": [
         "Viv",
-        "Flamewelp",
-        "Astrid"
+        "Flamewelp"
       ],
       "enters": [],
-      "exits": [
-        "Astrid"
-      ],
+      "exits": [],
       "props": [
-        "giant bubble"
+        "gold star sticker",
+        "toothbrush",
+        "Bubble Party banner"
       ],
-      "action": "Astrid blows a giant bubble around Flamewelp's head to trap the smell. Flamewelp yawns inside, the bubble fills with green and floats him up to the ceiling, then pops with a big green cloud as Astrid zips out the window.",
-      "end_state": "Flamewelp flutters down onto the sofa cushion in a thin green haze. Viv holds his nose, still holding the toothbrush. The last flower droops, Astrid is gone out the window, and the sun is almost at the ledge.",
+      "action": "Viv pulls a gold star sticker from behind his back and dangles it over the brush, and Flamewelp lunges for it and yawns. The green cloud hits the Bubble Party banner, which wilts and flops down over Viv.",
+      "end_state": "Viv stands with the limp banner draped over his head and shoulders, still holding the brush. Flamewelp sits on the rug with the gold star sticker stuck on his nose, looking proud. The pink and yellow flowers droop and the blue stands. The sun sits on ring-dot 6.",
       "lyrics": [],
       "dialogue": [
         {
-          "speaker": "Astrid",
-          "line": "I'll trap the stink in a bubble!"
+          "speaker": "Viv",
+          "line": "Brush and get a star!"
         },
         {
           "speaker": "Flamewelp",
-          "line": "Haaa-yawn... whoaaa!"
-        },
-        {
-          "speaker": "Viv",
-          "line": "Flamewelp, come down!"
+          "line": "Ooooh, shiny! Haaa-yawn!"
         }
       ],
-      "camera": "Starts on a medium shot of the bubble inflating, tilts up as Flamewelp rises toward the ceiling, and holds wide for the pop and green burst in the final seconds.",
-      "mood": "silly, bouncy, funniest beat"
+      "camera": "Close-up on the star swinging, a quick whip-pan as Flamewelp lunges, then a wide shot of the banner sagging down onto Viv.",
+      "mood": "silly, bouncy, funny"
     },
     {
       "id": 5,
       "start": "0:40",
       "end": "0:50",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
-      "purpose": "attempt",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
+      "purpose": "setback",
       "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "toothbrush"
+      ],
+      "action": "Viv tiptoes toward Flamewelp, who is dozing on the rug, and slides the brush toward his mouth. Flamewelp's eyes pop open, he clamps shut, his cheeks balloon, he rockets around the room, and a loud Pffft from his tail blows the blue flower flat.",
+      "end_state": "Flamewelp lies dizzy on the rug with his tongue out. Viv sits beside him holding the brush, looking worried. All three flowers droop in the vase. The sun sits on ring-dot 5.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Viv",
+          "line": "Shhh... just one brush!"
+        },
+        {
+          "speaker": "Flamewelp",
+          "line": "Mmm-mm! Boring!"
+        }
+      ],
+      "camera": "Low creeping shot on Viv's tiptoes, close-up on the cheeks ballooning, a tracking spin around the room, ending on a push-in to the blue flower flopping.",
+      "mood": "comic, rising worry"
+    },
+    {
+      "id": 6,
+      "start": "0:50",
+      "end": "1:00",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
+      "purpose": "solution",
+      "transition": "Viv calls toward the hallway door and Zoom-Bot rolls in.",
       "characters": [
         "Viv",
         "Flamewelp",
@@ -203,90 +226,35 @@
         "Zoom-Bot"
       ],
       "exits": [],
-      "props": [],
-      "action": "Zoom-Bot rolls in from the hallway when Viv calls, then zooms around the room slurping up the whole green haze.",
-      "end_state": "The air is clear. Zoom-Bot sits on the rug with its blue laser light glowing. Viv holds the toothbrush. Flamewelp sits on the sofa. The sun is just above the ledge.",
+      "props": [
+        "blue laser beam",
+        "magnified teeth glowing on the wall"
+      ],
+      "action": "Zoom-Bot rolls in and shines its blue beam into Flamewelp's open mouth, and his huge teeth glow on the wall with fuzzy green monsters sticking out their tongues. Flamewelp gasps and covers his mouth with his wings.",
+      "end_state": "The huge teeth glow on the wall with four waving fuzzy green monsters at the top, bottom, left and right. Flamewelp sits on the rug staring at the wall with his wings over his mouth. Viv stands beside him holding the brush. Zoom-Bot sits in front with its beam on. The sun sits on ring-dot 5.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Viv",
-          "line": "Zoom-Bot, we need help!"
+          "line": "Zoom-Bot, help!"
         },
         {
           "speaker": "Zoom-Bot",
-          "line": "Beep boop!"
-        }
-      ],
-      "camera": "Fast low-angle follow of Zoom-Bot rolling in and circling the room, ending on a wide shot of the clear air.",
-      "mood": "energetic, helpful, relieved"
-    },
-    {
-      "id": 6,
-      "start": "0:50",
-      "end": "1:00",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
-      "purpose": "attempt",
-      "transition": "",
-      "characters": [
-        "Viv",
-        "Flamewelp",
-        "Zoom-Bot"
-      ],
-      "enters": [],
-      "exits": [],
-      "props": [
-        "glowing laser letters C-L-E-A-N"
-      ],
-      "action": "Zoom-Bot spells the word clean in glowing laser letters above the rug and asks the viewer to say it, then waits 2 seconds.",
-      "end_state": "The laser letters C-L-E-A-N hang in the air. Zoom-Bot sits on the rug with its blue laser glowing. Viv holds the toothbrush. Flamewelp sits on the sofa with his mouth starting to open wide.",
-      "lyrics": [],
-      "dialogue": [
+          "line": "Beep boop! Look, fuzzy monsters!"
+        },
         {
-          "speaker": "Zoom-Bot",
-          "line": "Beep boop! Clean air! C, L, E, A, N. Clean! Can you say it?"
+          "speaker": "Flamewelp",
+          "line": "Eeek!"
         }
       ],
-      "camera": "Steady medium shot on the laser letters C-L-E-A-N hanging in the air during the 2-second pause beat, with Flamewelp's growing yawn in the background.",
-      "mood": "hopeful pause, then a tiny worry"
+      "camera": "Low follow of Zoom-Bot rolling in, close-up of the beam entering the open mouth, wide reveal of the glowing wall, then a close-up of Flamewelp's gasp.",
+      "mood": "curious, discovery, cute shudder"
     },
     {
       "id": 7,
       "start": "1:00",
       "end": "1:10",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
-      "purpose": "solution",
-      "transition": "",
-      "characters": [
-        "Viv",
-        "Flamewelp",
-        "Zoom-Bot"
-      ],
-      "enters": [],
-      "exits": [],
-      "props": [
-        "glowing laser tooth map on the wall"
-      ],
-      "action": "Flamewelp yawns wide, and Zoom-Bot's blue laser sweeps into his mouth and paints a glowing tooth map on the wall with fuzzy green spots. Zoom-Bot spells the word brush and asks the viewer to say it, then waits 2 seconds.",
-      "end_state": "The tooth map glows on the wall with fuzzy green spots at the top, bottom, left and right. Viv points at it, holding the toothbrush. Zoom-Bot beams its light. Flamewelp stares at the wall with his mouth closed.",
-      "lyrics": [],
-      "dialogue": [
-        {
-          "speaker": "Zoom-Bot",
-          "line": "Beep boop! Fuzzy teeth make stinky smoke! B, R, U, S, H. Brush! Can you say it?"
-        },
-        {
-          "speaker": "Flamewelp",
-          "line": "Brush... is boring."
-        }
-      ],
-      "camera": "Close-up of the laser beam entering the yawn, then a wide reveal of the glowing map on the wall as the beam stops.",
-      "mood": "curious, discovery"
-    },
-    {
-      "id": 8,
-      "start": "1:10",
-      "end": "1:20",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
       "purpose": "solution",
       "transition": "",
       "characters": [
@@ -299,33 +267,57 @@
       "props": [
         "toothbrush",
         "sparkle paste tube",
-        "four glowing laser arrows"
+        "sparkle foam"
       ],
-      "action": "Viv squeezes sparkle paste onto the toothbrush as Zoom-Bot's laser shows four glowing arrows (top, bottom, left, right) with a count of ten under each. Zoom-Bot starts the count by twos and asks the viewer what comes next, then waits 2 seconds.",
-      "end_state": "Viv holds the toothbrush with sparkle paste on it, ready to dance. Flamewelp stands on the rug. Zoom-Bot glows beside them, with the four glowing arrows on the wall.",
+      "action": "Viv squeezes the paste and foam bursts over the brush and Flamewelp's nose, with letters P-A-S-T-E popping in the foam and B-R-U-S-H glowing on the handle. Flamewelp points at the monster on the wall, then at the foamy brush, and takes it with a determined grin.",
+      "end_state": "Flamewelp holds the foamy toothbrush with a foam-topped nose and a determined grin. Viv holds the paste tube, laughing. Zoom-Bot glows beside them and the teeth still glow on the wall. The sun sits on ring-dot 5.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Zoom-Bot",
-          "line": "Two minutes of brushing: top, bottom, left, right! Count by twos: 2, 4, 6... what comes next?"
+          "line": "Paste and brush chase them away! We brush in twos! Two, four... what comes next?"
         },
         {
           "speaker": "Flamewelp",
-          "line": "Eight!"
-        },
-        {
-          "speaker": "Viv",
-          "line": "Let's dance and count!"
+          "line": "Six! Me brush!"
         }
       ],
-      "camera": "Over-the-shoulder shot of Viv squeezing the paste, then a slow push-in on the four glowing arrows on the wall.",
-      "mood": "playful, curious, interactive"
+      "camera": "Over-the-shoulder on the squeeze, a close-up as the foam covers his nose and the letters pop, a point-to-wall-to-brush whip-pan, then a close-up of the determined grin. A 2-second pause follows Zoom-Bot's question.",
+      "mood": "playful, giggly, turning point"
+    },
+    {
+      "id": 8,
+      "start": "1:10",
+      "end": "1:20",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
+      "purpose": "song",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Zoom-Bot"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "toothbrush",
+        "number bubbles 2, 4, 6, 8, 10"
+      ],
+      "action": "Flamewelp stretches up on tiptoe and brushes one stroke across a huge top tooth on the wall on each number, and a bubble labelled with that number pops while Viv and Flamewelp clap. The top monster runs off the wall as the line ends.",
+      "end_state": "Viv and Flamewelp stand tall on tiptoe with arms up, Flamewelp holding the toothbrush. The top monster is gone from the wall. Zoom-Bot glows beside them. The sun sits on ring-dot 4.",
+      "lyrics": [
+        "Up high, brush the top!",
+        "Two, four, six, eight, ten, pop!"
+      ],
+      "dialogue": [],
+      "camera": "Low angle looking up at the stretch, then a steady wide shot of the wall tooth as each stroke and number bubble pops.",
+      "mood": "joyful, rhythmic, bouncy"
     },
     {
       "id": 9,
       "start": "1:20",
       "end": "1:30",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
       "purpose": "song",
       "transition": "",
       "characters": [
@@ -337,23 +329,23 @@
       "exits": [],
       "props": [
         "toothbrush",
-        "glowing laser numbers"
+        "number bubbles 2, 4, 6, 8, 10"
       ],
-      "action": "Viv and Flamewelp stretch their arms and wings up high on 'reach up high', and Flamewelp brushes his top teeth on each 'top'. Zoom-Bot's laser pops the glowing numbers 2, 4, 6, 8, 10 on the beat.",
-      "end_state": "Everyone stands tall with arms up. The fuzzy green spot at the top of the wall map has faded to sparkles. Flamewelp holds the toothbrush.",
+      "action": "Viv and Flamewelp squat low with Flamewelp's tail wiggling while the brush sweeps the huge bottom teeth on the wall, one stroke per number. The bottom monster slides down the wall and vanishes on 'go, go, go'.",
+      "end_state": "Viv and Flamewelp crouch low, giggling, with Flamewelp's tail wiggling and the brush in his hand. The bottom monster is gone. Zoom-Bot glows beside them. The sun sits on ring-dot 3.",
       "lyrics": [
-        "Reach up high, brush the top, top, top!",
-        "Two, four, six, eight, ten, don't stop!"
+        "Down low, brush below!",
+        "Two, four, six, eight, ten, go, go, go!"
       ],
       "dialogue": [],
-      "camera": "Low-angle shot looking up at the three stretching, then a close-up of the numbers popping in time with the beat.",
-      "mood": "joyful, rhythmic, dancey"
+      "camera": "Eye-level glide downward with the squat, then a side view of the wiggling tail with the brush sweeping the bottom teeth in the same frame.",
+      "mood": "silly, rhythmic, giggly"
     },
     {
       "id": 10,
       "start": "1:30",
       "end": "1:40",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
       "purpose": "song",
       "transition": "",
       "characters": [
@@ -365,23 +357,24 @@
       "exits": [],
       "props": [
         "toothbrush",
-        "glowing laser numbers"
+        "foam trail",
+        "small gold star"
       ],
-      "action": "Viv and Flamewelp squat down low on 'squat down low', and Flamewelp brushes his bottom teeth on each 'go'. Zoom-Bot's laser pops the glowing numbers 2, 4, 6, 8, 10 on the beat.",
-      "end_state": "Everyone is in a low squat. The fuzzy green spot at the bottom of the wall map has faded to sparkles. Flamewelp holds the toothbrush.",
+      "action": "Viv, Flamewelp and Zoom-Bot lean left, and on each 'swish' the brush swishes left across the teeth leaving a foam trail while Zoom-Bot topples over. On 'make a wish' Flamewelp closes his eyes and a gold star appears.",
+      "end_state": "Viv and Flamewelp lean left, smiling, Flamewelp's eyes closed with a gold star above him. Zoom-Bot lies on its side with its wheels spinning. The left monster is gone from the wall. The sun sits on ring-dot 2.",
       "lyrics": [
-        "Squat down low, bottom teeth, go, go, go!",
-        "Two, four, six, eight, ten, nice and slow!"
+        "Lean left, swish, swish, swish!",
+        "Two, four, six, eight, ten, make a wish!"
       ],
       "dialogue": [],
-      "camera": "Eye-level tracking shot gliding down with the squat, then a close-up of the numbers popping on the beat.",
-      "mood": "joyful, rhythmic, dancey"
+      "camera": "Overhead view of the leaning tower tipping left, then a close-up of Flamewelp's closed eyes and the star appearing.",
+      "mood": "joyful, rhythmic, wishful"
     },
     {
       "id": 11,
       "start": "1:40",
       "end": "1:50",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
       "purpose": "song",
       "transition": "",
       "characters": [
@@ -392,52 +385,23 @@
       "enters": [],
       "exits": [],
       "props": [
-        "toothbrush",
-        "glowing laser numbers"
+        "toothbrush"
       ],
-      "action": "Viv and Flamewelp lean to the left on each 'swish', and Flamewelp brushes his left teeth. Zoom-Bot's laser pops the glowing numbers 2, 4, 6, 8, 10 on the beat.",
-      "end_state": "Everyone leans to the left with arms swinging. The fuzzy green spot on the left of the wall map has faded to sparkles. Flamewelp holds the toothbrush.",
+      "action": "Viv, Flamewelp and Zoom-Bot all lean right as the brush sweeps the right teeth until they shine, and Zoom-Bot rolls into Viv's lap. On 'what a sight' the last monster runs off the wall.",
+      "end_state": "Viv sits laughing with Zoom-Bot in his lap while Flamewelp leans right, holding the brush with a shining grin. All four monsters are gone from the wall. The three flowers still droop. The sun sits on ring-dot 1.",
       "lyrics": [
-        "Lean to the left, swish, swish, swish!",
-        "Two, four, six, eight, ten, make a wish!"
+        "Lean right, brush so bright!",
+        "Two, four, six, eight, ten, what a sight!"
       ],
       "dialogue": [],
-      "camera": "Gentle sideways dolly to the left, matching the lean, then a close-up of the numbers popping on the beat.",
-      "mood": "joyful, rhythmic, dancey"
+      "camera": "Sideways dolly right with the lean, a tight shot of Zoom-Bot rolling into Viv's lap, then a big close-up of the shining teeth.",
+      "mood": "triumphant, glowing"
     },
     {
       "id": 12,
       "start": "1:50",
       "end": "2:00",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
-      "purpose": "song",
-      "transition": "",
-      "characters": [
-        "Viv",
-        "Flamewelp",
-        "Zoom-Bot"
-      ],
-      "enters": [],
-      "exits": [],
-      "props": [
-        "toothbrush",
-        "glowing laser numbers"
-      ],
-      "action": "Viv and Flamewelp tilt to the right and hop once on each 'brush', and Flamewelp scrubs his right teeth until they twinkle. Zoom-Bot's laser pops the glowing numbers 2, 4, 6, 8, 10 on the beat, and on 'what a sight' the whole wall map shines.",
-      "end_state": "Everyone leans to the right and freezes in a happy pose. All four spots on the wall map are sparkling clean. Flamewelp holds the toothbrush, mouth closed in a proud grin.",
-      "lyrics": [
-        "Lean to the right, brush, brush, bright!",
-        "Two, four, six, eight, ten, what a sight!"
-      ],
-      "dialogue": [],
-      "camera": "Slow orbiting arc around the three as they hop, ending on a wide shot of the whole map shining.",
-      "mood": "triumphant, rhythmic, glowing"
-    },
-    {
-      "id": 13,
-      "start": "2:00",
-      "end": "2:10",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
       "purpose": "celebration",
       "transition": "",
       "characters": [
@@ -449,30 +413,33 @@
       "exits": [
         "Zoom-Bot"
       ],
-      "props": [],
-      "action": "Flamewelp grins wide, and his sparkly clean teeth fill the whole room with golden light and a sparkle burst. Zoom-Bot spells the word smile, asks the viewer to say it, waits 2 seconds, then rolls to its hallway dock.",
-      "end_state": "Viv and Flamewelp stand in the golden glow, smiling. Zoom-Bot has rolled out to its hallway dock. The sun is touching the window ledge, and the three flowers are still wilted.",
+      "props": [
+        "golden sparkle yawn",
+        "letters S-M-I-L-E"
+      ],
+      "action": "Flamewelp yawns golden sparkles that float to the vase, and the pink, yellow and blue flowers spring up one at a time with a boing just as the sun touches the ledge. Zoom-Bot's beam sparkles S-M-I-L-E over his grin with a 2-second pause for viewers to spell along, then Zoom-Bot waves and rolls out the hallway door to fetch the party tray.",
+      "end_state": "Three bright flowers bloom in the vase. Flamewelp grins wide with golden sparkles around him and Viv cheers beside him. Zoom-Bot has rolled out the hallway door. The sun rests on the ledge on the glowing cake icon.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Viv",
-          "line": "Wow! Look at that sparkly smile!"
+          "line": "Yay! Golden sparkles!"
         },
         {
           "speaker": "Zoom-Bot",
-          "line": "Beep boop! A clean SMILE! S, M, I, L, E. Smile! Can you say it? Smile!"
+          "line": "Smile! S, M, I, L, E. Can you spell it?"
         }
       ],
-      "camera": "Close-up of Flamewelp's grin as the light blooms outward, then a wide shot of the glowing room and the sun reaching the ledge.",
+      "camera": "Close-up of the golden sparkle leaving the yawn, a pan across the three flowers springing up in order, then a close-up of the lit-up smile and a low follow of Zoom-Bot rolling out.",
       "mood": "magical, proud, sparkling"
     },
     {
-      "id": 14,
-      "start": "2:10",
-      "end": "2:20",
-      "location": "Living room, golden-hour window, sofa, side table with a vase of flowers and a Bubble Party banner",
+      "id": 13,
+      "start": "2:00",
+      "end": "2:10",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
       "purpose": "celebration",
-      "transition": "",
+      "transition": "The kitchen door swings open.",
       "characters": [
         "Mom",
         "Viv",
@@ -483,24 +450,58 @@
       ],
       "exits": [],
       "props": [
-        "tray of party cups",
-        "Astrid's rainbow bubble chain"
+        "party cake"
       ],
-      "action": "Mom walks in with a tray of party cups as Flamewelp yawns a puff of golden sparkles. The three flowers spring up and bloom, and a rainbow bubble chain blown by Astrid outside the window floats in without popping.",
-      "end_state": "Mom holds the tray of party cups, delighted. Viv and Flamewelp stand beside her near the vase of bright blooming flowers. Rainbow bubbles drift around the room, and the sun rests on the ledge.",
+      "action": "Mom walks in carrying the cake, sniffs Flamewelp's breath with a surprised, delighted face, and gives a thumbs-up. Then she sets the cake on the side table and hugs Flamewelp.",
+      "end_state": "Mom kneels hugging Flamewelp, with the cake on the side table. Viv grins beside them. The three flowers bloom and the sun rests on the ledge.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Mom",
-          "line": "Flamewelp, your yawn smells like minty sparkles! Time for the bubble party!"
+          "line": "Sniff, sniff... Ooh, minty fresh! Look at those flowers!"
         },
         {
-          "speaker": "Viv",
-          "line": "Brush every day, top, bottom, left and right!"
+          "speaker": "Flamewelp",
+          "line": "I brushed!"
         }
       ],
-      "camera": "Wide shot as Mom enters, then a close-up of Flamewelp's golden yawn, then a slow rising crane shot over the blooming flowers and floating bubbles.",
-      "mood": "joyful, warm, celebratory"
+      "camera": "Wide shot as the kitchen door opens, a close-up of Mom's sniff and delighted gasp, then a warm medium shot of the thumbs-up and hug.",
+      "mood": "warm, proud, loving"
+    },
+    {
+      "id": 14,
+      "start": "2:10",
+      "end": "2:20",
+      "location": "Living room, golden-hour window with a big bubble-shaped sun riding a ring of 8 gold dots down to the ledge, sofa, side table with a vase of three flowers and a Bubble Party banner",
+      "purpose": "celebration",
+      "transition": "",
+      "characters": [
+        "Mom",
+        "Viv",
+        "Flamewelp"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "golden bubbles",
+        "confetti",
+        "party cake"
+      ],
+      "action": "Flamewelp yawns a stream of golden bubbles, and Mom and Viv poke them so each pops into falling confetti. Everyone freezes in a big grin showing teeth.",
+      "end_state": "Mom, Viv and Flamewelp freeze in a big toothy grin under falling golden confetti, with the cake on the side table and the three flowers in bloom.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Viv",
+          "line": "Bubble Party!"
+        },
+        {
+          "speaker": "Flamewelp",
+          "line": "Haaa-yawn!"
+        }
+      ],
+      "camera": "Wide shot as the golden bubbles float up and pop into confetti, then a push-in to a freeze-frame of the grins.",
+      "mood": "joyful, rewatchable, cozy"
     }
   ]
 }
