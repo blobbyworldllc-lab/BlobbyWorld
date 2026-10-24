@@ -25,7 +25,7 @@
   },
   "story_review": {
     "min_score": 7,
-    "max_revisions": 2
+    "max_revisions": 3
   },
   "publish": {
     "privacy": "public",

@@ -89,7 +89,7 @@ class ReviewUnavailable(Exception):
 
 
 def _settings() -> dict:
-    return {"min_score": 7, "max_revisions": 2, **(CONFIG.get("story_review") or {})}
+    return {"min_score": 7, "max_revisions": 3, **(CONFIG.get("story_review") or {})}
 
 
 def build_prompt(script: dict) -> str:
@@ -108,7 +108,10 @@ def build_prompt(script: dict) -> str:
         "and a concrete fix (what to show instead), keeping each shot to one action of about "
         "10 seconds and the same characters unless the fix needs a change. overall_notes: "
         "the 1-4 most important whole-episode changes. strongest_moment: the best beat, so a "
-        "rewrite keeps it.\n\n"
+        "rewrite keeps it.\n"
+        "Production notes (not script problems): cold_open_scene_id is played automatically "
+        "as a 3-second teaser BEFORE scene 1 and the intro jingle; voices, music and captions "
+        "are added in the edit; each shot continues from the previous shot's end_state.\n\n"
         + (f"{learnings}\nJudge the script against these real-viewer lessons too.\n\n"
            if (learnings := learnings_text()) else "")
         + f"SCRIPT:\n{json.dumps(script, indent=2, ensure_ascii=False)}"
@@ -160,6 +163,14 @@ def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_co
         print(f"  story review: fail ({', '.join(result['weak'])}); revision {revisions}...")
         candidate = revise(episode, script, notes)
         flow = lint(candidate, CONFIG.get("muse"))
+        if flow["errors"]:
+            # Usually small (a 3-sentence shot, a missing exit): fix just those on
+            # the rewrite instead of throwing its story improvements away.
+            print(f"  rewrite broke {len(flow['errors'])} flow rules; fixing them in the rewrite")
+            fix = ("Fix ONLY these flow errors from the story gate; keep every other change:\n- "
+                   + "\n- ".join(flow["errors"][:8]))
+            candidate = revise(episode, candidate, fix)
+            flow = lint(candidate, CONFIG.get("muse"))
         if flow["errors"]:
             # Rewrite broke the flow rules: send it straight back with those
             # added; no point re-reviewing a script that can't be produced.

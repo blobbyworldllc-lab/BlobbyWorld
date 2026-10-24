@@ -60,14 +60,26 @@ class TestStoryReview(unittest.TestCase):
         self.assertIn("scene 1: slow open -> start mid-bubble-explosion", notes)
         self.assertIn("Keep the strongest moment", notes)
 
-    def test_rewrite_that_breaks_flow_is_sent_back_not_reviewed(self):
+    def test_rewrite_that_breaks_flow_is_fixed_in_place_then_reviewed(self):
         reviewer = FakeReviewer(_scores(logic=5), _scores())
         broken = copy.deepcopy(SAMPLE)
         broken["scenes"][3]["location"] = "garden"   # jump with no transition
         revise = mock.Mock(side_effect=[broken, copy.deepcopy(SAMPLE)])
         script, result, history = sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer)
+        fix_call = revise.call_args_list[1][0]
+        self.assertIs(fix_call[1], broken, "the fix must start from the rewrite, not the old script")
+        self.assertIn("Fix ONLY these flow errors", fix_call[2])
+        self.assertEqual(len(reviewer.prompts), 2)
+        self.assertEqual(result["verdict"], "pass")
+
+    def test_rewrite_still_broken_after_fix_is_sent_back_not_reviewed(self):
+        reviewer = FakeReviewer(_scores(logic=5), _scores())
+        broken = copy.deepcopy(SAMPLE)
+        broken["scenes"][3]["location"] = "garden"
+        revise = mock.Mock(side_effect=[broken, broken, copy.deepcopy(SAMPLE)])
+        script, result, history = sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer)
         self.assertEqual(len(reviewer.prompts), 2, "the broken rewrite was never reviewed")
-        self.assertIn("broke these flow rules", revise.call_args_list[1][0][2])
+        self.assertIn("broke these flow rules", revise.call_args_list[2][0][2])
         self.assertTrue(any("rewrite_rejected" in h for h in history))
         self.assertEqual(result["verdict"], "pass")
 
