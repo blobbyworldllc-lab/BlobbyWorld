@@ -22,10 +22,6 @@
   ],
   "next_episode_ideas": [
     {
-      "idea": "Brush Your Teeth, Flamewelp! Baby dragon Flamewelp won't brush, so every yawn puffs a cloud of stinky green smoke that wilts Mom's flowers and makes Astrid's bubbles pop; Viv and Zoom-Bot turn brushing into a 2-minute counting dance (top, bottom, left, right) and Flamewelp's sparkly clean smile lights up the room.",
-      "why": "Same shape as the one video that found viewers (a named character's behaviour mistake), and 'brush teeth song for kids' is one of the biggest evergreen parent searches."
-    },
-    {
       "idea": "Bedtime, Viv! Viv keeps popping out of bed for one more thing (water, a toy, a story) while the Blobbies yawn and fall asleep one by one; Mom and Flamewelp's soft glow lead a calm counting-down bedtime song.",
       "why": "Bedtime songs are searched every night and get replayed; calm ending suits the evening routine."
     },
@@ -38,5 +34,7 @@
       "why": "Hand-washing songs are an evergreen school and parent search; counting to 20 fits the math goal."
     }
   ],
-  "used_ideas": []
+  "used_ideas": [
+    "Brush Your Teeth, Flamewelp! Baby dragon Flamewelp won't brush, so every yawn puffs a cloud of stinky green smoke that wilts Mom's flowers and makes Astrid's bubbles pop; Viv and Zoom-Bot turn brushing into a 2-minute counting dance (top, bottom, left, right) and Flamewelp's sparkly clean smile lights up the room."
+  ]
 }
