@@ -175,9 +175,14 @@ def build_beats(episode_id: str, script: dict) -> list[dict]:
 
 def parse_episode(episode_id: str) -> Path:
     ep_dir = BASE / "episodes" / episode_id
+    import outline
     from story_review import require_passed
+    approved = outline.require_passed(ep_dir)  # the story was planned and approved first
     require_passed(ep_dir)  # only a script the story editor passed becomes Muse prompts
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    drift = outline.follows(script, approved)
+    if drift:
+        raise StoryGateFailed("screenplay doesn't follow the approved outline:\n  - " + "\n  - ".join(drift))
     beats = build_beats(episode_id, script)
     out = ep_dir / "beats.json"
     out.write_text(json.dumps(beats, indent=2, ensure_ascii=False), encoding="utf-8")

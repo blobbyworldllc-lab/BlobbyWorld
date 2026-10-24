@@ -175,6 +175,9 @@ def build_job(beat: dict, images: list[str], resume_from: str | None, takes: int
             "resume_from_snapshot_id": resume_from,
         } for k in range(1, takes + 1)],
     }
+    import muse_capabilities
+    if muse_capabilities.due():  # ask Muse what it renders well/badly (feeds planning)
+        job["capability_request"] = muse_capabilities.CAPABILITY_REQUEST
     if muse.get("describe_characters", False):
         names = canon.by_height(beat["characters"])
         job["character_bible"] = "\n".join([canon.lock_text(n) for n in names] +
@@ -365,6 +368,9 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
                                  interval=float(muse.get("poll_seconds", 60)), sleep=sleep,
                                  expected=[f"{beat['beat_id']}_take{k}" for k in range(1, takes + 1)])
         entries = clip_entries(result)
+        import muse_capabilities
+        if muse_capabilities.ingest(result):
+            print("  Muse reported what it renders well/badly; saved to muse_capabilities.json")
         jobs[beat["beat_id"]]["consumed"] = True
         jobs[beat["beat_id"]]["status"] = result.get("status")
         _write_json(_jobs_path(episode), jobs)
@@ -392,6 +398,8 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
                 # QA check on it; its reasons go into the retake's correction.
                 print(f"  {name}: needs_fix (Muse) {'; '.join(entry['muse_issues'])}")
                 round_issues += entry["muse_issues"]
+                import muse_capabilities
+                muse_capabilities.record_issues(entry["muse_issues"])  # planning learns from it
                 continue
             outcome = qa(beat["beat_id"], dest, previous_clip)
             print(f"  {name}: {outcome}")
@@ -479,6 +487,11 @@ def run_episode(episode: str, qa=_qa, sleep=time.sleep) -> None:
     bridge = bridge_dir()
     state = EpisodeState(episode, EPISODES)
     beats = episode_beats(episode)
+    import prompt_qa
+    try:
+        prompt_qa.require_passed(EPISODES / episode, beats)  # only prompts rated safe to render
+    except prompt_qa.PromptQAFailed as e:
+        raise BridgeStopped(str(e))
     missing = [b["requires_reference"] for b in beats[:1]
                if b.get("requires_reference") and not (ROOT / b["requires_reference"]).exists()]
     if missing:

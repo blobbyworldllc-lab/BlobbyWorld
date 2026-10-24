@@ -1,0 +1,221 @@
+"""Plan first, then screenplay, then prompts Muse can render (outline.py,
+prompt_qa.py, muse_capabilities.py)."""
+
+import copy
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
+import muse_capabilities as mc  # noqa: E402
+import outline  # noqa: E402
+import prompt_qa  # noqa: E402
+
+FIXTURE = Path(__file__).parent / "fixtures" / "sample_master_script.json"
+
+
+class TmpCaps(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="plan_"))
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        p = mock.patch.object(mc, "FILE", self.tmp / "caps.json")
+        p.start()
+        self.addCleanup(p.stop)
+
+
+def good_outline():
+    s = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    return {"title": s["title"], "logline": s["logline"], "story": s["story"],
+            "song_hook": "Pop pop bubbles", "cold_open_beat": 5,
+            "beats": [{"n": sc["id"], "purpose": sc["purpose"], "what_happens": sc["action"],
+                       "who": sc["characters"], "where": sc["location"], "because": "after the last beat"}
+                      for sc in s["scenes"]] + [
+                {"n": 10, "purpose": "celebration", "what_happens": "Everyone takes a bow.",
+                 "who": ["Viv", "Mom"], "where": "living room", "because": "the bubbles are gone"}]}
+
+
+class TestMuseCapabilities(TmpCaps):
+    def test_report_is_merged_and_counted(self):
+        self.assertTrue(mc.due())
+        mc.ingest({"capabilities": {"easy": ["big jumps and waves"],
+                                    "hard": [{"what": "pouring liquids", "avoid_phrases": ["pours"],
+                                              "instead": "hold the full cup up"}]}})
+        mc.ingest({"capabilities": {"hard": [{"what": "Pouring liquids!", "avoid_phrases": ["splash"]}]}})
+        data = mc.load()
+        self.assertEqual(data["easy"], ["big jumps and waves"])
+        self.assertEqual(len(data["hard"]), 1)
+        self.assertEqual(data["hard"][0]["seen"], 2)
+        self.assertEqual(data["hard"][0]["avoid_phrases"], ["pours", "splash"])
+        self.assertFalse(mc.due())
+        self.assertTrue(mc.due(now=datetime.now(timezone.utc) + timedelta(days=mc.REFRESH_DAYS + 1)))
+
+    def test_muse_rejections_are_recorded(self):
+        mc.record_issues(["Flamewelp: wings missing", "Flamewelp: wings missing"])
+        self.assertEqual(mc.load()["hard"][0]["seen"], 2)
+        self.assertIn("wings missing", mc.text_block())
+
+    def test_matches_whole_words(self):
+        mc.ingest({"capabilities": {"hard": [{"what": "liquids", "avoid_phrases": ["pours"]}]}})
+        self.assertTrue(mc.matches("Mom pours the juice"))
+        self.assertFalse(mc.matches("It downpours outside"))
+
+    def test_writer_and_job_carry_it(self):
+        import creative_director
+        import muse_bridge
+        mc.ingest({"capabilities": {"easy": ["big jumps"], "hard": [{"what": "text on signs",
+                                                                     "avoid_phrases": ["sign"]}]}})
+        self.assertIn("text on signs", creative_director.build_system_prompt())
+        beat = {"beat_id": "ep990_beat_01", "episode_id": "ep990", "characters": ["Viv"],
+                "prompt": "p", "kling_prompt": "p"}
+        self.assertNotIn("capability_request", muse_bridge.build_job(beat, [], None, 1))
+        with mock.patch.object(mc, "due", return_value=True):
+            self.assertIn("capability_request", muse_bridge.build_job(beat, [], None, 1))
+
+
+class TestOutlineLint(TmpCaps):
+    def test_good_outline_passes(self):
+        self.assertEqual(outline.outline_lint(good_outline())["errors"], [])
+
+    def test_rules(self):
+        cases = {
+            "beats; plan": lambda o: o.update(beats=o["beats"][:5]),
+            "opens slowly": lambda o: o["beats"][0].update(what_happens="Viv wakes up in bed."),
+            "not a bible character": lambda o: o["beats"][2]["who"].append("Grumplesnort"),
+            "villain": lambda o: o["beats"][3].update(what_happens="A villain steals the machine."),
+            "no 'because'": lambda o: o["beats"][4].update(because=""),
+            "give away the ending": lambda o: o.update(cold_open_beat=10),
+            "goes backwards": lambda o: o["beats"][2].update(purpose="celebration"),
+        }
+        for why, change in cases.items():
+            with self.subTest(why):
+                o = good_outline()
+                change(o)
+                self.assertTrue(any(why in e for e in outline.outline_lint(o)["errors"]),
+                                outline.outline_lint(o)["errors"])
+
+    def test_muse_hard_phrase_blocks_the_plan(self):
+        mc.ingest({"capabilities": {"hard": [{"what": "machines spraying foam", "avoid_phrases": ["bubble machine"],
+                                              "instead": "Astrid blows the bubbles"}]}})
+        errors = outline.outline_lint(good_outline())["errors"]
+        self.assertTrue(any("Muse renders this badly" in e and "Astrid blows" in e for e in errors), errors)
+
+    def test_screenplay_must_follow_outline(self):
+        script = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        o = good_outline()
+        o["beats"] = o["beats"][:len(script["scenes"])]
+        self.assertEqual(outline.follows(script, o), [])
+        moved = copy.deepcopy(script)
+        moved["scenes"][1]["purpose"] = "problem"
+        self.assertTrue(outline.follows(moved, o))
+        self.assertTrue(outline.follows({"scenes": script["scenes"][:4]}, o))
+
+
+class TestPromptQA(TmpCaps):
+    def beat(self, action, end="Viv smiles, holding still.", chars=("Viv",)):
+        return {"beat_id": "ep990_beat_01", "characters": list(chars), "action": action,
+                "end_state": end, "prompt": f"ACTION: {action}\nEND ON: {end}"}
+
+    def test_clean_beat(self):
+        self.assertEqual(prompt_qa.code_check(self.beat("Viv jumps on the rug and laughs."))[0], [])
+
+    def test_render_risks_are_errors(self):
+        for action, risk in [("Zoom-Bot lights up the letters C-A-K-E.", "text_on_screen"),
+                             ("Ten balloons float up.", "counting"),
+                             ("The crowd cheers for Viv.", "crowd"),
+                             ("Flamewelp turns into a giant bubble.", "morph"),
+                             ("The camera does a 360 around Viv.", "camera")]:
+            with self.subTest(risk):
+                errors, _ = prompt_qa.code_check(self.beat(action))
+                self.assertTrue(any(e.startswith(risk) for e in errors), errors)
+
+    def test_soft_risks_are_warnings(self):
+        _, w = prompt_qa.code_check(self.beat("He hands Mom the cup.", end="Mom is running away.",
+                                              chars=("Viv", "Mom")))
+        self.assertTrue(any(x.startswith("pronoun") for x in w), w)
+        self.assertTrue(any(x.startswith("end pose still moving") for x in w), w)
+
+    def test_muse_reported_phrase_is_an_error(self):
+        mc.ingest({"capabilities": {"hard": [{"what": "liquids", "avoid_phrases": ["pours"]}]}})
+        errors, _ = prompt_qa.code_check(self.beat("Mom pours the juice."))
+        self.assertTrue(any(e.startswith("muse_hard") for e in errors), errors)
+
+    def _episode(self):
+        import story_review
+        import timeline_parser
+        ep = self.tmp / "episodes" / "ep990"
+        ep.mkdir(parents=True)
+        script = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        (ep / "master_script.json").write_text(json.dumps(script))
+        beats = timeline_parser.build_beats("ep990", script)
+        (ep / "beats.json").write_text(json.dumps(beats))
+        story_review.save_review(ep, script, {"verdict": "pass", "scores": {}}, [])
+        return ep, beats
+
+    def _critic(self, low_first=None, rewrite=""):
+        """A stand-in shot supervisor: rewrites beats with code errors (as the real
+        prompt tells it to) and, on the first call, marks `low_first` weak."""
+        calls = []
+
+        def ask(prompt, schema, **kw):
+            calls.append(prompt)
+            out = []
+            for section in prompt.split("=== ")[1:]:
+                bid = section.split(" ", 1)[0]
+                has_errors = "code errors (must be rewritten): none" not in section
+                low = (low_first == bid and len(calls) == 1) or has_errors
+                fix = rewrite if low_first == bid else "Viv and Zoom-Bot watch three big bubbles float by."
+                out.append({"beat_id": bid, **{k: (5 if low else 9) for k in prompt_qa.CRITERIA},
+                            "problems": ["needs a simpler shot"] if low else [],
+                            "rewrite_action": fix if low else "",
+                            "rewrite_end_state": "Viv and Zoom-Bot smile, holding still." if has_errors else ""})
+            return {"beats": out}
+        return ask, calls, []
+
+    def test_passes_and_locks_the_prompts(self):
+        ep, beats = self._episode()
+        ask, calls, _ = self._critic()
+        result = prompt_qa.run("ep990", episodes_dir=self.tmp / "episodes", ask=ask)
+        self.assertEqual(result["verdict"], "pass")
+        prompt_qa.require_passed(ep, json.loads((ep / "beats.json").read_text()))
+        changed = json.loads((ep / "beats.json").read_text())
+        changed[0]["prompt"] += " and also a rocket"
+        with self.assertRaises(prompt_qa.PromptQAFailed):
+            prompt_qa.require_passed(ep, changed)
+
+    def test_weak_prompt_is_rewritten_then_passes(self):
+        ep, beats = self._episode()
+        ask, calls, _ = self._critic(low_first="ep990_beat_04",
+                                     rewrite="Zoom-Bot zooms in circles slurping bubbles.")
+        result = prompt_qa.run("ep990", episodes_dir=self.tmp / "episodes", ask=ask)
+        self.assertEqual(result["verdict"], "pass")
+        self.assertEqual(len(calls), 2)
+        self.assertIn("counting ('dozens of')", calls[0], "code errors go to the critic")
+        new = {b["beat_id"]: b for b in json.loads((ep / "beats.json").read_text())}
+        self.assertIn("Zoom-Bot zooms in circles slurping bubbles", new["ep990_beat_04"]["prompt"])
+        script = json.loads((ep / "master_script.json").read_text())
+        self.assertNotIn("Zoom-Bot zooms in circles slurping bubbles.", script["scenes"][3]["action"],
+                         "the approved script itself is never changed")
+
+    def test_unsafe_prompt_blocks_muse(self):
+        ep, beats = self._episode()
+
+        def ask(prompt, schema, **kw):
+            return {"beats": [{"beat_id": b["beat_id"], **{k: 4 for k in prompt_qa.CRITERIA},
+                               "problems": ["unrenderable"], "rewrite_action": "", "rewrite_end_state": ""}
+                              for b in beats]}
+        with self.assertRaises(prompt_qa.PromptQAFailed):
+            prompt_qa.run("ep990", episodes_dir=self.tmp / "episodes", ask=ask)
+        self.assertEqual(json.loads((ep / "prompt_qa.json").read_text())["verdict"], "fail")
+        with self.assertRaises(prompt_qa.PromptQAFailed):
+            prompt_qa.require_passed(ep, beats)
+
+
+if __name__ == "__main__":
+    unittest.main()

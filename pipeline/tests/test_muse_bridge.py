@@ -90,6 +90,7 @@ class BridgeTestBase(unittest.TestCase):
                   mock.patch.object(mb, "CONFIG", self.config),
                   mock.patch.object(mb.canon, "reference_images", return_value=[ref]),
                   mock.patch.object(mb, "CORRECTIONS_LOG", self.tmp / "corrections.jsonl"),
+                  mock.patch("muse_capabilities.FILE", self.tmp / "muse_capabilities.json"),
                   mock.patch.dict(os.environ, {"VIDEO_BRIDGE_DIR": str(self.bridge)})):
             p.start()
             self.addCleanup(p.stop)
@@ -117,6 +118,12 @@ class BridgeTestBase(unittest.TestCase):
                 "chain_from": None if i == 1 else f"ep950_beat_{i - 1:02d}",
                 "requires_reference": "character_sheet.png",
                 "status": "approved", "attempts": 0}))
+        if reviewed:  # prompt QA passed these exact prompts
+            import prompt_qa
+            beats = [json.loads((self.approved / f"ep950_beat_{i:02d}.json").read_text())
+                     for i in range(1, n + 1)]
+            (self.episodes / "ep950" / "prompt_qa.json").write_text(json.dumps(
+                {"verdict": "pass", "prompts_sha": prompt_qa.prompts_sha(beats)}))
 
     def fake_qa(self, beat_id, clip, previous):
         """Stands in for qa_vision.process: pops the next scripted outcome."""

@@ -29,8 +29,10 @@ class TestEpisodeState(unittest.TestCase):
         self.assertTrue(all(s.status(n) == "pending" for n in STAGES))
 
     def test_success_marks_done_and_persists(self):
-        with self._state().stage("script", note="idea"):
-            pass
+        self.assertEqual(STAGES[:2], ["outline", "script"], "the story is planned before the screenplay")
+        for name in ("outline", "script"):
+            with self._state().stage(name, note="idea"):
+                pass
         s = self._state()  # reload from disk
         self.assertTrue(s.is_done("script"))
         self.assertEqual(s.data["stages"]["script"]["note"], "idea")

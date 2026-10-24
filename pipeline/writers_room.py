@@ -51,7 +51,7 @@ PUNCH_UP_NOTES = """Make this episode impossible to stop watching for a 3-7 year
 - keep the two best moments."""
 
 WRITE_PROMPT = """You are the head writer of Blobby World, a hit YouTube show for kids aged 3-7.
-Rewrite the episode script below. Return ONLY the full revised script as one JSON object
+Rewrite the episode script (or story outline) below. Return ONLY the full revised version as one JSON object
 with exactly the same keys and structure as the current script (no markdown fences, no
 comments, no text before or after the JSON).
 
@@ -145,14 +145,16 @@ def _parse_script(reply: str, like: dict) -> dict:
     missing = [k for k in like if k not in script]
     if missing:
         raise ValueError(f"reply is missing {', '.join(missing)}")
-    scene_keys = set(like["scenes"][0]) if like.get("scenes") else set()
-    for sc in script.get("scenes") or []:
-        gaps = scene_keys - set(sc)
+    key = "scenes" if "scenes" in like else "beats"  # a screenplay or a story outline
+    item_keys = set(like[key][0]) if like.get(key) else set()
+    for sc in script.get(key) or []:
+        gaps = item_keys - set(sc)
         if gaps:
-            raise ValueError(f"scene {sc.get('id')} is missing {', '.join(sorted(gaps))}")
-    if not script.get("scenes"):
-        raise ValueError("reply has no scenes")
-    script["episode_id"] = like.get("episode_id", script.get("episode_id"))
+            raise ValueError(f"{key[:-1]} {sc.get('id', sc.get('n'))} is missing {', '.join(sorted(gaps))}")
+    if not script.get(key):
+        raise ValueError(f"reply has no {key}")
+    if "episode_id" in like:
+        script["episode_id"] = like["episode_id"]
     return script
 
 

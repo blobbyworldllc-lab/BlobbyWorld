@@ -31,9 +31,10 @@ if str(BASE) not in sys.path:
 from paths import EPISODES  # noqa: E402
 
 STAGES = [
-    "script",        # creative_director.py -> master_script.json
+    "outline",       # outline.py -> outline.json, rated before any screenplay
+    "script",        # creative_director.py -> master_script.json (from the outline)
     "script_review",  # retention / story-quality review pass
-    "parse_gate",    # timeline_parser.py + token_qa_gate.py -> queue/approved
+    "parse_gate",    # timeline_parser.py + prompt_qa.py + token_qa_gate.py -> queue/approved
     "generate",      # Muse clips land in pipeline/downloads/
     "clip_qa",       # clip_gate.technical_qa + qa_vision.py per beat
     "assemble",      # QA-passed clips -> master video
