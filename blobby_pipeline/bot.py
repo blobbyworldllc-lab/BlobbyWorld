@@ -13,6 +13,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler, ContextTypes
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parent
 env_path = SCRIPT_DIR / ".env"
 if env_path.exists():
     load_dotenv(dotenv_path=env_path, override=True)
@@ -95,14 +96,23 @@ async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
 
+    # Strict chat ID authorization: only TELEGRAM_CHAT_ID accepted
+    if str(update.effective_chat.id) != str(CHAT_ID):
+        await query.edit_message_text("⛔ Unauthorized chat ID. Access denied.")
+        return
+
     if query.data.startswith("publish_"):
-        job_id = query.data.split("_")[1]
-        await query.edit_message_text(f"🚀 Approval received! Uploading job `{job_id}` to YouTube...")
-        script_path = str(SCRIPT_DIR / "upload_youtube.py")
-        subprocess.Popen([sys.executable, script_path, job_id])
+        _, item_id = query.data.split("_", 1)
+        await query.edit_message_text(f"🚀 Approval received! Publishing `{item_id}` to YouTube...")
+        if item_id.startswith("ep"):
+            script_path = str(REPO_ROOT / "pipeline" / "publish_episode.py")
+            subprocess.Popen([sys.executable, script_path, "--episode", item_id, "--approved"])
+        else:
+            script_path = str(SCRIPT_DIR / "upload_youtube.py")
+            subprocess.Popen([sys.executable, script_path, item_id])
     elif query.data.startswith("discard_"):
-        job_id = query.data.split("_")[1]
-        await query.edit_message_text(f"🗑️ Draft `{job_id}` discarded.")
+        _, item_id = query.data.split("_", 1)
+        await query.edit_message_text(f"🗑️ Draft `{item_id}` discarded.")
 
 async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(

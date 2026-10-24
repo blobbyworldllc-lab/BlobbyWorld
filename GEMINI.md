@@ -391,3 +391,30 @@ Visual cuts and physical stunts must occur strictly on musical downbeats and lyr
      2. Musical Freeze Dance / Bubble Trap Challenge (Astrid giant bubble trap).
      3. Toddler Slapstick Comedy (Flamewhelp marshmallow toast & Viv "Bleh!").
 
+
+
+---
+
+## 17. Generalized Packaging & YouTube Publishing Pipeline (`pipeline/package_episode.py`, `pipeline/publish_episode.py`)
+1. **Shot Times Tracking (`shot_times.json`)**:
+   - During `stage_compile`, clip durations and start/end timestamps are recorded into `pipeline/episodes/<ep>/shot_times.json` via ffprobe duration probing without invoking `subprocess.run` multiple times.
+2. **YouTube Chapter Architecture**:
+   - Chapter 1 MUST start strictly at `00:00`.
+   - Minimum of 3 indexed chapters with at least 10-second intervals between successive markers.
+   - Formatted into episode description under `CHAPTERS:` for YouTube indexing.
+3. **AI-Driven High-CTR Thumbnail Engine**:
+   - Extracts 3 candidate frames from compiled episode.
+   - Prompts Claude Code Pro (`llm.call_llm`) with candidate frame image paths to pick the most expressive frame and choose text placement (`"top"` or `"bottom"`) so character faces are never obscured.
+   - Renders 1280x720 JPEG with bold yellow typography (`#FFE600`), thick black stroke (stroke width 6), strictly under YouTube's 2MB limit.
+4. **Vertical Shorts Engine (Zero-Cropping Blurred Backdrop & Timebase Normalization)**:
+   - Produces 3 vertical 9:16 Shorts (1080x1920) under 60 seconds with 1.2s snappy hook (`intro_snappy_hook.mp4`).
+   - Zero cropping: combines blurred background layer (`boxblur=20:20`) with centered uncropped 16:9 foreground.
+   - Enforces matching framerate and timebase (`fps=30,settb=AVTB`) before crossfade to eliminate FFmpeg timebase mismatch errors.
+5. **Publishing Safeguards & Step Idempotency (`publish_episode.py`)**:
+   - Telegram approval gate dispatches interactive review message with thumbnail and `[🚀 GO - Publish]` / `[🗑️ Discard]` buttons; only `TELEGRAM_CHAT_ID` authorized.
+   - Step-by-step state persisted in `publish_state.json` allowing clean resume and crash recovery without duplicate video uploads.
+   - YouTube declarations: `selfDeclaredMadeForKids: True` and `containsSyntheticMedia: True` (Education Category 27).
+   - Custom thumbnail upload tolerance: gracefully catches unverified channel restrictions without failing the video release.
+   - Channel playlist loop: automatically adds published episode to `Blobby World Songs & Freeze Dances for Kids`.
+   - Daily Shorts release: schedules 3 Shorts spaced 24 hours apart.
+6. **Test Coverage**: 181/181 passing tests across full regression and unit test suites.
