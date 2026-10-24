@@ -203,6 +203,31 @@ def check_screenshots(r: Report):
           f"screenshots are in branding/characters/<name>/)")
 
 
+def check_upscaler(r: Report, fix: bool):
+    import upscale
+    name = "AI upscaler (sharper 4K)"
+    engine = upscale.find_engine()
+    if not engine and fix and WINDOWS:
+        import io
+        import zipfile
+        try:
+            import requests
+            data = requests.get(upscale.WINDOWS_ZIP, timeout=300).content
+            upscale.TOOLS_DIR.mkdir(parents=True, exist_ok=True)
+            zipfile.ZipFile(io.BytesIO(data)).extractall(upscale.TOOLS_DIR)
+            engine = upscale.find_engine()
+        except Exception as e:
+            return r.add(name, "info", f"could not download Real-ESRGAN ({e}); episodes use a "
+                         "sharpened resize until it is in tools/realesrgan/")
+    if not engine:
+        return r.add(name, "info", "Real-ESRGAN not installed; episodes use a sharpened resize")
+    problem = upscale.self_test(engine)
+    if problem:
+        return r.add(name, "info", f"installed but cannot use the GPU ({problem}); "
+                     "update the graphics driver for sharper 4K")
+    r.add(name, "ok", str(engine))
+
+
 def schedule_analytics(r: Report, fix: bool):
     task = "BlobbyWorldAnalytics"
     if not WINDOWS:
@@ -235,6 +260,7 @@ def main():
     check_youtube(r, fix, interactive)
     bridge = check_bridge(r, fix)
     check_screenshots(r)
+    check_upscaler(r, fix)
     schedule_analytics(r, fix)
 
     todo = r.needs_you()
