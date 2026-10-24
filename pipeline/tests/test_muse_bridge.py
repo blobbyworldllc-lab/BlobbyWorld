@@ -392,6 +392,7 @@ class TestCorrectionsFromIssues(unittest.TestCase):
             "frame 2: Flamewelp: fire is dark and scary instead of playful",
             "frame 3: duplicate/cloned character in frame",
             "continuity: living room changed to a garden with no transition",
+            "action not shown: Viv dances instead of flicking the switch",
             "technical: clip looks frozen",
             "Viv: face never clearly visible to confirm",
             "frame 1: low confidence overall for this frame",
@@ -399,7 +400,8 @@ class TestCorrectionsFromIssues(unittest.TestCase):
         self.assertEqual(chars, ["Mom: Shirt is purple instead of green (#4D875F)",
                                  "Flamewelp: fire is dark and scary instead of playful"])
         self.assertEqual(scene, ["Exactly one of each character, no clones",
-                                 "living room changed to a garden with no transition"])
+                                 "living room changed to a garden with no transition",
+                                 "action not shown: Viv dances instead of flicking the switch"])
 
 
 class TestFinalStatus(unittest.TestCase):

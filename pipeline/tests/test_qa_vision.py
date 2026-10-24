@@ -79,9 +79,11 @@ def _frame_verdict(index, present=True, identity=True, confidence="high",
     }
 
 
-def _payload(frame_verdicts, dream_world_ok=True, prompt_rewrite=None):
+def _payload(frame_verdicts, dream_world_ok=True, prompt_rewrite=None,
+             action_shown="yes", end_state_shown="yes", story_issues=None):
     return {"frame_verdicts": frame_verdicts, "dream_world_ok": dream_world_ok,
-            "prompt_rewrite": prompt_rewrite}
+            "action_shown": action_shown, "end_state_shown": end_state_shown,
+            "story_issues": story_issues or [], "prompt_rewrite": prompt_rewrite}
 
 
 class QAVisionTestBase(unittest.TestCase):
@@ -658,6 +660,63 @@ class TestClaudeCodeBackendPath(QAVisionTestBase):
              mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
             self.assertEqual(self.qa_vision.process(self.beat_id, self.video), "qa_passed")
         self.assertNotIn("qa_unavailable", self._read_beat())
+
+
+class TestActionFidelity(QAVisionTestBase):
+    """A clip with perfect characters doing the wrong thing must not pass."""
+
+    def setUp(self):
+        super().setUp()
+        b = self._read_beat()
+        b.update(action="Viv flicks the switch off", end_state="Viv gives a thumbs up")
+        self._beat_file().write_text(json.dumps(b))
+
+    def _process(self, payload):
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        with mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            return self.qa_vision.process(self.beat_id, self.video)
+
+    def test_wrong_action_fails_and_says_what_happened(self):
+        out = self._process(_payload([_frame_verdict(i) for i in range(4)], action_shown="no",
+                                     story_issues=["Viv dances instead of flicking the switch"]))
+        self.assertEqual(out, "retry")
+        self.assertIn("action not shown: Viv dances instead of flicking the switch",
+                      self._read_beat()["qa_issues"])
+
+    def test_both_wrong_explains_once(self):
+        self._process(_payload([_frame_verdict(i) for i in range(4)], action_shown="no",
+                               end_state_shown="no", story_issues=["static pose, no waving"]))
+        issues = self._read_beat()["qa_issues"]
+        self.assertIn("action not shown: static pose, no waving", issues)
+        self.assertIn("ending not as scripted", issues)
+
+    def test_partly_shown_fails(self):
+        out = self._process(_payload([_frame_verdict(i) for i in range(4)],
+                                     end_state_shown="partly", story_issues=["ends mid-jump"]))
+        self.assertEqual(out, "retry")
+
+    def test_unclear_needs_review_not_pass(self):
+        out = self._process(_payload([_frame_verdict(i) for i in range(4)], action_shown="unclear"))
+        self.assertEqual(out, "needs_manual_review")
+
+    def test_scripted_shot_shown_passes_and_prompt_carries_it(self):
+        captured = {}
+
+        def create(**kw):
+            captured["text"] = kw["messages"][0]["content"][-1]["text"]
+            return _fake_response(_payload([_frame_verdict(i) for i in range(4)]))
+        _install_fake_anthropic(create)
+        with mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video), "qa_passed")
+        self.assertIn("- action: Viv flicks the switch off", captured["text"])
+        self.assertIn("- must end on: Viv gives a thumbs up", captured["text"])
+
+    def test_legacy_beat_without_action_is_not_story_checked(self):
+        b = self._read_beat()
+        b.pop("action")
+        self._beat_file().write_text(json.dumps(b))
+        out = self._process(_payload([_frame_verdict(i) for i in range(4)], action_shown="no"))
+        self.assertEqual(out, "qa_passed")
 
 
 if __name__ == "__main__":

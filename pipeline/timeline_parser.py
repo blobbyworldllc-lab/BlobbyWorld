@@ -145,6 +145,7 @@ def build_beats(episode_id: str, script: dict) -> list[dict]:
             "purpose": scene["purpose"],
             "location": scene["location"],
             "characters": [canon.canonical_name(n) for n in scene["characters"]],
+            "action": scene["action"],
             "end_state": scene["end_state"],
             "enters": [canon.canonical_name(n) for n in scene.get("enters") or []],
             "exits": [canon.canonical_name(n) for n in scene.get("exits") or []],
