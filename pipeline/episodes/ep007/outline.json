@@ -1,160 +1,164 @@
 {
   "title": "Brush Your Teeth, Flamewelp!",
-  "logline": "At bedtime baby dragon Flamewelp won't brush, so each stinky green yawn grows bigger and fills the room with fog as the moon creeps toward SLEEP. Viv's silly brushing song makes Flamewelp join in, the fog pops away, and the next yawn is golden sparkles.",
+  "logline": "At bedtime Flamewelp won't brush, so his stinky green yawns send the sleepy Blobbies flying while the moon creeps toward the sleepy star, until Viv turns brushing into a dance and Flamewelp's clean yawn becomes golden sparkles that float everyone to sleep.",
   "story": {
-    "goal": "Get Flamewelp brushing his teeth so the Blobbies can fall asleep before the moon on the wall clock reaches the SLEEP sign.",
-    "obstacle": "Flamewelp clamps his mouth shut and refuses to brush, so every yawn puffs a bigger stinky green cloud. If the moon reaches SLEEP with the fog still thick, the room fills up and nobody can sleep. Viv's sneaky brush fails, and Zoom-Bot's slurp and burp make the fog even bigger.",
-    "resolution": "Viv brushes in a silly dance (up, down, round and round) and giggling Flamewelp copies him. Each stroke pops a bit of fog and Zoom-Bot counts 1-2-3 as the last puff pops. The next yawn is golden sparkles that float everyone to bed just as the moon reaches SLEEP.",
-    "lesson": "Brush your teeth before bed so your breath is fresh and your sleep is sweet. Making it a silly game makes it easy."
+    "goal": "Get Flamewelp to brush his teeth so everyone can fall asleep before the moon reaches the sleepy star.",
+    "obstacle": "Flamewelp thinks brushing is boring, and the green gunk on his teeth makes every yawn stink, sending the Blobbies flying.",
+    "resolution": "Viv makes brushing a silly dance; Flamewelp joins in, finds the gunk on his back teeth, brushes it shiny, and his yawn turns into golden sleepy sparkles.",
+    "lesson": "Brush your teeth every night, even the back ones; it can be fun."
   },
-  "song_hook": "Brush up, brush down, round and round! Wiggle, wiggle, sleepy sound! Kids copy the move: pretend brush up, pretend brush down, circle the brush round and round at their mouth, then wiggle their head sleepily.",
+  "song_hook": "Brush up, brush down, round and round, count to ten and smile! Kids copy: pretend brush up, down and round, then count to ten on their fingers.",
   "cold_open_beat": 5,
   "running_gags": [
-    "Flamewelp's yawn puffs a cloud: stinky green and bigger each time, each brush stroke pops a bit of fog, and the last yawn is golden sparkles",
-    "The Blobbies pop and spin like jelly whenever a green puff hits, then float to bed on the golden sparkles",
-    "The moon on the wall clock creeps toward the SLEEP sign, vanishes in the fog, then touches SLEEP at the moment of the golden yawn"
+    "Flamewelp's stinky green yawn from gunky teeth, which hits the Blobbies a new way each time (boing up, stuck to the ceiling, floating away) and turns golden once his teeth are clean",
+    "the moon in the window creeping toward the sleepy star, shown in most beats until it clicks into place",
+    "green gunk on Flamewelp's teeth (front first, back later) that gets brushed shiny with a ding and sparkle"
   ],
   "beats": [
     {
       "n": 1,
       "purpose": "hook",
-      "what_happens": "Flamewelp's green yawn puffs pop the Blobbies up like jelly while Viv holds his nose.",
+      "what_happens": "Flamewelp's huge yawn shows green-gunk teeth and puffs a stinky green cloud with wavy lines that boings the Blobbies up.",
       "who": [
         "Flamewelp",
-        "Blobbies",
-        "Viv"
+        "Blobbies"
       ],
-      "where": "Viv's bedroom at night, green puffs rolling across the floor",
-      "because": "Opens mid-action: the stinky yawn is already happening and the room is already filling with green puffs."
+      "where": "cozy bedroom at night, moon in the window just below the sleepy star",
+      "because": "it is bedtime and Flamewelp has not brushed his teeth"
     },
     {
       "n": 2,
       "purpose": "setup",
-      "what_happens": "A green puff curls out the door and Mom steps in with her nose wrinkled, holding a toothbrush.",
+      "what_happens": "Viv pinches his nose and holds out a toothbrush to Flamewelp while the moon hovers near the sleepy star.",
       "who": [
-        "Mom",
-        "Flamewelp",
-        "Viv"
+        "Viv",
+        "Flamewelp"
       ],
-      "where": "Viv's bedroom, the moon clock on the wall with the moon a few steps from the SLEEP sign",
-      "because": "The puff reached the hall, so Mom follows it in and brings the brush as the cure. The moon clock shows the deadline."
+      "where": "cozy bedroom at night",
+      "because": "the stinky yawn showed Viv that Flamewelp needs to brush before the moon reaches the star"
     },
     {
       "n": 3,
       "purpose": "problem",
-      "what_happens": "Flamewelp clamps his mouth shut and turns away. Mom shrugs and whispers 'Viv, you try' as she tiptoes out.",
+      "what_happens": "Flamewelp clamps his mouth shut with puffed cheeks and flops under the blanket with tail and toes out as the moon creeps.",
       "who": [
-        "Mom",
         "Flamewelp",
         "Viv"
       ],
-      "where": "Viv's bedroom, the moon a little closer to SLEEP",
-      "because": "Mom offers the brush, so Flamewelp refuses with cheeks puffed. Mom leaves Viv to coax him and goes to warm milk for after brushing."
+      "where": "cozy bedroom at night",
+      "because": "Flamewelp thinks brushing is boring"
     },
     {
       "n": 4,
       "purpose": "attempt",
-      "what_happens": "Viv tiptoes up to fake-sleeping Flamewelp and darts the brush at his yawn. A green puff sticks it in the ceiling.",
+      "what_happens": "Viv tickles the toes sticking out of the blanket and a small green giggle puff makes him drop the toothbrush.",
       "who": [
         "Viv",
         "Flamewelp"
       ],
-      "where": "Viv's bedroom",
-      "because": "Mom is gone and Flamewelp won't open up, so Viv sneaks the brush toward a sleepy yawn. The yawn is the biggest puff yet."
+      "where": "cozy bedroom at night",
+      "because": "Flamewelp is hiding, so Viv tries to coax him out by tickling his toes"
     },
     {
       "n": 5,
       "purpose": "setback",
-      "what_happens": "Zoom-Bot slurps the puff and swells like a balloon. Its green burp fills the room and spins the Blobbies like popcorn.",
+      "what_happens": "The giggle cloud swells to fill the room and sticks the pinched-nose Blobbies to the ceiling as the moon creeps closer.",
       "who": [
-        "Zoom-Bot",
-        "Blobbies",
-        "Viv"
+        "Flamewelp",
+        "Blobbies"
       ],
-      "where": "Viv's bedroom, thick fog hiding the moon clock",
-      "because": "The big puff drifts to Zoom-Bot's corner and its sensor blinks, so it rolls out to clean it. It slurps too much and burps it back bigger, turning its dome green."
+      "where": "cozy bedroom at night",
+      "because": "the open-mouth giggle let out a much bigger stink cloud"
     },
     {
       "n": 6,
-      "purpose": "attempt",
-      "what_happens": "Zoom-Bot's blue laser cuts a clear tunnel through the fog, and Viv runs down it to grab two brushes.",
+      "purpose": "song",
+      "what_happens": "Viv brushes his teeth up and down with big hip wiggles as Flamewelp's blanket lifts a peek.",
       "who": [
-        "Zoom-Bot",
         "Viv",
         "Flamewelp"
       ],
-      "where": "Viv's bedroom, thick green fog with one clear tunnel",
-      "because": "The fog hides everything, so Zoom-Bot's laser clears a path to the paste tube and two brushes. In the last second Flamewelp's eyes peek out of the quilt."
+      "where": "cozy bedroom at night, moon nearer the star",
+      "because": "tickling made things worse, so Viv shows how fun brushing can be"
     },
     {
       "n": 7,
       "purpose": "song",
-      "what_happens": "Viv brushes up and down with a silly bounce while giggling Flamewelp copies him with the other brush.",
+      "what_happens": "Flamewelp pops out and brushes straight up and down in sync with Viv while his tail wags to the beat.",
       "who": [
-        "Viv",
-        "Flamewelp"
+        "Flamewelp",
+        "Viv"
       ],
-      "where": "Viv's bedroom, fog popping in small puffs with each stroke",
-      "because": "Flamewelp peeked out and Viv's silly face makes him giggle, so he opens wide and joins in. The words 'brush up, brush down' match the moves."
+      "where": "cozy bedroom at night, side-by-side shot",
+      "because": "the hip dance looked too fun to miss"
     },
     {
       "n": 8,
       "purpose": "song",
-      "what_happens": "Viv and Flamewelp circle their brushes at their teeth round and round while foam bubbles pop on the Blobbies.",
+      "what_happens": "Close on their brushing mouths as Viv and Flamewelp spin and each circle pops a tiny green puff that fades into sparkle.",
+      "who": [
+        "Viv",
+        "Flamewelp"
+      ],
+      "where": "cozy bedroom at night, close-up on mouths",
+      "because": "the song says round and round, and brushing in circles cleans the stink away"
+    },
+    {
+      "n": 9,
+      "purpose": "song",
+      "what_happens": "Ten stars light up one by one and a Blobby creeps out at each count as Flamewelp brushes only his front teeth.",
       "who": [
         "Viv",
         "Flamewelp",
         "Blobbies"
       ],
-      "where": "Viv's bedroom, the fog thinning",
-      "because": "Up and down worked, so Viv leads the next move: round and round. The foam bubbles are the new reward as the Blobbies settle."
-    },
-    {
-      "n": 9,
-      "purpose": "song",
-      "what_happens": "Viv and Flamewelp wiggle their heads side to side with slow sleepy brush strokes.",
-      "who": [
-        "Viv",
-        "Flamewelp"
-      ],
-      "where": "Viv's bedroom, the moon clock peeking back through thin fog, one step from SLEEP",
-      "because": "Clean teeth make them sleepy, so the song slows to a sleepy wiggle. Each stroke pops another bit of fog."
+      "where": "cozy bedroom at night, star counter above the beds",
+      "because": "the fog is clearing, so the Blobbies dare to come out as Viv counts the strokes"
     },
     {
       "n": 10,
-      "purpose": "solution",
-      "what_happens": "Zoom-Bot counts 1-2-3 and each brush stroke pops a fog puff. The last tiny green puff pops.",
+      "purpose": "setback",
+      "what_happens": "A small green burp from Flamewelp's gunky back tooth floats the pinched-nose Blobbies away as the moon creeps closer.",
       "who": [
-        "Zoom-Bot",
-        "Viv",
-        "Flamewelp"
+        "Flamewelp",
+        "Blobbies"
       ],
-      "where": "Viv's bedroom, clear air and the moon one tick from SLEEP",
-      "because": "The brushing shrank the fog, so Zoom-Bot counts the last three strokes and the final puff pops. Kids count along in the pause."
+      "where": "cozy bedroom at night, close-up on the green back tooth",
+      "because": "Flamewelp skipped his back teeth during the count"
     },
     {
       "n": 11,
-      "purpose": "celebration",
-      "what_happens": "Flamewelp yawns golden sparkles that float the Blobbies into bed as Viv yawns and flops down.",
+      "purpose": "solution",
+      "what_happens": "Viv holds a mirror as Flamewelp brushes his back tooth until the green gunk turns shiny gold with a ding.",
       "who": [
         "Flamewelp",
-        "Blobbies",
         "Viv"
       ],
-      "where": "Viv's bedroom, the moon touching the SLEEP sign the instant the sparkle hits",
-      "because": "Flamewelp's teeth are clean, so his yawn is golden sparkles instead of stink. The opening gag returns bigger and beats the deadline."
+      "where": "cozy bedroom at night",
+      "because": "the burp showed Viv and Flamewelp the gunk on the back tooth, so they brush it"
     },
     {
       "n": 12,
       "purpose": "celebration",
-      "what_happens": "Mom tucks the quilt around Viv and Flamewelp as a tiny gold hiccup puff sparkles over her nose. She smiles.",
+      "what_happens": "Flamewelp's golden sparkle yawn floats the Blobbies like bubbles into their beds where they flop and snore a tiny bubble.",
+      "who": [
+        "Flamewelp",
+        "Blobbies"
+      ],
+      "where": "cozy bedroom at night",
+      "because": "his teeth are clean, so the same yawn that bounced them now floats them to bed"
+    },
+    {
+      "n": 13,
+      "purpose": "celebration",
+      "what_happens": "Mom kisses Flamewelp as the moon clicks into the sleepy star and Viv yawns a tiny golden sparkle.",
       "who": [
         "Mom",
         "Viv",
         "Flamewelp"
       ],
-      "where": "Viv's bedroom, moon glowing at SLEEP, the warm milk untouched on the table",
-      "because": "Everyone fell asleep while Mom was away, so she comes back with the milk to a quiet room. The last gold puff is the final gag."
+      "where": "cozy bedroom at night, moon touching the smiling sleepy star",
+      "because": "Mom sniffs a fresh-smelling yawn, and everyone is ready for sleep just in time"
     }
   ]
 }
