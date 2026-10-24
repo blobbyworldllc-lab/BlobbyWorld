@@ -221,6 +221,19 @@ class TestPromptQA(TmpCaps):
             prompt_qa.require_passed(ep, beats)
 
 
+class TestTightRewrites(unittest.TestCase):
+    def test_overstuffed_beat_keeps_its_previous_version(self):
+        old = good_outline()
+        new = copy.deepcopy(old)
+        new["beats"][1]["what_happens"] = ("Viv runs in, grabs the brush, waves it, laughs, and then "
+                                           "spins around the room twice before he trips on a pillow.")
+        new["beats"][2]["what_happens"] = "Flamewelp hides under the blanket."
+        kept = outline.keep_tight_beats(new, old)
+        self.assertEqual(kept["beats"][1], old["beats"][1], "the busy beat is reverted")
+        self.assertEqual(kept["beats"][2]["what_happens"], "Flamewelp hides under the blanket.",
+                         "a tight fix is kept")
+
+
 if __name__ == "__main__":
     unittest.main()
 

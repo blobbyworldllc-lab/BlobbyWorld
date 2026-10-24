@@ -54,6 +54,36 @@ CRITERIA = {
                  "pictures teach the same thing.",
 }
 
+# The same criteria judged on the one-page plan. An outline has no shots,
+# camera or dialogue yet, and its "because" lines are the writer's
+# cause-and-effect notes, not something on screen; repeating a running gag is
+# intended, so freshness asks whether it grows each time.
+OUTLINE_CRITERIA = {
+    "hook": "Beat 1 is a surprising, moving picture that makes a toddler stop scrolling; "
+            "not a slow intro.",
+    "clarity": "Each beat is ONE picture a 3-year-old can follow with the sound off; who wants "
+               "what is obvious.",
+    "logic": "Each beat is caused by an earlier one; every prop, character and fact is shown "
+             "on screen in an earlier beat before it matters (a cause stated only in 'because' "
+             "and never shown counts against this).",
+    "comedy": "A physical, toddler-readable gag or surprise at least every second beat.",
+    "characters": CRITERIA["characters"],
+    "stakes": "The goal and what goes wrong without it are visible early; at least one attempt "
+              "or setback before the solution, so the win feels earned.",
+    "payoff": "The ending pays off the setups and running gags; satisfying and celebratory; the "
+              "lesson is shown, not lectured.",
+    "freshness": "No two beats show the same thing; each running gag escalates or changes each "
+                 "time it returns (repeating it unchanged counts against this).",
+    "song_sync": "The song beats act out the song_hook lines in order (sing 'up' -> brush up), "
+                 "and the song helps the story, not a pause in it.",
+}
+assert set(OUTLINE_CRITERIA) == set(CRITERIA)
+
+
+def criteria(kind: str = "script") -> dict:
+    return OUTLINE_CRITERIA if kind == "outline" else CRITERIA
+
+
 REVIEW_SCHEMA = {
     "type": "object",
     "properties": {
@@ -89,7 +119,8 @@ class ReviewUnavailable(Exception):
 
 
 def _settings() -> dict:
-    return {"min_score": 7, "max_revisions": 3, **(CONFIG.get("story_review") or {})}
+    return {"min_score": 7, "max_revisions": 3, "judges": 1, "chatgpt_judge": False,
+            **(CONFIG.get("story_review") or {})}
 
 
 OUTLINE_NOTE = (
@@ -99,12 +130,29 @@ OUTLINE_NOTE = (
     "scene_notes use the beat number as scene_id.\n\n")
 
 
-def build_prompt(script: dict, kind: str = "script") -> str:
+def _previous_block(previous: dict | None) -> str:
+    """The editor's own notes on the last version, so a rewrite is judged on
+    whether it fixed them, and fixed notes aren't reversed."""
+    if not previous:
+        return ""
+    notes = list(previous.get("overall_notes") or []) + [
+        f"scene {n['scene_id']}: {n['problem']} -> {n['fix']}" for n in previous.get("scene_notes") or []]
+    if not notes:
+        return ""
+    return ("YOUR NOTES ON THE PREVIOUS VERSION (scores then: "
+            + ", ".join(f"{k} {v}" for k, v in (previous.get("scores") or {}).items()) + "):\n- "
+            + "\n- ".join(notes)
+            + "\nThis is the rewrite. Check honestly whether each note is fixed. Don't "
+            "ask to undo a fix you asked for (cut X, then add X back) unless you say why it "
+            "was wrong. New notes only for real new problems.\n\n")
+
+
+def build_prompt(script: dict, kind: str = "script", previous: dict | None = None) -> str:
     cast = "\n".join(f"- {e['name']}: {e.get('role', '')}"
                      + (f" ({e['locks']['age']})" if (e.get("locks") or {}).get("age") else "")
                      + (f"; {e['personality']}" if e.get("personality") else "")
                      for e in canon.BIBLE["characters"].values())
-    rubric = "\n".join(f"- {k}: {v}" for k, v in CRITERIA.items())
+    rubric = "\n".join(f"- {k}: {v}" for k, v in criteria(kind).items())
     return (
         "You are the head story editor for Blobby World, a YouTube channel for children "
         "aged 2-6 aiming for episodes good enough to reach a million views. Review this "
@@ -124,6 +172,7 @@ def build_prompt(script: dict, kind: str = "script") -> str:
         "are added in the edit; each shot continues from the previous shot's end_state.\n\n"
         + (f"{learnings}\nJudge the script against these real-viewer lessons too.\n\n"
            if (learnings := learnings_text()) else "")
+        + _previous_block(previous)
         + f"SCRIPT:\n{json.dumps(script, indent=2, ensure_ascii=False)}"
     )
 
@@ -163,10 +212,10 @@ def require_passed(ep_dir: Path) -> None:
                              "passed; review it again")
 
 
-def review(script: dict, ask=llm.claude_code_json, kind: str = "script") -> dict:
+def _one_review(prompt: str, ask) -> dict:
     settings = CONFIG.get("llm") or {}
     try:
-        result = ask(build_prompt(script, kind), REVIEW_SCHEMA, model=settings.get("model"),
+        result = ask(prompt, REVIEW_SCHEMA, model=settings.get("model"),
                      timeout=int(settings.get("timeout_seconds", 900)))
     except llm.LLMUnavailable as e:
         raise ReviewUnavailable(f"story review could not run: {e}")
@@ -174,8 +223,72 @@ def review(script: dict, ask=llm.claude_code_json, kind: str = "script") -> dict
     missing = [k for k in CRITERIA if not isinstance(scores.get(k), int)]
     if missing:
         raise ReviewUnavailable(f"story review returned no score for: {', '.join(missing)}")
+    return result
+
+
+def _json_object(reply: str) -> dict:
+    start, end = reply.find("{"), reply.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError("no JSON object in the reply")
+    return json.loads(reply[start:end + 1])
+
+
+def chatgpt_review(prompt: str, session: str, ask=None) -> dict | None:
+    """A second, independent editor: ChatGPT through the chatgpt-integration
+    bridge. None when the bridge isn't running (the Claude panel still judges)."""
+    import writers_room
+    ask = ask or writers_room.ask_chatgpt
+    msg = (prompt + "\n\nReply with ONLY one JSON object: {\"scores\": {"
+           + ", ".join(f'"{k}": 1-10' for k in CRITERIA)
+           + "}, \"scene_notes\": [{\"scene_id\", \"problem\", \"fix\"}], "
+             "\"overall_notes\": [...], \"strongest_moment\": \"...\"}")
+    try:
+        result = _json_object(ask(msg, session))
+    except (writers_room.BridgeUnavailable, ValueError) as e:
+        print(f"  ChatGPT editor skipped ({e})")
+        return None
+    scores = result.get("scores") or {}
+    if any(not isinstance(scores.get(k), int) for k in CRITERIA):
+        print("  ChatGPT editor skipped (its reply had no score for every criterion)")
+        return None
+    return result
+
+
+def review(script: dict, ask=llm.claude_code_json, kind: str = "script",
+           previous: dict | None = None, judges: int | None = None, second=None) -> dict:
+    """Score the script/outline. With the real model, `story_review.judges`
+    editors score it in parallel and each criterion's median counts, so one
+    noisy reading can't pass or fail a story; when `chatgpt_judge` is on and
+    the bridge is up, ChatGPT scores it too and a criterion passes only if
+    both editors pass it. (Stand-in reviewers in tests run once.)"""
+    real = ask is llm.claude_code_json
+    n = judges or (int(_settings()["judges"]) if real else 1)
+    prompt = build_prompt(script, kind, previous)
+    if n > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=n) as pool:
+            panel = list(pool.map(lambda _: _one_review(prompt, ask), range(n)))
+    else:
+        panel = [_one_review(prompt, ask)]
+    # median_low: with an even panel the lower middle counts (fail closed)
+    import statistics
+    scores = {k: statistics.median_low([r["scores"][k] for r in panel]) for k in CRITERIA}
+    total = sum(scores.values())
+    result = min(panel, key=lambda r: abs(sum(r["scores"][k] for k in CRITERIA) - total))
+    result = {**result, "scores": scores}
+    if n > 1:
+        result["panel"] = [r["scores"] for r in panel]
+    if second is None and real and _settings()["chatgpt_judge"]:
+        second = lambda p: chatgpt_review(p, f"blobby-judge-{script_sha(script)[:12]}")  # noqa: E731
+    other = second(prompt) if second else None
+    if other:
+        result["chatgpt_scores"] = other["scores"]
+        result["scores"] = {k: min(scores[k], other["scores"][k]) for k in CRITERIA}
+        result["overall_notes"] = list(result.get("overall_notes") or []) + [
+            f"(second editor) {x}" for x in other.get("overall_notes") or []]
+        result["scene_notes"] = list(result.get("scene_notes") or []) + list(other.get("scene_notes") or [])
     floor = _settings()["min_score"]
-    result["weak"] = [k for k in CRITERIA if scores[k] < floor]
+    result["weak"] = [k for k in CRITERIA if result["scores"][k] < floor]
     result["verdict"] = "fail" if result["weak"] else "pass"
     return result
 
@@ -191,6 +304,11 @@ def revision_notes(result: dict) -> str:
     return "\n".join(lines)
 
 
+def _panel(result: dict) -> dict:
+    """Each editor's own scores, kept in the history so their spread is visible."""
+    return {k: result[k] for k in ("panel", "chatgpt_scores") if k in result}
+
+
 def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_code_json,
                       max_revisions: int | None = None, kind: str = "script",
                       check=None, autofix=None) -> tuple[dict, dict, list]:
@@ -204,7 +322,7 @@ def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_co
             return lint(candidate, CONFIG.get("muse"))
     result = review(script, ask=ask, kind=kind)
     history = [{"attempt": 0, "scores": result["scores"], "verdict": result["verdict"],
-                "weak": result["weak"]}]
+                "weak": result["weak"], **_panel(result)}]
     notes = revision_notes(result) if result["verdict"] == "fail" else ""
     revisions = 0
     while result["verdict"] == "fail" and revise is not None and revisions < max_revisions:
@@ -232,9 +350,9 @@ def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_co
                      "fix them too:\n- " + "\n- ".join(flow["errors"][:8]))
             continue
         script = candidate
-        result = review(script, ask=ask, kind=kind)
+        result = review(script, ask=ask, kind=kind, previous=result)
         history.append({"attempt": revisions, "scores": result["scores"],
-                        "verdict": result["verdict"], "weak": result["weak"]})
+                        "verdict": result["verdict"], "weak": result["weak"], **_panel(result)})
         notes = revision_notes(result) if result["verdict"] == "fail" else ""
     return script, result, history
 
