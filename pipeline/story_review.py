@@ -101,6 +101,8 @@ OUTLINE_NOTE = (
 
 def build_prompt(script: dict, kind: str = "script") -> str:
     cast = "\n".join(f"- {e['name']}: {e.get('role', '')}"
+                     + (f" ({e['locks']['age']})" if (e.get("locks") or {}).get("age") else "")
+                     + (f"; {e['personality']}" if e.get("personality") else "")
                      for e in canon.BIBLE["characters"].values())
     rubric = "\n".join(f"- {k}: {v}" for k, v in CRITERIA.items())
     return (
