@@ -32,6 +32,7 @@ BASE = Path(__file__).parent
 if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
+import voices  # noqa: E402
 from clip_gate import require_qa_passed  # noqa: E402
 from paths import EPISODES, QUEUE_APPROVED, ROOT  # noqa: E402
 
@@ -45,6 +46,10 @@ DEFAULTS = {
     "fade_out_seconds": 0.6,
     "loudness_lufs": -14,
     "captions": True,
+    # Speak every scripted line in the character's fixed voice (voices.py);
+    # Muse clips then carry sound effects and ambience only.
+    "dialogue_voices": True,
+    "voice_volume": 1.0,
     "caption_style": ("FontName=Arial,FontSize=20,Bold=1,PrimaryColour=&H003CFFFF,"
                       "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,"
                       "Alignment=2,MarginV=28"),
@@ -103,19 +108,9 @@ def _ts(sec: float) -> str:
 
 
 def build_captions(scenes: list[dict], spans: list[tuple[float, float]]) -> str:
-    """SRT from each scene's dialogue, spread evenly over that shot's span."""
-    cues, n = [], 0
-    for scene, (start, end) in zip(scenes, spans):
-        lines = [d["line"].strip() for d in scene.get("dialogue") or [] if d.get("line", "").strip()]
-        if not lines:
-            continue
-        step = (end - start) / len(lines)
-        for i, line in enumerate(lines):
-            a, b = start + i * step + 0.15, start + (i + 1) * step - 0.15
-            text = "\n".join(textwrap.wrap(line, 38)[:2])
-            n += 1
-            cues.append(f"{n}\n{_ts(a)} --> {_ts(b)}\n{text}\n")
-    return "\n".join(cues)
+    """SRT from each scene's dialogue, spread evenly over that shot's span
+    (same timing as the spoken lines, see voices.dialogue_cues)."""
+    return voices.captions_srt(voices.dialogue_cues(scenes, spans))
 
 
 def find_song(ep_dir: Path) -> Path | None:
@@ -197,19 +192,52 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
     vf.append(f"scale={out_w}:{out_h}:flags=lanczos")
 
     song = find_song(ep_dir)
+    voice_report = None
+    dialogue = None
+    if s["dialogue_voices"]:
+        cues = voices.dialogue_cues(script["scenes"], spans)
+        if cues:
+            dialogue = work / "dialogue.wav"
+            try:
+                voice_report = voices.build_dialogue_track(cues, total, dialogue)
+            except voices.VoiceFailed as e:
+                raise CutReviewFailed(f"Dialogue voices could not be made: {e}")
+
     tail = f"afade=t=out:st={max(total - fade, 0):.3f}:d={fade},loudnorm=I={s['loudness_lufs']}:TP=-1.5:LRA=11"
-    args = ["-i", "joined.mp4"]
+    args, parts, mixed = ["-i", "joined.mp4"], [], []
+    if song or dialogue:
+        # Intro jingle at full volume; Muse's clip sound (effects) lower after it.
+        clip_vol = s["clip_audio_volume_under_song"]
+        parts.append(f"[0:a]volume='if(lt(t,{intro_dur:.3f}),1,{clip_vol})':eval=frame[clipa]")
+    else:
+        parts.append("[0:a]anull[clipa]")
+    mixed.append("[clipa]")
+    n = 1
+    if dialogue:
+        args += ["-i", dialogue.name]
+        parts.append(f"[{n}:a]volume={s['voice_volume']},asplit[dkey][dmix]")
+        d_in, n = n, n + 1
     if song:
         args += ["-i", str(song.resolve())]
         delay = int(intro_dur * 1000)
-        clip_vol = s["clip_audio_volume_under_song"]
-        fc = (f"[0:a]volume='if(lt(t,{intro_dur:.3f}),1,{clip_vol})':eval=frame[clipa];"
-              f"[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay={delay}|{delay},"
-              f"volume={s['song_volume']},apad[songa];"
-              f"[clipa][songa]amix=inputs=2:duration=first:normalize=0,{tail}[a];"
-              f"[0:v]{','.join(vf)}[v]")
+        parts.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={delay}|{delay},"
+                     f"volume={s['song_volume']},apad[songa]")
+        if dialogue:  # the song dips under every spoken line
+            parts.append("[songa][dkey]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[songd]")
+            mixed.append("[songd]")
+        else:
+            mixed.append("[songa]")
+        n += 1
+    elif dialogue:
+        parts.append("[dkey]anullsink")
+    if dialogue:
+        mixed.append("[dmix]")
+    if len(mixed) > 1:
+        parts.append(f"{''.join(mixed)}amix=inputs={len(mixed)}:duration=first:normalize=0,{tail}[a]")
     else:
-        fc = f"[0:a]{tail}[a];[0:v]{','.join(vf)}[v]"
+        parts.append(f"[clipa]{tail}[a]")
+    parts.append(f"[0:v]{','.join(vf)}[v]")
+    fc = ";".join(parts)
     out = ep_dir / f"{episode}_final.mp4"
     args += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]",
              "-c:v", v["codec"], "-crf", str(v["crf"]), "-preset", "medium", "-pix_fmt", "yuv420p",
@@ -219,6 +247,7 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
 
     review = cut_review(out, total, s, out_w, out_h)
     review.update(song=str(song) if song else None, shots=len(clips), intro_seconds=intro_dur,
+                  voices=voice_report,
                   video=str(out), spans=[[round(a, 3), round(b, 3)] for a, b in spans],
                   scene_ids=[int(sc["id"]) for sc in script["scenes"]],
                   captions=str(work / "captions.srt") if (work / "captions.srt").exists() else None)

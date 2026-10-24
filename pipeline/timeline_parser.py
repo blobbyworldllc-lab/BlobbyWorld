@@ -111,6 +111,9 @@ def scene_to_prompt(scene: dict, prev: dict | None) -> str:
     if scene.get("mood"):
         lines.append(f"Mood: {scene['mood'].rstrip('.')}.")
     lines.append(JOY_LOCK + ".")
+    if (CONFIG.get("assembly") or {}).get("dialogue_voices", True):
+        lines.append("AUDIO: sound effects and ambience only; no speech, no singing "
+                     "(voices and music are added later).")
     lines.append(CONFIG["prompt_rules"]["style_suffix"] + ".")
     return "\n".join(lines)
 
