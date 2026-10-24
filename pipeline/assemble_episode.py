@@ -5,7 +5,8 @@ Replaces the one-off assemble_ep00X scripts. Driven by the episode's
 master_script.json and the beats in queue/approved/:
 
   1. Guard: every beat must be qa_passed (clip_gate.require_qa_passed).
-  2. Normalise the intro + every shot to the same size/fps/audio format.
+  2. AI-upscale the intro + every shot to the output size (upscale.py,
+     Real-ESRGAN; cached), then normalise them to the same size/fps/audio.
   3. Join them in story order.
   4. Audio: the intro jingle at full volume; Muse's own clip sound turned
      down under the episode song (episodes/<ep>/song.wav|mp3|m4a) when there
@@ -38,6 +39,7 @@ if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
 import beat_sync  # noqa: E402
+import upscale  # noqa: E402
 import voices  # noqa: E402
 from clip_gate import require_qa_passed  # noqa: E402
 from paths import EPISODES, QUEUE_APPROVED, ROOT  # noqa: E402
@@ -62,6 +64,10 @@ DEFAULTS = {
     # Teaser of the best moment before the intro jingle (hooks in the first seconds).
     "cold_open": True,
     "cold_open_seconds": 3.5,
+    # Redraw Muse's 1080p clips at 4K with Real-ESRGAN (falls back to a sharpened
+    # lanczos resize when the engine is not installed).
+    "ai_upscale": True,
+    "upscaler_path": None,
     "caption_style": ("FontName=Arial,FontSize=20,Bold=1,PrimaryColour=&H003CFFFF,"
                       "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,"
                       "Alignment=2,MarginV=28"),
@@ -102,7 +108,7 @@ def normalise(src: Path, dest: Path, s: dict, duration: float | None = None) -> 
     """Re-encode one segment to the common format (cut to `duration` if
     given). Returns its duration."""
     w, h, fps = s["work_width"], s["work_height"], s["fps"]
-    vf = (f"scale={w}:{h}:force_original_aspect_ratio=decrease,"
+    vf = (f"scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,"
           f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps},format=yuv420p")
     args = ["-i", str(src)]
     if not probe(src)["has_audio"]:
@@ -213,10 +219,33 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
         shutil.rmtree(work)
     work.mkdir(parents=True)
 
+    v = CONFIG["video"]
+    out_w, out_h = v["width"], v["height"]
+    engine = upscale.find_engine(s.get("upscaler_path")) if s["ai_upscale"] else None
+    upscale_report = {"engine": None, "fallback": []}
+    if engine and out_h > s["work_height"]:
+        problem = upscale.self_test(engine)
+        if problem:  # e.g. no Vulkan GPU: every shot gets the sharpened resize
+            upscale_report["skipped"] = f"{upscale.ENGINE} cannot run here: {problem}"
+            engine = None
+    if engine and out_h > s["work_height"]:
+        # Work at the output size: shots arrive already redrawn at 4K.
+        s = {**s, "work_width": out_w, "work_height": out_h}
+        upscale_report["engine"] = f"{upscale.ENGINE} {upscale.MODEL}"
+
+    def prepared(src: Path) -> Path:
+        if not upscale_report["engine"]:
+            return src
+        try:
+            return upscale.upscale_video(src, out_h, engine)
+        except (upscale.UpscaleFailed, subprocess.CalledProcessError) as e:
+            upscale_report["fallback"].append(f"{Path(src).name}: {e}")
+            return src  # this shot gets the plain resize
+
     intro = Path(s["intro"]) if Path(s["intro"]).is_absolute() else ROOT / s["intro"]
     segments, durations = [], []
     if intro.exists():
-        d = normalise(intro, work / "seg_000_intro.mp4", s)
+        d = normalise(prepared(intro), work / "seg_000_intro.mp4", s)
         segments.append("seg_000_intro.mp4")
         intro_dur = d
     else:
@@ -239,7 +268,7 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
             beat_report = {"skipped": str(e)}  # cuts stay where Muse ended them
     for i, clip in enumerate(clips, 1):
         name = f"seg_{i:03d}.mp4"
-        durations.append(normalise(clip, work / name, s, targets[i - 1]))
+        durations.append(normalise(prepared(clip), work / name, s, targets[i - 1]))
         segments.append(name)
 
     (work / "concat.txt").write_text("".join(f"file '{n}'\n" for n in segments), encoding="utf-8")
@@ -251,7 +280,10 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
         spans.append((t, t + d))
         t += d
 
-    vf = []
+    # Scale first so captions are drawn sharp at the output size.
+    vf = [f"scale={out_w}:{out_h}:flags=lanczos"]
+    if s["work_height"] < out_h:
+        vf.append("unsharp=5:5:0.5:5:5:0.0")  # no AI upscaler: a light sharpen after resizing
     if s["captions"]:
         srt = build_captions(script["scenes"], spans)
         if srt.strip():
@@ -259,9 +291,6 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
             vf.append(f"subtitles=captions.srt:force_style='{s['caption_style']}'")
     fade = s["fade_out_seconds"]
     vf.append(f"fade=t=out:st={max(total - fade, 0):.3f}:d={fade}")
-    v = CONFIG["video"]
-    out_w, out_h = v["width"], v["height"]
-    vf.append(f"scale={out_w}:{out_h}:flags=lanczos")
 
     voice_report = None
     dialogue = None
@@ -329,6 +358,7 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
     review = cut_review(out, total + cold, s, out_w, out_h)
     review.update(song=str(song) if song else None, shots=len(clips), intro_seconds=intro_dur,
                   cold_open=window, voices=voice_report, beat_sync=beat_report,
+                  upscale=upscale_report,
                   video=str(out), spans=[[round(a, 3), round(b, 3)] for a, b in spans],
                   scene_ids=[int(sc["id"]) for sc in script["scenes"]],
                   captions=str(work / "captions.srt") if (work / "captions.srt").exists() else None)

@@ -38,3 +38,5 @@ setup_status.json
 
 # Cached spoken dialogue lines (pipeline/voices.py)
 pipeline/voice_cache/
+pipeline/upscale_cache/
+tools/
