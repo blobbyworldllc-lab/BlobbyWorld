@@ -38,6 +38,12 @@ from story_lint import PURPOSE_RANK, PURPOSES, SLOW_OPEN, VILLAIN  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 MIN_BEATS, MAX_BEATS = 10, 13
+# One action a 3-year-old can follow per 10-second beat (the editor's most
+# repeated note on Episode 7): short, no "then", no comma chains.
+MAX_BEAT_WORDS = 22
+MAX_BEAT_COMMAS = 2
+# Few running gags/devices the whole episode hangs on (stink cloud, clock...).
+MAX_RUNNING_GAGS = 3
 
 OUTLINE_SCHEMA = {
     "type": "object",
@@ -52,6 +58,8 @@ OUTLINE_SCHEMA = {
         },
         "song_hook": {"type": "string", "description": "the 2-line chorus and the move kids copy"},
         "cold_open_beat": {"type": "integer"},
+        "running_gags": {"type": "array", "items": {"type": "string"},
+                         "description": f"the <= {3} visual gags/devices the episode uses; beats use only these"},
         "beats": {"type": "array", "items": {
             "type": "object",
             "properties": {
@@ -65,7 +73,7 @@ OUTLINE_SCHEMA = {
             "required": ["n", "purpose", "what_happens", "who", "where", "because"],
             "additionalProperties": False}},
     },
-    "required": ["title", "logline", "story", "song_hook", "cold_open_beat", "beats"],
+    "required": ["title", "logline", "story", "song_hook", "cold_open_beat", "running_gags", "beats"],
     "additionalProperties": False,
 }
 
@@ -106,6 +114,13 @@ def outline_lint(outline: dict) -> dict:
             errors.append(f"{bid}: {len(set(who))} characters; max 3 on screen")
         if len([x for x in re.split(r"[.!?]+", text) if x.strip()]) > 2:
             errors.append(f"{bid}: more than one thing happens; one beat = one action")
+        else:
+            has_then = bool(re.search(r"\bthen\b", text, re.I))
+            words, commas = len(text.split()), text.count(",")
+            if has_then or commas > MAX_BEAT_COMMAS or words > MAX_BEAT_WORDS:
+                detail = f"{words} words, {commas} commas" + (", uses 'then'" if has_then else "")
+                errors.append(f"{bid}: too busy ({detail}); one action in {MAX_BEAT_WORDS} "
+                              "words or fewer, no 'then'")
         if VILLAIN.search(text):
             errors.append(f"{bid}: villain or scheme ({VILLAIN.search(text).group(0)!r})")
         for hard in muse_capabilities.matches(text):
@@ -126,6 +141,11 @@ def outline_lint(outline: dict) -> dict:
                 errors.append(f"no '{need}' beat")
         if not {"attempt", "setback"} & set(core):
             errors.append("no attempt or setback: the win isn't earned")
+    gags = outline.get("running_gags")
+    if not gags:
+        errors.append(f"list the running gags (max {MAX_RUNNING_GAGS}) the episode hangs on")
+    elif len(gags) > MAX_RUNNING_GAGS:
+        errors.append(f"{len(gags)} running gags; keep {MAX_RUNNING_GAGS} or fewer so a 3-year-old can follow")
     if "song" not in purposes:
         errors.append("no song beat")
     cold = outline.get("cold_open_beat")
@@ -141,17 +161,19 @@ def outline_lint(outline: dict) -> dict:
 def _prompt(episode: str, idea: str) -> str:
     from creative_director import build_system_prompt
     return (f"Plan the story for episode '{episode}' as an OUTLINE before any screenplay: "
-            f"{MIN_BEATS}-{MAX_BEATS} beats, one per 10-second shot, each one short sentence of "
-            "what the viewer SEES (one action), who is in it (max 3), where, and 'because' "
+            f"{MIN_BEATS}-{MAX_BEATS} beats, one per 10-second shot, each ONE short sentence of "
+            f"what the viewer SEES: one action, {MAX_BEAT_WORDS} words or fewer, no 'then', "
+            f"no comma chains. Pick at most {MAX_RUNNING_GAGS} running_gags (visual devices) and "
+            "use only those. Each beat: who is in it (max 3), where, and 'because' "
             "(how the previous beat causes it). Fill story, song_hook (the 2-line chorus and "
             "the move kids copy) and cold_open_beat (the funniest beat, never the ending).\n"
             f"Follow every rule in the system prompt.\n\nEpisode idea: {idea}"), build_system_prompt()
 
 
-def _ask(prompt: str, system: str, ask) -> dict:
+def _ask(prompt: str, system: str, ask, model: str | None = None) -> dict:
     s = CONFIG.get("llm") or {}
     try:
-        return ask(prompt, OUTLINE_SCHEMA, system=system, model=s.get("model"),
+        return ask(prompt, OUTLINE_SCHEMA, system=system, model=model or s.get("model"),
                    timeout=int(s.get("script_timeout_seconds", 1800)))
     except llm.LLMUnavailable as e:
         raise RuntimeError(f"Outline could not be written: {e}")
@@ -163,11 +185,12 @@ def generate(episode: str, idea: str, ask=llm.claude_code_json) -> dict:
 
 
 def claude_revise(episode: str, outline: dict, notes: str, ask=llm.claude_code_json) -> dict:
-    from creative_director import build_system_prompt
+    from creative_director import FIX_PREFIXES, build_system_prompt
+    fast = notes.lstrip().startswith(FIX_PREFIXES)  # rule fixes are mechanical: fast model
     prompt = (f"Revise this story OUTLINE for episode '{episode}' with the notes. Keep what works, "
               "fix every note, keep the same fields and every outline rule.\n\n"
               f"NOTES:\n{notes}\n\nOUTLINE:\n{json.dumps(outline, indent=1, ensure_ascii=False)}")
-    return _ask(prompt, build_system_prompt(), ask)
+    return _ask(prompt, build_system_prompt(), ask, model=llm.fast_model(CONFIG) if fast else None)
 
 
 def plan(episode: str, idea: str, episodes_dir: Path | None = None, ask=llm.claude_code_json,

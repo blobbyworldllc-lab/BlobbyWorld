@@ -143,6 +143,37 @@ def lint_song(script: dict) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def autofix(script: dict, bible: dict | None = None) -> tuple[dict, list[str]]:
+    """Repair mechanical continuity slips in code (no AI round-trip): a
+    character who appears in a shot without being listed as entering gets
+    added to that shot's `enters`; one who vanishes gets added to the previous
+    shot's `exits`. Returns (fixed copy, what changed)."""
+    import copy
+    script = copy.deepcopy(script)
+    changes = []
+    scenes = script.get("scenes") or []
+
+    def names(lst):
+        out = set()
+        for n in lst or []:
+            try:
+                out.add(canon.canonical_name(n, bible))
+            except KeyError:
+                pass
+        return out
+    for prev, sc in zip(scenes, scenes[1:]):
+        if str(sc.get("transition") or "").strip():
+            continue
+        now, before = names(sc.get("characters")), names(prev.get("characters"))
+        for n in sorted(now - before - names(sc.get("enters"))):
+            sc.setdefault("enters", []).append(n)
+            changes.append(f"scene {sc.get('id')}: {n} now enters")
+        for n in sorted(before - now - names(prev.get("exits"))):
+            prev.setdefault("exits", []).append(n)
+            changes.append(f"scene {prev.get('id')}: {n} now exits")
+    return script, changes
+
+
 def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> dict:
     """Return {"errors": [...], "warnings": [...]}; no errors means PASS."""
     muse = muse or {"clip_seconds_min": 10, "clip_seconds_max": 20}

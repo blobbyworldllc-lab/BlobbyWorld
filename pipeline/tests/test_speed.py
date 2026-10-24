@@ -1,0 +1,98 @@
+"""Faster scripting: code auto-fix, scene-patch rewrites, fast model for
+mechanical passes, per-call timing log."""
+
+import copy
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
+import creative_director as cd  # noqa: E402
+import llm  # noqa: E402
+import story_lint  # noqa: E402
+
+FIXTURE = Path(__file__).parent / "fixtures" / "sample_master_script.json"
+MUSE = {"clip_seconds_min": 8, "clip_seconds_max": 12}
+
+
+def script():
+    return json.loads(FIXTURE.read_text(encoding="utf-8"))
+
+
+class TestAutofix(unittest.TestCase):
+    def test_missing_enter_and_exit_fixed_in_code(self):
+        s = script()
+        s["scenes"][3]["characters"].append("Mom")  # pops in, then vanishes
+        self.assertTrue(story_lint.lint(s, MUSE)["errors"])
+        fixed, changes = story_lint.autofix(s)
+        self.assertEqual(story_lint.lint(fixed, MUSE)["errors"], [])
+        self.assertIn("scene 4: Mom now enters", changes)
+        self.assertNotIn("Mom", s["scenes"][3].get("enters", []), "the input is not modified")
+
+    def test_clean_script_unchanged(self):
+        fixed, changes = story_lint.autofix(script())
+        self.assertEqual(changes, [])
+        self.assertEqual(fixed, script())
+
+
+class TestPatchRevision(unittest.TestCase):
+    def test_only_changed_scenes_come_back_and_merge_in_place(self):
+        s = script()
+        new4 = copy.deepcopy(s["scenes"][3])
+        new4["action"] = "Zoom-Bot slurps bubbles in a big circle."
+        merged = cd.apply_patch(s, {"changed_scenes": [new4], "title": "Bubble Trouble!!"})
+        self.assertEqual([sc["id"] for sc in merged["scenes"]], [sc["id"] for sc in s["scenes"]])
+        self.assertEqual(merged["scenes"][3]["action"], new4["action"])
+        self.assertEqual(merged["scenes"][2], s["scenes"][2])
+        self.assertEqual(merged["title"], "Bubble Trouble!!")
+
+    def _revise(self, notes):
+        seen = {}
+
+        def fake(prompt, schema, **kw):
+            seen.update(kw, schema=schema)
+            return {"changed_scenes": []}
+        with mock.patch.object(cd.llm, "claude_code_json", fake), \
+                mock.patch.dict(cd.CONFIG, {"llm": {"backend": "claude_code", "model": None,
+                                                    "fast_model": "sonnet"}}):
+            out = cd.revise_master_script("ep990", script(), notes)
+        return out, seen
+
+    def test_editor_notes_use_the_main_model_and_a_patch(self):
+        out, seen = self._revise("Scores below 7: hook 5/10\n- start mid-explosion")
+        self.assertIsNone(seen["model"])
+        self.assertIs(seen["schema"], cd.PATCH_SCHEMA)
+        self.assertEqual(out, script())
+
+    def test_fix_only_passes_use_the_fast_model(self):
+        _, seen = self._revise("Fix ONLY these flow errors from the story gate; keep every other change:\n- x")
+        self.assertEqual(seen["model"], "sonnet")
+
+
+class TestTimingLog(unittest.TestCase):
+    def test_every_call_is_timed(self):
+        log = Path(tempfile.mkdtemp()) / "t.jsonl"
+
+        def runner(cmd, **kw):
+            return subprocess.CompletedProcess(cmd, 0, json.dumps(
+                {"subtype": "success", "structured_output": {"ok": True}}), "")
+        def other_fake(cmd, **kw):
+            return runner(cmd, **kw)
+        with mock.patch.object(llm, "TIMINGS", log), mock.patch.object(llm.shutil, "which", return_value="claude"), \
+                mock.patch.object(llm.subprocess, "run", runner):
+            llm.claude_code_json("Write the outline", {"type": "object"}, model="sonnet", runner=llm.subprocess.run)
+            llm.claude_code_json("x", {"type": "object"}, runner=other_fake)  # test fakes are never logged
+        self.assertEqual(len(log.read_text().splitlines()), 1)
+        row = json.loads(log.read_text().splitlines()[0])
+        self.assertEqual((row["model"], row["ok"]), ("sonnet", True))
+        self.assertIn("Write the outline", row["task"])
+
+
+if __name__ == "__main__":
+    unittest.main()
