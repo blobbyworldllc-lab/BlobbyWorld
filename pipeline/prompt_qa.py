@@ -1,0 +1,264 @@
+"""
+Stage 3: prompt QA. Every Muse prompt is checked before a single Muse
+token is spent, so the video engine is asked only for shots it can make.
+
+Video models fail in predictable ways. Each beat's prompt is checked for:
+  code (no AI)   text or letters on screen, counting more than 5 things,
+                 crowds, morphing/transforming, risky camera moves (errors);
+                 fine hand work, several actions at once, ambiguous he/she/it
+                 with 2+ characters, negations, an end pose that is still
+                 moving, a long action (warnings for the critic)
+  AI critic      scores visual clarity, identity safety, physical
+                 plausibility, continuity with the previous shot and render
+                 risk, 1-10; every score must be >= 8. It also sees the
+                 failures Muse/QA actually produced before
+                 (queue/approved qa_issues + muse_corrections_log.jsonl).
+
+A failing beat gets a plainer visual rewrite of its action and end pose
+(same story event; the script and its story review are untouched), the
+prompts are rebuilt, and everything is checked again (3 rounds). If any
+beat still fails, nothing goes to Muse. A pass is saved in prompt_qa.json
+locked to the exact prompts; muse_bridge refuses to run without it.
+
+  python pipeline/prompt_qa.py --episode ep007
+"""
+
+import argparse
+import copy
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
+
+import llm  # noqa: E402
+import muse_capabilities  # noqa: E402
+
+CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
+MIN_SCORE = 8
+ROUNDS = 3
+CRITERIA = {
+    "visual_clarity": "One readable action a 3-year-old sees with the sound off; nothing implied.",
+    "identity_safety": "Nothing that makes the model redraw a character (morphs, costume changes, "
+                       "extreme close-ups of hands, heavy occlusion, characters overlapping).",
+    "physical_plausibility": "The motion fits 10 seconds and simple physics; no tiny precise hand work.",
+    "continuity": "Starts exactly where the previous shot ended; ends on a held, describable pose.",
+    "render_risk": "10 = nothing a video model typically garbles (text, counts > 5, crowds, "
+                   "fast camera, liquids splashing onto faces, mirrors/reflections).",
+}
+
+# code checks: (name, pattern, is_error, why)
+RISKS = [
+    ("text_on_screen", re.compile(
+        r"\b(letters?|spell(s|ed|ing)?|sign (that )?(says|reads)|labell?ed|written|writes|"
+        r"words? (appear|glow|float|light)|numbers? (appear|glow|float|light)|text)\b|"
+        r"\b[A-Za-z](?:-[A-Za-z]){2,}\b|\"[^\"]{2,}\"", re.I), True,
+     "video models garble text and letters; show the object instead"),
+    ("counting", re.compile(
+        r"\b(six|seven|eight|nine|ten|eleven|twelve|twenty|dozens?|hundreds?|[6-9]|\d{2,})\s+"
+        r"(?!seconds?\b)[a-z]+", re.I), True,
+     "models miscount more than 5 things; show 3 or fewer"),
+    ("crowd", re.compile(r"\b(crowd|everyone|all of them|a group of|lots of people|many friends)\b", re.I),
+     True, "crowds blur faces and break character identity"),
+    ("morph", re.compile(r"\b(turns? into|transforms?( into)?|morphs?|becomes a|shape-?shifts?)\b", re.I),
+     True, "transformations make the model redraw the character"),
+    ("camera", re.compile(r"\b(360|whip[- ]pan|fly[- ]through|orbits? around|rapid cuts?|split[- ]screen|"
+                          r"spins? around (the|them|him|her)|crash zoom)\b", re.I),
+     True, "fast or complex camera moves break continuity"),
+    ("fine_hands", re.compile(r"\b(ties?|tying|threads?|buttons?|typing|types|draws?|drawing|"
+                              r"squeezes? (the )?toothpaste|pours? .{0,20} into|picks? up (a |the )?tiny)\b", re.I),
+     False, "precise hand work often comes out mangled; keep hands simple or off-screen"),
+    ("negation", re.compile(r"\b(not|never|without|doesn't|don't|isn't|won't|no longer)\b", re.I),
+     False, "models ignore negations; say what to show"),
+]
+PRONOUNS = re.compile(r"\b(he|she|him|her|his|it|its)\b", re.I)
+MOVING_END = re.compile(r"\b(runs?|running|jumps?|jumping|flies|flying|spinning|falling|chasing|rolling)\b", re.I)
+MAX_ACTION_WORDS = 35
+
+
+class PromptQAFailed(Exception):
+    pass
+
+
+def _lines(prompt: str) -> dict:
+    out = {}
+    for line in prompt.splitlines():
+        m = re.match(r"(ACTION[^:]*|END ON):\s*(.*)", line)
+        if m:
+            out["END ON" if m.group(1) == "END ON" else "ACTION"] = m.group(2)
+    return out
+
+
+def code_check(beat: dict) -> tuple[list[str], list[str]]:
+    """(errors, warnings) for one beat's prompt."""
+    parts = _lines(beat.get("prompt") or "")
+    action = beat.get("action") or parts.get("ACTION", "")
+    end = beat.get("end_state") or parts.get("END ON", "")
+    shown = f"{action} {end}"
+    errors, warnings = [], []
+    for name, pat, is_error, why in RISKS:
+        m = pat.search(shown)
+        if m:
+            (errors if is_error else warnings).append(f"{name} ({m.group(0)!r}): {why}")
+    for hard in muse_capabilities.matches(shown):  # what Muse itself said it renders badly
+        errors.append(f"muse_hard ({hard['phrase']!r}): Muse renders this badly: {hard['what']}"
+                      + (f"; instead: {hard['instead']}" if hard.get("instead") else ""))
+    if len(beat.get("characters") or []) >= 2 and PRONOUNS.search(action):
+        warnings.append(f"pronoun ({PRONOUNS.search(action).group(0)!r}) with "
+                        f"{len(beat['characters'])} characters: name who does what")
+    if MOVING_END.search(end):
+        warnings.append(f"end pose still moving ({MOVING_END.search(end).group(0)!r}): end on a held pose")
+    if len(action.split()) > MAX_ACTION_WORDS:
+        warnings.append(f"action is {len(action.split())} words; keep it under {MAX_ACTION_WORDS}")
+    if action.lower().count(" and ") + action.count(",") > 3:
+        warnings.append("several actions at once; one action per shot")
+    return errors, warnings
+
+
+def known_failures(limit: int = 15) -> list[str]:
+    """What actually went wrong before: QA issues on earlier takes + Muse corrections."""
+    seen = []
+    approved = BASE / "queue" / "approved"
+    for f in sorted(approved.glob("*.json")) if approved.exists() else []:
+        try:
+            seen += json.loads(f.read_text(encoding="utf-8-sig")).get("qa_issues") or []
+        except (ValueError, OSError):
+            pass
+    log = BASE / "muse_corrections_log.jsonl"
+    if log.exists():
+        for line in log.read_text(encoding="utf-8").splitlines():
+            try:
+                seen.append(json.loads(line).get("correction", ""))
+            except ValueError:
+                pass
+    uniq = list(dict.fromkeys(x for x in seen if x))
+    return uniq[-limit:]
+
+
+CRITIC_SCHEMA = {
+    "type": "object",
+    "properties": {"beats": {"type": "array", "items": {
+        "type": "object",
+        "properties": {
+            "beat_id": {"type": "string"},
+            **{k: {"type": "integer", "minimum": 1, "maximum": 10} for k in CRITERIA},
+            "problems": {"type": "array", "items": {"type": "string"}},
+            "rewrite_action": {"type": "string", "description": "plainer visual action, same story event; '' if fine"},
+            "rewrite_end_state": {"type": "string", "description": "held end pose; '' if fine"},
+        },
+        "required": ["beat_id", *CRITERIA, "problems", "rewrite_action", "rewrite_end_state"],
+        "additionalProperties": False}}},
+    "required": ["beats"], "additionalProperties": False,
+}
+
+
+def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json) -> dict:
+    rubric = "\n".join(f"- {k}: {v}" for k, v in CRITERIA.items())
+    fails = known_failures()
+    listing = "\n\n".join(
+        f"=== {b['beat_id']} ({', '.join(b.get('characters') or [])})\n{b['prompt']}\n"
+        f"code errors (must be rewritten): {'; '.join(checks[b['beat_id']][0]) or 'none'}\n"
+        f"code warnings: {'; '.join(checks[b['beat_id']][1]) or 'none'}" for b in beats)
+    prompt = (
+        "You are the shot supervisor for Blobby World, sending prompts to an AI video engine "
+        "(Muse, ~10 s per clip, continuing each shot from the previous one's last frame). Judge "
+        "each prompt only on whether the engine will render it cleanly and on-model; the story "
+        "is already approved. Score 1-10 per criterion (8 = safe to generate).\n"
+        f"{rubric}\n\nFor any beat under 8 anywhere, or with code errors, give rewrite_action and rewrite_end_state: "
+        "the SAME story event in plainer visual terms the engine renders reliably (simple big "
+        "motions, named characters, no on-screen text, 3 or fewer objects, a held end pose). "
+        "Keep the same characters. One or two short sentences.\n"
+        + (("\nThese went wrong on earlier generations; avoid them:\n- " + "\n- ".join(fails) + "\n")
+           if fails else "")
+        + (("\n" + muse_capabilities.text_block() + "\n") if muse_capabilities.text_block() else "")
+        + f"\nPROMPTS:\n{listing}")
+    s = CONFIG.get("llm") or {}
+    try:
+        out = ask(prompt, CRITIC_SCHEMA, model=s.get("model"), timeout=int(s.get("timeout_seconds", 900)))
+    except llm.LLMUnavailable as e:
+        raise PromptQAFailed(f"prompt critic could not run ({e}); prompts not passed")
+    return {b["beat_id"]: b for b in out["beats"]}
+
+
+def prompts_sha(beats: list[dict]) -> str:
+    pairs = [[b["beat_id"], b.get("planned_prompt") or b.get("prompt") or b.get("kling_prompt")]
+             for b in sorted(beats, key=lambda b: b["beat_id"])]
+    return hashlib.sha256(json.dumps(pairs, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json) -> dict:
+    """Check, rewrite and re-check the episode's prompts; write beats.json and
+    prompt_qa.json. Raises PromptQAFailed if any beat is still unsafe."""
+    import timeline_parser
+    ep_dir = Path(episodes_dir or BASE / "episodes") / episode
+    script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    visual = copy.deepcopy(script)  # Muse wording only; the approved script stays as is
+    beats = json.loads((ep_dir / "beats.json").read_text(encoding="utf-8-sig"))
+    report = {}
+    for rnd in range(1, ROUNDS + 1):
+        checks = {b["beat_id"]: code_check(b) for b in beats}
+        verdicts = critic(beats, checks, ask)
+        report = {}
+        changed = False
+        for b, sc in zip(beats, visual["scenes"]):
+            v = verdicts.get(b["beat_id"]) or {}
+            errors, warnings = checks[b["beat_id"]]
+            scores = {k: v.get(k, 0) for k in CRITERIA}
+            ok = not errors and min(scores.values()) >= MIN_SCORE
+            report[b["beat_id"]] = {"pass": ok, "scores": scores, "code_errors": errors,
+                                    "code_warnings": warnings, "critic_problems": v.get("problems", [])}
+            if not ok and rnd < ROUNDS and (v.get("rewrite_action") or v.get("rewrite_end_state")):
+                sc.setdefault("story_action", sc["action"])
+                sc["action"] = v.get("rewrite_action") or sc["action"]
+                sc["end_state"] = v.get("rewrite_end_state") or sc["end_state"]
+                changed = True
+        if all(r["pass"] for r in report.values()) or not changed:
+            break
+        try:
+            beats = timeline_parser.build_beats(episode, visual)
+        except timeline_parser.StoryGateFailed as e:
+            raise PromptQAFailed(f"visual rewrites broke the flow rules: {e}")
+        print(f"  prompt QA round {rnd}: rewrote {sum(not r['pass'] for r in report.values())} prompt(s)")
+    passed = all(r["pass"] for r in report.values())
+    for b in beats:
+        b["prompt_qa"] = report.get(b["beat_id"])
+    (ep_dir / "beats.json").write_text(json.dumps(beats, indent=2, ensure_ascii=False), encoding="utf-8")
+    result = {"verdict": "pass" if passed else "fail", "prompts_sha": prompts_sha(beats), "beats": report}
+    (ep_dir / "prompt_qa.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    if not passed:
+        bad = [f"{bid}: " + "; ".join(r["code_errors"] + r["critic_problems"])[:200]
+               for bid, r in report.items() if not r["pass"]]
+        raise PromptQAFailed("prompts not safe to generate:\n  - " + "\n  - ".join(bad))
+    return result
+
+
+def require_passed(ep_dir: Path, beats: list[dict]) -> None:
+    """Muse runs only on prompts that passed prompt QA, unchanged since."""
+    f = Path(ep_dir) / "prompt_qa.json"
+    if not f.exists():
+        raise PromptQAFailed(f"{Path(ep_dir).name}: prompts were never checked (prompt_qa.py)")
+    qa = json.loads(f.read_text(encoding="utf-8"))
+    if qa.get("verdict") != "pass":
+        raise PromptQAFailed(f"{Path(ep_dir).name}: prompt QA did not pass")
+    if qa.get("prompts_sha") != prompts_sha(beats):
+        raise PromptQAFailed(f"{Path(ep_dir).name}: prompts changed after prompt QA; check them again")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--episode", required=True)
+    args = ap.parse_args()
+    try:
+        result = run(args.episode)
+    except PromptQAFailed as e:
+        print(f"STOPPED: {e}")
+        sys.exit(1)
+    print(f"Prompt QA passed for {len(result['beats'])} prompts")
+
+
+if __name__ == "__main__":
+    main()

@@ -190,7 +190,15 @@ HARD RULES:
    - Max 3 characters on screen. Every shot is new: never reuse a shot.
    - Character names exactly as in the bible (Mom, Viv, Zoom-Bot, Blobbies).
      Never describe their looks in `action`; the bible locks are added
-     automatically to every prompt.""" + _learnings_block()
+     automatically to every prompt.""" + _learnings_block() + _muse_block()
+
+
+def _muse_block() -> str:
+    """What the video engine renders well and badly (muse_capabilities.json)."""
+    from muse_capabilities import text_block
+    text = text_block()
+    return ("\n\n" + text + "\nPlan every scene from what renders reliably; never plan what "
+            "renders badly.") if text else ""
 
 
 def _learnings_block() -> str:
@@ -201,18 +209,26 @@ def _learnings_block() -> str:
             "them.") if text else ""
 
 
-def _user_prompt(episode_id: str, idea: str) -> str:
+def _user_prompt(episode_id: str, idea: str, outline: dict | None = None) -> str:
+    if outline:
+        return (f"Write the master script (screenplay) for episode '{episode_id}' from this "
+                "APPROVED STORY OUTLINE. The story is final: exactly one scene per beat, in the "
+                "same order, with the same purpose, the same characters and the same events. "
+                "Add only what a shot needs (location detail, end_state, props, transition, "
+                "camera, mood, short dialogue, lyrics). Use the outline's title, story, song "
+                f"hook and cold_open_beat (as cold_open_scene_id). Set episode_id to '{episode_id}'.\n\n"
+                f"APPROVED OUTLINE:\n{json.dumps(outline, indent=1, ensure_ascii=False)}")
     return (f"Write the master script for episode '{episode_id}'.\n"
             f"Episode idea: {idea}\n"
             f"Set episode_id to '{episode_id}'.")
 
 
-def generate_master_script(episode_id: str, idea: str) -> dict:
+def generate_master_script(episode_id: str, idea: str, outline: dict | None = None) -> dict:
     if llm.backend(CONFIG) == "claude_code":
         # Runs on your Claude subscription via the Claude Code CLI (no API bill).
         settings = CONFIG.get("llm") or {}
         try:
-            return llm.claude_code_json(_user_prompt(episode_id, idea), MASTER_SCRIPT_SCHEMA,
+            return llm.claude_code_json(_user_prompt(episode_id, idea, outline), MASTER_SCRIPT_SCHEMA,
                                         system=build_system_prompt(),
                                         model=settings.get("model"),
                                         timeout=int(settings.get("script_timeout_seconds", 1800)))

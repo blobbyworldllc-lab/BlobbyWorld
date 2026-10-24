@@ -25,6 +25,13 @@ class TestStoryLock(unittest.TestCase):
         self.ep.mkdir(parents=True)
         self.script = json.loads(FIXTURE.read_text(encoding="utf-8"))
         (self.ep / "master_script.json").write_text(json.dumps(self.script))
+        # The approved story outline this screenplay was written from.
+        import outline
+        self.outline = {"title": "t", "beats": [{"n": sc["id"], "purpose": sc["purpose"],
+                                                 "who": sc["characters"]} for sc in self.script["scenes"]]}
+        (self.ep / "outline.json").write_text(json.dumps(self.outline))
+        (self.ep / "outline_review.json").write_text(json.dumps(
+            {"verdict": "pass", "outline_sha": outline.sha(self.outline)}))
         p = mock.patch.object(timeline_parser, "BASE", self.tmp)
         p.start()
         self.addCleanup(p.stop)
@@ -50,6 +57,23 @@ class TestStoryLock(unittest.TestCase):
         with self.assertRaises(story_review.StoryNotPassed) as e:
             timeline_parser.parse_episode("ep980")
         self.assertIn("changed after", str(e.exception))
+
+
+class TestOutlineLock(TestStoryLock):
+    def test_no_outline_blocks_prompts(self):
+        import outline
+        (self.ep / "outline.json").unlink()
+        story_review.save_review(self.ep, self.script, {"verdict": "pass", "scores": {}}, [])
+        with self.assertRaises(outline.OutlineNotPassed):
+            timeline_parser.parse_episode("ep980")
+
+    def test_screenplay_that_changes_the_story_is_blocked(self):
+        self.script["scenes"][1]["purpose"] = "solution"
+        (self.ep / "master_script.json").write_text(json.dumps(self.script))
+        story_review.save_review(self.ep, self.script, {"verdict": "pass", "scores": {}}, [])
+        with self.assertRaises(timeline_parser.StoryGateFailed) as e:
+            timeline_parser.parse_episode("ep980")
+        self.assertIn("approved outline", str(e.exception))
 
 
 if __name__ == "__main__":

@@ -31,16 +31,40 @@ CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 APPROVED = BASE / "queue" / "approved"
 
 
+def stage_plan(episode: str, idea: str):
+    """Stage 1: the story outline, written and rated before any screenplay."""
+    import outline
+    try:
+        o = outline.plan(episode, idea)
+    except (outline.OutlineNotPassed, RuntimeError) as e:
+        raise SystemExit(f"Story outline not approved: {e}")
+    print(f"Story outline APPROVED: {o['title']} ({len(o['beats'])} beats)")
+
+
 def stage_generate(episode: str, idea: str):
+    """Stage 2: the screenplay, written only from the approved outline."""
+    import outline
     from creative_director import generate_master_script, save_master_script
-    script = generate_master_script(episode, idea)
+    try:
+        approved = outline.require_passed(BASE / "episodes" / episode)
+    except outline.OutlineNotPassed as e:
+        raise SystemExit(str(e))
+    script = generate_master_script(episode, idea, outline=approved)
     print(f"Saved: {save_master_script(script)}")
 
 
 def stage_parse_and_gate(episode: str):
+    """Muse prompts from the approved screenplay, then prompt QA (every prompt
+    checked and rated for render risk) before anything is queued for Muse."""
+    import prompt_qa
     from timeline_parser import parse_episode
     from token_qa_gate import run_gate
     parse_episode(episode)
+    try:
+        prompt_qa.run(episode)
+    except prompt_qa.PromptQAFailed as e:
+        raise SystemExit(f"Prompt QA FAILED; nothing sent to Muse: {e}")
+    print("Prompt QA PASSED: every Muse prompt rated safe to generate")
     run_gate(episode)
 
 
@@ -94,9 +118,19 @@ def stage_story_review(episode: str):
         room_file.write_text(json.dumps(room, indent=2, ensure_ascii=False), encoding="utf-8")
         (ep_dir / "master_script.json").write_text(
             json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
+    import outline
+    from story_lint import lint as flow_lint
+    try:
+        approved = outline.require_passed(ep_dir)
+    except outline.OutlineNotPassed as e:
+        raise SystemExit(str(e))
+
+    def flow(candidate):  # flow rules + the approved story, beat for beat
+        result = flow_lint(candidate, CONFIG.get("muse"))
+        return {**result, "errors": result["errors"] + outline.follows(candidate, approved)}
     try:
         script, review, history = story_review.review_and_revise(
-            episode, script, revise=writers_room.reviser(revise_master_script))
+            episode, script, revise=writers_room.reviser(revise_master_script), check=flow)
     except story_review.ReviewUnavailable as e:
         raise SystemExit(f"AI story review could not run ({e}); re-run when your plan's "
                          "usage resets. The script is not passed until it's reviewed.")
@@ -220,6 +254,8 @@ def main():
                 raise SystemExit(str(e))
             idea_finder.record_pick(args.episode, checked)
             print(f"Idea passed the idea gate: {checked['title']} {checked['scores']}")
+        with state.stage("outline", note=args.idea):
+            stage_plan(args.episode, args.idea)
         with state.stage("script", note=args.idea):
             stage_generate(args.episode, args.idea)
 

@@ -22,6 +22,19 @@ don't work around a gate, fix what it reports.
   names; a topic parents search for (behaviour, routine, feelings, first
   experience, seasonal); title names the lead; no theme from the last 3 episodes.
 
+## Order of work (enforced by locks in code)
+1. Story outline (`pipeline/outline.py`): 10-13 one-line beats, code rules +
+   story editor >= 7. No screenplay before it passes (`outline_review.json`).
+2. Screenplay written from that outline only, one scene per beat
+   (`outline.follows`), then flow rules + writers' room + story editor >= 7
+   (`story_ai_review.json`).
+3. Muse prompts, then prompt QA (`pipeline/prompt_qa.py`): render-risk code
+   checks + shot-supervisor scores >= 8, weak prompts rewritten visually
+   (`prompt_qa.json`). Muse never runs on prompts that didn't pass.
+- What Muse renders well/badly lives in `pipeline/muse_capabilities.json`
+  (Muse reports it; its rejections are counted). Plans and prompts must use
+  it; never hand-edit it to remove a hard item.
+
 ## Scripts
 - Never hand-edit `master_script.json` to get past a gate. Rewrites go through
   `run_pipeline.py --skip-generate` (ChatGPT writes, Claude's story editor judges).

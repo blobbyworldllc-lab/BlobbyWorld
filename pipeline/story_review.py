@@ -92,15 +92,23 @@ def _settings() -> dict:
     return {"min_score": 7, "max_revisions": 3, **(CONFIG.get("story_review") or {})}
 
 
-def build_prompt(script: dict) -> str:
+OUTLINE_NOTE = (
+    "This is the STORY OUTLINE (the plan, one line per 10-second beat), written before any "
+    "screenplay. Judge the story itself: is it gripping, simple, logical, funny, earned? "
+    "Shot detail, dialogue and camera come later; don't mark them down for being absent. "
+    "scene_notes use the beat number as scene_id.\n\n")
+
+
+def build_prompt(script: dict, kind: str = "script") -> str:
     cast = "\n".join(f"- {e['name']}: {e.get('role', '')}"
                      for e in canon.BIBLE["characters"].values())
     rubric = "\n".join(f"- {k}: {v}" for k, v in CRITERIA.items())
     return (
         "You are the head story editor for Blobby World, a YouTube channel for children "
         "aged 2-6 aiming for episodes good enough to reach a million views. Review this "
-        "episode script as a tough, specific editor.\n\n"
-        f"CAST:\n{cast}\n\n"
+        f"episode {'outline' if kind == 'outline' else 'script'} as a tough, specific editor.\n\n"
+        + (OUTLINE_NOTE if kind == "outline" else "")
+        + f"CAST:\n{cast}\n\n"
         "Score each criterion 1-10 (7 = good enough to ship, 9+ = hit quality). Be honest; "
         "a generous score lets a weak episode spend production time.\n"
         f"{rubric}\n\n"
@@ -153,10 +161,10 @@ def require_passed(ep_dir: Path) -> None:
                              "passed; review it again")
 
 
-def review(script: dict, ask=llm.claude_code_json) -> dict:
+def review(script: dict, ask=llm.claude_code_json, kind: str = "script") -> dict:
     settings = CONFIG.get("llm") or {}
     try:
-        result = ask(build_prompt(script), REVIEW_SCHEMA, model=settings.get("model"),
+        result = ask(build_prompt(script, kind), REVIEW_SCHEMA, model=settings.get("model"),
                      timeout=int(settings.get("timeout_seconds", 900)))
     except llm.LLMUnavailable as e:
         raise ReviewUnavailable(f"story review could not run: {e}")
@@ -182,13 +190,17 @@ def revision_notes(result: dict) -> str:
 
 
 def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_code_json,
-                      max_revisions: int | None = None) -> tuple[dict, dict, list]:
+                      max_revisions: int | None = None, kind: str = "script",
+                      check=None) -> tuple[dict, dict, list]:
     """Review; while it fails and revisions remain, rewrite with the notes.
-    A rewrite that breaks the flow rules (story_lint) is rejected too.
-    Returns (final_script, final_review, history)."""
+    A rewrite that breaks the flow rules (story_lint, or `check` for an
+    outline) is rejected too. Returns (final_script, final_review, history)."""
     if max_revisions is None:
         max_revisions = int(_settings()["max_revisions"])
-    result = review(script, ask=ask)
+    if check is None:
+        def check(candidate):
+            return lint(candidate, CONFIG.get("muse"))
+    result = review(script, ask=ask, kind=kind)
     history = [{"attempt": 0, "scores": result["scores"], "verdict": result["verdict"],
                 "weak": result["weak"]}]
     notes = revision_notes(result) if result["verdict"] == "fail" else ""
@@ -197,7 +209,7 @@ def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_co
         revisions += 1
         print(f"  story review: fail ({', '.join(result['weak'])}); revision {revisions}...")
         candidate = revise(episode, script, notes)
-        flow = lint(candidate, CONFIG.get("muse"))
+        flow = check(candidate)
         if flow["errors"]:
             # Usually small (a 3-sentence shot, a missing exit): fix just those on
             # the rewrite instead of throwing its story improvements away.
@@ -205,7 +217,7 @@ def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_co
             fix = ("Fix ONLY these flow errors from the story gate; keep every other change:\n- "
                    + "\n- ".join(flow["errors"][:8]))
             candidate = revise(episode, candidate, fix)
-            flow = lint(candidate, CONFIG.get("muse"))
+            flow = check(candidate)
         if flow["errors"]:
             # Rewrite broke the flow rules: send it straight back with those
             # added; no point re-reviewing a script that can't be produced.
@@ -215,7 +227,7 @@ def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_co
                      "fix them too:\n- " + "\n- ".join(flow["errors"][:8]))
             continue
         script = candidate
-        result = review(script, ask=ask)
+        result = review(script, ask=ask, kind=kind)
         history.append({"attempt": revisions, "scores": result["scores"],
                         "verdict": result["verdict"], "weak": result["weak"]})
         notes = revision_notes(result) if result["verdict"] == "fail" else ""

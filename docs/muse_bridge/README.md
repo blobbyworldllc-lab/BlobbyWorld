@@ -56,6 +56,10 @@ call the video tool. A plain Python script cannot call it directly.
 - `muse_instructions`: free text. When present WITH
   character_corrections, the worker follows these instructions FIRST
   (save corrections, then generate).
+- `capability_request`: free text (sent about every 14 days). When
+  present, also answer it in this job's result.json (see `capabilities`
+  below): what you render reliably and what tends to fail. The pipeline
+  plans every episode around that answer.
 - One job = one scene's clips. Keep jobs small; the worker processes
   jobs in arrival order.
 
@@ -90,6 +94,21 @@ call the video tool. A plain Python script cannot call it directly.
 
 `status` is `done`, `partial` (some clips failed — retry those names
 in a new job), or `failed`. Clip files sit next to `result.json`.
+
+Optional, any time (always when the job had `capability_request`):
+
+```json
+"capabilities": {
+  "easy": ["big full-body moves: jumping, waving, dancing", "..."],
+  "hard": [{"what": "pouring liquids", "avoid_phrases": ["pours", "splash"],
+            "instead": "hold the full cup up and smile"}]
+}
+```
+
+The pipeline (pipeline/muse_capabilities.py) merges every report into
+pipeline/muse_capabilities.json; the story planner never plans a `hard`
+item and prompt QA rejects any prompt containing its `avoid_phrases`.
+Your `needs_fix` reasons on clips are counted there too.
 
 ## Transport — how your code reaches the queue
 

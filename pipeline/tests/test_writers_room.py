@@ -99,7 +99,7 @@ class TestChatGPTWrites(unittest.TestCase):
         self.assertEqual(session, "blobby-ep970-writer")
         self.assertIn("hook 5: start mid-explosion", prompt)
         self.assertIn("CHARACTER BIBLE", prompt)        # the show rules go with it
-        self.assertIn("Return ONLY the full revised script", prompt)
+        self.assertIn("Return ONLY the full revised version", prompt)
 
     def test_bad_json_gets_one_retry_then_claude_writes(self):
         replies = iter(["Sure! Here's a funnier version: Viv dances.", json.dumps(self._rewrite())])
