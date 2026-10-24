@@ -182,5 +182,6 @@ def generate_ep006_disney_musical_soundtrack(out_wav: str):
     return str(out_p)
 
 if __name__ == "__main__":
-    out_wav_path = r"c:\Users\movov\Videos\BlobbyWorld\output\Episode 6\ep006_disney_musical_soundtrack_126bpm.wav"
+    root = Path(os.environ.get("BLOBBY_ROOT") or Path(__file__).resolve().parent.parent)  # repo root
+    out_wav_path = str(root / "output" / "Episode 6" / "ep006_disney_musical_soundtrack_126bpm.wav")
     generate_ep006_disney_musical_soundtrack(out_wav_path)

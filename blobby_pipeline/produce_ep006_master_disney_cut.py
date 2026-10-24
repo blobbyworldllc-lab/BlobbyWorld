@@ -20,7 +20,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # 1. Environment & Paths
-PROJECT_DIR = Path(r"c:\Users\movov\Videos\BlobbyWorld")
+PROJECT_DIR = Path(os.environ.get("BLOBBY_ROOT") or Path(__file__).resolve().parent.parent)  # repo root
 ENV_PATH = PROJECT_DIR / "blobby_pipeline" / ".env"
 load_dotenv(dotenv_path=ENV_PATH, override=True)
 

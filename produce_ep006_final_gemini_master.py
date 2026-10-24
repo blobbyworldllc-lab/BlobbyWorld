@@ -2,7 +2,7 @@ import subprocess
 import os
 from pathlib import Path
 
-ep_dir = Path(r"c:\Users\movov\Videos\BlobbyWorld\output\Episode 6")
+ep_dir = Path(os.environ.get("BLOBBY_ROOT") or Path(__file__).resolve().parent) / "output" / "Episode 6"
 video_src = ep_dir / "BlobbyWorld_Episode6_Master_Disney_Cut_1080p.mp4"
 audio_src = ep_dir / "ep006_official_gemini_soundtrack.wav"
 final_master = ep_dir / "BlobbyWorld_Episode6_Official_Gemini_Master_1080p.mp4"
