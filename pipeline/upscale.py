@@ -10,11 +10,21 @@ Results are cached by file content, so re-assembling an episode is quick.
 Without the engine the assembler falls back to a lanczos resize with light
 sharpening; setup_laptop.py installs the engine into tools/realesrgan/.
 
+Each shot is upscaled in the background as soon as it passes QA
+(start_background, called by muse_bridge), while Muse makes the next shot,
+so on a slow GPU the time is hidden in the wait for Muse. Jobs take a lock
+and run one at a time, at low priority; assembly then finds them cached.
+
 Engine lookup: config.json -> assembly.upscaler_path, then PATH, then
 tools/realesrgan/.
+
+  python pipeline/upscale.py --clip path/to/shot.mp4      (what the background job runs)
 """
 
+import argparse
+import contextlib
 import hashlib
+import json
 import math
 import platform
 import shutil
@@ -127,6 +137,35 @@ def _key(src: Path, scale: int) -> str:
     return h.hexdigest()[:16]
 
 
+@contextlib.contextmanager
+def _one_at_a_time(cache: Path):
+    """Exclusive lock across processes: one upscale at a time on the GPU, and
+    assembly waits for a background job working on the same clip."""
+    cache.mkdir(parents=True, exist_ok=True)
+    with open(cache / ".lock", "a+b") as f:
+        if platform.system() == "Windows":
+            import msvcrt
+            while True:
+                try:
+                    f.seek(0)
+                    msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)  # retries ~10 s, then raises
+                    break
+                except OSError:
+                    continue
+            try:
+                yield
+            finally:
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+
+
 def upscale_video(src: Path, target_height: int, engine: Path, cache: Path | None = None,
                   runner=subprocess.run) -> Path:
     """Upscaled copy of `src` (same frames, fps and sound), or `src` itself
@@ -140,7 +179,13 @@ def upscale_video(src: Path, target_height: int, engine: Path, cache: Path | Non
     out = cache / f"{_key(src, scale)}.mp4"
     if out.exists() and out.stat().st_size > 0:
         return out
-    cache.mkdir(parents=True, exist_ok=True)
+    with _one_at_a_time(cache):
+        if out.exists() and out.stat().st_size > 0:
+            return out  # a background job finished it while we waited
+        return _upscale(src, info, scale, out, engine, cache, runner)
+
+
+def _upscale(src: Path, info: dict, scale: int, out: Path, engine: Path, cache: Path, runner) -> Path:
     with tempfile.TemporaryDirectory(prefix="upscale_", dir=cache) as tmp:
         frames_in, frames_out = Path(tmp) / "in", Path(tmp) / "out"
         frames_in.mkdir()
@@ -164,3 +209,52 @@ def upscale_video(src: Path, target_height: int, engine: Path, cache: Path | Non
                         "-shortest", str(partial)], check=True)
         partial.replace(out)
     return out
+
+
+def _settings() -> dict:
+    config = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
+    return {"ai_upscale": True, "upscaler_path": None, **(config.get("assembly") or {}),
+            "height": config["video"]["height"]}
+
+
+def start_background(clip: Path, popen=subprocess.Popen) -> bool:
+    """Upscale `clip` in a detached low-priority process. False when there is
+    nothing to do (upscaling off or no engine installed)."""
+    s = _settings()
+    if not s["ai_upscale"] or not find_engine(s.get("upscaler_path")) or not Path(clip).exists():
+        return False
+    CACHE.mkdir(parents=True, exist_ok=True)
+    log = open(CACHE / "background.log", "a", encoding="utf-8")
+    kw = {"stdout": log, "stderr": subprocess.STDOUT, "stdin": subprocess.DEVNULL}
+    if platform.system() == "Windows":
+        # DETACHED_PROCESS | CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS
+        kw["creationflags"] = 0x00000008 | 0x08000000 | 0x00004000
+    else:
+        kw["start_new_session"] = True
+    popen([sys.executable, str(Path(__file__).resolve()), "--clip", str(Path(clip).resolve())], **kw)
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser(description="AI-upscale one clip into the cache")
+    ap.add_argument("--clip", required=True)
+    args = ap.parse_args()
+    encoding.lower_priority()
+    s = _settings()
+    engine = find_engine(s.get("upscaler_path"))
+    if not engine:
+        print(f"{args.clip}: no {ENGINE}; skipped")
+        return
+    problem = self_test(engine)
+    if problem:
+        print(f"{args.clip}: {ENGINE} cannot run here ({problem}); skipped")
+        return
+    try:
+        out = upscale_video(Path(args.clip), s["height"], engine)
+        print(f"{args.clip}: upscaled -> {out}")
+    except (UpscaleFailed, subprocess.CalledProcessError) as e:
+        print(f"{args.clip}: upscale failed ({e}); assembly will use the sharpened resize")
+
+
+if __name__ == "__main__":
+    main()

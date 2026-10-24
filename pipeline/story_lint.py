@@ -246,7 +246,8 @@ def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> d
         # Props must be shown arriving before they are used.
         for prop in sc.get("props") or []:
             p = prop.strip().lower()
-            if p and p not in seen_props and p not in action.lower():
+            # The opening shot sets the scene: its props are simply there.
+            if p and i > 0 and p not in seen_props and p not in action.lower():
                 warnings.append(f"{sid}: prop '{prop}' is new but the action never shows it "
                                 "arriving; name it in the action so it does not appear from nowhere")
             seen_props.add(p)

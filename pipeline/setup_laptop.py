@@ -38,7 +38,11 @@ PY_PACKAGES = {  # import name -> pip name
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
 MUSE_MESSAGE = ("Yes, install the watcher. Process character_corrections + muse_instructions "
                 "first (save to intermuse_context), then generate. Viv is a 6-year-old boy, not a "
-                "toddler. Please sync inbox/ and outbox/ with my laptop folder: {bridge}")
+                "toddler. Please sync inbox/ and outbox/ with my laptop folder: {bridge}\n"
+                "Two questions, answer in the bridge README: 1) Can you render clips natively in 4K "
+                "(3840x2160)? If yes, do that for every job. 2) Can you compose the episode song "
+                "(full mix with vocals, about 2 minutes, from lyrics + tempo) and write it as "
+                "outbox/<job>/song.wav?")
 
 WINDOWS = platform.system() == "Windows"
 
@@ -237,6 +241,22 @@ def check_upscaler(r: Report, fix: bool):
     r.add(name, "ok", f"about {minutes:.0f} min per episode on this GPU")
 
 
+def check_writers_room(r: Report):
+    import writers_room
+    try:
+        import urllib.request
+        url = os.environ.get("BRIDGE_SERVER_URL") or writers_room.settings()["bridge_url"]
+        with urllib.request.urlopen(f"{url}/health", timeout=5) as resp:
+            ok = json.loads(resp.read().decode("utf-8")).get("status") == "ok"
+    except Exception:
+        ok = False
+    if ok:
+        r.add("ChatGPT writers' room", "ok", "chatgpt-integration bridge is running")
+    else:
+        r.add("ChatGPT writers' room", "info", "chatgpt-integration bridge not running; scripts are "
+              "written and reviewed by Claude only until it is")
+
+
 def check_encoder(r: Report):
     import encoding
     enc = encoding.pick()
@@ -279,6 +299,7 @@ def main():
     check_youtube(r, fix, interactive)
     bridge = check_bridge(r, fix)
     check_screenshots(r)
+    check_writers_room(r)
     check_encoder(r)
     check_upscaler(r, fix)
     schedule_analytics(r, fix)

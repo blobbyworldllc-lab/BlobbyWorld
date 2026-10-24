@@ -49,6 +49,23 @@ def _clip(out: Path, seconds=1.0, size="640x360"):
     return out
 
 
+class TestBackground(unittest.TestCase):
+    def test_starts_a_detached_job_only_when_there_is_an_engine(self):
+        tmp = Path(tempfile.mkdtemp(prefix="bg_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        clip = tmp / "c.mp4"
+        clip.write_bytes(b"x")
+        started = []
+        with mock.patch.object(upscale, "find_engine", return_value=None):
+            self.assertFalse(upscale.start_background(clip, popen=lambda *a, **k: started.append(a)))
+        with mock.patch.object(upscale, "find_engine", return_value=tmp / "engine"), \
+                mock.patch.object(upscale, "CACHE", tmp / "cache"):
+            self.assertTrue(upscale.start_background(clip, popen=lambda cmd, **k: started.append((cmd, k))))
+        cmd, kw = started[0]
+        self.assertEqual(cmd[-2:], ["--clip", str(clip.resolve())])
+        self.assertTrue(kw.get("start_new_session") or kw.get("creationflags"))
+
+
 class TestScaleFor(unittest.TestCase):
     def test_smallest_scale_that_reaches_4k(self):
         self.assertEqual(upscale.scale_for(1080, 2160), 2)

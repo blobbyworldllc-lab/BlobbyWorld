@@ -49,6 +49,22 @@ def stage_story_review(episode: str):
     any prompt is built or any Muse token is spent."""
     from story_lint import lint_episode
     result = lint_episode(episode)
+    fixes = 0
+    while result["errors"] and fixes < 2:
+        # Send flow errors straight back to the writer instead of stopping.
+        from creative_director import revise_master_script
+        fixes += 1
+        print(f"  story gate: {len(result['errors'])} flow error(s); rewrite {fixes}...")
+        ep_file = BASE / "episodes" / episode / "master_script.json"
+        draft = json.loads(ep_file.read_text(encoding="utf-8-sig"))
+        notes = ("Fix these flow errors from the story gate, changing nothing else:\n- "
+                 + "\n- ".join(result["errors"]))
+        try:
+            fixed = revise_master_script(episode, draft, notes)
+        except RuntimeError as e:
+            raise SystemExit(f"Story gate fix could not run ({e}); re-run when usage resets.")
+        ep_file.write_text(json.dumps(fixed, indent=2, ensure_ascii=False), encoding="utf-8")
+        result = lint_episode(episode)
     for w in result["warnings"]:
         print(f"WARNING {w}")
     if result["errors"]:
@@ -64,6 +80,18 @@ def stage_story_review(episode: str):
     from creative_director import revise_master_script
     ep_dir = BASE / "episodes" / episode
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+
+    # Writers' room: ChatGPT (your chatgpt-integration bridge) pitches punch-ups,
+    # Claude rewrites. Skipped, not blocking, when the bridge isn't running.
+    import writers_room
+    room_file = ep_dir / "writers_room.json"
+    already = room_file.exists() and any(
+        r.get("applied") for r in json.loads(room_file.read_text(encoding="utf-8")))
+    if not already:  # a re-run after the room worked doesn't repeat it
+        script, room = writers_room.punch_up(episode, script, revise_master_script)
+        room_file.write_text(json.dumps(room, indent=2, ensure_ascii=False), encoding="utf-8")
+        (ep_dir / "master_script.json").write_text(
+            json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
     try:
         script, review, history = story_review.review_and_revise(
             episode, script, revise=revise_master_script)
