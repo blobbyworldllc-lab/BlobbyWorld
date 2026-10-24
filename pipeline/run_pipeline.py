@@ -80,34 +80,14 @@ def stage_story_review(episode: str):
 
 
 def stage_compile(episode: str):
-    """Concatenate clips in beat order, upscale to 4K.
-
-    Fails closed: every beat of the episode must be qa_passed with an existing
-    video_file. Previously this compiled whatever subset had passed and
-    silently dropped the rest, which can ship an episode with missing beats."""
-    from clip_gate import require_qa_passed
-    ep_dir = BASE / "episodes" / episode
-    beat_ids = [f.stem for f in sorted(APPROVED.glob(f"{episode}_beat_*.json"))]
-    if not beat_ids:
-        raise SystemExit(f"No beats found for {episode} in {APPROVED}")
-    clips = require_qa_passed(beat_ids, APPROVED)  # raises QAGateBlocked
-
-    v = CONFIG["video"]
-    concat_list = ep_dir / "concat.txt"
-    concat_list.write_text(
-        "".join(f"file '{c.resolve().as_posix()}'\n" for c in clips), encoding="utf-8")
-
-    out = ep_dir / f"{episode}_final_4K.mp4"
-    print(f"Compiling {len(clips)} clips -> {out.name} ({v['width']}x{v['height']})...")
-    subprocess.run([
-        "ffmpeg", "-v", "warning", "-f", "concat", "-safe", "0",
-        "-i", str(concat_list),
-        "-vf", f"scale={v['width']}:{v['height']}:flags=lanczos,fps={v['fps']}",
-        "-c:v", v["codec"], "-crf", str(v["crf"]), "-preset", "medium",
-        "-pix_fmt", "yuv420p", str(out), "-y",
-    ], check=True)
-    print(f"Final video: {out}")
-    return out
+    """Build the episode master: intro + every QA-passed shot in story order,
+    song, captions, fade, loudness, then the cut review (assemble_episode.py).
+    Fails closed: any shot not qa_passed, or a failing cut review, stops it."""
+    import assemble_episode
+    try:
+        return assemble_episode.assemble(episode, APPROVED, BASE / "episodes")
+    except assemble_episode.CutReviewFailed as e:
+        raise SystemExit(str(e))
 
 
 def stage_package(episode: str):

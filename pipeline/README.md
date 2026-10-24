@@ -40,6 +40,15 @@ Each `queue/approved/<beat_id>.json` contains:
   `episodes/epNNN/state.json`.
 - Tests: `python -m pytest -q pipeline/tests` (also run in GitHub Actions).
 
+## Episode flow (current)
+
+```
+run_pipeline.py --episode ep007 --idea "..."   script -> story gate -> AI story editor -> shot prompts
+muse_bridge.py run --episode ep007             Muse shots, QA, corrections, chained by snapshot
+(put the song at episodes/ep007/song.wav|mp3|m4a)
+run_pipeline.py --episode ep007 --compile       assemble_episode.py -> ep007_final.mp4 + cut review
+```
+
 ## Hard rules baked in
 
 1. **100% original** — banned-terms check in the QA gate; character bible is the
