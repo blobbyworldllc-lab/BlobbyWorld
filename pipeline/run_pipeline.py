@@ -1,4 +1,4 @@
-﻿"""
+"""
 Blobby World Automated Content Pipeline - Orchestrator
 
 Router-Worker flow:
@@ -27,6 +27,7 @@ if hasattr(sys.stdout, "reconfigure"):
 BASE = Path(__file__).parent
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 APPROVED = BASE / "queue" / "approved"
+EPISODES = BASE / "episodes"
 
 
 def stage_generate(episode: str, idea: str):
@@ -44,17 +45,32 @@ def stage_parse_and_gate(episode: str):
 
 def stage_compile(episode: str):
     """Concatenate QA-passed clips in beat order, upscale to 4K."""
-    ep_dir = BASE / "episodes" / episode
+    ep_dir = EPISODES / episode
     beats = sorted(APPROVED.glob(f"{episode}_beat_*.json"))
+    if not beats:
+        print("No beats found for episode.")
+        return False
+
     clips = []
+    unchecked = []
     for f in beats:
         beat = json.loads(f.read_text(encoding="utf-8-sig"))
-        if beat.get("status") == "qa_passed" and beat.get("video_file"):
-            clips.append(Path(beat["video_file"]))
+        status = beat.get("status")
+        video_file = beat.get("video_file")
+        if status != "qa_passed" or not video_file or not Path(video_file).exists():
+            unchecked.append((beat.get("beat_id", f.stem), status))
+        else:
+            clips.append(Path(video_file))
+
+    if unchecked:
+        reasons = ", ".join(f"{b} ({s})" for b, s in unchecked)
+        msg = f"Refusing to compile: {len(unchecked)} shots not qa_passed: {reasons}"
+        print(msg)
+        raise RuntimeError(msg)
 
     if not clips:
         print("No QA-passed clips to compile yet.")
-        return
+        return False
 
     v = CONFIG["video"]
     concat_list = ep_dir / "concat.txt"
@@ -71,6 +87,36 @@ def stage_compile(episode: str):
         "-pix_fmt", "yuv420p", str(out), "-y",
     ], check=True)
     print(f"Final video: {out}")
+    return True
+
+
+def run_episode(episode: str, idea: str = None, compile_flag: bool = False, skip_generate: bool = False):
+    """Create episode directory and manage pipeline flow via EPISODES path."""
+    ep_dir = EPISODES / episode
+    ep_dir.mkdir(parents=True, exist_ok=True)
+
+    if compile_flag:
+        stage_compile(episode)
+        from seo_publisher import build_package
+        script_file = ep_dir / "master_script.json"
+        if script_file.exists():
+            script = json.loads(script_file.read_text(encoding="utf-8-sig"))
+            package = build_package(script)
+            out = ep_dir / "upload_package.json"
+            out.write_text(json.dumps(package, indent=2, ensure_ascii=False), encoding="utf-8")
+            print(f"Upload package: {out}")
+        return
+
+    if not skip_generate:
+        if not idea:
+            raise ValueError("--idea is required unless --skip-generate")
+        stage_generate(episode, idea)
+
+    stage_parse_and_gate(episode)
+    print("\nNext: Run Muse Bridge to generate and QA shots:")
+    print(f"  python pipeline/muse_bridge.py --episode {episode}")
+    print("Or Claude Cowork processes pipeline/queue/approved/ against klingai.com,")
+    print("then run qa_vision.py per clip, then --compile.")
 
 
 def main():
@@ -84,25 +130,12 @@ def main():
 
     sys.path.insert(0, str(BASE))
 
-    if args.compile:
-        stage_compile(args.episode)
-        from seo_publisher import build_package
-        script = json.loads((BASE / "episodes" / args.episode / "master_script.json")
-                            .read_text(encoding="utf-8-sig"))
-        package = build_package(script)
-        out = BASE / "episodes" / args.episode / "upload_package.json"
-        out.write_text(json.dumps(package, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"Upload package: {out}")
-        return
-
-    if not args.skip_generate:
-        if not args.idea:
-            ap.error("--idea is required unless --skip-generate")
-        stage_generate(args.episode, args.idea)
-
-    stage_parse_and_gate(args.episode)
-    print("\nNext: Claude Cowork processes pipeline/queue/approved/ against "
-          "klingai.com, then run qa_vision.py per clip, then --compile.")
+    run_episode(
+        episode=args.episode,
+        idea=args.idea,
+        compile_flag=args.compile,
+        skip_generate=args.skip_generate
+    )
 
 
 if __name__ == "__main__":

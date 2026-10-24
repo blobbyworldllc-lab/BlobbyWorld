@@ -237,6 +237,21 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 
 ---
 
+### 12.1 Muse Bridge Pipeline Architecture (`pipeline/muse_bridge.py`)
+- **Protocol**: Writes job JSONs to `inbox/<job_id>.json`. Muse's worker generates up to 6 clips every 15 minutes, writes `outbox/<job_id>/<name>.mp4` plus `result.json`, and records a `snapshot_id` per clip.
+- **Continuity & Chaining**: Submits one shot at a time in story order. Passes previous clip's `snapshot_id` as `resume_from_snapshot_id` to maintain character and set geometry.
+- **Client Bug Workaround**: Resolves the bug in Muse's reference `client.py` (which exits prematurely on `"status": "partial"`) by polling until status is strictly `"done"` or `"failed"`.
+- **Take Management & QA Order**: Downloads all takes to `pipeline/downloads/` first before evaluating QA. Evaluates technical check, character traits check, and continuity check sequentially.
+- **Automated Take Selection**: If Take 1 is unclear (`needs_manual_review`) but Take 2 passes cleanly (`qa_passed`), Take 2 is automatically selected. Manual review is only requested when no take passes and at least one is unclear.
+- **CLI Commands**:
+  - `python pipeline/muse_bridge.py --episode <ep>` (runs automated bridge loop)
+  - `python pipeline/muse_bridge.py approve <shot_id> --take <N>` (approves specific take & chains snapshot)
+  - `python pipeline/muse_bridge.py reject <shot_id>` (rejects shot and triggers prompt retry)
+  - `python pipeline/muse_bridge.py status --episode <ep>` (displays shot QA and snapshot chain table)
+- **Compile Gate Protection**: `run_pipeline.py --episode <ep> --compile` strictly refuses to compile unless all shots are `qa_passed`.
+
+---
+
 ## 13. Episode 6 Downbeat Alignment Matrix & Assembly Standards (`pipeline/assemble_ep006_supercool.py`)
 - **Master Video Output**: `output/Episode 6/BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p.mp4` (155.62s / 2:35.62 @ 24fps 1080p stereo).
 - **Saved Baseline Cut**: `output/Episode 6/BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p_v7_ALMOST_PERFECT_SAVED.mp4` (151.62s).
