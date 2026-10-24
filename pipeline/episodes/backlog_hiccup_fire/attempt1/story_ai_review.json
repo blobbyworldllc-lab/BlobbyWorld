@@ -1,0 +1,207 @@
+{
+  "scores": {
+    "hook": 6,
+    "clarity": 5,
+    "logic": 4,
+    "comedy": 7,
+    "characters": 6,
+    "stakes": 5,
+    "payoff": 5,
+    "freshness": 6,
+    "song_sync": 4
+  },
+  "scene_notes": [
+    {
+      "scene_id": 1,
+      "problem": "Hook is a gold sparkle bouncing Viv, but Flamewelp (the cause) is hidden and unexplained. Mom's mute 'finger to lips, point at clock, hand over candles' is a lot to read in 10s. Dialogue 'Can you help me keep the candles dark?' is addressed to nobody, since Flamewelp is not yet with Viv. Viv's exact end gaze and Flamewelp's covered snout are vague.",
+      "fix": "Show Flamewelp hiccuping a gold puff that bounces Viv (cause visible), then Flamewelp slaps paws over her snout. Mom's one clear action: places candles on cake, covers them with her hand, mimes 'no fire' and leaves. Viv turns to Flamewelp and nods 'we'll guard it'."
+    },
+    {
+      "scene_id": 2,
+      "problem": "Pure vocabulary filler: Zoom-Bot skids, spells CANDLE, nothing advances goal or problem. Six letters on six candles is also hard to read, and candle count conflicts with later sprinkle cake. Flamewelp merely watches, wasting her.",
+      "fix": "Merge spelling into a story beat: Zoom-Bot rolls in, sets letters on candles, and Flamewelp's nose twitches as a hiccup builds (rising tension). Keep skid gag. Or shorten to 5s and move the spelling into scene 3's aftermath."
+    },
+    {
+      "scene_id": 3,
+      "problem": "Cold open (3s teaser) is a droopy-candle result with no setup, and it's the weakest hook visual: static noodle candles. A toddler sees a quiet cake. Also logic: candles 'flop like wet noodles' from a small fire isn't established as the rule, and scene 1 had them unlit. Mom's goal says candles unlit, so the lit/droopy cake is the failure, yet 'Oops' reads mild.",
+      "fix": "Pick a more kinetic cold open: scene 6 (water arc hits clock, hands spin) or scene 4 (marshmallows popping and boinging). Keep scene 3 but have the candles wobble and flop one by one with a boing sound-gag for a bigger laugh."
+    },
+    {
+      "scene_id": 4,
+      "problem": "Too many actions: marshmallows pop, boing off two heads, land spelling PARTY, Zoom-Bot drapes cloth and leaves. Marshmallows landing in a perfect word is unmotivated magic. Why marshmallows calm a hiccup is unclear. Cake is covered by Zoom-Bot off-screen, a jump. Zoom-Bot exits to 'fetch a book' with no stated need, then book slides in 3 scenes later.",
+      "fix": "One action: Viv offers a marshmallow, HIC pops them all up; they boing off Viv's head and Flamewelp's nose. Spell PARTY as a bonus in the final landing only. Move cloth to scene 3's end (Zoom-Bot hides droopy cake). Have Viv say 'Zoom-Bot, we need a cure!' so the book errand is motivated."
+    },
+    {
+      "scene_id": 5,
+      "problem": "Astrid arrives and her action is the same shape as scenes 4 and 6 (cure, HIC ruins it). Three cure-fails in a row is repetitive. Astrid blowing a bubble is on-model, but 'hold breath in bubble' idea and foam hat are muddled: a pop makes foam?",
+      "fix": "Make this one different: Astrid's giant bubble lifts Flamewelp floating, each HIC makes the bubble bounce off the ceiling and walls like a pinball, then it pops and a soap-foam hat drops on her. Physical, new, readable."
+    },
+    {
+      "scene_id": 6,
+      "problem": "Water cure is the third identical beat. Wall clock 'spins wildly toward Mom's return' is the only time pressure, but Mom said 'wait for me' with no time limit; the clock gag never pays off (does Mom return early? Clock never shown again). Stakes feel invented. Also clock is high on wall; water arc distance unclear.",
+      "fix": "Establish in scene 1 that Mom returns when the clock's big hand hits the top (show a clearly marked time). Here the clock spins; in scenes 7-11 cut to the clock hand ticking closer so counting is a race. Show the clock stopping at the top exactly as the song hits ten and Mom enters."
+    },
+    {
+      "scene_id": 7,
+      "problem": "Solution arrives by book 'sliding in' from the hallway with no character shown pushing it. Zoom-Bot is listed in dialogue but not in the characters list. Viv's question and answer: Zoom-Bot asks 'what comes next?' and Viv answers himself, so the audience is told, not asked. The lesson is 'ask friends for help' but Viv just reads it; Astrid is passive.",
+      "fix": "Zoom-Bot rolls in with the book (add to characters), opens it to the dragon breathing and counting. Zoom-Bot asks 'what comes next?', pause, and Viv leaves it to the viewer before Flamewelp holds up four fingers. Astrid copies the breathing first, showing friends helping."
+    },
+    {
+      "scene_id": 8,
+      "problem": "Song visuals mostly match, but the balloon inflating on 'breathe in' is a new metaphor not stated in lyrics. Counting 1-5 plus five glowing numbers plus finger plus balloon in 10s is cluttered. Lyric 'count with me' with no one directing the viewer.",
+      "fix": "Show only the breath and the finger count: each 'one..five' number pops over a raised finger, one per beat. Keep balloon small and inflating gently; remove extra props. Characters look at the camera on 'with me'."
+    },
+    {
+      "scene_id": 9,
+      "problem": "'Hold it, wiggle, wiggle, shh' is four actions in 10s for one line. Squeaky wiggles, balloon toots and deflates are noise gags unrelated to the lyric 'shh' (balloon deflating contradicts 'hold it'). Bottom-wiggle with squeaks contradicts the calming tone. Also the balloon deflating means the held breath is lost.",
+      "fix": "Beat-for-beat: 'Hold it' = cheeks puffed, 'wiggle wiggle' = whole bodies wiggle, 'shh' = finger on lips and freeze with a comic wobble. Drop the toot, or do it as a tiny final gag after 'shh' (balloon leaks a squeak, all three try not to giggle)."
+    },
+    {
+      "scene_id": 10,
+      "problem": "Lyric counts six to ten but the visual shows five star balloons with fingers; 'five stars' end state plus ten fingers is confusing. The cure (tiny bubble pop on ten) was Astrid's bubble, not Flamewelp's own; fire is her trait, so a bubble from her mouth is off-model. Also the hiccups 'stop' but later one more HIC lights the candles.",
+      "fix": "On ten, Flamewelp opens her mouth and nothing comes out, silence, then she smiles and a tiny sparkle puff of smoke. Keep the stars one per number 6-10 (five stars lighting, which matches). Then the 'one last tiny HIC' is explicitly saved for scene 11 as a leftover she holds back."
+    },
+    {
+      "scene_id": 11,
+      "problem": "Biggest logic gap: Mom returns with a fresh cake because the first was ruined, but Mom never learned the first cake got ruined, and why a second cake already exists is unexplained. Hiccups 'stopped on ten' yet she HICs again. Lyric 'Candles glow' needs the HIC on the word; 'trembles' implies fear, off-tone. Astrid exits to ceiling for no reason. Mom must also know to let the dragon light candles (she told Viv to keep them dark).",
+      "fix": "Have Mom wink at the clock, reveal the new cake she was fetching (she planned a surprise cake all along, so her trip is the stakes: 'keep the first cake unlit until she's back'). Flamewelp holds in a giggle-hiccup, Mom nods, 'go ahead', and Flamewelp lights the candles on 'glow'. Cut the Astrid exit or keep her in frame."
+    },
+    {
+      "scene_id": 12,
+      "problem": "'Happy birthday, Viv, hooray!' is a lyric line with a throw-arms-up action, but the song never sings 'happy birthday' with the cake or wish. The wish and blowing out candles happens only in scene 14, AFTER the song, which is backward. Static end state. Astrid and the robots missing from the climactic celebration.",
+      "fix": "Place the candle blow-out here: on 'hooray' Viv blows out the candles, confetti pops, all friends (Astrid too) cheer. Then scene 14 becomes the hiccup gag without re-blowing."
+    },
+    {
+      "scene_id": 13,
+      "problem": "Pure filler vocabulary (FRIEND flags) with a completely new location and cast, not caused by anything. Bolt vacuuming confetti then 'sit on clean floor' contradicts the confetti still falling. Turbo/Bolt are round robot vacuums but the script gives no vacuum gag besides cleanup; the Bolt-fast/Turbo-slow joke is good but isolated.",
+      "fix": "Tie it to the story: the robots race to vacuum the foam, marshmallows and confetti that earlier cures made. Bolt zips, Turbo slowly arrives, and Zoom-Bot's flags spell FRIEND as the three cheer for each other (friends help). Keep it to one clear race shot."
+    },
+    {
+      "scene_id": 14,
+      "problem": "Ending contradicts the logline's clean timeline: Viv blows out the candles after the song, hiccups himself, and bounces like scene 1. The bounce is a fun callback, but it ends mid-motion with no resolution, and the lesson (breathe, count) isn't used by Viv; he hiccups and no one helps. Blobbies appear from nowhere and are unmotivated.",
+      "fix": "Keep the callback: Viv blows out candles, gets HIC-bounce, then Flamewelp, Astrid and Viv hold breath and count 'one, two, three' together, a quick lesson reuse. End on a freeze frame of everyone together, with the Blobbies already hiding behind balloons from scene 1."
+    }
+  ],
+  "overall_notes": [
+    "Fix the causal spine: make the stakes concrete and visible from scene 1 (Mom returns when the clock hand hits the top; show it), and use it throughout. Right now the clock is only a one-off gag in scene 6 and the second cake appears from nowhere in scene 11. Plan: Mom is fetching a second surprise cake, shown in scene 1.",
+    "Vary the middle. Scenes 4, 5 and 6 are the same beat (cure offered, HIC wrecks it). Give each a different physical gag and an escalating consequence (pop, pinball bubble, soaked clock). Cut or shrink the vocabulary filler (scenes 2 and 13) or fold them into the plot so no scene exists just to spell a word.",
+    "Make the song match beat-for-beat. One lyric line, one action, no extra props. Remove the balloon-toot and bubble-from-Flamewelp, make the ten-count visibly match the clock stopping, and move the candle blow-out into the 'hooray' line so the song ends on the birthday.",
+    "Show the lesson. Viv and the friends use breathing and counting at the end when Viv gets hiccups himself, and Astrid and Zoom-Bot visibly help, instead of only the book telling them. Pick a punchier cold open (the soaked spinning clock or popping marshmallows) in place of the droopy candles."
+  ],
+  "strongest_moment": "The gold-sparkle HIC that bounces Viv high in the opening, echoed by the same bounce on Viv himself at the end (scenes 1 and 14), plus Flamewelp's tiny leftover HIC lighting the candles exactly on 'glow'.",
+  "weak": [
+    "hook",
+    "clarity",
+    "logic",
+    "characters",
+    "stakes",
+    "payoff",
+    "freshness",
+    "song_sync"
+  ],
+  "verdict": "fail",
+  "history": [
+    {
+      "attempt": 0,
+      "scores": {
+        "hook": 5,
+        "clarity": 5,
+        "logic": 4,
+        "comedy": 6,
+        "characters": 5,
+        "stakes": 5,
+        "payoff": 5,
+        "freshness": 5,
+        "song_sync": 5
+      },
+      "verdict": "fail",
+      "weak": [
+        "hook",
+        "clarity",
+        "logic",
+        "comedy",
+        "characters",
+        "stakes",
+        "payoff",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 1,
+      "scores": {
+        "hook": 6,
+        "clarity": 5,
+        "logic": 4,
+        "comedy": 7,
+        "characters": 5,
+        "stakes": 5,
+        "payoff": 5,
+        "freshness": 5,
+        "song_sync": 4
+      },
+      "verdict": "fail",
+      "weak": [
+        "hook",
+        "clarity",
+        "logic",
+        "characters",
+        "stakes",
+        "payoff",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 2,
+      "scores": {
+        "hook": 6,
+        "clarity": 5,
+        "logic": 5,
+        "comedy": 6,
+        "characters": 6,
+        "stakes": 5,
+        "payoff": 5,
+        "freshness": 5,
+        "song_sync": 4
+      },
+      "verdict": "fail",
+      "weak": [
+        "hook",
+        "clarity",
+        "logic",
+        "comedy",
+        "characters",
+        "stakes",
+        "payoff",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 3,
+      "scores": {
+        "hook": 6,
+        "clarity": 5,
+        "logic": 4,
+        "comedy": 7,
+        "characters": 6,
+        "stakes": 5,
+        "payoff": 5,
+        "freshness": 6,
+        "song_sync": 4
+      },
+      "verdict": "fail",
+      "weak": [
+        "hook",
+        "clarity",
+        "logic",
+        "characters",
+        "stakes",
+        "payoff",
+        "freshness",
+        "song_sync"
+      ]
+    }
+  ]
+}

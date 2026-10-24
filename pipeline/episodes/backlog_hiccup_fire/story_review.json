@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "warnings": [
+    "scene 2: prop 'blue laser light' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 4: prop 'big bag of fluffy marshmallows' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 5: prop 'giant shimmering bubble' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 6: prop 'garden door' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 10: prop 'ten glowing blue dots on the wall' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 12: prop 'birthday cake with six unlit candles' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 14: prop 'birthday cake with six glowing candles' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere"
+  ],
+  "verdict": "pass"
+}

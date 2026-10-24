@@ -21,7 +21,14 @@ credentials.json
 output/
 temp/
 pipeline/downloads/
-pipeline/episodes/
+# Episode media and build files stay local; the script and its review notes are
+# tracked so the laptop and cloud sessions work on the same draft.
+pipeline/episodes/**
+!pipeline/episodes/**/
+!pipeline/episodes/**/master_script.json
+!pipeline/episodes/**/story_ai_review.json
+!pipeline/episodes/**/story_review.json
+!pipeline/episodes/**/writers_room.json
 pipeline/shorts/
 workspace/
 blobby_pipeline/workspace/

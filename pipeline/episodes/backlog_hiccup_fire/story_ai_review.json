@@ -1,0 +1,185 @@
+{
+  "scores": {
+    "hook": 6,
+    "clarity": 5,
+    "logic": 5,
+    "comedy": 7,
+    "characters": 6,
+    "stakes": 7,
+    "payoff": 6,
+    "freshness": 5,
+    "song_sync": 6
+  },
+  "scene_notes": [
+    {
+      "scene_id": 1,
+      "problem": "Cold open is scene 2, so scene 1 repeats the teaser's setting. Scene 1 itself is mostly Mom talking and tapping a clock: abstract (big hand/star/cake icon) for a 3-year-old, and the hook is a tiny sneeze-puff. Viv is described as 'his' and Mom leaves for the cake with no visible reason. Mom says 'Puff the candles' before hiccups exist.",
+      "fix": "Open on a big, instantly readable image: Flamewelp sneezes, the banner whips off and wraps around Viv's head. Mom points to the clock star, mimes a cake with her hands, waves bye. Make the clock simple: a bright star mark and a chunky red hand with a visible goal. Cut dialogue to one line: 'Cake when the hand hits the star!'"
+    },
+    {
+      "scene_id": 2,
+      "problem": "As the 3-second teaser it asks the viewer to read Zoom-Bot's laser scan, a 'blup' belly glow and a spark boing, all in one shot with three actions. The first HIC and the clock jump are the real hook but are buried. Viv pointing at marshmallows is a cryptic end state.",
+      "fix": "Make the teaser one image: Flamewelp HICs and a golden spark-puff launches Viv bouncing onto the sofa, with Viv's delighted face. Move the Zoom-Bot scan to a separate quick beat or drop it, since Zoom-Bot has no function afterwards. Let the scene end on the clock star flash, with Viv's thought of a marshmallow shown in the next scene."
+    },
+    {
+      "scene_id": 3,
+      "problem": "The thought bubble is a sound-off reading challenge, and 'Open wide!' marshmallow-feeding is the first of three cures with the same shape: idea, hic, mess. Zoom-Bot's role is just watching.",
+      "fix": "Show it physically: Viv stretches up with a marshmallow, Flamewelp opens wide, HIC, the bag bursts and marshmallows rain on all three, ending with Flamewelp's apologetic wing-cover and Viv's marshmallow hat. Skip the thought bubble or make it a single clear icon."
+    },
+    {
+      "scene_id": 4,
+      "problem": "Zoom-Bot slurps marshmallows and becomes a balloon: a vacuum inflating off-model, and it floats out the door for no reason. Viv and Flamewelp just watch, so the goal stalls. Clock jump arrives without a cause.",
+      "fix": "Keep the balloon gag (a strong visual) but give a cause: Zoom-Bot gets a HIC-spark in the tail, then puffs up and bobs to the ceiling, where it stays visible and bumps things in later scenes. Show the clock hand jumping visibly on the same beat as Flamewelp's hiccup."
+    },
+    {
+      "scene_id": 5,
+      "problem": "Astrid enters for no reason and Viv's thought bubble repeats the scene 3 device. Viv points and Astrid blows a bubble over Flamewelp's head: the idea is not Viv's attempt but an arrival. 'Bubbles in, hiccup out' is a rhyme a toddler can't map.",
+      "fix": "Astrid arrives on a bubble trail; Viv waves her over and points to Flamewelp's mouth. Astrid blows a bubble and Flamewelp's hic goes INTO it, with a visible gold dot floating inside. One action: the bubble swells."
+    },
+    {
+      "scene_id": 6,
+      "problem": "Too many events in 10s (pinball bounce, Astrid exits, Viv exits, clock jump). Viv leaves Flamewelp alone mid-crisis, then in scene 7 appears to have summoned Turbo and Bolt, but Viv isn't in scene 7. Flamewelp alone contradicts the 'stay close' lesson in a muddled way.",
+      "fix": "Let the bubble ping around and pop on the window, with Astrid chasing it out laughing. Viv stays and calls for help, and the garden door opens on Turbo and Bolt in the next shot. Keep Viv in frame beside Flamewelp until the hug."
+    },
+    {
+      "scene_id": 7,
+      "problem": "Weakest scene. Turbo and Bolt arrive with a BOO trick no one asked for, so it's a prank not a cure. Viv is absent, the leap-sticking gag is complex ('golden sparkle glue'), and A-G-A-I-N letters are too small a payoff. They also exit stuck together, carrying nothing forward. Names Turbo/Bolt are never told apart (classic vs modern).",
+      "fix": "Make it a race gag: Turbo and Bolt zoom in at the same time, race to the front, and both pop up behind Flamewelp with BOO. He leaps, HIC, and they stick bumper-to-bumper and spin like a top. Keep Viv in frame, laughing. Give Turbo and Bolt clear silhouettes (Turbo with a chunky antenna, Bolt with a sleek light ring). Make 'again' a spoken word only, or show it as a big letter bounce."
+    },
+    {
+      "scene_id": 8,
+      "problem": "Too much in one shot: Viv returns, Zoom-Bot returns, a spark ring pushes him back, scoot, hug, F-R-I-E-N-D spelling, laser. The spelling prompt interrupts the emotional turning point.",
+      "fix": "One action: Viv rushes in against the spark ring, falls to his knees, hugs Flamewelp, who goes calm. Give the hug the full 10s with a warm glow. Move the F-R-I-E-N-D letters to appear softly from the glow, with Zoom-Bot's spell-along as a brief second beat."
+    },
+    {
+      "scene_id": 9,
+      "problem": "The breathing lesson is the climax but it is a quiet, abstract demonstration (paw on belly, B-R-E-A-T-H-E letters, Zoom-Bot deflating, ten dots appearing). Several ideas packed together. Zoom-Bot's deflation is a hidden cause chain.",
+      "fix": "Show one clear action: Viv places the paw on Flamewelp's belly and both breathe in with bellies visibly rising and falling, and the hic sparks get smaller each time. Let Zoom-Bot's deflation be a separate comic beat in scene 11. Make the dots appear by Viv tapping the wall."
+    },
+    {
+      "scene_id": 10,
+      "problem": "Lyrics don't match pictures: 'Hold it' and 'feel alive' conflict with calm. 'Breathe in slow' paired with a bounce is mixed. The lyric 'feel alive' is hard to show, and holding breath is the opposite of the hiccup cure for toddlers. Counting 1-5 in 10 seconds with five dots is fine but the chant is long.",
+      "fix": "Rewrite the lyric to simple actions: 'Breathe in slow, one, two, three, four, five, / Tummy up, tummy up, feel it rise!' Show tummy rising with each number and a dot lighting. Drop the hold/bounce."
+    },
+    {
+      "scene_id": 11,
+      "problem": "Six through nine plus 'Ten' and a hic-cloud popping is a lot for one shot; Zoom-Bot exits for no reason; the dots and lyrics ('off you go') only partly sync with deflating bellies. The cloud popping while waving is nice but the cure is not clearly seen as the result of breathing.",
+      "fix": "Light one dot per number with the belly sinking each time, and the hic-cloud shrinks as dots fill. On 'Ten' the cloud floats off and pops. Keep Zoom-Bot in frame and have its pffft shrink it to normal."
+    },
+    {
+      "scene_id": 12,
+      "problem": "Mom enters, sets the cake, and exits again to fetch a camera. That's a pointless exit that wastes the payoff and denies Mom's celebration. The 'pop' from the garden and happy beeps are unexplained.",
+      "fix": "Mom stays: the hand clicks on the star, she walks in with the glowing cake, and the three cheer. Remove the camera exit and the garden pop."
+    },
+    {
+      "scene_id": 13,
+      "problem": "Astrid arrives just to join in, so the candle-lighting lacks the central relation between Viv and Flamewelp. Cake appeared with 'six unlit candles' while Mom is absent; the moment loses emotion. Flamewelp stands on the table edge near the cake, which is a safety-ish image.",
+      "fix": "Flamewelp takes one calm breath, with Viv's hand on his belly, and lights each candle in turn with a tiny gentle puff, with Mom and Astrid watching. Keep Flamewelp on the floor or a chair beside the table."
+    },
+    {
+      "scene_id": 14,
+      "problem": "Mom re-enters with a camera (continuity: she never left in my fix), Astrid exits via a note-only transition, and the marshmallow hat is dropped in at the end, but was never kept visible. Zoom-Bot's 'hic' is off-screen, so the final gag is invisible. Blowing out the candles while Flamewelp has just lit them is fine, but a hug plus confetti is generic.",
+      "fix": "Everyone takes a breath and blows out the candles together on three, confetti bursts. Final gag on screen: Zoom-Bot, in frame, catches a tiny hic and a golden puff bounces the marshmallow hat onto Viv's head. End on a group hug."
+    }
+  ],
+  "overall_notes": [
+    "The core idea is strong, but Viv's solution is a calm breathing lesson, while the episode's escalating chaos is only loosely tied to the clock goal. Make the clock a bold, simple device: a chunky hand that visibly jumps on every setback, and make every failure cost visible time.",
+    "Cut the density: many shots carry 3-5 actions plus thought bubbles, letters and a clock flash. Rebuild each shot as one readable action with one clear face, and remove thought bubbles (a sound-off 3-year-old can't read them). Turbo and Bolt, Zoom-Bot and Astrid need real jobs, not cameos.",
+    "Fix the continuity: Viv leaves Flamewelp alone in scene 6, Zoom-Bot's exits and hic are unexplained, Mom exits for a camera, and the teaser (scene 2) is a crowded shot. Keep Viv, and the cure, beside Flamewelp from the setbacks onward so the 'stay close' lesson is shown.",
+    "Rewrite the song so lyrics are simple actions that match the pictures (tummy rises on 'in', sinks on 'out', one dot per number), and drop the 'hold it, feel alive' bounce that contradicts the calm. Cure and the song should be the same action."
+  ],
+  "strongest_moment": "Scene 8's hug: Viv pushing through the ring of sparks to hug Flamewelp, who goes calm. It's the emotional turn and shows 'stay close' without lecturing. Keep it, along with the escalating hiccup gags (marshmallow snow, Zoom-Bot balloon) and the bubble-pinball.",
+  "weak": [
+    "hook",
+    "clarity",
+    "logic",
+    "characters",
+    "payoff",
+    "freshness",
+    "song_sync"
+  ],
+  "verdict": "fail",
+  "history": [
+    {
+      "attempt": 0,
+      "scores": {
+        "hook": 5,
+        "clarity": 6,
+        "logic": 4,
+        "comedy": 6,
+        "characters": 5,
+        "stakes": 6,
+        "payoff": 6,
+        "freshness": 4,
+        "song_sync": 5
+      },
+      "verdict": "fail",
+      "weak": [
+        "hook",
+        "clarity",
+        "logic",
+        "comedy",
+        "characters",
+        "stakes",
+        "payoff",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 1,
+      "rewrite_rejected": [
+        "scene 12: too much happens in one shot (3 sentences, 0 'then'); split it so each shot has one clear action"
+      ]
+    },
+    {
+      "attempt": 2,
+      "scores": {
+        "hook": 6,
+        "clarity": 5,
+        "logic": 5,
+        "comedy": 7,
+        "characters": 5,
+        "stakes": 6,
+        "payoff": 6,
+        "freshness": 5,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "hook",
+        "clarity",
+        "logic",
+        "characters",
+        "stakes",
+        "payoff",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 3,
+      "scores": {
+        "hook": 6,
+        "clarity": 5,
+        "logic": 5,
+        "comedy": 7,
+        "characters": 6,
+        "stakes": 7,
+        "payoff": 6,
+        "freshness": 5,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "hook",
+        "clarity",
+        "logic",
+        "characters",
+        "payoff",
+        "freshness",
+        "song_sync"
+      ]
+    }
+  ]
+}

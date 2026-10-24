@@ -1,0 +1,493 @@
+{
+  "episode_id": "ep007",
+  "title": "Hiccup Fire!",
+  "logline": "On Viv's birthday, baby dragon Flamewelp gets the hiccups and every HIC puffs a tiny harmless fire. Silly cures make silly messes while the wall clock races toward Mom's return, until the friends breathe, wiggle and count to ten together. The hiccups stop on ten, one last tiny HIC lights the new cake's candles, and then Viv blows them out and gets the hiccups himself!",
+  "story": {
+    "goal": "Keep the birthday candles unlit until Mom comes back with the cake, so everyone can sing for Viv.",
+    "obstacle": "Flamewelp's hiccups puff tiny fires at the wrong moments. The first HIC droops the candles on the first cake. Each new cure goes wrong in a different way: marshmallows pop, a bubble bursts, and a water arc soaks the wall clock so its hands spin wildly toward Mom's return.",
+    "resolution": "Curious Viv opens Zoom-Bot's picture book himself, sees a dragon breathing slowly and counting on its fingers, and copies it with Flamewelp. Viv, Astrid and Flamewelp breathe, hold, wiggle and count to ten, and the hiccups stop on ten. Mom sets down a fresh sprinkle cake, and Flamewelp's one tiny leftover HIC lights its candles on 'glow'.",
+    "lesson": "When something feels bumpy, breathe slowly, count and ask friends for help. Good friends help each other, and silly surprises can turn out just right."
+  },
+  "educational_hooks": {
+    "spelling_words": [
+      "candle",
+      "party",
+      "friend"
+    ],
+    "math_concept": "counting to 100 (episode focus: counting slowly from 1 to 10, the first step on the way to 100)"
+  },
+  "song": {
+    "title": "Count Slow, Hiccups Go",
+    "lyrics": [
+      "Breathe in slow and count with me,",
+      "One, two, three, four, five!",
+      "Hold it, wiggle, wiggle, shh,",
+      "Six, seven, eight, nine, ten!",
+      "Candles glow, now make a wish,",
+      "Happy birthday, Viv, hooray!"
+    ]
+  },
+  "cold_open_scene_id": 3,
+  "scenes": [
+    {
+      "id": 1,
+      "start": "0:00",
+      "end": "0:10",
+      "location": "Living room birthday corner",
+      "purpose": "hook",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Mom",
+        "Flamewelp"
+      ],
+      "enters": [
+        "Mom",
+        "Flamewelp"
+      ],
+      "exits": [
+        "Mom"
+      ],
+      "props": [
+        "birthday cake with unlit candles",
+        "party balloons",
+        "wall clock",
+        "kitchen door",
+        "hallway doorway"
+      ],
+      "action": "A gold sparkle puff from the hallway doorway bounces Viv high into the air beside the table. Mom lays a hand over the candles, puts a finger to her lips, points at the wall clock and walks out the kitchen door.",
+      "end_state": "Viv stands beside the table with the cake and unlit candles, wide-eyed, looking at the hallway doorway. The kitchen door is closed behind Mom. Flamewelp sits just inside the hallway doorway with her paws over her snout and a few fading gold sparkles around her.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Viv",
+          "line": "Whoa! Can you help me keep the candles dark?"
+        },
+        {
+          "speaker": "Mom",
+          "line": "Wait for me, birthday boy!"
+        }
+      ],
+      "camera": "Opens instantly on the gold puff bursting under Viv mid-bounce, balloons bouncing in the foreground. Tilt up as he floats, then a gentle push-in on Mom's hand over the candles and her pointing at the clock. Ends wide on Viv and the doorway.",
+      "mood": "Bright, bouncy, surprised"
+    },
+    {
+      "id": 2,
+      "start": "0:10",
+      "end": "0:20",
+      "location": "Living room birthday corner",
+      "purpose": "setup",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Zoom-Bot",
+        "Flamewelp"
+      ],
+      "enters": [
+        "Zoom-Bot"
+      ],
+      "exits": [],
+      "props": [
+        "glowing letter display",
+        "rug",
+        "birthday cake with unlit candles"
+      ],
+      "action": "Zoom-Bot rolls in from the hallway, skids and spins on the rug, and its glowing letters C-A-N-D-L-E hop onto the six candles, one letter on each.",
+      "end_state": "Zoom-Bot sits wobbling on the rug under the six glowing letters floating above the six unlit candles. Viv claps beside the table. Flamewelp still sits by the hallway doorway, watching with big eyes.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Zoom-Bot",
+          "line": "Beep boop! Whee! C-A-N-D-L-E, candle!"
+        }
+      ],
+      "camera": "Low-angle medium shot of Zoom-Bot sliding in from the left and spinning on the rug, then a gentle orbit as each letter hops onto a candle. Ends on Zoom-Bot wobbling under the glowing letters.",
+      "mood": "Warm, funny, cheerful"
+    },
+    {
+      "id": 3,
+      "start": "0:20",
+      "end": "0:30",
+      "location": "Living room birthday corner",
+      "purpose": "problem",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Zoom-Bot",
+        "Flamewelp"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "tiny harmless fire puff",
+        "birthday cake with candles"
+      ],
+      "action": "Flamewelp hiccups, and a tiny fire puff lights all six candles, which flop over like wet noodles.",
+      "end_state": "The six lit candles droop over the cake like wet noodles and the glowing letters have faded away. Flamewelp gasps with both paws over her mouth. Viv and Zoom-Bot stare at the cake with wide eyes.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Flamewelp",
+          "line": "HIC! Oops!"
+        }
+      ],
+      "camera": "Wide shot on Flamewelp's HIC, a fast push-in as the candles light and flop like noodles, and a cut to her gasping face. Holds on the droopy candles.",
+      "mood": "Surprised, silly, gentle suspense"
+    },
+    {
+      "id": 4,
+      "start": "0:30",
+      "end": "0:40",
+      "location": "Living room birthday corner",
+      "purpose": "setback",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Zoom-Bot",
+        "Flamewelp"
+      ],
+      "enters": [],
+      "exits": [
+        "Zoom-Bot"
+      ],
+      "props": [
+        "cloth",
+        "bowl of marshmallows"
+      ],
+      "action": "Viv holds out a bowl of marshmallows to calm Flamewelp, and her HIC pops them up like popcorn. They boing off Viv's head and Flamewelp's nose and land back in the bowl in a row spelling P-A-R-T-Y.",
+      "end_state": "Viv sits on the rug holding the bowl with P-A-R-T-Y marshmallows in a row, and Flamewelp slumps with embarrassed ears. The droopy cake is under a cloth Zoom-Bot has draped, and Zoom-Bot is rolling out the hallway doorway to fetch a book.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Zoom-Bot",
+          "line": "Beep boop! P-A-R-T-Y, party! I'll find a book!"
+        }
+      ],
+      "camera": "Over-the-shoulder shot of the bowl, a close-up of marshmallows puffing up, then a wide slow-motion shot of the boings off Viv's head and Flamewelp's nose. Ends on the marshmallows landing in a P-A-R-T-Y row.",
+      "mood": "Funny, bouncy, a little sheepish"
+    },
+    {
+      "id": 5,
+      "start": "0:40",
+      "end": "0:50",
+      "location": "Living room birthday corner",
+      "purpose": "attempt",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Astrid"
+      ],
+      "enters": [
+        "Astrid"
+      ],
+      "exits": [],
+      "props": [
+        "giant soap bubble",
+        "cushions",
+        "foam hat"
+      ],
+      "action": "Astrid flies in and blows a giant bubble around Flamewelp, who floats inside it with puffed cheeks holding her breath. A HIC pops the bubble and foam lands on her head like a hat.",
+      "end_state": "Flamewelp sits on a cushion wearing a puffy soap-foam hat with her cheeks relaxed and embarrassed. Viv sits beside her giggling with his hands on his cheeks. Astrid hovers nearby with a small bubble on her nose.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Astrid",
+          "line": "Hold your breath in a bubble!"
+        },
+        {
+          "speaker": "Flamewelp",
+          "line": "HIC! Sorry!"
+        }
+      ],
+      "camera": "Floating camera drifts up with the giant bubble to a close-up of Flamewelp's puffed cheeks, then the HIC pops it. Drops into a wide shot ending on the foam hat.",
+      "mood": "Silly, bubbly, sparkly"
+    },
+    {
+      "id": 6,
+      "start": "0:50",
+      "end": "1:00",
+      "location": "Living room birthday corner",
+      "purpose": "setback",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Astrid"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "cup of water",
+        "wall clock"
+      ],
+      "action": "Viv holds a cup of water to Flamewelp's lips, and her HIC shoots the water up in a big arc that splashes onto the wall clock. Its hands spin wildly.",
+      "end_state": "The dripping wall clock fills the top of the frame with its hands spinning wildly. Viv points up at it with a worried face. Flamewelp and Astrid stare up at it with open mouths.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Viv",
+          "line": "Uh-oh! The clock is racing!"
+        }
+      ],
+      "camera": "Close-up of the cup, a fast tilt up following the water arc, then a big hero shot of the soaked clock with its hands whirling. Holds on the spinning hands.",
+      "mood": "Silly, hurried, a little suspenseful"
+    },
+    {
+      "id": 7,
+      "start": "1:00",
+      "end": "1:10",
+      "location": "Living room birthday corner",
+      "purpose": "solution",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Astrid"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "picture book",
+        "glowing numbers"
+      ],
+      "action": "Zoom-Bot's picture book slides across the rug from the hallway doorway. Viv opens it, sees a dragon breathing slowly and counting on its fingers, and copies it with Flamewelp.",
+      "end_state": "Viv and Flamewelp sit on the rug with the open book between them, breathing slowly, and Viv holds up three fingers. Astrid sits beside them watching.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Zoom-Bot",
+          "line": "Beep boop! One, two, three... what comes next?"
+        },
+        {
+          "speaker": "Viv",
+          "line": "Four!"
+        }
+      ],
+      "camera": "Medium shot of the book sliding in, a close-up of Viv's eyes widening at the dragon picture with glowing 1, 2, 3, then a held 2-second pause after the question so viewers can answer aloud. Ends on Viv and Flamewelp breathing together.",
+      "mood": "Hopeful, curious, bright"
+    },
+    {
+      "id": 8,
+      "start": "1:10",
+      "end": "1:20",
+      "location": "Living room birthday corner",
+      "purpose": "song",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Astrid",
+        "Flamewelp"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "balloon",
+        "glowing numbers"
+      ],
+      "action": "On the first line, all three breathe in slowly and a balloon in the middle of the circle inflates. On the second line, each number from one to five pops up as a finger rises.",
+      "end_state": "Viv, Astrid and Flamewelp sit in a circle on the rug around the big round balloon, each holding up five fingers, with five glowing numbers floating above them.",
+      "lyrics": [
+        "Breathe in slow and count with me,",
+        "One, two, three, four, five!"
+      ],
+      "dialogue": [],
+      "camera": "Fixed eye-level shot of the circle. A push-in on the inflating balloon, then a clear view of each finger and number from one to five so children can count along.",
+      "mood": "Soothing, rhythmic, magical"
+    },
+    {
+      "id": 9,
+      "start": "1:20",
+      "end": "1:30",
+      "location": "Living room birthday corner",
+      "purpose": "song",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Astrid",
+        "Flamewelp"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "squeaky balloon"
+      ],
+      "action": "On 'hold it' all three puff their cheeks. On 'wiggle, wiggle' their bottoms wiggle with squeaks, and on 'shh' they put a finger to their lips and freeze as the balloon toots and deflates.",
+      "end_state": "Viv, Astrid and Flamewelp sit frozen in the circle with fingers on their lips, and the flat balloon lies on the rug between them.",
+      "lyrics": [
+        "Hold it, wiggle, wiggle, shh,"
+      ],
+      "dialogue": [],
+      "camera": "Low front-facing shot of the circle. A tight cheek close-up on 'hold it', a wide shot of the wiggle, then a still close-up on the shh and the balloon deflating.",
+      "mood": "Playful, hushed, rhythmic"
+    },
+    {
+      "id": 10,
+      "start": "1:30",
+      "end": "1:40",
+      "location": "Living room birthday corner",
+      "purpose": "song",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Astrid",
+        "Flamewelp"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "glowing star balloons"
+      ],
+      "action": "Each number from six to ten lights one star balloon above the circle as another finger goes up. On ten, Flamewelp opens her mouth for a HIC and only a tiny bubble pops out, and everyone cheers.",
+      "end_state": "Five star balloons glow above the circle. Viv, Astrid and Flamewelp sit with all ten fingers up, cheering, and a tiny bubble floats above Flamewelp's smile.",
+      "lyrics": [
+        "Six, seven, eight, nine, ten!"
+      ],
+      "dialogue": [],
+      "camera": "Fixed low shot of the circle so each star and finger can be seen. A golden sparkle burst on ten, then a close-up of Flamewelp's mouth and the tiny bubble.",
+      "mood": "Joyful, building, magical"
+    },
+    {
+      "id": 11,
+      "start": "1:40",
+      "end": "1:50",
+      "location": "Living room birthday corner",
+      "purpose": "song",
+      "transition": "Mom walks in through the kitchen door while Astrid flutters up out of frame to the ceiling balloons.",
+      "characters": [
+        "Viv",
+        "Mom",
+        "Flamewelp"
+      ],
+      "enters": [
+        "Mom"
+      ],
+      "exits": [
+        "Astrid"
+      ],
+      "props": [
+        "freshly frosted sprinkle cake with new unlit candles",
+        "tiny harmless fire puff",
+        "wall light switch"
+      ],
+      "action": "Mom sets a fresh sprinkle cake on the table, and Flamewelp trembles. One tiny HIC lights the candles exactly on 'glow', and Mom flips the switch to dim the room.",
+      "end_state": "The room is dim and the sprinkle cake's candles glow. Mom stands with her hand on the switch and a delighted smile. Viv stands with his eyes closed making a wish, and Flamewelp covers her mouth, giggling.",
+      "lyrics": [
+        "Candles glow, now make a wish,"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mom",
+          "line": "Oh, how pretty!"
+        }
+      ],
+      "camera": "Slow dolly-in on the sprinkle cake as Mom sets it down, a close-up of Flamewelp trembling, then the tiny HIC lights the candles on 'glow'. Ends on Viv's closed eyes with the candle glow on his face.",
+      "mood": "Magical, tender, triumphant"
+    },
+    {
+      "id": 12,
+      "start": "1:50",
+      "end": "2:00",
+      "location": "Living room birthday corner",
+      "purpose": "song",
+      "transition": "",
+      "characters": [
+        "Viv",
+        "Mom",
+        "Flamewelp"
+      ],
+      "enters": [],
+      "exits": [],
+      "props": [
+        "birthday cake with lit candles",
+        "party balloons",
+        "confetti"
+      ],
+      "action": "On 'hooray' Viv, Mom and Flamewelp throw their arms up as confetti and balloons rise together.",
+      "end_state": "Viv, Mom and Flamewelp stand by the table with their arms up under rising confetti and balloons, the candles still glowing.",
+      "lyrics": [
+        "Happy birthday, Viv, hooray!"
+      ],
+      "dialogue": [],
+      "camera": "Gentle orbit around the three, then a pull-up to a wide shot as arms shoot up on 'hooray' and confetti and balloons rise.",
+      "mood": "Joyful, warm, bursting"
+    },
+    {
+      "id": 13,
+      "start": "2:00",
+      "end": "2:10",
+      "location": "Living room floor",
+      "purpose": "celebration",
+      "transition": "The camera swings down from the table to the floor, where the robot friends roll in as Mom carries the cloth-covered first cake out the kitchen door in the background.",
+      "characters": [
+        "Zoom-Bot",
+        "Turbo",
+        "Bolt"
+      ],
+      "enters": [
+        "Zoom-Bot",
+        "Turbo",
+        "Bolt"
+      ],
+      "exits": [
+        "Mom"
+      ],
+      "props": [
+        "confetti",
+        "letter flags F-R, I-E, N-D"
+      ],
+      "action": "Bolt zooms across the floor sucking up confetti, Zoom-Bot follows and slow Turbo trails behind, and the letter flags F-R-I-E-N-D pop up on their backs.",
+      "end_state": "Bolt, Zoom-Bot and Turbo sit in a row on the clean floor with the flags F-R-I-E-N-D standing up on their backs and their wheels spinning happily.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Bolt",
+          "line": "Zoom zoom! First!"
+        },
+        {
+          "speaker": "Zoom-Bot",
+          "line": "Beep boop! F-R-I-E-N-D, friend!"
+        },
+        {
+          "speaker": "Turbo",
+          "line": "Steady... last, but here!"
+        }
+      ],
+      "camera": "Low tracking shot following Bolt as he sweeps up confetti, then Zoom-Bot, then Turbo, ending on a wide shot as the flags pop up one after another.",
+      "mood": "Playful, proud, funny"
+    },
+    {
+      "id": 14,
+      "start": "2:10",
+      "end": "2:20",
+      "location": "Living room birthday corner",
+      "purpose": "celebration",
+      "transition": "The camera swings back up to the table, where Viv and Flamewelp stand by the glowing sprinkle cake and the Blobbies peek out from behind the balloons.",
+      "characters": [
+        "Viv",
+        "Flamewelp",
+        "Blobbies"
+      ],
+      "enters": [
+        "Blobbies"
+      ],
+      "exits": [],
+      "props": [
+        "birthday cake with lit candles",
+        "party balloons",
+        "golden sparkles"
+      ],
+      "action": "Viv blows out the candles in one giant breath, then a HIC puffs a gold sparkle under him and bounces him up into the air just like the opening, while Flamewelp and the Blobbies laugh and bounce.",
+      "end_state": "Viv is mid-bounce high in the air with a huge smile and gold sparkles bursting under him. Flamewelp hops with giggles beside the table, and the Blobbies bounce around the balloons, all still moving.",
+      "lyrics": [],
+      "dialogue": [
+        {
+          "speaker": "Viv",
+          "line": "Hic! Whoa!"
+        }
+      ],
+      "camera": "Close-up of Viv taking a giant breath and blowing out the candles, then a quick whip to the gold puff that bounces him up, echoing scene 1. Ends on a moving tilt up following his bounce with the Blobbies and Flamewelp bouncing below.",
+      "mood": "Joyful, funny, warm"
+    }
+  ]
+}
