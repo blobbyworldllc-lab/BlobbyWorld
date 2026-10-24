@@ -1,0 +1,164 @@
+{
+  "title": "Brush Your Teeth, Flamewelp!",
+  "logline": "At bedtime, sleepy baby dragon Flamewelp keeps yawning stinky green clouds instead of brushing. Helper after helper fails, until Viv sees it and decides on a silly slip-and-twirl that makes Flamewelp giggle, the brush goes in, and his next yawn turns golden. In Blobby World, Flamewelp's yawn colour shows his habits: green when he skips them, golden when he does them.",
+  "story": {
+    "goal": "Get the toothbrush into Flamewelp's mouth before the glowing star climbs to the top rung of the wall ladder and the bathroom goes to sleep-time dim with his teeth still green.",
+    "obstacle": "Flamewelp's sleepy yawns get bigger with every try, and each helper fails a different way. The yawn blasts the brush out of reach, pops Astrid's bubbles, balloons the Blobbies up to the ceiling, and finally makes Flamewelp turn his back with his mouth shut. The star climbs a rung after each failure.",
+    "resolution": "After watching everyone fail, Viv chooses on purpose to do a silly slip-and-twirl with his toothbrush held up like a microphone. Flamewelp giggles, copies the twirl with his mouth wide open, and the brush slides in. They sing and brush up, down and round, count ten strokes that shrink the Blobbies back to normal, and his next yawn is golden sparkles that spring the flowers back up and give the star its last click to the top.",
+    "lesson": "Brush your teeth every night. It keeps your breath fresh and your smile sparkling, and when brushing feels hard, being silly together makes it fun."
+  },
+  "song_hook": "Brush up, brush down, make your smile the best in town! / Brush round and round, sparkles all around! (Kids copy the move: toothbrush hand goes up and down, then circles round and round at the mouth.)",
+  "cold_open_beat": 5,
+  "beats": [
+    {
+      "n": 1,
+      "purpose": "hook",
+      "what_happens": "Flamewelp's huge yawn blasts a fat green stink cloud into Viv's face in the first second: his hair blows back and his eyes cross.",
+      "who": [
+        "Flamewelp",
+        "Viv"
+      ],
+      "where": "Blobby home bathroom with a window pot of three upright flowers and a big glowing star on the first rung of a wall ladder. Viv holds a toothbrush.",
+      "because": "Opens mid-action with the yawn already hitting Viv. The glowing star low on the ladder is the one visible clock: if it reaches the top rung, the lights dim and sleepy Flamewelp falls asleep with green teeth."
+    },
+    {
+      "n": 2,
+      "purpose": "problem",
+      "what_happens": "Flamewelp tugs the shower curtain around himself and Viv pulls it open, so the next yawn blasts the toothbrush out of Viv's hand and up into a cup on a high shelf with a clear plop.",
+      "who": [
+        "Flamewelp",
+        "Viv"
+      ],
+      "where": "Blobby home bathroom",
+      "because": "The green cloud already made Flamewelp shy, so he hid behind the curtain with only his tail tip poking out. Viv opened it, and the unblocked yawn is bigger and puts the brush out of reach. The whole flower pot wilts at once."
+    },
+    {
+      "n": 3,
+      "purpose": "attempt",
+      "what_happens": "Astrid flies in through the window holding her nose, and her wing gust knocks the brush down from the cup into Viv's hand.",
+      "who": [
+        "Astrid",
+        "Viv",
+        "Flamewelp"
+      ],
+      "where": "Blobby home bathroom",
+      "because": "The green cloud drifted out the open window and Astrid followed the stink. Only she can fly up to the shelf. With the brush back, the problem is now Flamewelp himself, who clamps his mouth shut and puffs his cheeks."
+    },
+    {
+      "n": 4,
+      "purpose": "setback",
+      "what_happens": "Astrid blows a line of bubbles toward Flamewelp. He snaps his mouth shut with puffed cheeks, then the yawn escapes and pops the bubbles one by one, leaving a single bubble stuck on Astrid's snout and her goofy cross-eyed face.",
+      "who": [
+        "Flamewelp",
+        "Astrid",
+        "Viv"
+      ],
+      "where": "Blobby home bathroom",
+      "because": "Astrid tried to tempt Flamewelp to open wide with bubbles, but the puffed-up yawn burst out and popped them all. The star climbs to the second rung."
+    },
+    {
+      "n": 5,
+      "purpose": "setback",
+      "what_happens": "Mom kneels and holds out a tiny brush with a patient smile. Flamewelp's cheeks puff up, then he pops the yawn and the Blobbies swell into balloons and float up to the ceiling.",
+      "who": [
+        "Mom",
+        "Flamewelp",
+        "Blobbies"
+      ],
+      "where": "Blobby home bathroom, near the doorway",
+      "because": "The pop of the bubbles brought Mom and the Blobbies to the doorway. This yawn is the biggest yet, so the Blobbies balloon up and bob at the ceiling, and green goo drips down into a puddle. Mom's brush stays out as a Blobby bobs past her face. The star climbs to the third rung."
+    },
+    {
+      "n": 6,
+      "purpose": "attempt",
+      "what_happens": "Viv steps in and does a silly show-me brushing of his own teeth with big chomps, but Flamewelp's eyes droop, he turns his back and tucks his head under his wing with his mouth shut.",
+      "who": [
+        "Viv",
+        "Flamewelp"
+      ],
+      "where": "Blobby home bathroom, beside the green goo puddle",
+      "because": "Mom's try failed, so Viv tries to show Flamewelp how with a goofy mime. Flamewelp is too sleepy and shy, so he hides his mouth completely, which is the hardest problem yet. The star climbs to the fourth rung, one below the top."
+    },
+    {
+      "n": 7,
+      "purpose": "solution",
+      "what_happens": "Viv sags, then Zoom-Bot rolls in and spins once on the goo puddle. Viv grins, chooses to slide into a silly twirl with his toothbrush held up like a microphone, and Flamewelp peeks out and giggles.",
+      "who": [
+        "Viv",
+        "Zoom-Bot",
+        "Flamewelp"
+      ],
+      "where": "Blobby home bathroom, at the goo puddle",
+      "because": "The puddle from beat 5 brought Zoom-Bot in to clean. Its quick spin gives Viv his idea, so the twirl is his own choice after seeing everyone else fail. Zoom-Bot rolls out after this cameo."
+    },
+    {
+      "n": 8,
+      "purpose": "solution",
+      "what_happens": "Flamewelp twirls and laughs with a huge open mouth, then the brush slides in and his eyes go wide and happy. Hold on the brush clearly in his mouth.",
+      "who": [
+        "Flamewelp",
+        "Viv"
+      ],
+      "where": "Blobby home bathroom",
+      "because": "The giggle makes Flamewelp copy Viv's twirl, and the open laughing mouth gives Viv the chance to slide the brush in."
+    },
+    {
+      "n": 9,
+      "purpose": "song",
+      "what_happens": "Song, part 1: Viv and Flamewelp move one brush up on 'up' and down on 'down' on the beat, while the ceiling Blobbies bounce sleepily in time.",
+      "who": [
+        "Viv",
+        "Flamewelp",
+        "Blobbies"
+      ],
+      "where": "Blobby home bathroom, wide shot from the side",
+      "because": "With the brush in, Viv shows the chant with his body. Lyrics: 'Brush up, brush down, make your smile the best in town!'"
+    },
+    {
+      "n": 10,
+      "purpose": "song",
+      "what_happens": "Song, part 2: a big tooth close-up as the brush circles on 'round and round', and each circle drops a sparkle. Astrid's foam bubbles float by and pop into rainbow sparkles.",
+      "who": [
+        "Viv",
+        "Flamewelp",
+        "Astrid"
+      ],
+      "where": "Inside the view of Flamewelp's smile, close-up on one tooth",
+      "because": "The brush moves from up and down into circles, and each circle's sparkle shows what brushing does. Astrid's foam, once a failure, now gives sparkles. Lyrics: 'Brush round and round, sparkles all around!'"
+    },
+    {
+      "n": 11,
+      "purpose": "solution",
+      "what_happens": "Viv gives Flamewelp one brush stroke per number from one to ten, and with each count one Blobby shrinks from balloon size back to normal and floats down.",
+      "who": [
+        "Viv",
+        "Flamewelp",
+        "Blobbies"
+      ],
+      "where": "Blobby home bathroom, ceiling to floor",
+      "because": "The song ended with clean circles, and now each stroke is a count that fixes something: ten strokes bring ten Blobbies back down, so progress can be seen. Viv counts out loud one to ten and kids can count along."
+    },
+    {
+      "n": 12,
+      "purpose": "celebration",
+      "what_happens": "Close on Flamewelp's face as his yawn rises as golden sparkles, and the three wilted flowers spring up behind him one at a time: one, two, three.",
+      "who": [
+        "Flamewelp",
+        "Viv"
+      ],
+      "where": "Blobby home bathroom, window pot of three flowers in view",
+      "because": "His teeth are clean after ten strokes, so the yawn turns golden, a before-and-after of the green stink yawn in beat 1. The flower count matches the three in the setup."
+    },
+    {
+      "n": 13,
+      "purpose": "celebration",
+      "what_happens": "The golden sparkle floats up the wall and the star clicks onto the top rung with a chime, while the Blobbies drift down asleep. Flamewelp gives a quick sleepy smile.",
+      "who": [
+        "Flamewelp",
+        "Blobbies"
+      ],
+      "where": "Blobby home bathroom with the wall ladder",
+      "because": "The star was one rung from the top, and the golden sparkle gives it the last click, so bedtime arrives with Flamewelp's teeth clean. The lights dim softly and the Blobbies settle on the towel shelf."
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "logic": 5,
+    "comedy": 7,
+    "characters": 6,
+    "stakes": 6,
+    "payoff": 7,
+    "freshness": 6,
+    "song_sync": 7
+  },
+  "scene_notes": [
+    {
+      "scene_id": 1,
+      "problem": "Strong mid-action gag, but Viv holding his nose is a second action and the Blobbies popping like jelly is the main joke. Also the yawn is not yet tied to teeth, so a 3-year-old doesn't know why it stinks.",
+      "fix": "One action: Flamewelp yawns a big green puff, Blobbies bounce up like jelly, and Viv grins and waves a hand at the smell. Show a toothbrush on the floor next to him so the cause is visible."
+    },
+    {
+      "scene_id": 2,
+      "problem": "Mom arrives only because a puff curled out the door. Too many ideas (puff, nose, brush, moon clock deadline) for a 10-second shot, and the deadline is abstract for ages 2-6.",
+      "fix": "Mom steps in holding the toothbrush and points to the moon clock; the moon is visibly near a big SLEEP sign with a sleeping-moon icon. Keep the nose wrinkle as the only gag."
+    },
+    {
+      "scene_id": 3,
+      "problem": "Mom shrugs, whispers 'Viv, you try' and leaves for warm milk. This hands the problem to Viv, but the warm-milk reason is invisible and the parent leaving feels like a plot convenience. The refusal is weak because it's a single clamp.",
+      "fix": "Flamewelp clamps his mouth, crosses his arms and flips upside down into the quilt; Mom smiles, hands Viv the brush with a wink and leaves. Show a milk mug icon over her head, or drop the milk entirely and have her wave from the door."
+    },
+    {
+      "scene_id": 4,
+      "problem": "Sneaky attempt is clear, but 'darts the brush' and 'green puff sticks it in the ceiling' are two actions. A toddler may not see why a fake-sleeping dragon would yawn. 'Sticks in the ceiling' is also a hard render.",
+      "fix": "Viv tiptoes with the brush behind his back; Flamewelp fake-snores, then yawns a giant green puff that blows Viv backward with the brush spinning away. One action: the sneak fails."
+    },
+    {
+      "scene_id": 5,
+      "problem": "Weakest logic beat. Zoom-Bot slurping and burping is a new side-gag unrelated to Viv's goal; it appears from nowhere. 'Swells like a balloon' and 'spins the Blobbies like popcorn' stack effects, and the fog now hides the clock so the deadline vanishes. Also off-pattern: it adds a second source of fog while the lesson is about teeth.",
+      "fix": "Keep it as a short, clear setback: Zoom-Bot rolls over to help, slurps the puff, swells round and green, burps, and the fog doubles. Plant Zoom-Bot in scene 1 or 2 (watching from its corner) so it isn't a surprise. Make the moon visibly tick one step closer."
+    },
+    {
+      "scene_id": 6,
+      "problem": "The 'blue laser cuts a tunnel through the fog' is a new, unplanted ability and a tonal swerve toward a gadget. Viv gets two brushes and paste, but nothing shows why this works when sneaking failed. Flamewelp peeking is a last-second throwaway that actually causes the turn.",
+      "fix": "Make Flamewelp's peek the whole beat: Zoom-Bot's dome-light makes a small clear patch, Viv holds up two brushes and does a silly face, and Flamewelp's eyes peek over the quilt, curious. Drop laser or make it a gentle beam already shown in earlier episodes' canon."
+    },
+    {
+      "scene_id": 7,
+      "problem": "Song starts with only 'up and down'. The giggling is the right turn, but the reason he joins ('silly face') was never shown, and the song hook lines don't appear to be sung in the first beat; sync is fine but the first chorus needs the full hook.",
+      "fix": "Viv bounces the brush up and down while mouthing 'brush up, brush down'; Flamewelp copies with a giggle and a tiny gold-white spark puff. Each stroke pops a green puff, clearly visible."
+    },
+    {
+      "scene_id": 8,
+      "problem": "'Foam bubbles pop on the Blobbies' adds a new element and Astrid is not used even though bubbles are her signature. Round-and-round is mostly a repeat of beat 7's picture (brush at teeth).",
+      "fix": "Show the round motion big: brush circles make visible spiral foam swirls that float up and pop the fog; Blobbies spin in circles in time. Keep one action: circling."
+    },
+    {
+      "scene_id": 9,
+      "problem": "Wiggle head and sleepy brush strokes is two actions and visually similar to 7 and 8, so it feels like filler. The 'one step from SLEEP' text is good, but the song is slowing at the same time the stakes should peak.",
+      "fix": "Make it a distinct picture: Viv and Flamewelp wiggle heads side to side with eyes drooping, Blobbies sway and yawn; the moon clock shows the moon ticking one step away. Brushes rest in their mouths while they sway."
+    },
+    {
+      "scene_id": 10,
+      "problem": "Counting 1-2-3 is great for kids but the beat repeats the 'stroke pops fog' pattern already in 7-9. The solution arrives as an inevitability, with no last obstacle.",
+      "fix": "Add one tiny twist: the last big green puff hides in the corner, Flamewelp holds his breath, Zoom-Bot counts 1-2-3, then they brush together and it pops. Kids count along."
+    },
+    {
+      "scene_id": 11,
+      "problem": "Best payoff idea, but 'sparkles float the Blobbies into bed as Viv yawns and flops down' is three actions, and the moon touching SLEEP 'the instant' is too perfect, making the deadline toothless since they'd have made it regardless.",
+      "fix": "Focus on Flamewelp's golden yawn lifting Blobbies into bed, with the moon clicking onto SLEEP and the icon lighting up. Let the margin be tight: the moon is visibly a hair from SLEEP before the yawn."
+    },
+    {
+      "scene_id": 12,
+      "problem": "Mom returns to a quiet room with untouched milk; the milk was never set up as important and 'everyone fell asleep while she was away' undermines the lesson, since Mom never sees the brushing result. A tiny gold hiccup is a nice gag.",
+      "fix": "Mom comes back with the mug, finds everyone asleep with sparkly breath, smells the gold puff, smiles and tucks them in. Mom sniffing the sweet puff shows the lesson. Cut or pay off the milk."
+    }
+  ],
+  "overall_notes": [
+    "Fix the middle (beats 5-6). Zoom-Bot's slurp-burp and blue laser are unplanted gadget gags that pull the story away from teeth and look like the 'robot stunt' premises that got 13-59 views. Plant Zoom-Bot early, keep it as a simple helper, and make Flamewelp's curiosity, not a laser, cause the turn.",
+    "Make the deadline readable to toddlers: a big SLEEP sign with a sleeping-moon icon, a moon that ticks closer every beat, and a margin that is truly tight at the end, so the beat 11 win feels earned and not guaranteed.",
+    "Beats 7-10 repeat one picture (brush, pop fog). Give each song beat a visibly different move and result (up/down bounce, spiral foam, sleepy sway, counting last puff), and use the last-puff twist in beat 10 for a real final obstacle. Consider using Astrid's bubbles for the foam.",
+    "The behaviour topic (brushing teeth at bedtime), the '<line to a character>!' title and the lead Flamewelp match the channel's one hit pattern, so keep that. Cut the cast down: Mom leaves and returns, which wastes beats 3 and 12 on a milk subplot. Let Mom see the payoff so the lesson is shown, not told."
+  ],
+  "strongest_moment": "Beat 11: Flamewelp's breath turns from stinky green to golden sparkles, floating the Blobbies into bed as the moon hits SLEEP. It returns the opening gag bigger and shows the lesson without a lecture. Keep it, along with the beat 10 count-along and the Blobbies popping like jelly in beat 1.",
+  "weak": [
+    "clarity",
+    "logic",
+    "characters",
+    "stakes",
+    "freshness"
+  ],
+  "verdict": "fail",
+  "history": [
+    {
+      "attempt": 0,
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "logic": 5,
+        "comedy": 7,
+        "characters": 7,
+        "stakes": 6,
+        "payoff": 7,
+        "freshness": 6,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "stakes",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 1,
+      "rewrite_rejected": [
+        "beat 9: too busy (28 words, 2 commas); one action in 22 words or fewer, no 'then'",
+        "beat 10: too busy (34 words, 2 commas, uses 'then'); one action in 22 words or fewer, no 'then'",
+        "beat 11: too busy (32 words, 2 commas); one action in 22 words or fewer, no 'then'",
+        "beat 12: too busy (37 words, 2 commas); one action in 22 words or fewer, no 'then'"
+      ]
+    },
+    {
+      "attempt": 2,
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "logic": 5,
+        "comedy": 7,
+        "characters": 6,
+        "stakes": 6,
+        "payoff": 7,
+        "freshness": 6,
+        "song_sync": 7
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "characters",
+        "stakes",
+        "freshness"
+      ]
+    },
+    {
+      "attempt": 3,
+      "rewrite_rejected": [
+        "beat 9: too busy (23 words, 1 commas); one action in 22 words or fewer, no 'then'",
+        "beat 10: too busy (32 words, 2 commas); one action in 22 words or fewer, no 'then'",
+        "beat 12: too busy (27 words, 4 commas); one action in 22 words or fewer, no 'then'"
+      ]
+    }
+  ],
+  "outline_sha": "c6a7e06ca13f8c7c49a1c8a7bea881233bd8504d8b4d93481db3c258933a8890"
+}
