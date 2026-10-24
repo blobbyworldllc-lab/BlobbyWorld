@@ -47,6 +47,24 @@ that works:
 
 All three implement `generate(prompt, ref_images, prev_clip) -> Path`.
 
+## 3a. Using the generous Muse allowance (1M tokens/week)
+
+Because credits are not the bottleneck, spend them on quality:
+
+- **Multi-take selection:** generate 2–3 takes per beat and let clip QA pick
+  the best (character match, joyful faces, no drift). This replaces the old
+  "reuse chorus clips to save tokens" trick that made episodes repetitive.
+- **Aggressive retry:** failed QA auto-retries up to 3 times with a rewritten
+  prompt before alerting you.
+- **Unique shots per beat:** no verbatim reuse of a clip within an episode.
+- **Shorts from fresh footage:** generate dedicated vertical-friendly clips for
+  Shorts instead of only cutting the long episode.
+- **Weekly counter:** log tokens per generation (even an estimate) so you know
+  roughly how many episodes fit in a week.
+
+The real limit is now your time pasting prompts, which makes the browser
+bridge (phase F) the highest-value later step.
+
 ## 4. Orchestration
 
 - One state file per episode, `pipeline/episodes/epNNN/state.json`, recording
@@ -57,8 +75,9 @@ All three implement `generate(prompt, ref_images, prev_clip) -> Path`.
 - Scheduling: GitHub Actions cron (existing `render_video.yml`) for script,
   package, publish and analytics. Assembly needs ffmpeg and disk, so run it on
   the Actions runner or your PC. Never run Muse steps in the cloud.
-- `budget_guard.py` and `token_qa_gate.py` stay as hard stops (daily episode
-  cap, Muse credit ledger).
+- `budget_guard.py` stays as the daily episode cap. Muse has 1M tokens per
+  week, so the Kling-style ledger becomes a soft weekly counter that warns at
+  80%, not a hard gate (see §3a).
 - Failures go to Telegram with the stage name and log tail.
 
 ## 5. Prerequisites (fix before adding automation)
@@ -94,4 +113,3 @@ After phase F it is: tap approve.
 - Does Muse offer an API, or only a web UI?
 - Target cadence (episodes per week, Shorts per episode)?
 - Does assembly run on your PC or in Actions?
-- Is the Muse plan limited by credits per month (needs a ledger like Kling's)?
