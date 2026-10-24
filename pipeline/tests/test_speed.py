@@ -82,8 +82,13 @@ class TestTimingLog(unittest.TestCase):
         def runner(cmd, **kw):
             return subprocess.CompletedProcess(cmd, 0, json.dumps(
                 {"subtype": "success", "structured_output": {"ok": True}}), "")
-        with mock.patch.object(llm, "TIMINGS", log), mock.patch.object(llm.shutil, "which", return_value="claude"):
-            llm.claude_code_json("Write the outline", {"type": "object"}, model="sonnet", runner=runner)
+        def other_fake(cmd, **kw):
+            return runner(cmd, **kw)
+        with mock.patch.object(llm, "TIMINGS", log), mock.patch.object(llm.shutil, "which", return_value="claude"), \
+                mock.patch.object(llm.subprocess, "run", runner):
+            llm.claude_code_json("Write the outline", {"type": "object"}, model="sonnet", runner=llm.subprocess.run)
+            llm.claude_code_json("x", {"type": "object"}, runner=other_fake)  # test fakes are never logged
+        self.assertEqual(len(log.read_text().splitlines()), 1)
         row = json.loads(log.read_text().splitlines()[0])
         self.assertEqual((row["model"], row["ok"]), ("sonnet", True))
         self.assertIn("Write the outline", row["task"])

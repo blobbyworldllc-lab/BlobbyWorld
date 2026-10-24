@@ -97,11 +97,13 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
     try:
         out = runner(cmd, capture_output=True, text=True, timeout=timeout, env=env)
     except subprocess.TimeoutExpired:
-        _log_timing(time.monotonic() - t0, model, prompt, False)
+        if runner is subprocess.run:
+            _log_timing(time.monotonic() - t0, model, prompt, False)
         raise LLMUnavailable(f"Claude Code did not answer within {timeout}s")
     except OSError as e:
         raise LLMUnavailable(f"could not start Claude Code: {e}")
-    _log_timing(time.monotonic() - t0, model, prompt, out.returncode == 0)
+    if runner is subprocess.run:  # real calls only; tests pass a fake runner
+        _log_timing(time.monotonic() - t0, model, prompt, out.returncode == 0)
 
     try:
         data = json.loads(out.stdout or "")
