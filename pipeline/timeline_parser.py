@@ -64,9 +64,17 @@ def character_descriptor(name: str, compact: bool = True) -> str:
 def scene_to_prompt(scene: dict, prev: dict | None) -> str:
     names = canon.by_height(scene["characters"])
 
+    describe = CONFIG["muse"].get("describe_characters", False)
+    if describe:
+        keep = "in the attached character sheet and the previous video"
+    else:
+        # Muse has every character saved (screenshots + intermuse_context):
+        # name them, don't re-describe them.
+        keep = (f"in your saved character references ({CONFIG['muse'].get('context_file', 'intermuse_context')}) "
+                "and the previous video")
     lines = [
-        f"Keep {_join(names)} exactly the same from all angles, 100% unchanged as shown "
-        "in the attached character sheet and the previous video. Then generate this:",
+        f"Keep {_join(names)} exactly the same from all angles, 100% unchanged as {keep}. "
+        "Then generate this:",
     ]
     if scene.get("transition"):
         lines.append(f"TRANSITION: {scene['transition'].rstrip('.')}. "
@@ -81,14 +89,15 @@ def scene_to_prompt(scene: dict, prev: dict | None) -> str:
     camera = f" Camera: {scene['camera'].rstrip('.')}." if scene.get("camera") else ""
     lines.append(f"ACTION (one continuous shot, no cuts): {scene['action'].rstrip('.')}.{camera}")
 
-    lines.append("CHARACTERS: " + " | ".join(canon.lock_text(n, compact=True) for n in names))
-    size = canon.height_line(names)
-    if size:
-        lines.append(size)
+    if describe:
+        lines.append("CHARACTERS: " + " | ".join(canon.lock_text(n, compact=True) for n in names))
+        size = canon.height_line(names)
+        if size:
+            lines.append(size)
 
     enters = [canon.canonical_name(n) for n in scene.get("enters") or []]
     exits = [canon.canonical_name(n) for n in scene.get("exits") or []]
-    headcount = f"HEADCOUNT: exactly one of each: {', '.join(names)}. No clones, no extra people."
+    headcount = f"HEADCOUNT: exactly one of each: {', '.join(names)}. No clones, no extra characters."
     stay = [n for n in names if n not in enters and n not in exits]
     if stay:
         headcount += f" {_join(stay)} {'stays' if len(stay) == 1 else 'stay'} clearly in frame the whole shot."

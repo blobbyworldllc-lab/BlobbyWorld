@@ -382,6 +382,18 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
             {"type": "text", "text": "REFERENCE — full-body character sheet (outfit, shoes, relative heights):"},
             _image_block(sheet, "image/png"),
         ]
+    # Per-character screenshots (e.g. exported from Muse's saved references):
+    # branding/characters/<key>/*.png|jpg, up to 3 per character.
+    for entry in expected:
+        key, _ = canon.resolve(entry["name"], BIBLE)
+        folder = BASE.parent / "branding" / "characters" / key
+        shots = sorted(p for p in folder.glob("*")
+                       if p.suffix.lower() in (".png", ".jpg", ".jpeg"))[:3] if folder.is_dir() else []
+        for shot in shots:
+            content += [
+                {"type": "text", "text": f"REFERENCE — {entry['name']} ({shot.stem}):"},
+                _image_block(shot, "image/png" if shot.suffix.lower() == ".png" else "image/jpeg"),
+            ]
     for i, frame in enumerate(frames):
         content.append({"type": "text", "text": f"CLIP FRAME {i} — verify against the reference above:"})
         content.append(_image_block(frame, "image/jpeg"))

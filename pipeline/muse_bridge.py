@@ -35,6 +35,7 @@ Usage:
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -51,6 +52,9 @@ from paths import DOWNLOADS, EPISODES, QUEUE_APPROVED, ROOT  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 FINAL_STATUSES = ("done", "failed")
+# Every character mistake Muse made and the correction sent: shows which
+# characters drift most, and what has been added to Muse's context file.
+CORRECTIONS_LOG = BASE / "muse_corrections_log.jsonl"
 
 
 class BridgeStopped(Exception):
@@ -95,25 +99,81 @@ def stage_reference_images(episode: str, bridge: Path) -> list[str]:
     return out
 
 
+GENERIC_ISSUE = re.compile(r"(mismatch vs canon|never clearly visible|insufficient evidence|"
+                           r"low confidence|not reported|identity not reported)", re.I)
+MAX_FIXES = 8
+
+
+def corrections_from_issues(issues: list[str]) -> tuple[list[str], list[str]]:
+    """Turn QA findings into short fixes for Muse.
+
+    Returns (character_fixes, scene_fixes). Character fixes are things Muse
+    got wrong about a known character ("Viv: shirt is purple instead of
+    green"); those are what Muse should save to its context file. Generic
+    trait labels and technical faults (black/frozen clip) are dropped."""
+    names = {e["name"] for e in canon.BIBLE["characters"].values()}
+    chars, scene, seen = [], [], set()
+    for raw in issues:
+        text = re.sub(r"^frame \d+:\s*", "", str(raw)).strip()
+        if not text or text.lower().startswith("technical:") or GENERIC_ISSUE.search(text):
+            continue
+        key = text.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        who = text.split(":", 1)[0].strip()
+        if who in names and ":" in text:
+            if len(chars) < MAX_FIXES:
+                chars.append(text)
+        elif "duplicate" in key or "clone" in key:
+            if "Exactly one of each character, no clones" not in scene:
+                scene.append("Exactly one of each character, no clones")
+        elif len(scene) < MAX_FIXES:
+            scene.append(re.sub(r"^continuity:\s*", "", text))
+    return chars, scene
+
+
+def job_prompt(beat: dict) -> str:
+    """The planned short prompt, plus the pending corrections if a retake.
+    QA's own full rewrite is not used: Muse already knows the characters,
+    so it gets the original shot plus exactly what to fix."""
+    base = beat.get("planned_prompt") or beat.get("prompt") or beat["kling_prompt"]
+    pending = beat.get("corrections_pending") or {}
+    fixes = (pending.get("characters") or []) + (pending.get("scene") or [])
+    if not fixes:
+        return base
+    return (base + "\nCORRECTION from your last attempt (fix these, keep everything else "
+            "the same): " + "; ".join(f.rstrip(".") for f in fixes) + ".")
+
+
 def build_job(beat: dict, images: list[str], resume_from: str | None, takes: int,
               job_id: str | None = None) -> dict:
     job_id = job_id or f"job-{beat['beat_id']}-{uuid.uuid4().hex[:8]}"
-    names = canon.by_height(beat["characters"])
-    bible = "\n".join([canon.lock_text(n) for n in names] +
-                      [canon.height_line(names) or ""]).strip()
-    prompt = beat.get("prompt") or beat["kling_prompt"]
-    return {
+    muse = CONFIG["muse"]
+    job = {
         "job_id": job_id,
         "episode_id": beat["episode_id"],
         "beat_id": beat["beat_id"],
-        "character_bible": bible,
         "clips": [{
             "name": f"{beat['beat_id']}_take{k}",
-            "prompt": prompt,
+            "prompt": job_prompt(beat),
             "images": images,
             "resume_from_snapshot_id": resume_from,
         } for k in range(1, takes + 1)],
     }
+    if muse.get("describe_characters", False):
+        names = canon.by_height(beat["characters"])
+        job["character_bible"] = "\n".join([canon.lock_text(n) for n in names] +
+                                           [canon.height_line(names) or ""]).strip()
+    char_fixes = (beat.get("corrections_pending") or {}).get("characters") or []
+    if char_fixes:
+        context = muse.get("context_file", "intermuse_context")
+        job["character_corrections"] = char_fixes
+        job["muse_instructions"] = (
+            f"You got these characters wrong in the last attempt. Save each correction to "
+            f"your {context} file so it sticks for every future clip, then generate the "
+            f"clips below.")
+    return job
 
 
 def submit(job: dict, bridge: Path) -> Path:
@@ -237,7 +297,10 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
 
         # Reuse an in-flight job after a restart instead of submitting twice.
         rec = jobs.get(beat["beat_id"])
-        if rec and rec.get("prompt") == (beat.get("prompt") or beat["kling_prompt"]) \
+        if not beat.get("planned_prompt"):
+            beat["planned_prompt"] = beat.get("prompt") or beat["kling_prompt"]
+            _save_beat(beat)
+        if rec and rec.get("prompt") == job_prompt(beat) \
                 and (not rec.get("consumed") or recheck):
             job_id = rec["job_id"]
         else:
@@ -273,15 +336,18 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
             shutil.copy2(src, dest)
             downloaded.append((k, name, entry, dest))
 
-        outcome, unsure = None, False
+        outcome, unsure, round_issues = None, False, []
         for k, name, entry, dest in downloaded:
             outcome = qa(beat["beat_id"], dest, previous_clip)
             print(f"  {name}: {outcome}")
+            if outcome == "retry":
+                round_issues += _load_beat(beat["beat_id"]).get("qa_issues") or []
             if outcome == "qa_passed":
                 beat = _load_beat(beat["beat_id"])
                 beat["snapshot_id"] = entry.get("snapshot_id")
                 beat["take"] = k
                 beat["muse_job_id"] = job_id
+                beat.pop("corrections_pending", None)
                 if not beat["snapshot_id"]:
                     beat["status"] = "needs_manual_review"
                     beat["qa_error"] = "passed QA but Muse returned no snapshot_id to chain from"
@@ -307,11 +373,31 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
                 _save_beat(beat)
                 raise BridgeStopped(_stop_message(beat))
             _save_beat(beat)
-        # else: every take came back "retry"; qa_vision already rewrote the prompt.
+        if round_issues:
+            # Every take failed QA: tell Muse exactly what it got wrong.
+            record_corrections(beat["beat_id"], job_id, round_issues, episode)
 
     beat = _load_beat(beat["beat_id"])
     raise BridgeStopped(f"{beat['beat_id']}: no passing take after {max_rounds} rounds. "
                         + _stop_message(beat))
+
+
+def record_corrections(beat_id: str, job_id: str, issues: list[str], episode: str) -> dict:
+    """Store the fixes for the retake and append them to the corrections log."""
+    chars, scene = corrections_from_issues(issues)
+    beat = _load_beat(beat_id)
+    if chars or scene:
+        pending = {"characters": chars, "scene": scene, "from_job": job_id, "at": _now()}
+        beat["corrections_pending"] = pending
+        beat.setdefault("corrections_history", []).append(pending)
+        _save_beat(beat)
+        CORRECTIONS_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with CORRECTIONS_LOG.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"episode": episode, "beat_id": beat_id, **pending},
+                               ensure_ascii=False) + "\n")
+        for c in chars:
+            print(f"  correction for Muse: {c}")
+    return beat
 
 
 def _stop_message(beat: dict) -> str:

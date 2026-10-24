@@ -58,7 +58,9 @@
     "bridge_dir": "~/workspace/video-bridge",
     "poll_seconds": 60,
     "job_timeout_minutes": 180,
-    "clips_per_watcher_run": 6
+    "clips_per_watcher_run": 6,
+    "describe_characters": false,
+    "context_file": "intermuse_context"
   },
   "qa": {
     "keyframes_per_clip": 4,

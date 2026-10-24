@@ -11,6 +11,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
@@ -130,10 +131,20 @@ class TestShotPlanner(unittest.TestCase):
     def setUp(self):
         self.beats = timeline_parser.build_beats("ep900", _script())
 
-    def test_every_shot_carries_identical_lock_text(self):
+    def test_names_only_by_default_because_muse_knows_the_characters(self):
         lock = canon.lock_text("Viv", compact=True)
         for b in self.beats:
+            self.assertIn("saved character references (intermuse_context)", b["prompt"])
+            self.assertNotIn(lock, b["prompt"], b["beat_id"])
+            self.assertNotIn("CHARACTERS:", b["prompt"])
+
+    def test_describe_mode_carries_identical_lock_text(self):
+        with mock.patch.dict(timeline_parser.CONFIG["muse"], {"describe_characters": True}):
+            beats = timeline_parser.build_beats("ep900", _script())
+        lock = canon.lock_text("Viv", compact=True)
+        for b in beats:
             self.assertIn(lock, b["prompt"], b["beat_id"])
+        self.assertIn("Mom > Viv > Zoom-Bot", beats[6]["prompt"])
 
     def test_shots_chain_to_previous_last_frame(self):
         self.assertIsNone(self.beats[0]["chain_from"])
@@ -151,16 +162,15 @@ class TestShotPlanner(unittest.TestCase):
         self.assertIsNone(beats[3]["chain_from"])
         self.assertIn("TRANSITION:", beats[3]["prompt"])
 
-    def test_size_lock_only_with_two_or_more(self):
-        self.assertIn("SIZE LOCK", self.beats[0]["prompt"])  # Viv + Zoom-Bot
-        self.assertIn("Mom > Viv > Zoom-Bot", self.beats[6]["prompt"])
+    def test_headcount_names_everyone_in_frame(self):
+        self.assertIn("exactly one of each: Mom, Viv, Zoom-Bot", self.beats[6]["prompt"])
 
     def test_entrance_is_spelled_out(self):
         self.assertIn("Mom walks in during the shot", self.beats[5]["prompt"])
         self.assertEqual(self.beats[5]["enters"], ["Mom"])
 
-    def test_requires_character_sheet(self):
-        self.assertEqual(self.beats[0]["requires_reference"], "branding/character_sheet.png")
+    def test_no_character_sheet_required(self):
+        self.assertIsNone(self.beats[0]["requires_reference"])
 
     def test_prompts_fit_muse_limit(self):
         limit = timeline_parser.CONFIG["muse"]["max_prompt_words"]
@@ -198,6 +208,22 @@ class TestCanon(unittest.TestCase):
             src = (root / f).read_text(encoding="utf-8-sig")
             self.assertNotIn("4-year-old", src, f)
             self.assertNotIn("4yo", src, f)
+
+
+class TestNewCharacters(unittest.TestCase):
+    def test_dragons_and_racers_resolve(self):
+        for given, name in (("Flamewelp", "Flamewhelp"), ("Flamewhelp", "Flamewhelp"),
+                            ("Astrid", "Astrid"), ("Turbo 54", "Turbo"), ("Bolt 45", "Bolt")):
+            self.assertEqual(canon.canonical_name(given), name)
+
+    def test_script_with_dragons_passes_story_gate(self):
+        s = _script()
+        s["scenes"][0]["characters"] = ["Viv", "Zoom-Bot"]
+        s["scenes"][5]["characters"] = ["Viv", "Zoom-Bot", "Flamewhelp"]
+        s["scenes"][5]["enters"] = ["Flamewhelp"]
+        for sc in s["scenes"][6:]:
+            sc["characters"] = ["Viv", "Zoom-Bot", "Flamewhelp"]
+        self.assertEqual(lint(s)["errors"], [])
 
 
 if __name__ == "__main__":

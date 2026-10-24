@@ -1,3 +1,7 @@
+> **Optional now.** Muse already keeps every character's screenshots from every
+> angle, so the pipeline no longer requires this sheet. Use it only if Muse's
+> saved references for Mom and Viv ever need replacing.
+
 # Character Sheet — one-time Muse generation
 
 **Why:** `Blobby World.png` is a waist-up portrait. Muse has nothing to copy

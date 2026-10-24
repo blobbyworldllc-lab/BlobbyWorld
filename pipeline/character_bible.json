@@ -1,11 +1,11 @@
 {
   "identity_anchor": {
     "images": [
-      "branding/character_sheet.png",
       "branding/title_characters.png"
     ],
-    "required": "branding/character_sheet.png",
-    "rule": "EVERY Muse generation is conditioned on branding/character_sheet.png (full body, height locked) plus the previous shot's last frame. branding/title_characters.png (= 'Blobby World.png') is the face reference. Text alone causes identity drift."
+    "required": null,
+    "per_character_dir": "branding/characters/<key>/",
+    "rule": "Muse keeps every character's reference screenshots (all angles) in its own project and intermuse_context file, so prompts name characters without re-describing them. Locks below are for our vision QA; put exported screenshots in branding/characters/<key>/ to let QA compare against them too."
   },
   "world": {
     "name": "Blobby World",
@@ -75,6 +75,70 @@
       "voice": "child",
       "canon_note": "Canon name is Viv, age 6 (decided 2026-10-24). 'Vroom' and 'Herpet' are legacy names kept in aliases only so QA can match older production files (ep003). Do not use the name 'Vivaan' anywhere - it is a real person's name."
     },
+    "flamewhelp": {
+      "name": "Flamewhelp",
+      "aliases": [
+        "Flamewelp"
+      ],
+      "role": "baby red dragon friend; breathes fire (always gentle, playful, kid-safe)",
+      "locks": {
+        "body": "cute winged baby red dragon",
+        "details": "cream belly, golden horns",
+        "face": "friendly, playful expression"
+      },
+      "never": [
+        "called Turbo",
+        "scary or aggressive fire",
+        "dark or menacing look"
+      ],
+      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ."
+    },
+    "astrid": {
+      "name": "Astrid",
+      "role": "baby blue dragon friend; blows bubbles",
+      "locks": {
+        "body": "cute winged baby blue dragon",
+        "details": "light belly, small horns",
+        "face": "big expressive dark eyes"
+      },
+      "never": [
+        "breathes fire",
+        "scary look"
+      ],
+      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ."
+    },
+    "turbo": {
+      "name": "Turbo",
+      "aliases": [
+        "Turbo 54"
+      ],
+      "role": "robot vacuum racer (round classic-style robot vacuum lookalike)",
+      "locks": {
+        "body": "round robot vacuum, classic style",
+        "details": "same body shape, colours and markings as in Muse's saved references"
+      },
+      "never": [
+        "humanoid shape",
+        "swapped looks with Bolt"
+      ],
+      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ."
+    },
+    "bolt": {
+      "name": "Bolt",
+      "aliases": [
+        "Bolt 45"
+      ],
+      "role": "robot vacuum racer (round modern-style robot vacuum lookalike)",
+      "locks": {
+        "body": "round robot vacuum, modern style",
+        "details": "same body shape, colours and markings as in Muse's saved references"
+      },
+      "never": [
+        "humanoid shape",
+        "swapped looks with Turbo"
+      ],
+      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ."
+    },
     "zoombot": {
       "name": "Zoom-Bot",
       "role": "robot helper",
@@ -121,12 +185,17 @@
   },
   "prompt_rules": {
     "same_words_every_time": "Character lock text is generated from the 'locks' below by pipeline/canon.py and pasted verbatim into every prompt. Never paraphrase it by hand: changing the wording between shots is itself a cause of drift.",
-    "one_of_each": "Exactly one Mom and one Viv on screen. Never clones, twins, or background copies."
+    "one_of_each": "Exactly one Mom and one Viv on screen. Never clones, twins, or background copies.",
+    "muse_knows_characters": "Muse has every character saved; generation prompts use names only (config muse.describe_characters=false). When QA finds a character mistake, the retake carries a short correction and asks Muse to save it to its intermuse_context file."
   },
   "height_order": [
     "mom",
     "viv",
+    "flamewhelp",
+    "astrid",
     "zoombot",
+    "turbo",
+    "bolt",
     "blobbies"
   ]
 }

@@ -194,7 +194,7 @@ by the single `assemble_episode.py` in Phase D rather than patched one by one.
 |---|---|---|
 | A ✅ | Clip gate, fail-closed compile, repo-relative paths, state file, secrets out, CI | Safe foundation |
 | B ✅ | Character canon, story flow gate, chained Muse shot prompts, per-character QA | Consistent characters, followable story |
-| B2 | **You:** generate `branding/character_sheet.png` once in Muse | Unblocks shot queue |
+| B2 ✅ | Muse bridge, subscription-based QA, names-only prompts with corrections saved to Muse's `intermuse_context` | No API bill; Muse learns from each mistake |
 | C | Muse browser bridge (laptop) + drop-folder watcher; model-based story review (logic, humour, hook) on top of the deterministic gate | Script → clips without copy/paste |
 | D | `assemble_episode.py` (replaces per-episode scripts) + cut review checks (§5.4) | Clips → finished master automatically |
 | E | Package + Shorts + Telegram approval + `publish_episode.py` | One-tap publish |

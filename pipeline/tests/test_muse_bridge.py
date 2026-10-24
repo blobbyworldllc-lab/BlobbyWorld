@@ -80,10 +80,12 @@ class BridgeTestBase(unittest.TestCase):
                   mock.patch.object(mb, "ROOT", self.tmp),
                   mock.patch.object(mb, "CONFIG", self.config),
                   mock.patch.object(mb.canon, "reference_images", return_value=[ref]),
+                  mock.patch.object(mb, "CORRECTIONS_LOG", self.tmp / "corrections.jsonl"),
                   mock.patch.dict(os.environ, {"VIDEO_BRIDGE_DIR": str(self.bridge)})):
             p.start()
             self.addCleanup(p.stop)
         self.muse = FakeMuse(self.bridge)
+        self.log = self.tmp / "corrections.jsonl"
         self.qa_script: dict[str, list[str]] = {}
         self.qa_calls = []
 
@@ -112,7 +114,15 @@ class BridgeTestBase(unittest.TestCase):
         elif outcome == "retry":
             beat["attempts"] += 1
             beat.update(status="retry", prompt=beat["prompt"] + " (fixed)",
-                        kling_prompt=beat["prompt"] + " (fixed)")
+                        kling_prompt=beat["prompt"] + " (fixed)",
+                        qa_issues=["frame 0: Viv: shirt is purple instead of green",
+                                   "frame 0: Viv: top mismatch vs canon",
+                                   "frame 1: Viv: shirt is purple instead of green",
+                                   "frame 1: Mom: hair is loose instead of a low ponytail"])
+        elif outcome == "retry_technical":
+            outcome = "retry"
+            beat["attempts"] += 1
+            beat.update(status="retry", qa_issues=["technical: 100% of sampled frames are black"])
         else:
             beat.update(status=outcome, qa_error="checker unsure")
         f.write_text(json.dumps(beat))
@@ -142,7 +152,7 @@ class TestChaining(BridgeTestBase):
             self.assertEqual(b["status"], "qa_passed")
             self.assertEqual(b["snapshot_id"], f"snap-ep950_beat_{i:02d}_take1")
 
-    def test_job_carries_takes_images_and_character_locks(self):
+    def test_job_carries_takes_and_images_but_no_character_essay(self):
         self.add_beats(1)
         self.run_episode()
         job = self.muse.seen_jobs[0]
@@ -150,8 +160,14 @@ class TestChaining(BridgeTestBase):
                          ["ep950_beat_01_take1", "ep950_beat_01_take2"])
         self.assertEqual(job["clips"][0]["images"], ["assets/ep950/character_sheet.png"])
         self.assertTrue((self.bridge / "assets/ep950/character_sheet.png").exists())
-        self.assertIn("6-year-old", job["character_bible"])
-        self.assertIn("SIZE LOCK", job["character_bible"])
+        self.assertNotIn("character_bible", job, "Muse already knows the characters")
+        self.assertNotIn("character_corrections", job)
+
+    def test_describe_mode_sends_character_bible(self):
+        self.config["muse"]["describe_characters"] = True
+        self.add_beats(1)
+        self.run_episode()
+        self.assertIn("6-year-old", self.muse.seen_jobs[0]["character_bible"])
 
     def test_continuity_qa_gets_previous_clip(self):
         self.add_beats(2)
@@ -176,12 +192,33 @@ class TestTakesAndRetries(BridgeTestBase):
         self.assertEqual(self.muse.seen_jobs[1]["clips"][0]["resume_from_snapshot_id"],
                          "snap-ep950_beat_01_take2")
 
-    def test_all_takes_fail_resubmits_rewritten_prompt(self):
+    def test_all_takes_fail_sends_short_correction_and_save_request(self):
         self.add_beats(1)
         self.qa_script["ep950_beat_01"] = ["retry", "retry", "qa_passed"]
         self.run_episode()
         self.assertEqual(len(self.muse.seen_jobs), 2)
-        self.assertTrue(self.muse.seen_jobs[1]["clips"][0]["prompt"].endswith("(fixed)"))
+        retake = self.muse.seen_jobs[1]
+        prompt = retake["clips"][0]["prompt"]
+        self.assertTrue(prompt.startswith("shot 1\nCORRECTION from your last attempt"), prompt)
+        self.assertIn("Viv: shirt is purple instead of green", prompt)
+        self.assertNotIn("(fixed)", prompt, "QA's long rewrite is not sent; Muse knows the characters")
+        self.assertNotIn("mismatch vs canon", prompt)
+        self.assertEqual(retake["character_corrections"],
+                         ["Viv: shirt is purple instead of green", "Mom: hair is loose instead of a low ponytail"])
+        self.assertIn("intermuse_context", retake["muse_instructions"])
+        log = [json.loads(l) for l in self.log.read_text().splitlines()]
+        self.assertEqual(log[0]["characters"][0], "Viv: shirt is purple instead of green")
+        b = self.beat(1)
+        self.assertNotIn("corrections_pending", b, "cleared once a take passes")
+        self.assertEqual(len(b["corrections_history"]), 1)
+
+    def test_broken_clip_retake_has_no_character_correction(self):
+        self.add_beats(1)
+        self.qa_script["ep950_beat_01"] = ["retry_technical", "retry_technical", "qa_passed"]
+        self.run_episode()
+        retake = self.muse.seen_jobs[1]
+        self.assertEqual(retake["clips"][0]["prompt"], "shot 1")
+        self.assertNotIn("character_corrections", retake)
 
     def test_muse_generation_failure_retries_then_succeeds(self):
         self.add_beats(1)
@@ -301,6 +338,25 @@ class TestResultParsing(unittest.TestCase):
     def test_errors_list_is_kept(self):
         e = mb.clip_entries({"results": [{"name": "x", "errors": ["boom"]}]})
         self.assertEqual(e["x"]["error"], ["boom"])
+
+
+class TestCorrectionsFromIssues(unittest.TestCase):
+    def test_keeps_specific_character_fixes_drops_generic_and_technical(self):
+        chars, scene = mb.corrections_from_issues([
+            "frame 0: Mom: Shirt is purple instead of green (#4D875F)",
+            "frame 0: Mom: top mismatch vs canon",
+            "frame 1: Mom: Shirt is purple instead of green (#4D875F)",
+            "frame 2: Flamewhelp: fire is dark and scary instead of playful",
+            "frame 3: duplicate/cloned character in frame",
+            "continuity: living room changed to a garden with no transition",
+            "technical: clip looks frozen",
+            "Viv: face never clearly visible to confirm",
+            "frame 1: low confidence overall for this frame",
+        ])
+        self.assertEqual(chars, ["Mom: Shirt is purple instead of green (#4D875F)",
+                                 "Flamewhelp: fire is dark and scary instead of playful"])
+        self.assertEqual(scene, ["Exactly one of each character, no clones",
+                                 "living room changed to a garden with no transition"])
 
 
 if __name__ == "__main__":

@@ -61,13 +61,48 @@ is not the limit here (each job is 2 takes).
    machine running the pipeline. Muse's folder is
    `~/workspace/video-bridge` on Muse's side. Point ours at the synced copy
    with `VIDEO_BRIDGE_DIR`, or `muse.bridge_dir` in `pipeline/config.json`.
-3. Generate `branding/character_sheet.png` once
-   (`docs/CHARACTER_SHEET_PROMPT.md`). The bridge refuses to start without it.
+3. Optional: export 2-3 of Muse's saved screenshots per character into
+   `branding/characters/<name>/` so QA can compare against them.
 4. Claude Code installed and signed in with your Claude account on the same
    machine (run `claude` once). Vision QA runs on your subscription, not an
    API key. If you hit your plan's usage limit mid-episode, the run stops
    with "the quality check could not run"; run the same command again after
    the limit resets and it re-checks the same takes (nothing regenerated).
+
+## Character corrections (Muse's `intermuse_context` file)
+
+Muse already has every character saved (screenshots from every angle, plus
+its `intermuse_context` file): Mom, Viv, Flamewhelp (red dragon, fire),
+Astrid (blue dragon, bubbles), Turbo (690-style robot vacuum), Bolt
+(i3-style robot vacuum), Zoom-Bot, the Blobbies. So prompts **name**
+characters and never re-describe them (`muse.describe_characters: false`).
+
+When QA finds Muse got a character wrong and every take fails, the retake
+job carries:
+
+- the **original short prompt** plus one line:
+  `CORRECTION from your last attempt (fix these, keep everything else the same): Viv: shirt is purple instead of green; ...`
+- `character_corrections`: the character fixes only, e.g.
+  `["Viv: shirt is purple instead of green", "Flamewhelp: fire is dark and scary instead of playful"]`
+- `muse_instructions`: *"You got these characters wrong in the last attempt.
+  Save each correction to your intermuse_context file so it sticks for every
+  future clip, then generate the clips below."*
+
+Broken clips (black, frozen, too short) are retaken with the same prompt
+and no correction. Every correction sent is appended to
+`pipeline/muse_corrections_log.jsonl`, which shows which characters drift
+most.
+
+**Tell Muse once** (paste):
+
+> Update the watcher: when a job has `character_corrections` and
+> `muse_instructions`, follow the instructions first: save each correction
+> to intermuse_context, then generate the clips.
+
+QA compares clips with `Blobby World.png` and, if present, screenshots in
+`branding/characters/<name>/` (`mom`, `viv`, `flamewhelp`, `astrid`,
+`turbo`, `bolt`, ...). Exporting 2-3 of Muse's saved screenshots per
+character there makes QA's checks for the dragons and robots much stronger.
 
 ## Settings (`pipeline/config.json` → `muse`)
 
