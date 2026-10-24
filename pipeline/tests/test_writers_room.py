@@ -22,6 +22,13 @@ def _script():
 
 
 class TestPunchUp(unittest.TestCase):
+    """writer = "claude": ChatGPT pitches, Claude rewrites."""
+
+    def setUp(self):
+        p = mock.patch.dict(wr.CONFIG, {"writers_room": {"writer": "claude"}})
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_pitches_are_applied_round_by_round(self):
         asked, revised = [], []
 
@@ -63,6 +70,69 @@ class TestPunchUp(unittest.TestCase):
         with mock.patch.dict(wr.CONFIG, {"writers_room": {"enabled": False}}):
             _, room = wr.punch_up("ep970", _script(), revise=None, ask=None)
         self.assertIn("disabled", room[0]["skipped"])
+
+
+class TestChatGPTWrites(unittest.TestCase):
+    """writer = "chatgpt" (default): ChatGPT writes the rewrites as JSON."""
+
+    def setUp(self):
+        p = mock.patch.dict(wr.CONFIG, {"writers_room": {"writer": "chatgpt"}})
+        p.start()
+        self.addCleanup(p.stop)
+
+    def _rewrite(self, title="Pop Pop Bubbles Go!"):
+        new = _script()
+        new["title"] = title
+        return new
+
+    def test_reviser_returns_chatgpts_script(self):
+        asked = []
+
+        def ask(prompt, session):
+            asked.append((session, prompt))
+            return "```json\n" + json.dumps(self._rewrite()) + "\n```"
+        claude = mock.Mock()
+        out = wr.reviser(claude, ask=ask)("ep970", _script(), "hook 5: start mid-explosion")
+        self.assertEqual(out["title"], "Pop Pop Bubbles Go!")
+        claude.assert_not_called()
+        session, prompt = asked[0]
+        self.assertEqual(session, "blobby-ep970-writer")
+        self.assertIn("hook 5: start mid-explosion", prompt)
+        self.assertIn("CHARACTER BIBLE", prompt)        # the show rules go with it
+        self.assertIn("Return ONLY the full revised script", prompt)
+
+    def test_bad_json_gets_one_retry_then_claude_writes(self):
+        replies = iter(["Sure! Here's a funnier version: Viv dances.", json.dumps(self._rewrite())])
+        out = wr.reviser(mock.Mock(), ask=lambda p, s: next(replies))("ep970", _script(), "notes")
+        self.assertEqual(out["title"], "Pop Pop Bubbles Go!")
+
+        claude = mock.Mock(return_value=_script())
+        wr.reviser(claude, ask=lambda p, s: "no json here")("ep970", _script(), "notes")
+        claude.assert_called_once()
+
+    def test_reply_missing_fields_is_unusable(self):
+        broken = self._rewrite()
+        del broken["scenes"][0]["end_state"]
+        with self.assertRaises(ValueError):
+            wr._parse_script(json.dumps(broken), _script())
+
+    def test_bridge_down_claude_writes(self):
+        def ask(p, s):
+            raise wr.BridgeUnavailable("not running")
+        claude = mock.Mock(return_value=_script())
+        wr.reviser(claude, ask=ask)("ep970", _script(), "notes")
+        claude.assert_called_once()
+
+    def test_punch_up_is_written_by_chatgpt(self):
+        script, room = wr.punch_up("ep970", _script(), revise=None,
+                                   ask=lambda p, s: json.dumps(self._rewrite()), rounds=2)
+        self.assertEqual(script["title"], "Pop Pop Bubbles Go!")
+        self.assertTrue(all(r["applied"] and r["writer"] == "chatgpt" for r in room))
+
+    def test_claude_mode_uses_claude_directly(self):
+        claude = mock.Mock()
+        with mock.patch.dict(wr.CONFIG, {"writers_room": {"writer": "claude"}}):
+            self.assertIs(wr.reviser(claude), claude)
 
 
 class _Bridge(BaseHTTPRequestHandler):

@@ -133,7 +133,9 @@ HARD RULES:
    grade-{CONFIG['education']['grade_level']} spelling words and one math concept from:
    {', '.join(CONFIG['education']['math_concepts'])}. Zoom-Bot delivers the
    learning moments; leave a 2-second pause beat after each question so
-   children can answer aloud (drives retention).
+   children can answer aloud (drives retention). Learning rides on the plot:
+   a word or number appears because the story needs it (the count IS the
+   cure), never in a scene that exists only to spell or count.
 4. STRUCTURE. 10-14 scenes, each 10 seconds (one Muse clip per scene; Muse
    clip length is fixed at ~10 s, allowed 8-12), total 100-140 seconds, timeline continuous (each scene starts where the
    previous one ends). First scene must hook within 3 seconds (bright motion +
@@ -154,7 +156,22 @@ HARD RULES:
    anywhere). The story never goes backwards.
 5. SAFETY. No fear, no peril beyond mild suspense, no flashing imagery,
    conflict always resolved with kindness.
-6. CLEAN FLOW (a 3-year-old must follow it with the sound off):
+6. STORY SPINE (what keeps a 3-year-old watching):
+   - Scene 1 shows the goal AND what goes wrong if it fails, on screen
+     (e.g. Mom will be back with the cake when the clock hand reaches the top).
+     Stakes stay visible and get closer every few scenes.
+   - Every attempt is a DIFFERENT physical gag with a BIGGER consequence than
+     the last; never the same beat twice ("try a cure, it fails" three times
+     in a row is one beat).
+   - Every scene is caused by the one before; nothing arrives "by itself"
+     (a book slides in -> show who brings it).
+   - The solution is discovered by the characters doing something, not told.
+     The ending pays off the opening (the opening gag returns, bigger).
+   - Each new character gets a reason to arrive and something only they
+     can do.
+   - Song scenes: one lyric line = one clear action that the words name; no
+     extra props or gags during the song.
+7. CLEAN FLOW (a 3-year-old must follow it with the sound off):
    - ONE action per scene, in one or two short sentences. No "then ... then".
    - `end_state` says exactly where everyone is, what they hold and what they
      are doing in the last second. The next scene starts from that state.
