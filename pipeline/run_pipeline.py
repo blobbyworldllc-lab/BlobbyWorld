@@ -34,6 +34,12 @@ APPROVED = BASE / "queue" / "approved"
 def stage_plan(episode: str, idea: str):
     """Stage 1: the story outline, written and rated before any screenplay."""
     import outline
+    try:  # resume: an outline already approved (and unchanged) is not re-planned
+        o = outline.require_passed(BASE / "episodes" / episode)
+        print(f"Story outline already APPROVED: {o['title']} ({len(o['beats'])} beats)")
+        return
+    except outline.OutlineNotPassed:
+        pass
     try:
         o = outline.plan(episode, idea)
     except (outline.OutlineNotPassed, RuntimeError) as e:

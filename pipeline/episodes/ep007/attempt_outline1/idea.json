@@ -1,0 +1,24 @@
+{
+  "title": "Brush Your Teeth, Flamewelp!",
+  "idea": "At bedtime, baby dragon Flamewelp refuses to brush. Every big yawn puffs a cloud of stinky green smoke, and each one causes a bigger, funnier mess: Mom's flowers droop, Astrid's bubbles pop, then the sleepy Blobbies hold their noses and roll away. Viv and Zoom-Bot discover that brushing is fun when it's a dance: brush up, brush down, brush round and round, counting to ten. Flamewelp's next yawn puffs a sparkly golden cloud instead, the flowers perk up, and everyone brushes together before bed. Lesson: brushing your teeth every night. Math: counting to ten.",
+  "lead": "Flamewelp",
+  "category": "daily routine",
+  "themes": [
+    "brushing teeth",
+    "bedtime",
+    "counting to ten"
+  ],
+  "new_characters": [],
+  "playable_move": "Kids copy the brushing dance: brush up, brush down, brush round and round, counting to ten.",
+  "first_3_seconds": "Flamewelp lets out a big yawn and puffs a cloud of stinky green smoke at bedtime while refusing to brush.",
+  "queued_index": -1,
+  "gate": [],
+  "scores": {
+    "search_demand": 9,
+    "one_problem": 8,
+    "playable": 9,
+    "hook": 9,
+    "evidence_fit": 9
+  },
+  "evidence": "Search demand: brushing teeth/bedtime is a core parent topic, and the lessons say to prefer 'everyday routines and behaviour (brushing teeth, bedtime, sharing, washing hands)'. This is not a measured number for this topic; it rests on the 465-view vs 47-view behaviour-vs-activity comparison. One problem: Flamewelp refuses to brush, and brushing as a dance fixes it. The stinky-smoke escalation (flowers, bubbles, Blobbies) is one chain, not a subplot, but it has several beats, so I held it at 8. Playable: the brushing dance (up, down, round, count to ten) is a move kids can copy in front of the TV. Hook: the first 3s show Flamewelp yawning stinky smoke while refusing to brush, which is the problem mid-action. Evidence fit: it copies the one hit, 'Don't Kill Bugs, Herpet!' (465 views vs 13-59 for the other 5), which was a behaviour lesson built on a named character's mistake. The title 'Brush Your Teeth, Flamewelp!' matches the '<Instruction>, <Character>!' formula that worked and the lesson's own example title. It also avoids product words (Roomba title, 20 views) and the concept premises with no search demand (13-59 views across 4 episodes). Caveats: the evidence is only 1 hit out of 6 (tentative). The gate also needs the lead to be a bible character and no theme repeated from the last 3 episodes. Flamewelp is named in the lessons, but I have not checked the bible or those themes here. Reusing Flamewelp and bedtime-routine topics would also begin a series promise, since the data says topic-hopping gave 28 subscribers after 23 uploads."
+}

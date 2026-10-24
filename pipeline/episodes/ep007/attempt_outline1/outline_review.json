@@ -1,0 +1,182 @@
+{
+  "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "logic": 6,
+    "comedy": 7,
+    "characters": 7,
+    "stakes": 7,
+    "payoff": 7,
+    "freshness": 6,
+    "song_sync": 6
+  },
+  "scene_notes": [
+    {
+      "scene_id": 1,
+      "problem": "Strong opener, but the setup is overloaded: stink cloud, three flowers, star clock and toothbrush all in one 10s shot. A 3-year-old won't read the star as a clock.",
+      "fix": "Show only the yawn hitting Viv (hair blown back, eyes crossed) with the green cloud. Make the star big and glowing so it reads as a bedtime clock, and put the flowers in the frame as a quiet background detail."
+    },
+    {
+      "scene_id": 2,
+      "problem": "Two actions in one shot: Flamewelp hides in the curtain and Viv pulls it open, then the yawn launches the brush into the cup and the flowers wilt. The causal chain is long and too much for one shot.",
+      "fix": "Keep one action: Flamewelp hides behind the curtain with his tail tip poking out. Viv peeks in, and the yawn fires the brush up into the shelf cup with a plop. Show the flowers wilting in beat 3 or 5, or drop it."
+    },
+    {
+      "scene_id": 3,
+      "problem": "Astrid arrives because she follows the stink out the window, which is a stretch. Her wing gust knocking the brush down is a convenient fix and not a real attempt. Holding her nose is funny but the shot also sets up Flamewelp clamping his mouth.",
+      "fix": "Astrid flies in holding her nose and flaps once. The brush tumbles from the cup into Viv's hand, and Viv gives a thumbs-up. Leave Flamewelp's clamped mouth for beat 4."
+    },
+    {
+      "scene_id": 4,
+      "problem": "Several actions in one shot: bubbles, mouth snapped shut, yawn escapes, bubbles pop one by one, and a bubble stuck on Astrid's snout. Bubbles as 'tempting' is unclear. The star climbing is only mentioned in the because line.",
+      "fix": "Astrid blows a stream of bubbles, Flamewelp can't resist a giant yawn, and POP POP POP across the frame ends on one bubble stuck on her snout. Show the star clicking up a rung on screen."
+    },
+    {
+      "scene_id": 5,
+      "problem": "Mom's brush attempt and the Blobbies ballooning are two separate gags in one beat. Mom has little to do and her try is just a patient smile. The ballooning Blobbies only pays off at beat 11, and the green goo is another new element.",
+      "fix": "Mom kneels with a tiny brush and a patient smile. Flamewelp yawns and the Blobbies float to the ceiling. Show Mom looking up with a smile. Cut the goo drip, or make it the only mess (it is needed for Zoom-Bot in beat 7)."
+    },
+    {
+      "scene_id": 6,
+      "problem": "Viv's mime of brushing is a sensible 'show him' attempt, but the shot ends on Flamewelp hiding, which makes the result repeat the earlier failures. Viv here is also not mischievous yet.",
+      "fix": "Make Viv's mime exaggerated and silly (big chomps, foam on his chin) so the audience laughs. Flamewelp nearly smiles, then yawns and turns his back. This sets up beat 7 and makes the twirl a build on the silliness."
+    },
+    {
+      "scene_id": 7,
+      "problem": "Weakest logic beat. Viv's idea comes from Zoom-Bot spinning on goo, a thin trigger that kids won't connect. Zoom-Bot is a one-shot cameo. The text says Viv 'chooses', but the shot has three actions: sag, Zoom-Bot spin, Viv's twirl and Flamewelp's giggle.",
+      "fix": "Drop Zoom-Bot. Viv slips on the goo puddle by accident, twirls and ends in a pose with his toothbrush up like a microphone. Flamewelp peeks out and giggles. Viv sees the giggle and tries it again on purpose in beat 8. This ties the silliness to Viv and cuts the cast."
+    },
+    {
+      "scene_id": 8,
+      "problem": "Flamewelp copies the twirl with his mouth wide open, then the brush slides in. This works as the turning point but the beat holds two actions (twirl, then brush in).",
+      "fix": "Show Flamewelp twirling and laughing with his mouth open while Viv slides the brush in at the end. Hold on the brush in his mouth. Keep the star at the fourth rung."
+    },
+    {
+      "scene_id": 9,
+      "problem": "The song starts with brush up and down, but the lyrics are said to be sung over a shot where everything is shown in a wide side shot. Blobbies bouncing 'sleepily' is vague and does not show the lyric 'best in town'.",
+      "fix": "Close on the brush moving up and down, with Viv and Flamewelp's hands matching each 'up' and 'down'. Add a visible arrow or sparkle trail up and down. Drop the sleepy Blobbies."
+    },
+    {
+      "scene_id": 10,
+      "problem": "The close-up on one tooth works for 'round and round, sparkles all around', but Astrid's foam bubbles popping into rainbow sparkles adds a new character and idea in a song shot.",
+      "fix": "Keep the tooth close-up with the brush circling and a sparkle dropping at each circle. Leave Astrid out, or show her only at the edge blowing one bubble. Keep the one move kids copy."
+    },
+    {
+      "scene_id": 11,
+      "problem": "Counting to ten with ten Blobbies shrinking in one 10s shot is too busy, and the Blobby count is never established (just 'Blobbies'). A toddler can't track ten changes.",
+      "fix": "Make the count 1 to 5, with five Blobbies established earlier on the ceiling. Each stroke shows a number card and one Blobby floating down. Count out loud with the kids."
+    },
+    {
+      "scene_id": 12,
+      "problem": "The golden yawn is the best payoff, but the three flowers springing up one at a time repeats counting right after beat 11, and the colour change from green to golden is the real lesson.",
+      "fix": "Close on the yawn turning golden and sparkling, and the flowers pop up together as the sparkles reach them. Put the flowers in the first beats so the before/after reads."
+    },
+    {
+      "scene_id": 13,
+      "problem": "The star finishing as a clock is a nice close, but it only shows the clock in the last beat, so the 'time' stakes were not built across the middle. Also, the Blobbies drifting down asleep is a repeat of beat 11.",
+      "fix": "Show the star clicking onto the top rung with a chime and the lights dimming. Flamewelp in bed with a golden sparkle, smiling. Cut the Blobbies settling, since they already came down in beat 11."
+    }
+  ],
+  "overall_notes": [
+    "The topic is right: it is a bedtime behaviour lesson with a character named in the title, a shape that did well for this channel (465 views for 'Don't Kill Bugs, Herpet!' against 13-59 for the others). Keep the title as is. Only one hit in six, so this stays a bet and not a proven result.",
+    "Cut the clutter. There are too many mechanics: star clock, wilting flowers, ballooning Blobbies, goo, bubbles, a count to ten and a colour-changing yawn. Pick three that a 3-year-old can follow: the green/golden yawn, the star clock, and the Blobbies. Drop the flowers and goo or merge them.",
+    "Make the fix Viv's own and tie it to the silliness. Remove Zoom-Bot's cameo and have Viv slip, twirl and make Flamewelp giggle. This makes the solution come from the lead character and not from a lucky trigger.",
+    "Give each beat one action. Beats 2, 4, 5, 7, 10 and 11 pack several actions into 10 seconds, which breaks the one-action-per-shot rule and costs clarity. Show the star clicking up on screen after each failure so the stakes read with the sound off."
+  ],
+  "strongest_moment": "Beat 12: Flamewelp's yawn turning from stinky green to golden sparkles. It pays off the beat 1 hook in one image and shows the lesson without a lecture.",
+  "weak": [
+    "clarity",
+    "logic",
+    "freshness",
+    "song_sync"
+  ],
+  "verdict": "fail",
+  "history": [
+    {
+      "attempt": 0,
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "logic": 5,
+        "comedy": 7,
+        "characters": 6,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 5,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "characters",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 1,
+      "scores": {
+        "hook": 8,
+        "clarity": 6,
+        "logic": 5,
+        "comedy": 7,
+        "characters": 6,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 6,
+        "song_sync": 5
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "characters",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 2,
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "logic": 6,
+        "comedy": 7,
+        "characters": 7,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 6,
+        "song_sync": 7
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "freshness"
+      ]
+    },
+    {
+      "attempt": 3,
+      "scores": {
+        "hook": 8,
+        "clarity": 6,
+        "logic": 6,
+        "comedy": 7,
+        "characters": 7,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 6,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "freshness",
+        "song_sync"
+      ]
+    }
+  ],
+  "outline_sha": "76e357c86cdedbdbb74d7e988e2e53277e6854e8ec919aad1b204f8cfb05512f"
+}

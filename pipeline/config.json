@@ -27,7 +27,9 @@
   },
   "story_review": {
     "min_score": 7,
-    "max_revisions": 3
+    "max_revisions": 3,
+    "judges": 3,
+    "chatgpt_judge": true
   },
   "publish": {
     "privacy": "public",

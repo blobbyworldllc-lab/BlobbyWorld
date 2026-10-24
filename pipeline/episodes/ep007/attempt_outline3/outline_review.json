@@ -1,0 +1,158 @@
+{
+  "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "logic": 6,
+    "comedy": 7,
+    "characters": 6,
+    "stakes": 7,
+    "payoff": 7,
+    "freshness": 6,
+    "song_sync": 6
+  },
+  "scene_notes": [
+    {
+      "scene_id": 1,
+      "problem": "Strong hook, but the Blobbies are 'boinged up' with no setup, and the moon/star deadline is not yet explained to a 3-year-old.",
+      "fix": "Open mid-yawn: huge mouth, green cloud hits sleepy Blobbies and they boing up like popcorn. Show the moon just below a smiling star in the window as the last image of the shot."
+    },
+    {
+      "scene_id": 2,
+      "problem": "Weak, static beat. Viv pinching his nose and holding out a brush is mostly a pose. The 'because' (Viv deduces the moon/star deadline) is too abstract for the age group.",
+      "fix": "Show one action: Viv waves a hand at the smell, then holds up a big toothbrush. Drop the deadline logic. Make the moon-star gap visible, with the star yawning."
+    },
+    {
+      "scene_id": 3,
+      "problem": "'Thinks brushing is boring' is a stated motive and is not shown. Blanket flop is fine but too similar to beat 4 (Flamewelp hiding).",
+      "fix": "Flamewelp shakes his head, puffs his cheeks, and dives under the blanket. A boring toothbrush is shown with a droopy face, so his refusal is readable."
+    },
+    {
+      "scene_id": 4,
+      "problem": "Tickling is off-pattern: it adds a new tool (tickle) and Viv is mischievous but not helpful here. 'Drops the toothbrush' is an unrelated second action. It also forces the setback to be accidental.",
+      "fix": "Keep one action: Viv tickles the toes, Flamewelp giggles and a small green puff pops from under the blanket. Drop the toothbrush drop."
+    },
+    {
+      "scene_id": 5,
+      "problem": "Blobbies stuck to the ceiling is a good gag but repeats beat 1 (Blobbies hit by cloud). The stakes escalation of the moon is told, not seen.",
+      "fix": "Make it the biggest gag: the cloud inflates the blanket like a balloon, Blobbies stick to the ceiling with pinched noses, and the moon visibly slides one step closer."
+    },
+    {
+      "scene_id": 6,
+      "problem": "Pivot to the song is abrupt, and hip wiggles do not match 'brush up, brush down'. The song starts with a dance, not the lyric.",
+      "fix": "Viv brushes his own teeth strictly UP and DOWN while his hips wiggle, matching the first line. Flamewelp's eyes peek out of the blanket."
+    },
+    {
+      "scene_id": 7,
+      "problem": "Flamewelp joins instantly with no resistance, which is a thin turn. 'Tail wags' adds a second action.",
+      "fix": "Show him copying Viv's up/down brush stroke, with one funny missed stroke (brush bonks his nose) before he syncs. His tail wag is just a background beat."
+    },
+    {
+      "scene_id": 8,
+      "problem": "Close-up on mouths is hard to read, and 'spin' plus 'circles' plus 'puffs' is three actions. Green puffs fading to sparkle muddles the gag about gunk and yawns. Round and round is also not directly the lyric.",
+      "fix": "Wide shot: both brush in big circles on their cheeks while spinning in a circle, with tiny sparkle pops. Keep the green gunk for the teeth only."
+    },
+    {
+      "scene_id": 9,
+      "problem": "Counting to ten is overloaded: ten stars, a Blobby at each count, and brushing only the front teeth. A 3-year-old cannot track this. The Blobbies come out because the fog is clearing, but the fog was never cleared (beat 10 contradicts it).",
+      "fix": "One action: Viv holds up fingers 1 to 10 while a star lights for each count and Flamewelp brushes front teeth. Show Blobbies peeking out only at the end. Make the 'front only' clear by having the back teeth visibly still green."
+    },
+    {
+      "scene_id": 10,
+      "problem": "Setback is good in concept, but the burp does not follow from a thing the audience saw, and floating away is vague. Skipping back teeth is the lesson, but the audience is told that, not shown. Also arrives late, with only 3 beats left.",
+      "fix": "Hold on the open mouth: the back tooth is clearly still green. A small burp wafts the Blobbies up and out the window, slowly drifting. Tie it to the count by showing Flamewelp close his mouth early."
+    },
+    {
+      "scene_id": 11,
+      "problem": "Solution is a bit passive: Viv holds a mirror. The mirror is a new prop with no setup, and the back-tooth discovery is told by the 'because' line.",
+      "fix": "Viv holds up a mirror so Flamewelp sees the green back tooth with a shocked face. He brushes it, and the gunk turns gold with a ding. Make Flamewelp the actor in the solution."
+    },
+    {
+      "scene_id": 12,
+      "problem": "Best payoff idea (the same yawn that bounced them now floats them to bed), but the Blobbies were carried away in beat 10 and are not shown returning. Too many actions: float, flop, snore.",
+      "fix": "Open on the golden yawn drifting out the window to bring the Blobbies back like bubbles, then float into beds. End on one snore bubble. Cut anything beyond that."
+    },
+    {
+      "scene_id": 13,
+      "problem": "Mom appears only in the last beat, with no setup. The ending packs three things in: kiss, moon click and Viv's yawn. The deadline pays off weakly because nobody ever said what happens if the moon arrives early.",
+      "fix": "Mom tucks in the smiling Flamewelp, sniffs, and gives a thumbs up. The moon clicks into the star with a ding and the star smiles. Cut Viv's yawn or make it the final button gag. Add a one-line consequence earlier, such as the star frowning when the moon gets close without clean teeth."
+    }
+  ],
+  "overall_notes": [
+    "Cut the number of ideas per beat. Beats 8, 9 and 12 each carry 3+ actions or props, which fails the 'one action per shot' rule and the clarity test for 2-6 year olds. Simplify to one visible action per beat.",
+    "Make the moon/star deadline concrete and consequence-driven. Show early what the star does if the moon arrives with dirty teeth (a sad face, say), then show the moon move visibly at each setback. Right now the deadline is only told, so the stakes feel soft.",
+    "Fix the song sync. The refrain is 'brush up, down, round and round, count to ten', so beats 6 to 9 should each show one lyric line literally: up/down, round, count, smile. Do not blur it with hip dancing, spinning and star counting. Also make the back-teeth miss a visible mistake during the count so beat 10 is earned.",
+    "Keep the Blobbies thread coherent. They are bounced, stuck, come out, then floated away, then reappear in beds, but the return is never shown. Make the golden yawn visibly carry them back. This is the payoff of the running gag and the best idea in the outline. The topic and title ('<line to a character>!', bedtime routine) follow the channel learnings well."
+  ],
+  "strongest_moment": "Beat 12: the same yawn that stunk and bounced the Blobbies now turns golden and floats them to bed. It shows the lesson visually, it pays off the running gag, and it should be kept. The beat 1 stinky-yawn hook is a close second.",
+  "weak": [
+    "clarity",
+    "logic",
+    "characters",
+    "freshness",
+    "song_sync"
+  ],
+  "verdict": "fail",
+  "history": [
+    {
+      "attempt": 0,
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "logic": 6,
+        "comedy": 7,
+        "characters": 6,
+        "stakes": 7,
+        "payoff": 8,
+        "freshness": 6,
+        "song_sync": 7
+      },
+      "verdict": "fail",
+      "weak": [
+        "logic",
+        "characters",
+        "freshness"
+      ]
+    },
+    {
+      "attempt": 1,
+      "rewrite_rejected": [
+        "beat 10: too busy (34 words, 3 commas, uses 'then'); one action in 22 words or fewer, no 'then'",
+        "beat 11: too busy (38 words, 2 commas, uses 'then'); one action in 22 words or fewer, no 'then'",
+        "beat 12: too busy (28 words, 4 commas); one action in 22 words or fewer, no 'then'",
+        "beat 13: too busy (35 words, 5 commas, uses 'then'); one action in 22 words or fewer, no 'then'"
+      ]
+    },
+    {
+      "attempt": 2,
+      "scores": {
+        "hook": 8,
+        "clarity": 6,
+        "logic": 6,
+        "comedy": 7,
+        "characters": 6,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 6,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "characters",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 3,
+      "rewrite_rejected": [
+        "beat 10: too busy (37 words, 1 commas, uses 'then'); one action in 22 words or fewer, no 'then'",
+        "beat 11: too busy (26 words, 3 commas); one action in 22 words or fewer, no 'then'",
+        "beat 12: too busy (25 words, 3 commas); one action in 22 words or fewer, no 'then'",
+        "beat 13: too busy (33 words, 3 commas); one action in 22 words or fewer, no 'then'"
+      ]
+    }
+  ],
+  "outline_sha": "1703f13d3772d95b10c035f64c7dd7590cd94a85d1e42dff0ef10f8016b22726"
+}

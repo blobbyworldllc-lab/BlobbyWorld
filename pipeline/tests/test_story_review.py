@@ -110,5 +110,63 @@ class TestStoryReview(unittest.TestCase):
         self.assertEqual(set(result["weak"]), set(sr.CRITERIA))
 
 
+class TestSteadierEditor(unittest.TestCase):
+    def test_panel_median_counts_not_one_noisy_reading(self):
+        reviewer = FakeReviewer(_scores(logic=6), _scores(logic=9), _scores(logic=8))
+        result = sr.review(SAMPLE, ask=reviewer, judges=3)
+        self.assertEqual(len(reviewer.prompts), 3)
+        self.assertEqual(result["scores"]["logic"], 8)
+        self.assertEqual(sorted(p["logic"] for p in result["panel"]), [6, 8, 9])
+        self.assertEqual(result["verdict"], "pass")
+
+    def test_panel_median_still_fails_a_weak_story(self):
+        reviewer = FakeReviewer(_scores(logic=6), _scores(logic=5), _scores(logic=8))
+        self.assertEqual(sr.review(SAMPLE, ask=reviewer, judges=3)["verdict"], "fail")
+
+    def test_even_panel_takes_the_lower_middle(self):
+        reviewer = FakeReviewer(_scores(logic=6), _scores(logic=8))
+        self.assertEqual(sr.review(SAMPLE, ask=reviewer, judges=2)["scores"]["logic"], 6)
+
+    def test_rewrite_is_judged_against_the_previous_notes(self):
+        reviewer = FakeReviewer(_scores(logic=5), _scores())
+        revise = mock.Mock(side_effect=lambda e, s, n: copy.deepcopy(s))
+        sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer)
+        self.assertNotIn("YOUR NOTES ON THE PREVIOUS VERSION", reviewer.prompts[0])
+        self.assertIn("YOUR NOTES ON THE PREVIOUS VERSION", reviewer.prompts[1])
+        self.assertIn("scene 1: slow open -> start mid-bubble-explosion", reviewer.prompts[1])
+        self.assertIn("logic 5", reviewer.prompts[1])
+
+    def test_second_editor_must_pass_too(self):
+        result = sr.review(SAMPLE, ask=FakeReviewer(_scores()),
+                           second=lambda p: _scores(comedy=6))
+        self.assertEqual(result["scores"]["comedy"], 6)
+        self.assertEqual(result["chatgpt_scores"]["comedy"], 6)
+        self.assertEqual(result["verdict"], "fail")
+        self.assertTrue(any(n.startswith("(second editor)") for n in result["overall_notes"]))
+
+    def test_second_editor_down_leaves_the_panel_verdict(self):
+        result = sr.review(SAMPLE, ask=FakeReviewer(_scores()), second=lambda p: None)
+        self.assertEqual(result["verdict"], "pass")
+        self.assertNotIn("chatgpt_scores", result)
+
+    def test_chatgpt_reply_without_every_score_is_skipped(self):
+        reply = json.dumps({"scores": {"hook": 9}, "scene_notes": [], "overall_notes": []})
+        self.assertIsNone(sr.chatgpt_review("p", "s", ask=lambda m, s: reply))
+        good = json.dumps(_scores())
+        self.assertEqual(sr.chatgpt_review("p", "s", ask=lambda m, s: "Sure!\n" + good)["scores"]["hook"], 8)
+
+    def test_outline_is_judged_on_outline_criteria(self):
+        reviewer = FakeReviewer(_scores())
+        sr.review(SAMPLE, ask=reviewer, kind="outline")
+        self.assertIn("stated only in 'because'", reviewer.prompts[0])
+        self.assertIn("escalates or changes", reviewer.prompts[0])
+        reviewer = FakeReviewer(_scores())
+        sr.review(SAMPLE, ask=reviewer)
+        self.assertNotIn("stated only in 'because'", reviewer.prompts[0])
+
+    def test_editor_knows_each_characters_age(self):
+        self.assertIn("Viv: protagonist child (6-year-old boy)", sr.build_prompt(SAMPLE))
+
+
 if __name__ == "__main__":
     unittest.main()

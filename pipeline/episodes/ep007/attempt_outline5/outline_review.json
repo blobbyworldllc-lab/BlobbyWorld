@@ -1,0 +1,149 @@
+{
+  "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "logic": 6,
+    "comedy": 7,
+    "characters": 7,
+    "stakes": 7,
+    "payoff": 7,
+    "freshness": 6,
+    "song_sync": 6
+  },
+  "scene_notes": [
+    {
+      "scene_id": 2,
+      "problem": "Overloaded beat: Blobbies point at teeth, point at beds, and Viv grabs two colored brushes with a salute. The blue/red brush ownership is invisible without dialogue, and the setup is three actions.",
+      "fix": "One action: Viv holds up the red brush for Flamewelp and the blue one for himself while Blobbies sit on their beds looking droopy. Drop the salute and the pointing."
+    },
+    {
+      "scene_id": 3,
+      "problem": "Flamewelp refuses and hides, but the 'tiny green puff' leak from the tail is a second action. It also repeats the refusal beat idea of beat 4.",
+      "fix": "Show only the refusal: Flamewelp shakes his head and dives under the blanket, leaving a lump with a wiggling tail. Save the puff for beat 5."
+    },
+    {
+      "scene_id": 4,
+      "problem": "Viv zooming the brush like a rocket and the tail swatting it away is two actions. A tickle attempt also muddles the lesson, because it reads as forcing the brush on a hidden dragon. Beat 6 says 'the game made things worse' but the escalation comes from the tickle, not a game.",
+      "fix": "One action: Viv tiptoes up with the brush and tickles the tail. Flamewelp's tail flicks the brush onto the pillow in the same shot. Keep the swat but cut the rocket."
+    },
+    {
+      "scene_id": 5,
+      "problem": "The giggle puff is a strong escalation, but the Blobbies are floated up and one clings to the lamp, which is two gags. It's also the second Blobby-launching puff (beat 1 pops them out of bed), so the running gag needs a visibly different bounce.",
+      "fix": "Show a pillow-sized green cloud lifting all the Blobbies to the ceiling in a bunch. Keep the lamp-clinging Blobby as the one visual joke and skip any other action."
+    },
+    {
+      "scene_id": 6,
+      "problem": "Weak song entry. The song starts with brushing up and down while he peeks, but 'brush up, brush down' only shows Viv doing it, and the hook line is not a clear sing-along. The foam adds clutter.",
+      "fix": "Viv brushes his own teeth up and down in rhythm. Flamewelp's eye peeks from the blanket, and a few Blobbies copy the motion with their fingers. The shot shows only what the lyric says."
+    },
+    {
+      "scene_id": 7,
+      "problem": "Flamewelp joins and bonks his nose. The bonk is a good gag, but the beat doesn't match lyrics, since it repeats 'brush up and down' from beat 6.",
+      "fix": "Make this the 'brush down' payoff: Flamewelp brushes up and down, and the brush slips so it bonks his nose with a squeak. Flamewelp now clearly wants to join in."
+    },
+    {
+      "scene_id": 8,
+      "problem": "'Round and round' spinning on heels doesn't relate to brushing. The cloud draining 'because spins whirl stink away' is false logic that contradicts the story, where only clean teeth fix the stink. It teaches that dancing cures bad breath.",
+      "fix": "Both brush in circles on their teeth ('round and round'), with Blobbies drawing circles in the air with their fingers. Drop the spinning and shrinking cloud, or have the cloud shrink only slightly because the front teeth are partly clean."
+    },
+    {
+      "scene_id": 9,
+      "problem": "'Count to ten' is shown only as Viv's fingers popping up, and the beat has a tease hum and a green glint behind the tongue. A 3-year-old will miss the glint, and the beat has two tasks.",
+      "fix": "Show Flamewelp brushing while ten Blobby fingers or ten sparkles pop up one by one with each stroke. Add one clear, big visual of a green back tooth glowing in the open mouth at the end."
+    },
+    {
+      "scene_id": 10,
+      "problem": "The setback is the best structural idea but is hard to read: the burp stinks, the tooth glows, the Blobbies flop in a heap, and Viv points. That's four actions. Also, a burp isn't the same as a yawn or breath puff.",
+      "fix": "Flamewelp opens wide for a big yawn. A room-sized green cloud flops the Blobbies into a heap, and in the same shot his back tooth is visibly green and glowing. Viv's pointing is the last frame."
+    },
+    {
+      "scene_id": 11,
+      "problem": "The solution depends on Flamewelp hearing 'and the back teeth too', and the hand-cupping is vague. The tooth 'dings' sound isn't a picture, so with sound off the win could read as unclear.",
+      "fix": "Viv opens his mouth wide and points to his own back teeth. Flamewelp copies, reaches the brush back, and the green tooth turns white with a sparkle star."
+    },
+    {
+      "scene_id": 12,
+      "problem": "A good payoff, but 'sniffs his breath in surprise' is an extra action before the golden yawn.",
+      "fix": "Flamewelp yawns, and golden sparkles drift out and carry each Blobby into its bed one by one. Cut the sniff or make it a half-second reaction in the same shot."
+    },
+    {
+      "scene_id": 13,
+      "problem": "Weak ending: Viv gives a thumbs up, a heart lands, and Mom tiptoes out. Mom appears for the first time in the final beat with no job, and the lesson is not shown again. The brushes in the cup are a good closing image.",
+      "fix": "Close on Flamewelp asleep with golden sparkles on his pillow and the brushes in a cup, with all Blobbies asleep. Either give Mom a role earlier (e.g. beat 2 handing over the brushes) or cut her and end with a snore-puff of golden hearts."
+    }
+  ],
+  "overall_notes": [
+    "Fix the song. It carries the lesson, but beat 8's spinning and shrinking cloud teaches that dancing cures stink, which contradicts the brushing lesson. Make every song beat show exactly what the lyric says: brush up/down, brush round and round, ten strokes, back teeth. Link the cloud's size only to how clean his teeth are.",
+    "Cut each beat down to one action. Many beats (2, 3, 4, 5, 10) stack two or three actions, which a 3-year-old watching with the sound off cannot follow. Keep only the key picture per beat.",
+    "Make the back tooth clear from the start. Show one green tooth glowing in the open mouth early, in beat 1 or 2, so the audience knows what's wrong before Viv does. Then the back-tooth reveal in beat 10 is a payoff rather than a surprise.",
+    "Use Mom earlier or cut her. Give her a one-beat job such as handing out the brushes at the start, and don't let her appear for the first time at the end. The topic and title match the channel learnings (behaviour lesson, '<line to a character>!' title), so protect that and make Flamewelp's mistake the one clear thing."
+  ],
+  "strongest_moment": "Beats 10 to 12: the room-sized green puff flops the Blobbies in a heap, the back tooth glows, and after it's scrubbed the same yawn comes out as golden sparkles and floats each Blobby into bed. The stinky-to-golden flip is a clear, rewatchable payoff, so keep it.",
+  "weak": [
+    "clarity",
+    "logic",
+    "freshness",
+    "song_sync"
+  ],
+  "verdict": "fail",
+  "history": [
+    {
+      "attempt": 0,
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "logic": 6,
+        "comedy": 8,
+        "characters": 7,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 6,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "logic",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 1,
+      "rewrite_rejected": [
+        "beat 11: too busy (32 words, 1 commas); one action in 22 words or fewer, no 'then'",
+        "beat 12: too busy (30 words, 2 commas, uses 'then'); one action in 22 words or fewer, no 'then'",
+        "beat 13: too busy (35 words, 2 commas); one action in 22 words or fewer, no 'then'"
+      ]
+    },
+    {
+      "attempt": 2,
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "logic": 6,
+        "comedy": 7,
+        "characters": 7,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 6,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "clarity",
+        "logic",
+        "freshness",
+        "song_sync"
+      ]
+    },
+    {
+      "attempt": 3,
+      "rewrite_rejected": [
+        "beat 10: too busy (29 words, 2 commas); one action in 22 words or fewer, no 'then'",
+        "beat 11: too busy (28 words, 2 commas); one action in 22 words or fewer, no 'then'",
+        "beat 13: too busy (29 words, 2 commas); one action in 22 words or fewer, no 'then'"
+      ]
+    }
+  ],
+  "outline_sha": "6ad90fcb52408a6ee5b1cbd3c855ae8c7da1ccd894e75beaf88ab0f29ff46ced"
+}

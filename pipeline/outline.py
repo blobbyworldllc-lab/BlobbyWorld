@@ -187,20 +187,44 @@ def generate(episode: str, idea: str, ask=llm.claude_code_json) -> dict:
 def claude_revise(episode: str, outline: dict, notes: str, ask=llm.claude_code_json) -> dict:
     from creative_director import FIX_PREFIXES, build_system_prompt
     fast = notes.lstrip().startswith(FIX_PREFIXES)  # rule fixes are mechanical: fast model
-    prompt = (f"Revise this story OUTLINE for episode '{episode}' with the notes. Keep what works, "
-              "fix every note, keep the same fields and every outline rule.\n\n"
+    prompt = (f"Revise this story OUTLINE for episode '{episode}' with the notes. Change only the "
+              "beats and fields the notes are about and copy everything else word for word. "
+              f"Every beat stays ONE action, {MAX_BEAT_WORDS} words or fewer, at most "
+              f"{MAX_BEAT_COMMAS} commas, no 'then': when a fix adds something, cut something "
+              "from that beat or move it to another beat. Keep the same fields and every outline "
+              "rule.\n\n"
               f"NOTES:\n{notes}\n\nOUTLINE:\n{json.dumps(outline, indent=1, ensure_ascii=False)}")
     return _ask(prompt, build_system_prompt(), ask, model=llm.fast_model(CONFIG) if fast else None)
 
 
+def _too_busy(beat: dict) -> bool:
+    text = beat.get("what_happens", "")
+    return (len([x for x in re.split(r"[.!?]+", text) if x.strip()]) > 2
+            or len(text.split()) > MAX_BEAT_WORDS or text.count(",") > MAX_BEAT_COMMAS
+            or re.search(r"\bthen\b", text, re.I) is not None)
+
+
+def keep_tight_beats(new: dict, old: dict) -> dict:
+    """A rewrite that made a beat too busy keeps that beat's previous (passing)
+    version instead of being thrown away whole; other beats keep their fixes."""
+    before = {b.get("n"): b for b in old.get("beats") or []}
+    beats = []
+    for b in new.get("beats") or []:
+        prev = before.get(b.get("n"))
+        beats.append(dict(prev) if _too_busy(b) and prev and not _too_busy(prev) else b)
+    return {**new, "beats": beats}
+
+
 def plan(episode: str, idea: str, episodes_dir: Path | None = None, ask=llm.claude_code_json,
-         revise=None) -> dict:
-    """Write, check and rate the outline; save it locked. Raises OutlineNotPassed."""
+         revise=None, draft: dict | None = None) -> dict:
+    """Write (or take `draft`), check and rate the outline; save it locked.
+    A given draft gets exactly the same rule checks, editor scoring and
+    rewrites as a generated one. Raises OutlineNotPassed."""
     import story_review
     import writers_room
     ep_dir = Path(episodes_dir or BASE / "episodes") / episode
     ep_dir.mkdir(parents=True, exist_ok=True)
-    outline = generate(episode, idea, ask)
+    outline = draft if draft is not None else generate(episode, idea, ask)
     fixes = 0
     while outline_lint(outline)["errors"] and fixes < 2:
         fixes += 1
@@ -210,7 +234,10 @@ def plan(episode: str, idea: str, episodes_dir: Path | None = None, ask=llm.clau
     if outline_lint(outline)["errors"]:
         _save(ep_dir, outline, {"verdict": "fail", "lint": outline_lint(outline)["errors"]}, [])
         raise OutlineNotPassed("outline breaks the rules: " + "; ".join(outline_lint(outline)["errors"]))
-    revise = revise or writers_room.reviser(lambda e, o, n: claude_revise(e, o, n, ask))
+    base = revise or writers_room.reviser(lambda e, o, n: claude_revise(e, o, n, ask))
+
+    def revise(e, o, n):
+        return keep_tight_beats(base(e, o, n), o)
     try:
         outline, result, history = story_review.review_and_revise(
             episode, outline, revise=revise, ask=ask, kind="outline", check=outline_lint)
@@ -270,9 +297,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
     ap.add_argument("--idea", required=True)
+    ap.add_argument("--draft", help="outline JSON to check and rate instead of writing one")
     args = ap.parse_args()
+    draft = json.loads(Path(args.draft).read_text(encoding="utf-8")) if args.draft else None
     try:
-        o = plan(args.episode, args.idea)
+        o = plan(args.episode, args.idea, draft=draft)
     except (OutlineNotPassed, RuntimeError) as e:
         print(f"STOPPED: {e}")
         sys.exit(1)

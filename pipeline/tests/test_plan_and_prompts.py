@@ -221,5 +221,49 @@ class TestPromptQA(TmpCaps):
             prompt_qa.require_passed(ep, beats)
 
 
+class TestTightRewrites(unittest.TestCase):
+    def test_overstuffed_beat_keeps_its_previous_version(self):
+        old = good_outline()
+        new = copy.deepcopy(old)
+        new["beats"][1]["what_happens"] = ("Viv runs in, grabs the brush, waves it, laughs, and then "
+                                           "spins around the room twice before he trips on a pillow.")
+        new["beats"][2]["what_happens"] = "Flamewelp hides under the blanket."
+        kept = outline.keep_tight_beats(new, old)
+        self.assertEqual(kept["beats"][1], old["beats"][1], "the busy beat is reverted")
+        self.assertEqual(kept["beats"][2]["what_happens"], "Flamewelp hides under the blanket.",
+                         "a tight fix is kept")
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestGivenDraft(TmpCaps):
+    def test_a_given_draft_gets_the_same_checks_and_review(self):
+        reviews = []
+
+        def ask(prompt, schema, **kw):
+            reviews.append(prompt)
+            return {"scores": {k: 8 for k in __import__("story_review").CRITERIA}, "scene_notes": [],
+                    "overall_notes": [], "strongest_moment": "x"}
+        o = outline.plan("ep991", "idea", episodes_dir=self.tmp / "episodes", ask=ask, draft=good_outline(),
+                         revise=lambda e, d, n: d)
+        self.assertEqual(o["title"], good_outline()["title"])
+        self.assertEqual(len(reviews), 1, "the editor still judges a given draft")
+        self.assertIn("STORY OUTLINE", reviews[0])
+        outline.require_passed(self.tmp / "episodes" / "ep991")
+
+    def test_a_given_draft_that_breaks_rules_is_not_passed(self):
+        bad = good_outline()
+        bad["beats"][0]["what_happens"] = "Viv wakes up in bed and waves."
+        fix_attempts = []
+
+        def ask(prompt, schema, **kw):  # the rule-fix pass can't repair it
+            fix_attempts.append(kw.get("model"))
+            return bad
+        with self.assertRaises(outline.OutlineNotPassed):
+            outline.plan("ep992", "idea", episodes_dir=self.tmp / "episodes", draft=bad, ask=ask,
+                         revise=lambda e, d, n: d)
+        self.assertEqual(len(fix_attempts), 2, "two rule-fix passes, then it stops")
+        with self.assertRaises(outline.OutlineNotPassed):
+            outline.require_passed(self.tmp / "episodes" / "ep992")

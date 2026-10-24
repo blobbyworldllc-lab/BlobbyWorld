@@ -29,6 +29,10 @@ pipeline/episodes/**
 !pipeline/episodes/**/story_ai_review.json
 !pipeline/episodes/**/story_review.json
 !pipeline/episodes/**/writers_room.json
+!pipeline/episodes/**/outline.json
+!pipeline/episodes/**/outline_review.json
+!pipeline/episodes/**/idea.json
+!pipeline/episodes/**/prompt_qa.json
 pipeline/shorts/
 workspace/
 blobby_pipeline/workspace/
