@@ -62,7 +62,7 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 - **Zoombot**: Cute Pixar-style rounded white/silver companion robot with friendly neon cyan/blue laser scanning sensor eyes.
 - **Pastel Blobs**: Exact kawaii pastel jelly creatures from `Blobby World.png` (Pink `#FFB7B2`, Mint `#B5EAD7`, Yellow `#FFF1B5`, Blue `#C7CEEA`) with dot eyes and smiles.
 - **Astrid**: Cute, friendly, winged baby blue dragon with light belly, horns, and big expressive dark eyes.
-- **Flamewhelp**: Spunky, cute, winged baby red dragon with cream belly, golden horns, and friendly playful personality (NEVER call Turbo; official canonical name is strictly Flamewhelp).
+- **Flamewelp**: Spunky, cute, winged baby red dragon with cream belly, golden horns, and friendly playful personality (NEVER call Turbo; official canonical name is strictly Flamewelp).
 - **Grumplesnort**: Chubby, lovable purple villain dragon with small wings, orange horns, big belly, who learns good sportsmanship.
 - **ZERO CHARACTER DUPLICATION POLICY (HARD RULE)**:
   - There is strictly **ONE Mom** and **ONE Viv** in the scene.
@@ -245,20 +245,20 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 - **Saved Baseline Cut**: `output/Episode 6/BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p_v7_ALMOST_PERFECT_SAVED.mp4` (151.62s).
 - **100% 16:9 Widescreen Mandate**: Full-bleed edge-to-edge 16:9 (`1920x1080`) with zero letterboxing or pillarboxing across all 21 micro-beats.
 - **Narrative Logic & Character Improvements (v8 Director's Cut)**:
-  1. **Breakfast Marshmallow Burn Precursor (0:24–0:29)**: Spliced `scene_flamewhelp_burns_marshmallow_5s.mp4` (5.0s). Flamewhelp eagerly tries to help Viv toast his fluffy white marshmallow, puffs cheeks and blows fire (*WHOOSH!*), accidentally charring the marshmallow pitch black with grey smoke; Viv blinks in comical shock, and Flamewhelp clamps both paws over his mouth with a bashful apologetic giggle. Leads seamlessly into Viv tasting it and saying "bleh!" (`06-marshmallow-bleh.mp4`).
-  2. **White Convertible Practice Escort (0:43–0:48)**: Mom, Viv, Astrid, and Flamewhelp drive alongside Roombas 54 & 45 in the white convertible smiling and waving as they practice on the speedway, before splashing into the mud puddle.
+  1. **Breakfast Marshmallow Burn Precursor (0:24–0:29)**: Spliced `scene_flamewhelp_burns_marshmallow_5s.mp4` (5.0s). Flamewelp eagerly tries to help Viv toast his fluffy white marshmallow, puffs cheeks and blows fire (*WHOOSH!*), accidentally charring the marshmallow pitch black with grey smoke; Viv blinks in comical shock, and Flamewelp clamps both paws over his mouth with a bashful apologetic giggle. Leads seamlessly into Viv tasting it and saying "bleh!" (`06-marshmallow-bleh.mp4`).
+  2. **White Convertible Practice Escort (0:43–0:48)**: Mom, Viv, Astrid, and Flamewelp drive alongside Roombas 54 & 45 in the white convertible smiling and waving as they practice on the speedway, before splashing into the mud puddle.
   3. **Single Clean Race Start (1:11–1:20)**: Eliminated confusing duplicate/false race starts. One single clean race launch (`race-begin.mp4`, 8.5s) where dozens of colorful competitor roombas (Green 88, Orange 07, Yellow 23, Blue 99, Purple 12) line the starting grid and surge forward together kicking up dust, before Turbo 54 and Bolt 45 take the lead alongside Purple 12.
   4. **3-Way Speedway Battle (1:20–1:25)**: Out in front of the pack, Purple 12 swerves aggressively to push 54 & 45 into the hay bales, but 54 & 45 skillfully dodge and draft past him laughing (`scene_battle_dodge_10s.mp4`, 5.0s).
   5. **Comical Villain Sabotage Fizzle (1:25–1:29)**: Grumplesnort leaps onto the speedway to sabotage the leaders, puffs balloon cheeks to blow fire, but only gets air and sparkles, comically fizzling (`villain -2.mp4`, 4.5s).
   6. **Astrid Giant Bubble Trap Bridge (1:29–1:34)**: Astrid swoops in and blows a giant iridescent bubble that envelops Grumplesnort in mid-air over the speedway (`scene_astrid_blows_bubble_trap_10s.mp4`, 5.0s). Grumple looks comically baffled inside the bubble floating upward, with Astrid smiling alongside.
-  7. **Bubble Transport, Pop & Haystack Landing (1:34–1:46)**: Astrid and Flamewhelp push the floating bubble toward the haystack (`bubble-trap-push-10s`), Flamewhelp pops it with flame (`bubble-haystack-drop-10s-v4`), and Grumplesnort drops into the soft hay sneezing straw (`bubble-haystack-drop-10s-v2`).
-  8. **True Villain Redemption & Fair Play Lesson (1:46–1:56)**: Spliced `scene_haystack_redemption_lesson_10s.mp4` (10.0s). Stuck in the hay crying for help, Astrid and Flamewhelp rescue Grumple, teach him sportsmanship ("Racing is about having fun and playing fair!"), and Grumple wipes a tear and gives them a warm high-five, genuinely reformed.
+  7. **Bubble Transport, Pop & Haystack Landing (1:34–1:46)**: Astrid and Flamewelp push the floating bubble toward the haystack (`bubble-trap-push-10s`), Flamewelp pops it with flame (`bubble-haystack-drop-10s-v4`), and Grumplesnort drops into the soft hay sneezing straw (`bubble-haystack-drop-10s-v2`).
+  8. **True Villain Redemption & Fair Play Lesson (1:46–1:56)**: Spliced `scene_haystack_redemption_lesson_10s.mp4` (10.0s). Stuck in the hay crying for help, Astrid and Flamewelp rescue Grumple, teach him sportsmanship ("Racing is about having fun and playing fair!"), and Grumple wipes a tear and gives them a warm high-five, genuinely reformed.
   9. **Grand Speedway Finish Line with Competitor Pack (1:56–2:06)**: Spliced `scene_finish_line_pack_victory_10s.mp4` (10.0s). Roombas 54 and 45 cross the checkered line neck-and-neck in a photo-finish tie, with the entire pack of competitor roombas crossing right behind them under blasting confetti cannons and cheering stadium crowds.
 - **Curated 21 Micro-Beats Manifest**:
   1. `0:00 - 0:05` (5.04s): **Official Channel Intro** (`intro_master.mp4`). Mom, Viv, Zoombot wave hello with brand chime.
   2. `0:05 - 0:14` (9.50s): **Act 1: Grumplesnort Morning Wake** (`grumple-intro-20s.mp4`). Wakes up yawning in the warm morning sun.
-  3. `0:14 - 0:24` (9.50s): **Astrid & Flamewhelp Meadow Snuggle** (`01-bubble-hook.mp4`). Cute baby dragons wake up and snuggle.
-  4. `0:24 - 0:29` (5.00s): **Breakfast Precursor: Accidental Marshmallow Charring** (`scene_flamewhelp_burns_marshmallow_5s.mp4`). Flamewhelp blows fire, accidentally chars white marshmallow black; bashful giggle, Viv's shocked blink.
+  3. `0:14 - 0:24` (9.50s): **Astrid & Flamewelp Meadow Snuggle** (`01-bubble-hook.mp4`). Cute baby dragons wake up and snuggle.
+  4. `0:24 - 0:29` (5.00s): **Breakfast Precursor: Accidental Marshmallow Charring** (`scene_flamewhelp_burns_marshmallow_5s.mp4`). Flamewelp blows fire, accidentally chars white marshmallow black; bashful giggle, Viv's shocked blink.
   5. `0:29 - 0:38` (9.50s): **Burnt Marshmallow Gag & Bleh Face** (`06-marshmallow-bleh.mp4`). Viv tastes charred marshmallow, says "bleh!", Astrid chuckles, Roombas offer fresh marshmallows.
   6. `0:38 - 0:48` (9.50s): **Pre-Race Practice Session Callout** (`practice-lap-10s-v5`). Roombas 54 & 45 weave through slalom cones.
   7. `0:48 - 0:53` (5.00s): **White Convertible Practice Escort** (`car-role-transport-10s-v2`). Mom, Viv, and dragons wave hi from convertible alongside practicing roombas.
@@ -269,8 +269,8 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
   12. `1:29 - 1:34` (5.00s): **3-Way Speedway Battle & Hay Bale Dodge** (`scene_battle_dodge_10s.mp4`). Roomba #12 tries to veer Roombas into hay bales; 54 & 45 dodge cleanly on track.
   13. `1:34 - 1:38` (4.50s): **Villain Sabotage Attempt & Comical Fizzle** (`villain -2.mp4`). Grumplesnort tries fire sabotage behind roombas on track, gets only air/sparkles, comically fizzles!
   14. `1:38 - 1:43` (5.00s): **Astrid Giant Bubble Trap** (`scene_astrid_blows_bubble_trap_10s.mp4`). Astrid swoops in and blows giant iridescent bubble, trapping Grumple floating upward over the speedway!
-  15. `1:43 - 1:47` (4.00s): **Bubble Trap & Speedway Push** (`bubble-trap-push-10s`). Astrid and Flamewhelp push floating bubble toward haystack.
-  16. `1:47 - 1:50` (2.50s): **Bubble Over Haystack & Fire Pop** (`bubble-haystack-drop-10s-v4`). Inside bubble over hay, Flamewhelp pops it with flame!
+  15. `1:43 - 1:47` (4.00s): **Bubble Trap & Speedway Push** (`bubble-trap-push-10s`). Astrid and Flamewelp push floating bubble toward haystack.
+  16. `1:47 - 1:50` (2.50s): **Bubble Over Haystack & Fire Pop** (`bubble-haystack-drop-10s-v4`). Inside bubble over hay, Flamewelp pops it with flame!
   17. `1:50 - 1:55` (5.50s): **Haystack Drop & Sneeze Gag** (`bubble-haystack-drop-10s-v2`). Drops into soft hay, sneezes straw, dragons laugh.
   18. `1:55 - 2:05` (10.00s): **Act 3: Haystack Rescue & Fair Play Lesson** (`scene_haystack_redemption_lesson_10s.mp4`). Stuck Grumple calls for help, dragons rescue him, teach fair play, Grumple reforms warmly!
   19. `2:05 - 2:15` (10.00s): **Grand Speedway Finish Line Victory with Pack** (`scene_finish_line_pack_victory_10s.mp4`). 54 and 45 cross together in photo-finish tie, full competitor pack right behind, confetti cannons & cheering crowd!
@@ -341,7 +341,7 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 Visual cuts and physical stunts must occur strictly on musical downbeats and lyrical action punchlines:
 - **0:00 - 0:05**: Official channel brand chime & wave hello.
 - **0:05 - 0:24**: Morning wake-up chord & cute dragon cuddle establishing peaceful status quo.
-- **0:24 - 0:38**: First 5-second slapstick surprise (Flamewhelp marshmallow flame burn -> comical "Bleh!" taste test).
+- **0:24 - 0:38**: First 5-second slapstick surprise (Flamewelp marshmallow flame burn -> comical "Bleh!" taste test).
 - **0:38 - 1:11**: High-energy vehicle training (slalom cones, convertible escort, mud puddle splat, bubbly carwash).
 - **1:11 - 1:21**: Villain scheme beat in minor key (Grumplesnort whispering orders to Roomba #12 with competitor pack warming up).
 - **1:22**: "3, 2, 1, LET'S GO!" major chord drum blast (Grand speedway starting grid launch with full colorful competitor pack).
@@ -373,5 +373,5 @@ Visual cuts and physical stunts must occur strictly on musical downbeats and lyr
    - Extract 3 vertical 9:16 Shorts immediately upon master release:
      1. High-Kinetic Vehicle Action Gag (Starting grid surge & 3-way battle).
      2. Musical Freeze Dance / Bubble Trap Challenge (Astrid giant bubble trap).
-     3. Toddler Slapstick Comedy (Flamewhelp marshmallow toast & Viv "Bleh!").
+     3. Toddler Slapstick Comedy (Flamewelp marshmallow toast & Viv "Bleh!").
 

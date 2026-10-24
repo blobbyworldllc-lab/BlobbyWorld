@@ -30,7 +30,7 @@ MUSICAL_CUES = [
     (0.5, "Aoede", "Welcome to Blobby World! Get ready for the grand speedway race!"),
     (5.5, "Aoede", "The morning sun is shining bright! Old Grumplesnort stretches with all his might!"),
     (14.5, "Aoede", "Little baby dragons wake up with a cheer! A brand new sunny day is here!"),
-    (24.5, "Aoede", "Time for breakfast, yummy in the tummy! Toast the marshmallow sweet and gummy! But Flamewhelp sneezes fire with a whoosh! Oh no, it is burnt to a crispy mush!"),
+    (24.5, "Aoede", "Time for breakfast, yummy in the tummy! Toast the marshmallow sweet and gummy! But Flamewelp sneezes fire with a whoosh! Oh no, it is burnt to a crispy mush!"),
     (34.0, "Aoede", "Do not worry, friend Viv, here are fresh ones to share!"),
     
     # Act 2: Race Preparation, Escort & Carwash

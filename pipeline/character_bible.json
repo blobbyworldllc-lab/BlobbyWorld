@@ -75,10 +75,10 @@
       "voice": "child",
       "canon_note": "Canon name is Viv, age 6 (decided 2026-10-24). 'Vroom' and 'Herpet' are legacy names kept in aliases only so QA can match older production files (ep003). Do not use the name 'Vivaan' anywhere - it is a real person's name."
     },
-    "flamewhelp": {
-      "name": "Flamewhelp",
+    "flamewelp": {
+      "name": "Flamewelp",
       "aliases": [
-        "Flamewelp"
+        "Flamewhelp"
       ],
       "role": "baby red dragon friend; breathes fire (always gentle, playful, kid-safe)",
       "locks": {
@@ -191,7 +191,7 @@
   "height_order": [
     "mom",
     "viv",
-    "flamewhelp",
+    "flamewelp",
     "astrid",
     "zoombot",
     "turbo",

@@ -36,13 +36,13 @@ print("Set thumbnail_starting_grid.jpg as default thumbnail.jpg")
 pkg = {
     "title": "The Grand Speedway Race! 🏁 Roomba Race Car Song + Dragon Stunts | Blobby World Ep 6",
     "description": (
-        "Vroom vroom! Join Mom, Viv, Turbo 54, Bolt 45, and baby dragons Astrid & Flamewhelp "
+        "Vroom vroom! Join Mom, Viv, Turbo 54, Bolt 45, and baby dragons Astrid & Flamewelp "
         "as they enter the Grand Speedway Race! When mischievous Grumplesnort tries a tricky scheme, "
         "can teamwork, fair play, and a giant friendly bubble save the day? 🏎️💨🎈\n\n"
         "🎵 Sing along with Blobby World's all-new original musical episode!\n\n"
         "⏱️ CHAPTER TIMESTAMPS:\n"
         "0:00 - Blobby World Theme & Wake-Up Call\n"
-        "0:24 - Flamewhelp's Toasty Marshmallow Surprise (Bleh!)\n"
+        "0:24 - Flamewelp's Toasty Marshmallow Surprise (Bleh!)\n"
         "0:39 - Roombas Slalom & Convertible Practice\n"
         "0:53 - Mud Puddle Splash & Soapy Carwash Clean-Up\n"
         "1:11 - Grumplesnort's Secret Race Strategy\n"
@@ -72,7 +72,7 @@ pkg = {
         "super simple songs",
         "preschool music",
         "nursery rhymes 2026",
-        "flamewhelp",
+        "flamewelp",
         "astrid",
         "zoombot",
         "fair play song for kids"

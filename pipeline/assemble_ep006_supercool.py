@@ -17,14 +17,14 @@ beats = [
     ("01_grumple_wakes", os.path.join(SRC_DIR, "grumple-intro-20s.mp4"), 0, 9.50),
     ("02_meadow_cuddle", os.path.join(SRC_DIR, "01-bubble-hook.mp4"), 0, 9.50),
     
-    # 03: BREAKFAST PRECURSOR (USER REQUESTED: Flamewhelp blows fire, accidentally chars marshmallow black, bashful giggle)
+    # 03: BREAKFAST PRECURSOR (USER REQUESTED: Flamewelp blows fire, accidentally chars marshmallow black, bashful giggle)
     ("03_marshmallow_burn_precursor", os.path.join(SRC_DIR, "scene_flamewhelp_burns_marshmallow_5s.mp4"), 0.0, 5.00),
     # 04: Viv tastes the charred marshmallow and says "bleh!"
     ("04_marshmallow_bleh", os.path.join(SRC_DIR, "06-marshmallow-bleh.mp4"), 0.0, 9.50),
     
     # EXPLICIT PRACTICE SESSION WITH WHITE CONVERTIBLE ESCORT CAR
     ("05_practice_callout", os.path.join(SRC_DIR, "media-generation-practice-lap-10s-v5-0-895548ef-5c29-4d85-a439-68cd13138ffc.mp4"), 0, 9.50),
-    # Mom, Viv, Astrid & Flamewhelp waving from white convertible alongside practicing roombas (5.0s)
+    # Mom, Viv, Astrid & Flamewelp waving from white convertible alongside practicing roombas (5.0s)
     ("06_convertible_car_wave", os.path.join(SRC_DIR, "media-generation-car-role-transport-10s-v2-0-3ea844ec-1fef-4726-bfa4-a9356cbefc92.mp4"), 1.0, 5.00),
     ("07_mud_puddle_splat", os.path.join(SRC_DIR, "03-mud-splat.mp4"), 0, 9.50),
     ("08_carwash_soapy_clean", os.path.join(SRC_DIR, "media-generation-carwash-scene-v3-10s-0-ecb05005-f609-49fb-96b0-8d6ab173f76f (1).mp4"), 0, 9.50),
@@ -45,15 +45,15 @@ beats = [
     ("13_astrid_bubble_trap", os.path.join(SRC_DIR, "scene_astrid_blows_bubble_trap_10s.mp4"), 4.0, 5.00),
 
     # ================= BUBBLE TRAP & CLEAN HAYSTACK DROP =================
-    # Astrid and Flamewhelp push trapped Grumplesnort bubble toward haystack (4.0s)
+    # Astrid and Flamewelp push trapped Grumplesnort bubble toward haystack (4.0s)
     ("14_bubble_trap_push", os.path.join(SRC_DIR, "media-generation-bubble-trap-push-10s-0-dbf0d074-b0f7-400a-900f-36f0533bc272.mp4"), 0.5, 4.00),
-    # Bubble directly over haystack with Grumple inside; Flamewhelp pops bubble with flame (2.5s)
+    # Bubble directly over haystack with Grumple inside; Flamewelp pops bubble with flame (2.5s)
     ("15_bubble_pop_break", os.path.join(SRC_DIR, "media-generation-bubble-haystack-drop-10s-v4-0-df7ba465-7014-476e-beb0-d5fa0a92ab93.mp4"), 3.5, 2.50),
     # Grumple immediately drops into haystack, sneezes bubbles/straw (5.5s)
     ("16_bubble_haystack_landing", os.path.join(SRC_DIR, "media-generation-bubble-haystack-drop-10s-v2-0-ea8639c8-17f2-4a35-b810-a8cf16e5b22d.mp4"), 4.0, 5.50),
 
     # ================= ACT 3: LESSON LEARNED & VICTORY RESOLUTION =================
-    # Grumple stuck in hay calling for help, Astrid & Flamewhelp rescue him, teach fair play lesson, Grumple reforms warmly! (10.0s)
+    # Grumple stuck in hay calling for help, Astrid & Flamewelp rescue him, teach fair play lesson, Grumple reforms warmly! (10.0s)
     ("17_grumple_lesson_redemption", os.path.join(SRC_DIR, "scene_haystack_redemption_lesson_10s.mp4"), 0.0, 10.00),
     # Grand Speedway Finish Line Victory: 54 & 45 tie, full competitor pack right behind, confetti cannons & cheers! (10.0s)
     ("18_finish_line_pack_victory", os.path.join(SRC_DIR, "scene_finish_line_pack_victory_10s.mp4"), 0.0, 10.00),

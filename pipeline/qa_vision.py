@@ -386,8 +386,8 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
     # branding/characters/<key>/*.png|jpg, up to 3 per character.
     for entry in expected:
         key, full = canon.resolve(entry["name"], BIBLE)
-        # Folder may be named after the key or any alias spelling (e.g. Muse
-        # created "flamewelp/" for Flamewhelp).
+        # Folder may be named after the key or any alias spelling (e.g. an
+        # older "flamewhelp/" folder for Flamewelp).
         roots = [BASE.parent / "branding" / "characters" / n
                  for n in dict.fromkeys([key] + [canon._key(a) for a in full.get("aliases", [])])]
         shots = sorted(p for d in roots if d.is_dir() for p in d.glob("*")

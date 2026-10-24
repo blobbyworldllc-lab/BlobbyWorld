@@ -249,8 +249,8 @@ class TestTakesAndRetries(BridgeTestBase):
     def test_muse_rejected_takes_skip_our_qa_and_feed_the_correction(self):
         self.add_beats(1)
         self.muse.needs_fix = {
-            "ep950_beat_01_take1": ["Flamewhelp: wings missing"],
-            "ep950_beat_01_take2": ["Flamewhelp: wings missing", "Astrid: breathing fire instead of bubbles"],
+            "ep950_beat_01_take1": ["Flamewelp: wings missing"],
+            "ep950_beat_01_take2": ["Flamewelp: wings missing", "Astrid: breathing fire instead of bubbles"],
         }
         self.run_episode()
         self.assertEqual(len(self.muse.seen_jobs), 2)
@@ -258,7 +258,7 @@ class TestTakesAndRetries(BridgeTestBase):
                          "only the retake's take 1 needed our QA")
         retake = self.muse.seen_jobs[1]
         self.assertEqual(retake["character_corrections"], [
-            {"character": "Flamewhelp", "correction": "wings missing"},
+            {"character": "Flamewelp", "correction": "wings missing"},
             {"character": "Astrid", "correction": "breathing fire instead of bubbles"}])
         self.assertEqual(self.beat(1)["status"], "qa_passed")
         self.assertEqual(self.beat(1)["attempts"], 1)
@@ -389,7 +389,7 @@ class TestCorrectionsFromIssues(unittest.TestCase):
             "frame 0: Mom: Shirt is purple instead of green (#4D875F)",
             "frame 0: Mom: top mismatch vs canon",
             "frame 1: Mom: Shirt is purple instead of green (#4D875F)",
-            "frame 2: Flamewhelp: fire is dark and scary instead of playful",
+            "frame 2: Flamewelp: fire is dark and scary instead of playful",
             "frame 3: duplicate/cloned character in frame",
             "continuity: living room changed to a garden with no transition",
             "technical: clip looks frozen",
@@ -397,7 +397,7 @@ class TestCorrectionsFromIssues(unittest.TestCase):
             "frame 1: low confidence overall for this frame",
         ])
         self.assertEqual(chars, ["Mom: Shirt is purple instead of green (#4D875F)",
-                                 "Flamewhelp: fire is dark and scary instead of playful"])
+                                 "Flamewelp: fire is dark and scary instead of playful"])
         self.assertEqual(scene, ["Exactly one of each character, no clones",
                                  "living room changed to a garden with no transition"])
 

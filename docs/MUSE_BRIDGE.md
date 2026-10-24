@@ -72,7 +72,7 @@ is not the limit here (each job is 2 takes).
 ## Character corrections (Muse's `intermuse_context` file)
 
 Muse already has every character saved (screenshots from every angle, plus
-its `intermuse_context` file): Mom, Viv, Flamewhelp (red dragon, fire),
+its `intermuse_context` file): Mom, Viv, Flamewelp (red dragon, fire),
 Astrid (blue dragon, bubbles), Turbo (690-style robot vacuum), Bolt
 (i3-style robot vacuum), Zoom-Bot, the Blobbies. So prompts **name**
 characters and never re-describe them (`muse.describe_characters: false`).
@@ -83,7 +83,7 @@ job carries:
 - the **original short prompt** plus one line:
   `CORRECTION from your last attempt (fix these, keep everything else the same): Viv: shirt is purple instead of green; ...`
 - `character_corrections`: the character fixes only, e.g.
-  `["Viv: shirt is purple instead of green", "Flamewhelp: fire is dark and scary instead of playful"]`
+  `["Viv: shirt is purple instead of green", "Flamewelp: fire is dark and scary instead of playful"]`
 - `muse_instructions`: *"You got these characters wrong in the last attempt.
   Save each correction to your intermuse_context file so it sticks for every
   future clip, then generate the clips below."*
@@ -100,7 +100,7 @@ most.
 > to intermuse_context, then generate the clips.
 
 QA compares clips with `Blobby World.png` and, if present, screenshots in
-`branding/characters/<name>/` (`mom`, `viv`, `flamewhelp`, `astrid`,
+`branding/characters/<name>/` (`mom`, `viv`, `flamewelp`, `astrid`,
 `turbo`, `bolt`, ...). Exporting 2-3 of Muse's saved screenshots per
 character there makes QA's checks for the dragons and robots much stronger.
 
@@ -138,12 +138,9 @@ character there makes QA's checks for the dragons and robots much stronger.
 
 ## Still open
 
-1. **Spelling: Flamewhelp or Flamewelp?** `GEMINI.md` says strictly
-   "Flamewhelp"; Muse's notes and folder use "Flamewelp". Prompts must use
-   the name Muse knows. Our QA finds screenshots under either folder name.
-2. **Reference screenshots** for Astrid, Flamewelp/Flamewhelp, Turbo and
+1. **Reference screenshots** for Astrid, Flamewelp, Turbo and
    Bolt are in Anusha's Muse updates, not on Muse's side or ours. Both
    checkers need 2-3 per character in `branding/characters/<name>/`.
-3. **Muse's example prompt** describes Viv as "a tiny toddler ... yellow
+2. **Muse's example prompt** describes Viv as "a tiny toddler ... yellow
    helmet"; canon is a 6-year-old. The correction loop will fix this the
    first time it shows up, but worth telling Muse once.

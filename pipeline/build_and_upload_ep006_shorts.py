@@ -66,7 +66,7 @@ EP6_SHORTS = [
         "sub_text": "BLEH! TOO CRUNCHY!",
         "title": "Dragon Toast Fire Gag! 🔥🤣 Viv's Marshmallow Shock #Shorts",
         "description": (
-            "Flamewhelp tries to help toast Viv's fluffy marshmallow... WHOOSH! 🔥 "
+            "Flamewelp tries to help toast Viv's fluffy marshmallow... WHOOSH! 🔥 "
             "Oops, it turned pitch black! Viv takes one bite and says BLEH! 🤣\n\n"
             f"🎬 Watch the full episode: {EP6_URL}\n\n"
             "#BlobbyWorld #FunnyKids #KidsSongs #Shorts #3DAnimation #Cartoon #Bleh #ToddlerComedy"

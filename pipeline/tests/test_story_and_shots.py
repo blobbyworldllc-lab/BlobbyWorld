@@ -212,17 +212,17 @@ class TestCanon(unittest.TestCase):
 
 class TestNewCharacters(unittest.TestCase):
     def test_dragons_and_racers_resolve(self):
-        for given, name in (("Flamewelp", "Flamewhelp"), ("Flamewhelp", "Flamewhelp"),
+        for given, name in (("Flamewelp", "Flamewelp"), ("Flamewhelp", "Flamewelp"),
                             ("Astrid", "Astrid"), ("Turbo 54", "Turbo"), ("Bolt 45", "Bolt")):
             self.assertEqual(canon.canonical_name(given), name)
 
     def test_script_with_dragons_passes_story_gate(self):
         s = _script()
         s["scenes"][0]["characters"] = ["Viv", "Zoom-Bot"]
-        s["scenes"][5]["characters"] = ["Viv", "Zoom-Bot", "Flamewhelp"]
-        s["scenes"][5]["enters"] = ["Flamewhelp"]
+        s["scenes"][5]["characters"] = ["Viv", "Zoom-Bot", "Flamewelp"]
+        s["scenes"][5]["enters"] = ["Flamewelp"]
         for sc in s["scenes"][6:]:
-            sc["characters"] = ["Viv", "Zoom-Bot", "Flamewhelp"]
+            sc["characters"] = ["Viv", "Zoom-Bot", "Flamewelp"]
         self.assertEqual(lint(s)["errors"], [])
 
 
