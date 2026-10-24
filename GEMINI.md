@@ -62,7 +62,7 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 - **Zoombot**: Cute Pixar-style rounded white/silver companion robot with friendly neon cyan/blue laser scanning sensor eyes.
 - **Pastel Blobs**: Exact kawaii pastel jelly creatures from `Blobby World.png` (Pink `#FFB7B2`, Mint `#B5EAD7`, Yellow `#FFF1B5`, Blue `#C7CEEA`) with dot eyes and smiles.
 - **Astrid**: Cute, friendly, winged baby blue dragon with light belly, horns, and big expressive dark eyes.
-- **Flamewhelp**: Spunky, cute, winged baby red dragon with cream belly, golden horns, and friendly playful personality (NEVER call Turbo; official canonical name is strictly Flamewhelp).
+- **Flamewelp**: Spunky, cute, winged baby red dragon with cream belly, golden horns, and friendly playful personality (NEVER call Turbo; official canonical name is strictly Flamewelp, with 'Flamewhelp' as legacy alias).
 - **Grumplesnort**: Chubby, lovable purple villain dragon with small wings, orange horns, big belly, who learns good sportsmanship.
 - **ZERO CHARACTER DUPLICATION POLICY (HARD RULE)**:
   - There is strictly **ONE Mom** and **ONE Viv** in the scene.
@@ -261,7 +261,7 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 - **Saved Baseline Cut**: `output/Episode 6/BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p_v7_ALMOST_PERFECT_SAVED.mp4` (151.62s).
 - **100% 16:9 Widescreen Mandate**: Full-bleed edge-to-edge 16:9 (`1920x1080`) with zero letterboxing or pillarboxing across all 21 micro-beats.
 - **Narrative Logic & Character Improvements (v8 Director's Cut)**:
-  1. **Breakfast Marshmallow Burn Precursor (0:24–0:29)**: Spliced `scene_flamewhelp_burns_marshmallow_5s.mp4` (5.0s). Flamewhelp eagerly tries to help Viv toast his fluffy white marshmallow, puffs cheeks and blows fire (*WHOOSH!*), accidentally charring the marshmallow pitch black with grey smoke; Viv blinks in comical shock, and Flamewhelp clamps both paws over his mouth with a bashful apologetic giggle. Leads seamlessly into Viv tasting it and saying "bleh!" (`06-marshmallow-bleh.mp4`).
+  1. **Breakfast Marshmallow Burn Precursor (0:24–0:29)**: Spliced `scene_flamewelp_burns_marshmallow_5s.mp4` (5.0s). Flamewhelp eagerly tries to help Viv toast his fluffy white marshmallow, puffs cheeks and blows fire (*WHOOSH!*), accidentally charring the marshmallow pitch black with grey smoke; Viv blinks in comical shock, and Flamewhelp clamps both paws over his mouth with a bashful apologetic giggle. Leads seamlessly into Viv tasting it and saying "bleh!" (`06-marshmallow-bleh.mp4`).
   2. **White Convertible Practice Escort (0:43–0:48)**: Mom, Viv, Astrid, and Flamewhelp drive alongside Roombas 54 & 45 in the white convertible smiling and waving as they practice on the speedway, before splashing into the mud puddle.
   3. **Single Clean Race Start (1:11–1:20)**: Eliminated confusing duplicate/false race starts. One single clean race launch (`race-begin.mp4`, 8.5s) where dozens of colorful competitor roombas (Green 88, Orange 07, Yellow 23, Blue 99, Purple 12) line the starting grid and surge forward together kicking up dust, before Turbo 54 and Bolt 45 take the lead alongside Purple 12.
   4. **3-Way Speedway Battle (1:20–1:25)**: Out in front of the pack, Purple 12 swerves aggressively to push 54 & 45 into the hay bales, but 54 & 45 skillfully dodge and draft past him laughing (`scene_battle_dodge_10s.mp4`, 5.0s).
@@ -274,7 +274,7 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
   1. `0:00 - 0:05` (5.04s): **Official Channel Intro** (`intro_master.mp4`). Mom, Viv, Zoombot wave hello with brand chime.
   2. `0:05 - 0:14` (9.50s): **Act 1: Grumplesnort Morning Wake** (`grumple-intro-20s.mp4`). Wakes up yawning in the warm morning sun.
   3. `0:14 - 0:24` (9.50s): **Astrid & Flamewhelp Meadow Snuggle** (`01-bubble-hook.mp4`). Cute baby dragons wake up and snuggle.
-  4. `0:24 - 0:29` (5.00s): **Breakfast Precursor: Accidental Marshmallow Charring** (`scene_flamewhelp_burns_marshmallow_5s.mp4`). Flamewhelp blows fire, accidentally chars white marshmallow black; bashful giggle, Viv's shocked blink.
+  4. `0:24 - 0:29` (5.00s): **Breakfast Precursor: Accidental Marshmallow Charring** (`scene_flamewelp_burns_marshmallow_5s.mp4`). Flamewhelp blows fire, accidentally chars white marshmallow black; bashful giggle, Viv's shocked blink.
   5. `0:29 - 0:38` (9.50s): **Burnt Marshmallow Gag & Bleh Face** (`06-marshmallow-bleh.mp4`). Viv tastes charred marshmallow, says "bleh!", Astrid chuckles, Roombas offer fresh marshmallows.
   6. `0:38 - 0:48` (9.50s): **Pre-Race Practice Session Callout** (`practice-lap-10s-v5`). Roombas 54 & 45 weave through slalom cones.
   7. `0:48 - 0:53` (5.00s): **White Convertible Practice Escort** (`car-role-transport-10s-v2`). Mom, Viv, and dragons wave hi from convertible alongside practicing roombas.

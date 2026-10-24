@@ -2,13 +2,12 @@ import os
 import subprocess
 from pathlib import Path
 
-VIDEO_IN = Path(r"C:\Users\movov\Videos\BlobbyWorld\output\Episode 6\BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p.mp4")
-AUDIO_IN = Path(r"C:\Users\movov\Videos\BlobbyWorld\output\Episode 6\ep006_gemini_track3_musical.wav")
-
-OUT_DIR = Path(r"C:\Users\movov\Videos\BlobbyWorld\output\Episode 6")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = REPO_ROOT / "output" / "Episode 6"
+VIDEO_IN = OUT_DIR / "BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p.mp4"
+AUDIO_IN = OUT_DIR / "ep006_gemini_track3_musical.wav"
 MASTER_1080P = OUT_DIR / "BlobbyWorld_Episode6_DisneyMaster_1080p.mp4"
-
-ARTIFACT_DIR = Path(r"C:\Users\movov\.gemini\antigravity\brain\f1e4ec37-170a-4a1a-b822-0cf6071ddfe5")
+ARTIFACT_DIR = OUT_DIR
 PREVIEW_720P = ARTIFACT_DIR / "BlobbyWorld_Episode6_Master_Preview.mp4"
 
 print(f"Video input: {VIDEO_IN} (exists: {VIDEO_IN.exists()})")

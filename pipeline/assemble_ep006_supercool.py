@@ -2,9 +2,11 @@ import os
 import shutil
 import subprocess
 
-WORK_DIR = r"c:\Users\movov\Videos\BlobbyWorld\pipeline\episodes\ep006\master_render_v8"
-SRC_DIR = r"c:\Users\movov\Videos\BlobbyWorld\output\Episode 6"
-INTRO_SRC = r"c:\Users\movov\Videos\BlobbyWorld\blobby_pipeline\assets\intro_master.mp4"
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parent.parent
+WORK_DIR = str(REPO_ROOT / "pipeline" / "episodes" / "ep006" / "master_render_v8")
+SRC_DIR = str(REPO_ROOT / "output" / "Episode 6")
+INTRO_SRC = str(REPO_ROOT / "blobby_pipeline" / "assets" / "intro_master.mp4")
 FINAL_OUT = os.path.join(SRC_DIR, "BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p.mp4")
 
 os.makedirs(WORK_DIR, exist_ok=True)
@@ -18,7 +20,7 @@ beats = [
     ("02_meadow_cuddle", os.path.join(SRC_DIR, "01-bubble-hook.mp4"), 0, 9.50),
     
     # 03: BREAKFAST PRECURSOR (USER REQUESTED: Flamewhelp blows fire, accidentally chars marshmallow black, bashful giggle)
-    ("03_marshmallow_burn_precursor", os.path.join(SRC_DIR, "scene_flamewhelp_burns_marshmallow_5s.mp4"), 0.0, 5.00),
+    ("03_marshmallow_burn_precursor", os.path.join(SRC_DIR, "scene_flamewelp_burns_marshmallow_5s.mp4"), 0.0, 5.00),
     # 04: Viv tastes the charred marshmallow and says "bleh!"
     ("04_marshmallow_bleh", os.path.join(SRC_DIR, "06-marshmallow-bleh.mp4"), 0.0, 9.50),
     

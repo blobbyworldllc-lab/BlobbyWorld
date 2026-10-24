@@ -44,6 +44,15 @@
       "visual_short": "cute pastel jelly blob mascots with rosy cheeks",
       "personality": "playful background friends; peek from corners, cheer, and mimic the action",
       "voice": "giggles"
+    },
+    "flamewelp": {
+      "name": "Flamewelp",
+      "aliases": ["Flamewhelp"],
+      "role": "spunky baby red dragon",
+      "visual": "spunky, cute, winged baby red dragon with cream belly, golden horns, and friendly playful personality",
+      "visual_short": "spunky baby red dragon with cream belly, golden horns",
+      "personality": "spunky, playful, loves helping friends, learns to control his flame bursts",
+      "voice": "high-pitched cute baby dragon chirps"
     }
   },
   "recurring_motifs": {

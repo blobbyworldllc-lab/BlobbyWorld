@@ -2,8 +2,9 @@ import json
 import subprocess
 from pathlib import Path
 
-video_path = Path(r"C:\Users\movov\Videos\BlobbyWorld\output\Episode 6\BlobbyWorld_Episode6_DisneyMaster_1080p.mp4")
-out_dir = Path(r"C:\Users\movov\Videos\BlobbyWorld\output\Episode 6")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+out_dir = REPO_ROOT / "output" / "Episode 6"
+video_path = out_dir / "BlobbyWorld_Episode6_DisneyMaster_1080p.mp4"
 
 # 1. Extract 3 high-impact thumbnail candidates
 timestamps = {

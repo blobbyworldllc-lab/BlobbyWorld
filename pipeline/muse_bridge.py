@@ -93,10 +93,21 @@ def check_character_sheet(config: dict | None = None) -> Path:
 
 def get_character_descriptor(name: str) -> str:
     bible = load_character_bible()
-    key = "".join(c for c in name.lower() if c.isalnum())
-    char = bible.get("characters", {}).get(key)
+    name_clean = "".join(c for c in name.lower() if c.isalnum())
+    chars = bible.get("characters", {})
+
+    char = chars.get(name_clean)
     if char:
         return f"{char['name']} ({char.get('visual_short', char.get('visual', ''))})"
+
+    # Check canonical names and aliases
+    for k, entry in chars.items():
+        if entry.get("name", "").lower() == name.lower():
+            return f"{entry['name']} ({entry.get('visual_short', entry.get('visual', ''))})"
+        for alias in entry.get("aliases", []):
+            if alias.lower() == name.lower() or "".join(c for c in alias.lower() if c.isalnum()) == name_clean:
+                return f"{entry['name']} ({entry.get('visual_short', entry.get('visual', ''))})"
+
     return name
 
 
