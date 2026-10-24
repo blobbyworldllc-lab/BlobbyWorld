@@ -194,13 +194,15 @@ def claude_revise(episode: str, outline: dict, notes: str, ask=llm.claude_code_j
 
 
 def plan(episode: str, idea: str, episodes_dir: Path | None = None, ask=llm.claude_code_json,
-         revise=None) -> dict:
-    """Write, check and rate the outline; save it locked. Raises OutlineNotPassed."""
+         revise=None, draft: dict | None = None) -> dict:
+    """Write (or take `draft`), check and rate the outline; save it locked.
+    A given draft gets exactly the same rule checks, editor scoring and
+    rewrites as a generated one. Raises OutlineNotPassed."""
     import story_review
     import writers_room
     ep_dir = Path(episodes_dir or BASE / "episodes") / episode
     ep_dir.mkdir(parents=True, exist_ok=True)
-    outline = generate(episode, idea, ask)
+    outline = draft if draft is not None else generate(episode, idea, ask)
     fixes = 0
     while outline_lint(outline)["errors"] and fixes < 2:
         fixes += 1
@@ -270,9 +272,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
     ap.add_argument("--idea", required=True)
+    ap.add_argument("--draft", help="outline JSON to check and rate instead of writing one")
     args = ap.parse_args()
+    draft = json.loads(Path(args.draft).read_text(encoding="utf-8")) if args.draft else None
     try:
-        o = plan(args.episode, args.idea)
+        o = plan(args.episode, args.idea, draft=draft)
     except (OutlineNotPassed, RuntimeError) as e:
         print(f"STOPPED: {e}")
         sys.exit(1)
