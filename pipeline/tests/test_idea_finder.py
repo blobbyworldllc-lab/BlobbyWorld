@@ -182,6 +182,9 @@ class TestDataFilesHoldEvidence(unittest.TestCase):
     def test_registry_episodes_are_well_formed(self):
         reg = json.loads(idf.REGISTRY.read_text(encoding="utf-8"))
         for e in reg["episodes"]:
+            # Real YouTube ids only: a test upload ("vid1", ep9xx) once leaked in here.
+            self.assertRegex(e.get("video_id", ""), r"^[A-Za-z0-9_-]{11}$", e)
+            self.assertNotRegex(str(e.get("episode", "")), r"^ep9\d\d$", e)
             self.assertTrue(e.get("title") and e.get("video_id"), e)
             self.assertTrue(e.get("views") is None or isinstance(e["views"], int), e)
             self.assertIsInstance(e.get("themes"), list, e)
