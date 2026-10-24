@@ -156,7 +156,7 @@ def gate(c: dict, recent_themes: set[str]) -> list[str]:
     return problems
 
 
-def find(ask=llm.claude_code_json, n: int = 6, log: Path = LOG) -> dict:
+def find(ask=llm.claude_code_json, n: int = 6, log: Path | None = None) -> dict:
     """The best idea that passes the gate and scores >= MIN_SCORE on all criteria."""
     reg = _read(REGISTRY, {"episodes": []})
     recent = {t.lower() for e in reg["episodes"][-RECENT:] for t in e.get("themes", [])}
@@ -169,11 +169,11 @@ def find(ask=llm.claude_code_json, n: int = 6, log: Path = LOG) -> dict:
     _log(log, pick, cands)
     if not pick:
         raise RuntimeError("No idea passed the idea gate and scored >= 7 everywhere; see "
-                           f"{log.name} for why each was rejected")
+                           f"{(log or LOG).name} for why each was rejected")
     return pick
 
 
-def check_idea(text: str, ask=llm.claude_code_json, log: Path = LOG) -> dict:
+def check_idea(text: str, ask=llm.claude_code_json, log: Path | None = None) -> dict:
     """The same gate and scores for an idea a person or agent typed in
     (run_pipeline.py --idea "..."). Returns it structured, or raises with why."""
     prompt = ("Restate this ONE episode idea for Blobby World in the candidate fields, "
@@ -198,7 +198,8 @@ def check_idea(text: str, ask=llm.claude_code_json, log: Path = LOG) -> dict:
     return c
 
 
-def _log(log: Path, pick: dict | None, cands: list) -> None:
+def _log(log: Path | None, pick: dict | None, cands: list) -> None:
+    log = log or LOG  # resolved at call time, so tests can redirect it
     entry = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "pick": pick["title"] if pick else None, "candidates": cands}
     history = _read(log, [])
@@ -243,9 +244,10 @@ def record_pick(episode: str, pick: dict, episodes_dir: Path | None = None) -> N
         LEARNINGS.write_text(json.dumps(learn, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def register_published(episode: str, title: str, video_id: str, registry: Path = REGISTRY,
+def register_published(episode: str, title: str, video_id: str, registry: Path | None = None,
                        episodes_dir: Path | None = None) -> None:
     """Add a just-published episode (with its idea's themes) to the registry."""
+    registry = registry or REGISTRY  # resolved at call time, so tests can redirect it
     reg = _read(registry, {"episodes": []})
     if any(e.get("video_id") == video_id for e in reg["episodes"]):
         return

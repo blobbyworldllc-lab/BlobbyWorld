@@ -112,6 +112,13 @@ class PublishBase(unittest.TestCase):
         p = mock.patch.dict(pub.CONFIG, {"publish": {"shorts_stagger_hours": 24}})
         p.start()
         self.addCleanup(p.stop)
+        # Publishing registers the episode; keep test uploads out of the real registry.
+        import idea_finder
+        self.registry = self.tmp / "episode_registry.json"
+        self.registry.write_text(json.dumps({"episodes": []}))
+        r = mock.patch.object(idea_finder, "REGISTRY", self.registry)
+        r.start()
+        self.addCleanup(r.stop)
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
