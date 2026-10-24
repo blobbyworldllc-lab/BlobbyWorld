@@ -195,11 +195,17 @@ def main():
         if not args.idea:
             ap.error("--idea is required unless --skip-generate")
         if args.idea == "auto":
-            from analytics import next_idea
-            args.idea = next_idea()
-            if not args.idea:
-                ap.error("no queued ideas yet: run python pipeline/analytics.py first")
-            print(f"Idea from channel learnings: {args.idea}")
+            # Evidence-gated pick: hard rules + scores >= 7 on search demand,
+            # one problem, playable song, hook and fit with real results.
+            import idea_finder
+            try:
+                pick = idea_finder.find()
+            except RuntimeError as e:
+                raise SystemExit(str(e))
+            idea_finder.record_pick(args.episode, pick)
+            args.idea = f"{pick['title']}: {pick['idea']} Song move: {pick['playable_move']}. " \
+                        f"First 3 seconds: {pick['first_3_seconds']}"
+            print(f"Idea finder pick: {pick['title']} {pick['scores']}")
         with state.stage("script", note=args.idea):
             stage_generate(args.episode, args.idea)
 

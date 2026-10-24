@@ -42,6 +42,20 @@ MAX_ACTION_SENTENCES = 2
 MAX_THEN = 1
 SIMILAR_ACTION_RATIO = 0.8
 
+# A 10-second shot fits about two short lines; more is a lecture kids watch
+# with the sound off and swipe away from.
+MAX_DIALOGUE_WORDS = 22
+MAX_HOOK_DIALOGUE_WORDS = 12
+# Scene 1 must open mid-action, never on a greeting, waking up or a question.
+SLOW_OPEN = re.compile(
+    r"\b(wakes? up|waking up|asleep|in bed|stretch(es)? and yawn|says hello|greets?|"
+    r"waves? (hello|to the (camera|viewer)|at the (camera|viewer))|asks the viewer|"
+    r"talks to the (camera|viewer)|introduces|welcome)\b", re.I)
+# Toddlers lose the thread with schemes and bad guys: kindness stories only.
+VILLAIN = re.compile(r"\b(villain|bad guy|baddie|evil|scheme|schemes|plot to|steals?|stole|"
+                     r"kidnap|trap(s|ped)? (them|viv|mom)|sabotage)", re.I)
+SPELL_DRILL = re.compile(r"\b[A-Za-z](?:\s?-\s?[A-Za-z]){2,}\b")
+
 # Doing-words a kids' song tells the characters to do. A lyric that sings one
 # must be shown in that scene's action, or kids hear "jump" and see nothing.
 SONG_MOVES = {
@@ -251,6 +265,23 @@ def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> d
                 warnings.append(f"{sid}: prop '{prop}' is new but the action never shows it "
                                 "arriving; name it in the action so it does not appear from nowhere")
             seen_props.add(p)
+
+        # No lectures: short lines, and spelling only inside the song.
+        lines = " ".join(d.get("line", "") for d in sc.get("dialogue") or [])
+        words = len(re.findall(r"[A-Za-z0-9']+", lines))
+        cap = MAX_HOOK_DIALOGUE_WORDS if i == 0 else MAX_DIALOGUE_WORDS
+        if words > cap:
+            errors.append(f"{sid}: {words} words of dialogue for a 10-second shot (max {cap}); "
+                          "show it instead of saying it")
+        if purpose != "song" and SPELL_DRILL.search(lines):
+            errors.append(f"{sid}: a letter-by-letter spelling drill outside the song; make the "
+                          "word part of the action or put it in the song")
+        if VILLAIN.search(action) or VILLAIN.search(lines):
+            errors.append(f"{sid}: villain or scheme ({VILLAIN.search(action + ' ' + lines).group(0)!r}); "
+                          "keep one simple problem solved with kindness")
+        if i == 0 and SLOW_OPEN.search(action):
+            errors.append(f"scene 1 opens slowly ({SLOW_OPEN.search(action).group(0)!r}); start "
+                          "mid-action with the problem already happening")
 
         prev = sc
 

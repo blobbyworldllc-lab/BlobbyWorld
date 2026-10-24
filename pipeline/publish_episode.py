@@ -319,6 +319,13 @@ def publish(episode: str, yt=None, tg: Telegram | None = None, media=_media,
             save()
         except Exception as e:
             print(f"[!] Telegram notice failed: {e}")
+    if not done.get("registered"):
+        try:  # so the idea finder knows this theme was just used
+            import idea_finder
+            idea_finder.register_published(episode, pkg["title"], done["video_id"])
+            done["registered"] = True
+        except Exception as e:
+            print(f"[!] episode registry not updated: {e}")
     done["completed_at"] = done.get("completed_at") or _now()
     save()
     return done
