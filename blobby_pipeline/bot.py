@@ -95,13 +95,33 @@ async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
 
+    # Episode approvals from pipeline/publish_episode.py ("pub:<ep>" / "rej:<ep>").
+    # Only the owner's chat can approve; anything else is ignored.
+    if query.data.startswith(("pub:", "rej:")):
+        if str(query.message.chat.id) != str(CHAT_ID):
+            return
+        episode = query.data.split(":", 1)[1]
+        approved = query.data.startswith("pub:")
+        repo = SCRIPT_DIR.parent
+        sys.path.insert(0, str(repo / "pipeline"))
+        import publish_episode
+        who = query.from_user.username or query.from_user.id
+        publish_episode.record_decision(episode, approved, f"telegram:{who}")
+        if approved:
+            await query.edit_message_text(f"🚀 Approved {episode}. Uploading to YouTube...")
+            subprocess.Popen([sys.executable, str(repo / "pipeline" / "publish_episode.py"),
+                              "publish", "--episode", episode])
+        else:
+            await query.edit_message_text(f"🗑️ {episode} discarded; nothing uploaded.")
+        return
+
     if query.data.startswith("publish_"):
-        job_id = query.data.split("_")[1]
+        job_id = query.data.split("_", 1)[1]
         await query.edit_message_text(f"🚀 Approval received! Uploading job `{job_id}` to YouTube...")
         script_path = str(SCRIPT_DIR / "upload_youtube.py")
         subprocess.Popen([sys.executable, script_path, job_id])
     elif query.data.startswith("discard_"):
-        job_id = query.data.split("_")[1]
+        job_id = query.data.split("_", 1)[1]
         await query.edit_message_text(f"🗑️ Draft `{job_id}` discarded.")
 
 async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):

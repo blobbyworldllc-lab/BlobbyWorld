@@ -218,7 +218,10 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
     _ff(args, cwd=work)
 
     review = cut_review(out, total, s, out_w, out_h)
-    review.update(song=str(song) if song else None, shots=len(clips), intro_seconds=intro_dur)
+    review.update(song=str(song) if song else None, shots=len(clips), intro_seconds=intro_dur,
+                  video=str(out), spans=[[round(a, 3), round(b, 3)] for a, b in spans],
+                  scene_ids=[int(sc["id"]) for sc in script["scenes"]],
+                  captions=str(work / "captions.srt") if (work / "captions.srt").exists() else None)
     (ep_dir / "cut_review.json").write_text(json.dumps(review, indent=2), encoding="utf-8")
     if review["verdict"] != "pass":
         raise CutReviewFailed(f"Cut review FAILED for {out.name}:\n  - " + "\n  - ".join(review["problems"]))

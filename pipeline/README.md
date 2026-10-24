@@ -46,8 +46,15 @@ Each `queue/approved/<beat_id>.json` contains:
 run_pipeline.py --episode ep007 --idea "..."   script -> story gate -> AI story editor -> shot prompts
 muse_bridge.py run --episode ep007             Muse shots, QA, corrections, chained by snapshot
 (put the song at episodes/ep007/song.wav|mp3|m4a)
-run_pipeline.py --episode ep007 --compile       assemble_episode.py -> ep007_final.mp4 + cut review
+run_pipeline.py --episode ep007 --compile       master + cut review, then title/chapters/thumbnail/3 Shorts
+run_pipeline.py --episode ep007 --publish       Telegram preview -> tap Publish -> YouTube
 ```
+
+Publishing needs, once on the laptop: `python blobby_pipeline/auth_youtube.py` signed in
+as the Blobby World channel (blobbyworldllc@gmail.com), and TELEGRAM_BOT_TOKEN /
+TELEGRAM_CHAT_ID in blobby_pipeline/.env. Settings: config.json -> "publish"
+(privacy, playlist, shorts_stagger_hours). Don't run blobby_pipeline/bot.py at the same
+time as `--publish` (both read the Telegram taps); either one handles the Publish button.
 
 ## Hard rules baked in
 

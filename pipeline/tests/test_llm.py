@@ -62,6 +62,23 @@ class TestClaudeCodeBackend(unittest.TestCase):
         self.assertEqual(run.cmd[run.cmd.index("--tools") + 1], "Read")
         self.assertEqual(run.cmd[run.cmd.index("--add-dir") + 1], str(self.tmp.resolve()))
 
+    def test_prompt_names_every_image_file(self):
+        img = self.tmp / "frame.jpg"
+        img.write_bytes(b"x")
+        run = FakeRun()
+        llm.claude_code_json("pick the best", SCHEMA, [img], runner=run)
+        prompt = run.cmd[run.cmd.index("-p") + 1]
+        self.assertIn(str(img.resolve()), prompt)
+        self.assertTrue(prompt.endswith("pick the best"))
+
+    def test_prompt_already_naming_images_is_unchanged(self):
+        img = self.tmp / "frame.jpg"
+        img.write_bytes(b"x")
+        run = FakeRun()
+        text = llm.image_list_text([("REF", img)]) + "\nlook"
+        llm.claude_code_json(text, SCHEMA, [img], runner=run)
+        self.assertEqual(run.cmd[run.cmd.index("-p") + 1], text)
+
     def test_no_images_means_no_tools(self):
         run = FakeRun()
         llm.claude_code_json("hi", SCHEMA, runner=run)

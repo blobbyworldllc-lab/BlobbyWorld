@@ -50,6 +50,10 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
     for p in images:
         if not p.exists():
             raise LLMUnavailable(f"image not found: {p}")
+    missing = [p for p in images if str(p) not in prompt]
+    if missing:
+        # Claude Code only sees files the prompt names; list any the caller didn't.
+        prompt = image_list_text([(f"image {i}", p) for i, p in enumerate(images)]) + "\n\n" + prompt
 
     cmd = [exe, "-p", prompt,
            "--output-format", "json",

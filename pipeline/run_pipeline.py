@@ -2,13 +2,15 @@
 Blobby World Automated Content Pipeline - Orchestrator
 
 Router-Worker flow:
-  1. creative_director.py  (Fable 5 API)      master script
+  1. creative_director.py  (subscription AI)  master script (+ story_lint, story_review)
   2. timeline_parser.py    (local)            timestamped beats + clip prompts
   3. token_qa_gate.py      (local)            budget + complexity + originality gate
   4. muse_bridge.py        (Muse file queue)  one job per shot, chained by snapshot_id,
                                               takes land in pipeline/downloads/
-  5. qa_vision.py          (FFmpeg + Fable 5) keyframe consistency check / retry loop
-  6. compile + seo_publisher.py (local)       final 4K MP4 + upload package
+  5. qa_vision.py          (subscription AI)  per-character identity + continuity QA
+  6. assemble_episode.py   (local)            master: intro, shots, song, captions + cut review
+  7. package_episode.py    (subscription AI)  title, chapters, thumbnail, 3 Shorts + checks
+  8. publish_episode.py    (Telegram+YouTube) your approval tap -> upload, playlist, Shorts
 
 Usage:
   python pipeline/run_pipeline.py --episode ep001 --idea "Blobby counts clouds"
@@ -91,20 +93,46 @@ def stage_compile(episode: str):
 
 
 def stage_package(episode: str):
-    from seo_publisher import build_package
-    script = json.loads((BASE / "episodes" / episode / "master_script.json")
-                        .read_text(encoding="utf-8-sig"))
-    package = build_package(script)
-    out = BASE / "episodes" / episode / "upload_package.json"
-    out.write_text(json.dumps(package, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Upload package: {out}")
+    """Title, description with chapters, tags, thumbnail and 3 Shorts
+    (package_episode.py); fails if the package breaks YouTube's limits."""
+    import package_episode
+    try:
+        pkg = package_episode.package(episode, BASE / "episodes")
+    except package_episode.PackagingFailed as e:
+        raise SystemExit(str(e))
+    print(f"Package: {pkg['title']} | {len(pkg['shorts'])} Shorts | "
+          f"episodes/{episode}/package/")
+    return pkg
+
+
+def stage_review_and_publish(episode: str, state) -> None:
+    """Telegram preview -> your tap -> YouTube. Nothing uploads unapproved."""
+    import publish_episode as pub
+    try:
+        approval = (pub._read(pub._paths(episode)["approval"]) or {}).get("status")
+        if approval not in ("approved", "pending"):
+            pub.request_approval(episode)
+            print("Preview sent to Telegram; waiting for Publish / Discard...")
+        with state.stage("review"):
+            decision = pub.wait_for_decision(episode)
+        if decision != "approved":
+            print(f"{episode} was discarded; nothing uploaded.")
+            return
+        with state.stage("publish"):
+            done = pub.publish(episode)
+        print(f"Published: https://youtu.be/{done['video_id']}")
+    except pub.PublishBlocked as e:
+        raise SystemExit(f"STOPPED: {e}")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
     ap.add_argument("--idea")
-    ap.add_argument("--compile", action="store_true")
+    ap.add_argument("--compile", action="store_true",
+                    help="build the master, thumbnail and Shorts from QA-passed shots")
+    ap.add_argument("--publish", action="store_true",
+                    help="send the Telegram preview, wait for approval, upload")
     ap.add_argument("--skip-generate", action="store_true",
                     help="master_script.json already exists")
     ap.add_argument("--status", action="store_true",
@@ -124,6 +152,11 @@ def main():
             stage_compile(args.episode)
         with state.stage("package"):
             stage_package(args.episode)
+        print(f"Next: python pipeline/run_pipeline.py --episode {args.episode} --publish")
+        return
+
+    if args.publish:
+        stage_review_and_publish(args.episode, state)
         return
 
     if not args.skip_generate:

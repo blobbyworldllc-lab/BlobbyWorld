@@ -21,6 +21,12 @@
     "min_score": 7,
     "max_revisions": 2
   },
+  "publish": {
+    "privacy": "public",
+    "category_id": "27",
+    "playlist": "Blobby World Adventures for Kids",
+    "shorts_stagger_hours": 24
+  },
   "models": {
     "creative_director": "claude-fable-5",
     "qa_vision": "claude-fable-5",
