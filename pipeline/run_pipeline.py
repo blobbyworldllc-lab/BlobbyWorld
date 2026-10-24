@@ -128,7 +128,7 @@ def stage_review_and_publish(episode: str, state) -> None:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
-    ap.add_argument("--idea")
+    ap.add_argument("--idea", help='one-line idea, or "auto" for the next idea from analytics')
     ap.add_argument("--compile", action="store_true",
                     help="build the master, thumbnail and Shorts from QA-passed shots")
     ap.add_argument("--publish", action="store_true",
@@ -162,6 +162,12 @@ def main():
     if not args.skip_generate:
         if not args.idea:
             ap.error("--idea is required unless --skip-generate")
+        if args.idea == "auto":
+            from analytics import next_idea
+            args.idea = next_idea()
+            if not args.idea:
+                ap.error("no queued ideas yet: run python pipeline/analytics.py first")
+            print(f"Idea from channel learnings: {args.idea}")
         with state.stage("script", note=args.idea):
             stage_generate(args.episode, args.idea)
 

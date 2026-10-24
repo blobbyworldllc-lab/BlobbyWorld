@@ -27,6 +27,7 @@ if str(BASE) not in sys.path:
 
 import canon  # noqa: E402
 import llm  # noqa: E402
+from analytics import learnings_text  # noqa: E402
 from story_lint import lint  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
@@ -105,7 +106,9 @@ def build_prompt(script: dict) -> str:
         "10 seconds and the same characters unless the fix needs a change. overall_notes: "
         "the 1-4 most important whole-episode changes. strongest_moment: the best beat, so a "
         "rewrite keeps it.\n\n"
-        f"SCRIPT:\n{json.dumps(script, indent=2, ensure_ascii=False)}"
+        + (f"{learnings}\nJudge the script against these real-viewer lessons too.\n\n"
+           if (learnings := learnings_text()) else "")
+        + f"SCRIPT:\n{json.dumps(script, indent=2, ensure_ascii=False)}"
     )
 
 

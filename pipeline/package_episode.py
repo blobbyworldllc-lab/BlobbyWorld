@@ -36,6 +36,7 @@ if str(BASE) not in sys.path:
 
 import canon  # noqa: E402
 import llm  # noqa: E402
+from analytics import learnings_text  # noqa: E402
 from paths import EPISODES, ROOT  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
@@ -161,7 +162,9 @@ def metadata_prompt(script: dict, spans: dict) -> str:
         f"EPISODE: {script.get('title', '')}\nLOGLINE: {script.get('logline', '')}\n"
         f"STORY: {json.dumps(script.get('story', {}), ensure_ascii=False)}\n"
         f"SONG: {(script.get('song') or {}).get('title', '')}\nSCENES:\n{scenes}\n\n"
-        "Return:\n"
+        + ((learnings_text(("title_thumbnail_lessons", "shorts_lessons")) + "\n\n")
+           if learnings_text(("title_thumbnail_lessons", "shorts_lessons")) else "")
+        + "Return:\n"
         "- title: under 60 characters, starts with the hook (a character + a funny/exciting "
         "situation), ends with ' | Blobby World'; one emoji at most.\n"
         "- description_hook: 2 short sentences for the first lines of the description.\n"

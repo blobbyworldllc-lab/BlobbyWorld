@@ -154,7 +154,15 @@ HARD RULES:
    - Max 3 characters on screen. Every shot is new: never reuse a shot.
    - Character names exactly as in the bible (Mom, Viv, Zoom-Bot, Blobbies).
      Never describe their looks in `action`; the bible locks are added
-     automatically to every prompt."""
+     automatically to every prompt.""" + _learnings_block()
+
+
+def _learnings_block() -> str:
+    """What real viewers did on past videos (analytics.py), if known."""
+    from analytics import learnings_text
+    text = learnings_text()
+    return ("\n\n" + text + "\nUse these: do more of what holds viewers, avoid what loses "
+            "them.") if text else ""
 
 
 def _user_prompt(episode_id: str, idea: str) -> str:

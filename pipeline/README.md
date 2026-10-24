@@ -48,7 +48,15 @@ muse_bridge.py run --episode ep007             Muse shots, QA, corrections, chai
 (put the song at episodes/ep007/song.wav|mp3|m4a)
 run_pipeline.py --episode ep007 --compile       master + cut review, then title/chapters/thumbnail/3 Shorts
 run_pipeline.py --episode ep007 --publish       Telegram preview -> tap Publish -> YouTube
+analytics.py                                     daily: snapshots + channel learnings
+run_pipeline.py --episode ep008 --idea auto      next idea from what real viewers liked
 ```
+
+Analytics needs the YouTube sign-in to include read-only Analytics access: re-run
+`python blobby_pipeline/auth_youtube.py` once. Run `python pipeline/analytics.py` daily
+(Windows Task Scheduler, or after each publish); it only queries videos whose 48h / 7d /
+28d snapshot is due. `analytics.py --report` prints the numbers. History is kept in
+pipeline/analytics/ and the lessons in pipeline/channel_learnings.json (both committed).
 
 Publishing needs, once on the laptop: `python blobby_pipeline/auth_youtube.py` signed in
 as the Blobby World channel (blobbyworldllc@gmail.com), and TELEGRAM_BOT_TOKEN /

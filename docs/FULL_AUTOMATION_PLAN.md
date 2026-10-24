@@ -198,7 +198,7 @@ by the single `assemble_episode.py` in Phase D rather than patched one by one.
 | C ✅ | AI story editor (hook, clarity, logic, comedy, characters, stakes, payoff, freshness) with rewrite loop, on the Claude subscription | Only strong scripts reach Muse |
 | D ✅ | `assemble_episode.py`: intro + QA-passed shots + song + captions + fade + YouTube loudness, then cut review (dead air, black frames, length, resolution) | Clips → finished master automatically |
 | E ✅ | `package_episode.py` (AI title/description/chapters/tags, AI-picked thumbnail, 3 Shorts, YouTube-limit checks) + `publish_episode.py` (Telegram preview, owner-only approval, Made for Kids + synthetic-media upload, thumbnail, playlist, Shorts one per day, resumable) | One-tap publish |
-| F | Analytics loop (§5.5) + idea queue + cron | Each release improves the next |
+| F ✅ | `analytics.py`: 48h/7d/28d snapshots for every video (incl. older episodes), retention drop-offs and holds mapped to scenes, AI channel learnings fed into the Creative Director, story editor and packaging; `--idea auto` uses the idea queue | Each release improves the next |
 
 The browser bridge moved up to Phase B because Muse runs in a laptop browser.
 After Phase E your effort per episode is: tap approve.
