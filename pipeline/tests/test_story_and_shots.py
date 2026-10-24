@@ -169,6 +169,9 @@ class TestShotPlanner(unittest.TestCase):
         self.assertIn("Mom walks in during the shot", self.beats[5]["prompt"])
         self.assertEqual(self.beats[5]["enters"], ["Mom"])
 
+    def test_muse_asked_for_sound_effects_only(self):
+        self.assertIn("AUDIO: sound effects and ambience only; no speech", self.beats[0]["prompt"])
+
     def test_beats_carry_action_for_qa(self):
         self.assertTrue(self.beats[0]["action"].startswith("Viv presses the big red button"))
 

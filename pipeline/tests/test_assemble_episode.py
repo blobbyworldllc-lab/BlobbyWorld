@@ -12,6 +12,7 @@ from unittest import mock
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import assemble_episode as ae  # noqa: E402
 from clip_gate import QAGateBlocked  # noqa: E402
 
@@ -51,6 +52,13 @@ class TestAssembleEpisode(unittest.TestCase):
         p = mock.patch.object(ae, "CONFIG", self.config)
         p.start()
         self.addCleanup(p.stop)
+        # Voices without the network: a short tone per line, fresh cache per test.
+        from test_voices import fake_tts
+        self.tts = fake_tts(0.8)
+        for q in (mock.patch.object(ae.voices, "_edge_tts", self.tts),
+                  mock.patch.object(ae.voices, "CACHE", self.tmp / "voice_cache")):
+            q.start()
+            self.addCleanup(q.stop)
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -80,6 +88,17 @@ class TestAssembleEpisode(unittest.TestCase):
         secs = int(first[6:8]) + int(first[9:]) / 1000
         self.assertAlmostEqual(secs, 1.65, delta=0.05)  # shot 1 starts after the 1.5 s intro
         self.assertIn("Turn it off first!", srt)
+        self.assertEqual([c[1] for c in self.tts.calls],
+                         ["en-US-AnaNeural", "en-IN-NeerjaExpressiveNeural", "en-US-AnaNeural"])
+        self.assertTrue((self.ep_dir / "assembly" / "dialogue.wav").exists())
+        self.assertEqual(review["voices"]["lines"], 3)
+
+    def test_voices_off_builds_without_dialogue_track(self):
+        self.config["assembly"]["dialogue_voices"] = False
+        self._pass_all()
+        self._run()
+        self.assertFalse((self.ep_dir / "assembly" / "dialogue.wav").exists())
+        self.assertEqual(self.tts.calls, [])
 
     def test_refuses_unchecked_shots(self):
         self._pass_all(self.clips[:2])  # shot 3 never passed QA

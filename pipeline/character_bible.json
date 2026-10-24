@@ -40,7 +40,11 @@
         "hat"
       ],
       "personality": "energetic, loving, never lectures - always invites wonder; sings to guide",
-      "voice": "adult female, warm"
+      "voice": {
+        "name": "en-IN-NeerjaExpressiveNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+      }
     },
     "viv": {
       "name": "Viv",
@@ -72,7 +76,11 @@
         "second boy in the scene"
       ],
       "personality": "curious, full of mischief, genuinely good-hearted, learns one big lesson per episode",
-      "voice": "child",
+      "voice": {
+        "name": "en-US-AnaNeural",
+        "rate": "+5%",
+        "pitch": "+0Hz"
+      },
       "canon_note": "Canon name is Viv, age 6 (decided 2026-10-24). 'Vroom' and 'Herpet' are legacy names kept in aliases only so QA can match older production files (ep003). Do not use the name 'Vivaan' anywhere - it is a real person's name."
     },
     "flamewelp": {
@@ -91,7 +99,12 @@
         "scary or aggressive fire",
         "dark or menacing look"
       ],
-      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ."
+      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ.",
+      "voice": {
+        "name": "en-GB-MaisieNeural",
+        "rate": "+0%",
+        "pitch": "-15Hz"
+      }
     },
     "astrid": {
       "name": "Astrid",
@@ -105,7 +118,12 @@
         "breathes fire",
         "scary look"
       ],
-      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ."
+      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ.",
+      "voice": {
+        "name": "en-GB-MaisieNeural",
+        "rate": "+8%",
+        "pitch": "+20Hz"
+      }
     },
     "turbo": {
       "name": "Turbo",
@@ -121,7 +139,13 @@
         "humanoid shape",
         "swapped looks with Bolt"
       ],
-      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ."
+      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ.",
+      "voice": {
+        "name": "en-US-GuyNeural",
+        "rate": "+10%",
+        "pitch": "+15Hz",
+        "effect": "robot"
+      }
     },
     "bolt": {
       "name": "Bolt",
@@ -137,7 +161,13 @@
         "humanoid shape",
         "swapped looks with Turbo"
       ],
-      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ."
+      "provisional": "Short checklist for QA only, from GEMINI.md and Ep 5-6 files. Muse's saved screenshots are the real reference; refine these if they differ.",
+      "voice": {
+        "name": "en-US-ChristopherNeural",
+        "rate": "+10%",
+        "pitch": "+25Hz",
+        "effect": "robot"
+      }
     },
     "zoombot": {
       "name": "Zoom-Bot",
@@ -145,7 +175,12 @@
       "visual": "cute round robot vacuum, shiny white and mint body, spinning green wheel accents, glowing blue laser light strip, big friendly LED eyes on its dome, one big glowing start button on top",
       "visual_short": "Zoom-Bot, cute round robot vacuum, white-mint body, green wheels, blue laser light, LED eyes",
       "personality": "eager helper, communicates in happy beeps ('beep boop'), loves cleaning and games",
-      "voice": "robotic beeps + occasional synthesized words",
+      "voice": {
+        "name": "en-US-EricNeural",
+        "rate": "+5%",
+        "pitch": "+35Hz",
+        "effect": "robot"
+      },
       "locks": {
         "height": "knee-high to Mom, about the size of a large round floor cushion",
         "body": "cute round robot vacuum, shiny white and mint body",
@@ -164,7 +199,11 @@
       "visual": "small soft pastel jelly blob creatures (pink, blue, yellow, peach) with rosy cheeks, tiny arms, and happy dot eyes",
       "visual_short": "cute pastel jelly blob mascots with rosy cheeks",
       "personality": "playful background friends; peek from corners, cheer, and mimic the action",
-      "voice": "giggles",
+      "voice": {
+        "name": "en-GB-MaisieNeural",
+        "rate": "+15%",
+        "pitch": "+40Hz"
+      },
       "locks": {
         "height": "small, fits in Viv's hands",
         "body": "soft pastel jelly blob creatures in pink, blue, yellow and peach",
@@ -186,7 +225,8 @@
   "prompt_rules": {
     "same_words_every_time": "Character lock text is generated from the 'locks' below by pipeline/canon.py and pasted verbatim into every prompt. Never paraphrase it by hand: changing the wording between shots is itself a cause of drift.",
     "one_of_each": "Exactly one Mom and one Viv on screen. Never clones, twins, or background copies.",
-    "muse_knows_characters": "Muse has every character saved; generation prompts use names only (config muse.describe_characters=false). When QA finds a character mistake, the retake carries a short correction and asks Muse to save it to its intermuse_context file."
+    "muse_knows_characters": "Muse has every character saved; generation prompts use names only (config muse.describe_characters=false). When QA finds a character mistake, the retake carries a short correction and asks Muse to save it to its intermuse_context file.",
+    "voices": "Every scripted line is spoken in the character's fixed voice (pipeline/voices.py); Muse clips carry sound effects and ambience only."
   },
   "height_order": [
     "mom",
@@ -197,5 +237,10 @@
     "turbo",
     "bolt",
     "blobbies"
-  ]
+  ],
+  "narrator_voice": {
+    "name": "en-US-AriaNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  }
 }
