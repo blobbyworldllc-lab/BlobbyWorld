@@ -1,0 +1,424 @@
+"""
+Muse video bridge driver — generates an episode's shots through Muse's file
+queue, one shot at a time, keeping characters continuous.
+
+Protocol (from Muse, see docs/MUSE_BRIDGE.md):
+  we write   <bridge>/inbox/<job_id>.json         {job_id, character_bible, clips: [...]}
+  Muse runs  every 15 min, up to 6 clips per run
+  Muse writes <bridge>/outbox/<job_id>/<name>.mp4 and result.json
+             (status done | partial | failed, per clip: file, snapshot_id, error)
+
+Flow per shot (in story order):
+  1. submit one job: N takes of the shot, same prompt, attached reference
+     images (character sheet + title image), and the PREVIOUS shot's chosen
+     snapshot_id as resume_from_snapshot_id so characters carry over
+  2. wait until result.json is final (done/failed); "partial" means Muse's
+     worker is still on it — keep waiting (Muse's own client.py stops early)
+  3. copy takes to pipeline/downloads/<beat_id>_take<k>.mp4
+  4. QA each take (clip_gate technical, then qa_vision identity +
+     continuity vs the previous shot) until one passes
+  5. record the passing take's snapshot_id; it seeds the next shot
+  A failing round resubmits with qa_vision's rewritten prompt. Anything QA
+  cannot decide stops the run for a human: approve a take with
+  `muse_bridge.py approve <beat_id> --take K` or `reject <beat_id>`.
+
+Everything is resumable: progress lives in the beat files and
+episodes/<ep>/muse_jobs.json, so re-running continues where it stopped.
+
+Usage:
+  python pipeline/muse_bridge.py run --episode ep007
+  python pipeline/muse_bridge.py status --episode ep007
+  python pipeline/muse_bridge.py approve ep007_beat_03 --take 2 --note "checked by eye"
+  python pipeline/muse_bridge.py reject ep007_beat_03 --note "Viv too tall"
+"""
+
+import argparse
+import json
+import os
+import shutil
+import sys
+import time
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE = Path(__file__).parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
+
+import canon  # noqa: E402
+from paths import DOWNLOADS, EPISODES, QUEUE_APPROVED, ROOT  # noqa: E402
+
+CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
+FINAL_STATUSES = ("done", "failed")
+
+
+class BridgeStopped(Exception):
+    """The run cannot continue without a human decision."""
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def bridge_dir() -> Path:
+    raw = os.environ.get("VIDEO_BRIDGE_DIR") or CONFIG["muse"].get("bridge_dir") or "~/workspace/video-bridge"
+    return Path(os.path.expanduser(raw))
+
+
+def _write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, path)  # Muse's watcher never sees half a file
+
+
+def _read_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+# --------------------------------------------------------------------------
+# Queue I/O (Muse's job/result format)
+# --------------------------------------------------------------------------
+
+def stage_reference_images(episode: str, bridge: Path) -> list[str]:
+    """Copy the reference images into the bridge so Muse's side can read them.
+    Returns paths relative to the bridge root, in priority order."""
+    out = []
+    for src in canon.reference_images():
+        rel = Path("assets") / episode / src.name
+        dest = bridge / rel
+        if not dest.exists() or dest.stat().st_size != src.stat().st_size:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dest)
+        out.append(rel.as_posix())
+    return out
+
+
+def build_job(beat: dict, images: list[str], resume_from: str | None, takes: int,
+              job_id: str | None = None) -> dict:
+    job_id = job_id or f"job-{beat['beat_id']}-{uuid.uuid4().hex[:8]}"
+    names = canon.by_height(beat["characters"])
+    bible = "\n".join([canon.lock_text(n) for n in names] +
+                      [canon.height_line(names) or ""]).strip()
+    prompt = beat.get("prompt") or beat["kling_prompt"]
+    return {
+        "job_id": job_id,
+        "episode_id": beat["episode_id"],
+        "beat_id": beat["beat_id"],
+        "character_bible": bible,
+        "clips": [{
+            "name": f"{beat['beat_id']}_take{k}",
+            "prompt": prompt,
+            "images": images,
+            "resume_from_snapshot_id": resume_from,
+        } for k in range(1, takes + 1)],
+    }
+
+
+def submit(job: dict, bridge: Path) -> Path:
+    path = bridge / "inbox" / f"{job['job_id']}.json"
+    _write_json(path, job)
+    return path
+
+
+def read_result(job_id: str, bridge: Path) -> dict | None:
+    path = bridge / "outbox" / job_id / "result.json"
+    if not path.exists():
+        return None
+    try:
+        return _read_json(path)
+    except (json.JSONDecodeError, OSError):
+        return None  # being written right now; next poll
+
+
+def clip_entries(result: dict) -> dict[str, dict]:
+    """Normalise result.json clips to {name: {file, snapshot_id, error}}.
+    Accepts a list under 'clips'/'results' or a {name: entry} mapping."""
+    raw = result.get("clips", result.get("results", []))
+    if isinstance(raw, dict):
+        raw = [dict(v, name=v.get("name", k)) for k, v in raw.items()]
+    out = {}
+    for e in raw or []:
+        if not isinstance(e, dict) or not e.get("name"):
+            continue
+        err = e.get("error") or e.get("errors")
+        out[e["name"]] = {"file": e.get("file") or e.get("path"),
+                          "snapshot_id": e.get("snapshot_id"),
+                          "error": err if err else None}
+    return out
+
+
+def locate_clip(job_id: str, name: str, entry: dict, bridge: Path) -> Path | None:
+    candidates = []
+    if entry.get("file"):
+        f = Path(os.path.expanduser(entry["file"]))
+        candidates += [f] if f.is_absolute() else [bridge / "outbox" / job_id / f, bridge / f]
+    candidates.append(bridge / "outbox" / job_id / f"{name}.mp4")
+    return next((c for c in candidates if c.exists() and c.stat().st_size > 0), None)
+
+
+def wait_for_result(job_id: str, bridge: Path, timeout: float, interval: float,
+                    sleep=time.sleep) -> dict:
+    """Poll until result.json is final. 'partial' keeps waiting."""
+    deadline = time.monotonic() + timeout
+    while True:
+        result = read_result(job_id, bridge)
+        if result and str(result.get("status", "")).lower() in FINAL_STATUSES:
+            return result
+        if time.monotonic() >= deadline:
+            state = result.get("status") if result else "no result.json yet"
+            raise BridgeStopped(
+                f"{job_id}: still not finished after {timeout / 60:.0f} min ({state}). "
+                "Check Muse's watcher is switched on and the bridge folder is syncing; "
+                "re-run to keep waiting on the same job.")
+        sleep(interval)
+
+
+# --------------------------------------------------------------------------
+# Episode driver
+# --------------------------------------------------------------------------
+
+def _jobs_path(episode: str) -> Path:
+    return EPISODES / episode / "muse_jobs.json"
+
+
+def _load_jobs(episode: str) -> dict:
+    p = _jobs_path(episode)
+    return _read_json(p) if p.exists() else {}
+
+
+def _beat_file(beat_id: str) -> Path:
+    return QUEUE_APPROVED / f"{beat_id}.json"
+
+
+def _load_beat(beat_id: str) -> dict:
+    return _read_json(_beat_file(beat_id))
+
+
+def _save_beat(beat: dict) -> None:
+    _write_json(_beat_file(beat["beat_id"]), beat)
+
+
+def episode_beats(episode: str) -> list[dict]:
+    beats = [_read_json(f) for f in sorted(QUEUE_APPROVED.glob(f"{episode}_beat_*.json"))]
+    if not beats:
+        raise BridgeStopped(f"no approved shots for {episode} in {QUEUE_APPROVED}; "
+                            "run run_pipeline.py first")
+    return beats
+
+
+def _qa(beat_id: str, clip: Path, previous: Path | None) -> str:
+    import qa_vision
+    return qa_vision.process(beat_id, clip, previous_video=previous)
+
+
+def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
+             jobs: dict, episode: str, qa=_qa, sleep=time.sleep) -> dict:
+    """Generate + QA one shot until a take passes. Returns the updated beat."""
+    muse = CONFIG["muse"]
+    takes = int(muse.get("takes_per_beat", 1))
+    max_rounds = int(CONFIG["qa"]["max_regeneration_attempts"]) + 1
+    resume_from = prev.get("snapshot_id") if prev and beat.get("chain_from") else None
+    if beat.get("chain_from") and not resume_from:
+        raise BridgeStopped(f"{beat['beat_id']}: previous shot {beat['chain_from']} has no "
+                            "snapshot_id to continue from")
+    previous_clip = Path(prev["video_file"]) if prev and beat.get("chain_from") else None
+
+    for _ in range(max_rounds):
+        beat = _load_beat(beat["beat_id"])
+        if beat.get("status") == "qa_passed":
+            return beat
+        if beat.get("status") in ("needs_manual_review", "qa_failed_final", "rejected"):
+            raise BridgeStopped(_stop_message(beat))
+
+        # Reuse an in-flight job after a restart instead of submitting twice.
+        rec = jobs.get(beat["beat_id"])
+        if rec and rec.get("prompt") == (beat.get("prompt") or beat["kling_prompt"]) \
+                and not rec.get("consumed"):
+            job_id = rec["job_id"]
+        else:
+            job = build_job(beat, images, resume_from, takes)
+            submit(job, bridge)
+            job_id = job["job_id"]
+            jobs[beat["beat_id"]] = {"job_id": job_id, "submitted": _now(),
+                                     "prompt": job["clips"][0]["prompt"],
+                                     "resume_from": resume_from}
+            _write_json(_jobs_path(episode), jobs)
+            print(f"  submitted {job_id} ({takes} take(s))"
+                  + (f", continuing from snapshot {resume_from}" if resume_from else ""))
+
+        result = wait_for_result(job_id, bridge,
+                                 timeout=float(muse.get("job_timeout_minutes", 180)) * 60,
+                                 interval=float(muse.get("poll_seconds", 60)), sleep=sleep)
+        entries = clip_entries(result)
+        jobs[beat["beat_id"]]["consumed"] = True
+        jobs[beat["beat_id"]]["status"] = result.get("status")
+        _write_json(_jobs_path(episode), jobs)
+
+        # Download every take first, so a human asked to decide can watch all of them.
+        downloaded = []
+        for k in range(1, takes + 1):
+            name = f"{beat['beat_id']}_take{k}"
+            entry = entries.get(name, {})
+            src = locate_clip(job_id, name, entry, bridge)
+            if src is None:
+                print(f"  {name}: no clip ({entry.get('error') or 'missing from result'})")
+                continue
+            dest = DOWNLOADS / f"{name}.mp4"
+            DOWNLOADS.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dest)
+            downloaded.append((k, name, entry, dest))
+
+        outcome, unsure = None, False
+        for k, name, entry, dest in downloaded:
+            outcome = qa(beat["beat_id"], dest, previous_clip)
+            print(f"  {name}: {outcome}")
+            if outcome == "qa_passed":
+                beat = _load_beat(beat["beat_id"])
+                beat["snapshot_id"] = entry.get("snapshot_id")
+                beat["take"] = k
+                beat["muse_job_id"] = job_id
+                if not beat["snapshot_id"]:
+                    beat["status"] = "needs_manual_review"
+                    beat["qa_error"] = "passed QA but Muse returned no snapshot_id to chain from"
+                    _save_beat(beat)
+                    raise BridgeStopped(_stop_message(beat))
+                _save_beat(beat)
+                return beat
+            if outcome == "qa_failed_final":
+                raise BridgeStopped(_stop_message(_load_beat(beat["beat_id"])))
+            unsure = unsure or outcome == "needs_manual_review"
+        if unsure:  # no take passed and QA could not decide on at least one
+            raise BridgeStopped(_stop_message(_load_beat(beat["beat_id"])))
+        if outcome is None:
+            # Muse produced nothing usable this round: count it and retry.
+            beat = _load_beat(beat["beat_id"])
+            beat["attempts"] = beat.get("attempts", 0) + 1
+            beat["qa_issues"] = [f"muse: {e.get('error') or 'no clip'}"
+                                 for e in entries.values()] or ["muse: no clips returned"]
+            if beat["attempts"] > int(CONFIG["qa"]["max_regeneration_attempts"]):
+                beat["status"] = "qa_failed_final"
+                _save_beat(beat)
+                raise BridgeStopped(_stop_message(beat))
+            _save_beat(beat)
+        # else: every take came back "retry"; qa_vision already rewrote the prompt.
+
+    beat = _load_beat(beat["beat_id"])
+    raise BridgeStopped(f"{beat['beat_id']}: no passing take after {max_rounds} rounds. "
+                        + _stop_message(beat))
+
+
+def _stop_message(beat: dict) -> str:
+    why = beat.get("qa_error") or "; ".join(beat.get("qa_issues", [])) or beat.get("status")
+    return (f"{beat['beat_id']} needs a human ({beat.get('status')}): {why}\n"
+            f"  Watch pipeline/downloads/{beat['beat_id']}_take*.mp4, then either\n"
+            f"  python pipeline/muse_bridge.py approve {beat['beat_id']} --take K --note \"...\"\n"
+            f"  or fix the prompt in {_beat_file(beat['beat_id'])} and "
+            f"python pipeline/muse_bridge.py reject {beat['beat_id']} --note \"...\"")
+
+
+def run_episode(episode: str, qa=_qa, sleep=time.sleep) -> None:
+    from episode_state import EpisodeState
+    bridge = bridge_dir()
+    state = EpisodeState(episode, EPISODES)
+    beats = episode_beats(episode)
+    missing = [b["requires_reference"] for b in beats[:1]
+               if b.get("requires_reference") and not (ROOT / b["requires_reference"]).exists()]
+    if missing:
+        raise BridgeStopped(f"{missing[0]} is missing; generate it once with "
+                            "docs/CHARACTER_SHEET_PROMPT.md first")
+    images = stage_reference_images(episode, bridge)
+    jobs = _load_jobs(episode)
+
+    with state.stage("generate"):
+        prev = None
+        for beat in beats:
+            print(f"{beat['beat_id']} ({beat.get('purpose', '')})")
+            prev = run_beat(beat, prev, bridge, images, jobs, episode, qa=qa, sleep=sleep)
+    state.mark("clip_qa", "done", note="every shot qa_passed via muse_bridge")
+    print(f"All {len(beats)} shots passed. Next: python pipeline/run_pipeline.py "
+          f"--episode {episode} --compile")
+
+
+# --------------------------------------------------------------------------
+# Human decisions
+# --------------------------------------------------------------------------
+
+def approve(beat_id: str, take: int, note: str) -> None:
+    beat = _load_beat(beat_id)
+    clip = DOWNLOADS / f"{beat_id}_take{take}.mp4"
+    if not clip.exists():
+        raise SystemExit(f"{clip} not found")
+    from clip_gate import technical_qa
+    verdict, issues = technical_qa(clip, CONFIG["qa"].get("technical"))
+    if verdict != "pass":
+        raise SystemExit(f"refusing: {clip.name} fails technical QA: {issues}")
+    job_id = beat.get("muse_job_id") or _load_jobs(beat["episode_id"]).get(beat_id, {}).get("job_id")
+    snapshot = None
+    if job_id:
+        result = read_result(job_id, bridge_dir()) or {}
+        snapshot = clip_entries(result).get(f"{beat_id}_take{take}", {}).get("snapshot_id")
+    if not snapshot:
+        raise SystemExit(f"refusing: no Muse snapshot_id for take {take}; the next shot "
+                         "could not continue from it")
+    beat.update(status="qa_passed", video_file=str(clip), snapshot_id=snapshot, take=take,
+                muse_job_id=job_id, approved_by="human", approval_note=note)
+    beat.pop("qa_error", None)
+    _save_beat(beat)
+    print(f"{beat_id}: approved take {take} by human ({note})")
+
+
+def reject(beat_id: str, note: str) -> None:
+    beat = _load_beat(beat_id)
+    beat.update(status="approved", attempts=0, human_note=note)
+    beat.pop("qa_error", None)
+    _save_beat(beat)
+    jobs = _load_jobs(beat["episode_id"])
+    if beat_id in jobs:
+        jobs[beat_id]["consumed"] = True
+        _write_json(_jobs_path(beat["episode_id"]), jobs)
+    print(f"{beat_id}: will be regenerated on the next run ({note})")
+
+
+def status(episode: str) -> None:
+    jobs = _load_jobs(episode)
+    print(f"bridge: {bridge_dir()}")
+    for b in episode_beats(episode):
+        rec = jobs.get(b["beat_id"], {})
+        print(f"  {b['beat_id']}: {b.get('status'):20s} take={b.get('take', '-')} "
+              f"snapshot={b.get('snapshot_id') or '-'} job={rec.get('job_id', '-')}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--episode", required=True)
+    s = sub.add_parser("status")
+    s.add_argument("--episode", required=True)
+    a = sub.add_parser("approve")
+    a.add_argument("beat_id")
+    a.add_argument("--take", type=int, required=True)
+    a.add_argument("--note", required=True)
+    j = sub.add_parser("reject")
+    j.add_argument("beat_id")
+    j.add_argument("--note", required=True)
+    args = ap.parse_args()
+
+    try:
+        if args.cmd == "run":
+            run_episode(args.episode)
+        elif args.cmd == "status":
+            status(args.episode)
+        elif args.cmd == "approve":
+            approve(args.beat_id, args.take, args.note)
+        else:
+            reject(args.beat_id, args.note)
+    except BridgeStopped as e:
+        print(f"\nSTOPPED: {e}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

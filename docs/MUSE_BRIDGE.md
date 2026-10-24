@@ -1,0 +1,95 @@
+# Muse Video Bridge
+
+Muse has no API. It gave us a **file-queue bridge**: we drop job files in an
+inbox, Muse's worker generates the clips and drops them in an outbox. Muse's
+original files are kept in `docs/muse_bridge/` (`watcher-cron.md`,
+`client.py`). Our side is `pipeline/muse_bridge.py`.
+
+## How an episode runs
+
+```
+python pipeline/run_pipeline.py --episode ep007 --idea "..."   # script → story gate → shot prompts
+python pipeline/muse_bridge.py run --episode ep007             # every shot through Muse, with QA
+python pipeline/run_pipeline.py --episode ep007 --compile       # only if every shot passed
+```
+
+`muse_bridge.py run` works through the shots **in story order, one job per
+shot**:
+
+1. Submits `inbox/<job_id>.json` with 2 takes of the shot (same prompt),
+   the reference images (character sheet + title image, copied into
+   `<bridge>/assets/<episode>/`), the character locks as `character_bible`,
+   and the **previous shot's `snapshot_id` as `resume_from_snapshot_id`**,
+   so Muse continues the same characters and set.
+2. Waits until `outbox/<job_id>/result.json` says `done` or `failed`.
+   `partial` means the job spans watcher runs; it keeps waiting.
+   (Muse's own `client.py wait` stops at the first `result.json`, even a
+   partial one; that's why we don't use it as is.)
+3. Downloads every take to `pipeline/downloads/<beat_id>_take<k>.mp4`.
+4. QA's the takes in order: technical (length, resolution, black, frozen),
+   then identity of every character on every locked trait, then continuity
+   with the previous shot. The first passing take wins; its `snapshot_id`
+   seeds the next shot.
+5. If every take fails, it resubmits with QA's corrected prompt (up to the
+   retry limit). If QA can't decide, it **stops and asks you**:
+   ```
+   python pipeline/muse_bridge.py approve ep007_beat_03 --take 2 --note "checked, looks right"
+   python pipeline/muse_bridge.py reject  ep007_beat_03 --note "Viv too tall"   # edit the prompt first if needed
+   ```
+   then run `muse_bridge.py run` again; it carries on from there.
+
+Everything is resumable: closing the laptop mid-run and running again picks
+up the same in-flight job instead of submitting a duplicate.
+`python pipeline/muse_bridge.py status --episode ep007` shows every shot.
+
+## Why one shot at a time
+
+Continuity needs the previous shot's `snapshot_id`, which only exists after
+that shot is generated **and** has passed QA (otherwise a drifted shot would
+seed every shot after it). So shots can't all be queued at once.
+
+Cost of that: Muse's watcher runs every 15 minutes, so each shot takes at
+least one run. A 9-shot episode is about **2.5 hours unattended** if every
+shot passes first time, plus one run per retry. Muse's 6-clips-per-run cap
+is not the limit here (each job is 2 takes).
+
+## Setup (one time)
+
+1. **Tell Muse to switch the watcher on.** Reply to Muse: *"Yes, turn on
+   the watcher."* Muse's message said it is not installed until you approve.
+2. **Make the bridge folder shared** between Muse's workspace and the
+   machine running the pipeline. Muse's folder is
+   `~/workspace/video-bridge` on Muse's side. Point ours at the synced copy
+   with `VIDEO_BRIDGE_DIR`, or `muse.bridge_dir` in `pipeline/config.json`.
+3. Generate `branding/character_sheet.png` once
+   (`docs/CHARACTER_SHEET_PROMPT.md`). The bridge refuses to start without it.
+4. `ANTHROPIC_API_KEY` set for vision QA. Without it every shot stops for
+   manual approval, which still works but is slow.
+
+## Settings (`pipeline/config.json` → `muse`)
+
+| Key | Default | Meaning |
+|---|---|---|
+| `bridge_dir` | `~/workspace/video-bridge` | Bridge folder (`VIDEO_BRIDGE_DIR` overrides) |
+| `takes_per_beat` | 2 | Takes per shot; QA keeps the first that passes |
+| `poll_seconds` | 60 | How often to check `result.json` |
+| `job_timeout_minutes` | 180 | Give up waiting (watcher off / sync broken); re-run to keep waiting |
+
+## Questions to confirm with Muse
+
+These are assumptions in the code; ask Muse and adjust if any is wrong:
+
+1. **Sync:** how do `inbox/`/`outbox/` reach the laptop? Muse suggests
+   rsync or git. Until this is set up, nothing reaches Muse.
+2. **Images:** we send image paths relative to the bridge folder
+   (`assets/ep007/character_sheet.png`). Does the worker resolve them that
+   way?
+3. **Images + resume together:** the watcher spec says it passes "images in
+   order, **or** `resume_from_snapshot_id` when set". We send both. Ask
+   whether the character sheet is still used when resuming; if not,
+   continuity relies on the snapshot alone.
+4. **Clip length:** Muse says clips are about 10 s. The story gate allows
+   10–20 s shots. If Muse can't do longer, scripts should plan ~10 s shots
+   (change `clip_seconds_max` to 12).
+5. **`result.json` shape:** we accept `clips` as a list of
+   `{name, file, snapshot_id, error}` or a `{name: {...}}` map.

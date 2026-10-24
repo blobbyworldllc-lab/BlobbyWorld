@@ -40,14 +40,18 @@
     ]
   },
   "muse": {
-    "url": "browser (logged in on the laptop)",
+    "transport": "file-queue bridge (docs/MUSE_BRIDGE.md); VIDEO_BRIDGE_DIR overrides bridge_dir",
     "weekly_token_allowance": 1000000,
     "warn_at_fraction": 0.8,
     "clip_seconds_min": 10,
     "clip_seconds_max": 20,
     "aspect_ratio": "16:9",
     "takes_per_beat": 2,
-    "max_prompt_words": 450
+    "max_prompt_words": 450,
+    "bridge_dir": "~/workspace/video-bridge",
+    "poll_seconds": 60,
+    "job_timeout_minutes": 180,
+    "clips_per_watcher_run": 6
   },
   "qa": {
     "keyframes_per_clip": 4,

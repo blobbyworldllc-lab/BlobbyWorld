@@ -5,8 +5,8 @@ Router-Worker flow:
   1. creative_director.py  (Fable 5 API)      master script
   2. timeline_parser.py    (local)            timestamped beats + clip prompts
   3. token_qa_gate.py      (local)            budget + complexity + originality gate
-  4. [Claude Cowork]       (Chrome UI)        reads queue/approved, drives the Muse web UI,
-                                              downloads MP4s to pipeline/downloads/
+  4. muse_bridge.py        (Muse file queue)  one job per shot, chained by snapshot_id,
+                                              takes land in pipeline/downloads/
   5. qa_vision.py          (FFmpeg + Fable 5) keyframe consistency check / retry loop
   6. compile + seo_publisher.py (local)       final 4K MP4 + upload package
 
@@ -134,8 +134,8 @@ def main():
         stage_story_review(args.episode)
     with state.stage("parse_gate"):
         stage_parse_and_gate(args.episode)
-    print("\nNext: generate each queue/approved/ prompt in Muse, save clips to "
-          "pipeline/downloads/<beat_id>.mp4, run qa_vision.py per clip, then --compile.")
+    print(f"\nNext: python pipeline/muse_bridge.py run --episode {args.episode}  "
+          "(generates every shot through the Muse bridge with QA), then --compile.")
     print(state.summary())
 
 
