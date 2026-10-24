@@ -35,6 +35,7 @@ if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
 import canon  # noqa: E402
+import encoding  # noqa: E402
 import llm  # noqa: E402
 from analytics import learnings_text  # noqa: E402
 from paths import EPISODES, ROOT  # noqa: E402
@@ -357,7 +358,7 @@ def make_short(master: Path, start: float, end: float, banner: str, cues, out: P
     layout = follow_crop_filter(cuts) if cuts else FIT_BLUR
     _ff(["-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(master), "-filter_complex",
          layout,
-         "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "20", "-preset", "medium",
+         "-map", "[v]", "-map", "0:a", *encoding.video_args(18, final=False),
          "-c:a", "aac", "-ar", "48000", "-ac", "2", str(body)])
     body_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                      "-of", "csv=p=0", str(body)], capture_output=True,
@@ -393,7 +394,7 @@ def make_short(master: Path, start: float, end: float, banner: str, cues, out: P
           f"fade=t=out:st={total - fade:.3f}:d={fade}[v];"
           f"[ja]afade=t=out:st={total - fade:.3f}:d={fade}[a]")
     _ff([*inputs, "-i", banner_file.name, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-         "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p",
+         *encoding.video_args(20),
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out.resolve())], cwd=work)
     return total
 
@@ -512,6 +513,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
     args = ap.parse_args()
+    encoding.lower_priority()
     try:
         pkg = package(args.episode)
     except PackagingFailed as e:

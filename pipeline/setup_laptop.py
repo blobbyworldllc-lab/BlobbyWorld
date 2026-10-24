@@ -225,7 +225,26 @@ def check_upscaler(r: Report, fix: bool):
     if problem:
         return r.add(name, "info", f"installed but cannot use the GPU ({problem}); "
                      "update the graphics driver for sharper 4K")
-    r.add(name, "ok", str(engine))
+    try:  # a 2-minute episode of 1080p Muse clips, x2 to 4K
+        minutes = upscale.seconds_per_frame(engine, 1920, 1080, 2) * 120 * 30 / 60
+    except upscale.UpscaleFailed as e:
+        return r.add(name, "info", str(e))
+    import assemble_episode
+    limit = assemble_episode.settings()["upscale_max_minutes"]
+    if minutes > limit:
+        return r.add(name, "info", f"this GPU needs about {minutes:.0f} min per episode (limit {limit}); "
+                     "episodes use the sharpened resize instead")
+    r.add(name, "ok", f"about {minutes:.0f} min per episode on this GPU")
+
+
+def check_encoder(r: Report):
+    import encoding
+    enc = encoding.pick()
+    if enc in encoding.HARDWARE:
+        r.add("Video encoder", "ok", f"hardware ({enc}): fast, leaves the processor free")
+    else:
+        r.add("Video encoder", "info", "processor (libx264): no working hardware encoder found; "
+              "renders take longer")
 
 
 def schedule_analytics(r: Report, fix: bool):
@@ -260,6 +279,7 @@ def main():
     check_youtube(r, fix, interactive)
     bridge = check_bridge(r, fix)
     check_screenshots(r)
+    check_encoder(r)
     check_upscaler(r, fix)
     schedule_analytics(r, fix)
 

@@ -94,6 +94,7 @@
     "height": 2160,
     "fps": 30,
     "codec": "libx264",
+    "encoder": "auto",
     "crf": 18
   },
   "education": {
