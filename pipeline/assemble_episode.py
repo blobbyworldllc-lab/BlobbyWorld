@@ -39,6 +39,7 @@ if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
 import beat_sync  # noqa: E402
+import encoding  # noqa: E402
 import upscale  # noqa: E402
 import voices  # noqa: E402
 from clip_gate import require_qa_passed  # noqa: E402
@@ -68,6 +69,8 @@ DEFAULTS = {
     # lanczos resize when the engine is not installed).
     "ai_upscale": True,
     "upscaler_path": None,
+    # Skip AI upscaling when this laptop's GPU would need longer than this.
+    "upscale_max_minutes": 40,
     "caption_style": ("FontName=Arial,FontSize=20,Bold=1,PrimaryColour=&H003CFFFF,"
                       "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,"
                       "Alignment=2,MarginV=28"),
@@ -117,7 +120,7 @@ def normalise(src: Path, dest: Path, s: dict, duration: float | None = None) -> 
     if duration:
         args += ["-t", f"{duration:.3f}"]
     args += ["-vf", vf, "-af", "aresample=48000,aformat=channel_layouts=stereo",
-             "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+             *encoding.video_args(16, final=False),  # re-encoded again in the master
              "-c:a", "aac", "-b:a", "192k", str(dest)]
     _ff(args)
     return probe(dest)["duration"]
@@ -163,8 +166,7 @@ def add_cold_open(main: Path, window: dict, out: Path, work: Path, s: dict) -> f
     v = CONFIG["video"]
     flash = 0.2
     d = window["seconds"]
-    enc = ["-c:v", v["codec"], "-crf", str(v["crf"]), "-preset", "medium", "-pix_fmt", "yuv420p",
-           "-r", str(s["fps"]), "-c:a", "aac", "-b:a", "320k", "-ar", "48000"]
+    enc = [*encoding.video_args(v["crf"]), "-r", str(s["fps"]), "-c:a", "aac", "-b:a", "320k", "-ar", "48000"]
     _ff(["-ss", f"{window['from']:.3f}", "-t", f"{d:.3f}", "-i", str(main.resolve()),
          "-vf", f"fade=t=out:st={d - flash:.3f}:d={flash}:color=white",
          "-af", f"afade=t=in:d=0.05,afade=t=out:st={d - 0.3:.3f}:d=0.3",
@@ -219,6 +221,7 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
         shutil.rmtree(work)
     work.mkdir(parents=True)
 
+    intro = Path(s["intro"]) if Path(s["intro"]).is_absolute() else ROOT / s["intro"]
     v = CONFIG["video"]
     out_w, out_h = v["width"], v["height"]
     engine = upscale.find_engine(s.get("upscaler_path")) if s["ai_upscale"] else None
@@ -228,6 +231,21 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
         if problem:  # e.g. no Vulkan GPU: every shot gets the sharpened resize
             upscale_report["skipped"] = f"{upscale.ENGINE} cannot run here: {problem}"
             engine = None
+    if engine and out_h > s["work_height"]:
+        todo = [w for w in (upscale.work_left(p, out_h) for p in [intro, *clips] if Path(p).exists()) if w]
+        if todo:
+            try:
+                spf = upscale.seconds_per_frame(engine, todo[0]["width"], todo[0]["height"], todo[0]["scale"])
+                minutes = spf * sum(w["frames"] for w in todo) / 60
+            except upscale.UpscaleFailed as e:
+                minutes, upscale_report["skipped"] = None, str(e)
+                engine = None
+            if minutes is not None:
+                upscale_report["estimated_minutes"] = round(minutes, 1)
+                if minutes > s["upscale_max_minutes"]:
+                    upscale_report["skipped"] = (f"would take about {minutes:.0f} min on this GPU "
+                                                 f"(limit {s['upscale_max_minutes']} min)")
+                    engine = None
     if engine and out_h > s["work_height"]:
         # Work at the output size: shots arrive already redrawn at 4K.
         s = {**s, "work_width": out_w, "work_height": out_h}
@@ -242,7 +260,6 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
             upscale_report["fallback"].append(f"{Path(src).name}: {e}")
             return src  # this shot gets the plain resize
 
-    intro = Path(s["intro"]) if Path(s["intro"]).is_absolute() else ROOT / s["intro"]
     segments, durations = [], []
     if intro.exists():
         d = normalise(prepared(intro), work / "seg_000_intro.mp4", s)
@@ -341,7 +358,7 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
     out = ep_dir / f"{episode}_final.mp4"
     main_cut = work / "main.mp4"
     args += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-             "-c:v", v["codec"], "-crf", str(v["crf"]), "-preset", "medium", "-pix_fmt", "yuv420p",
+             *encoding.video_args(v["crf"]),
              "-r", str(s["fps"]), "-c:a", "aac", "-b:a", "320k", "-ar", "48000",
              "-movflags", "+faststart", str(main_cut.resolve())]
     _ff(args, cwd=work)
@@ -374,6 +391,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
     args = ap.parse_args()
+    encoding.lower_priority()
     try:
         assemble(args.episode)
     except CutReviewFailed as e:

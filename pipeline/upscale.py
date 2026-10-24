@@ -27,6 +27,7 @@ BASE = Path(__file__).parent
 if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
+import encoding  # noqa: E402
 from paths import ROOT  # noqa: E402
 
 ENGINE = "realesrgan-ncnn-vulkan"
@@ -67,6 +68,38 @@ def self_test(engine: Path, runner=subprocess.run) -> str | None:
         if done.returncode == 0 and dst.exists() and Image.open(dst).size == (128, 72):
             return None
         return ((done.stderr or done.stdout or "").strip().splitlines() or ["no output"])[-1]
+
+
+def seconds_per_frame(engine: Path, width: int, height: int, scale: int,
+                      runner=subprocess.run) -> float:
+    """Time one frame of this size through the engine (includes model load,
+    so it errs on the slow side)."""
+    import time
+    from PIL import Image
+    with tempfile.TemporaryDirectory(prefix="upscale_speed_") as tmp:
+        src, dst = Path(tmp) / "in.jpg", Path(tmp) / "out.jpg"
+        Image.effect_noise((width, height), 60).convert("RGB").save(src, quality=90)
+        cmd = [str(engine), "-i", str(src), "-o", str(dst), "-n", MODEL, "-s", str(scale)]
+        if (Path(engine).parent / "models").is_dir():
+            cmd += ["-m", str(Path(engine).parent / "models")]
+        t0 = time.monotonic()
+        done = runner(cmd, capture_output=True, text=True, timeout=600)
+        if done.returncode != 0 or not dst.exists():
+            raise UpscaleFailed("speed test failed: " + (done.stderr or done.stdout or "").strip()[-200:])
+        return time.monotonic() - t0
+
+
+def work_left(src: Path, target_height: int, cache: Path | None = None) -> dict | None:
+    """What upscaling `src` would cost: {"scale", "frames", "width", "height"},
+    or None when it is cached or already big enough."""
+    info = _probe(Path(src))
+    scale = scale_for(info["height"], target_height)
+    if scale == 1 or (Path(cache or CACHE) / f"{_key(Path(src), scale)}.mp4").exists():
+        return None
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                          str(src)], capture_output=True, text=True)
+    frames = int(float(out.stdout.strip() or 0) * info["fps"]) + 1
+    return {"scale": scale, "frames": frames, "width": info["width"], "height": info["height"]}
 
 
 def _probe(path: Path) -> dict:
@@ -126,8 +159,8 @@ def upscale_video(src: Path, target_height: int, engine: Path, cache: Path | Non
         partial = out.with_suffix(".part.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", f"{info['fps']:.6f}",
                         "-i", str(frames_out / "f%06d.jpg"), "-i", str(src),
-                        "-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-crf", "16",
-                        "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy",
+                        "-map", "0:v", "-map", "1:a?", *encoding.video_args(16, final=False),
+                        "-c:a", "copy",
                         "-shortest", str(partial)], check=True)
         partial.replace(out)
     return out

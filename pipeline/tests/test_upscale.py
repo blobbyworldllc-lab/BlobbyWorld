@@ -96,6 +96,15 @@ class TestUpscaleVideo(unittest.TestCase):
                                   cache=self.tmp / "cache")
         self.assertIn("invalid gpu device", str(e.exception))
 
+    def test_speed_and_work_left(self):
+        self.assertGreater(upscale.seconds_per_frame(self.engine, 320, 180, 2), 0)
+        src = _clip(self.tmp / "c.mp4", seconds=1.0)
+        left = upscale.work_left(src, 1080, cache=self.tmp / "cache")
+        self.assertEqual((left["scale"], left["height"]), (3, 360))
+        self.assertAlmostEqual(left["frames"], 25, delta=2)
+        upscale.upscale_video(src, 1080, self.engine, cache=self.tmp / "cache")
+        self.assertIsNone(upscale.work_left(src, 1080, cache=self.tmp / "cache"))  # cached now
+
     def test_self_test(self):
         self.assertIsNone(upscale.self_test(self.engine))
         broken = self.tmp / "broken"
@@ -105,7 +114,7 @@ class TestUpscaleVideo(unittest.TestCase):
 
 @unittest.skipIf(os.name == "nt" or not HAVE_FFMPEG, "needs ffmpeg and a POSIX shell")
 class TestAssembleUpscaled(unittest.TestCase):
-    def _assemble(self, engine_body: str) -> dict:
+    def _assemble(self, engine_body: str, **assembly) -> dict:
         import assemble_episode as ae
         from test_voices import fake_tts
         tmp = Path(tempfile.mkdtemp(prefix="upasm_"))
@@ -123,7 +132,7 @@ class TestAssembleUpscaled(unittest.TestCase):
         config = json.loads(json.dumps(ae.CONFIG))
         config["video"].update(width=1280, height=720)
         config["assembly"] = {"intro": str(tmp / "no_intro.mp4"), "work_width": 640, "work_height": 360,
-                              "upscaler_path": str(engine)}
+                              "upscaler_path": str(engine), **assembly}
         with mock.patch.object(ae, "CONFIG", config), \
                 mock.patch.object(ae.voices, "_edge_tts", fake_tts(0.5)), \
                 mock.patch.object(ae.voices, "CACHE", tmp / "voice_cache"), \
@@ -137,6 +146,12 @@ class TestAssembleUpscaled(unittest.TestCase):
         review = self._assemble(FAKE_ENGINE)
         self.assertEqual(review["upscale"]["engine"], "realesrgan-ncnn-vulkan realesr-animevideov3")
         self.assertEqual(review["upscale"]["fallback"], [])
+
+    def test_too_slow_gpu_falls_back(self):
+        review = self._assemble(FAKE_ENGINE, upscale_max_minutes=0)
+        self.assertIsNone(review["upscale"]["engine"])
+        self.assertIn("would take about", review["upscale"]["skipped"])
+        self.assertIn("estimated_minutes", review["upscale"])
 
     def test_no_gpu_falls_back_to_the_sharpened_resize(self):
         review = self._assemble(BROKEN_ENGINE)

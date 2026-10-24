@@ -140,7 +140,9 @@ def main():
     args = ap.parse_args()
 
     sys.path.insert(0, str(BASE))
+    import encoding
     from episode_state import EpisodeState
+    encoding.lower_priority()  # keep the laptop usable while it renders
     state = EpisodeState(args.episode)
 
     if args.status:
