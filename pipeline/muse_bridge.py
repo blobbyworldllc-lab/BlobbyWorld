@@ -309,6 +309,16 @@ def _qa(beat_id: str, clip: Path, previous: Path | None) -> str:
     return qa_vision.process(beat_id, clip, previous_video=previous)
 
 
+def _background_upscale(beat: dict) -> None:
+    """Start the 4K upscale of a passed shot now, while Muse makes the next one."""
+    try:
+        import upscale
+        if upscale.start_background(Path(beat.get("video_file") or "")):
+            print(f"  {beat['beat_id']}: upscaling to 4K in the background")
+    except Exception as e:  # never let upscaling stop generation
+        print(f"  {beat['beat_id']}: background upscale not started ({e})")
+
+
 def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
              jobs: dict, episode: str, qa=_qa, sleep=time.sleep) -> dict:
     """Generate + QA one shot until a take passes. Returns the updated beat."""
@@ -399,6 +409,7 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
                     _save_beat(beat)
                     raise BridgeStopped(_stop_message(beat))
                 _save_beat(beat)
+                _background_upscale(beat)
                 return beat
             if outcome == "qa_failed_final":
                 raise BridgeStopped(_stop_message(_load_beat(beat["beat_id"])))
@@ -507,6 +518,7 @@ def approve(beat_id: str, take: int, note: str) -> None:
     beat.pop("qa_error", None)
     _save_beat(beat)
     print(f"{beat_id}: approved take {take} by human ({note})")
+    _background_upscale(beat)
 
 
 def reject(beat_id: str, note: str) -> None:
