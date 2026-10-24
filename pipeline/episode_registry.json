@@ -1,0 +1,88 @@
+{
+  "note": "Published episodes, used by idea_finder.py to avoid repeating themes and to ground ideas in real results. Views are public counts; analytics.py adds real watch data.",
+  "views_checked": "2026-10-24",
+  "episodes": [
+    {
+      "title": "Don't Kill Bugs, Herpet!",
+      "video_id": "7bB7O49AiN4",
+      "published": "2026-06",
+      "views": 465,
+      "kind": "behaviour lesson",
+      "themes": [
+        "bugs",
+        "kindness",
+        "insects"
+      ]
+    },
+    {
+      "title": "The Summer Camp Song",
+      "video_id": "iuw4h9Ja0xQ",
+      "published": "2026-06",
+      "views": 47,
+      "kind": "activity song",
+      "themes": [
+        "camp",
+        "summer",
+        "outdoors"
+      ]
+    },
+    {
+      "title": "Zoom Around the Room! Clean-Up Song + Freeze Dance",
+      "video_id": "U3MRXiURp74",
+      "published": "2026-10-06",
+      "views": 23,
+      "kind": "routine song",
+      "themes": [
+        "clean-up",
+        "freeze dance",
+        "robot vacuum"
+      ]
+    },
+    {
+      "title": "Rescue Team Go! Fire Truck, Ambulance & Freeze Dance",
+      "video_id": "ASQfyHN_K8U",
+      "published": "2026-10-06",
+      "views": 13,
+      "kind": "vehicle song",
+      "themes": [
+        "vehicles",
+        "rescue",
+        "freeze dance"
+      ]
+    },
+    {
+      "title": "Oops, We Won! Robot Race Car Action Song",
+      "video_id": "q5CPPyLpKfU",
+      "published": "2026-10-08",
+      "views": 59,
+      "kind": "vehicle song",
+      "themes": [
+        "race",
+        "vehicles",
+        "robot vacuum"
+      ]
+    },
+    {
+      "title": "The Grand Speedway Race! Roomba Race Car Song + Dragon Stunts",
+      "video_id": "R9zIf2NyD1U",
+      "published": "2026-10-15",
+      "views": 20,
+      "kind": "vehicle song",
+      "themes": [
+        "race",
+        "vehicles",
+        "robot vacuum",
+        "dragons"
+      ]
+    },
+    {
+      "title": "Bubble Trouble! | Blobby World",
+      "video_id": "vid1",
+      "episode": "ep990",
+      "published": "2026-10-24",
+      "views": null,
+      "kind": null,
+      "themes": []
+    }
+  ]
+}

@@ -29,6 +29,7 @@ Usage:
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -263,7 +264,10 @@ def learn(history_dir: Path = HISTORY, ask=llm.claude_code_json) -> dict | None:
         "48h, 7d or 28d) with the steepest audience drop-offs and the strongest holds, mapped "
         "to scene descriptions where known. Find patterns across videos, not one-offs; be "
         "concrete enough that a scriptwriter can act on each point. Few videos means "
-        "tentative lessons: say so in the wording.\n\n"
+        "tentative lessons: say so in the wording. Every point must quote the number(s) "
+        "from DATA it rests on (views, average view %, a drop at 0:12...); never state a "
+        "metric or industry statistic that is not in DATA. Points without a number are "
+        "discarded.\n\n"
         "Return what_holds_viewers, what_loses_viewers, title_thumbnail_lessons, "
         "shorts_lessons (2-6 points each) and 5 next_episode_ideas (one-line ideas a "
         "toddler would love, built on what holds viewers, using the cast Mom, Viv, "
@@ -276,6 +280,9 @@ def learn(history_dir: Path = HISTORY, ask=llm.claude_code_json) -> dict | None:
     except llm.LLMUnavailable as e:
         print(f"[!] learnings not updated (AI could not run: {e}); previous ones kept")
         return None
+    # Evidence only: a lesson that quotes no number from the data is dropped.
+    for key in ("what_holds_viewers", "what_loses_viewers", "title_thumbnail_lessons", "shorts_lessons"):
+        result[key] = [x for x in result[key] if re.search(r"\d", x)]
     previous = _read(LEARNINGS, {})
     used = set(previous.get("used_ideas", []))
     result["next_episode_ideas"] = [i for i in result["next_episode_ideas"] if i["idea"] not in used]

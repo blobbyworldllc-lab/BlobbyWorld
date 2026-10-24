@@ -471,6 +471,11 @@ def _stop_message(beat: dict) -> str:
 
 def run_episode(episode: str, qa=_qa, sleep=time.sleep) -> None:
     from episode_state import EpisodeState
+    from story_review import StoryNotPassed, require_passed
+    try:
+        require_passed(EPISODES / episode)  # never spend Muse tokens on an unreviewed script
+    except StoryNotPassed as e:
+        raise BridgeStopped(str(e))
     bridge = bridge_dir()
     state = EpisodeState(episode, EPISODES)
     beats = episode_beats(episode)

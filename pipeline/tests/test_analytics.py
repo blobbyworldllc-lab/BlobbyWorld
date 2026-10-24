@@ -156,10 +156,10 @@ class TestLearnings(AnalyticsBase):
 
     def _ask(self, prompt, schema, **kw):
         self.prompt = prompt
-        return {"what_holds_viewers": ["Big slapstick reveals"],
-                "what_loses_viewers": ["Mom explaining the lesson in words"],
-                "title_thumbnail_lessons": ["Faces + 2 words"],
-                "shorts_lessons": ["Start on the gag"],
+        return {"what_holds_viewers": ["Big slapstick reveals (held 92% at 0:41)"],
+                "what_loses_viewers": ["Mom explaining the lesson in words (-18% at 0:12)", "Talking is boring"],
+                "title_thumbnail_lessons": ["Faces + 2 words (CTR 6.1% vs 2.3%)"],
+                "shorts_lessons": ["Start on the gag (78% vs 51% viewed)"],
                 "next_episode_ideas": [{"idea": "Flamewelp toasts a giant marshmallow", "why": "fire gags hold"},
                                        {"idea": "Astrid's bubble race", "why": "bubbles hold"}]}
 
@@ -169,6 +169,8 @@ class TestLearnings(AnalyticsBase):
         self.assertIn("Mom explains the lesson slowly", self.prompt)
         text = an.learnings_text()
         self.assertIn("Mom explaining the lesson in words", text)
+        self.assertNotIn("Talking is boring", text, "a lesson quoting no number from the data is dropped")
+        self.assertIn("never state a metric", self.prompt)
         import creative_director
         self.assertIn("Big slapstick reveals", creative_director.build_system_prompt())
         import story_review

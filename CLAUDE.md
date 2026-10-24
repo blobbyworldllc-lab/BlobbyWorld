@@ -1,0 +1,42 @@
+# Rules for every AI agent working on Blobby World (same as AGENTS.md)
+
+Claude Code, Antigravity/Gemini, Codex and any other agent: these hold in
+every session. The pipeline enforces most of them in code (fail closed);
+don't work around a gate, fix what it reports.
+
+## Facts, not guesses
+- Never state a metric (views, retention, CTR, APV, drop-off %) that isn't in
+  `pipeline/analytics/` data, `pipeline/episode_registry.json` or
+  `pipeline/channel_learnings.json`. If there is no data, say so.
+- The six published episodes and their real view counts are in
+  `pipeline/episode_registry.json`. Don't invent episodes or titles.
+- Lessons in `channel_learnings.json` must quote the number they rest on;
+  `pipeline/tests/test_idea_finder.py` fails CI otherwise.
+
+## Ideas
+- Get the next idea with `python pipeline/run_pipeline.py --episode epNNN --idea auto`
+  (idea_finder.py: code gate + evidence scores, every score >= 7).
+- A typed `--idea "..."` goes through the same gate. `--force-idea` skips it:
+  only when the channel owner explicitly says so, never on your own.
+- Gate rules: lead is a bible character; no new characters, villains or brand
+  names; a topic parents search for (behaviour, routine, feelings, first
+  experience, seasonal); title names the lead; no theme from the last 3 episodes.
+
+## Scripts
+- Never hand-edit `master_script.json` to get past a gate. Rewrites go through
+  `run_pipeline.py --skip-generate` (ChatGPT writes, Claude's story editor judges).
+- Hard limits (pipeline/story_lint.py): scene 1 opens mid-action (no waking up,
+  greeting or asking the viewer), max 12 words of dialogue in scene 1 and 22
+  elsewhere, spelling letter by letter only in the song, no villains/schemes,
+  max 3 characters, one action per shot, continuous story.
+- Muse prompts are only built, and Muse only runs, for a script the story
+  editor passed in that exact form (`story_ai_review.json` script_sha). Editing
+  the script afterwards means reviewing it again.
+
+## Characters
+- The canon is `pipeline/character_bible.json` (via pipeline/canon.py). Viv is a
+  6-year-old boy (never "Vivaan"); spelling is "Flamewelp".
+
+## Code
+- Run `python -m pytest -q pipeline/tests` before pushing. Never skip, delete or
+  weaken a test or a gate to get green.

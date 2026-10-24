@@ -175,6 +175,8 @@ def build_beats(episode_id: str, script: dict) -> list[dict]:
 
 def parse_episode(episode_id: str) -> Path:
     ep_dir = BASE / "episodes" / episode_id
+    from story_review import require_passed
+    require_passed(ep_dir)  # only a script the story editor passed becomes Muse prompts
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
     beats = build_beats(episode_id, script)
     out = ep_dir / "beats.json"

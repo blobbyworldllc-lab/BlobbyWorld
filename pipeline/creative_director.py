@@ -135,7 +135,13 @@ HARD RULES:
    learning moments; leave a 2-second pause beat after each question so
    children can answer aloud (drives retention). Learning rides on the plot:
    a word or number appears because the story needs it (the count IS the
-   cure), never in a scene that exists only to spell or count.
+   cure), never in a scene that exists only to spell or count. Spell words
+   letter by letter only inside the song; elsewhere the word is an object
+   on screen (a sign, a label) that the action uses.
+   HARD LIMITS (checked automatically): scene 1 opens mid-action with the
+   problem already happening (no waking up, greeting, waving or asking the
+   viewer); at most 12 words of dialogue in scene 1 and 22 in any other
+   scene; no villains, schemes or stealing; only bible characters.
 4. STRUCTURE. 10-14 scenes, each 10 seconds (one Muse clip per scene; Muse
    clip length is fixed at ~10 s, allowed 8-12), total 100-140 seconds, timeline continuous (each scene starts where the
    previous one ends). First scene must hook within 3 seconds (bright motion +

@@ -101,7 +101,14 @@ class BridgeTestBase(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def add_beats(self, n=3):
+    def add_beats(self, n=3, reviewed=True):
+        if reviewed:  # the story editor passed this episode's script
+            import story_review
+            ep = self.episodes / "ep950"
+            ep.mkdir(parents=True, exist_ok=True)
+            script = {"episode_id": "ep950", "scenes": [{"id": i} for i in range(1, n + 1)]}
+            (ep / "master_script.json").write_text(json.dumps(script))
+            story_review.save_review(ep, script, {"verdict": "pass", "scores": {}}, [])
         for i in range(1, n + 1):
             bid = f"ep950_beat_{i:02d}"
             (self.approved / f"{bid}.json").write_text(json.dumps({
@@ -191,6 +198,25 @@ class TestChaining(BridgeTestBase):
         state = json.loads((self.episodes / "ep950" / "state.json").read_text())
         self.assertEqual(state["stages"]["generate"]["status"], "done")
         self.assertEqual(state["stages"]["clip_qa"]["status"], "done")
+
+
+class TestStoryLock(BridgeTestBase):
+    def test_unreviewed_script_never_reaches_muse(self):
+        self.add_beats(2, reviewed=False)
+        with self.assertRaises(mb.BridgeStopped) as e:
+            mb.run_episode("ep950", qa=lambda *a: "qa_passed", sleep=self.muse.run_once)
+        self.assertIn("no story review", str(e.exception))
+        self.assertEqual(self.muse.seen_jobs, [])
+
+    def test_script_edited_after_review_never_reaches_muse(self):
+        self.add_beats(2)
+        script = self.episodes / "ep950" / "master_script.json"
+        script.write_text(json.dumps({"episode_id": "ep950", "scenes": [{"id": 1}, {"id": 2}],
+                                      "title": "edited by hand"}))
+        with self.assertRaises(mb.BridgeStopped) as e:
+            mb.run_episode("ep950", qa=lambda *a: "qa_passed", sleep=self.muse.run_once)
+        self.assertIn("changed after the story review", str(e.exception))
+        self.assertEqual(self.muse.seen_jobs, [])
 
 
 class TestTakesAndRetries(BridgeTestBase):

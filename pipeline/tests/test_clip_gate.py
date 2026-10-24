@@ -61,11 +61,15 @@ class TestTechnicalQA(unittest.TestCase):
                         "-filter_complex", "[0:v][1:v]concat=n=2:v=1[v]", "-map", "[v]",
                         "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
                         str(cls.half_black)], check=True)
-        # Calm scene: very slow drift (max frame change ~0.7) must NOT be
-        # mistaken for frozen. Fixed seed: gradients is random otherwise.
+        # Calm scene: a soft pattern panning 2 px/s (frame change ~0.75-1.5)
+        # must NOT be mistaken for frozen. Built from a formula, not ffmpeg's
+        # random gradients source, whose motion changes between ffmpeg
+        # versions (it measured 0.19 on one CI runner).
         cls.calm = t / "calm.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
-                        "gradients=size=1280x720:rate=12:speed=0.01:seed=3", "-t", "11",
+                        "nullsrc=size=1600x720:rate=12,"
+                        "geq=lum='128+90*sin(X/120)*cos(Y/160)':cb=128:cr=128",
+                        "-vf", "crop=1280:720:x='t*2':y=0", "-t", "11",
                         "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
                         str(cls.calm)], check=True)
         cls.corrupt = t / "corrupt.mp4"
