@@ -1,5 +1,14 @@
 """
-Writers' room: Claude writes, ChatGPT pitches punch-ups, Claude rewrites.
+Writers' room: ChatGPT writes the fixes, Claude judges.
+
+writer = "chatgpt" (default): every rewrite (the punch-up pass, the story
+editor's revisions, flow-error fixes) is written by ChatGPT as the full
+script JSON, through the chatgpt-integration bridge. Claude stays the story
+editor that scores it, and story_lint still checks every rewrite. If the
+bridge is down or ChatGPT's reply is not a usable script, that rewrite falls
+back to Claude (noted in the log), so an episode never stalls.
+
+writer = "claude": the original setup below (ChatGPT pitches, Claude rewrites).
 
 Two different models catch different boring bits. Each round, ChatGPT
 (through your existing chatgpt-integration guest-mode bridge on the laptop,
@@ -31,7 +40,29 @@ if str(BASE) not in sys.path:
 from story_lint import lint  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
-DEFAULTS = {"enabled": True, "rounds": 2, "bridge_url": "http://127.0.0.1:5000", "timeout_seconds": 300}
+DEFAULTS = {"enabled": True, "rounds": 2, "writer": "chatgpt",
+            "bridge_url": "http://127.0.0.1:5000", "timeout_seconds": 600}
+
+PUNCH_UP_NOTES = """Make this episode impossible to stop watching for a 3-7 year old:
+- fix every moment where a 4-year-old would look away or get confused;
+- add or swap in 3-5 funnier physical, sound-off-readable gags and surprises;
+- make the first 3 seconds instantly surprising;
+- make the song lines catchier, simpler and more repetitive (same meaning);
+- keep the two best moments."""
+
+WRITE_PROMPT = """You are the head writer of Blobby World, a hit YouTube show for kids aged 3-7.
+Rewrite the episode script below. Return ONLY the full revised script as one JSON object
+with exactly the same keys and structure as the current script (no markdown fences, no
+comments, no text before or after the JSON).
+
+SHOW BIBLE AND RULES (follow every rule):
+{rules}
+
+WHAT TO FIX:
+{notes}
+
+CURRENT SCRIPT:
+{script}"""
 TOKEN_FILE = Path.home() / ".chatgpt_bridge_server_token"
 
 PITCH_PROMPT = """You are the rival head writer of a hit YouTube show for kids aged 3-7 (think the
@@ -101,6 +132,63 @@ def _characters() -> str:
                      for e in canon.BIBLE["characters"].values())
 
 
+def _parse_script(reply: str, like: dict) -> dict:
+    """The JSON object in ChatGPT's reply, checked against the current script's shape."""
+    text = reply.strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1] if "\n" in text else text
+        text = text.rsplit("```", 1)[0]
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError("no JSON object in the reply")
+    script = json.loads(text[start:end + 1])
+    missing = [k for k in like if k not in script]
+    if missing:
+        raise ValueError(f"reply is missing {', '.join(missing)}")
+    scene_keys = set(like["scenes"][0]) if like.get("scenes") else set()
+    for sc in script.get("scenes") or []:
+        gaps = scene_keys - set(sc)
+        if gaps:
+            raise ValueError(f"scene {sc.get('id')} is missing {', '.join(sorted(gaps))}")
+    if not script.get("scenes"):
+        raise ValueError("reply has no scenes")
+    script["episode_id"] = like.get("episode_id", script.get("episode_id"))
+    return script
+
+
+def chatgpt_write(episode: str, script: dict, notes: str, ask=ask_chatgpt) -> dict:
+    """ChatGPT writes the full revised script. Raises BridgeUnavailable or
+    ValueError when it can't (caller falls back to Claude)."""
+    from creative_director import build_system_prompt
+    prompt = WRITE_PROMPT.format(rules=build_system_prompt(), notes=notes,
+                                 script=json.dumps(script, indent=1, ensure_ascii=False))
+    session = f"blobby-{episode}-writer"
+    reply = ask(prompt, session)
+    try:
+        return _parse_script(reply, script)
+    except (ValueError, json.JSONDecodeError) as e:
+        reply = ask(f"That reply was not a usable script ({e}). Send ONLY the complete revised "
+                    "script as one JSON object, nothing else.", session)
+        return _parse_script(reply, script)
+
+
+def reviser(fallback, ask=ask_chatgpt):
+    """The rewrite function the pipeline uses: ChatGPT writes when
+    writer=chatgpt, falling back to `fallback` (Claude) per rewrite."""
+    if settings()["writer"] != "chatgpt" or not settings()["enabled"]:
+        return fallback
+
+    def revise(episode: str, script: dict, notes: str) -> dict:
+        try:
+            out = chatgpt_write(episode, script, notes, ask=ask)
+            print("  rewrite written by ChatGPT")
+            return out
+        except (BridgeUnavailable, ValueError, json.JSONDecodeError) as e:
+            print(f"  ChatGPT could not write this rewrite ({e}); Claude writes it")
+            return fallback(episode, script, notes)
+    return revise
+
+
 def punch_up(episode: str, script: dict, revise, ask=ask_chatgpt, rounds: int | None = None) -> tuple[dict, list]:
     """Run the rounds. Returns (script, transcript). Never raises for a
     missing bridge: the transcript says the room was skipped."""
@@ -109,6 +197,8 @@ def punch_up(episode: str, script: dict, revise, ask=ask_chatgpt, rounds: int | 
     transcript = []
     if not s["enabled"] or rounds <= 0:
         return script, [{"skipped": "writers_room disabled in config"}]
+    if s["writer"] == "chatgpt":
+        return _punch_up_by_writing(episode, script, ask, rounds)
     session = f"blobby-{episode}"
     for n in range(1, rounds + 1):
         prompt = PITCH_PROMPT.format(characters=_characters(),
@@ -138,4 +228,28 @@ def punch_up(episode: str, script: dict, revise, ask=ask_chatgpt, rounds: int | 
             continue
         script = candidate
         transcript.append({"round": n, "pitch": pitch, "applied": True})
+    return script, transcript
+
+
+def _punch_up_by_writing(episode: str, script: dict, ask, rounds: int) -> tuple[dict, list]:
+    transcript = []
+    for n in range(1, rounds + 1):
+        try:
+            candidate = chatgpt_write(episode, script, PUNCH_UP_NOTES, ask=ask)
+        except BridgeUnavailable as e:
+            transcript.append({"round": n, "skipped": str(e)})
+            print(f"  writers' room: skipped ({e})")
+            break
+        except (ValueError, json.JSONDecodeError) as e:
+            transcript.append({"round": n, "writer": "chatgpt", "unusable_reply": str(e)})
+            print(f"  writers' room round {n}: ChatGPT's script was unusable ({e})")
+            continue
+        flow = lint(candidate, CONFIG.get("muse"))
+        if flow["errors"]:
+            transcript.append({"round": n, "writer": "chatgpt", "rewrite_rejected": flow["errors"][:8]})
+            print(f"  ChatGPT's rewrite broke {len(flow['errors'])} flow rules; keeping the previous script")
+            continue
+        script = candidate
+        transcript.append({"round": n, "writer": "chatgpt", "applied": True})
+        print(f"  writers' room round {n}: ChatGPT rewrote the script")
     return script, transcript

@@ -52,6 +52,7 @@ def stage_story_review(episode: str):
     fixes = 0
     while result["errors"] and fixes < 2:
         # Send flow errors straight back to the writer instead of stopping.
+        import writers_room
         from creative_director import revise_master_script
         fixes += 1
         print(f"  story gate: {len(result['errors'])} flow error(s); rewrite {fixes}...")
@@ -60,7 +61,7 @@ def stage_story_review(episode: str):
         notes = ("Fix these flow errors from the story gate, changing nothing else:\n- "
                  + "\n- ".join(result["errors"]))
         try:
-            fixed = revise_master_script(episode, draft, notes)
+            fixed = writers_room.reviser(revise_master_script)(episode, draft, notes)
         except RuntimeError as e:
             raise SystemExit(f"Story gate fix could not run ({e}); re-run when usage resets.")
         ep_file.write_text(json.dumps(fixed, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -81,8 +82,9 @@ def stage_story_review(episode: str):
     ep_dir = BASE / "episodes" / episode
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
 
-    # Writers' room: ChatGPT (your chatgpt-integration bridge) pitches punch-ups,
-    # Claude rewrites. Skipped, not blocking, when the bridge isn't running.
+    # Writers' room: ChatGPT (your chatgpt-integration bridge) writes the
+    # punched-up script and every later rewrite; Claude judges. Falls back to
+    # Claude, not blocking, when the bridge isn't running.
     import writers_room
     room_file = ep_dir / "writers_room.json"
     already = room_file.exists() and any(
@@ -94,7 +96,7 @@ def stage_story_review(episode: str):
             json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
     try:
         script, review, history = story_review.review_and_revise(
-            episode, script, revise=revise_master_script)
+            episode, script, revise=writers_room.reviser(revise_master_script))
     except story_review.ReviewUnavailable as e:
         raise SystemExit(f"AI story review could not run ({e}); re-run when your plan's "
                          "usage resets. The script is not passed until it's reviewed.")

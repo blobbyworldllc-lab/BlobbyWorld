@@ -20,8 +20,9 @@
   "writers_room": {
     "enabled": true,
     "rounds": 2,
+    "writer": "chatgpt",
     "bridge_url": "http://127.0.0.1:5000",
-    "timeout_seconds": 300
+    "timeout_seconds": 600
   },
   "story_review": {
     "min_score": 7,
