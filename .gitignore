@@ -32,3 +32,6 @@ scratch/
 
 blobby_pipeline/client_secrets.json
 blobby_pipeline/token.json
+
+# Local setup check result (pipeline/setup_laptop.py)
+setup_status.json

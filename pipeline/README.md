@@ -40,6 +40,15 @@ Each `queue/approved/<beat_id>.json` contains:
   `episodes/epNNN/state.json`.
 - Tests: `python -m pytest -q pipeline/tests` (also run in GitHub Actions).
 
+## First time on a machine
+
+```
+python pipeline/setup_laptop.py
+```
+Checks and fixes everything it can (latest code, packages, ffmpeg, Claude Code, Muse
+folders, daily analytics schedule), opens the Claude and YouTube sign-ins, and sends the
+short list of anything left to Telegram. Safe to re-run; `--check` only reports.
+
 ## Episode flow (current)
 
 ```
