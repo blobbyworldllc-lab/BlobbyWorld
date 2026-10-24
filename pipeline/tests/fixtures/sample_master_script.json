@@ -11,8 +11,8 @@
   "song": {
     "title": "Pop Pop Bubbles",
     "lyrics": [
-      "Pop pop bubbles, floating high",
-      "Zoom-Bot zooms them, bye bye bye"
+      "Pop pop bubbles, one two three",
+      "Dance with Mommy, dance with me"
     ]
   },
   "scenes": [
@@ -36,6 +36,7 @@
       "end_state": "Zoom-Bot floats inside a big bubble at Viv's eye level, Viv laughs with both hands on his cheeks",
       "camera": "low angle push in",
       "mood": "surprise",
+      "lyrics": [],
       "dialogue": []
     },
     {
@@ -56,6 +57,7 @@
       "end_state": "Zoom-Bot on the rug spinning, Viv beside it, dozens of bubbles filling the air behind them",
       "camera": "medium shot",
       "mood": "playful",
+      "lyrics": [],
       "dialogue": []
     },
     {
@@ -76,6 +78,7 @@
       "end_state": "Viv points at the open window, Zoom-Bot's LED eyes wide, bubbles streaming toward the window",
       "camera": "wide shot",
       "mood": "uh-oh",
+      "lyrics": [],
       "dialogue": [
         {
           "speaker": "Viv",
@@ -101,6 +104,7 @@
       "end_state": "a clear circle on the rug around Zoom-Bot, Viv clapping next to it",
       "camera": "top-down tracking",
       "mood": "excited",
+      "lyrics": [],
       "dialogue": []
     },
     {
@@ -121,6 +125,7 @@
       "end_state": "only Zoom-Bot's blinking dome pokes out of the bubbles, Viv giggling beside it",
       "camera": "medium shot",
       "mood": "funny",
+      "lyrics": [],
       "dialogue": []
     },
     {
@@ -144,6 +149,10 @@
       "end_state": "Mom and Viv side by side popping bubbles, Zoom-Bot bouncing between them",
       "camera": "medium wide, gentle orbit",
       "mood": "joyful",
+      "lyrics": [
+        "Pop pop bubbles, one two three",
+        "Dance with Mommy, dance with me"
+      ],
       "dialogue": []
     },
     {
@@ -165,6 +174,7 @@
       "end_state": "Viv holding up his thumb by the silent machine, Mom and Zoom-Bot cheering",
       "camera": "close up on the switch, pull back",
       "mood": "proud",
+      "lyrics": [],
       "dialogue": [
         {
           "speaker": "Viv",
@@ -191,6 +201,7 @@
       "end_state": "a clean living room, one last bubble floating above Zoom-Bot's dome",
       "camera": "medium shot",
       "mood": "satisfied",
+      "lyrics": [],
       "dialogue": []
     },
     {
@@ -212,6 +223,7 @@
       "end_state": "Mom, Viv and Zoom-Bot together in close-up smiling at the camera, sparkles falling",
       "camera": "close up",
       "mood": "triumphant",
+      "lyrics": [],
       "dialogue": []
     }
   ]

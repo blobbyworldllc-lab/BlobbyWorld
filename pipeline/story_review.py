@@ -49,6 +49,9 @@ CRITERIA = {
     "payoff": "The ending is satisfying, celebratory and rewatchable; the lesson is shown, "
               "not lectured.",
     "freshness": "No repeated or filler shots; each 10-second shot shows something new.",
+    "song_sync": "The song is catchy and simple to sing along to, and every song scene shows "
+                 "what its lyrics say (sing 'jump' -> they jump), so the words and the "
+                 "pictures teach the same thing.",
 }
 
 REVIEW_SCHEMA = {

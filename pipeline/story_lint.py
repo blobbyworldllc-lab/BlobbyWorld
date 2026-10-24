@@ -42,6 +42,15 @@ MAX_ACTION_SENTENCES = 2
 MAX_THEN = 1
 SIMILAR_ACTION_RATIO = 0.8
 
+# Doing-words a kids' song tells the characters to do. A lyric that sings one
+# must be shown in that scene's action, or kids hear "jump" and see nothing.
+SONG_MOVES = {
+    "jump", "hop", "skip", "spin", "twirl", "turn", "clap", "stomp", "dance", "wave", "wiggle",
+    "shake", "pop", "zoom", "fly", "float", "swim", "run", "march", "bounce", "slide", "kick",
+    "reach", "stretch", "nod", "blow", "sweep", "roll", "climb", "splash", "tap", "point",
+    "hug", "high-five", "count", "sneeze", "roar", "puff",
+}
+
 
 def _seconds(ts: str) -> float:
     parts = [float(p) for p in str(ts).strip().split(":")]
@@ -60,6 +69,64 @@ def _similar(a: str, b: str) -> bool:
     if not wa or not wb:
         return False
     return len(wa & wb) / min(len(wa), len(wb)) >= SIMILAR_ACTION_RATIO
+
+
+def _stem(word: str) -> str:
+    w = word.lower().strip("'\".,!?")
+    for suffix in ("ing", "es", "ed", "s"):
+        if w.endswith(suffix) and len(w) - len(suffix) >= 3:
+            w = w[: -len(suffix)]
+            break
+    if len(w) > 3 and w[-1] == w[-2]:  # popping -> popp -> pop
+        w = w[:-1]
+    if len(w) > 3 and w.endswith("e"):  # dance / dances / dancing -> danc
+        w = w[:-1]
+    return w
+
+
+MOVE_STEMS = {_stem(m): m for m in SONG_MOVES}
+
+
+def _norm_line(line: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9']+", line.lower()))
+
+
+def lint_song(script: dict) -> tuple[list[str], list[str]]:
+    """Every lyric line is sung over a song scene, in order, and the moves it
+    sings are what that scene shows."""
+    errors, warnings = [], []
+    lyrics = [l for l in (script.get("song") or {}).get("lyrics") or [] if l.strip()]
+    scenes = script.get("scenes") or []
+    if not lyrics:
+        return errors, warnings
+    if not any("lyrics" in sc for sc in scenes):
+        warnings.append("song lyrics are not placed on scenes; give each song scene the "
+                        "'lyrics' sung over it so the shot can act them out")
+        return errors, warnings
+    placed = []
+    for sc in scenes:
+        sid = f"scene {sc.get('id')}"
+        lines = [l for l in sc.get("lyrics") or [] if l.strip()]
+        if lines and sc.get("purpose") != "song":
+            errors.append(f"{sid}: lyrics are sung over a '{sc.get('purpose')}' scene; "
+                          "only 'song' scenes carry lyrics")
+        if sc.get("purpose") == "song" and not lines:
+            errors.append(f"{sid}: song scene with no lyrics; list the lines sung over it")
+        action = {_stem(w) for w in re.findall(r"[a-z'-]+", (sc.get("action") or "").lower())}
+        for line in lines:
+            placed.append(line)
+            sung = {MOVE_STEMS[st] for st in map(_stem, re.findall(r"[a-z'-]+", line.lower()))
+                    if st in MOVE_STEMS}
+            unseen = sorted(m for m in sung if _stem(m) not in action)
+            if unseen:
+                warnings.append(f"{sid}: the song sings '{line.strip()}' but the action never shows "
+                                f"{', '.join(unseen)}; show what the words say")
+    if [_norm_line(l) for l in placed] != [_norm_line(l) for l in lyrics]:
+        missing = [l for l in lyrics if _norm_line(l) not in {_norm_line(p) for p in placed}]
+        detail = f"missing: {'; '.join(missing)}" if missing else "lines are out of order or changed"
+        errors.append(f"scene lyrics do not match the song ({detail}); every lyric line must be "
+                      "sung over exactly one song scene, in order")
+    return errors, warnings
 
 
 def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> dict:
@@ -199,6 +266,9 @@ def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> d
         if "problem" in core and "solution" in core and not ({"attempt", "setback"} & set(core)):
             warnings.append("problem is solved straight away; add an attempt or setback so there are stakes")
 
+    song_errors, song_warnings = lint_song(script)
+    errors += song_errors
+    warnings += song_warnings
     return {"errors": errors, "warnings": warnings}
 
 

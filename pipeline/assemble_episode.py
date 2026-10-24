@@ -10,9 +10,11 @@ master_script.json and the beats in queue/approved/:
   4. Audio: the intro jingle at full volume; Muse's own clip sound turned
      down under the episode song (episodes/<ep>/song.wav|mp3|m4a) when there
      is one; gentle fade-out; loudness normalised for YouTube (-14 LUFS).
-  5. Captions from the script's dialogue, timed to each shot's real length,
+  5. Cuts on the beat: with a song, each shot's tail is trimmed slightly
+     (beat_sync.py) so every change of shot lands on a beat of the song.
+  6. Captions from the script's dialogue, timed to each shot's real length,
      burned in the lower third (playbook style: yellow, black outline).
-  6. Cut review on the result: dead air, black frames, length, resolution.
+  7. Cut review on the result: dead air, black frames, length, resolution.
      A failing cut review fails the stage; the report lists every problem.
 
 Usage:
@@ -32,6 +34,7 @@ BASE = Path(__file__).parent
 if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
+import beat_sync  # noqa: E402
 import voices  # noqa: E402
 from clip_gate import require_qa_passed  # noqa: E402
 from paths import EPISODES, QUEUE_APPROVED, ROOT  # noqa: E402
@@ -50,6 +53,9 @@ DEFAULTS = {
     # Muse clips then carry sound effects and ambience only.
     "dialogue_voices": True,
     "voice_volume": 1.0,
+    # Trim each shot's end hold (at most this much) so cuts land on the song's beat.
+    "beat_sync": True,
+    "beat_sync_max_trim_seconds": 0.6,
     "caption_style": ("FontName=Arial,FontSize=20,Bold=1,PrimaryColour=&H003CFFFF,"
                       "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,"
                       "Alignment=2,MarginV=28"),
@@ -86,8 +92,9 @@ def probe(path: Path) -> dict:
             "has_audio": any(s["codec_type"] == "audio" for s in data["streams"])}
 
 
-def normalise(src: Path, dest: Path, s: dict) -> float:
-    """Re-encode one segment to the common format. Returns its duration."""
+def normalise(src: Path, dest: Path, s: dict, duration: float | None = None) -> float:
+    """Re-encode one segment to the common format (cut to `duration` if
+    given). Returns its duration."""
     w, h, fps = s["work_width"], s["work_height"], s["fps"]
     vf = (f"scale={w}:{h}:force_original_aspect_ratio=decrease,"
           f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps},format=yuv420p")
@@ -95,6 +102,8 @@ def normalise(src: Path, dest: Path, s: dict) -> float:
     if not probe(src)["has_audio"]:
         args += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a",
                  "-shortest"]
+    if duration:
+        args += ["-t", f"{duration:.3f}"]
     args += ["-vf", vf, "-af", "aresample=48000,aformat=channel_layouts=stereo",
              "-c:v", "libx264", "-crf", "18", "-preset", "medium",
              "-c:a", "aac", "-b:a", "192k", str(dest)]
@@ -165,9 +174,24 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
     else:
         print(f"  no intro at {intro}; starting on shot 1")
         intro_dur = 0.0
+    song = find_song(ep_dir)
+    targets, beat_report = [None] * len(clips), None
+    if song and s["beat_sync"]:
+        try:
+            grid = beat_sync.detect_beats(song)
+            raw = [probe(c)["duration"] for c in clips]
+            cuts, per_cut = beat_sync.snap_cuts(
+                raw, intro_dur, grid["beats"], grid["downbeats"],
+                max_trim=s["beat_sync_max_trim_seconds"],
+                min_len=(CONFIG.get("muse") or {}).get("clip_seconds_min", 8))
+            targets = [c if c < r else None for c, r in zip(cuts, raw)]
+            beat_report = {"tempo": grid["tempo"], "cuts": per_cut,
+                           "on_beat": sum(1 for c in per_cut if c["on"])}
+        except beat_sync.BeatSyncFailed as e:
+            beat_report = {"skipped": str(e)}  # cuts stay where Muse ended them
     for i, clip in enumerate(clips, 1):
         name = f"seg_{i:03d}.mp4"
-        durations.append(normalise(clip, work / name, s))
+        durations.append(normalise(clip, work / name, s, targets[i - 1]))
         segments.append(name)
 
     (work / "concat.txt").write_text("".join(f"file '{n}'\n" for n in segments), encoding="utf-8")
@@ -191,7 +215,6 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
     out_w, out_h = v["width"], v["height"]
     vf.append(f"scale={out_w}:{out_h}:flags=lanczos")
 
-    song = find_song(ep_dir)
     voice_report = None
     dialogue = None
     if s["dialogue_voices"]:
@@ -247,7 +270,7 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
 
     review = cut_review(out, total, s, out_w, out_h)
     review.update(song=str(song) if song else None, shots=len(clips), intro_seconds=intro_dur,
-                  voices=voice_report,
+                  voices=voice_report, beat_sync=beat_report,
                   video=str(out), spans=[[round(a, 3), round(b, 3)] for a, b in spans],
                   scene_ids=[int(sc["id"]) for sc in script["scenes"]],
                   captions=str(work / "captions.srt") if (work / "captions.srt").exists() else None)
