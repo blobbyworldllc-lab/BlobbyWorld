@@ -1,0 +1,32 @@
+{
+  "title": "Brush Your Teeth, Flamewelp!",
+  "logline": "At bedtime Flamewelp won't brush, so his stinky green yawns keep bouncing the sleepy Blobbies out of bed, until Viv turns brushing into a dance and Flamewelp's clean yawn becomes golden sparkles that send everyone to sleep.",
+  "story": {
+    "goal": "Get Flamewelp to brush his teeth so everyone can fall asleep before the moon reaches the sleepy star.",
+    "obstacle": "Flamewelp thinks brushing is boring, and every stinky yawn bounces the Blobbies awake.",
+    "resolution": "Viv makes brushing a silly dance; Flamewelp joins in, brushes every tooth, even the back ones, and his yawn turns into golden sleepy sparkles.",
+    "lesson": "Brush your teeth every night, even the back ones; it can be fun."
+  },
+  "song_hook": "Brush up, brush down, round and round, count to ten and smile! Kids copy: brush up, brush down and round with a pretend toothbrush, counting to ten.",
+  "cold_open_beat": 5,
+  "running_gags": [
+    "Flamewelp's stinky green yawn, bigger each time; once his teeth are clean it becomes golden sparkles",
+    "the Blobbies boing out of bed whenever a green puff reaches them",
+    "the moon in the window creeping toward the sleepy star"
+  ],
+  "beats": [
+    {"n": 1, "purpose": "hook", "what_happens": "Flamewelp's huge yawn puffs a stinky green cloud and the Blobbies boing out of their beds.", "who": ["Flamewelp", "Blobbies"], "where": "cozy bedroom at night", "because": "it is bedtime and Flamewelp has not brushed"},
+    {"n": 2, "purpose": "setup", "what_happens": "Viv holds up a toothbrush and points at the moon, almost touching the sleepy star.", "who": ["Viv", "Flamewelp"], "where": "cozy bedroom at night", "because": "the stinky yawn woke everyone just before bedtime"},
+    {"n": 3, "purpose": "problem", "what_happens": "Flamewelp shakes his head, snaps his mouth shut and hides under his blanket.", "who": ["Flamewelp", "Viv"], "where": "cozy bedroom at night", "because": "he thinks brushing is boring"},
+    {"n": 4, "purpose": "attempt", "what_happens": "Viv tickles Flamewelp's toes until he giggles out a green puff.", "who": ["Viv", "Flamewelp"], "where": "cozy bedroom at night", "because": "Viv wants him to open his mouth"},
+    {"n": 5, "purpose": "setback", "what_happens": "The giggle cloud grows huge and the Blobbies hold their noses and roll under the bed.", "who": ["Flamewelp", "Blobbies"], "where": "cozy bedroom at night", "because": "the giggle puffed out a bigger stink cloud"},
+    {"n": 6, "purpose": "attempt", "what_happens": "Viv starts a silly toothbrush dance, wiggling his hips as he brushes his own teeth.", "who": ["Viv", "Flamewelp"], "where": "cozy bedroom at night", "because": "tickling made things worse, so Viv shows how fun brushing can be"},
+    {"n": 7, "purpose": "song", "what_happens": "Flamewelp peeks out and copies Viv, brushing up and down to the beat.", "who": ["Flamewelp", "Viv"], "where": "cozy bedroom at night", "because": "the dance looks too fun to miss"},
+    {"n": 8, "purpose": "song", "what_happens": "Viv and Flamewelp brush round and round, and every circle pops a little puff of green fog.", "who": ["Viv", "Flamewelp"], "where": "cozy bedroom at night", "because": "brushing is cleaning away the stinky fog"},
+    {"n": 9, "purpose": "song", "what_happens": "They count each stroke from one to ten as the Blobbies peek out and sway along.", "who": ["Viv", "Flamewelp", "Blobbies"], "where": "cozy bedroom at night", "because": "the fog is almost gone and the Blobbies come back"},
+    {"n": 10, "purpose": "setback", "what_happens": "One last green burp slips out of Flamewelp and the Blobbies dive back under the bed.", "who": ["Flamewelp", "Blobbies"], "where": "cozy bedroom at night", "because": "Flamewelp skipped his back teeth"},
+    {"n": 11, "purpose": "solution", "what_happens": "Flamewelp opens wide and brushes his back teeth extra carefully with a proud grin.", "who": ["Flamewelp", "Viv"], "where": "cozy bedroom at night", "because": "Viv points to the back teeth he missed"},
+    {"n": 12, "purpose": "celebration", "what_happens": "Flamewelp's next yawn puffs golden sparkles that float the Blobbies gently back into bed.", "who": ["Flamewelp", "Blobbies"], "where": "cozy bedroom at night", "because": "his teeth are clean now"},
+    {"n": 13, "purpose": "celebration", "what_happens": "Mom peeks in as the moon touches the sleepy star and tucks Viv and Flamewelp into bed.", "who": ["Mom", "Viv", "Flamewelp"], "where": "cozy bedroom at night", "because": "everyone is ready to sleep just in time"}
+  ]
+}
