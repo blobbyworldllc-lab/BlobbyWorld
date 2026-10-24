@@ -266,6 +266,17 @@ def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> d
         if "problem" in core and "solution" in core and not ({"attempt", "setback"} & set(core)):
             warnings.append("problem is solved straight away; add an attempt or setback so there are stakes")
 
+    cold = script.get("cold_open_scene_id")
+    by_id = {sc.get("id"): sc for sc in scenes}
+    if cold is None:
+        warnings.append("no cold_open_scene_id: the teaser before the intro will be picked "
+                        "automatically from the setback")
+    elif cold not in by_id:
+        errors.append(f"cold_open_scene_id {cold} is not a scene in this script")
+    elif by_id[cold].get("purpose") in ("solution", "celebration"):
+        errors.append(f"cold open uses scene {cold} ({by_id[cold]['purpose']}): the teaser before "
+                      "the intro would give away the ending; pick the funniest setback instead")
+
     song_errors, song_warnings = lint_song(script)
     errors += song_errors
     warnings += song_warnings

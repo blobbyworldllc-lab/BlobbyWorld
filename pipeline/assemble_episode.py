@@ -14,7 +14,10 @@ master_script.json and the beats in queue/approved/:
      (beat_sync.py) so every change of shot lands on a beat of the song.
   6. Captions from the script's dialogue, timed to each shot's real length,
      burned in the lower third (playbook style: yellow, black outline).
-  7. Cut review on the result: dead air, black frames, length, resolution.
+  7. Cold open: a ~3.5 s teaser of the episode's funniest moment (the
+     script's cold_open_scene_id; never the ending) plays before the intro
+     jingle, with its voices and captions, then flashes into the intro.
+  8. Cut review on the result: dead air, black frames, length, resolution.
      A failing cut review fails the stage; the report lists every problem.
 
 Usage:
@@ -56,6 +59,9 @@ DEFAULTS = {
     # Trim each shot's end hold (at most this much) so cuts land on the song's beat.
     "beat_sync": True,
     "beat_sync_max_trim_seconds": 0.6,
+    # Teaser of the best moment before the intro jingle (hooks in the first seconds).
+    "cold_open": True,
+    "cold_open_seconds": 3.5,
     "caption_style": ("FontName=Arial,FontSize=20,Bold=1,PrimaryColour=&H003CFFFF,"
                       "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,"
                       "Alignment=2,MarginV=28"),
@@ -120,6 +126,48 @@ def build_captions(scenes: list[dict], spans: list[tuple[float, float]]) -> str:
     """SRT from each scene's dialogue, spread evenly over that shot's span
     (same timing as the spoken lines, see voices.dialogue_cues)."""
     return voices.captions_srt(voices.dialogue_cues(scenes, spans))
+
+
+# Scenes a teaser may come from when the script names none: the funny trouble,
+# never the solution or the ending.
+COLD_OPEN_PURPOSES = ("setback", "attempt", "problem", "song")
+
+
+def cold_open_window(script: dict, spans: list[tuple[float, float]], seconds: float) -> dict | None:
+    """Where in the cut the teaser is taken from: `seconds` ending 1 s
+    before the chosen shot's end hold. None when no shot fits."""
+    scenes = script.get("scenes") or []
+    by_id = {int(sc["id"]): (sc, sp) for sc, sp in zip(scenes, spans)}
+    chosen = script.get("cold_open_scene_id")
+    if chosen not in by_id or by_id[chosen][0].get("purpose") in ("solution", "celebration"):
+        chosen = next((int(sc["id"]) for p in COLD_OPEN_PURPOSES for sc in scenes
+                       if sc.get("purpose") == p and int(sc["id"]) in by_id), None)
+    if chosen is None:
+        return None
+    a, b = by_id[chosen][1]
+    if b - a < seconds + 0.5:
+        return None
+    end = max(a + seconds, b - 1.0)
+    return {"scene_id": chosen, "from": round(end - seconds, 3), "seconds": seconds}
+
+
+def add_cold_open(main: Path, window: dict, out: Path, work: Path, s: dict) -> float:
+    """Teaser cut from the finished mix, then the whole episode. Returns the
+    teaser length."""
+    v = CONFIG["video"]
+    flash = 0.2
+    d = window["seconds"]
+    enc = ["-c:v", v["codec"], "-crf", str(v["crf"]), "-preset", "medium", "-pix_fmt", "yuv420p",
+           "-r", str(s["fps"]), "-c:a", "aac", "-b:a", "320k", "-ar", "48000"]
+    _ff(["-ss", f"{window['from']:.3f}", "-t", f"{d:.3f}", "-i", str(main.resolve()),
+         "-vf", f"fade=t=out:st={d - flash:.3f}:d={flash}:color=white",
+         "-af", f"afade=t=in:d=0.05,afade=t=out:st={d - 0.3:.3f}:d=0.3",
+         *enc, "cold_open.mp4"], cwd=work)
+    (work / "with_cold_open.txt").write_text(f"file 'cold_open.mp4'\nfile '{main.name}'\n",
+                                             encoding="utf-8")
+    _ff(["-f", "concat", "-safe", "0", "-i", "with_cold_open.txt", "-c", "copy",
+         "-movflags", "+faststart", str(out.resolve())], cwd=work)
+    return probe(work / "cold_open.mp4")["duration"]
 
 
 def find_song(ep_dir: Path) -> Path | None:
@@ -262,15 +310,25 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
     parts.append(f"[0:v]{','.join(vf)}[v]")
     fc = ";".join(parts)
     out = ep_dir / f"{episode}_final.mp4"
+    main_cut = work / "main.mp4"
     args += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]",
              "-c:v", v["codec"], "-crf", str(v["crf"]), "-preset", "medium", "-pix_fmt", "yuv420p",
              "-r", str(s["fps"]), "-c:a", "aac", "-b:a", "320k", "-ar", "48000",
-             "-movflags", "+faststart", str(out.resolve())]
+             "-movflags", "+faststart", str(main_cut.resolve())]
     _ff(args, cwd=work)
 
-    review = cut_review(out, total, s, out_w, out_h)
+    window = cold_open_window(script, spans, s["cold_open_seconds"]) if s["cold_open"] else None
+    cold = 0.0
+    if window:
+        cold = add_cold_open(main_cut, window, out, work, s)
+        window["seconds"] = round(cold, 3)
+        spans = [(a + cold, b + cold) for a, b in spans]  # everything after the teaser moves
+    else:
+        shutil.move(str(main_cut), str(out))
+
+    review = cut_review(out, total + cold, s, out_w, out_h)
     review.update(song=str(song) if song else None, shots=len(clips), intro_seconds=intro_dur,
-                  voices=voice_report, beat_sync=beat_report,
+                  cold_open=window, voices=voice_report, beat_sync=beat_report,
                   video=str(out), spans=[[round(a, 3), round(b, 3)] for a, b in spans],
                   scene_ids=[int(sc["id"]) for sc in script["scenes"]],
                   captions=str(work / "captions.srt") if (work / "captions.srt").exists() else None)
