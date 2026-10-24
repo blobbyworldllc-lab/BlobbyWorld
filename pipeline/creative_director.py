@@ -66,6 +66,7 @@ MASTER_SCRIPT_SCHEMA = {
             "required": ["title", "lyrics"],
             "additionalProperties": False,
         },
+        "cold_open_scene_id": {"type": "integer"},
         "scenes": {
             "type": "array",
             "items": {
@@ -108,7 +109,8 @@ MASTER_SCRIPT_SCHEMA = {
             },
         },
     },
-    "required": ["episode_id", "title", "logline", "story", "educational_hooks", "song", "scenes"],
+    "required": ["episode_id", "title", "logline", "story", "educational_hooks", "song", "scenes",
+                 "cold_open_scene_id"],
     "additionalProperties": False,
 }
 
@@ -142,6 +144,10 @@ HARD RULES:
    `lyrics: []`. A song scene's `action` acts out its lyrics: if the words
    sing a move (jump, clap, spin, pop), the characters do that move on the
    beat. Keep lyrics short, repetitive and singable (about 2 lines per scene).
+   COLD OPEN: `cold_open_scene_id` is the scene whose last seconds make the
+   best 3-second teaser before the intro jingle: the funniest or most
+   surprising moment (usually the setback gag). Never a solution or
+   celebration scene: the teaser must not give away the ending.
    Fill `story` first: one clear goal, one obstacle, the resolution, the lesson.
    Scene `purpose` must follow the arc: hook -> setup -> problem ->
    attempt/setback (at least one) -> solution -> celebration ("song" may sit
