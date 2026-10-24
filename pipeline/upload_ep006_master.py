@@ -123,6 +123,8 @@ def upload():
         )
         print("[+] Telegram alert sent to @blobby_world_bot!")
     except Exception as te:
+        print(f"[!] Telegram alert notice: {te}")
+
     # Automatic Shorts Promotional Triad Launch (1M+ Formula)
     try:
         print("\n[*] Automatically launching Episode 6 Shorts Promotional Triad...", flush=True)

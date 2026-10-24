@@ -2,9 +2,10 @@ import json
 import subprocess
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-out_dir = REPO_ROOT / "output" / "Episode 6"
-video_path = out_dir / "BlobbyWorld_Episode6_DisneyMaster_1080p.mp4"
+from paths import OUTPUT
+
+video_path = OUTPUT / "Episode 6" / "BlobbyWorld_Episode6_DisneyMaster_1080p.mp4"
+out_dir = OUTPUT / "Episode 6"
 
 # 1. Extract 3 high-impact thumbnail candidates
 timestamps = {
@@ -35,13 +36,13 @@ print("Set thumbnail_starting_grid.jpg as default thumbnail.jpg")
 pkg = {
     "title": "The Grand Speedway Race! 🏁 Roomba Race Car Song + Dragon Stunts | Blobby World Ep 6",
     "description": (
-        "Vroom vroom! Join Mom, Viv, Turbo 54, Bolt 45, and baby dragons Astrid & Flamewhelp "
+        "Vroom vroom! Join Mom, Viv, Turbo 54, Bolt 45, and baby dragons Astrid & Flamewelp "
         "as they enter the Grand Speedway Race! When mischievous Grumplesnort tries a tricky scheme, "
         "can teamwork, fair play, and a giant friendly bubble save the day? 🏎️💨🎈\n\n"
         "🎵 Sing along with Blobby World's all-new original musical episode!\n\n"
         "⏱️ CHAPTER TIMESTAMPS:\n"
         "0:00 - Blobby World Theme & Wake-Up Call\n"
-        "0:24 - Flamewhelp's Toasty Marshmallow Surprise (Bleh!)\n"
+        "0:24 - Flamewelp's Toasty Marshmallow Surprise (Bleh!)\n"
         "0:39 - Roombas Slalom & Convertible Practice\n"
         "0:53 - Mud Puddle Splash & Soapy Carwash Clean-Up\n"
         "1:11 - Grumplesnort's Secret Race Strategy\n"
@@ -71,7 +72,7 @@ pkg = {
         "super simple songs",
         "preschool music",
         "nursery rhymes 2026",
-        "flamewhelp",
+        "flamewelp",
         "astrid",
         "zoombot",
         "fair play song for kids"

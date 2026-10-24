@@ -14,8 +14,9 @@ load_dotenv("blobby_pipeline/.env")
 # Audio Config
 SAMPLE_RATE = 48000
 TOTAL_DURATION = 155.62
-OUT_DIR = Path(r"C:\Users\movov\Videos\BlobbyWorld\output\Episode 6")
-TEMP_DIR = Path(r"C:\Users\movov\Videos\BlobbyWorld\scratch\ep006_musical")
+ROOT = Path(os.environ.get("BLOBBY_ROOT") or Path(__file__).resolve().parent.parent)  # repo root
+OUT_DIR = ROOT / "output" / "Episode 6"
+TEMP_DIR = ROOT / "scratch" / "ep006_musical"
 TEMP_DIR.mkdir(parents=True, exist_ok=True)
 
 # Collect all 7 Gemini API keys for auto-rotation
@@ -29,7 +30,7 @@ MUSICAL_CUES = [
     (0.5, "Aoede", "Welcome to Blobby World! Get ready for the grand speedway race!"),
     (5.5, "Aoede", "The morning sun is shining bright! Old Grumplesnort stretches with all his might!"),
     (14.5, "Aoede", "Little baby dragons wake up with a cheer! A brand new sunny day is here!"),
-    (24.5, "Aoede", "Time for breakfast, yummy in the tummy! Toast the marshmallow sweet and gummy! But Flamewhelp sneezes fire with a whoosh! Oh no, it is burnt to a crispy mush!"),
+    (24.5, "Aoede", "Time for breakfast, yummy in the tummy! Toast the marshmallow sweet and gummy! But Flamewelp sneezes fire with a whoosh! Oh no, it is burnt to a crispy mush!"),
     (34.0, "Aoede", "Do not worry, friend Viv, here are fresh ones to share!"),
     
     # Act 2: Race Preparation, Escort & Carwash

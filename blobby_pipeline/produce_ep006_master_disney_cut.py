@@ -5,7 +5,7 @@ Produces the definitive Episode 6 Master Cut:
 1. 20 Curated Micro-Beats seamlessly bridged with 19 Motion-Aligned 2026 Transitions (xfade + acrossfade).
 2. Rich, High-Energy Disney Children's Orchestral Score (126 BPM) with Brass, Glockenspiel, Walking Bass, and Transition Sound Sweeteners.
 3. Intuitive Storyteller Musical Narrative (Gemini Studio Voices: Aoede & Puck) explicitly explaining each scene for kids 7 and below.
-4. Intelligent Multi-Track Mixing with Auto-Ducking (-10dB) preserving all native character dialogues (Viv "Bleh!", Flamewhelp giggles, Grumplesnort sneezes).
+4. Intelligent Multi-Track Mixing with Auto-Ducking (-10dB) preserving all native character dialogues (Viv "Bleh!", Flamewelp giggles, Grumplesnort sneezes).
 5. 1080p 24fps Full-Bleed Broadcast Master.
 """
 
@@ -20,7 +20,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # 1. Environment & Paths
-PROJECT_DIR = Path(r"c:\Users\movov\Videos\BlobbyWorld")
+PROJECT_DIR = Path(os.environ.get("BLOBBY_ROOT") or Path(__file__).resolve().parent.parent)  # repo root
 ENV_PATH = PROJECT_DIR / "blobby_pipeline" / ".env"
 load_dotenv(dotenv_path=ENV_PATH, override=True)
 
@@ -308,7 +308,7 @@ from google.genai import types
 vocal_cues = [
     # (cue_idx, offset_sec, speaker_voice, lyrical_line)
     (1,  timeline_offsets[1] + 0.3, "Aoede", "Big purple Grumplesnort wakes up with a yawn, greeting the sunshine on the morning lawn!"),
-    (2,  timeline_offsets[2] + 0.3, "Aoede", "Flamewhelp is giggling and Astrid gives a hug, smiling together on the picnic rug!"),
+    (2,  timeline_offsets[2] + 0.3, "Aoede", "Flamewelp is giggling and Astrid gives a hug, smiling together on the picnic rug!"),
     (3,  timeline_offsets[3] + 0.3, "Puck",  "Roasting a marshmallow, toasted sweet and hot, flying through the air and landing on the spot!"),
     (4,  timeline_offsets[4] + 0.3, "Aoede", "Time to practice racing! Vroom and away we go, roombas spinning fast, putting on a show!"),
     (5,  timeline_offsets[5] + 0.3, "Puck",  "Mom drives the white car, leading down the lane, splash through the mud puddle, wipers in the rain!"),
@@ -412,7 +412,7 @@ print(f"  Storyteller Vocals Master Ready: {master_vocals_wav}")
 print("\n[Step 5/5] Multi-Track Mixing (Auto-Ducked Backing + Native Dialogues + Vocals)...")
 
 # Multi-track mixing filter:
-# [0:a] = Native video audio (dialogues: Viv "Bleh!", Flamewhelp giggles, Grumplesnort sneezes)
+# [0:a] = Native video audio (dialogues: Viv "Bleh!", Flamewelp giggles, Grumplesnort sneezes)
 # [1:a] = Storyteller vocals (Aoede & Puck)
 # [2:a] = Disney Orchestral BGM
 # We duck BGM whenever vocals or dialogue are active!

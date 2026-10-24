@@ -22,7 +22,7 @@
   > *Old Grumplesnort opens his sleepy eyes,*  
   > *The morning sun sparkles in bright blue skies!*
 
-#### [0:14 - 0:24] Beat 02: Astrid & Flamewhelp Meadow Snuggles
+#### [0:14 - 0:24] Beat 02: Astrid & Flamewelp Meadow Snuggles
 - **Music**: Warm flute and playful marimba.
 - **Lead Singer**:
   > *The little baby dragons wake up with a cheer,*  
@@ -34,10 +34,10 @@
 - **Music** (Ducks down to $-14\text{ dB}$ for comedic action):
 - **Lead Singer**:
   > *Young Viv holds a marshmallow fluffy and white,*  
-  > *And Flamewhelp wants to help toast it just right!*
+  > *And Flamewelp wants to help toast it just right!*
 - **SFX / Comic Beat**:
-  > (*Flamewhelp puffs cheeks: WHOOSH! Marshmallow singes black!*)
-- **Flamewhelp** (Giggle):
+  > (*Flamewelp puffs cheeks: WHOOSH! Marshmallow singes black!*)
+- **Flamewelp** (Giggle):
   > *(Giggles bashfully behind his little paws: "Oops! Hehe!")*
 
 #### [0:29 - 0:38] Beat 04: The Burnt Marshmallow Gag ("Bleh!")
@@ -138,13 +138,13 @@
 #### [1:43 - 1:47] Beat 14: Bubble Trap Speedway Push
 - **Music**: Bouncy cartoon march, brass and glockenspiel.
 - **Lead Singer**:
-  > *Astrid and Flamewhelp push him with delight,*  
+  > *Astrid and Flamewelp push him with delight,*  
   > *Floating over speedway banners dazzling and bright!*
 
 #### [1:47 - 1:50] Beat 15: Bubble Pop Over Haystack
 - **Music**: Drum roll building up...
 - **Lead Singer**:
-  > *Right above the haystack, Flamewhelp takes aim...*
+  > *Right above the haystack, Flamewelp takes aim...*
 - **SFX / Beat**:
   > (*Tiny fiery flame tap: POP!*)
 
@@ -164,7 +164,7 @@
 - **Music** (Gentle, emotional Disney Broadway strings and warm acoustic guitar):
 - **Grumplesnort** (Spoken Dialogue):
   > *"Help me out, please! I'm stuck in the hay!"*
-- **Astrid & Flamewhelp** (Warm Harmony / Spoken):
+- **Astrid & Flamewelp** (Warm Harmony / Spoken):
   > *"We've got you, buddy! Racing isn't about cheating or being mean...*  
   > *Racing is about having fun and playing fair together!"*
 - **Lead Singer & Choir**:

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Stage 1 — The Creative Director (Fable 5 API)
 
 Generates the master episode script: plot, dialogue, original song lyrics,
@@ -7,9 +7,11 @@ and grade-2 educational hooks, grounded in the character bible.
 Usage:
   python pipeline/creative_director.py --episode ep001 --idea "Blobby and Wobble learn to count clouds"
 
-Backend:
-  - Claude Code (Default, Pro account): No API key needed, zero extra charge.
-  - Anthropic API: Opt-in via config.json ("llm": {"backend": "api"}).
+Requires ANTHROPIC_API_KEY in the environment.
+Notes:
+  - claude-fable-5: thinking is always on (no `thinking` param), and a
+    server-side fallback to claude-opus-4-8 is enabled so a rare safety-
+    classifier false positive doesn't kill an overnight run.
 """
 
 import argparse
@@ -21,6 +23,11 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = Path(__file__).parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
+
+import llm  # noqa: E402
+
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 BIBLE = json.loads((BASE / "character_bible.json").read_text(encoding="utf-8-sig"))
 
@@ -37,6 +44,17 @@ MASTER_SCRIPT_SCHEMA = {
                 "math_concept": {"type": "string"},
             },
             "required": ["spelling_words", "math_concept"],
+            "additionalProperties": False,
+        },
+        "story": {
+            "type": "object",
+            "properties": {
+                "goal": {"type": "string"},
+                "obstacle": {"type": "string"},
+                "resolution": {"type": "string"},
+                "lesson": {"type": "string"},
+            },
+            "required": ["goal", "obstacle", "resolution", "lesson"],
             "additionalProperties": False,
         },
         "song": {
@@ -56,9 +74,17 @@ MASTER_SCRIPT_SCHEMA = {
                     "id": {"type": "integer"},
                     "start": {"type": "string"},
                     "end": {"type": "string"},
-                    "setting": {"type": "string"},
+                    "location": {"type": "string"},
+                    "purpose": {"type": "string", "enum": [
+                        "hook", "setup", "problem", "attempt", "setback",
+                        "song", "solution", "celebration"]},
+                    "transition": {"type": "string"},
                     "characters": {"type": "array", "items": {"type": "string"}},
+                    "enters": {"type": "array", "items": {"type": "string"}},
+                    "exits": {"type": "array", "items": {"type": "string"}},
+                    "props": {"type": "array", "items": {"type": "string"}},
                     "action": {"type": "string"},
+                    "end_state": {"type": "string"},
                     "dialogue": {
                         "type": "array",
                         "items": {
@@ -74,13 +100,14 @@ MASTER_SCRIPT_SCHEMA = {
                     "camera": {"type": "string"},
                     "mood": {"type": "string"},
                 },
-                "required": ["id", "start", "end", "setting", "characters",
-                             "action", "dialogue", "camera", "mood"],
+                "required": ["id", "start", "end", "location", "purpose", "transition",
+                             "characters", "enters", "exits", "props", "action",
+                             "end_state", "dialogue", "camera", "mood"],
                 "additionalProperties": False,
             },
         },
     },
-    "required": ["episode_id", "title", "logline", "educational_hooks", "song", "scenes"],
+    "required": ["episode_id", "title", "logline", "story", "educational_hooks", "song", "scenes"],
     "additionalProperties": False,
 }
 
@@ -104,56 +131,106 @@ HARD RULES:
    {', '.join(CONFIG['education']['math_concepts'])}. Zoom-Bot delivers the
    learning moments; leave a 2-second pause beat after each question so
    children can answer aloud (drives retention).
-4. STRUCTURE. 8-12 scenes, each 8-12 seconds (Kling clips are ~10s), total
-   90-140 seconds. First scene must hook within 3 seconds (bright motion +
+4. STRUCTURE. 10-14 scenes, each 10 seconds (one Muse clip per scene; Muse
+   clip length is fixed at ~10 s, allowed 8-12), total 100-140 seconds, timeline continuous (each scene starts where the
+   previous one ends). First scene must hook within 3 seconds (bright motion +
    direct question to the viewer). Include exactly one song moment.
+   Fill `story` first: one clear goal, one obstacle, the resolution, the lesson.
+   Scene `purpose` must follow the arc: hook -> setup -> problem ->
+   attempt/setback (at least one) -> solution -> celebration ("song" may sit
+   anywhere). The story never goes backwards.
 5. SAFETY. No fear, no peril beyond mild suspense, no flashing imagery,
-   conflict always resolved with kindness."""
+   conflict always resolved with kindness.
+6. CLEAN FLOW (a 3-year-old must follow it with the sound off):
+   - ONE action per scene, in one or two short sentences. No "then ... then".
+   - `end_state` says exactly where everyone is, what they hold and what they
+     are doing in the last second. The next scene starts from that state.
+   - Same `location` as the previous scene unless `transition` explains the
+     move (e.g. "Viv and Mom run through the door into the garden").
+     `transition` is "" when there is no change of place.
+   - Nobody pops in or out: a character new to the scene is listed in
+     `enters` and shown arriving; one who leaves is listed in `exits`.
+   - A prop is shown arriving the first time it is used and listed in `props`.
+   - Max 3 characters on screen. Every shot is new: never reuse a shot.
+   - Character names exactly as in the bible (Mom, Viv, Zoom-Bot, Blobbies).
+     Never describe their looks in `action`; the bible locks are added
+     automatically to every prompt.""" + _learnings_block()
+
+
+def _learnings_block() -> str:
+    """What real viewers did on past videos (analytics.py), if known."""
+    from analytics import learnings_text
+    text = learnings_text()
+    return ("\n\n" + text + "\nUse these: do more of what holds viewers, avoid what loses "
+            "them.") if text else ""
+
+
+def _user_prompt(episode_id: str, idea: str) -> str:
+    return (f"Write the master script for episode '{episode_id}'.\n"
+            f"Episode idea: {idea}\n"
+            f"Set episode_id to '{episode_id}'.")
 
 
 def generate_master_script(episode_id: str, idea: str) -> dict:
-    import llm
+    if llm.backend(CONFIG) == "claude_code":
+        # Runs on your Claude subscription via the Claude Code CLI (no API bill).
+        settings = CONFIG.get("llm") or {}
+        try:
+            return llm.claude_code_json(_user_prompt(episode_id, idea), MASTER_SCRIPT_SCHEMA,
+                                        system=build_system_prompt(),
+                                        model=settings.get("model"),
+                                        timeout=int(settings.get("script_timeout_seconds", 1800)))
+        except llm.LLMUnavailable as e:
+            raise RuntimeError(f"Script generation could not run: {e}")
 
-    prompt = (
-        f"Write the master script for episode '{episode_id}'.\n"
-        f"Episode idea: {idea}\n"
-        f"Set episode_id to '{episode_id}'."
-    )
+    import anthropic
 
-    backend = CONFIG.get("llm", {}).get("backend", "claude_code")
-    if backend == "api":
-        import anthropic
-        client = anthropic.Anthropic()
-        models = CONFIG["models"]
-        with client.beta.messages.stream(
-            model=models["creative_director"],
-            max_tokens=models["max_tokens_script"],
-            betas=[models["fallback_beta"]],
-            fallbacks=[{"model": models["fallback"]}],
-            system=build_system_prompt(),
-            output_config={
-                "effort": "high",
-                "format": {"type": "json_schema", "schema": MASTER_SCRIPT_SCHEMA},
-            },
-            messages=[{"role": "user", "content": prompt}],
-        ) as stream:
-            response = stream.get_final_message()
-        if response.stop_reason == "refusal":
-            detail = response.stop_details.explanation if response.stop_details else "no detail"
-            raise RuntimeError(f"Model declined the request (refusal): {detail}")
-        text = next(b.text for b in response.content if b.type == "text")
-        return json.loads(text)
+    client = anthropic.Anthropic()
+    models = CONFIG["models"]
 
-    # Claude Code runner (default, Pro plan)
-    result = llm.call_llm(
-        prompt=prompt,
-        schema=MASTER_SCRIPT_SCHEMA,
-        system_prompt=build_system_prompt(),
-        backend="claude_code",
-    )
-    if isinstance(result, str):
-        return json.loads(result)
-    return result
+    with client.beta.messages.stream(
+        model=models["creative_director"],
+        max_tokens=models["max_tokens_script"],
+        betas=[models["fallback_beta"]],
+        fallbacks=[{"model": models["fallback"]}],
+        system=build_system_prompt(),
+        output_config={
+            "effort": "high",
+            "format": {"type": "json_schema", "schema": MASTER_SCRIPT_SCHEMA},
+        },
+        messages=[{
+            "role": "user",
+            "content": _user_prompt(episode_id, idea),
+        }],
+    ) as stream:
+        response = stream.get_final_message()
+
+    if response.stop_reason == "refusal":
+        detail = response.stop_details.explanation if response.stop_details else "no detail"
+        raise RuntimeError(f"Model declined the request (refusal): {detail}")
+
+    text = next(b.text for b in response.content if b.type == "text")
+    return json.loads(text)
+
+
+def revise_master_script(episode_id: str, script: dict, notes: str) -> dict:
+    """Rewrite a script from the story editor's notes (same schema and rules)."""
+    prompt = (f"Revise the master script for episode '{episode_id}' using the story "
+              f"editor's notes. Keep what works (especially the strongest moment), fix "
+              f"every note, and keep all CLEAN FLOW rules. Return the full revised "
+              f"script; keep episode_id '{episode_id}'.\n\n"
+              f"EDITOR NOTES:\n{notes}\n\n"
+              f"CURRENT SCRIPT:\n{json.dumps(script, indent=2, ensure_ascii=False)}")
+    if llm.backend(CONFIG) == "claude_code":
+        settings = CONFIG.get("llm") or {}
+        try:
+            return llm.claude_code_json(prompt, MASTER_SCRIPT_SCHEMA,
+                                        system=build_system_prompt(),
+                                        model=settings.get("model"),
+                                        timeout=int(settings.get("script_timeout_seconds", 1800)))
+        except llm.LLMUnavailable as e:
+            raise RuntimeError(f"Script revision could not run: {e}")
+    raise RuntimeError("Script revision is only wired for llm.backend=claude_code")
 
 
 def save_master_script(script: dict) -> Path:
@@ -170,9 +247,7 @@ def main():
     ap.add_argument("--idea", required=True, help="one-line episode idea")
     args = ap.parse_args()
 
-    backend = CONFIG.get("llm", {}).get("backend", "claude_code")
-    model_label = "claude_code" if backend == "claude_code" else CONFIG["models"]["creative_director"]
-    print(f"Creative Director ({model_label}) writing {args.episode}...")
+    print(f"Creative Director ({CONFIG['models']['creative_director']}) writing {args.episode}...")
     script = generate_master_script(args.episode, args.idea)
     out = save_master_script(script)
     print(f"Master script saved: {out}")

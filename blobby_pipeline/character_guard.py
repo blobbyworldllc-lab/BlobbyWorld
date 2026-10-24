@@ -4,6 +4,7 @@ Enforces strict 1:1 continuity for Mom, Viv, and the Blob creatures before every
 """
 
 import os
+import sys
 from pathlib import Path
 from PIL import Image
 
@@ -11,24 +12,26 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_DIR = SCRIPT_DIR.parent
 
 # Master canonical reference images
+# Character looks come from ONE place: pipeline/character_bible.json, via
+# pipeline/canon.py. Never write character descriptions here; separate copies
+# drifted apart (Viv was age four in shorts here, age six in long pants
+# in the bible), which is itself a cause of on-screen drift.
+sys.path.append(str(REPO_DIR / "pipeline"))
+import canon  # noqa: E402
+
+# Master canonical reference images: the full-body character sheet first
+# (outfit, shoes, relative heights), then the title portrait (faces).
 CANONICAL_ANCHORS = [
+    REPO_DIR / "branding" / "character_sheet.png",
     REPO_DIR / "Blobby World.png",
     SCRIPT_DIR / "assets" / "char_mom.png"
 ]
 
-CANONICAL_MOM_SPEC = (
-    "identical South Asian mother with warm golden-tan skin tone, sleek dark brown/black hair tied in a neat low ponytail, "
-    "large expressive warm brown eyes, radiant smile, wearing signature emerald green t-shirt with circular emblem"
-)
-
-CANONICAL_BOY_SPEC = (
-    "identical 4-year-old South Asian boy (Viv) with matching warm golden-tan skin tone, messy textured dark hair, "
-    "bright dark brown animated eyes, joyful toddler smile, wearing matching emerald green t-shirt and khaki shorts"
-)
-
-CANONICAL_BLOBS_SPEC = (
-    "kawaii soft pastel blob creatures (baby blue, sunny yellow, candy pink, peach, mint) with simple cute two-dot eyes and smiling mouths"
-)
+CANONICAL_MOM_SPEC = canon.lock_text("Mom")
+CANONICAL_BOY_SPEC = canon.lock_text("Viv")
+CANONICAL_BLOBS_SPEC = canon.lock_text("Blobbies")
+CANONICAL_ZOOMBOT_SPEC = canon.lock_text("Zoom-Bot")
+CANONICAL_SIZE_SPEC = canon.height_line(["Mom", "Viv", "Zoom-Bot"])
 
 CANONICAL_STYLE_SPEC = (
     "3D Pixar stylized animation, vibrant cinematic lighting, soft whimsical pastel cloudscape, 8k render, masterpiece"
@@ -73,7 +76,8 @@ def enforce_prompt_continuity(prompt: str) -> str:
     # Check if prompt already contains all strict anchors
     continuity_prefix = (
         f"Maintain EXACT 1:1 character continuity from master reference. "
-        f"Characters: {CANONICAL_MOM_SPEC}; {CANONICAL_BOY_SPEC}. "
+        f"Characters: {CANONICAL_MOM_SPEC}; {CANONICAL_BOY_SPEC}; {CANONICAL_ZOOMBOT_SPEC}. "
+        f"{CANONICAL_SIZE_SPEC}. "
         f"Creatures: {CANONICAL_BLOBS_SPEC}. "
         f"Style: {CANONICAL_STYLE_SPEC}. "
     )

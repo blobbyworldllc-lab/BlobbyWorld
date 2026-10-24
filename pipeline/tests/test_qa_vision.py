@@ -56,18 +56,26 @@ def _install_fake_anthropic(create_fn):
     return fake_module
 
 
-def _frame_verdict(index, present=True, identity=True, confidence="high",
-                    traits=None, issues=None):
-    default_traits = {t: "match" for t in
-                       ["hair", "clothing", "clothing_colors", "body_proportions",
-                        "facial_characteristics", "distinctive_features"]}
+TRAITS = ["face", "skin_tone", "eyes", "hair", "top", "bottom", "shoes",
+          "relative_height", "body_proportions", "accessories"]
+
+
+def _char_verdict(name, present=True, identity=True, traits=None, issues=None):
+    t = {k: "match" for k in TRAITS}
     if traits:
-        default_traits.update(traits)
+        t.update(traits)
+    return {"name": name, "present": present,
+            "identity_correct": (identity if present else None),
+            "traits": t, "issues": issues or []}
+
+
+def _frame_verdict(index, present=True, identity=True, confidence="high",
+                    traits=None, issues=None, names=("Vroom",), duplicate=False):
     return {
-        "frame_index": index, "character_present": present,
-        "identity_correct": (identity if present else None),
-        "confidence": confidence, "traits": default_traits,
-        "issues": issues or [],
+        "frame_index": index, "confidence": confidence,
+        "duplicate_characters": duplicate,
+        "characters": [_char_verdict(n, present, identity, traits, issues) for n in names],
+        "issues": [],
     }
 
 
@@ -124,6 +132,12 @@ class QAVisionTestBase(unittest.TestCase):
 
         self.video = self.tmp / "pipeline" / "downloads" / f"{self.beat_id}.mp4"
         self.video.write_bytes(b"fake mp4 bytes")
+
+        # These tests exercise the vision logic on fake bytes; Level 1
+        # technical QA is covered with real clips in test_clip_gate.py.
+        tech = mock.patch.object(qa_vision, "technical_qa", return_value=("pass", []))
+        tech.start()
+        self.addCleanup(tech.stop)
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -196,7 +210,7 @@ class TestCase4SubtleDrift(QAVisionTestBase):
     def test_subtle_drift_needs_review(self):
         payload = _payload([
             _frame_verdict(0),
-            _frame_verdict(1, traits={"facial_characteristics": "insufficient_evidence"},
+            _frame_verdict(1, traits={"face": "insufficient_evidence"},
                            confidence="low"),
             _frame_verdict(2), _frame_verdict(3),
         ])
@@ -210,7 +224,7 @@ class TestCase5WrongClothing(QAVisionTestBase):
     """5. Wrong clothing -> FAIL/NEEDS_REVIEW."""
 
     def test_wrong_clothing_fails(self):
-        payload = _payload([_frame_verdict(i, traits={"clothing": "mismatch"},
+        payload = _payload([_frame_verdict(i, traits={"top": "mismatch"},
                                             issues=["clothing differs from reference"])
                              for i in range(4)])
         _install_fake_anthropic(lambda **kw: _fake_response(payload))
@@ -223,7 +237,7 @@ class TestCase6WrongColors(QAVisionTestBase):
     """6. Wrong colors -> FAIL/NEEDS_REVIEW."""
 
     def test_wrong_colors_fails(self):
-        payload = _payload([_frame_verdict(i, traits={"clothing_colors": "mismatch"},
+        payload = _payload([_frame_verdict(i, traits={"top": "mismatch"},
                                             issues=["clothing color differs from reference"])
                              for i in range(4)])
         _install_fake_anthropic(lambda **kw: _fake_response(payload))
@@ -395,10 +409,10 @@ class TestVroomCanonMigrationAliasMatching(QAVisionTestBase):
         # Kling in 2026-07), not a canon assertion. What must never say
         # "Herpet" is the EXPECTED CHARACTERS block itself - the model's own
         # canonical-identity reference.
-        expected_block = prompt_text.split("EXPECTED CHARACTERS")[1].split("GENERATION PROMPT USED")[0]
+        expected_block = prompt_text.split("CHARACTER LOCKS")[1].split("GENERATION PROMPT USED")[0]
         self.assertNotIn("Herpet", expected_block,
                           "legacy alias must never appear in the canonical-identity block sent to the model")
-        self.assertIn('"name": "Vroom"', expected_block)
+        self.assertIn("Vroom:", expected_block)
 
     def test_new_vroom_beat_matches_directly(self):
         new_beat = {"beat_id": "new_beat_01", "characters": ["Vroom", "Mom"],
@@ -425,7 +439,7 @@ class TestPresenceVsIdentityVsAppearance(QAVisionTestBase):
         self.assertTrue(any("not present" in i for i in issues))
 
     def test_present_and_identity_correct_but_one_trait_mismatch_fails(self):
-        payload = _payload([_frame_verdict(0, traits={"clothing": "mismatch"})] +
+        payload = _payload([_frame_verdict(0, traits={"top": "mismatch"})] +
                             [_frame_verdict(i) for i in range(1, 4)])
         _install_fake_anthropic(lambda **kw: _fake_response(payload))
         verdict = self.qa_vision.vision_qa(self.beat, self._fake_frames())
@@ -453,6 +467,197 @@ class TestStoryPacingCapabilityCheck(unittest.TestCase):
     def test_low_reuse_ratio_passes(self):
         beats = [{"status": "reuse"}] * 1 + [{"status": "approved"}] * 9
         self.assertEqual(self.chorus_ratio_warning(beats), "PASS")
+
+
+class TestTechnicalGateRunsFirst(QAVisionTestBase):
+    """A broken clip (black/frozen/corrupt) is sent back for regeneration with
+    the SAME prompt and never reaches the vision model."""
+
+    def _no_api(self, **kw):
+        raise AssertionError("vision model must not be called for a broken clip")
+
+    def test_technical_fail_retries_without_api_call(self):
+        _install_fake_anthropic(self._no_api)
+        with mock.patch.object(self.qa_vision, "technical_qa",
+                               return_value=("fail", ["100% of sampled frames are black"])):
+            result = self.qa_vision.process(self.beat_id, self.video)
+        self.assertEqual(result, "retry")
+        beat = self._read_beat()
+        self.assertEqual(beat["status"], "retry")
+        self.assertEqual(beat["attempts"], 1)
+        self.assertEqual(beat["kling_prompt"], self.beat["kling_prompt"])
+        self.assertTrue((self.qa_vision.RETRY / f"{self.beat_id}.json").exists())
+
+    def test_technical_fail_after_max_attempts_is_final(self):
+        _install_fake_anthropic(self._no_api)
+        beat = dict(self.beat, attempts=self.qa_vision.CONFIG["qa"]["max_regeneration_attempts"])
+        self._beat_file().write_text(json.dumps(beat))
+        with mock.patch.object(self.qa_vision, "technical_qa",
+                               return_value=("fail", ["clip looks frozen"])):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video), "qa_failed_final")
+        self.assertEqual(self._read_beat()["status"], "qa_failed_final")
+
+    def test_technical_check_crash_needs_review(self):
+        _install_fake_anthropic(self._no_api)
+        with mock.patch.object(self.qa_vision, "technical_qa", side_effect=MemoryError("x")):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video),
+                             "needs_manual_review")
+        self.assertEqual(self._read_beat()["status"], "needs_manual_review")
+
+    def test_technical_check_unavailable_needs_review(self):
+        _install_fake_anthropic(self._no_api)
+        with mock.patch.object(self.qa_vision, "technical_qa",
+                               return_value=("needs_manual_review", ["ffprobe not installed"])):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video),
+                             "needs_manual_review")
+        self.assertNotEqual(self._read_beat()["status"], "qa_passed")
+
+
+class TestPerCharacterRollup(unittest.TestCase):
+    """Each character in each frame is judged on its own locked traits."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.modules.pop("qa_vision", None)
+        import qa_vision
+        cls.qa = qa_vision
+
+    def _v(self, frames):
+        return {"frame_verdicts": frames, "dream_world_ok": True, "prompt_rewrite": None}
+
+    def test_two_characters_clean_passes(self):
+        v = self._v([_frame_verdict(i, names=("Mom", "Viv")) for i in range(4)])
+        self.assertEqual(self.qa._rollup(v, ["Mom", "Viv"])[0], "pass")
+
+    def test_one_characters_drift_is_not_hidden_by_the_other(self):
+        frames = [_frame_verdict(i, names=("Mom", "Viv")) for i in range(4)]
+        frames[2]["characters"][1]["traits"]["hair"] = "mismatch"  # Viv only, one frame
+        outcome, issues = self.qa._rollup(self._v(frames), ["Mom", "Viv"])
+        self.assertEqual(outcome, "fail")
+        self.assertTrue(any("Viv: hair mismatch" in i for i in issues))
+
+    def test_each_locked_trait_can_fail(self):
+        for trait in ("skin_tone", "relative_height", "bottom", "shoes", "eyes", "face"):
+            frames = [_frame_verdict(i, names=("Viv",)) for i in range(4)]
+            frames[0]["characters"][0]["traits"][trait] = "mismatch"
+            self.assertEqual(self.qa._rollup(self._v(frames), ["Viv"])[0], "fail", trait)
+
+    def test_clone_fails(self):
+        frames = [_frame_verdict(i, names=("Mom", "Viv")) for i in range(4)]
+        frames[3]["duplicate_characters"] = True
+        outcome, issues = self.qa._rollup(self._v(frames), ["Mom", "Viv"])
+        self.assertEqual(outcome, "fail")
+        self.assertTrue(any("duplicate" in i for i in issues))
+
+    def test_character_missing_from_response_needs_review(self):
+        v = self._v([_frame_verdict(i, names=("Mom",)) for i in range(4)])
+        self.assertEqual(self.qa._rollup(v, ["Mom", "Viv"])[0], "needs_manual_review")
+
+    def test_entering_character_may_be_absent_early(self):
+        frames = [_frame_verdict(i, names=("Viv", "Mom")) for i in range(4)]
+        for f in frames[:2]:
+            f["characters"][1] = _char_verdict("Mom", present=False)
+        self.assertEqual(self.qa._rollup(self._v(frames), ["Viv", "Mom"], {"Mom"})[0], "pass")
+        self.assertEqual(self.qa._rollup(self._v(frames), ["Viv", "Mom"])[0], "fail")
+
+    def test_entering_character_that_never_arrives_fails(self):
+        frames = [_frame_verdict(i, names=("Viv",)) for i in range(4)]
+        for f in frames:
+            f["characters"].append(_char_verdict("Mom", present=False))
+        outcome, issues = self.qa._rollup(self._v(frames), ["Viv", "Mom"], {"Mom"})
+        self.assertEqual(outcome, "fail")
+        self.assertTrue(any("never appears" in i for i in issues))
+
+    def test_legs_out_of_frame_is_not_a_blocker(self):
+        frames = [_frame_verdict(i, names=("Viv",),
+                                 traits={"bottom": "insufficient_evidence",
+                                         "shoes": "insufficient_evidence"}) for i in range(4)]
+        self.assertEqual(self.qa._rollup(self._v(frames), ["Viv"])[0], "pass")
+
+    def test_face_hidden_in_one_frame_still_passes(self):
+        frames = [_frame_verdict(i, names=("Viv",)) for i in range(4)]
+        frames[1]["characters"][0]["traits"]["face"] = "insufficient_evidence"  # turned away
+        self.assertEqual(self.qa._rollup(self._v(frames), ["Viv"])[0], "pass")
+
+    def test_face_never_visible_needs_review(self):
+        frames = [_frame_verdict(i, names=("Viv",), traits={"face": "insufficient_evidence"})
+                  for i in range(4)]
+        self.assertEqual(self.qa._rollup(self._v(frames), ["Viv"])[0], "needs_manual_review")
+
+
+class TestClaudeCodeBackendPath(QAVisionTestBase):
+    """QA through the Claude subscription (Claude Code CLI) instead of the API."""
+
+    def setUp(self):
+        super().setUp()
+        self.qa_vision.CONFIG["llm"] = {"backend": "claude_code"}
+        self.addCleanup(self.qa_vision.CONFIG.pop, "llm", None)
+
+    def test_sends_reference_then_frames_as_files(self):
+        captured = {}
+
+        def fake(prompt, schema, images, **kw):
+            captured.update(prompt=prompt, schema=schema, images=images)
+            return _payload([_frame_verdict(i) for i in range(4)])
+
+        frames = self._fake_frames()
+        with mock.patch.object(self.qa_vision.llm, "claude_code_json", side_effect=fake):
+            verdict = self.qa_vision.vision_qa(self.beat, frames)
+        self.assertEqual(len(verdict["frame_verdicts"]), 4)
+        self.assertEqual(captured["images"][0].name, "title_characters.png")
+        self.assertEqual(captured["images"][1:], frames)
+        self.assertIs(captured["schema"], self.qa_vision.VERDICT_SCHEMA)
+        self.assertIn("CHARACTER LOCKS", captured["prompt"])
+        self.assertIn("CLIP FRAME 3", captured["prompt"])
+
+    def test_per_character_screenshots_are_used_when_present(self):
+        folder = self.tmp / "branding" / "characters" / "vroom"
+        folder.mkdir(parents=True)
+        (folder / "front.png").write_bytes(b"png")
+        (folder / "side.jpg").write_bytes(b"jpg")
+        captured = {}
+
+        def fake(prompt, schema, images, **kw):
+            captured.update(prompt=prompt, images=images)
+            return _payload([_frame_verdict(i) for i in range(4)])
+
+        with mock.patch.object(self.qa_vision.llm, "claude_code_json", side_effect=fake):
+            self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        names = [p.name for p in captured["images"]]
+        self.assertEqual(names[:3], ["title_characters.png", "front.png", "side.jpg"])
+        self.assertIn("REFERENCE — Vroom (front)", captured["prompt"])
+
+    def test_screenshot_folder_found_under_alias_spelling(self):
+        folder = self.tmp / "branding" / "characters" / "herpet"  # alias of Vroom in test bible
+        folder.mkdir(parents=True)
+        (folder / "front.png").write_bytes(b"png")
+        captured = {}
+
+        def fake(prompt, schema, images, **kw):
+            captured["images"] = images
+            return _payload([_frame_verdict(i) for i in range(4)])
+
+        with mock.patch.object(self.qa_vision.llm, "claude_code_json", side_effect=fake):
+            self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        self.assertIn("front.png", [p.name for p in captured["images"]])
+
+    def test_checker_down_is_recorded_as_unchecked_not_passed(self):
+        err = self.qa_vision.llm.LLMUnavailable("Claude usage limit reached")
+        with mock.patch.object(self.qa_vision.llm, "claude_code_json", side_effect=err), \
+             mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video), "needs_manual_review")
+        beat = self._read_beat()
+        self.assertTrue(beat["qa_unavailable"])
+        self.assertIn("usage limit", beat["qa_error"])
+
+    def test_real_judgement_clears_unavailable_flag(self):
+        b = self._read_beat(); b["qa_unavailable"] = True
+        self._beat_file().write_text(json.dumps(b))
+        payload = _payload([_frame_verdict(i) for i in range(4)])
+        with mock.patch.object(self.qa_vision.llm, "claude_code_json", return_value=payload), \
+             mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video), "qa_passed")
+        self.assertNotIn("qa_unavailable", self._read_beat())
 
 
 if __name__ == "__main__":

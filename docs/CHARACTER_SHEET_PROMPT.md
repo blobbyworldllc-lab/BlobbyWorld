@@ -1,42 +1,68 @@
-# Blobby World — Official Canonical Character Sheet Prompt
+> **Optional now.** Muse already keeps every character's screenshots from every
+> angle, so the pipeline no longer requires this sheet. Use it only if Muse's
+> saved references for Mom and Viv ever need replacing.
 
-Use this prompt to generate the authoritative `branding/character_sheet.png` asset.
-The bridge requires this file to exist before submitting jobs to Muse AI.
+# Character Sheet — one-time Muse generation
 
----
+**Why:** `Blobby World.png` is a waist-up portrait. Muse has nothing to copy
+for legs, shoes or how tall Viv is next to Mom, so it invents them in every
+shot, and they drift. A full-body sheet fixes that: every shot is conditioned
+on it (`character_bible.json` → `identity_anchor.required`). The pipeline
+refuses to queue shots until it exists.
 
-## 🎨 Master Generation Prompt for Image Models (Midjourney v6 / Gemini Imagen 3)
+## Steps
 
-```text
-Character model sheet, turnaround reference grid, high-end 3D CGI animation style (Pixar and Illumination aesthetic), crisp neutral light gray background.
+1. In Muse, attach **`Blobby World.png`** as the reference image.
+2. Paste the prompt below (16:9, highest quality). Generate 3–4 takes.
+3. Pick the take that passes **every** check in the checklist. Regenerate if
+   none does; do not accept "close enough", every episode inherits it.
+4. Save a still frame (or the image) as **`branding/character_sheet.png`**
+   (PNG, at least 1920×1080) and commit it.
 
-Multiple character turnaround views (front, three-quarter, side profile, laughing expressions) of the canonical Blobby World family:
+## Prompt
 
-1. MOM: Loving South Asian Indian mother in her early 30s with radiant warm golden-tan skin tone, sleek dark brown/black hair parted cleanly and tied back into a neat low side ponytail resting over her shoulder. Expressive large warm brown almond-shaped eyes, elegant arched eyebrows, warm motherly smile. Wearing a signature emerald forest-green short-sleeve t-shirt with a light-green circular smiley face line emblem on the chest, paired with classic blue denim jeans.
+```
+Keep Mom and the boy exactly the same as in the attached picture: same faces,
+same skin, same hair, same green t-shirts, 100% unchanged. Then generate this:
 
-2. VIV (VROOM): Adorable 4-to-5-year-old South Asian Indian boy with matching warm golden-tan skin tone and rosy glowing cheeks. Playful textured dark brown hair with short swoopy fringe. Enormous animated dark brown eyes, wide-open joyful toddler grin showing teeth. Wearing a matching emerald forest-green graphic t-shirt with a small smiley emblem and clean khaki tan shorts.
+A clean character reference sheet on a plain soft cream background, even
+studio lighting, no props, no text, no logo. Original 3D cartoon animation
+style, soft rounded shapes, exactly as in the attached picture.
 
-3. ZOOMBOT: Charming Pixar-style friendly robot vacuum companion. Smooth rounded pearlescent white and soft mint-green body, spinning emerald wheel accents, glowing cyan-blue LED laser scanning visor eye strip with happy expression, and a soft glowing circular power button on top.
+Two rows.
+TOP ROW, Mom and Viv standing side by side, full body head to toe, feet on
+the same floor line, facing the camera, relaxed smiles: Viv's head reaches
+Mom's chest (he is about two-thirds of her height).
+BOTTOM ROW, the same two characters again, full body: left side view, back
+view, three-quarter view.
 
-4. THE PASTEL BLOBS: Group of cute kawaii gelatinous blob friends:
-- Pink Blob (soft strawberry pastel jelly with rosy cheeks)
-- Mint Green Blob (bouncy round jelly with tiny antenna nub)
-- Sunny Yellow Blob (cheerful droplet shape)
-- Sky Blue Blob (gentle translucent jelly)
-All blobs have minimalist shiny black dot eyes and cute curved smiles.
+Mom: early 30s adult woman; warm tan-brown South Asian skin; large warm brown
+eyes; thick dark eyebrows; near-black dark brown hair swept back into a low
+ponytail at the nape, hanging over her right shoulder; medium green crew-neck
+t-shirt (#4D875F) with a light-green outlined smiley face on the chest; blue
+denim jeans; white sneakers; no glasses, no hat, no jewellery.
 
-Cinematic studio lighting, crisp 4K render, turntable reference sheet format, consistent proportions, perfectly uniform colors, kid-friendly wholesome preschool aesthetic, zero harsh shadows.
+Viv: 6-year-old boy; warm tan South Asian skin with rosy cheeks; enormous
+sparkling brown eyes; short dark brown hair, tousled, side-swept fringe and a
+small cowlick tuft at the crown; medium green crew-neck t-shirt (#3E7A51),
+same green as Mom's, small light-green print on the chest; khaki-tan long
+pants; white sneakers; no glasses, no hat.
+
+Exactly one Mom and one Viv in each pose. No other people. Same colours in
+every view.
 ```
 
----
+## Acceptance checklist (all must be true)
 
-## 📁 Placement & Verification
-Save the resulting master image as:
-```
-branding/character_sheet.png
-```
+- [ ] Faces are recognisably the same Mom and boy as `Blobby World.png`
+- [ ] Viv looks 6, not a toddler and not a pre-teen
+- [ ] Viv's head reaches Mom's chest in the side-by-side pose
+- [ ] Mom: low ponytail over her right shoulder, green smiley tee, blue jeans, white sneakers
+- [ ] Viv: tousled dark brown hair with side fringe, green tee, khaki long pants, white sneakers
+- [ ] Both shirts the same medium green; no other colours on the clothes
+- [ ] Full body visible, feet included, in every pose
+- [ ] No extra characters, no text, no logo
 
-Verify with:
-```powershell
-python -c "from pathlib import Path; assert Path('branding/character_sheet.png').exists(), 'Missing character sheet!'"
-```
+The character text above is generated from `pipeline/character_bible.json`;
+if the bible changes, regenerate this prompt with
+`python -c "import sys; sys.path.insert(0,'pipeline'); import canon; print(canon.all_locks_text())"`.

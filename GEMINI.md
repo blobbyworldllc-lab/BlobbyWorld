@@ -57,12 +57,12 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 - **MANDATORY REFERENCE ANCHOR IN GENERATION (ZERO EXCEPTIONS)**:
   - Whenever calling `generate_image`, the agent **MUST ALWAYS** pass `ImagePaths: ["c:\\Users\\movov\\Videos\\BlobbyWorld\\Blobby World.png"]` as the direct visual reference.
   - Generating characters purely from text descriptions without passing the anchor image is strictly prohibited.
-- **Mom**: Loving South Asian mother, dark sleek ponytail, signature emerald-green shirt (`#0D7B5F`), blue jeans, warm tan skin, large warm brown eyes, identical face to `Blobby World.png`.
-- **Viv**: 4-year-old South Asian boy, matching emerald-green t-shirt with smiley emblem, neat parted dark hair, warm tan skin, large dark brown animated eyes, identical face to `Blobby World.png`.
+- **Mom**: early 30s South Asian mother, near-black low ponytail over her right shoulder, medium green smiley tee (`#4D875F`), blue jeans, white sneakers, warm tan-brown skin, large warm brown eyes, identical face to `Blobby World.png`. Full locks: `pipeline/character_bible.json`.
+- **Viv**: 6-year-old South Asian boy (head reaches Mom's chest), matching medium green tee (`#3E7A51`), khaki-tan long pants, white sneakers, short tousled dark brown hair with side-swept fringe, warm tan skin, rosy cheeks, enormous brown eyes, identical face to `Blobby World.png`. Full locks: `pipeline/character_bible.json`.
 - **Zoombot**: Cute Pixar-style rounded white/silver companion robot with friendly neon cyan/blue laser scanning sensor eyes.
 - **Pastel Blobs**: Exact kawaii pastel jelly creatures from `Blobby World.png` (Pink `#FFB7B2`, Mint `#B5EAD7`, Yellow `#FFF1B5`, Blue `#C7CEEA`) with dot eyes and smiles.
 - **Astrid**: Cute, friendly, winged baby blue dragon with light belly, horns, and big expressive dark eyes.
-- **Flamewelp**: Spunky, cute, winged baby red dragon with cream belly, golden horns, and friendly playful personality (NEVER call Turbo; official canonical name is strictly Flamewelp, with 'Flamewhelp' as legacy alias).
+- **Flamewelp**: Spunky, cute, winged baby red dragon with cream belly, golden horns, and friendly playful personality (NEVER call Turbo; official canonical name is strictly Flamewelp).
 - **Grumplesnort**: Chubby, lovable purple villain dragon with small wings, orange horns, big belly, who learns good sportsmanship.
 - **ZERO CHARACTER DUPLICATION POLICY (HARD RULE)**:
   - There is strictly **ONE Mom** and **ONE Viv** in the scene.
@@ -100,7 +100,10 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 ---
 
 ## 5. Ephemeral Cloud Execution: GitHub Actions (Zero Local Disk/RAM Load)
-- **Primary Account**: `05vijayjio-stack/BlobbyWorld` (`05vijayjio@gmail.com`).
+- **Account split (HARD RULE)**:
+  - **Blobby World** (this repo, its GitHub Actions, YouTube): `blobbyworldllc@gmail.com`. Workflows run in the repo that owns them and use that repo's secrets, so this repo belongs under the `blobbyworldllc` GitHub account with `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` set there.
+  - **All other projects**: `05vijayjio@gmail.com` (`05vijayjio-stack`). Never put Blobby World work there, and never put other projects under `blobbyworldllc`.
+  - Current state: this repo still lives at `05vijayjio-stack/BlobbyWorld` until it is transferred to `blobbyworldllc`.
 - **Workflow**: [`.github/workflows/render_video.yml`](.github/workflows/render_video.yml).
 - **Architecture**:
   - Headless cloud Ubuntu runners execute FFmpeg compositing, audio synchronization, and subtitle burn-in.
@@ -118,7 +121,7 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 
 | Stage | Process & Command | Pre-Condition Checks | Post-Execution Checks & Verification | Automation & Recovery Actions |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Identity & Isolation** | Environment config (`.env`) | Git remote is `05vijayjio-stack/BlobbyWorld` (`05vijayjio@gmail.com`). YouTube target is `blobbyworldllc@gmail.com`. | Verified no overlap with trading/personal VM resources. | Strict blast-shield directory and profile isolation. |
+| **1. Identity & Isolation** | Environment config (`.env`) | Git remote and GitHub Actions under `blobbyworldllc@gmail.com` (repo currently at `05vijayjio-stack/BlobbyWorld` pending transfer). YouTube target is `blobbyworldllc@gmail.com`. `05vijayjio@gmail.com` is for other projects only. | Verified no overlap with trading/personal VM resources. | Strict blast-shield directory and profile isolation. |
 | **2. Music & Audio Synthesis** | Master Audio Sync (`assemble_ep003.py`) | Trademark intro asset exists (`blobby_pipeline/assets/intro_master.mp4`). Song audio exists (`zoom_around_the_room.mp3`). | Probe `full_soundtrack.wav` with `ffprobe` to ensure audio stream length matches total video frames (154.6s). Intro theme must NOT be muted. | Automatic WAV decoding and clean filter-complex concat. Falls back to graceful offset if master theme missing. |
 | **3. Video Assembly & Stitching** | Headless FFmpeg render (`assemble_ep003.py --render`) | 11 approved beat clips present in `pipeline/downloads/`. Intro video present (`branding/channel_intro.mp4`). | Video duration matches audio within ±0.05s. Resolution is exactly `1920x1080` @ 30fps. SAR=1:1, DAR=16:9. | Uses `--skip-qa` flag when compiling pre-approved reference cuts. Auto-normalizes mismatched clip scales. |
 | **4. Multi-Shorts Extraction** | Viral vertical cuts (`shorts_engine.py`, `build_ep00*_shorts.py`) | Full master episode MP4 rendered. Clean lyrical phrase downbeat and minimum 15-second kinetic moments tagged. | Rendered clips are vertical `1080x1920` (9:16). Captions burned in lower-third (`MarginV=360`), clear of faces/UI. Opening 0–2.5s hook context banner present. Audio acrossfade (0.25s) and micro fade-in active. | Automatically center-crops or applies dynamic kinetic zoompan. Smooths audio transitions and prevents abrupt mid-sentence cuts. |
@@ -141,7 +144,7 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
    - In any Python script loading environment variables (`bot.py`, `upload_youtube.py`, `upload_all_shorts.py`, etc.), always call `load_dotenv(dotenv_path=env_path, override=True)`.
    - Never allow system-level or user-level environment variables (e.g. Robinhood/trading bot tokens) to override `blobby_pipeline/.env`.
 2. **Dedicated Destination Bot**:
-   - Bot Token: `8678330941:AAG8gzg0Niek1RoBdHOuYUL9YRGo7uv4VgA` (`@blobby_world_bot`).
+   - Bot Token: stored only in `blobby_pipeline/.env` as `TELEGRAM_BOT_TOKEN` (`@blobby_world_bot`). Never paste it into code or docs.
    - Chat ID: `8776642470`.
 3. **Automated Publishing Alerts**:
    - Every YouTube video publish (long-form episode or vertical Short) must automatically dispatch a clickable link with formatted title to `@blobby_world_bot` immediately via `telegram_notify.py`.
@@ -237,44 +240,25 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 
 ---
 
-### 12.1 Muse Bridge Pipeline Architecture (`pipeline/muse_bridge.py`)
-- **Protocol**: Writes job JSONs to `inbox/<job_id>.json`. Muse's worker generates up to 6 clips every 15 minutes, writes `outbox/<job_id>/<name>.mp4` plus `result.json`, and records a `snapshot_id` per clip.
-- **Continuity & Chaining**: Submits one shot at a time in story order. Passes previous clip's `snapshot_id` as `resume_from_snapshot_id` to maintain character and set geometry.
-- **Client Bug Workaround**: Resolves the bug in Muse's reference `client.py` (which exits prematurely on `"status": "partial"`) by polling until status is strictly `"done"` or `"failed"`.
-- **Take Management & QA Order**: Downloads all takes to `pipeline/downloads/` first before evaluating QA. Evaluates technical check, character traits check, and continuity check sequentially.
-- **Automated Take Selection**: If Take 1 is unclear (`needs_manual_review`) but Take 2 passes cleanly (`qa_passed`), Take 2 is automatically selected. Manual review is only requested when no take passes and at least one is unclear.
-- **Pro Plan Execution & Zero Extra Charge (`pipeline/llm.py`)**:
-  - Script writing and Vision/Continuity QA run through Claude Code CLI (`claude -p` with `--tools ""`) using your Pro plan subscription.
-  - Automatically strips `ANTHROPIC_API_KEY` from subprocess environment to prevent accidental pay-per-token API charges.
-  - Handles Pro usage limit pauses gracefully (`check_deferred`): downloaded takes are preserved and re-evaluated upon re-run without regenerating.
-- **CLI Commands**:
-  - `python pipeline/muse_bridge.py --episode <ep>` (runs automated bridge loop)
-  - `python pipeline/muse_bridge.py approve <shot_id> --take <N>` (approves specific take & chains snapshot)
-  - `python pipeline/muse_bridge.py reject <shot_id>` (rejects shot and triggers prompt retry)
-  - `python pipeline/muse_bridge.py status --episode <ep>` (displays shot QA and snapshot chain table)
-- **Compile Gate Protection**: `run_pipeline.py --episode <ep> --compile` strictly refuses to compile unless all shots are `qa_passed`.
-
----
-
 ## 13. Episode 6 Downbeat Alignment Matrix & Assembly Standards (`pipeline/assemble_ep006_supercool.py`)
 - **Master Video Output**: `output/Episode 6/BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p.mp4` (155.62s / 2:35.62 @ 24fps 1080p stereo).
 - **Saved Baseline Cut**: `output/Episode 6/BlobbyWorld_Episode6_SuperCool_DirectorsCut_1080p_v7_ALMOST_PERFECT_SAVED.mp4` (151.62s).
 - **100% 16:9 Widescreen Mandate**: Full-bleed edge-to-edge 16:9 (`1920x1080`) with zero letterboxing or pillarboxing across all 21 micro-beats.
 - **Narrative Logic & Character Improvements (v8 Director's Cut)**:
-  1. **Breakfast Marshmallow Burn Precursor (0:24–0:29)**: Spliced `scene_flamewelp_burns_marshmallow_5s.mp4` (5.0s). Flamewhelp eagerly tries to help Viv toast his fluffy white marshmallow, puffs cheeks and blows fire (*WHOOSH!*), accidentally charring the marshmallow pitch black with grey smoke; Viv blinks in comical shock, and Flamewhelp clamps both paws over his mouth with a bashful apologetic giggle. Leads seamlessly into Viv tasting it and saying "bleh!" (`06-marshmallow-bleh.mp4`).
-  2. **White Convertible Practice Escort (0:43–0:48)**: Mom, Viv, Astrid, and Flamewhelp drive alongside Roombas 54 & 45 in the white convertible smiling and waving as they practice on the speedway, before splashing into the mud puddle.
+  1. **Breakfast Marshmallow Burn Precursor (0:24–0:29)**: Spliced `scene_flamewelp_burns_marshmallow_5s.mp4` (5.0s). Flamewelp eagerly tries to help Viv toast his fluffy white marshmallow, puffs cheeks and blows fire (*WHOOSH!*), accidentally charring the marshmallow pitch black with grey smoke; Viv blinks in comical shock, and Flamewelp clamps both paws over his mouth with a bashful apologetic giggle. Leads seamlessly into Viv tasting it and saying "bleh!" (`06-marshmallow-bleh.mp4`).
+  2. **White Convertible Practice Escort (0:43–0:48)**: Mom, Viv, Astrid, and Flamewelp drive alongside Roombas 54 & 45 in the white convertible smiling and waving as they practice on the speedway, before splashing into the mud puddle.
   3. **Single Clean Race Start (1:11–1:20)**: Eliminated confusing duplicate/false race starts. One single clean race launch (`race-begin.mp4`, 8.5s) where dozens of colorful competitor roombas (Green 88, Orange 07, Yellow 23, Blue 99, Purple 12) line the starting grid and surge forward together kicking up dust, before Turbo 54 and Bolt 45 take the lead alongside Purple 12.
   4. **3-Way Speedway Battle (1:20–1:25)**: Out in front of the pack, Purple 12 swerves aggressively to push 54 & 45 into the hay bales, but 54 & 45 skillfully dodge and draft past him laughing (`scene_battle_dodge_10s.mp4`, 5.0s).
   5. **Comical Villain Sabotage Fizzle (1:25–1:29)**: Grumplesnort leaps onto the speedway to sabotage the leaders, puffs balloon cheeks to blow fire, but only gets air and sparkles, comically fizzling (`villain -2.mp4`, 4.5s).
   6. **Astrid Giant Bubble Trap Bridge (1:29–1:34)**: Astrid swoops in and blows a giant iridescent bubble that envelops Grumplesnort in mid-air over the speedway (`scene_astrid_blows_bubble_trap_10s.mp4`, 5.0s). Grumple looks comically baffled inside the bubble floating upward, with Astrid smiling alongside.
-  7. **Bubble Transport, Pop & Haystack Landing (1:34–1:46)**: Astrid and Flamewhelp push the floating bubble toward the haystack (`bubble-trap-push-10s`), Flamewhelp pops it with flame (`bubble-haystack-drop-10s-v4`), and Grumplesnort drops into the soft hay sneezing straw (`bubble-haystack-drop-10s-v2`).
-  8. **True Villain Redemption & Fair Play Lesson (1:46–1:56)**: Spliced `scene_haystack_redemption_lesson_10s.mp4` (10.0s). Stuck in the hay crying for help, Astrid and Flamewhelp rescue Grumple, teach him sportsmanship ("Racing is about having fun and playing fair!"), and Grumple wipes a tear and gives them a warm high-five, genuinely reformed.
+  7. **Bubble Transport, Pop & Haystack Landing (1:34–1:46)**: Astrid and Flamewelp push the floating bubble toward the haystack (`bubble-trap-push-10s`), Flamewelp pops it with flame (`bubble-haystack-drop-10s-v4`), and Grumplesnort drops into the soft hay sneezing straw (`bubble-haystack-drop-10s-v2`).
+  8. **True Villain Redemption & Fair Play Lesson (1:46–1:56)**: Spliced `scene_haystack_redemption_lesson_10s.mp4` (10.0s). Stuck in the hay crying for help, Astrid and Flamewelp rescue Grumple, teach him sportsmanship ("Racing is about having fun and playing fair!"), and Grumple wipes a tear and gives them a warm high-five, genuinely reformed.
   9. **Grand Speedway Finish Line with Competitor Pack (1:56–2:06)**: Spliced `scene_finish_line_pack_victory_10s.mp4` (10.0s). Roombas 54 and 45 cross the checkered line neck-and-neck in a photo-finish tie, with the entire pack of competitor roombas crossing right behind them under blasting confetti cannons and cheering stadium crowds.
 - **Curated 21 Micro-Beats Manifest**:
   1. `0:00 - 0:05` (5.04s): **Official Channel Intro** (`intro_master.mp4`). Mom, Viv, Zoombot wave hello with brand chime.
   2. `0:05 - 0:14` (9.50s): **Act 1: Grumplesnort Morning Wake** (`grumple-intro-20s.mp4`). Wakes up yawning in the warm morning sun.
-  3. `0:14 - 0:24` (9.50s): **Astrid & Flamewhelp Meadow Snuggle** (`01-bubble-hook.mp4`). Cute baby dragons wake up and snuggle.
-  4. `0:24 - 0:29` (5.00s): **Breakfast Precursor: Accidental Marshmallow Charring** (`scene_flamewelp_burns_marshmallow_5s.mp4`). Flamewhelp blows fire, accidentally chars white marshmallow black; bashful giggle, Viv's shocked blink.
+  3. `0:14 - 0:24` (9.50s): **Astrid & Flamewelp Meadow Snuggle** (`01-bubble-hook.mp4`). Cute baby dragons wake up and snuggle.
+  4. `0:24 - 0:29` (5.00s): **Breakfast Precursor: Accidental Marshmallow Charring** (`scene_flamewelp_burns_marshmallow_5s.mp4`). Flamewelp blows fire, accidentally chars white marshmallow black; bashful giggle, Viv's shocked blink.
   5. `0:29 - 0:38` (9.50s): **Burnt Marshmallow Gag & Bleh Face** (`06-marshmallow-bleh.mp4`). Viv tastes charred marshmallow, says "bleh!", Astrid chuckles, Roombas offer fresh marshmallows.
   6. `0:38 - 0:48` (9.50s): **Pre-Race Practice Session Callout** (`practice-lap-10s-v5`). Roombas 54 & 45 weave through slalom cones.
   7. `0:48 - 0:53` (5.00s): **White Convertible Practice Escort** (`car-role-transport-10s-v2`). Mom, Viv, and dragons wave hi from convertible alongside practicing roombas.
@@ -285,8 +269,8 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
   12. `1:29 - 1:34` (5.00s): **3-Way Speedway Battle & Hay Bale Dodge** (`scene_battle_dodge_10s.mp4`). Roomba #12 tries to veer Roombas into hay bales; 54 & 45 dodge cleanly on track.
   13. `1:34 - 1:38` (4.50s): **Villain Sabotage Attempt & Comical Fizzle** (`villain -2.mp4`). Grumplesnort tries fire sabotage behind roombas on track, gets only air/sparkles, comically fizzles!
   14. `1:38 - 1:43` (5.00s): **Astrid Giant Bubble Trap** (`scene_astrid_blows_bubble_trap_10s.mp4`). Astrid swoops in and blows giant iridescent bubble, trapping Grumple floating upward over the speedway!
-  15. `1:43 - 1:47` (4.00s): **Bubble Trap & Speedway Push** (`bubble-trap-push-10s`). Astrid and Flamewhelp push floating bubble toward haystack.
-  16. `1:47 - 1:50` (2.50s): **Bubble Over Haystack & Fire Pop** (`bubble-haystack-drop-10s-v4`). Inside bubble over hay, Flamewhelp pops it with flame!
+  15. `1:43 - 1:47` (4.00s): **Bubble Trap & Speedway Push** (`bubble-trap-push-10s`). Astrid and Flamewelp push floating bubble toward haystack.
+  16. `1:47 - 1:50` (2.50s): **Bubble Over Haystack & Fire Pop** (`bubble-haystack-drop-10s-v4`). Inside bubble over hay, Flamewelp pops it with flame!
   17. `1:50 - 1:55` (5.50s): **Haystack Drop & Sneeze Gag** (`bubble-haystack-drop-10s-v2`). Drops into soft hay, sneezes straw, dragons laugh.
   18. `1:55 - 2:05` (10.00s): **Act 3: Haystack Rescue & Fair Play Lesson** (`scene_haystack_redemption_lesson_10s.mp4`). Stuck Grumple calls for help, dragons rescue him, teach fair play, Grumple reforms warmly!
   19. `2:05 - 2:15` (10.00s): **Grand Speedway Finish Line Victory with Pack** (`scene_finish_line_pack_victory_10s.mp4`). 54 and 45 cross together in photo-finish tie, full competitor pack right behind, confetti cannons & cheering crowd!
@@ -357,7 +341,7 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 Visual cuts and physical stunts must occur strictly on musical downbeats and lyrical action punchlines:
 - **0:00 - 0:05**: Official channel brand chime & wave hello.
 - **0:05 - 0:24**: Morning wake-up chord & cute dragon cuddle establishing peaceful status quo.
-- **0:24 - 0:38**: First 5-second slapstick surprise (Flamewhelp marshmallow flame burn -> comical "Bleh!" taste test).
+- **0:24 - 0:38**: First 5-second slapstick surprise (Flamewelp marshmallow flame burn -> comical "Bleh!" taste test).
 - **0:38 - 1:11**: High-energy vehicle training (slalom cones, convertible escort, mud puddle splat, bubbly carwash).
 - **1:11 - 1:21**: Villain scheme beat in minor key (Grumplesnort whispering orders to Roomba #12 with competitor pack warming up).
 - **1:22**: "3, 2, 1, LET'S GO!" major chord drum blast (Grand speedway starting grid launch with full colorful competitor pack).
@@ -389,32 +373,5 @@ Visual cuts and physical stunts must occur strictly on musical downbeats and lyr
    - Extract 3 vertical 9:16 Shorts immediately upon master release:
      1. High-Kinetic Vehicle Action Gag (Starting grid surge & 3-way battle).
      2. Musical Freeze Dance / Bubble Trap Challenge (Astrid giant bubble trap).
-     3. Toddler Slapstick Comedy (Flamewhelp marshmallow toast & Viv "Bleh!").
+     3. Toddler Slapstick Comedy (Flamewelp marshmallow toast & Viv "Bleh!").
 
-
-
----
-
-## 17. Generalized Packaging & YouTube Publishing Pipeline (`pipeline/package_episode.py`, `pipeline/publish_episode.py`)
-1. **Shot Times Tracking (`shot_times.json`)**:
-   - During `stage_compile`, clip durations and start/end timestamps are recorded into `pipeline/episodes/<ep>/shot_times.json` via ffprobe duration probing without invoking `subprocess.run` multiple times.
-2. **YouTube Chapter Architecture**:
-   - Chapter 1 MUST start strictly at `00:00`.
-   - Minimum of 3 indexed chapters with at least 10-second intervals between successive markers.
-   - Formatted into episode description under `CHAPTERS:` for YouTube indexing.
-3. **AI-Driven High-CTR Thumbnail Engine**:
-   - Extracts 3 candidate frames from compiled episode.
-   - Prompts Claude Code Pro (`llm.call_llm`) with candidate frame image paths to pick the most expressive frame and choose text placement (`"top"` or `"bottom"`) so character faces are never obscured.
-   - Renders 1280x720 JPEG with bold yellow typography (`#FFE600`), thick black stroke (stroke width 6), strictly under YouTube's 2MB limit.
-4. **Vertical Shorts Engine (Zero-Cropping Blurred Backdrop & Timebase Normalization)**:
-   - Produces 3 vertical 9:16 Shorts (1080x1920) under 60 seconds with 1.2s snappy hook (`intro_snappy_hook.mp4`).
-   - Zero cropping: combines blurred background layer (`boxblur=20:20`) with centered uncropped 16:9 foreground.
-   - Enforces matching framerate and timebase (`fps=30,settb=AVTB`) before crossfade to eliminate FFmpeg timebase mismatch errors.
-5. **Publishing Safeguards & Step Idempotency (`publish_episode.py`)**:
-   - Telegram approval gate dispatches interactive review message with thumbnail and `[🚀 GO - Publish]` / `[🗑️ Discard]` buttons; only `TELEGRAM_CHAT_ID` authorized.
-   - Step-by-step state persisted in `publish_state.json` allowing clean resume and crash recovery without duplicate video uploads.
-   - YouTube declarations: `selfDeclaredMadeForKids: True` and `containsSyntheticMedia: True` (Education Category 27).
-   - Custom thumbnail upload tolerance: gracefully catches unverified channel restrictions without failing the video release.
-   - Channel playlist loop: automatically adds published episode to `Blobby World Songs & Freeze Dances for Kids`.
-   - Daily Shorts release: schedules 3 Shorts spaced 24 hours apart.
-6. **Test Coverage**: 181/181 passing tests across full regression and unit test suites.

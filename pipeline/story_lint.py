@@ -1,0 +1,230 @@
+"""
+Story flow gate — runs on master_script.json BEFORE any Muse prompt is made.
+
+A toddler must be able to follow the episode without words: every shot
+continues from the one before, nobody pops in or out, nothing appears from
+nowhere, one action per shot, and the story has a clear goal -> problem ->
+attempts -> solution -> celebration spine. Scripts that break these rules are
+rejected here, where fixing them costs nothing, instead of after Muse clips
+have been generated.
+
+Errors block the episode. Warnings are listed for the human review.
+
+Usage:
+  python pipeline/story_lint.py --episode ep007
+"""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
+
+import canon  # noqa: E402
+
+# Story arc order. A scene's purpose may repeat or stay level, never go back
+# (e.g. no "problem" after "solution"). "song" can sit anywhere.
+PURPOSE_RANK = {
+    "hook": 0, "setup": 1, "problem": 2, "attempt": 3, "setback": 3,
+    "solution": 4, "celebration": 5,
+}
+PURPOSES = set(PURPOSE_RANK) | {"song"}
+
+STORY_FIELDS = ["goal", "obstacle", "resolution", "lesson"]
+SCENE_FIELDS = ["id", "start", "end", "location", "characters", "purpose", "action", "end_state"]
+
+MAX_CHARACTERS = 3
+MAX_ACTION_SENTENCES = 2
+MAX_THEN = 1
+SIMILAR_ACTION_RATIO = 0.8
+
+
+def _seconds(ts: str) -> float:
+    parts = [float(p) for p in str(ts).strip().split(":")]
+    total = 0.0
+    for p in parts:
+        total = total * 60 + p
+    return total
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z']+", text.lower()) if len(w) > 3}
+
+
+def _similar(a: str, b: str) -> bool:
+    wa, wb = _words(a), _words(b)
+    if not wa or not wb:
+        return False
+    return len(wa & wb) / min(len(wa), len(wb)) >= SIMILAR_ACTION_RATIO
+
+
+def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> dict:
+    """Return {"errors": [...], "warnings": [...]}; no errors means PASS."""
+    muse = muse or {"clip_seconds_min": 10, "clip_seconds_max": 20}
+    errors, warnings = [], []
+
+    story = script.get("story") or {}
+    for f in STORY_FIELDS:
+        if not str(story.get(f) or "").strip():
+            errors.append(f"story.{f} is missing: the episode needs a clear {f}")
+
+    scenes = script.get("scenes") or []
+    if len(scenes) < 4:
+        errors.append(f"only {len(scenes)} scenes; need at least hook, problem, solution, celebration")
+
+    prev = None
+    rank = -1
+    seen_props: set[str] = set()
+    actions: list[tuple[str, str]] = []
+    purposes = []
+
+    for i, sc in enumerate(scenes):
+        sid = f"scene {sc.get('id', i + 1)}"
+        missing = [f for f in SCENE_FIELDS if sc.get(f) in (None, "", [])]
+        if missing:
+            errors.append(f"{sid}: missing {', '.join(missing)}")
+            prev = sc
+            continue
+
+        if sc.get("reuse_of"):
+            errors.append(f"{sid}: reuses another clip ({sc['reuse_of']}); every shot must be new")
+
+        # Characters: known, few, canonical.
+        chars = []
+        for name in sc["characters"]:
+            try:
+                chars.append(canon.canonical_name(name, bible))
+            except KeyError:
+                errors.append(f"{sid}: unknown character {name!r} (not in character_bible.json)")
+        if len(set(chars)) > MAX_CHARACTERS:
+            errors.append(f"{sid}: {len(set(chars))} characters on screen; max {MAX_CHARACTERS} "
+                          "so toddlers can follow who is doing what")
+
+        # Timing.
+        try:
+            start, end = _seconds(sc["start"]), _seconds(sc["end"])
+            dur = end - start
+            if not muse["clip_seconds_min"] <= dur <= muse["clip_seconds_max"]:
+                errors.append(f"{sid}: {dur:.1f}s long; Muse shots must be "
+                              f"{muse['clip_seconds_min']}-{muse['clip_seconds_max']}s")
+            if prev is not None and prev.get("end") and abs(_seconds(prev["end"]) - start) > 0.05:
+                errors.append(f"{sid}: starts at {sc['start']} but previous scene ends at "
+                              f"{prev['end']} (gap or overlap in the timeline)")
+        except ValueError:
+            errors.append(f"{sid}: unreadable start/end {sc['start']!r}-{sc['end']!r}")
+
+        # Purpose / story order.
+        purpose = sc["purpose"]
+        purposes.append(purpose)
+        if purpose not in PURPOSES:
+            errors.append(f"{sid}: purpose {purpose!r} not one of {sorted(PURPOSES)}")
+        elif purpose != "song":
+            if PURPOSE_RANK[purpose] < rank:
+                errors.append(f"{sid}: '{purpose}' comes after a later story step; "
+                              "the story goes backwards here")
+            rank = max(rank, PURPOSE_RANK[purpose])
+
+        # One action per shot.
+        action = sc["action"].strip()
+        sentences = [s for s in re.split(r"[.!?]+", action) if s.strip()]
+        thens = len(re.findall(r"\bthen\b", action.lower()))
+        if len(sentences) > MAX_ACTION_SENTENCES or thens > MAX_THEN:
+            errors.append(f"{sid}: too much happens in one shot ({len(sentences)} sentences, "
+                          f"{thens} 'then'); split it so each shot has one clear action")
+
+        for other_id, other_action in actions:
+            if _similar(action, other_action):
+                errors.append(f"{sid}: action repeats {other_id} almost word for word; "
+                              "every shot must show something new")
+                break
+        actions.append((sid, action))
+
+        # Continuity with the previous shot.
+        if prev is not None and all(prev.get(f) for f in ("location", "characters")):
+            transition = str(sc.get("transition") or "").strip()
+            if sc["location"].strip().lower() != prev["location"].strip().lower() and not transition:
+                errors.append(f"{sid}: jumps from '{prev['location']}' to '{sc['location']}' "
+                              "with no transition; add a 'transition' that shows how they got there")
+            try:
+                prev_chars = {canon.canonical_name(n, bible) for n in prev["characters"]}
+            except KeyError:
+                prev_chars = set()
+            now = set(chars)
+            enters = set()
+            for n in sc.get("enters") or []:
+                try:
+                    enters.add(canon.canonical_name(n, bible))
+                except KeyError:
+                    pass
+            exits = set()
+            for n in prev.get("exits") or []:
+                try:
+                    exits.add(canon.canonical_name(n, bible))
+                except KeyError:
+                    pass
+            if not transition:
+                popped_in = now - prev_chars - enters
+                vanished = prev_chars - now - exits
+                if popped_in:
+                    errors.append(f"{sid}: {', '.join(sorted(popped_in))} appear(s) without "
+                                  "entering; list them in 'enters' and show the entrance")
+                if vanished:
+                    errors.append(f"{sid}: {', '.join(sorted(vanished))} disappear(s) from the "
+                                  "previous shot without leaving; list them in that shot's 'exits'")
+
+        # Props must be shown arriving before they are used.
+        for prop in sc.get("props") or []:
+            p = prop.strip().lower()
+            if p and p not in seen_props and p not in action.lower():
+                warnings.append(f"{sid}: prop '{prop}' is new but the action never shows it "
+                                "arriving; name it in the action so it does not appear from nowhere")
+            seen_props.add(p)
+
+        prev = sc
+
+    # Arc shape.
+    core = [p for p in purposes if p != "song"]
+    if core:
+        if core[0] != "hook":
+            errors.append("first scene must be the hook (something surprising in the first seconds)")
+        if core[-1] != "celebration":
+            errors.append("last scene must be the celebration (satisfying, rewatchable ending)")
+        for needed in ("problem", "solution"):
+            if needed not in core:
+                errors.append(f"no '{needed}' scene: the story has no clear {needed}")
+        if "problem" in core and "solution" in core and not ({"attempt", "setback"} & set(core)):
+            warnings.append("problem is solved straight away; add an attempt or setback so there are stakes")
+
+    return {"errors": errors, "warnings": warnings}
+
+
+def lint_episode(episode: str) -> dict:
+    config = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
+    ep_dir = BASE / "episodes" / episode
+    script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    result = lint(script, config.get("muse"))
+    result["verdict"] = "fail" if result["errors"] else "pass"
+    (ep_dir / "story_review.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    return result
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--episode", required=True)
+    args = ap.parse_args()
+    result = lint_episode(args.episode)
+    for e in result["errors"]:
+        print(f"ERROR   {e}")
+    for w in result["warnings"]:
+        print(f"WARNING {w}")
+    print(f"\nStory gate: {result['verdict'].upper()} "
+          f"({len(result['errors'])} errors, {len(result['warnings'])} warnings)")
+    sys.exit(1 if result["errors"] else 0)
+
+
+if __name__ == "__main__":
+    main()

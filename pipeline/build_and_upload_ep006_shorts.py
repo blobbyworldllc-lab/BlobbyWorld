@@ -17,7 +17,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from google.oauth2.credentials import Credentials
 
-BASE = Path(__file__).resolve().parent.parent
+from paths import ROOT as BASE  # noqa: E402
 EP6_FINAL = BASE / "output" / "Episode 6" / "BlobbyWorld_Episode6_DisneyMaster_1080p.mp4"
 HOOK = BASE / "blobby_pipeline" / "assets" / "intro_snappy_hook.mp4"
 TOKEN_FILE = BASE / "blobby_pipeline" / "token.json"
@@ -66,7 +66,7 @@ EP6_SHORTS = [
         "sub_text": "BLEH! TOO CRUNCHY!",
         "title": "Dragon Toast Fire Gag! 🔥🤣 Viv's Marshmallow Shock #Shorts",
         "description": (
-            "Flamewhelp tries to help toast Viv's fluffy marshmallow... WHOOSH! 🔥 "
+            "Flamewelp tries to help toast Viv's fluffy marshmallow... WHOOSH! 🔥 "
             "Oops, it turned pitch black! Viv takes one bite and says BLEH! 🤣\n\n"
             f"🎬 Watch the full episode: {EP6_URL}\n\n"
             "#BlobbyWorld #FunnyKids #KidsSongs #Shorts #3DAnimation #Cartoon #Bleh #ToddlerComedy"

@@ -6,26 +6,25 @@ All visual generation across the entire Blobby World project (including pipeline
 
 ---
 
-### 1. Master Anchor Asset
-* **Master Reference Image**: `Blobby World.png` (Root) & `blobby_pipeline/assets/char_mom.png`
-* **Rule**: When invoking any image or video generation tool, this reference image MUST be supplied as an input reference (`ImagePaths`).
+### 1. Master Anchor Assets
+* **Single source of truth for looks**: `pipeline/character_bible.json` (`locks`). Every prompt builder and QA check reads it through `pipeline/canon.py`. Do not copy character descriptions into other files; separate copies drifted apart and caused on-screen drift.
+* **Reference images**: `branding/character_sheet.png` (full body, outfits, relative heights; see `docs/CHARACTER_SHEET_PROMPT.md`) and `Blobby World.png` (= `branding/title_characters.png`, faces).
+* **Rule**: Every generation is conditioned on the character sheet plus the previous shot's last frame.
 
 ---
 
-### 2. Character Specification & Fixed Identity
+### 2. Character Specification & Fixed Identity (summary of the bible)
 
 #### **Mom**
-* **Ethnicity & Complexion**: South Asian / Indian heritage with warm, radiant golden-tan skin tone (`#D2A073` / `rgb(210, 160, 115)`).
-* **Hair**: Sleek dark brown/black hair parted cleanly and tied back into a neat low ponytail.
-* **Eyes & Face**: Large expressive warm brown almond-shaped eyes, elegant arched brows, warm radiant motherly smile.
-* **Signature Attire**: Emerald / forest green short-sleeve t-shirt featuring the light circular smiley emblem on the chest.
+* Early 30s; adult, the tallest character. Warm tan-brown South Asian skin, large warm brown eyes, thick dark brows.
+* Near-black dark brown hair swept back into a low ponytail over her right shoulder.
+* Medium green crew-neck tee (`#4D875F`) with a light-green outlined smiley; blue jeans; white sneakers. No glasses, hat or jewellery.
 
-#### **Boy ("Viv")**
-* **Age**: 4–5 years old.
-* **Ethnicity & Complexion**: Matching South Asian / Indian heritage with warm glowing golden-tan skin tone.
-* **Hair**: Playful, slightly messy textured dark brown hair with short fringe.
-* **Eyes & Face**: Big, bright, expressive dark brown animated eyes, joyful wide-open toddler grin.
-* **Signature Attire**: Matching emerald / forest green t-shirt and khaki / tan shorts.
+#### **Viv** (legacy names: Vroom, Herpet)
+* 6 years old; his head reaches Mom's chest (about two-thirds of her height).
+* Warm tan South Asian skin with rosy cheeks, enormous sparkling brown eyes, huge open smile.
+* Short dark brown tousled hair with a side-swept fringe and a small cowlick tuft.
+* Medium green crew-neck tee (`#3E7A51`, same green as Mom's); khaki-tan long pants; white sneakers.
 
 #### **The Blob Friends**
 * **Design**: Soft, gelatinous, kawaii pastel creatures.

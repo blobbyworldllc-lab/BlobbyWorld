@@ -1,413 +1,357 @@
 """
-Stage 7 — YouTube Publishing & Telegram Approval Engine
-(pipeline/publish_episode.py)
+Approval and YouTube publishing for a packaged episode.
 
-Safely publishes packaged Blobby World episodes and shorts to YouTube:
-1. Telegram approval gate: requires approval from TELEGRAM_CHAT_ID before publishing (unless --approved).
-2. YouTube Video Upload:
-   - selfDeclaredMadeForKids: True
-   - containsSyntheticMedia: True (Synthetic AI media declaration)
-   - Category 27 (Education)
-3. Thumbnail upload with graceful error recovery (does not crash if channel is unverified for custom thumbs).
-4. Playlist loop: automatically adds episode to 'Blobby World Songs & Freeze Dances for Kids'.
-5. Multi-Shorts release: publishes/schedules 3 vertical Shorts spaced daily.
-6. Step-wise idempotency & crash recovery: tracks progress in publish_state.json so retries resume cleanly.
+  request   Send the Telegram preview (thumbnail, title, a Short, the
+            episode if small enough) with Publish / Discard buttons.
+  wait      Wait for your tap (or use `approve` on the laptop). Only taps
+            from the configured TELEGRAM_CHAT_ID count.
+  approve   Approve from the command line instead of Telegram.
+  publish   Upload, only if approved: the episode (Made for Kids, altered/
+            synthetic content declared, chapters in the description), its
+            thumbnail, add to the playlist, then the Shorts (linking back to
+            the episode, optionally released one per day), then a Telegram
+            message with the links.
+
+Every finished step is saved in episodes/<ep>/publish.json, so a re-run
+continues where it stopped and never uploads anything twice.
+
+Usage:
+  python pipeline/publish_episode.py request --episode ep007
+  python pipeline/publish_episode.py wait    --episode ep007   # publishes on approval
+  python pipeline/publish_episode.py approve --episode ep007 --by vijay
+  python pipeline/publish_episode.py publish --episode ep007
 """
 
 import argparse
-import datetime
 import json
 import os
 import sys
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from dotenv import load_dotenv
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+BASE = Path(__file__).parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
 
-BASE = Path(__file__).resolve().parent
-REPO_ROOT = BASE.parent
-EPISODES = BASE / "episodes"
+from paths import BLOBBY_PIPELINE, EPISODES  # noqa: E402
 
-# Load environment overrides
-ENV_PATH = REPO_ROOT / "blobby_pipeline" / ".env"
-if ENV_PATH.exists():
-    load_dotenv(dotenv_path=ENV_PATH, override=True)
-else:
-    load_dotenv(override=True)
-
-BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "8776642470")
-PLAYLIST_NAME = "Blobby World Songs & Freeze Dances for Kids"
+CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
+DEFAULTS = {
+    "privacy": "public",
+    "category_id": "27",
+    "playlist": "Blobby World Adventures for Kids",
+    "shorts_stagger_hours": 24,
+    "telegram_video_limit_mb": 49,
+}
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
+          "https://www.googleapis.com/auth/youtube"]
 
 
-class PublishError(Exception):
+class PublishBlocked(Exception):
     pass
 
 
-def load_publish_state(ep_dir: Path, episode: str) -> dict:
-    """Loads existing publish state or initializes fresh tracking state."""
-    state_file = ep_dir / "publish_state.json"
-    if state_file.exists():
-        try:
-            return json.loads(state_file.read_text(encoding="utf-8-sig"))
-        except Exception:
-            pass
-    return {
-        "episode_id": episode,
-        "approval_status": "pending",
-        "steps_completed": [],
-        "youtube_video_id": None,
-        "youtube_video_url": None,
-        "thumbnail_uploaded": False,
-        "playlist_added": False,
-        "shorts_published": []
-    }
+def settings() -> dict:
+    return {**DEFAULTS, **(CONFIG.get("publish") or {})}
 
 
-def save_publish_state(ep_dir: Path, state: dict) -> None:
-    """Persists publish state for crash recovery."""
-    state_file = ep_dir / "publish_state.json"
-    state_file.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def get_youtube_client():
-    """Initializes authenticated YouTube API client."""
-    from googleapiclient.discovery import build
+def _read(path: Path, default=None):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def _write(path: Path, data) -> None:
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _paths(episode: str, episodes_dir: Path | None = None) -> dict:
+    ep = Path(episodes_dir or EPISODES) / episode
+    return {"ep": ep, "pkg_dir": ep / "package", "pkg": ep / "package" / "package.json",
+            "approval": ep / "approval.json", "publish": ep / "publish.json"}
+
+
+def load_package(p: dict) -> dict:
+    pkg = _read(p["pkg"])
+    if not pkg:
+        raise PublishBlocked("no package; run package_episode.py first")
+    if pkg.get("verdict") != "pass":
+        raise PublishBlocked("the package failed its checks: " + "; ".join(pkg.get("problems", [])))
+    return pkg
+
+
+# --------------------------------------------------------------------------
+# Telegram approval
+# --------------------------------------------------------------------------
+
+class Telegram:
+    """Minimal Telegram Bot API client (same .env as telegram_notify.py)."""
+
+    def __init__(self, token: str | None = None, chat_id: str | None = None, http=None):
+        if token is None:
+            sys.path.append(str(BLOBBY_PIPELINE))
+            from telegram_notify import BLOBBY_CHAT_ID, BLOBBY_TOKEN
+            token, chat_id = BLOBBY_TOKEN, chat_id or BLOBBY_CHAT_ID
+        if not token:
+            raise PublishBlocked("TELEGRAM_BOT_TOKEN is not set (blobby_pipeline/.env)")
+        import requests
+        self.http = http or requests
+        self.base = f"https://api.telegram.org/bot{token}"
+        self.chat_id = str(chat_id)
+
+    def call(self, method: str, files=None, **params):
+        r = self.http.post(f"{self.base}/{method}", data=params if files else None,
+                           json=None if files else params, files=files, timeout=300)
+        data = r.json()
+        if not data.get("ok"):
+            raise PublishBlocked(f"Telegram {method} failed: {data.get('description')}")
+        return data["result"]
+
+
+def _buttons(episode: str) -> str:
+    return json.dumps({"inline_keyboard": [[
+        {"text": "🚀 Publish", "callback_data": f"pub:{episode}"},
+        {"text": "🗑️ Discard", "callback_data": f"rej:{episode}"}]]})
+
+
+def request_approval(episode: str, tg: Telegram | None = None, episodes_dir=None) -> dict:
+    p = _paths(episode, episodes_dir)
+    pkg = load_package(p)
+    done = _read(p["publish"], {})
+    if done.get("video_id"):
+        raise PublishBlocked(f"{episode} is already published: https://youtu.be/{done['video_id']}")
+    tg = tg or Telegram()
+    s = settings()
+    review = _read(p["ep"] / "story_ai_review.json", {})
+    scores = review.get("scores") or {}
+    score_line = ", ".join(f"{k} {v}" for k, v in scores.items()) or "n/a"
+    shorts = "\n".join(f"• {sh['title']} ({sh['seconds']:.0f}s)" for sh in pkg["shorts"])
+    caption = (f"🎬 <b>{pkg['title']}</b>\n\nStory scores: {score_line}\n"
+               f"Shorts:\n{shorts}\n\nWatch, then tap Publish or Discard.")[:1024]
+    with open(p["pkg_dir"] / pkg["thumbnail"], "rb") as f:
+        tg.call("sendPhoto", files={"photo": f}, chat_id=tg.chat_id, caption=caption,
+                parse_mode="HTML")
+    limit = s["telegram_video_limit_mb"] * 1024 * 1024
+    previews = [Path(pkg["video"])] + [p["pkg_dir"] / sh["file"] for sh in pkg["shorts"][:1]]
+    for v in previews:
+        if v.exists() and v.stat().st_size < limit:
+            with open(v, "rb") as f:
+                tg.call("sendVideo", files={"video": f}, chat_id=tg.chat_id,
+                        caption=v.name, supports_streaming="true")
+    msg = tg.call("sendMessage", chat_id=tg.chat_id, reply_markup=_buttons(episode),
+                  text=f"Publish <b>{pkg['title']}</b> and its {len(pkg['shorts'])} Shorts?",
+                  parse_mode="HTML")
+    approval = {"status": "pending", "requested_at": _now(), "message_id": msg["message_id"]}
+    _write(p["approval"], approval)
+    return approval
+
+
+def record_decision(episode: str, approved: bool, by: str, episodes_dir=None) -> dict:
+    p = _paths(episode, episodes_dir)
+    approval = _read(p["approval"], {})
+    approval.update(status="approved" if approved else "rejected", decided_at=_now(), by=by)
+    _write(p["approval"], approval)
+    return approval
+
+
+def wait_for_decision(episode: str, tg: Telegram | None = None, timeout_hours: float = 48,
+                      poll_seconds: int = 30, sleep=time.sleep, episodes_dir=None) -> str:
+    """Poll Telegram for this episode's button tap. Returns approved/rejected.
+    (Don't run blobby_pipeline/bot.py at the same time; it would take the taps.)"""
+    p = _paths(episode, episodes_dir)
+    tg = tg or Telegram()
+    deadline = time.monotonic() + timeout_hours * 3600
+    offset = None
+    while time.monotonic() < deadline:
+        current = _read(p["approval"], {}).get("status")
+        if current in ("approved", "rejected"):
+            return current  # e.g. approved from the laptop meanwhile
+        params = {"timeout": poll_seconds, "allowed_updates": ["callback_query"]}
+        if offset is not None:
+            params["offset"] = offset
+        for upd in tg.call("getUpdates", **params):
+            offset = upd["update_id"] + 1
+            cq = upd.get("callback_query") or {}
+            data = cq.get("data", "")
+            chat = str(((cq.get("message") or {}).get("chat") or {}).get("id", ""))
+            if data not in (f"pub:{episode}", f"rej:{episode}"):
+                continue
+            if chat != tg.chat_id:
+                continue  # only the owner's chat can approve
+            approved = data.startswith("pub:")
+            tg.call("answerCallbackQuery", callback_query_id=cq["id"],
+                    text="Publishing…" if approved else "Discarded")
+            who = (cq.get("from") or {}).get("username") or (cq.get("from") or {}).get("id")
+            return record_decision(episode, approved, f"telegram:{who}", episodes_dir)["status"]
+        sleep(1)
+    raise PublishBlocked(f"no decision on {episode} within {timeout_hours} h")
+
+
+# --------------------------------------------------------------------------
+# YouTube
+# --------------------------------------------------------------------------
+
+def youtube_client():
+    from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
-
-    token_candidates = [
-        REPO_ROOT / "blobby_pipeline" / "token.json",
-        BASE / "token.json",
-        Path("token.json")
-    ]
-    token_path = None
-    for cand in token_candidates:
-        if cand.exists():
-            token_path = cand
-            break
-
-    if not token_path or not token_path.exists():
-        raise PublishError(
-            f"YouTube OAuth credentials 'token.json' not found. "
-            f"Run python blobby_pipeline/auth_youtube.py to authenticate."
-        )
-
-    creds = Credentials.from_authorized_user_file(str(token_path), [
-        'https://www.googleapis.com/auth/youtube.upload',
-        'https://www.googleapis.com/auth/youtube'
-    ])
-    return build('youtube', 'v3', credentials=creds)
+    from googleapiclient.discovery import build
+    token = BLOBBY_PIPELINE / "token.json"
+    if not token.exists():
+        raise PublishBlocked("YouTube sign-in missing: run python blobby_pipeline/auth_youtube.py "
+                             "(signed in as the Blobby World channel)")
+    creds = Credentials.from_authorized_user_file(str(token), SCOPES)
+    if not creds.valid and creds.refresh_token:
+        creds.refresh(Request())
+        token.write_text(creds.to_json(), encoding="utf-8")
+    return build("youtube", "v3", credentials=creds)
 
 
-def request_telegram_approval(episode: str, package: dict) -> None:
-    """Sends preview draft and approval keyboard to Telegram bot."""
-    if not BOT_TOKEN:
-        print("[!] TELEGRAM_BOT_TOKEN missing; skipping Telegram approval message.")
-        return
-
-    import asyncio
-    from telegram import Bot, InlineKeyboardButton, InlineKeyboardMarkup
-    from telegram.request import HTTPXRequest
-
-    keyboard = [
-        [
-            InlineKeyboardButton("🚀 GO - Publish", callback_data=f"publish_{episode}"),
-            InlineKeyboardButton("🗑️ Discard", callback_data=f"discard_{episode}")
-        ]
-    ]
-
-    async def _send():
-        req = HTTPXRequest(read_timeout=60, write_timeout=60)
-        bot = Bot(token=BOT_TOKEN, request=req)
-        caption = (
-            f"🎬 <b>New Episode Package Ready: {episode.upper()}</b>\n\n"
-            f"📌 <b>Title:</b> {package.get('title', 'Blobby World Episode')}\n"
-            f"✨ <b>Chapters:</b> {len(package.get('chapters', []))} indexed\n"
-            f"📱 <b>Shorts:</b> {len(package.get('shorts', []))} ready\n\n"
-            f"Tap <b>🚀 GO - Publish</b> below to release on YouTube!"
-        )
-        thumb_path = Path(package.get("thumbnail_file", ""))
-        if thumb_path.exists():
-            with open(thumb_path, "rb") as tf:
-                await bot.send_photo(
-                    chat_id=CHAT_ID,
-                    photo=tf,
-                    caption=caption,
-                    parse_mode="HTML",
-                    reply_markup=InlineKeyboardMarkup(keyboard)
-                )
-        else:
-            await bot.send_message(
-                chat_id=CHAT_ID,
-                text=caption,
-                parse_mode="HTML",
-                reply_markup=InlineKeyboardMarkup(keyboard)
-            )
-
-    try:
-        asyncio.run(_send())
-        print(f"[*] Telegram approval request dispatched for {episode}.")
-    except Exception as e:
-        print(f"[!] Telegram notification notice: {e}")
-
-
-def upload_video_to_youtube(
-    youtube,
-    video_path: Path,
-    title: str,
-    description: str,
-    tags: list[str],
-    is_short: bool = False,
-    publish_at: str | None = None
-) -> str:
-    """
-    Uploads video file to YouTube with:
-    - selfDeclaredMadeForKids: True
-    - containsSyntheticMedia: True
-    - categoryId: 27
-    """
+def _media(path: Path, mimetype: str | None = None):
     from googleapiclient.http import MediaFileUpload
+    return MediaFileUpload(str(path), mimetype=mimetype, chunksize=-1, resumable=True)
 
-    body = {
-        'snippet': {
-            'title': title,
-            'description': description,
-            'tags': tags,
-            'categoryId': '27'  # Education
-        },
-        'status': {
-            'privacyStatus': 'private' if publish_at else 'public',
-            'selfDeclaredMadeForKids': True,
-            'containsSyntheticMedia': True
-        }
-    }
+
+def _status(publish_at: datetime | None, s: dict) -> dict:
+    st = {"selfDeclaredMadeForKids": True, "containsSyntheticMedia": True,
+          "privacyStatus": s["privacy"]}
     if publish_at:
-        body['status']['publishAt'] = publish_at
-
-    media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True)
-    request = youtube.videos().insert(
-        part=','.join(body.keys()),
-        body=body,
-        media_body=media
-    )
-    response = request.execute()
-    return response['id']
+        st.update(privacyStatus="private",
+                  publishAt=publish_at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"))
+    return st
 
 
-def set_custom_thumbnail(youtube, video_id: str, thumb_path: Path) -> bool:
-    """Sets custom video thumbnail with graceful error tolerance for unverified channels."""
-    from googleapiclient.http import MediaFileUpload
-    try:
-        print(f"[*] Uploading custom thumbnail: {thumb_path}")
-        youtube.thumbnails().set(
-            videoId=video_id,
-            media_body=MediaFileUpload(str(thumb_path))
-        ).execute()
-        print("[*] Custom thumbnail set successfully!")
-        return True
-    except Exception as e:
-        # Non-fatal: unverified YouTube channels cannot upload custom thumbnails
-        print(f"[!] Custom thumbnail notice: {e}. Video published successfully without custom thumbnail.")
-        return False
+def _upload(yt, path: Path, title: str, description: str, tags: list, status: dict, s: dict,
+            media=_media) -> str:
+    body = {"snippet": {"title": title, "description": description, "tags": tags,
+                        "categoryId": s["category_id"], "defaultLanguage": "en",
+                        "defaultAudioLanguage": "en"},
+            "status": status}
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media(path, "video/mp4"))
+    response = None
+    while response is None:
+        _, response = req.next_chunk()
+    return response["id"]
 
 
-def add_video_to_playlist(youtube, video_id: str, playlist_name: str = PLAYLIST_NAME) -> bool:
-    """Finds or creates channel playlist and inserts video."""
-    try:
-        # Find playlist by title
-        pl_req = youtube.playlists().list(part="snippet", mine=True, maxResults=50)
-        pl_resp = pl_req.execute()
-        target_pl_id = None
-        for item in pl_resp.get("items", []):
-            if item["snippet"]["title"].lower() == playlist_name.lower():
-                target_pl_id = item["id"]
-                break
-
-        if not target_pl_id:
-            # Create playlist
-            new_pl = youtube.playlists().insert(
-                part="snippet,status",
-                body={
-                    "snippet": {
-                        "title": playlist_name,
-                        "description": "Continuous loop of official Blobby World nursery songs, preschool adventures, and freeze dances!"
-                    },
-                    "status": {"privacyStatus": "public"}
-                }
-            ).execute()
-            target_pl_id = new_pl["id"]
-
-        # Insert video into playlist
-        youtube.playlistItems().insert(
-            part="snippet",
-            body={
-                "snippet": {
-                    "playlistId": target_pl_id,
-                    "resourceId": {"kind": "youtube#video", "videoId": video_id}
-                }
-            }
-        ).execute()
-        print(f"[*] Added video {video_id} to playlist '{playlist_name}'")
-        return True
-    except Exception as e:
-        print(f"[!] Playlist update notice: {e}")
-        return False
+def _playlist_id(yt, title: str) -> str:
+    page = None
+    while True:
+        res = yt.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=page).execute()
+        for item in res.get("items", []):
+            if item["snippet"]["title"] == title:
+                return item["id"]
+        page = res.get("nextPageToken")
+        if not page:
+            break
+    created = yt.playlists().insert(part="snippet,status", body={
+        "snippet": {"title": title, "defaultLanguage": "en",
+                    "description": "Every Blobby World adventure, in order."},
+        "status": {"privacyStatus": "public"}}).execute()
+    return created["id"]
 
 
-def send_published_alert(episode: str, video_title: str, video_url: str, shorts_count: int) -> None:
-    """Notifies Telegram of completed live release."""
-    try:
-        from telegram_notify import send_blobby_notification
-        send_blobby_notification(
-            f"🎉 <b>Episode Live on YouTube!</b>\n\n"
-            f"📌 <b>Title:</b> {video_title}\n"
-            f"🔗 <b>Watch:</b> {video_url}\n"
-            f"📱 <b>Shorts:</b> {shorts_count} scheduled\n\n"
-            f"✨ <i>Blobby World Pipeline</i>"
-        )
-    except Exception as e:
-        print(f"[!] Live notification notice: {e}")
+def publish(episode: str, yt=None, tg: Telegram | None = None, media=_media,
+            now=None, episodes_dir=None) -> dict:
+    p = _paths(episode, episodes_dir)
+    pkg = load_package(p)
+    approval = _read(p["approval"], {})
+    if approval.get("status") != "approved":
+        raise PublishBlocked(f"{episode} is not approved (status: {approval.get('status', 'none')}); "
+                             "tap Publish in Telegram or run `publish_episode.py approve`")
+    s = settings()
+    yt = yt or youtube_client()
+    done = _read(p["publish"], {"episode": episode, "shorts": {}})
+    save = lambda: _write(p["publish"], done)  # noqa: E731
 
+    if not done.get("video_id"):
+        done["video_id"] = _upload(yt, Path(pkg["video"]), pkg["title"], pkg["description"],
+                                   pkg["tags"], _status(None, s), s, media)
+        done["video_uploaded_at"] = _now()
+        save()
+    url = f"https://youtu.be/{done['video_id']}"
 
-def publish_episode(
-    episode: str,
-    approved: bool = False,
-    youtube_client=None,
-    package_path: Path | None = None
-) -> dict:
-    """
-    Main orchestration entry point for publishing an episode:
-    - Verifies approval state
-    - Uploads main video
-    - Sets thumbnail (error tolerant)
-    - Adds to playlist
-    - Schedules Shorts
-    - Tracks all steps in publish_state.json for crash recovery
-    """
-    ep_dir = EPISODES / episode
-    ep_dir.mkdir(parents=True, exist_ok=True)
+    if not done.get("thumbnail_set"):
+        try:
+            yt.thumbnails().set(videoId=done["video_id"],
+                                media_body=media(p["pkg_dir"] / pkg["thumbnail"], "image/jpeg")).execute()
+            done["thumbnail_set"] = True
+            done.pop("thumbnail_error", None)
+        except Exception as e:  # e.g. channel not verified for custom thumbnails
+            done["thumbnail_error"] = str(e)[:300]
+        save()
 
-    pkg_file = package_path or (ep_dir / "upload_package.json")
-    if not pkg_file.exists():
-        raise PublishError(f"Upload package not found at {pkg_file}. Run package_episode.py first.")
+    if not done.get("playlist_item"):
+        pl = _playlist_id(yt, s["playlist"])
+        item = yt.playlistItems().insert(part="snippet", body={"snippet": {
+            "playlistId": pl, "resourceId": {"kind": "youtube#video",
+                                             "videoId": done["video_id"]}}}).execute()
+        done["playlist_item"] = item["id"]
+        save()
 
-    package = json.loads(pkg_file.read_text(encoding="utf-8-sig"))
-    state = load_publish_state(ep_dir, episode)
+    start = now or datetime.now(timezone.utc)
+    for n, sh in enumerate(pkg["shorts"]):
+        if sh["file"] in done["shorts"]:
+            continue
+        stagger = float(s["shorts_stagger_hours"])
+        when = start + timedelta(hours=stagger * (n + 1)) if stagger > 0 else None
+        desc = (f"{sh['title'].replace('#Shorts', '').strip()}\n\n"
+                f"Watch the full episode: {url}\n\n#Shorts #BlobbyWorld #KidsCartoon")
+        vid = _upload(yt, p["pkg_dir"] / sh["file"], sh["title"], desc,
+                      pkg["tags"][:10], _status(when, s), s, media)
+        done["shorts"][sh["file"]] = {"video_id": vid,
+                                      "publish_at": when.isoformat() if when else "now"}
+        save()
 
-    # 1. Approval Gate
-    if approved:
-        state["approval_status"] = "approved"
-        if "approval" not in state["steps_completed"]:
-            state["steps_completed"].append("approval")
-        save_publish_state(ep_dir, state)
-
-    if state.get("approval_status") != "approved":
-        request_telegram_approval(episode, package)
-        save_publish_state(ep_dir, state)
-        print(f"[*] Episode {episode} is waiting for Telegram approval. Tap '🚀 GO - Publish' in bot.")
-        return {"status": "waiting_for_approval", "episode": episode}
-
-    # 2. Authenticate YouTube
-    youtube = youtube_client
-    if youtube is None:
-        youtube = get_youtube_client()
-
-    # 3. Upload Main Video
-    if "upload_main" not in state["steps_completed"]:
-        video_path = Path(package["video_file"])
-        if not video_path.exists():
-            raise PublishError(f"Master video file does not exist: {video_path}")
-
-        print(f"[*] Uploading main episode video: {video_path}")
-        video_id = upload_video_to_youtube(
-            youtube=youtube,
-            video_path=video_path,
-            title=package["title"],
-            description=package["description"],
-            tags=package["tags"],
-            is_short=False
-        )
-        state["youtube_video_id"] = video_id
-        state["youtube_video_url"] = f"https://youtu.be/{video_id}"
-        state["steps_completed"].append("upload_main")
-        save_publish_state(ep_dir, state)
-    else:
-        video_id = state["youtube_video_id"]
-        print(f"[*] Main video already uploaded: {state.get('youtube_video_url')}")
-
-    # 4. Set Custom Thumbnail (graceful failure)
-    if "set_thumbnail" not in state["steps_completed"]:
-        thumb_path = Path(package.get("thumbnail_file", ""))
-        if thumb_path.exists():
-            success = set_custom_thumbnail(youtube, video_id, thumb_path)
-            state["thumbnail_uploaded"] = success
-        state["steps_completed"].append("set_thumbnail")
-        save_publish_state(ep_dir, state)
-
-    # 5. Add to Playlist
-    if "add_to_playlist" not in state["steps_completed"]:
-        success = add_video_to_playlist(youtube, video_id, PLAYLIST_NAME)
-        state["playlist_added"] = success
-        state["steps_completed"].append("add_to_playlist")
-        save_publish_state(ep_dir, state)
-
-    # 6. Publish Shorts
-    shorts = package.get("shorts", [])
-    now = datetime.datetime.now(datetime.timezone.utc)
-    for idx, sh in enumerate(shorts):
-        step_name = f"publish_short_{sh.get('short_id', idx + 1)}"
-        if step_name not in state["steps_completed"]:
-            short_file = Path(sh["file_path"])
-            if short_file.exists():
-                print(f"[*] Uploading Short {idx + 1}: {sh['title']}")
-                # Schedule daily release (Day 1, Day 2, Day 3)
-                publish_time = now + datetime.timedelta(days=idx + 1)
-                iso_time = publish_time.strftime("%Y-%m-%dT15:00:00Z")
-                try:
-                    s_id = upload_video_to_youtube(
-                        youtube=youtube,
-                        video_path=short_file,
-                        title=sh["title"],
-                        description=sh["description"],
-                        tags=sh["tags"],
-                        is_short=True,
-                        publish_at=iso_time
-                    )
-                    state["shorts_published"].append({"short_id": sh.get("short_id", idx + 1), "video_id": s_id})
-                except Exception as se:
-                    print(f"[!] Short upload notice: {se}")
-            state["steps_completed"].append(step_name)
-            save_publish_state(ep_dir, state)
-
-    # 7. Notify Telegram
-    if "telegram_notify" not in state["steps_completed"]:
-        send_published_alert(
-            episode=episode,
-            video_title=package["title"],
-            video_url=state.get("youtube_video_url", f"https://youtu.be/{video_id}"),
-            shorts_count=len(state["shorts_published"])
-        )
-        state["steps_completed"].append("telegram_notify")
-        save_publish_state(ep_dir, state)
-
-    print(f"[*] Publish workflow complete for {episode}!")
-    print(f"    URL: {state.get('youtube_video_url')}")
-    return state
+    if not done.get("notified"):
+        try:
+            tg = tg or Telegram()
+            lines = "\n".join(f"• https://youtube.com/shorts/{v['video_id']} ({v['publish_at'][:16]})"
+                              for v in done["shorts"].values())
+            warn = f"\n⚠️ Thumbnail not set: {done['thumbnail_error']}" if done.get("thumbnail_error") else ""
+            tg.call("sendMessage", chat_id=tg.chat_id, parse_mode="HTML",
+                    text=f"✅ <b>Published:</b> {pkg['title']}\n{url}\n\nShorts:\n{lines}{warn}")
+            done["notified"] = True
+            save()
+        except Exception as e:
+            print(f"[!] Telegram notice failed: {e}")
+    done["completed_at"] = done.get("completed_at") or _now()
+    save()
+    return done
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Publish Blobby World Episode to YouTube")
-    parser.add_argument("--episode", required=True, help="Episode identifier, e.g. ep001")
-    parser.add_argument("--approved", action="store_true", help="Bypass Telegram approval wait")
-    parser.add_argument("--package", help="Optional path to upload_package.json")
-    args = parser.parse_args()
-
-    publish_episode(
-        episode=args.episode,
-        approved=args.approved,
-        package_path=Path(args.package) if args.package else None
-    )
+    ap = argparse.ArgumentParser()
+    ap.add_argument("action", choices=["request", "wait", "approve", "reject", "publish"])
+    ap.add_argument("--episode", required=True)
+    ap.add_argument("--by", default="cli")
+    args = ap.parse_args()
+    try:
+        if args.action == "request":
+            request_approval(args.episode)
+            print("Preview sent to Telegram. Waiting for your tap: run `wait`.")
+        elif args.action == "approve":
+            record_decision(args.episode, True, f"cli:{args.by}")
+            print("Approved. Run `publish`.")
+        elif args.action == "reject":
+            record_decision(args.episode, False, f"cli:{args.by}")
+            print("Rejected.")
+        elif args.action == "wait":
+            decision = wait_for_decision(args.episode)
+            print(f"Decision: {decision}")
+            if decision == "approved":
+                done = publish(args.episode)
+                print(f"Published: https://youtu.be/{done['video_id']}")
+        else:
+            done = publish(args.episode)
+            print(f"Published: https://youtu.be/{done['video_id']}")
+    except PublishBlocked as e:
+        print(f"STOPPED: {e}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

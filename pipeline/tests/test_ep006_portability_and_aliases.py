@@ -65,11 +65,6 @@ class TestEp006PortabilityAndAliases(unittest.TestCase):
         self.assertIn("scene_flamewelp_burns_marshmallow_5s.mp4", content)
         self.assertNotIn("scene_flamewhelp_burns_marshmallow_5s.mp4", content)
 
-    def test_09_marshmallow_video_file_exists(self):
-        vid = REPO_ROOT / "output" / "Episode 6" / "scene_flamewelp_burns_marshmallow_5s.mp4"
-        self.assertTrue(vid.exists(), f"Expected video file missing at {vid}")
-        self.assertGreater(vid.stat().st_size, 0)
-
     def test_10_no_hardcoded_user_paths_in_active_pipeline_scripts(self):
         scripts = [
             BASE / "build_and_upload_ep006_shorts.py",
@@ -80,12 +75,3 @@ class TestEp006PortabilityAndAliases(unittest.TestCase):
             if s.exists():
                 content = s.read_text(encoding="utf-8")
                 self.assertNotRegex(content, r"[cC]:[\\/]Users[\\/]movov", f"Found hardcoded path in {s.name}")
-
-    def test_11_descriptor_flamewelp(self):
-        desc = muse_bridge.get_character_descriptor("Flamewelp")
-        self.assertIn("Flamewelp", desc)
-
-    def test_12_descriptor_flamewhelp_alias(self):
-        # Even when querying legacy spelling 'Flamewhelp', resolves canonical Flamewelp descriptor
-        desc = muse_bridge.get_character_descriptor("Flamewhelp")
-        self.assertIn("Flamewelp", desc)

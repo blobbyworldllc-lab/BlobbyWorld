@@ -1,7 +1,7 @@
 {
   "project": {
     "name": "Blobby World Official",
-    "base_dir": "C:/Users/movov/Videos/BlobbyWorld",
+    "base_dir": ".",
     "episodes_dir": "pipeline/episodes",
     "queue_approved_dir": "pipeline/queue/approved",
     "queue_flagged_dir": "pipeline/queue/flagged",
@@ -10,6 +10,23 @@
     "ledger_file": "pipeline/token_ledger.json",
     "character_bible": "pipeline/character_bible.json"
   },
+  "llm": {
+    "backend": "claude_code",
+    "note": "claude_code = runs on your Claude subscription via the `claude` CLI (no API bill). api = pay-per-token ANTHROPIC_API_KEY using `models` below.",
+    "model": null,
+    "timeout_seconds": 900,
+    "script_timeout_seconds": 1800
+  },
+  "story_review": {
+    "min_score": 7,
+    "max_revisions": 2
+  },
+  "publish": {
+    "privacy": "public",
+    "category_id": "27",
+    "playlist": "Blobby World Adventures for Kids",
+    "shorts_stagger_hours": 24
+  },
   "models": {
     "creative_director": "claude-fable-5",
     "qa_vision": "claude-fable-5",
@@ -17,11 +34,6 @@
     "fallback_beta": "server-side-fallback-2026-06-01",
     "max_tokens_script": 32000,
     "max_tokens_vision": 2000
-  },
-  "llm": {
-    "backend": "claude_code",
-    "claude_code_command": "claude",
-    "model": "claude-fable-5"
   },
   "kling": {
     "url": "https://klingai.com",
@@ -36,7 +48,7 @@
     "max_words": 130,
     "max_characters_per_scene": 3,
     "style_suffix": "original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
-    "ending_anchor": "final shot: Mom, Vroom, and Zoom-Bot all together clearly visible in frame with the playroom background behind them",
+    "ending_anchor": "final shot: Mom, Viv, and Zoom-Bot all together clearly visible in frame with the playroom background behind them",
     "banned_terms": [
       "disney", "pixar", "dreamworks", "mickey", "elsa", "peppa", "bluey",
       "cocomelon", "pokemon", "mario", "minion", "baby shark", "paw patrol",
@@ -44,10 +56,38 @@
       "marvel", "spiderman", "batman", "moana"
     ]
   },
+  "muse": {
+    "transport": "file-queue bridge (docs/MUSE_BRIDGE.md); VIDEO_BRIDGE_DIR overrides bridge_dir",
+    "weekly_token_allowance": 1000000,
+    "warn_at_fraction": 0.8,
+    "clip_seconds_min": 8,
+    "clip_seconds_max": 12,
+    "aspect_ratio": "16:9",
+    "takes_per_beat": 2,
+    "max_prompt_words": 450,
+    "bridge_dir": "~/workspace/video-bridge",
+    "remote_bridge_dir": "~/workspace/video-bridge",
+    "poll_seconds": 60,
+    "job_timeout_minutes": 180,
+    "clips_per_watcher_run": 6,
+    "describe_characters": false,
+    "context_file": "intermuse_context"
+  },
   "qa": {
     "keyframes_per_clip": 4,
-    "max_regeneration_attempts": 2,
-    "reference_image": "branding/title_characters.png"
+    "max_regeneration_attempts": 3,
+    "reference_image": "branding/title_characters.png",
+    "technical": {
+      "min_seconds": 8,
+      "max_seconds": 12,
+      "duration_tolerance": 1.0,
+      "min_width": 1280,
+      "min_height": 720,
+      "sample_frames": 8,
+      "black_luma_max": 12.0,
+      "max_black_fraction": 0.25,
+      "frozen_diff_max": 0.25
+    }
   },
   "video": {
     "width": 3840,
@@ -60,17 +100,5 @@
     "grade_level": 2,
     "spelling_words_per_episode": 3,
     "math_concepts": ["counting to 100", "skip counting by 2s", "simple addition", "simple subtraction", "shapes", "comparing numbers"]
-  },
-  "muse_bridge": {
-    "bridge_dir": "pipeline/muse_bridge",
-    "inbox_dir": "pipeline/muse_bridge/inbox",
-    "outbox_dir": "pipeline/muse_bridge/outbox",
-    "takes_per_shot": 2,
-    "poll_interval_seconds": 2.0,
-    "timeout_seconds": 3600,
-    "character_sheet": "branding/character_sheet.png",
-    "title_image": "branding/title_characters.png",
-    "clips_per_worker_run": 6,
-    "worker_interval_minutes": 15
   }
 }

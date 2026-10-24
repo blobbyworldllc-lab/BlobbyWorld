@@ -27,9 +27,7 @@ Usage:
   python pipeline/qa_vision.py --beat ep001_beat_01 --video pipeline/downloads/ep001_beat_01.mp4
   python pipeline/qa_vision.py --beat ep001_beat_02 --video pipeline/downloads/ep001_beat_02.mp4 --previous-video pipeline/downloads/ep001_beat_01.mp4
 
-Backend:
-  - Claude Code (Default, Pro account): No API key needed, zero extra charge.
-  - Anthropic API: Opt-in via config.json ("llm": {"backend": "api"}).
+Requires ANTHROPIC_API_KEY and ffmpeg on PATH.
 """
 
 import argparse
@@ -44,6 +42,13 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = Path(__file__).parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
+
+import canon  # noqa: E402
+import llm  # noqa: E402
+from clip_gate import technical_qa  # noqa: E402
+
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 BIBLE = json.loads((BASE / "character_bible.json").read_text(encoding="utf-8-sig"))
 APPROVED = BASE / "queue" / "approved"
@@ -57,20 +62,18 @@ MIN_KEYFRAMES = 2
 SUBPROCESS_TIMEOUT_SECONDS = 30
 API_TIMEOUT_SECONDS = 60
 
-# Phase 6: the minimum defining characteristics the QA system must evaluate,
-# taken from the canonical bible entries themselves (character_bible.json's
-# "visual" / "visual_short" fields already describe hair, clothing, clothing
-# color, proportions, and facial features for both Mom and Vroom) — nothing
-# invented here beyond naming the six axes explicitly so the model must
-# address each one instead of folding them into one freeform judgment.
+# The locked traits from character_bible.json ("locks"), scored one by one
+# for every character so none can be folded into a single freeform judgment.
 TRAIT_NAMES = [
-    "hair", "clothing", "clothing_colors",
-    "body_proportions", "facial_characteristics", "distinctive_features",
+    "face", "skin_tone", "eyes", "hair", "top", "bottom", "shoes",
+    "relative_height", "body_proportions", "accessories",
 ]
+TRAIT_RESULTS = ["match", "mismatch", "insufficient_evidence", "not_applicable"]
+CORE_TRAITS = ("face", "hair", "top")
 
-# Phase 5 (separate presence from consistency) + Phase 6 (named trait
-# checklist) + Phase 4 (confidence/insufficient-evidence must be expressible,
-# not silently folded into a boolean).
+# Judged PER CHARACTER inside each frame: with Mom and Viv in one shot, a
+# single frame-level "hair: match" could not say whose hair. Also asks for a
+# headcount, since video models clone characters in group shots.
 VERDICT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -80,23 +83,33 @@ VERDICT_SCHEMA = {
                 "type": "object",
                 "properties": {
                     "frame_index": {"type": "integer"},
-                    "character_present": {"type": "boolean"},
-                    "identity_correct": {"type": ["boolean", "null"]},
                     "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
-                    "traits": {
-                        "type": "object",
-                        "properties": {
-                            t: {"type": "string",
-                                "enum": ["match", "mismatch", "insufficient_evidence", "not_applicable"]}
-                            for t in TRAIT_NAMES
+                    "duplicate_characters": {"type": "boolean"},
+                    "characters": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {"type": "string"},
+                                "present": {"type": "boolean"},
+                                "identity_correct": {"type": ["boolean", "null"]},
+                                "traits": {
+                                    "type": "object",
+                                    "properties": {t: {"type": "string", "enum": TRAIT_RESULTS}
+                                                   for t in TRAIT_NAMES},
+                                    "required": TRAIT_NAMES,
+                                    "additionalProperties": False,
+                                },
+                                "issues": {"type": "array", "items": {"type": "string"}},
+                            },
+                            "required": ["name", "present", "identity_correct", "traits", "issues"],
+                            "additionalProperties": False,
                         },
-                        "required": TRAIT_NAMES,
-                        "additionalProperties": False,
                     },
                     "issues": {"type": "array", "items": {"type": "string"}},
                 },
-                "required": ["frame_index", "character_present", "identity_correct",
-                             "confidence", "traits", "issues"],
+                "required": ["frame_index", "confidence", "duplicate_characters",
+                             "characters", "issues"],
                 "additionalProperties": False,
             },
         },
@@ -127,12 +140,72 @@ class QANeedsManualReview(Exception):
     Caught exactly once, at the top of process(), and converted into a
     recorded "needs_manual_review" status. Never caught-and-ignored, never
     allowed to become a silent PASS.
+
+    `unavailable=True` means the checker itself could not run (usage limit,
+    not signed in, network): the clip was not judged, so it can simply be
+    re-checked later without a human decision.
     """
 
+    def __init__(self, message: str, unavailable: bool = False):
+        super().__init__(message)
+        self.unavailable = unavailable
 
-class QACheckDeferred(QANeedsManualReview):
-    """Raised when the quality check could not run (e.g. Pro usage limit reached, backend unavailable)."""
-    pass
+
+def _image_block(path: Path, media_type: str) -> dict:
+    """API image block; '_path' lets the Claude Code backend open the file
+    instead (stripped before anything is sent to the API)."""
+    return {"type": "image", "_path": str(path),
+            "source": {"type": "base64", "media_type": media_type,
+                       "data": base64.standard_b64encode(Path(path).read_bytes()).decode()}}
+
+
+def _ask(content: list[dict], schema: dict, what: str) -> dict:
+    """Send one QA question via the configured backend; returns parsed JSON.
+    Failing to get an answer at all is QANeedsManualReview(unavailable=True)."""
+    if llm.backend(CONFIG) == "claude_code":
+        labelled, texts, label = [], [], "image"
+        for block in content:
+            if block["type"] == "text":
+                texts.append(block["text"])
+                label = block["text"].rstrip(":")
+            else:
+                labelled.append((label, Path(block["_path"])))
+        prompt = llm.image_list_text(labelled) + "\n\n" + "\n".join(texts)
+        settings = CONFIG.get("llm") or {}
+        try:
+            return llm.claude_code_json(prompt, schema, [p for _, p in labelled],
+                                        model=settings.get("model"),
+                                        timeout=int(settings.get("timeout_seconds", 900)))
+        except llm.LLMUnavailable as e:
+            raise QANeedsManualReview(f"{what} could not run: {e}", unavailable=True)
+
+    import anthropic
+    client = anthropic.Anthropic()
+    models = CONFIG["models"]
+    api_content = [{k: v for k, v in b.items() if k != "_path"} for b in content]
+    try:
+        response = client.beta.messages.create(
+            model=models["qa_vision"],
+            max_tokens=models["max_tokens_vision"],
+            betas=[models["fallback_beta"]],
+            fallbacks=[{"model": models["fallback"]}],
+            output_config={"format": {"type": "json_schema", "schema": schema}},
+            messages=[{"role": "user", "content": api_content}],
+            timeout=API_TIMEOUT_SECONDS,
+        )
+    except Exception as e:
+        # Any API-layer failure (network, auth, rate limit, timeout, server
+        # error, model unavailable) is fail-closed, not fail-open.
+        raise QANeedsManualReview(f"{what} API call failed: {e}", unavailable=True)
+
+    if response.stop_reason == "refusal":
+        raise QANeedsManualReview(f"{what} request was declined by safety classifiers")
+
+    try:
+        text_block = next(b.text for b in response.content if b.type == "text")
+        return json.loads(text_block)
+    except (StopIteration, json.JSONDecodeError) as e:
+        raise QANeedsManualReview(f"{what} response missing/invalid JSON text block: {e}")
 
 
 def extract_keyframes(video: Path, count: int) -> list[Path]:
@@ -223,12 +296,10 @@ def _load_reference_image() -> dict:
     its own frames, never true fidelity to canon. Missing/unreadable
     reference image is fail-closed, not skipped.
     """
-    global _CURRENT_REF_PATH
     ref_name = CONFIG["qa"].get("reference_image")
     if not ref_name:
         raise QANeedsManualReview("config.json qa.reference_image is not set")
     ref_path = (BASE.parent / ref_name)
-    _CURRENT_REF_PATH = ref_path
     if not ref_path.exists():
         raise QANeedsManualReview(f"reference image not found: {ref_path}")
     try:
@@ -238,6 +309,7 @@ def _load_reference_image() -> dict:
     media_type = "image/png" if ref_path.suffix.lower() == ".png" else "image/jpeg"
     return {
         "type": "image",
+        "_path": str(ref_path),
         "source": {
             "type": "base64",
             "media_type": media_type,
@@ -291,7 +363,6 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
     # unknown-character beat fails fast on a pure lookup error rather than
     # requiring a live API/import to even reach that check.
     expected = _resolve_expected_characters(beat["characters"])
-    models = CONFIG["models"]
 
     # Present the model with ONLY the canonical name, never the legacy alias
     # list, so nothing in the prompt or the eventual response can surface
@@ -305,103 +376,72 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
         {"type": "text", "text": "REFERENCE — canonical appearance (ground truth, do not deviate from this):"},
         _load_reference_image(),
     ]
+    sheet = BASE.parent / CONFIG["qa"].get("character_sheet", "branding/character_sheet.png")
+    if sheet.exists():
+        content += [
+            {"type": "text", "text": "REFERENCE — full-body character sheet (outfit, shoes, relative heights):"},
+            _image_block(sheet, "image/png"),
+        ]
+    # Per-character screenshots (e.g. exported from Muse's saved references):
+    # branding/characters/<key>/*.png|jpg, up to 3 per character.
+    for entry in expected:
+        key, full = canon.resolve(entry["name"], BIBLE)
+        # Folder may be named after the key or any alias spelling (e.g. an
+        # older "flamewhelp/" folder for Flamewelp).
+        roots = [BASE.parent / "branding" / "characters" / n
+                 for n in dict.fromkeys([key] + [canon._key(a) for a in full.get("aliases", [])])]
+        shots = sorted(p for d in roots if d.is_dir() for p in d.glob("*")
+                       if p.suffix.lower() in (".png", ".jpg", ".jpeg"))[:3]
+        for shot in shots:
+            content += [
+                {"type": "text", "text": f"REFERENCE — {entry['name']} ({shot.stem}):"},
+                _image_block(shot, "image/png" if shot.suffix.lower() == ".png" else "image/jpeg"),
+            ]
     for i, frame in enumerate(frames):
         content.append({"type": "text", "text": f"CLIP FRAME {i} — verify against the reference above:"})
-        content.append({
-            "type": "image",
-            "source": {
-                "type": "base64",
-                "media_type": "image/jpeg",
-                "data": base64.standard_b64encode(frame.read_bytes()).decode(),
-            },
-        })
+        content.append(_image_block(frame, "image/jpeg"))
     content.append({
         "type": "text",
         "text": (
             "These are keyframes from a generated animation clip for a children's "
-            "video, plus one labeled REFERENCE image showing the true canonical "
-            "appearance of the brand's characters. Refer to the protagonist child "
-            "ONLY by his current canonical name 'Vroom' in your response, even if "
-            "older production material used a different name — it is the same "
-            "character.\n\n"
-            "For EACH CLIP FRAME, judged independently against the REFERENCE image "
-            "(not against the other clip frames), report FOUR separate things — do "
-            "not collapse them into one judgment:\n"
-            "  (A) character_present: is the expected character even in this frame?\n"
-            "  (B) identity_correct: if present, is it clearly the SAME character as "
-            "the reference (not merely 'a child' or 'a woman', but the specific "
-            "person)? null if character_present is false.\n"
-            "  (C) traits: for each of hair, clothing, clothing_colors, "
-            "body_proportions, facial_characteristics, and distinctive_features, "
-            "report 'match' (matches reference), 'mismatch' (visibly differs), "
-            "'insufficient_evidence' (frame doesn't show this trait clearly enough "
-            "to judge — e.g. face turned away, trait occluded), or 'not_applicable'.\n"
-            "  (D) confidence: your overall confidence in this frame's judgment — "
-            "'low' if the frame is blurry, poorly lit, too small, or otherwise hard "
-            "to judge. Use 'low' honestly; it will route to manual human review "
-            "instead of an automatic pass or fail, which is the correct outcome "
-            "when you are not sure.\n\n"
-            f"EXPECTED CHARACTERS (text description, secondary to the reference image):\n"
-            f"{json.dumps(expected_for_prompt, indent=2)}\n\n"
-            f"GENERATION PROMPT USED:\n{beat['kling_prompt']}\n\n"
+            "video, plus REFERENCE images showing the true canonical appearance of "
+            "the brand's characters. Refer to characters ONLY by these canonical "
+            f"names: {', '.join(e['name'] for e in expected)} - older production "
+            "material may use other names for the same characters.\n\n"
+            "For EACH CLIP FRAME, judged independently against the REFERENCE images "
+            "(not against the other clip frames):\n"
+            "  - duplicate_characters: true if ANY character appears more than once "
+            "(two Moms, a second boy, a cloned robot).\n"
+            "  - characters: one entry for EVERY expected character, in the order "
+            "listed below, each with:\n"
+            "      present: is this character in the frame?\n"
+            "      identity_correct: is it clearly the SAME individual as the reference "
+            "(not just 'a boy' or 'a woman')? null if not present.\n"
+            "      traits: for each of face, skin_tone, eyes, hair, top, bottom, shoes, "
+            "relative_height (size compared to the other characters per the SIZE "
+            "rules), body_proportions (age/build) and accessories: 'match', "
+            "'mismatch' (visibly differs from the lock or reference), "
+            "'insufficient_evidence' (not visible enough to judge, e.g. legs out "
+            "of frame) or 'not_applicable' (e.g. relative_height with only one "
+            "character in frame).\n"
+            "      issues: short concrete descriptions of any mismatch.\n"
+            "  - confidence: 'low' if the frame is blurry, dark, tiny or otherwise "
+            "hard to judge. Use 'low' honestly; it routes to human review.\n\n"
+            "CHARACTER LOCKS (exact canon; any visible deviation is a mismatch):\n"
+            + "\n".join(canon.lock_text(e["name"], BIBLE) for e in expected)
+            + ("\n" + (canon.height_line([e["name"] for e in expected], BIBLE) or ""))
+            + f"\n\nGENERATION PROMPT USED:\n{beat.get('prompt') or beat['kling_prompt']}\n\n"
             "Also report dream_world_ok: whether the overall clip meets the "
             "dream-world standard (warm lighting, sparkle particles, depth layers, "
-            "no dark/scary/off-model content) — this is a clip-level judgment, not "
-            "per-frame.\n"
-            "If any frame has a real (not just uncertain) mismatch, also write "
-            "prompt_rewrite: an improved comma-separated Kling prompt (max 60 "
-            "words) that fixes the issues while keeping the same action and "
-            "canonical character descriptions. Otherwise prompt_rewrite must be "
-            "null."
+            "no dark/scary/off-model content) - a clip-level judgment.\n"
+            "If any frame has a real (not just uncertain) mismatch or duplicate, "
+            "write prompt_rewrite: the same generation prompt with the fix made "
+            "explicit (keep its structure, action and character locks). "
+            "Otherwise prompt_rewrite must be null."
         ),
     })
 
-    backend = CONFIG.get("llm", {}).get("backend", "claude_code")
-    is_fake_anthropic = "anthropic" in sys.modules and getattr(sys.modules["anthropic"], "__file__", None) is None
-
-    if backend == "claude_code" and not is_fake_anthropic:
-        import llm
-        try:
-            verdict = llm.call_llm(
-                prompt=content[-1]["text"],
-                schema=VERDICT_SCHEMA,
-                images=[ref_path] + frames if 'ref_path' in locals() else frames,
-                backend="claude_code",
-            )
-            if isinstance(verdict, str):
-                verdict = json.loads(verdict)
-        except (llm.LLMUsageLimitError, llm.LLMUnavailableError) as e:
-            raise QACheckDeferred(f"quality check could not run: {e}")
-        except Exception as e:
-            raise QANeedsManualReview(f"vision QA call failed: {e}")
-    else:
-        try:
-            import anthropic
-            client = anthropic.Anthropic()
-            response = client.beta.messages.create(
-                model=models["qa_vision"],
-                max_tokens=models["max_tokens_vision"],
-                betas=[models["fallback_beta"]],
-                fallbacks=[{"model": models["fallback"]}],
-                output_config={"format": {"type": "json_schema", "schema": VERDICT_SCHEMA}},
-                messages=[{"role": "user", "content": content}],
-                timeout=API_TIMEOUT_SECONDS,
-            )
-        except Exception as e:
-            # Any API-layer failure (network, auth, rate limit, timeout, server
-            # error, model unavailable) is fail-closed, not fail-open.
-            raise QANeedsManualReview(f"vision API call failed: {e}")
-
-        if response.stop_reason == "refusal":
-            raise QANeedsManualReview("vision QA request was declined by safety classifiers")
-
-        try:
-            text_block = next(b.text for b in response.content if b.type == "text")
-            verdict = json.loads(text_block)
-        except (StopIteration, json.JSONDecodeError) as e:
-            raise QANeedsManualReview(f"vision response missing/invalid JSON text block: {e}")
-
-
+    verdict = _ask(content, VERDICT_SCHEMA, "vision QA")
 
     # Schema-level validation even though output_config should enforce this —
     # a provider-side schema bug or partial response must not silently pass.
@@ -421,15 +461,11 @@ def continuity_qa(prev_frame: Path, curr_frame: Path) -> dict:
     hair, body proportions, facial appearance, accessories, environment,
     props). Optional - only called when a previous beat's video is supplied,
     since not every beat is adjacent to another in the same scene."""
-    models = CONFIG["models"]
-
     content = [
         {"type": "text", "text": "PREVIOUS BEAT — last frame:"},
-        {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
-                                      "data": base64.standard_b64encode(prev_frame.read_bytes()).decode()}},
+        _image_block(prev_frame, "image/jpeg"),
         {"type": "text", "text": "CURRENT BEAT — first frame:"},
-        {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
-                                      "data": base64.standard_b64encode(curr_frame.read_bytes()).decode()}},
+        _image_block(curr_frame, "image/jpeg"),
         {"type": "text", "text": (
             "These two frames are the end of one shot and the start of the very "
             "next shot in the same children's animated episode. Where the "
@@ -446,48 +482,7 @@ def continuity_qa(prev_frame: Path, curr_frame: Path) -> dict:
         )},
     ]
 
-    backend = CONFIG.get("llm", {}).get("backend", "claude_code")
-    is_fake_anthropic = "anthropic" in sys.modules and getattr(sys.modules["anthropic"], "__file__", None) is None
-
-    if backend == "claude_code" and not is_fake_anthropic:
-        import llm
-        try:
-            verdict = llm.call_llm(
-                prompt=content[-1]["text"],
-                schema=CONTINUITY_SCHEMA,
-                images=[prev_frame, curr_frame],
-                backend="claude_code",
-            )
-            if isinstance(verdict, str):
-                verdict = json.loads(verdict)
-        except (llm.LLMUsageLimitError, llm.LLMUnavailableError) as e:
-            raise QACheckDeferred(f"quality check could not run: {e}")
-        except Exception as e:
-            raise QANeedsManualReview(f"continuity QA call failed: {e}")
-    else:
-        try:
-            import anthropic
-            client = anthropic.Anthropic()
-            response = client.beta.messages.create(
-                model=models["qa_vision"],
-                max_tokens=models["max_tokens_vision"],
-                betas=[models["fallback_beta"]],
-                fallbacks=[{"model": models["fallback"]}],
-                output_config={"format": {"type": "json_schema", "schema": CONTINUITY_SCHEMA}},
-                messages=[{"role": "user", "content": content}],
-                timeout=API_TIMEOUT_SECONDS,
-            )
-        except Exception as e:
-            raise QANeedsManualReview(f"continuity vision API call failed: {e}")
-
-        if response.stop_reason == "refusal":
-            raise QANeedsManualReview("continuity QA request was declined by safety classifiers")
-
-        try:
-            text_block = next(b.text for b in response.content if b.type == "text")
-            verdict = json.loads(text_block)
-        except (StopIteration, json.JSONDecodeError) as e:
-            raise QANeedsManualReview(f"continuity response missing/invalid JSON text block: {e}")
+    verdict = _ask(content, CONTINUITY_SCHEMA, "continuity QA")
 
     if "consistent" not in verdict or "confidence" not in verdict:
         raise QANeedsManualReview(f"continuity response missing required fields: {verdict!r}")
@@ -495,46 +490,59 @@ def continuity_qa(prev_frame: Path, curr_frame: Path) -> dict:
     return verdict
 
 
-def _rollup(verdict: dict) -> tuple[str, list[str]]:
-    """Beat-level result from the per-frame verdicts. Returns
+def _rollup(verdict: dict, expected: list[str] | None = None,
+            may_be_absent: set[str] | None = None) -> tuple[str, list[str]]:
+    """Beat-level result from per-frame, per-character verdicts. Returns
     ('pass' | 'fail' | 'needs_manual_review', issues).
 
-    Priority: a definite, high-confidence problem on ANY frame is FAIL
-    (Phase 5/6: presence failure, identity failure, or a trait mismatch).
-    Only if no frame produced a definite failure, but some frame could not
-    be confidently judged (low confidence, or any trait marked
-    insufficient_evidence), the result is NEEDS_MANUAL_REVIEW rather than an
-    automatic PASS (Phase 4's core rule: never convert uncertainty into
-    PASS). Only when every frame is both definite AND clean is the result
-    PASS. A single bad frame is never averaged away by good ones (worst-of,
-    not mean-of)."""
+    Worst-of, never mean-of: a definite problem on ANY character in ANY frame
+    is FAIL (absent, wrong identity, trait mismatch, duplicate). If nothing
+    failed but something could not be judged (low confidence, insufficient
+    evidence, an expected character missing from the response), the result
+    is NEEDS_MANUAL_REVIEW. Only a clean, confident verdict is PASS.
+
+    `may_be_absent`: characters that enter or exit during the shot; they may
+    be missing from some frames but must appear in at least one."""
     issues = []
     any_fail = False
     any_uncertain = False
+    may_be_absent = {n.lower() for n in (may_be_absent or set())}
+    seen_present: dict[str, bool] = {}
+    core_seen: set[tuple[str, str]] = set()
 
     for fv in verdict["frame_verdicts"]:
         frame_issues = list(fv.get("issues", []))
-        if not fv["character_present"]:
+        if fv.get("duplicate_characters"):
             any_fail = True
-            frame_issues.append("expected character not present in frame")
-        elif fv["identity_correct"] is False:
-            any_fail = True
-            frame_issues.append("character present but identity does not match reference")
-        elif fv["identity_correct"] is None:
-            # Schema says identity_correct should be null only when
-            # character_present is false; if the model sent null with
-            # character_present true, that's an inconsistent/uncertain
-            # response, not a pass.
-            any_uncertain = True
-            frame_issues.append("identity_correct not reported despite character_present=true")
+            frame_issues.append("duplicate/cloned character in frame")
 
-        for trait, result in fv["traits"].items():
-            if result == "mismatch":
-                any_fail = True
-                frame_issues.append(f"{trait}: mismatch vs reference")
-            elif result == "insufficient_evidence":
+        reported = {c["name"].lower(): c for c in fv.get("characters", [])}
+        for name in expected or [c["name"] for c in fv.get("characters", [])]:
+            cv = reported.get(name.lower())
+            if cv is None:
                 any_uncertain = True
-                frame_issues.append(f"{trait}: insufficient evidence to judge")
+                frame_issues.append(f"{name}: not reported by the checker")
+                continue
+            seen_present[name] = seen_present.get(name, False) or cv["present"]
+            prefix = f"{name}: "
+            frame_issues.extend(prefix + i for i in cv.get("issues", []))
+            if not cv["present"]:
+                if name.lower() not in may_be_absent:
+                    any_fail = True
+                    frame_issues.append(prefix + "not present in frame")
+                continue
+            if cv["identity_correct"] is False:
+                any_fail = True
+                frame_issues.append(prefix + "identity does not match reference")
+            elif cv["identity_correct"] is None:
+                any_uncertain = True
+                frame_issues.append(prefix + "identity not reported despite present=true")
+            for trait, result in cv["traits"].items():
+                if result == "mismatch":
+                    any_fail = True
+                    frame_issues.append(prefix + f"{trait} mismatch vs canon")
+                elif result == "match" and trait in CORE_TRAITS:
+                    core_seen.add((name, trait))
 
         if fv["confidence"] == "low":
             any_uncertain = True
@@ -542,6 +550,19 @@ def _rollup(verdict: dict) -> tuple[str, list[str]]:
 
         if frame_issues:
             issues.extend(f"frame {fv['frame_index']}: {i}" for i in frame_issues)
+
+    for name, present in seen_present.items():
+        if not present:
+            any_fail = True
+            issues.append(f"{name}: never appears in the clip")
+        else:
+            # Face/hair/top may be hidden in some frames (turned away), but
+            # must be confirmed in at least one, or identity is unproven.
+            # Legs, shoes and height are often legitimately out of frame.
+            for trait in CORE_TRAITS:
+                if (name, trait) not in core_seen:
+                    any_uncertain = True
+                    issues.append(f"{name}: {trait} never clearly visible to confirm")
 
     if not verdict["dream_world_ok"]:
         any_fail = True
@@ -568,21 +589,47 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
 
     beat = json.loads(beat_file.read_text(encoding="utf-8-sig"))
 
-    def _mark_needs_review(reason: str) -> str:
+    def _mark_needs_review(reason: str, unavailable: bool = False) -> str:
         beat["status"] = "needs_manual_review"
         beat["qa_error"] = reason
+        if unavailable:
+            beat["qa_unavailable"] = True  # not judged: safe to re-check later
+        else:
+            beat.pop("qa_unavailable", None)
         beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"NEEDS_MANUAL_REVIEW - {beat_id}: {reason}")
         return "needs_manual_review"
+
+    # Level 1 (technical) runs first: a missing, corrupt, black, frozen or
+    # wrong-length clip is regenerated without spending a vision-model call.
+    try:
+        tech_verdict, tech_issues = technical_qa(video, CONFIG.get("qa", {}).get("technical"))
+    except Exception as e:  # fail closed, never leave the beat status untouched
+        return _mark_needs_review(f"technical QA error: {type(e).__name__}: {e}")
+    if tech_verdict == "needs_manual_review":
+        return _mark_needs_review("technical QA could not run: " + "; ".join(tech_issues))
+    if tech_verdict != "pass":
+        print(f"TECHNICAL FAIL - {beat_id}: {tech_issues}")
+        beat["attempts"] = beat.get("attempts", 0) + 1
+        beat["qa_issues"] = [f"technical: {i}" for i in tech_issues]
+        if beat["attempts"] > CONFIG["qa"]["max_regeneration_attempts"]:
+            beat["status"] = "qa_failed_final"
+            beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
+            return "qa_failed_final"
+        beat["status"] = "retry"  # same prompt: the clip was broken, not the prompt
+        RETRY.mkdir(parents=True, exist_ok=True)
+        (RETRY / f"{beat_id}.json").write_text(
+            json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
+        beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
+        return "retry"
 
     try:
         print(f"Extracting {CONFIG['qa']['keyframes_per_clip']} keyframes from {video.name}...")
         frames = extract_keyframes(video, CONFIG["qa"]["keyframes_per_clip"])
 
-        llm_cfg = CONFIG.get("llm", {})
-        backend_name = llm_cfg.get("backend", "claude_code")
-        qa_label = "claude_code" if backend_name == "claude_code" else CONFIG["models"]["qa_vision"]
-        print(f"Vision QA ({qa_label})...")
+        via = ("Claude Code (subscription)" if llm.backend(CONFIG) == "claude_code"
+               else f"API {CONFIG['models']['qa_vision']}")
+        print(f"Vision QA via {via}...")
         verdict = vision_qa(beat, frames)
 
         continuity_result = None
@@ -591,23 +638,22 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
             prev_last = extract_last_frame_at(previous_video)
             curr_first = extract_first_frame_at(video)
             continuity_result = continuity_qa(prev_last, curr_first)
-    except QACheckDeferred as e:
-        beat["status"] = "needs_manual_review"
-        beat["qa_error"] = f"the quality check could not run: {e}"
-        beat["unjudged"] = True
-        beat["checker_ran"] = False
-        beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"CHECK_DEFERRED - {beat_id}: the quality check could not run ({e})")
-        return "needs_manual_review"
     except QANeedsManualReview as e:
-        return _mark_needs_review(str(e))
+        return _mark_needs_review(str(e), unavailable=e.unavailable)
     except Exception as e:
         # Catch-all is intentional and is the fail-closed backstop: an
         # exception type nobody anticipated must still not fall through to
         # "beat status unchanged" (which is how the original bug hid).
         return _mark_needs_review(f"unexpected error: {type(e).__name__}: {e}")
 
-    outcome, issues = _rollup(verdict)
+    expected_names = [e["name"] for e in _resolve_expected_characters(beat["characters"])]
+    moving = set()
+    for n in (beat.get("enters") or []) + (beat.get("exits") or []):
+        try:
+            moving.add(canon.canonical_name(n, BIBLE))
+        except KeyError:
+            pass
+    outcome, issues = _rollup(verdict, expected_names, moving)
 
     if continuity_result is not None:
         if continuity_result["confidence"] == "low":
@@ -625,6 +671,7 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
         beat["status"] = "qa_passed"
         beat["video_file"] = str(video)
         beat.pop("qa_error", None)
+        beat.pop("qa_unavailable", None)
         beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"PASS - {beat_id} approved for final compile")
         return "qa_passed"
@@ -639,7 +686,10 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
         return "qa_failed_final"
 
     beat["status"] = "retry"
-    beat["kling_prompt"] = verdict["prompt_rewrite"] or beat["kling_prompt"]
+    if verdict["prompt_rewrite"]:
+        beat["kling_prompt"] = verdict["prompt_rewrite"]
+        if "prompt" in beat:
+            beat["prompt"] = verdict["prompt_rewrite"]
     beat["qa_issues"] = issues
     RETRY.mkdir(parents=True, exist_ok=True)
     (RETRY / f"{beat_id}.json").write_text(

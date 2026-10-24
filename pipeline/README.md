@@ -11,8 +11,6 @@ idea
  └─ creative_director.py (claude-fable-5 API) ..... episodes/epNNN/master_script.json
      └─ timeline_parser.py (local) ................ episodes/epNNN/beats.json
          └─ token_qa_gate.py (local) .............. queue/approved/*.json  (+ flagged/)
-             ├─ muse_bridge.py (Muse AI Bridge) ... inbox/ -> outbox/ multi-take generation,
-             │                                      continuity chaining (snapshot_id) & QA loop
              └─ [Claude Cowork + Chrome] .......... drives klingai.com per approved beat,
                                                     downloads MP4 -> downloads/<beat_id>.mp4,
                                                     then: token_qa_gate.py --commit <beat_id>
@@ -20,17 +18,6 @@ idea
                                                     fail -> rewritten prompt in queue/retry/
                      └─ run_pipeline.py --compile . epNNN_final_4K.mp4 + upload_package.json
 ```
-
-## Muse Bridge (Automated Generation & Continuity Engine)
-
-For automated generation using Muse AI:
-- `python pipeline/muse_bridge.py --episode epNNN`
-- Dispatches jobs to `inbox/`, waits for worker completion (handling the client partial-status bug), downloads all takes, runs sequential QA, and chains character continuity via `resume_from_snapshot_id`.
-- Manual approval / review commands:
-  - `python pipeline/muse_bridge.py approve <beat_id> --take <N>`
-  - `python pipeline/muse_bridge.py reject <beat_id>`
-  - `python pipeline/muse_bridge.py status --episode epNNN`
-- See [`docs/MUSE_BRIDGE.md`](../docs/MUSE_BRIDGE.md) for full setup and architecture details.
 
 ## Queue contract (for the UI Automator / Cowork)
 
@@ -43,6 +30,39 @@ Each `queue/approved/<beat_id>.json` contains:
 
 `queue/retry/` beats (rewritten by vision QA) take priority over new beats.
 `queue/flagged/` requires human review — never auto-generate those.
+
+## Gates that fail closed (Phase A)
+
+- `clip_gate.py <clip.mp4>` — technical QA (10-20 s, >=720p, not black, not
+  frozen, readable). `qa_vision.py` runs it first on every clip.
+- `run_pipeline.py --compile` builds only when EVERY beat is `qa_passed`.
+- `run_pipeline.py --episode epNNN --status` — per-stage state from
+  `episodes/epNNN/state.json`.
+- Tests: `python -m pytest -q pipeline/tests` (also run in GitHub Actions).
+
+## Episode flow (current)
+
+```
+run_pipeline.py --episode ep007 --idea "..."   script -> story gate -> AI story editor -> shot prompts
+muse_bridge.py run --episode ep007             Muse shots, QA, corrections, chained by snapshot
+(put the song at episodes/ep007/song.wav|mp3|m4a)
+run_pipeline.py --episode ep007 --compile       master + cut review, then title/chapters/thumbnail/3 Shorts
+run_pipeline.py --episode ep007 --publish       Telegram preview -> tap Publish -> YouTube
+analytics.py                                     daily: snapshots + channel learnings
+run_pipeline.py --episode ep008 --idea auto      next idea from what real viewers liked
+```
+
+Analytics needs the YouTube sign-in to include read-only Analytics access: re-run
+`python blobby_pipeline/auth_youtube.py` once. Run `python pipeline/analytics.py` daily
+(Windows Task Scheduler, or after each publish); it only queries videos whose 48h / 7d /
+28d snapshot is due. `analytics.py --report` prints the numbers. History is kept in
+pipeline/analytics/ and the lessons in pipeline/channel_learnings.json (both committed).
+
+Publishing needs, once on the laptop: `python blobby_pipeline/auth_youtube.py` signed in
+as the Blobby World channel (blobbyworldllc@gmail.com), and TELEGRAM_BOT_TOKEN /
+TELEGRAM_CHAT_ID in blobby_pipeline/.env. Settings: config.json -> "publish"
+(privacy, playlist, shorts_stagger_hours). Don't run blobby_pipeline/bot.py at the same
+time as `--publish` (both read the Telegram taps); either one handles the Publish button.
 
 ## Hard rules baked in
 
@@ -58,6 +78,10 @@ Each `queue/approved/<beat_id>.json` contains:
 
 ## Setup
 
-- Claude Code installed (`npm install -g @anthropic-ai/claude-code`) and logged into your Pro account (`claude`). No API key needed and zero extra billing (Pro by default). Opt-in pay-per-token API is available by setting `"backend": "api"` in `config.json`.
+- Script writing and vision QA run on your **Claude subscription** through the Claude Code
+  CLI (`config.json` → `llm.backend: "claude_code"`, the default). One-time: install Claude
+  Code, run `claude`, sign in with your Claude account. No API key, no extra bill; it counts
+  toward your plan's usage limits. Any `ANTHROPIC_API_KEY` is ignored for these calls so
+  nothing is billed by accident. (`llm.backend: "api"` switches to pay-per-token instead.)
 - Chrome logged into Blobby World Official + Kling AI (for the Cowork stage).
 - ffmpeg on PATH (already installed).

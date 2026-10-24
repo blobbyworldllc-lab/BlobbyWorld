@@ -53,15 +53,26 @@ def check_beat(beat: dict, remaining: int) -> list[str]:
     """Return a list of problems; empty list means approved."""
     problems = []
     rules = CONFIG["prompt_rules"]
-    prompt = beat["kling_prompt"]
+    prompt = beat.get("prompt") or beat["kling_prompt"]
+    is_muse = beat.get("provider") == "muse"
 
-    cost = CONFIG["kling"]["tokens_per_generation"]
-    if cost > remaining:
-        problems.append(f"budget: needs {cost} tokens, only {remaining} left this month")
+    if is_muse:
+        # Muse has a generous weekly allowance; the hard requirement is the
+        # full-body character sheet every shot is conditioned on.
+        req = beat.get("requires_reference")
+        if req and not (BASE.parent / req).exists():
+            problems.append(f"reference: {req} is missing; generate it once with "
+                            "docs/CHARACTER_SHEET_PROMPT.md before any shot")
+        max_words = CONFIG["muse"]["max_prompt_words"]
+    else:
+        cost = CONFIG["kling"]["tokens_per_generation"]
+        if cost > remaining:
+            problems.append(f"budget: needs {cost} tokens, only {remaining} left this month")
+        max_words = rules["max_words"]
 
     words = len(prompt.split())
-    if words > rules["max_words"]:
-        problems.append(f"complexity: {words} words > {rules['max_words']} max (trim for reliable generation)")
+    if words > max_words:
+        problems.append(f"complexity: {words} words > {max_words} max (trim for reliable generation)")
 
     if len(beat["characters"]) > rules["max_characters_per_scene"]:
         problems.append(f"complexity: {len(beat['characters'])} characters > {rules['max_characters_per_scene']} max")
@@ -101,16 +112,20 @@ def run_gate(episode_id: str):
             flagged += 1
         else:
             beat["status"] = "approved"
-            beat["token_cost"] = cost
+            approved += 1
+            if beat.get("provider") != "muse":
+                beat["token_cost"] = cost
+                projected -= cost
             (APPROVED / f"{beat['beat_id']}.json").write_text(
                 json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
-            approved += 1
-            projected -= cost
 
     beats_file.write_text(json.dumps(beats, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Token QA Gate: {approved} approved, {flagged} flagged, {free} free (asset/reuse)")
-    print(f"Budget: {ledger['spent']}/{limit} spent this month; "
-          f"episode will use {approved * cost}, leaving {projected}")
+    if any(b.get("provider") != "muse" for b in beats if b["status"] not in ("asset", "reuse")):
+        print(f"Kling budget: {ledger['spent']}/{limit} spent this month; leaving {projected}")
+    for b in beats:
+        if b["status"] == "flagged":
+            print(f"  FLAGGED {b['beat_id']}: {'; '.join(b['flag_reasons'])}")
 
 
 def commit(beat_id: str):
