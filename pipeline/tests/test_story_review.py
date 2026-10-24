@@ -1,0 +1,102 @@
+"""story_review.py: AI story editor loop (reviewer and writer faked)."""
+
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
+import llm  # noqa: E402
+import story_review as sr  # noqa: E402
+
+SAMPLE = json.loads((Path(__file__).parent / "fixtures" / "sample_master_script.json")
+                    .read_text(encoding="utf-8"))
+
+
+def _scores(**low):
+    s = {k: 8 for k in sr.CRITERIA}
+    s.update(low)
+    return {"scores": s, "scene_notes": [{"scene_id": 1, "problem": "slow open",
+                                          "fix": "start mid-bubble-explosion"}],
+            "overall_notes": ["add a gag in scene 4"], "strongest_moment": "Zoom-Bot in the bubble"}
+
+
+class FakeReviewer:
+    def __init__(self, *results):
+        self.results, self.prompts = list(results), []
+
+    def __call__(self, prompt, schema, **kw):
+        self.prompts.append(prompt)
+        r = self.results.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return copy.deepcopy(r)
+
+
+class TestStoryReview(unittest.TestCase):
+    def test_strong_script_passes_without_rewrite(self):
+        reviewer = FakeReviewer(_scores())
+        revise = mock.Mock()
+        script, result, history = sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer)
+        self.assertEqual(result["verdict"], "pass")
+        revise.assert_not_called()
+        self.assertIn("SCRIPT:", reviewer.prompts[0])
+        self.assertIn("Flamewelp", reviewer.prompts[0])
+
+    def test_weak_script_is_rewritten_with_notes_until_it_passes(self):
+        reviewer = FakeReviewer(_scores(hook=4, comedy=5), _scores())
+        improved = copy.deepcopy(SAMPLE)
+        improved["title"] = "Bubble Trouble 2"
+        revise = mock.Mock(return_value=improved)
+        script, result, history = sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer)
+        self.assertEqual(result["verdict"], "pass")
+        self.assertEqual(script["title"], "Bubble Trouble 2")
+        notes = revise.call_args[0][2]
+        self.assertIn("hook 4/10", notes)
+        self.assertIn("scene 1: slow open -> start mid-bubble-explosion", notes)
+        self.assertIn("Keep the strongest moment", notes)
+
+    def test_rewrite_that_breaks_flow_is_sent_back_not_reviewed(self):
+        reviewer = FakeReviewer(_scores(logic=5), _scores())
+        broken = copy.deepcopy(SAMPLE)
+        broken["scenes"][3]["location"] = "garden"   # jump with no transition
+        revise = mock.Mock(side_effect=[broken, copy.deepcopy(SAMPLE)])
+        script, result, history = sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer)
+        self.assertEqual(len(reviewer.prompts), 2, "the broken rewrite was never reviewed")
+        self.assertIn("broke these flow rules", revise.call_args_list[1][0][2])
+        self.assertTrue(any("rewrite_rejected" in h for h in history))
+        self.assertEqual(result["verdict"], "pass")
+
+    def test_gives_up_after_max_revisions(self):
+        reviewer = FakeReviewer(_scores(hook=3), _scores(hook=4), _scores(hook=5))
+        revise = mock.Mock(side_effect=lambda e, s, n: copy.deepcopy(s))
+        script, result, history = sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer,
+                                                       max_revisions=2)
+        self.assertEqual(result["verdict"], "fail")
+        self.assertEqual(revise.call_count, 2)
+        self.assertEqual([h.get("scores", {}).get("hook") for h in history], [3, 4, 5])
+
+    def test_reviewer_down_is_not_a_pass(self):
+        reviewer = FakeReviewer(llm.LLMUnavailable("usage limit"))
+        with self.assertRaises(sr.ReviewUnavailable):
+            sr.review_and_revise("ep900", SAMPLE, None, ask=reviewer)
+
+    def test_missing_score_is_not_a_pass(self):
+        bad = _scores()
+        del bad["scores"]["comedy"]
+        with self.assertRaises(sr.ReviewUnavailable):
+            sr.review(SAMPLE, ask=FakeReviewer(bad))
+
+    def test_score_floor_from_config(self):
+        with mock.patch.dict(sr.CONFIG, {"story_review": {"min_score": 9, "max_revisions": 0}}):
+            result = sr.review(SAMPLE, ask=FakeReviewer(_scores()))
+        self.assertEqual(result["verdict"], "fail")
+        self.assertEqual(set(result["weak"]), set(sr.CRITERIA))
+
+
+if __name__ == "__main__":
+    unittest.main()

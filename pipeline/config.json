@@ -17,6 +17,10 @@
     "timeout_seconds": 900,
     "script_timeout_seconds": 1800
   },
+  "story_review": {
+    "min_score": 7,
+    "max_revisions": 2
+  },
   "models": {
     "creative_director": "claude-fable-5",
     "qa_vision": "claude-fable-5",

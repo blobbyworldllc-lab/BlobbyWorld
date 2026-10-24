@@ -56,6 +56,28 @@ def stage_story_review(episode: str):
             + "\n  - ".join(result["errors"]))
     print("Story gate PASSED")
 
+    # AI story editor: hook, clarity, logic, comedy, characters, stakes,
+    # payoff, freshness. Rewrites the script with its notes until it passes.
+    import story_review
+    from creative_director import revise_master_script
+    ep_dir = BASE / "episodes" / episode
+    script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    try:
+        script, review, history = story_review.review_and_revise(
+            episode, script, revise=revise_master_script)
+    except story_review.ReviewUnavailable as e:
+        raise SystemExit(f"AI story review could not run ({e}); re-run when your plan's "
+                         "usage resets. The script is not passed until it's reviewed.")
+    (ep_dir / "master_script.json").write_text(
+        json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ep_dir / "story_ai_review.json").write_text(
+        json.dumps({**review, "history": history}, indent=2, ensure_ascii=False), encoding="utf-8")
+    scores = ", ".join(f"{k} {v}" for k, v in review["scores"].items())
+    if review["verdict"] != "pass":
+        raise SystemExit(f"AI story review FAILED after revisions ({scores}). Notes in "
+                         f"episodes/{episode}/story_ai_review.json; try a stronger idea.")
+    print(f"AI story review PASSED ({scores})")
+
 
 def stage_compile(episode: str):
     """Concatenate clips in beat order, upscale to 4K.

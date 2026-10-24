@@ -205,6 +205,26 @@ def generate_master_script(episode_id: str, idea: str) -> dict:
     return json.loads(text)
 
 
+def revise_master_script(episode_id: str, script: dict, notes: str) -> dict:
+    """Rewrite a script from the story editor's notes (same schema and rules)."""
+    prompt = (f"Revise the master script for episode '{episode_id}' using the story "
+              f"editor's notes. Keep what works (especially the strongest moment), fix "
+              f"every note, and keep all CLEAN FLOW rules. Return the full revised "
+              f"script; keep episode_id '{episode_id}'.\n\n"
+              f"EDITOR NOTES:\n{notes}\n\n"
+              f"CURRENT SCRIPT:\n{json.dumps(script, indent=2, ensure_ascii=False)}")
+    if llm.backend(CONFIG) == "claude_code":
+        settings = CONFIG.get("llm") or {}
+        try:
+            return llm.claude_code_json(prompt, MASTER_SCRIPT_SCHEMA,
+                                        system=build_system_prompt(),
+                                        model=settings.get("model"),
+                                        timeout=int(settings.get("script_timeout_seconds", 1800)))
+        except llm.LLMUnavailable as e:
+            raise RuntimeError(f"Script revision could not run: {e}")
+    raise RuntimeError("Script revision is only wired for llm.backend=claude_code")
+
+
 def save_master_script(script: dict) -> Path:
     ep_dir = BASE / "episodes" / script["episode_id"]
     ep_dir.mkdir(parents=True, exist_ok=True)
