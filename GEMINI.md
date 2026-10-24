@@ -141,7 +141,7 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
    - In any Python script loading environment variables (`bot.py`, `upload_youtube.py`, `upload_all_shorts.py`, etc.), always call `load_dotenv(dotenv_path=env_path, override=True)`.
    - Never allow system-level or user-level environment variables (e.g. Robinhood/trading bot tokens) to override `blobby_pipeline/.env`.
 2. **Dedicated Destination Bot**:
-   - Bot Token: `8678330941:AAG8gzg0Niek1RoBdHOuYUL9YRGo7uv4VgA` (`@blobby_world_bot`).
+   - Bot Token: stored only in `blobby_pipeline/.env` as `TELEGRAM_BOT_TOKEN` (`@blobby_world_bot`). Never paste it into code or docs.
    - Chat ID: `8776642470`.
 3. **Automated Publishing Alerts**:
    - Every YouTube video publish (long-form episode or vertical Short) must automatically dispatch a clickable link with formatted title to `@blobby_world_bot` immediately via `telegram_notify.py`.

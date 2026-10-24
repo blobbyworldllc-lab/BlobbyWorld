@@ -31,6 +31,15 @@ Each `queue/approved/<beat_id>.json` contains:
 `queue/retry/` beats (rewritten by vision QA) take priority over new beats.
 `queue/flagged/` requires human review — never auto-generate those.
 
+## Gates that fail closed (Phase A)
+
+- `clip_gate.py <clip.mp4>` — technical QA (10-20 s, >=720p, not black, not
+  frozen, readable). `qa_vision.py` runs it first on every clip.
+- `run_pipeline.py --compile` builds only when EVERY beat is `qa_passed`.
+- `run_pipeline.py --episode epNNN --status` — per-stage state from
+  `episodes/epNNN/state.json`.
+- Tests: `python -m pytest -q pipeline/tests` (also run in GitHub Actions).
+
 ## Hard rules baked in
 
 1. **100% original** — banned-terms check in the QA gate; character bible is the

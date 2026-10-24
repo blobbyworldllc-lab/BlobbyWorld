@@ -1,7 +1,7 @@
 {
   "project": {
     "name": "Blobby World Official",
-    "base_dir": "C:/Users/movov/Videos/BlobbyWorld",
+    "base_dir": ".",
     "episodes_dir": "pipeline/episodes",
     "queue_approved_dir": "pipeline/queue/approved",
     "queue_flagged_dir": "pipeline/queue/flagged",
@@ -39,10 +39,30 @@
       "marvel", "spiderman", "batman", "moana"
     ]
   },
+  "muse": {
+    "url": "browser (logged in on the laptop)",
+    "weekly_token_allowance": 1000000,
+    "warn_at_fraction": 0.8,
+    "clip_seconds_min": 10,
+    "clip_seconds_max": 20,
+    "aspect_ratio": "16:9",
+    "takes_per_beat": 2
+  },
   "qa": {
     "keyframes_per_clip": 4,
-    "max_regeneration_attempts": 2,
-    "reference_image": "branding/title_characters.png"
+    "max_regeneration_attempts": 3,
+    "reference_image": "branding/title_characters.png",
+    "technical": {
+      "min_seconds": 10,
+      "max_seconds": 20,
+      "duration_tolerance": 1.0,
+      "min_width": 1280,
+      "min_height": 720,
+      "sample_frames": 8,
+      "black_luma_max": 12.0,
+      "max_black_fraction": 0.25,
+      "frozen_diff_max": 0.25
+    }
   },
   "video": {
     "width": 3840,

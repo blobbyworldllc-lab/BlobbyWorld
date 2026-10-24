@@ -3,10 +3,13 @@ import sys
 from pathlib import Path
 import requests
 
-BOT_TOKEN = "8678330941:AAG8gzg0Niek1RoBdHOuYUL9YRGo7uv4VgA"
-CHAT_ID = "8776642470"
+# Same credential source as telegram_notify.py: blobby_pipeline/.env
+from telegram_notify import BLOBBY_TOKEN as BOT_TOKEN, BLOBBY_CHAT_ID as CHAT_ID
 
 def send_preview(audio_path, caption):
+    if not BOT_TOKEN:
+        print("TELEGRAM_BOT_TOKEN is not set (add it to blobby_pipeline/.env)")
+        return
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendAudio"
     p = Path(audio_path)
     if not p.exists():

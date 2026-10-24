@@ -46,11 +46,12 @@ if ffprobe_check.returncode != 0:
 print("ffprobe: OK")
 
 # Paths
-SCENES_FOLDER  = Path(r"C:\Users\movov\Videos\BlobbyWorld\Input\Scenes")
-SONG_PATH      = Path(r"C:\Users\movov\Videos\BlobbyWorld\Input\Song\Episode 1 - Dont Hurt Bugs.mp4")
-WATERMARK_PATH = Path(r"C:\Users\movov\Videos\BlobbyWorld\BlobbyWorld.png")
-OUTPUT_PATH    = Path(r"C:\Users\movov\Videos\BlobbyWorld\Output\BlobbyWorld_Episode1_PREVIEW.mp4")
-TEMP_FOLDER    = Path(r"C:\Users\movov\Videos\BlobbyWorld\temp")
+ROOT = Path(os.environ.get("BLOBBY_ROOT") or Path(__file__).resolve().parent)  # repo root
+SCENES_FOLDER  = ROOT / "Input" / "Scenes"
+SONG_PATH      = ROOT / "Input" / "Song" / "Episode 1 - Dont Hurt Bugs.mp4"
+WATERMARK_PATH = ROOT / "BlobbyWorld.png"
+OUTPUT_PATH    = ROOT / "Output" / "BlobbyWorld_Episode1_PREVIEW.mp4"
+TEMP_FOLDER    = ROOT / "temp"
 
 SCENES_FOLDER.mkdir(parents=True, exist_ok=True)
 SONG_PATH.parent.mkdir(parents=True, exist_ok=True)

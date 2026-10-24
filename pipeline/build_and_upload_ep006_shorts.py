@@ -17,7 +17,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from google.oauth2.credentials import Credentials
 
-BASE = Path(r"C:\Users\movov\Videos\BlobbyWorld")
+from paths import ROOT as BASE  # noqa: E402
 EP6_FINAL = BASE / "output" / "Episode 6" / "BlobbyWorld_Episode6_DisneyMaster_1080p.mp4"
 HOOK = BASE / "blobby_pipeline" / "assets" / "intro_snappy_hook.mp4"
 TOKEN_FILE = BASE / "blobby_pipeline" / "token.json"

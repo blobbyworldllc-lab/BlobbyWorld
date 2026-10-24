@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 from tqdm import tqdm
 
 # ── SECTION 2b: Paths ────────────────────────────────────────
-BASE    = r'C:\Users\movov\Videos\BlobbyWorld'
+BASE    = os.environ.get('BLOBBY_ROOT') or os.path.dirname(os.path.abspath(__file__))  # repo root
 PNG     = os.path.join(BASE, 'BlobbyWorld.png')
 SCRIPT  = os.path.join(BASE, 'Input', 'Screenplay', 'Episode 1 - Dont Hurt Bugs.txt')
 SONG    = os.path.join(BASE, 'Input', 'Song', 'Episode 1 - Dont Hurt Bugs.mp4')

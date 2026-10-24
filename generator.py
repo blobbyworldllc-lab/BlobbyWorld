@@ -74,14 +74,19 @@ async def generate_all_assets(storyboard: dict) -> dict:
 
     results = await asyncio.gather(*tasks, return_exceptions=True)
 
+    # Fail closed: a scene with no audio must stop the episode, not be skipped.
+    # Skipping it used to export an apparently complete but broken video.
+    failed = [(scene["scene_id"], r) for scene, r in zip(storyboard["scenes"], results)
+              if isinstance(r, Exception)]
+    if failed:
+        detail = "; ".join(f"{sid}: {type(e).__name__}: {e}" for sid, e in failed)
+        raise RuntimeError(f"Audio generation failed for {len(failed)} scene(s), "
+                           f"episode stopped: {detail}")
+
     # ── Phase 2: Video ────────────────────────────────────────────────
     print("\n Phase 2: Rendering 4K scene videos...")
     for i, scene in enumerate(storyboard["scenes"]):
         stype = scene.get("scene_type", "story")
-
-        if isinstance(results[i], Exception):
-            print(f"   ERROR audio {scene['scene_id']}: {results[i]}")
-            continue
 
         # Unpack result
         if isinstance(results[i], tuple):

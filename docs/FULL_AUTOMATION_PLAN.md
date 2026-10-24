@@ -13,8 +13,11 @@ This plan reuses what already exists in the repo and names what is missing.
   (1)      (2)              (3)                (4)       (5)         (6)         (7)        (8)        (9)         (10)
 ```
 
-Human touchpoints are limited to: (4) feeding Muse until an API/browser bridge
+Human touchpoints are limited to: (4) feeding Muse until the browser bridge
 exists, and (8) one-tap approve/reject on Telegram.
+
+The goal is not "automated", it is **an episode good enough to reach 1M views**.
+Automation only removes labour; the quality gates in §5 decide what ships.
 
 ## 2. Stage by stage
 
@@ -24,7 +27,7 @@ exists, and (8) one-tap approve/reject on Telegram.
 | 2 | **Script** | Exists | `pipeline/creative_director.py` → `master_script.json`. Add a retention-review pass: second model call scores hook / gag every 15–20 s / curiosity gap per `PRODUCTION_RULES.md`, rewrites weak beats before any clip is made. |
 | 3 | **Shot list + Muse prompts** | Partial | `timeline_parser.py` currently targets Kling (10 s, 16:9). Add a **Muse profile** in `pipeline/config.json` (10–20 s clips, preservation-lock prefix, 3-part prompt anatomy from `docs/MUSE_PROMPT_ENGINEERING_GUIDE.md`, "last shot" anchor). Emit one `queue/approved/<beat_id>.json` per clip. |
 | 4 | **Muse generation** | Manual | Behind a `ClipProvider` interface (see §3). |
-| 5 | **Clip QA** | Exists, weak | `qa_vision.py` + `blobby_pipeline/quality_gate.py`. Audit docs say the gate false-passed drift; fix first (§5). On fail, write a rewritten prompt to `queue/retry/`. |
+| 5 | **Clip QA** | Phase A done | `clip_gate.py` (technical, runs first) → `qa_vision.py` (identity + continuity). Broken clip → retry same prompt; drift → rewritten prompt in `queue/retry/`. |
 | 6 | **Assemble** | Many one-off scripts | Collapse `assemble_ep00X*.py` into one `assemble_episode.py` driven by `master_script.json`: concat clips, last-frame chaining (`extract_last_frame.py`), music from `audio/` + ducking (from `assemble_ep006_continuous_ducking.py`), captions (`subtitles/`), intro/outro cards. |
 | 7 | **Package** | Exists | `seo_publisher.py`, `viral_engine.py` (titles/tags), thumbnail picker from `prepare_ep006_youtube_package.py`, `shorts_engine.py` for 3 vertical Shorts per episode. |
 | 8 | **Review gate** | Exists | `blobby_pipeline/bot.py` + `telegram_notify.py`: send preview, approve/reject buttons. Nothing uploads without approval. |
@@ -33,14 +36,14 @@ exists, and (8) one-tap approve/reject on Telegram.
 
 ## 3. Muse: the one manual step
 
-Muse has no known public API, so build in this order and stop at the first
-that works:
+Muse runs in a browser on the laptop and has no known public API, so a
+browser bridge is realistic. Build in this order:
 
 1. **Drop-folder (works today).** Pipeline prints the next prompt and waits.
    You paste into Muse, drop the MP4 into `pipeline/downloads/<beat_id>.mp4`.
    A watcher (pattern already in `wait_and_upload.py`) picks it up and
    continues. Telegram pings you when a prompt is waiting.
-2. **Browser bridge.** Copy the pattern of `blobby_pipeline/gemini_web_engine.py`
+2. **Browser bridge (laptop only).** Copy the pattern of `blobby_pipeline/gemini_web_engine.py`
    (Playwright, dedicated browser profile, `--login` once): paste prompt,
    wait, download. Brittle if Muse changes its UI, so keep (1) as fallback.
 3. **API** if Muse ever exposes one.
@@ -80,36 +83,99 @@ bridge (phase F) the highest-value later step.
   80%, not a hard gate (see §3a).
 - Failures go to Telegram with the stage name and log tail.
 
-## 5. Prerequisites (fix before adding automation)
+## 5. Quality bar: analysis and planning for 1M views
 
-From your own audits (`00_AUDIT/`):
+Most of what decides views happens before the first Muse token is spent. Every
+gate below fails closed: an idea, script or cut that does not clear it goes
+back, it does not ship "good enough".
 
-1. QA false-pass (`QA_FALSE_PASS_ROOT_CAUSE.md`): add a known-bad test clip to
-   `pipeline/tests/` that the gate must fail.
-2. Crash-and-continue: assembly must stop and alert on any failed scene.
-3. Paths: configs hard-code `C:/Users/movov/...`. Make all paths repo-relative
-   or env-driven so the same code runs on Actions.
-4. Secrets: YouTube OAuth, Telegram, Anthropic/Gemini keys in env or Actions
-   secrets only. Confirm none are committed.
-5. Repetition: encode "no same visual beat 3× in one episode" as a check in the
-   stage-2 review pass.
+**Targets** (from `VIRAL_1M_VIEWS_PLAYBOOK.md`, to be re-baselined against
+the channel's own analytics after a few releases — they are aims, not
+guarantees): CTR 8–12%+, average percentage viewed 70–85%+ on long-form,
+Shorts viewed-vs-swiped 80%+ and loops > 100%.
+
+### 5.1 Before writing: concept analysis (`concept_score`)
+- **Packaging first.** Write the title (≤ 4 punchy words + theme) and describe
+  the thumbnail in one sentence *before* the script. If neither is instantly
+  clickable to a parent scrolling with a toddler, drop the idea.
+- **Demand check.** Score the idea against: what the channel's best videos
+  have in common (from analytics), what top toddler channels published in the
+  last 30 days, and evergreen search themes (vehicles, colours, counting,
+  bedtime, helping). Vehicles + gadgets + slapstick already lead per `GEMINI.md`.
+- **One-line hook.** The premise must fit one sentence with a visible goal and
+  obstacle ("Zoom-Bot must clean the room before Mom opens the door").
+
+### 5.2 Script review gate (`script_review` stage)
+A second model pass scores the script against `PRODUCTION_RULES.md` and
+`GEMINI.md`; any FAIL is rewritten before prompts are generated:
+- Hook: something moving and surprising on screen in the first 3–5 s; no slow
+  intro before the hook.
+- New visual idea at least every 5–10 s; slapstick gag every 15–20 s.
+- Every lyric that names an action has a beat that shows that exact action.
+- Each shot ends on a curiosity gap; ending is satisfying and loopable.
+- Stunts and collisions: joyful faces only (no bored/neutral reactions).
+- Repetition: no clip reused verbatim; any repeated shot type < 20% of runtime.
+- Toddler clarity: max 3 characters per shot, one action per shot.
+
+### 5.3 Clip gate (`clip_qa` stage) — built in Phase A
+- Level 1 technical (`clip_gate.py`): length 10–20 s, ≥ 720p, not black, not
+  frozen, readable. Runs before any API call.
+- Level 3–4 vision (`qa_vision.py`): character identity per frame against the
+  reference image, continuity with the previous beat.
+- With 2 takes per beat, the best-scoring take is kept.
+
+### 5.4 Cut review (`assemble` → `review`)
+- No dead air (audio silence > 1 s), no shot longer than ~8 s without a cut or
+  camera move, music on the downbeat at every cut.
+- Telegram review sends the first 30 s separately: if the first 30 s are not
+  gripping, the episode does not ship.
+
+### 5.5 After publishing: learn (`analytics` loop)
+- At 48 h and 7 days record CTR, APV, first-30 s retention and the biggest
+  retention drop timestamp per video.
+- Map each drop back to its beat in `master_script.json`; feed "what lost
+  viewers" and "what held them" into the concept score and script review.
+- Use YouTube's thumbnail Test & Compare on every long-form upload.
+
+## 5a. Prerequisites — Phase A (done)
+
+Fixed in Phase A, from your own audits (`00_AUDIT/`):
+
+1. **QA gate**: `pipeline/clip_gate.py` adds Level 1 technical QA and a shared
+   `require_qa_passed()` guard. `run_pipeline.py --compile` now refuses to
+   build unless every beat is `qa_passed` (it used to silently drop the rest).
+   Real known-bad clips (black, half-black, frozen, too short/long, low-res,
+   corrupt, empty) are rendered in `pipeline/tests/test_clip_gate.py` and must
+   all fail.
+2. **Crash-and-continue**: `generator.py` and `renderer/assembler.py` now stop
+   on any failed or missing scene instead of skipping it.
+3. **Paths**: `pipeline/paths.py`; no `C:\Users\movov\...` paths remain in
+   code. Override with `BLOBBY_ROOT` / `BLOBBY_PREVIEW_DIR`.
+4. **Secrets**: the committed Telegram bot token was moved to
+   `blobby_pipeline/.env`. It is still in git history, so it must be revoked
+   with @BotFather and replaced.
+5. **State file**: `pipeline/episode_state.py` (`state.json` per episode);
+   `run_pipeline.py --status` prints it.
+6. **CI**: `.github/workflows/tests.yml` runs `pipeline/tests` on every push.
+
+Still open: the ep004–ep006 one-off assemblers bypass QA; they are replaced
+by the single `assemble_episode.py` in Phase D rather than patched one by one.
 
 ## 6. Build order
 
 | Phase | Deliverable | Result |
 |---|---|---|
-| A | Fix QA false-pass, repo-relative paths, state file | Safe foundation |
-| B | Muse profile + drop-folder provider + watcher | Script → prompts → clips with no manual file shuffling |
-| C | `assemble_episode.py` (replaces per-episode scripts) | Clips → finished master automatically |
-| D | Package + Shorts + Telegram approval + `publish_episode.py` | One-tap publish |
-| E | Idea queue + analytics loop + cron | Runs weekly with no input |
-| F | Muse browser bridge | Removes last manual step |
+| A ✅ | Clip gate, fail-closed compile, repo-relative paths, state file, secrets out, CI | Safe foundation |
+| B | Muse profile in `timeline_parser.py` + drop-folder watcher + Muse browser bridge (laptop) | Script → clips without copy/paste |
+| C | Quality planning: `concept_score` + `script_review` stage (§5.1–5.2) | Only strong ideas and scripts reach Muse |
+| D | `assemble_episode.py` (replaces per-episode scripts) + cut review checks (§5.4) | Clips → finished master automatically |
+| E | Package + Shorts + Telegram approval + `publish_episode.py` | One-tap publish |
+| F | Analytics loop (§5.5) + idea queue + cron | Each release improves the next |
 
-After phase D your effort per episode is: paste prompts into Muse, tap approve.
-After phase F it is: tap approve.
+The browser bridge moved up to Phase B because Muse runs in a laptop browser.
+After Phase E your effort per episode is: tap approve.
 
 ## 7. Open questions
 
-- Does Muse offer an API, or only a web UI?
 - Target cadence (episodes per week, Shorts per episode)?
 - Does assembly run on your PC or in Actions?

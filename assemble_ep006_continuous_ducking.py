@@ -1,3 +1,4 @@
+import os
 import subprocess
 from pathlib import Path
 
@@ -6,7 +7,9 @@ song_src = r"output/Episode 6/ep006_official_gemini_soundtrack.wav"
 work_dir = Path(r"pipeline/episodes/ep006/master_gemini_sync")
 work_dir.mkdir(parents=True, exist_ok=True)
 final_out = Path(r"output/Episode 6/BlobbyWorld_Episode6_True_Final_Master_1080p.mp4")
-preview_out = Path(r"C:\Users\movov\.gemini\antigravity\brain\f1e4ec37-170a-4a1a-b822-0cf6071ddfe5\BlobbyWorld_Episode6_Master_Preview.mp4")
+preview_dir = Path(os.environ.get("BLOBBY_PREVIEW_DIR") or "scratch/previews")
+preview_dir.mkdir(parents=True, exist_ok=True)
+preview_out = preview_dir / "BlobbyWorld_Episode6_Master_Preview.mp4"
 
 # Total video duration: 155.58s
 # 0.00 - 5.04s: Intro theme brand wave

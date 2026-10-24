@@ -3,9 +3,9 @@ Blobby World Automated Content Pipeline - Orchestrator
 
 Router-Worker flow:
   1. creative_director.py  (Fable 5 API)      master script
-  2. timeline_parser.py    (local)            timestamped beats + Kling prompts
+  2. timeline_parser.py    (local)            timestamped beats + clip prompts
   3. token_qa_gate.py      (local)            budget + complexity + originality gate
-  4. [Claude Cowork]       (Chrome UI)        reads queue/approved, drives klingai.com,
+  4. [Claude Cowork]       (Chrome UI)        reads queue/approved, drives the Muse web UI,
                                               downloads MP4s to pipeline/downloads/
   5. qa_vision.py          (FFmpeg + Fable 5) keyframe consistency check / retry loop
   6. compile + seo_publisher.py (local)       final 4K MP4 + upload package
@@ -43,18 +43,17 @@ def stage_parse_and_gate(episode: str):
 
 
 def stage_compile(episode: str):
-    """Concatenate QA-passed clips in beat order, upscale to 4K."""
-    ep_dir = BASE / "episodes" / episode
-    beats = sorted(APPROVED.glob(f"{episode}_beat_*.json"))
-    clips = []
-    for f in beats:
-        beat = json.loads(f.read_text(encoding="utf-8-sig"))
-        if beat.get("status") == "qa_passed" and beat.get("video_file"):
-            clips.append(Path(beat["video_file"]))
+    """Concatenate clips in beat order, upscale to 4K.
 
-    if not clips:
-        print("No QA-passed clips to compile yet.")
-        return
+    Fails closed: every beat of the episode must be qa_passed with an existing
+    video_file. Previously this compiled whatever subset had passed and
+    silently dropped the rest, which can ship an episode with missing beats."""
+    from clip_gate import require_qa_passed
+    ep_dir = BASE / "episodes" / episode
+    beat_ids = [f.stem for f in sorted(APPROVED.glob(f"{episode}_beat_*.json"))]
+    if not beat_ids:
+        raise SystemExit(f"No beats found for {episode} in {APPROVED}")
+    clips = require_qa_passed(beat_ids, APPROVED)  # raises QAGateBlocked
 
     v = CONFIG["video"]
     concat_list = ep_dir / "concat.txt"
@@ -71,6 +70,17 @@ def stage_compile(episode: str):
         "-pix_fmt", "yuv420p", str(out), "-y",
     ], check=True)
     print(f"Final video: {out}")
+    return out
+
+
+def stage_package(episode: str):
+    from seo_publisher import build_package
+    script = json.loads((BASE / "episodes" / episode / "master_script.json")
+                        .read_text(encoding="utf-8-sig"))
+    package = build_package(script)
+    out = BASE / "episodes" / episode / "upload_package.json"
+    out.write_text(json.dumps(package, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Upload package: {out}")
 
 
 def main():
@@ -80,29 +90,36 @@ def main():
     ap.add_argument("--compile", action="store_true")
     ap.add_argument("--skip-generate", action="store_true",
                     help="master_script.json already exists")
+    ap.add_argument("--status", action="store_true",
+                    help="print the episode's stage status and exit")
     args = ap.parse_args()
 
     sys.path.insert(0, str(BASE))
+    from episode_state import EpisodeState
+    state = EpisodeState(args.episode)
+
+    if args.status:
+        print(state.summary())
+        return
 
     if args.compile:
-        stage_compile(args.episode)
-        from seo_publisher import build_package
-        script = json.loads((BASE / "episodes" / args.episode / "master_script.json")
-                            .read_text(encoding="utf-8-sig"))
-        package = build_package(script)
-        out = BASE / "episodes" / args.episode / "upload_package.json"
-        out.write_text(json.dumps(package, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"Upload package: {out}")
+        with state.stage("assemble"):
+            stage_compile(args.episode)
+        with state.stage("package"):
+            stage_package(args.episode)
         return
 
     if not args.skip_generate:
         if not args.idea:
             ap.error("--idea is required unless --skip-generate")
-        stage_generate(args.episode, args.idea)
+        with state.stage("script", note=args.idea):
+            stage_generate(args.episode, args.idea)
 
-    stage_parse_and_gate(args.episode)
-    print("\nNext: Claude Cowork processes pipeline/queue/approved/ against "
-          "klingai.com, then run qa_vision.py per clip, then --compile.")
+    with state.stage("parse_gate"):
+        stage_parse_and_gate(args.episode)
+    print("\nNext: generate each queue/approved/ prompt in Muse, save clips to "
+          "pipeline/downloads/<beat_id>.mp4, run qa_vision.py per clip, then --compile.")
+    print(state.summary())
 
 
 if __name__ == "__main__":

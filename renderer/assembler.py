@@ -17,18 +17,24 @@ def assemble_final_video(storyboard: dict) -> VideoFileClip:
     Returns the assembled VideoFileClip (no audio — added by main.py).
     """
     clips = []
+    problems = []
 
+    # Fail closed: every scene must load. A missing or unreadable scene used to
+    # be skipped with a warning, exporting a video with holes in the story.
     for scene in storyboard.get("scenes", []):
         video_path = scene.get("assets", {}).get("video_path")
         if not video_path or not os.path.exists(video_path):
-            print(f"   SKIP {scene.get('scene_id')}: video not found")
+            problems.append(f"{scene.get('scene_id')}: video not found ({video_path})")
             continue
         try:
             clip = VideoFileClip(video_path, target_resolution=(VIDEO_HEIGHT, VIDEO_WIDTH))
             clips.append(clip)
         except Exception as e:
-            print(f"   WARNING: Could not load {video_path}: {e}")
+            problems.append(f"{scene.get('scene_id')}: could not load {video_path}: {e}")
 
+    if problems:
+        raise RuntimeError(f"Assembly stopped, {len(problems)} scene(s) unusable:\n  "
+                           + "\n  ".join(problems))
     if not clips:
         raise RuntimeError("No scene clips found to assemble!")
 

@@ -14,8 +14,9 @@ load_dotenv("blobby_pipeline/.env")
 # Audio Config
 SAMPLE_RATE = 48000
 TOTAL_DURATION = 155.62
-OUT_DIR = Path(r"C:\Users\movov\Videos\BlobbyWorld\output\Episode 6")
-TEMP_DIR = Path(r"C:\Users\movov\Videos\BlobbyWorld\scratch\ep006_musical")
+ROOT = Path(os.environ.get("BLOBBY_ROOT") or Path(__file__).resolve().parent.parent)  # repo root
+OUT_DIR = ROOT / "output" / "Episode 6"
+TEMP_DIR = ROOT / "scratch" / "ep006_musical"
 TEMP_DIR.mkdir(parents=True, exist_ok=True)
 
 # Collect all 7 Gemini API keys for auto-rotation

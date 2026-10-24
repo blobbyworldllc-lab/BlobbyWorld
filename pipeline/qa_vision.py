@@ -42,6 +42,11 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = Path(__file__).parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
+
+from clip_gate import technical_qa  # noqa: E402
+
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 BIBLE = json.loads((BASE / "character_bible.json").read_text(encoding="utf-8-sig"))
 APPROVED = BASE / "queue" / "approved"
@@ -528,6 +533,29 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
         beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"NEEDS_MANUAL_REVIEW - {beat_id}: {reason}")
         return "needs_manual_review"
+
+    # Level 1 (technical) runs first: a missing, corrupt, black, frozen or
+    # wrong-length clip is regenerated without spending a vision-model call.
+    try:
+        tech_verdict, tech_issues = technical_qa(video, CONFIG.get("qa", {}).get("technical"))
+    except Exception as e:  # fail closed, never leave the beat status untouched
+        return _mark_needs_review(f"technical QA error: {type(e).__name__}: {e}")
+    if tech_verdict == "needs_manual_review":
+        return _mark_needs_review("technical QA could not run: " + "; ".join(tech_issues))
+    if tech_verdict != "pass":
+        print(f"TECHNICAL FAIL - {beat_id}: {tech_issues}")
+        beat["attempts"] = beat.get("attempts", 0) + 1
+        beat["qa_issues"] = [f"technical: {i}" for i in tech_issues]
+        if beat["attempts"] > CONFIG["qa"]["max_regeneration_attempts"]:
+            beat["status"] = "qa_failed_final"
+            beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
+            return "qa_failed_final"
+        beat["status"] = "retry"  # same prompt: the clip was broken, not the prompt
+        RETRY.mkdir(parents=True, exist_ok=True)
+        (RETRY / f"{beat_id}.json").write_text(
+            json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
+        beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
+        return "retry"
 
     try:
         print(f"Extracting {CONFIG['qa']['keyframes_per_clip']} keyframes from {video.name}...")

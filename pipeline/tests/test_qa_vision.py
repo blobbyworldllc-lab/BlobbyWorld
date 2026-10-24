@@ -125,6 +125,12 @@ class QAVisionTestBase(unittest.TestCase):
         self.video = self.tmp / "pipeline" / "downloads" / f"{self.beat_id}.mp4"
         self.video.write_bytes(b"fake mp4 bytes")
 
+        # These tests exercise the vision logic on fake bytes; Level 1
+        # technical QA is covered with real clips in test_clip_gate.py.
+        tech = mock.patch.object(qa_vision, "technical_qa", return_value=("pass", []))
+        tech.start()
+        self.addCleanup(tech.stop)
+
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
         sys.modules.pop("qa_vision", None)
@@ -453,6 +459,50 @@ class TestStoryPacingCapabilityCheck(unittest.TestCase):
     def test_low_reuse_ratio_passes(self):
         beats = [{"status": "reuse"}] * 1 + [{"status": "approved"}] * 9
         self.assertEqual(self.chorus_ratio_warning(beats), "PASS")
+
+
+class TestTechnicalGateRunsFirst(QAVisionTestBase):
+    """A broken clip (black/frozen/corrupt) is sent back for regeneration with
+    the SAME prompt and never reaches the vision model."""
+
+    def _no_api(self, **kw):
+        raise AssertionError("vision model must not be called for a broken clip")
+
+    def test_technical_fail_retries_without_api_call(self):
+        _install_fake_anthropic(self._no_api)
+        with mock.patch.object(self.qa_vision, "technical_qa",
+                               return_value=("fail", ["100% of sampled frames are black"])):
+            result = self.qa_vision.process(self.beat_id, self.video)
+        self.assertEqual(result, "retry")
+        beat = self._read_beat()
+        self.assertEqual(beat["status"], "retry")
+        self.assertEqual(beat["attempts"], 1)
+        self.assertEqual(beat["kling_prompt"], self.beat["kling_prompt"])
+        self.assertTrue((self.qa_vision.RETRY / f"{self.beat_id}.json").exists())
+
+    def test_technical_fail_after_max_attempts_is_final(self):
+        _install_fake_anthropic(self._no_api)
+        beat = dict(self.beat, attempts=self.qa_vision.CONFIG["qa"]["max_regeneration_attempts"])
+        self._beat_file().write_text(json.dumps(beat))
+        with mock.patch.object(self.qa_vision, "technical_qa",
+                               return_value=("fail", ["clip looks frozen"])):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video), "qa_failed_final")
+        self.assertEqual(self._read_beat()["status"], "qa_failed_final")
+
+    def test_technical_check_crash_needs_review(self):
+        _install_fake_anthropic(self._no_api)
+        with mock.patch.object(self.qa_vision, "technical_qa", side_effect=MemoryError("x")):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video),
+                             "needs_manual_review")
+        self.assertEqual(self._read_beat()["status"], "needs_manual_review")
+
+    def test_technical_check_unavailable_needs_review(self):
+        _install_fake_anthropic(self._no_api)
+        with mock.patch.object(self.qa_vision, "technical_qa",
+                               return_value=("needs_manual_review", ["ffprobe not installed"])):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video),
+                             "needs_manual_review")
+        self.assertNotEqual(self._read_beat()["status"], "qa_passed")
 
 
 if __name__ == "__main__":

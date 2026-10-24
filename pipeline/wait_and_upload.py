@@ -2,7 +2,9 @@ import time
 import subprocess
 from pathlib import Path
 
-token_path = Path(r"C:\Users\movov\Videos\BlobbyWorld\blobby_pipeline\token.json")
+from paths import BLOBBY_PIPELINE
+
+token_path = BLOBBY_PIPELINE / "token.json"
 old_mtime = token_path.stat().st_mtime if token_path.exists() else 0
 
 print("Waiting indefinitely for YouTube OAuth authorization to complete...", flush=True)
