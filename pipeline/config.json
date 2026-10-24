@@ -18,6 +18,11 @@
     "max_tokens_script": 32000,
     "max_tokens_vision": 2000
   },
+  "llm": {
+    "backend": "claude_code",
+    "claude_code_command": "claude",
+    "model": "claude-fable-5"
+  },
   "kling": {
     "url": "https://klingai.com",
     "monthly_token_limit": 3000,

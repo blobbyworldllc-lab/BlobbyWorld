@@ -58,6 +58,6 @@ Each `queue/approved/<beat_id>.json` contains:
 
 ## Setup
 
-- `ANTHROPIC_API_KEY` must be set for creative_director.py and qa_vision.py.
+- Claude Code installed (`npm install -g @anthropic-ai/claude-code`) and logged into your Pro account (`claude`). No API key needed and zero extra billing (Pro by default). Opt-in pay-per-token API is available by setting `"backend": "api"` in `config.json`.
 - Chrome logged into Blobby World Official + Kling AI (for the Cowork stage).
 - ffmpeg on PATH (already installed).

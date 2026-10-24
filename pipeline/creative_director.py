@@ -1,4 +1,4 @@
-﻿"""
+"""
 Stage 1 — The Creative Director (Fable 5 API)
 
 Generates the master episode script: plot, dialogue, original song lyrics,
@@ -7,11 +7,9 @@ and grade-2 educational hooks, grounded in the character bible.
 Usage:
   python pipeline/creative_director.py --episode ep001 --idea "Blobby and Wobble learn to count clouds"
 
-Requires ANTHROPIC_API_KEY in the environment.
-Notes:
-  - claude-fable-5: thinking is always on (no `thinking` param), and a
-    server-side fallback to claude-opus-4-8 is enabled so a rare safety-
-    classifier false positive doesn't kill an overnight run.
+Backend:
+  - Claude Code (Default, Pro account): No API key needed, zero extra charge.
+  - Anthropic API: Opt-in via config.json ("llm": {"backend": "api"}).
 """
 
 import argparse
@@ -114,38 +112,48 @@ HARD RULES:
 
 
 def generate_master_script(episode_id: str, idea: str) -> dict:
-    import anthropic
+    import llm
 
-    client = anthropic.Anthropic()
-    models = CONFIG["models"]
+    prompt = (
+        f"Write the master script for episode '{episode_id}'.\n"
+        f"Episode idea: {idea}\n"
+        f"Set episode_id to '{episode_id}'."
+    )
 
-    with client.beta.messages.stream(
-        model=models["creative_director"],
-        max_tokens=models["max_tokens_script"],
-        betas=[models["fallback_beta"]],
-        fallbacks=[{"model": models["fallback"]}],
-        system=build_system_prompt(),
-        output_config={
-            "effort": "high",
-            "format": {"type": "json_schema", "schema": MASTER_SCRIPT_SCHEMA},
-        },
-        messages=[{
-            "role": "user",
-            "content": (
-                f"Write the master script for episode '{episode_id}'.\n"
-                f"Episode idea: {idea}\n"
-                f"Set episode_id to '{episode_id}'."
-            ),
-        }],
-    ) as stream:
-        response = stream.get_final_message()
+    backend = CONFIG.get("llm", {}).get("backend", "claude_code")
+    if backend == "api":
+        import anthropic
+        client = anthropic.Anthropic()
+        models = CONFIG["models"]
+        with client.beta.messages.stream(
+            model=models["creative_director"],
+            max_tokens=models["max_tokens_script"],
+            betas=[models["fallback_beta"]],
+            fallbacks=[{"model": models["fallback"]}],
+            system=build_system_prompt(),
+            output_config={
+                "effort": "high",
+                "format": {"type": "json_schema", "schema": MASTER_SCRIPT_SCHEMA},
+            },
+            messages=[{"role": "user", "content": prompt}],
+        ) as stream:
+            response = stream.get_final_message()
+        if response.stop_reason == "refusal":
+            detail = response.stop_details.explanation if response.stop_details else "no detail"
+            raise RuntimeError(f"Model declined the request (refusal): {detail}")
+        text = next(b.text for b in response.content if b.type == "text")
+        return json.loads(text)
 
-    if response.stop_reason == "refusal":
-        detail = response.stop_details.explanation if response.stop_details else "no detail"
-        raise RuntimeError(f"Model declined the request (refusal): {detail}")
-
-    text = next(b.text for b in response.content if b.type == "text")
-    return json.loads(text)
+    # Claude Code runner (default, Pro plan)
+    result = llm.call_llm(
+        prompt=prompt,
+        schema=MASTER_SCRIPT_SCHEMA,
+        system_prompt=build_system_prompt(),
+        backend="claude_code",
+    )
+    if isinstance(result, str):
+        return json.loads(result)
+    return result
 
 
 def save_master_script(script: dict) -> Path:
@@ -162,7 +170,9 @@ def main():
     ap.add_argument("--idea", required=True, help="one-line episode idea")
     args = ap.parse_args()
 
-    print(f"Creative Director ({CONFIG['models']['creative_director']}) writing {args.episode}...")
+    backend = CONFIG.get("llm", {}).get("backend", "claude_code")
+    model_label = "claude_code" if backend == "claude_code" else CONFIG["models"]["creative_director"]
+    print(f"Creative Director ({model_label}) writing {args.episode}...")
     script = generate_master_script(args.episode, args.idea)
     out = save_master_script(script)
     print(f"Master script saved: {out}")

@@ -329,6 +329,9 @@ def run_single_take_qa(
         return status_map.get(outcome, "needs_manual_review"), issues
 
     except Exception as e:
+        err_msg = str(e)
+        if "quality check could not run" in err_msg.lower() or "usage limit" in err_msg.lower():
+            return "check_deferred", [f"the quality check could not run: {e}"]
         # Fail-closed: missing Anthropic API key, network timeout, or vision error
         return "needs_manual_review", [f"Vision QA could not evaluate: {type(e).__name__}: {e}"]
 
@@ -353,6 +356,8 @@ def evaluate_downloaded_takes(
     for take in takes:
         status, issues = run_single_take_qa(beat, take, previous_video=previous_video)
         evaluations.append((take, status, issues))
+        if status == "check_deferred":
+            return "check_deferred", None, issues
 
     # Check if first take passed
     first_take, first_status, first_issues = evaluations[0]
@@ -475,6 +480,7 @@ def run_bridge_for_episode(
         approved_beat_file = APPROVED / f"{beat_id}.json"
 
         # Check existing status for restart/resume capability
+        is_deferred = False
         if approved_beat_file.exists():
             current_data = json.loads(approved_beat_file.read_text(encoding="utf-8-sig"))
             if current_data.get("status") == "qa_passed":
@@ -484,40 +490,66 @@ def run_bridge_for_episode(
                     previous_video = Path(current_data["video_file"])
                 results_summary[beat_id] = "qa_passed"
                 continue
+            if current_data.get("unjudged") or current_data.get("checker_ran") is False or "the quality check could not run" in current_data.get("qa_error", ""):
+                is_deferred = True
             beat = current_data
 
-        print(f"\n--- Processing Shot: {beat_id} (resume_snapshot: {last_snapshot_id}) ---")
+        existing_downloaded = sorted(DOWNLOADS.glob(f"{beat_id}_take*.mp4"))
+        if is_deferred and existing_downloaded:
+            print(f"Re-checking previously downloaded takes for {beat_id} (quality check was deferred)...")
+            takes = []
+            res_file = outbox_dir / beat_id / "result.json"
+            snap_map = {}
+            if res_file.exists():
+                try:
+                    c_data = json.loads(res_file.read_text(encoding="utf-8"))
+                    for c in c_data.get("clips", []):
+                        snap_map[c.get("name", "")] = c.get("snapshot_id")
+                except Exception:
+                    pass
+            for idx, df in enumerate(existing_downloaded):
+                t_name = f"take_{idx + 1}"
+                snap_id = snap_map.get(t_name) or f"snap_{beat_id}_t{idx + 1}"
+                takes.append({
+                    "take_index": idx + 1,
+                    "name": t_name,
+                    "file_path": df,
+                    "snapshot_id": snap_id,
+                    "error": None,
+                })
+        else:
+            print(f"\n--- Processing Shot: {beat_id} (resume_snapshot: {last_snapshot_id}) ---")
 
-        # Submit job to inbox (idempotent)
-        submit_shot_job(
-            beat=beat,
-            episode_id=episode_id,
-            resume_from_snapshot_id=last_snapshot_id,
-            inbox_dir=inbox_dir,
-        )
-        print(f"Submitted job for {beat_id}. Waiting for completion...")
+            # Submit job to inbox (idempotent)
+            submit_shot_job(
+                beat=beat,
+                episode_id=episode_id,
+                resume_from_snapshot_id=last_snapshot_id,
+                inbox_dir=inbox_dir,
+            )
+            print(f"Submitted job for {beat_id}. Waiting for completion...")
 
-        # Wait for Muse worker to complete job (handles partial status bug)
-        job_result = wait_for_job(
-            job_id=beat_id,
-            outbox_dir=outbox_dir,
-            poll_interval=poll_interval,
-            timeout=timeout,
-        )
+            # Wait for Muse worker to complete job (handles partial status bug)
+            job_result = wait_for_job(
+                job_id=beat_id,
+                outbox_dir=outbox_dir,
+                poll_interval=poll_interval,
+                timeout=timeout,
+            )
 
-        if job_result.get("status") == "failed":
-            print(f"Job {beat_id} failed on worker: {job_result.get('error')}")
-            mark_shot_retry(beat, [job_result.get("error") or "Worker generation failed"])
-            results_summary[beat_id] = "retry"
-            break
+            if job_result.get("status") == "failed":
+                print(f"Job {beat_id} failed on worker: {job_result.get('error')}")
+                mark_shot_retry(beat, [job_result.get("error") or "Worker generation failed"])
+                results_summary[beat_id] = "retry"
+                break
 
-        # Download all takes to downloads/
-        takes = download_all_takes(
-            job_id=beat_id,
-            job_result=job_result,
-            outbox_dir=outbox_dir,
-        )
-        print(f"Downloaded {len(takes)} takes for {beat_id}. Running sequential QA...")
+            # Download all takes to downloads/
+            takes = download_all_takes(
+                job_id=beat_id,
+                job_result=job_result,
+                outbox_dir=outbox_dir,
+            )
+            print(f"Downloaded {len(takes)} takes for {beat_id}. Running sequential QA...")
 
         # Evaluate QA on takes in order
         decision, winning_take, issues = evaluate_downloaded_takes(
@@ -528,10 +560,23 @@ def run_bridge_for_episode(
 
         if decision == "qa_passed" and winning_take:
             print(f"PASS - {beat_id} approved with Take {winning_take['take_index']}.")
+            beat.pop("unjudged", None)
+            beat.pop("checker_ran", None)
             mark_shot_approved(beat, winning_take, approved_beat_file)
             last_snapshot_id = winning_take.get("snapshot_id")
             previous_video = winning_take.get("file_path")
             results_summary[beat_id] = "qa_passed"
+        elif decision == "check_deferred":
+            reason = "; ".join(issues) if issues else "the quality check could not run"
+            print(f"\n[CHECK DEFERRED] {beat_id}: {reason}")
+            print("Takes are downloaded and preserved. Re-run the bridge once limits reset to resume re-checking without regenerating.\n")
+            beat["status"] = "needs_manual_review"
+            beat["qa_error"] = f"the quality check could not run: {reason}"
+            beat["unjudged"] = True
+            beat["checker_ran"] = False
+            approved_beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
+            results_summary[beat_id] = "check_deferred"
+            break
         elif decision == "needs_manual_review":
             reason = "; ".join(issues) if issues else "Unclear QA evaluation"
             print(f"\n[MANUAL REVIEW REQUIRED] {beat_id}: {reason}")

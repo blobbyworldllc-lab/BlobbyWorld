@@ -243,6 +243,10 @@ All pipeline notifications, review drafts, and YouTube live publish alerts MUST 
 - **Client Bug Workaround**: Resolves the bug in Muse's reference `client.py` (which exits prematurely on `"status": "partial"`) by polling until status is strictly `"done"` or `"failed"`.
 - **Take Management & QA Order**: Downloads all takes to `pipeline/downloads/` first before evaluating QA. Evaluates technical check, character traits check, and continuity check sequentially.
 - **Automated Take Selection**: If Take 1 is unclear (`needs_manual_review`) but Take 2 passes cleanly (`qa_passed`), Take 2 is automatically selected. Manual review is only requested when no take passes and at least one is unclear.
+- **Pro Plan Execution & Zero Extra Charge (`pipeline/llm.py`)**:
+  - Script writing and Vision/Continuity QA run through Claude Code CLI (`claude -p` with `--tools ""`) using your Pro plan subscription.
+  - Automatically strips `ANTHROPIC_API_KEY` from subprocess environment to prevent accidental pay-per-token API charges.
+  - Handles Pro usage limit pauses gracefully (`check_deferred`): downloaded takes are preserved and re-evaluated upon re-run without regenerating.
 - **CLI Commands**:
   - `python pipeline/muse_bridge.py --episode <ep>` (runs automated bridge loop)
   - `python pipeline/muse_bridge.py approve <shot_id> --take <N>` (approves specific take & chains snapshot)

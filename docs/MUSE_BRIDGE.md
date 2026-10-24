@@ -83,8 +83,11 @@ If any shot is not `"qa_passed"`, compilation halts with an error:
 1. **Generate Character Sheet**:
    - Generate `branding/character_sheet.png` using the prompt in [`docs/CHARACTER_SHEET_PROMPT.md`](docs/CHARACTER_SHEET_PROMPT.md).
    - The bridge validates this file before submitting jobs.
-2. **Configure API Key on Host**:
-   - Ensure `ANTHROPIC_API_KEY` is present in the environment or `.env` file. Without it, vision QA defaults to fail-closed manual review.
+2. **One-Time Claude Code Setup on Laptop (Zero Extra Charge)**:
+   - Install Claude Code: `npm install -g @anthropic-ai/claude-code` (or installer from claude.com/claude-code).
+   - Run `claude` once and sign in with your Pro account, then type `/exit`.
+   - **No API key is used or billed**: `config.json` sets `"llm": {"backend": "claude_code"}`, stripping `ANTHROPIC_API_KEY` so usage is drawn from your Pro limits with zero extra charges.
+   - If Pro limits are reached, the bridge safely halts with "quality check could not run". Takes remain downloaded and will be automatically re-checked on next run once limits reset.
 3. **Confirm Sync & Contract with Muse (Ready-to-Paste Reply)**:
 
 ```text
