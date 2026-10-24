@@ -1,0 +1,24 @@
+{
+  "title": "Brush Your Teeth, Flamewelp!",
+  "idea": "At bedtime, baby dragon Flamewelp won't brush, so his yawns puff stinky green clouds that keep the sleepy Blobbies awake. Viv's silly brushing dance (brush up, brush down, round and round) gets Flamewelp brushing, and his next yawn is a golden sparkle that sends everyone to sleep.",
+  "lead": "Flamewelp",
+  "category": "behaviour lesson",
+  "themes": [
+    "brushing teeth",
+    "bedtime",
+    "sleep"
+  ],
+  "new_characters": [],
+  "playable_move": "Viv's silly brushing dance: brush up, brush down, round and round.",
+  "first_3_seconds": "Flamewelp lets out a big yawn that puffs a stinky green cloud over the sleepy Blobbies, keeping them awake at bedtime.",
+  "queued_index": -1,
+  "gate": [],
+  "scores": {
+    "search_demand": 8,
+    "one_problem": 9,
+    "playable": 9,
+    "hook": 9,
+    "evidence_fit": 8
+  },
+  "evidence": "Search demand: lessons say parents look for everyday routine/behaviour topics and explicitly name brushing teeth and bedtime as preferred; no analytics give search volume, so 8 not 10. One problem: Flamewelp won't brush -> stinky yawns keep Blobbies awake -> Viv's dance fixes it; single character, single problem, single fix. Playable: Viv's brushing dance (brush up, brush down, round and round) is a concrete move kids can copy. Hook: first 3 s show Flamewelp's yawn puffing a stinky green cloud, the problem already happening mid-action. Evidence fit: matches the only hit, 'Don't Kill Bugs, Herpet!' (465 views vs 13-59 for the other 5), a behaviour lesson with a named character in the title; title follows the formula '<Instruction>, <Character>!' that worked (lesson example is literally 'Brush Your Teeth, Flamewelp! Kids Song About Brushing Teeth | Blobby World'); routine topic beats activity song (465 vs 47 views); no brand words. Caveat: only 1 hit out of 6, so tentative. Flamewelp as a bible character and the no-theme-in-last-3-episodes rule (recent themes: race, vehicles, robot vacuum, dragons in the Speedway episode) still need the code gate to confirm; Flamewelp's dragon appeared in the Speedway episode, but that theme was not brushing/bedtime."
+}
