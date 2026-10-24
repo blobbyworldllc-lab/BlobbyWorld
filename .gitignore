@@ -48,3 +48,4 @@ pipeline/voice_cache/
 pipeline/upscale_cache/
 tools/
 pipeline/idea_log.json
+pipeline/llm_timings.jsonl

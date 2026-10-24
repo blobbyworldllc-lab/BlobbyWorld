@@ -191,7 +191,7 @@ def revision_notes(result: dict) -> str:
 
 def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_code_json,
                       max_revisions: int | None = None, kind: str = "script",
-                      check=None) -> tuple[dict, dict, list]:
+                      check=None, autofix=None) -> tuple[dict, dict, list]:
     """Review; while it fails and revisions remain, rewrite with the notes.
     A rewrite that breaks the flow rules (story_lint, or `check` for an
     outline) is rejected too. Returns (final_script, final_review, history)."""
@@ -210,6 +210,9 @@ def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_co
         print(f"  story review: fail ({', '.join(result['weak'])}); revision {revisions}...")
         candidate = revise(episode, script, notes)
         flow = check(candidate)
+        if flow["errors"] and autofix:  # mechanical slips: fixed in code first
+            candidate = autofix(candidate)
+            flow = check(candidate)
         if flow["errors"]:
             # Usually small (a 3-sentence shot, a missing exit): fix just those on
             # the rewrite instead of throwing its story improvements away.

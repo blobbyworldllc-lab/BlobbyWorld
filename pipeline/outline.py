@@ -148,10 +148,10 @@ def _prompt(episode: str, idea: str) -> str:
             f"Follow every rule in the system prompt.\n\nEpisode idea: {idea}"), build_system_prompt()
 
 
-def _ask(prompt: str, system: str, ask) -> dict:
+def _ask(prompt: str, system: str, ask, model: str | None = None) -> dict:
     s = CONFIG.get("llm") or {}
     try:
-        return ask(prompt, OUTLINE_SCHEMA, system=system, model=s.get("model"),
+        return ask(prompt, OUTLINE_SCHEMA, system=system, model=model or s.get("model"),
                    timeout=int(s.get("script_timeout_seconds", 1800)))
     except llm.LLMUnavailable as e:
         raise RuntimeError(f"Outline could not be written: {e}")
@@ -163,11 +163,12 @@ def generate(episode: str, idea: str, ask=llm.claude_code_json) -> dict:
 
 
 def claude_revise(episode: str, outline: dict, notes: str, ask=llm.claude_code_json) -> dict:
-    from creative_director import build_system_prompt
+    from creative_director import FIX_PREFIXES, build_system_prompt
+    fast = notes.lstrip().startswith(FIX_PREFIXES)  # rule fixes are mechanical: fast model
     prompt = (f"Revise this story OUTLINE for episode '{episode}' with the notes. Keep what works, "
               "fix every note, keep the same fields and every outline rule.\n\n"
               f"NOTES:\n{notes}\n\nOUTLINE:\n{json.dumps(outline, indent=1, ensure_ascii=False)}")
-    return _ask(prompt, build_system_prompt(), ask)
+    return _ask(prompt, build_system_prompt(), ask, model=llm.fast_model(CONFIG) if fast else None)
 
 
 def plan(episode: str, idea: str, episodes_dir: Path | None = None, ask=llm.claude_code_json,

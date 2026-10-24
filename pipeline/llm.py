@@ -31,6 +31,26 @@ class LLMUnavailable(Exception):
     a pass."""
 
 
+TIMINGS = Path(__file__).parent / "llm_timings.jsonl"
+
+
+def fast_model(config: dict) -> str | None:
+    """Model for mechanical passes (fix-only edits, restating an idea):
+    config.json -> llm.fast_model. Writing and judging use llm.model."""
+    return (config.get("llm") or {}).get("fast_model") or (config.get("llm") or {}).get("model")
+
+
+def _log_timing(seconds: float, model: str | None, prompt: str, ok: bool) -> None:
+    import time
+    try:
+        with open(TIMINGS, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "seconds": round(seconds, 1),
+                                "model": model or "default", "prompt_chars": len(prompt),
+                                "task": prompt[:70].replace("\n", " "), "ok": ok}) + "\n")
+    except OSError:
+        pass
+
+
 def backend(config: dict) -> str:
     return (config.get("llm") or {}).get("backend", "api")
 
@@ -72,12 +92,16 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
         cmd += ["--model", model]
 
     env = {k: v for k, v in os.environ.items() if k not in BILLING_ENV}
+    import time
+    t0 = time.monotonic()
     try:
         out = runner(cmd, capture_output=True, text=True, timeout=timeout, env=env)
     except subprocess.TimeoutExpired:
+        _log_timing(time.monotonic() - t0, model, prompt, False)
         raise LLMUnavailable(f"Claude Code did not answer within {timeout}s")
     except OSError as e:
         raise LLMUnavailable(f"could not start Claude Code: {e}")
+    _log_timing(time.monotonic() - t0, model, prompt, out.returncode == 0)
 
     try:
         data = json.loads(out.stdout or "")

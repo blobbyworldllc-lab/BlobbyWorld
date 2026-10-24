@@ -265,23 +265,56 @@ def generate_master_script(episode_id: str, idea: str, outline: dict | None = No
     return json.loads(text)
 
 
+FIX_PREFIXES = ("Fix ONLY", "Fix these flow errors")  # mechanical passes -> fast model
+
+PATCH_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "changed_scenes": {"type": "array", "items": MASTER_SCRIPT_SCHEMA["properties"]["scenes"]["items"],
+                           "description": "only the scenes you changed, complete, with their original id"},
+        "title": {"type": "string"},
+        "song": MASTER_SCRIPT_SCHEMA["properties"]["song"],
+        "cold_open_scene_id": {"type": "integer"},
+    },
+    "required": ["changed_scenes"],
+    "additionalProperties": False,
+}
+
+
+def apply_patch(script: dict, patch: dict) -> dict:
+    """Merge a revision patch: changed scenes replace theirs by id (order and
+    count stay those of the approved outline); title/song/cold open if given."""
+    out = json.loads(json.dumps(script))
+    by_id = {int(sc["id"]): sc for sc in patch.get("changed_scenes") or []}
+    out["scenes"] = [by_id.get(int(sc["id"]), sc) for sc in out["scenes"]]
+    for k in ("title", "song", "cold_open_scene_id"):
+        if patch.get(k) not in (None, "", {}):
+            out[k] = patch[k]
+    return out
+
+
 def revise_master_script(episode_id: str, script: dict, notes: str) -> dict:
-    """Rewrite a script from the story editor's notes (same schema and rules)."""
-    prompt = (f"Revise the master script for episode '{episode_id}' using the story "
-              f"editor's notes. Keep what works (especially the strongest moment), fix "
-              f"every note, and keep all CLEAN FLOW rules. Return the full revised "
-              f"script; keep episode_id '{episode_id}'.\n\n"
-              f"EDITOR NOTES:\n{notes}\n\n"
-              f"CURRENT SCRIPT:\n{json.dumps(script, indent=2, ensure_ascii=False)}")
+    """Rewrite a script from the story editor's notes (same schema and rules).
+    Only the changed scenes come back (much less to write, so much faster);
+    the scene list keeps the approved outline's order and count."""
+    prompt = (f"Revise the master script for episode '{episode_id}' using these notes. Keep what "
+              f"works (especially the strongest moment), fix every note, and keep all rules. "
+              f"Return ONLY the scenes you change (each complete, with its original id) in "
+              f"changed_scenes, plus title/song/cold_open_scene_id only if they change. Keep the "
+              f"same number of scenes, same ids, same order.\n\n"
+              f"NOTES:\n{notes}\n\n"
+              f"CURRENT SCRIPT:\n{json.dumps(script, indent=1, ensure_ascii=False)}")
     if llm.backend(CONFIG) == "claude_code":
         settings = CONFIG.get("llm") or {}
+        fast = notes.lstrip().startswith(FIX_PREFIXES)
         try:
-            return llm.claude_code_json(prompt, MASTER_SCRIPT_SCHEMA,
-                                        system=build_system_prompt(),
-                                        model=settings.get("model"),
-                                        timeout=int(settings.get("script_timeout_seconds", 1800)))
+            patch = llm.claude_code_json(prompt, PATCH_SCHEMA,
+                                         system=build_system_prompt(),
+                                         model=llm.fast_model(CONFIG) if fast else settings.get("model"),
+                                         timeout=int(settings.get("script_timeout_seconds", 1800)))
         except llm.LLMUnavailable as e:
             raise RuntimeError(f"Script revision could not run: {e}")
+        return apply_patch(script, patch)
     raise RuntimeError("Script revision is only wired for llm.backend=claude_code")
 
 

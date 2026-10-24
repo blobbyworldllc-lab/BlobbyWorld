@@ -91,9 +91,9 @@ def _cast() -> str:
     return ", ".join(e["name"] for e in canon.BIBLE["characters"].values())
 
 
-def _ask(prompt: str, schema: dict, ask) -> dict:
+def _ask(prompt: str, schema: dict, ask, model: str | None = None) -> dict:
     s = CONFIG.get("llm") or {}
-    return ask(prompt, schema, model=s.get("model"), timeout=int(s.get("timeout_seconds", 900)))
+    return ask(prompt, schema, model=model or s.get("model"), timeout=int(s.get("timeout_seconds", 900)))
 
 
 def _evidence() -> str:
@@ -181,7 +181,8 @@ def check_idea(text: str, ask=llm.claude_code_json, log: Path | None = None) -> 
               "character it needs that is not in the cast under new_characters. Return exactly "
               f"one candidate with queued_index -1.\nCast: {_cast()}.\n\nIDEA: {text}")
     try:
-        cands = _ask(prompt, CANDIDATE_SCHEMA, ask)["candidates"][:1]
+        # Restating one typed idea is mechanical: fast model. Scoring keeps the main one.
+        cands = _ask(prompt, CANDIDATE_SCHEMA, ask, model=llm.fast_model(CONFIG))["candidates"][:1]
     except llm.LLMUnavailable as e:
         raise RuntimeError(f"Idea check could not run: {e}")
     if not cands:

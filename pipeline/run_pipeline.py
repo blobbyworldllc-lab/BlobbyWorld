@@ -82,6 +82,14 @@ def stage_story_review(episode: str):
         print(f"  story gate: {len(result['errors'])} flow error(s); rewrite {fixes}...")
         ep_file = BASE / "episodes" / episode / "master_script.json"
         draft = json.loads(ep_file.read_text(encoding="utf-8-sig"))
+        from story_lint import autofix
+        draft, changed = autofix(draft)  # mechanical slips fixed in code, no AI round-trip
+        if changed:
+            print(f"  fixed in code: {'; '.join(changed)}")
+            ep_file.write_text(json.dumps(draft, indent=2, ensure_ascii=False), encoding="utf-8")
+            result = lint_episode(episode)
+            if not result["errors"]:
+                break
         notes = ("Fix these flow errors from the story gate, changing nothing else:\n- "
                  + "\n- ".join(result["errors"]))
         try:
@@ -129,8 +137,10 @@ def stage_story_review(episode: str):
         result = flow_lint(candidate, CONFIG.get("muse"))
         return {**result, "errors": result["errors"] + outline.follows(candidate, approved)}
     try:
+        from story_lint import autofix
         script, review, history = story_review.review_and_revise(
-            episode, script, revise=writers_room.reviser(revise_master_script), check=flow)
+            episode, script, revise=writers_room.reviser(revise_master_script), check=flow,
+            autofix=lambda s: autofix(s)[0])
     except story_review.ReviewUnavailable as e:
         raise SystemExit(f"AI story review could not run ({e}); re-run when your plan's "
                          "usage resets. The script is not passed until it's reviewed.")
