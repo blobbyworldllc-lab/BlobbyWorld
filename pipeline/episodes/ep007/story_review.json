@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "warnings": [
+    "scene 2: prop 'sparkle paste tube' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 3: prop 'bubble wand' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 6: prop 'glowing laser letters C-L-E-A-N' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 7: prop 'glowing laser tooth map on the wall' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 8: prop 'four glowing laser arrows' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 9: prop 'glowing laser numbers' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 14: prop 'Astrid's rainbow bubble chain' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere"
+  ],
+  "verdict": "pass"
+}
