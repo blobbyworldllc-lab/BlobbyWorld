@@ -88,6 +88,11 @@ def scene_to_prompt(scene: dict, prev: dict | None) -> str:
 
     camera = f" Camera: {scene['camera'].rstrip('.')}." if scene.get("camera") else ""
     lines.append(f"ACTION (one continuous shot, no cuts): {scene['action'].rstrip('.')}.{camera}")
+    sung = [l.strip() for l in scene.get("lyrics") or [] if l.strip()]
+    if sung:
+        lines.append("SONG: this shot is set to the episode song; the characters act out "
+                     "these sung words with big, bouncy moves on the beat: "
+                     + " / ".join(f"'{l}'" for l in sung) + ".")
 
     if describe:
         lines.append("CHARACTERS: " + " | ".join(canon.lock_text(n, compact=True) for n in names))
@@ -160,6 +165,7 @@ def build_beats(episode_id: str, script: dict) -> list[dict]:
             "aspect_ratio": muse["aspect_ratio"],
             "takes": muse.get("takes_per_beat", 1),
             "dialogue": scene.get("dialogue", []),
+            "lyrics": scene.get("lyrics", []),
             "status": "parsed",
             "attempts": 0,
         })

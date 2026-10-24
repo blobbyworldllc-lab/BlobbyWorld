@@ -85,6 +85,7 @@ MASTER_SCRIPT_SCHEMA = {
                     "props": {"type": "array", "items": {"type": "string"}},
                     "action": {"type": "string"},
                     "end_state": {"type": "string"},
+                    "lyrics": {"type": "array", "items": {"type": "string"}},
                     "dialogue": {
                         "type": "array",
                         "items": {
@@ -102,7 +103,7 @@ MASTER_SCRIPT_SCHEMA = {
                 },
                 "required": ["id", "start", "end", "location", "purpose", "transition",
                              "characters", "enters", "exits", "props", "action",
-                             "end_state", "dialogue", "camera", "mood"],
+                             "end_state", "lyrics", "dialogue", "camera", "mood"],
                 "additionalProperties": False,
             },
         },
@@ -135,6 +136,12 @@ HARD RULES:
    clip length is fixed at ~10 s, allowed 8-12), total 100-140 seconds, timeline continuous (each scene starts where the
    previous one ends). First scene must hook within 3 seconds (bright motion +
    direct question to the viewer). Include exactly one song moment.
+   SONG SYNC: the song moment is one or more consecutive scenes with purpose
+   "song". Each song scene's `lyrics` lists the lines sung over it, in order,
+   and together they are exactly `song.lyrics`; every other scene has
+   `lyrics: []`. A song scene's `action` acts out its lyrics: if the words
+   sing a move (jump, clap, spin, pop), the characters do that move on the
+   beat. Keep lyrics short, repetitive and singable (about 2 lines per scene).
    Fill `story` first: one clear goal, one obstacle, the resolution, the lesson.
    Scene `purpose` must follow the arc: hook -> setup -> problem ->
    attempt/setback (at least one) -> solution -> celebration ("song" may sit
