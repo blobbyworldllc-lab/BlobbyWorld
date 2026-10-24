@@ -100,7 +100,8 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 ---
 
 ## 5. Ephemeral Cloud Execution: GitHub Actions (Zero Local Disk/RAM Load)
-- **Primary Account**: `05vijayjio-stack/BlobbyWorld` (`05vijayjio@gmail.com`).
+- **GitHub Actions account**: `blobbyworldllc@gmail.com` (the Blobby World account). Workflows run in the repo that owns them and use that repo's secrets, so the repo must live under (or be transferred to) the `blobbyworldllc` GitHub account, with `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` set there.
+- **Current repo location**: `05vijayjio-stack/BlobbyWorld` (`05vijayjio@gmail.com`) until the transfer is done.
 - **Workflow**: [`.github/workflows/render_video.yml`](.github/workflows/render_video.yml).
 - **Architecture**:
   - Headless cloud Ubuntu runners execute FFmpeg compositing, audio synchronization, and subtitle burn-in.
