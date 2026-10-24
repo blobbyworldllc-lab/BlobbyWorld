@@ -25,6 +25,7 @@ class FakeMuse:
 
     def __init__(self, bridge: Path, per_run=6, fail_names=()):
         self.bridge, self.per_run, self.fail_names = bridge, per_run, set(fail_names)
+        self.needs_fix: dict[str, list[str]] = {}  # name -> Muse checker reasons
         self.runs = 0
         self.seen_jobs = []
         self.done_clips: dict[str, list] = {}
@@ -48,14 +49,22 @@ class FakeMuse:
                 budget -= 1
                 if clip["name"] in self.fail_names:
                     done.append({"name": clip["name"], "file": None, "snapshot_id": None,
-                                 "error": "generation failed"})
+                                 "status": "failed", "error": "generation failed"})
                     continue
                 (out / f"{clip['name']}.mp4").write_bytes(b"clip:" + clip["name"].encode())
-                done.append({"name": clip["name"], "file": f"{clip['name']}.mp4",
-                             "snapshot_id": f"snap-{clip['name']}", "error": None})
+                entry = {"name": clip["name"], "file": f"{clip['name']}.mp4",
+                         "snapshot_id": f"snap-{clip['name']}", "status": "ok", "error": None}
+                if clip["name"] in self.needs_fix:
+                    entry.update(status="needs_fix", issues=self.needs_fix.pop(clip["name"]))
+                done.append(entry)
             finished = len(done) == len(job["clips"])
-            status = ("failed" if all(d["error"] for d in done) else "done") if finished else "partial"
-            (out / "result.json").write_text(json.dumps({"status": status, "clips": done}))
+            status = ("failed" if all(d["error"] for d in done) else
+                      "needs_fix" if all(d.get("status") == "needs_fix" for d in done) else
+                      "done") if finished else "partial"
+            # Muse's README: clips not reached this run are reported "pending".
+            pending = [{"name": c["name"], "status": "pending"} for c in job["clips"]
+                       if c["name"] not in [d["name"] for d in done]]
+            (out / "result.json").write_text(json.dumps({"status": status, "clips": done + pending}))
             if finished:
                 (self.bridge / "done").mkdir(exist_ok=True)
                 job_file.rename(self.bridge / "done" / job_file.name)
@@ -158,7 +167,8 @@ class TestChaining(BridgeTestBase):
         job = self.muse.seen_jobs[0]
         self.assertEqual([c["name"] for c in job["clips"]],
                          ["ep950_beat_01_take1", "ep950_beat_01_take2"])
-        self.assertEqual(job["clips"][0]["images"], ["assets/ep950/character_sheet.png"])
+        self.assertEqual(job["clips"][0]["images"],
+                         ["~/workspace/video-bridge/assets/ep950/character_sheet.png"])
         self.assertTrue((self.bridge / "assets/ep950/character_sheet.png").exists())
         self.assertNotIn("character_bible", job, "Muse already knows the characters")
         self.assertNotIn("character_corrections", job)
@@ -203,8 +213,9 @@ class TestTakesAndRetries(BridgeTestBase):
         self.assertIn("Viv: shirt is purple instead of green", prompt)
         self.assertNotIn("(fixed)", prompt, "QA's long rewrite is not sent; Muse knows the characters")
         self.assertNotIn("mismatch vs canon", prompt)
-        self.assertEqual(retake["character_corrections"],
-                         ["Viv: shirt is purple instead of green", "Mom: hair is loose instead of a low ponytail"])
+        self.assertEqual(retake["character_corrections"], [
+            {"character": "Viv", "correction": "shirt is purple instead of green"},
+            {"character": "Mom", "correction": "hair is loose instead of a low ponytail"}])
         self.assertIn("intermuse_context", retake["muse_instructions"])
         log = [json.loads(l) for l in self.log.read_text().splitlines()]
         self.assertEqual(log[0]["characters"][0], "Viv: shirt is purple instead of green")
@@ -234,6 +245,38 @@ class TestTakesAndRetries(BridgeTestBase):
         mb.run_episode("ep950", qa=self.fake_qa, sleep=flaky)
         self.assertEqual(self.beat(1)["status"], "qa_passed")
         self.assertEqual(self.beat(1)["attempts"], 1)
+
+    def test_muse_rejected_takes_skip_our_qa_and_feed_the_correction(self):
+        self.add_beats(1)
+        self.muse.needs_fix = {
+            "ep950_beat_01_take1": ["Flamewhelp: wings missing"],
+            "ep950_beat_01_take2": ["Flamewhelp: wings missing", "Astrid: breathing fire instead of bubbles"],
+        }
+        self.run_episode()
+        self.assertEqual(len(self.muse.seen_jobs), 2)
+        self.assertEqual([c[1] for c in self.qa_calls], ["ep950_beat_01_take1.mp4"],
+                         "only the retake's take 1 needed our QA")
+        retake = self.muse.seen_jobs[1]
+        self.assertEqual(retake["character_corrections"], [
+            {"character": "Flamewhelp", "correction": "wings missing"},
+            {"character": "Astrid", "correction": "breathing fire instead of bubbles"}])
+        self.assertEqual(self.beat(1)["status"], "qa_passed")
+        self.assertEqual(self.beat(1)["attempts"], 1)
+
+    def test_partial_with_one_failed_take_uses_the_other_without_waiting(self):
+        self.add_beats(1)
+        self.muse.fail_names = {"ep950_beat_01_take1"}
+        self.run_episode()
+        self.assertEqual(self.muse.runs, 1, "partial with no pending clips is final")
+        self.assertEqual(self.beat(1)["take"], 2)
+        self.assertEqual(self.qa_calls[0][1], "ep950_beat_01_take2.mp4")
+
+    def test_one_muse_rejected_take_other_passes(self):
+        self.add_beats(1)
+        self.muse.needs_fix = {"ep950_beat_01_take1": ["Viv: hat added"]}
+        self.run_episode()
+        self.assertEqual(len(self.muse.seen_jobs), 1)
+        self.assertEqual(self.beat(1)["take"], 2)
 
     def test_partial_result_keeps_waiting(self):
         self.add_beats(1)
@@ -357,6 +400,18 @@ class TestCorrectionsFromIssues(unittest.TestCase):
                                  "Flamewhelp: fire is dark and scary instead of playful"])
         self.assertEqual(scene, ["Exactly one of each character, no clones",
                                  "living room changed to a garden with no transition"])
+
+
+class TestFinalStatus(unittest.TestCase):
+    def test_final_and_running_words(self):
+        self.assertTrue(mb._is_final({"status": "needs_fix"}, None))
+        self.assertTrue(mb._is_final({"status": "done"}, None))
+        # Muse: "partial" = some clips failed (final) unless clips are still pending.
+        self.assertTrue(mb._is_final({"status": "partial", "clips": [
+            {"name": "a", "status": "ok"}, {"name": "b", "status": "failed"}]}, ["a", "b"]))
+        self.assertFalse(mb._is_final({"status": "partial", "clips": [
+            {"name": "a", "status": "ok"}, {"name": "b", "status": "pending"}]}, ["a", "b"]))
+        self.assertFalse(mb._is_final({"status": "partial", "clips": [{"name": "a"}]}, ["a", "b"]))
 
 
 if __name__ == "__main__":

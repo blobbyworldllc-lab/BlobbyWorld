@@ -385,10 +385,13 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
     # Per-character screenshots (e.g. exported from Muse's saved references):
     # branding/characters/<key>/*.png|jpg, up to 3 per character.
     for entry in expected:
-        key, _ = canon.resolve(entry["name"], BIBLE)
-        folder = BASE.parent / "branding" / "characters" / key
-        shots = sorted(p for p in folder.glob("*")
-                       if p.suffix.lower() in (".png", ".jpg", ".jpeg"))[:3] if folder.is_dir() else []
+        key, full = canon.resolve(entry["name"], BIBLE)
+        # Folder may be named after the key or any alias spelling (e.g. Muse
+        # created "flamewelp/" for Flamewhelp).
+        roots = [BASE.parent / "branding" / "characters" / n
+                 for n in dict.fromkeys([key] + [canon._key(a) for a in full.get("aliases", [])])]
+        shots = sorted(p for d in roots if d.is_dir() for p in d.glob("*")
+                       if p.suffix.lower() in (".png", ".jpg", ".jpeg"))[:3]
         for shot in shots:
             content += [
                 {"type": "text", "text": f"REFERENCE — {entry['name']} ({shot.stem}):"},

@@ -627,6 +627,20 @@ class TestClaudeCodeBackendPath(QAVisionTestBase):
         self.assertEqual(names[:3], ["title_characters.png", "front.png", "side.jpg"])
         self.assertIn("REFERENCE — Vroom (front)", captured["prompt"])
 
+    def test_screenshot_folder_found_under_alias_spelling(self):
+        folder = self.tmp / "branding" / "characters" / "herpet"  # alias of Vroom in test bible
+        folder.mkdir(parents=True)
+        (folder / "front.png").write_bytes(b"png")
+        captured = {}
+
+        def fake(prompt, schema, images, **kw):
+            captured["images"] = images
+            return _payload([_frame_verdict(i) for i in range(4)])
+
+        with mock.patch.object(self.qa_vision.llm, "claude_code_json", side_effect=fake):
+            self.qa_vision.vision_qa(self.beat, self._fake_frames())
+        self.assertIn("front.png", [p.name for p in captured["images"]])
+
     def test_checker_down_is_recorded_as_unchecked_not_passed(self):
         err = self.qa_vision.llm.LLMUnavailable("Claude usage limit reached")
         with mock.patch.object(self.qa_vision.llm, "claude_code_json", side_effect=err), \

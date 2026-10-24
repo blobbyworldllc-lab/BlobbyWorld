@@ -113,21 +113,37 @@ character there makes QA's checks for the dragons and robots much stronger.
 | `poll_seconds` | 60 | How often to check `result.json` |
 | `job_timeout_minutes` | 180 | Give up waiting (watcher off / sync broken); re-run to keep waiting |
 
-## Questions to confirm with Muse
+## What Muse confirmed (docs/muse_bridge/README.md, watcher-cron.md)
 
-These are assumptions in the code; ask Muse and adjust if any is wrong:
+- **Watcher is not installed yet.** Its file says "Install only after Vijay
+  approves"; Muse offers it as a one-tap install in chat. Until you tap it,
+  nothing in `inbox/` is processed.
+- **Clips are ~10 s, length not controllable.** Scripts now plan 10 s shots
+  (story gate allows 8-12 s; technical QA the same).
+- **Clips come with Muse's own synthesized sound**; a song file can't be
+  attached. Our assembly lays the episode song over the stitched clips.
+- **Images must be absolute paths on Muse's side.** We send
+  `muse.remote_bridge_dir` + `assets/<episode>/...` (default
+  `~/workspace/video-bridge`). Set it to the real path if Muse's differs.
+- **`partial` = some clips failed** (retry those names), not "still running".
+  Clips over the 6-per-run cap show as `pending`; we wait for those.
+- **`character_corrections`** is a list of `{character, correction}`;
+  Muse saves each to `intermuse_context/` as `<character>-<date>.json`
+  before generating.
+- **Muse's own checker** marks a clip `needs_fix` when it breaks a saved
+  correction. We skip our QA on those (saves your plan's usage) and feed
+  Muse's reason into the retake.
+- **Transport**: same machine, rsync over SSH, or a shared git repo for
+  `inbox/`/`outbox/`. Still to be set up.
 
-1. **Sync:** how do `inbox/`/`outbox/` reach the laptop? Muse suggests
-   rsync or git. Until this is set up, nothing reaches Muse.
-2. **Images:** we send image paths relative to the bridge folder
-   (`assets/ep007/character_sheet.png`). Does the worker resolve them that
-   way?
-3. **Images + resume together:** the watcher spec says it passes "images in
-   order, **or** `resume_from_snapshot_id` when set". We send both. Ask
-   whether the character sheet is still used when resuming; if not,
-   continuity relies on the snapshot alone.
-4. **Clip length:** Muse says clips are about 10 s. The story gate allows
-   10–20 s shots. If Muse can't do longer, scripts should plan ~10 s shots
-   (change `clip_seconds_max` to 12).
-5. **`result.json` shape:** we accept `clips` as a list of
-   `{name, file, snapshot_id, error}` or a `{name: {...}}` map.
+## Still open
+
+1. **Spelling: Flamewhelp or Flamewelp?** `GEMINI.md` says strictly
+   "Flamewhelp"; Muse's notes and folder use "Flamewelp". Prompts must use
+   the name Muse knows. Our QA finds screenshots under either folder name.
+2. **Reference screenshots** for Astrid, Flamewelp/Flamewhelp, Turbo and
+   Bolt are in Anusha's Muse updates, not on Muse's side or ours. Both
+   checkers need 2-3 per character in `branding/characters/<name>/`.
+3. **Muse's example prompt** describes Viv as "a tiny toddler ... yellow
+   helmet"; canon is a 6-year-old. The correction loop will fix this the
+   first time it shows up, but worth telling Muse once.

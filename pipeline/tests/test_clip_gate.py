@@ -40,10 +40,10 @@ class TestTechnicalQA(unittest.TestCase):
         cls.tmp = Path(tempfile.mkdtemp(prefix="clip_gate_"))
         t = cls.tmp
         cls.good = _render(t / "good.mp4", "testsrc2", 11)
-        cls.good_long = _render(t / "good_long.mp4", "testsrc2", 19.5)
+        cls.good_long = _render(t / "good_long.mp4", "testsrc2", 12.5)
         cls.black = _render(t / "black.mp4", "color=c=black", 11)
         cls.too_short = _render(t / "short.mp4", "testsrc2", 3)
-        cls.too_long = _render(t / "long.mp4", "testsrc2", 25)
+        cls.too_long = _render(t / "long.mp4", "testsrc2", 16)
         cls.low_res = _render(t / "lowres.mp4", "testsrc2", 11, size="640x360")
         # Frozen: one detailed frame held for 11 s (a stalled generation).
         still = t / "still.png"
@@ -85,7 +85,7 @@ class TestTechnicalQA(unittest.TestCase):
     def test_good_clip_passes(self):
         self.assertVerdict(self.good, "pass")
 
-    def test_good_19s_clip_passes(self):
+    def test_good_12_5s_clip_passes(self):
         self.assertVerdict(self.good_long, "pass")
 
     def test_calm_slow_scene_passes(self):

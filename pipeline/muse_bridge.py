@@ -51,7 +51,14 @@ import canon  # noqa: E402
 from paths import DOWNLOADS, EPISODES, QUEUE_APPROVED, ROOT  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
-FINAL_STATUSES = ("done", "failed")
+# "needs_fix": Muse's own checker rejected the job's clips (its watcher
+# compares them with its reference screenshots and saved corrections).
+FINAL_STATUSES = ("done", "failed", "needs_fix")
+# Per Muse's README: a job over the 6-clip run cap spans runs and reports
+# unfinished clips as "pending"; top-level "partial" means some clips FAILED
+# (final, retry those names), not "still running".
+PENDING_CLIP = ("pending", "queued", "running", "in_progress")
+GOOD_CLIP = (None, "", "ok", "done", "completed", "success")
 # Every character mistake Muse made and the correction sent: shows which
 # characters drift most, and what has been added to Muse's context file.
 CORRECTIONS_LOG = BASE / "muse_corrections_log.jsonl"
@@ -85,9 +92,16 @@ def _read_json(path: Path):
 # Queue I/O (Muse's job/result format)
 # --------------------------------------------------------------------------
 
+def remote_path(rel: str) -> str:
+    """Where Muse's worker sees a bridge file. Its README wants absolute
+    paths; muse.remote_bridge_dir is the bridge folder on Muse's side."""
+    root = CONFIG["muse"].get("remote_bridge_dir") or "~/workspace/video-bridge"
+    return f"{root.rstrip('/')}/{rel}"
+
+
 def stage_reference_images(episode: str, bridge: Path) -> list[str]:
     """Copy the reference images into the bridge so Muse's side can read them.
-    Returns paths relative to the bridge root, in priority order."""
+    Returns their paths on Muse's side, in priority order."""
     out = []
     for src in canon.reference_images():
         rel = Path("assets") / episode / src.name
@@ -95,7 +109,7 @@ def stage_reference_images(episode: str, bridge: Path) -> list[str]:
         if not dest.exists() or dest.stat().st_size != src.stat().st_size:
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dest)
-        out.append(rel.as_posix())
+        out.append(remote_path(rel.as_posix()))
     return out
 
 
@@ -168,7 +182,10 @@ def build_job(beat: dict, images: list[str], resume_from: str | None, takes: int
     char_fixes = (beat.get("corrections_pending") or {}).get("characters") or []
     if char_fixes:
         context = muse.get("context_file", "intermuse_context")
-        job["character_corrections"] = char_fixes
+        # Muse's format: [{"character": ..., "correction": ...}]
+        job["character_corrections"] = [
+            {"character": f.split(":", 1)[0].strip(), "correction": f.split(":", 1)[1].strip()}
+            for f in char_fixes]
         job["muse_instructions"] = (
             f"You got these characters wrong in the last attempt. Save each correction to "
             f"your {context} file so it sticks for every future clip, then generate the "
@@ -203,9 +220,15 @@ def clip_entries(result: dict) -> dict[str, dict]:
         if not isinstance(e, dict) or not e.get("name"):
             continue
         err = e.get("error") or e.get("errors")
+        flags = (e.get("issues") or e.get("reasons") or e.get("fix") or e.get("broken_rules")
+                 or e.get("broken_rule") or e.get("rule") or e.get("checker_notes") or [])
+        if isinstance(flags, str):
+            flags = [flags]
         out[e["name"]] = {"file": e.get("file") or e.get("path"),
                           "snapshot_id": e.get("snapshot_id"),
-                          "error": err if err else None}
+                          "error": err if err else None,
+                          "status": str(e.get("status") or "").lower() or None,
+                          "muse_issues": [str(f) for f in flags]}
     return out
 
 
@@ -218,13 +241,26 @@ def locate_clip(job_id: str, name: str, entry: dict, bridge: Path) -> Path | Non
     return next((c for c in candidates if c.exists() and c.stat().st_size > 0), None)
 
 
+def _is_final(result: dict, expected: list[str] | None) -> bool:
+    status = str(result.get("status", "")).lower()
+    if status in FINAL_STATUSES:
+        return True
+    if not expected:
+        return False
+    entries = clip_entries(result)
+    # Otherwise (incl. "partial"): final once every clip asked for is
+    # reported and none is still pending.
+    return set(expected) <= set(entries) and not any(
+        entries[n]["status"] in PENDING_CLIP for n in expected)
+
+
 def wait_for_result(job_id: str, bridge: Path, timeout: float, interval: float,
-                    sleep=time.sleep) -> dict:
+                    sleep=time.sleep, expected: list[str] | None = None) -> dict:
     """Poll until result.json is final. 'partial' keeps waiting."""
     deadline = time.monotonic() + timeout
     while True:
         result = read_result(job_id, bridge)
-        if result and str(result.get("status", "")).lower() in FINAL_STATUSES:
+        if result and _is_final(result, expected):
             return result
         if time.monotonic() >= deadline:
             state = result.get("status") if result else "no result.json yet"
@@ -316,7 +352,8 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
 
         result = wait_for_result(job_id, bridge,
                                  timeout=float(muse.get("job_timeout_minutes", 180)) * 60,
-                                 interval=float(muse.get("poll_seconds", 60)), sleep=sleep)
+                                 interval=float(muse.get("poll_seconds", 60)), sleep=sleep,
+                                 expected=[f"{beat['beat_id']}_take{k}" for k in range(1, takes + 1)])
         entries = clip_entries(result)
         jobs[beat["beat_id"]]["consumed"] = True
         jobs[beat["beat_id"]]["status"] = result.get("status")
@@ -328,6 +365,8 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
             name = f"{beat['beat_id']}_take{k}"
             entry = entries.get(name, {})
             src = locate_clip(job_id, name, entry, bridge)
+            if entry.get("status") not in GOOD_CLIP + ("needs_fix",):
+                src = None  # failed/pending clip: not usable this round
             if src is None:
                 print(f"  {name}: no clip ({entry.get('error') or 'missing from result'})")
                 continue
@@ -338,6 +377,12 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
 
         outcome, unsure, round_issues = None, False, []
         for k, name, entry, dest in downloaded:
+            if entry.get("status") == "needs_fix":
+                # Muse's own checker already rejected this take: don't spend a
+                # QA check on it; its reasons go into the retake's correction.
+                print(f"  {name}: needs_fix (Muse) {'; '.join(entry['muse_issues'])}")
+                round_issues += entry["muse_issues"]
+                continue
             outcome = qa(beat["beat_id"], dest, previous_clip)
             print(f"  {name}: {outcome}")
             if outcome == "retry":
@@ -366,8 +411,8 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
             # Muse produced nothing usable this round: count it and retry.
             beat = _load_beat(beat["beat_id"])
             beat["attempts"] = beat.get("attempts", 0) + 1
-            beat["qa_issues"] = [f"muse: {e.get('error') or 'no clip'}"
-                                 for e in entries.values()] or ["muse: no clips returned"]
+            beat["qa_issues"] = round_issues or [f"muse: {e.get('error') or 'no clip'}"
+                                                 for e in entries.values()] or ["muse: no clips returned"]
             if beat["attempts"] > int(CONFIG["qa"]["max_regeneration_attempts"]):
                 beat["status"] = "qa_failed_final"
                 _save_beat(beat)

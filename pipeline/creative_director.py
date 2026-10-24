@@ -131,8 +131,8 @@ HARD RULES:
    {', '.join(CONFIG['education']['math_concepts'])}. Zoom-Bot delivers the
    learning moments; leave a 2-second pause beat after each question so
    children can answer aloud (drives retention).
-4. STRUCTURE. 8-12 scenes, each 10-20 seconds (one Muse clip per scene),
-   total 120-200 seconds, timeline continuous (each scene starts where the
+4. STRUCTURE. 10-14 scenes, each 10 seconds (one Muse clip per scene; Muse
+   clip length is fixed at ~10 s, allowed 8-12), total 100-140 seconds, timeline continuous (each scene starts where the
    previous one ends). First scene must hook within 3 seconds (bright motion +
    direct question to the viewer). Include exactly one song moment.
    Fill `story` first: one clear goal, one obstacle, the resolution, the lesson.

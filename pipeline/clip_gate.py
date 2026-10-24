@@ -36,11 +36,11 @@ from paths import QUEUE_APPROVED  # noqa: E402
 
 REQUIRED_STATUS = "qa_passed"
 
-# Defaults match the Muse profile (10-20 s clips). config.json's
+# Defaults match Muse's fixed ~10 s clips. config.json's
 # qa.technical block overrides any of them.
 DEFAULTS = {
-    "min_seconds": 10.0,
-    "max_seconds": 20.0,
+    "min_seconds": 8.0,
+    "max_seconds": 12.0,
     "duration_tolerance": 1.0,
     "min_width": 1280,
     "min_height": 720,
