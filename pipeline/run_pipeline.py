@@ -77,8 +77,14 @@ def stage_parse_and_gate(episode: str):
 def stage_story_review(episode: str):
     """Story flow gate: reject an illogical or hard-to-follow script before
     any prompt is built or any Muse token is spent."""
+    import prompt_qa
     from story_lint import lint_episode
-    result = lint_episode(episode)
+
+    def gate(ep):  # flow rules + what Muse can render, on the draft itself
+        result = lint_episode(ep)
+        draft = json.loads((BASE / "episodes" / ep / "master_script.json").read_text(encoding="utf-8-sig"))
+        return {**result, "errors": result["errors"] + prompt_qa.script_render_errors(draft)}
+    result = gate(episode)
     fixes = 0
     while result["errors"] and fixes < 2:
         # Send flow errors straight back to the writer instead of stopping.
@@ -93,7 +99,7 @@ def stage_story_review(episode: str):
         if changed:
             print(f"  fixed in code: {'; '.join(changed)}")
             ep_file.write_text(json.dumps(draft, indent=2, ensure_ascii=False), encoding="utf-8")
-            result = lint_episode(episode)
+            result = gate(episode)
             if not result["errors"]:
                 break
         notes = ("Fix these flow errors from the story gate, changing nothing else:\n- "
@@ -103,7 +109,7 @@ def stage_story_review(episode: str):
         except RuntimeError as e:
             raise SystemExit(f"Story gate fix could not run ({e}); re-run when usage resets.")
         ep_file.write_text(json.dumps(fixed, indent=2, ensure_ascii=False), encoding="utf-8")
-        result = lint_episode(episode)
+        result = gate(episode)
     for w in result["warnings"]:
         print(f"WARNING {w}")
     if result["errors"]:
@@ -139,9 +145,10 @@ def stage_story_review(episode: str):
     except outline.OutlineNotPassed as e:
         raise SystemExit(str(e))
 
-    def flow(candidate):  # flow rules + the approved story, beat for beat
+    def flow(candidate):  # flow rules + the approved story + what Muse can render
         result = flow_lint(candidate, CONFIG.get("muse"))
-        return {**result, "errors": result["errors"] + outline.follows(candidate, approved)}
+        return {**result, "errors": result["errors"] + outline.follows(candidate, approved)
+                + prompt_qa.script_render_errors(candidate)}
     try:
         from story_lint import autofix
         first = story_review.saved_review(ep_dir, script)  # re-run: start from its notes

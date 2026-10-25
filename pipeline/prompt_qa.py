@@ -145,6 +145,18 @@ def code_check(beat: dict) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def script_render_errors(script: dict) -> list[str]:
+    """The same render-risk code checks, run on the screenplay while the story
+    can still change (story review), so a shot Muse can't render is simplified
+    there instead of patched prompt by prompt later."""
+    out = []
+    for sc in script.get("scenes") or []:
+        beat = {k: sc.get(k, "") for k in ("action", "end_state", "camera", "location")}
+        beat["characters"] = sc.get("characters") or []
+        out += [f"scene {sc.get('id')}: {e}" for e in code_check(beat)[0]]
+    return out
+
+
 def known_failures(limit: int = 15) -> list[str]:
     """What actually went wrong before: QA issues on earlier takes + Muse corrections."""
     seen = []
@@ -176,11 +188,13 @@ CRITIC_SCHEMA = {
             "rewrite_action": {"type": "string", "description": "plainer visual action, same story event; '' if fine"},
             "rewrite_end_state": {"type": "string", "description": "held end pose; '' if fine"},
             "rewrite_camera": {"type": "string", "description": "one simple camera move; '' if fine"},
+            "rewrite_transition": {"type": "string",
+                                   "description": "how this shot starts, matching the previous END ON; '' if fine"},
             "rewrite_location": {"type": "string",
                                  "description": "the set described without written words; '' if fine"},
         },
         "required": ["beat_id", *CRITERIA, "problems", "rewrite_action", "rewrite_end_state",
-                     "rewrite_camera", "rewrite_location"],
+                     "rewrite_camera", "rewrite_location", "rewrite_transition"],
         "additionalProperties": False}}},
     "required": ["beats"], "additionalProperties": False,
 }
@@ -211,6 +225,9 @@ def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json, last: dict
         "an end pose, rewrite the next shot so it starts from the new one; keep props where the "
         "previous shot left them. Judge a rewritten shot on whether it fixed your notes from last "
         "round; don't trade one problem for a new one.\n"
+        "If the shot's TRANSITION or start no longer matches its action or the previous END ON, "
+        "give rewrite_transition. Rewrite a failing shot as a whole (transition, action, camera, "
+        "end pose together) so its parts agree.\n"
         "If the camera chains moves, give rewrite_camera: ONE simple move (a hold, a slow push-in "
         "or a slow pan). If the set has written words (a banner or label reading X), give "
         "rewrite_location without them, otherwise the same place. "
@@ -278,7 +295,8 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
             report[b["beat_id"]] = {"pass": ok, "scores": scores, "code_errors": errors,
                                     "code_warnings": warnings, "critic_problems": v.get("problems", [])}
             fields = {"action": v.get("rewrite_action"), "end_state": v.get("rewrite_end_state"),
-                      "camera": v.get("rewrite_camera"), "location": v.get("rewrite_location")}
+                      "camera": v.get("rewrite_camera"), "location": v.get("rewrite_location"),
+                      "transition": v.get("rewrite_transition")}
             if not ok and rnd < ROUNDS and any(fields.values()):
                 before[b["beat_id"]] = {k: sc.get(k, "") for k in fields}
                 sc.setdefault("story_action", sc["action"])

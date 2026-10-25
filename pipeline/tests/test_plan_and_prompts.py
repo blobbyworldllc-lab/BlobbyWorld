@@ -151,6 +151,14 @@ class TestPromptQA(TmpCaps):
         b["camera"], b["location"] = "Slow push-in.", "Cozy bedroom with a row of tiny beds"
         self.assertEqual(prompt_qa.code_check(b)[0], [])
 
+    def test_render_checks_run_on_the_screenplay_before_any_prompt(self):
+        script = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        script["scenes"][0]["camera"] = "Close-up on the tooth, then a fast pull-back"
+        script["scenes"][2]["location"] = "sunny living room under a banner reading HOME"
+        errs = prompt_qa.script_render_errors(script)
+        self.assertTrue(any(e.startswith("scene 1: camera") for e in errs), errs)
+        self.assertTrue(any(e.startswith("scene 3: text_on_screen in location") for e in errs), errs)
+
     def test_soft_risks_are_warnings(self):
         _, w = prompt_qa.code_check(self.beat("He hands Mom the cup.", end="Mom is running away.",
                                               chars=("Viv", "Mom")))

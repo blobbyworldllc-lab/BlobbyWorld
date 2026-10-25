@@ -52,6 +52,11 @@ CRITERIA = {
     "song_sync": "The song is catchy and simple to sing along to, and every song scene shows "
                  "what its lyrics say (sing 'jump' -> they jump), so the words and the "
                  "pictures teach the same thing.",
+    "filmable": "Each scene is one simple action an AI video engine renders cleanly in 10 "
+                "seconds: one main mover, no prop hand-offs or throws, nobody entering and "
+                "leaving in the same shot, no tiny hand work or mouth close-ups, no written "
+                "words, the transition and start agree with the previous scene's end_state, "
+                "and a held end pose.",
 }
 
 # The same criteria judged on the one-page plan. An outline has no shots,
@@ -76,6 +81,9 @@ OUTLINE_CRITERIA = {
                  "time it returns (repeating it unchanged counts against this).",
     "song_sync": "The song beats act out the song_hook lines in order (sing 'up' -> brush up), "
                  "and the song helps the story, not a pause in it.",
+    "filmable": "Each beat is one big, simple picture an AI video engine renders cleanly: one "
+                "main mover, no prop hand-offs or throws, no tiny hand work or mouth close-ups, "
+                "no written words.",
 }
 assert set(OUTLINE_CRITERIA) == set(CRITERIA)
 

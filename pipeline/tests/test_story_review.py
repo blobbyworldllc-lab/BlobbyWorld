@@ -164,6 +164,11 @@ class TestSteadierEditor(unittest.TestCase):
         sr.review(SAMPLE, ask=reviewer)
         self.assertNotIn("stated only in 'because'", reviewer.prompts[0])
 
+    def test_editor_scores_whether_each_scene_can_be_filmed(self):
+        self.assertIn("filmable", sr.CRITERIA)
+        self.assertIn("filmable", sr.OUTLINE_CRITERIA)
+        self.assertIn("no prop hand-offs", sr.build_prompt(SAMPLE))
+
     def test_editor_knows_each_characters_age(self):
         self.assertIn("Viv: protagonist child (6-year-old boy)", sr.build_prompt(SAMPLE))
 
