@@ -253,13 +253,16 @@ def clip_entries(result: dict) -> dict[str, dict]:
             continue
         err = e.get("error") or e.get("errors")
         flags = (e.get("issues") or e.get("reasons") or e.get("fix") or e.get("broken_rules")
-                 or e.get("broken_rule") or e.get("rule") or e.get("checker_notes") or [])
+                 or e.get("broken_rule") or e.get("rule") or [])
+        status_val = str(e.get("status") or e.get("checker") or "").lower() or None
+        if status_val not in ("pass", "good", "ok", "completed", "success") and e.get("checker_notes"):
+            flags = list(flags) + [e.get("checker_notes")]
         if isinstance(flags, str):
             flags = [flags]
         out[e["name"]] = {"file": e.get("file") or e.get("path"),
                           "snapshot_id": e.get("snapshot_id"),
                           "error": err if err else None,
-                          "status": str(e.get("status") or "").lower() or None,
+                          "status": status_val,
                           "muse_issues": [str(f) for f in flags]}
     return out
 

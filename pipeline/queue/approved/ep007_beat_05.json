@@ -33,7 +33,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "qa_passed",
   "attempts": 1,
   "prompt_qa": {
     "pass": true,
@@ -52,5 +52,11 @@
   "qa_issues": [
     "muse: no clip",
     "muse: media.generate_video upstream unavailable (503) after 3 attempts this run; not retried, per no-retry rule"
-  ]
+  ],
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_05_take1.mp4",
+  "snapshot_id": "3737d7cc-b490-4636-bff9-79994ab99f3e:qqupnv",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_05-5db86b15",
+  "approved_by": "human",
+  "approval_note": "Muse verified: wide bedroom, Viv on floor with blue toothbrush pinching nose, Flamewelp face and flame tail visible above blanket, pastel jelly Blobbies holding noses, beds floating under green puff"
 }
