@@ -60,6 +60,13 @@ call the video tool. A plain Python script cannot call it directly.
   present, also answer it in this job's result.json (see `capabilities`
   below): what you render reliably and what tends to fail. The pipeline
   plans every episode around that answer.
+- `usage_request`: free text (every job). Also add a top-level `usage` object
+  to result.json from your account's credit/usage page:
+  `{"percent_used": 0-100, "remaining": "<what is left>", "resets_at": "<ISO date or null>"}`
+  (`null` if you can't see it). The pipeline switches to another Muse account at
+  90%; each account is its own bridge folder and its own watcher. If a clip
+  fails because the account is out of credits, say so in the clip's `error`
+  ("usage limit reached", "out of credits"): the shot moves to the next account.
 - `probe: true` + `probe_request`: a TEST render (job id starts with
   `probe-`). Generate it as usual, then add `probe_report` to result.json
   (see below). Test clips are only for learning; they never go into the

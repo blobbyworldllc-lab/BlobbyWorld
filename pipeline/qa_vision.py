@@ -33,6 +33,7 @@ Requires ANTHROPIC_API_KEY and ffmpeg on PATH.
 import argparse
 import base64
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -509,6 +510,31 @@ def continuity_qa(prev_frame: Path, curr_frame: Path) -> dict:
     return verdict
 
 
+# The checker answering "I could not open/see the images" is the checker being
+# down, not the clip being bad. Seen on ep007 (5 of its 6 QA rejections): the
+# model said it could not open the frame files, reported every character as
+# absent, and the take was scored a failure, so Muse credits were spent
+# regenerating clips that were never judged. Real messages from the log:
+_BLIND = re.compile(
+    r"(\b(could not|couldn't|cannot|can't|unable to|not able to|not accessible|inaccessible)\b"
+    r"[^.;]{0,60}\b(open|opened|access|accessed|view|viewed|see|inspect|inspected|read|load|loaded|verified?)\b"
+    r"|\b(not accessible|inaccessible) for (visual )?inspection\b"
+    r"|\bunavailable for (visual )?inspection\b|\b(frame|image|file)s? (is |are )?unavailable\b"
+    r"|\bonly through local (windows )?(file )?paths?\b|\bnot visually inspect)", re.I)
+_PICTURE = re.compile(r"\b(image|file|path|frame|picture|reference|visual|visually|inspect\w*)\b", re.I)
+
+
+def checker_was_blind(verdict: dict) -> list[str]:
+    """Messages in a vision verdict that say the checker could not see the
+    pictures. Empty means it did look; any hit means the take was not judged."""
+    texts = list(verdict.get("story_issues") or [])
+    for fv in verdict.get("frame_verdicts") or []:
+        texts += list(fv.get("issues") or [])
+        for c in fv.get("characters") or []:
+            texts += list(c.get("issues") or [])
+    return [t for t in texts if isinstance(t, str) and _BLIND.search(t) and _PICTURE.search(t)]
+
+
 def _rollup(verdict: dict, expected: list[str] | None = None,
             may_be_absent: set[str] | None = None,
             check_story: bool = False) -> tuple[str, list[str]]:
@@ -667,6 +693,10 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
                else f"API {CONFIG['models']['qa_vision']}")
         print(f"Vision QA via {via}...")
         verdict = vision_qa(beat, frames)
+        blind = checker_was_blind(verdict)
+        if blind:  # not judged: re-check the same take later, never regenerate it
+            raise QANeedsManualReview("the vision checker could not see the frames: "
+                                      + "; ".join(blind)[:300], unavailable=True)
 
         continuity_result = None
         if previous_video is not None:

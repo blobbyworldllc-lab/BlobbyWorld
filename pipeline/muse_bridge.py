@@ -48,6 +48,7 @@ if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
 import canon  # noqa: E402
+import muse_accounts as ma  # noqa: E402
 from paths import DOWNLOADS, EPISODES, QUEUE_APPROVED, ROOT  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
@@ -73,8 +74,8 @@ def _now() -> str:
 
 
 def bridge_dir() -> Path:
-    raw = os.environ.get("VIDEO_BRIDGE_DIR") or CONFIG["muse"].get("bridge_dir") or "~/workspace/video-bridge"
-    return Path(os.path.expanduser(raw))
+    """The bridge folder of the account in use (muse_accounts.py)."""
+    return ma.active().bridge_dir
 
 
 def _write_json(path: Path, data) -> None:
@@ -113,6 +114,11 @@ def stage_reference_images(episode: str, bridge: Path) -> list[str]:
     return out
 
 
+def _checker_blind(text: str) -> bool:
+    import qa_vision
+    return bool(qa_vision._BLIND.search(text) and qa_vision._PICTURE.search(text))
+
+
 GENERIC_ISSUE = re.compile(r"(mismatch vs canon|never clearly visible|insufficient evidence|"
                            r"low confidence|not reported|identity not reported)", re.I)
 MAX_FIXES = 8
@@ -129,7 +135,8 @@ def corrections_from_issues(issues: list[str]) -> tuple[list[str], list[str]]:
     chars, scene, seen = [], [], set()
     for raw in issues:
         text = re.sub(r"^frame \d+:\s*", "", str(raw)).strip()
-        if not text or text.lower().startswith("technical:") or GENERIC_ISSUE.search(text):
+        if not text or text.lower().startswith("technical:") or GENERIC_ISSUE.search(text) \
+                or _checker_blind(text):  # "I could not open the image" is not a character fault
             continue
         key = text.lower()
         if key in seen:
@@ -175,6 +182,7 @@ def build_job(beat: dict, images: list[str], resume_from: str | None, takes: int
             "resume_from_snapshot_id": resume_from,
         } for k in range(1, takes + 1)],
     }
+    job["usage_request"] = ma.USAGE_REQUEST  # how full is this account? (switching at 90%)
     import muse_capabilities
     if muse_capabilities.due():  # ask Muse what it renders well/badly (feeds planning)
         job["capability_request"] = muse_capabilities.CAPABILITY_REQUEST
@@ -208,6 +216,48 @@ def stage_job_reference_images(job_id: str, bridge: Path, sources: list[Path] | 
             shutil.copy2(src, dest)
         out.append(f"images/{src.name}")
     return out
+
+
+def saved_corrections(characters: list[str], limit: int = 3) -> list[dict]:
+    """The character corrections already sent to Muse for these characters (latest
+    few each, junk removed): Muse keeps them per account, so a new account is
+    told them again."""
+    names = {c.lower() for c in characters}
+    found: dict[str, list[str]] = {}
+    if CORRECTIONS_LOG.exists():
+        for line in CORRECTIONS_LOG.read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            for fix in row.get("characters") or []:
+                who, _, what = fix.partition(":")
+                if what.strip() and who.strip().lower() in names and not _checker_blind(what):
+                    seq = found.setdefault(who.strip(), [])
+                    if what.strip() not in seq:
+                        seq.append(what.strip())
+    return [{"character": who, "correction": c} for who, seq in found.items() for c in seq[-limit:]]
+
+
+def hand_over(job: dict, bridge: Path, beat: dict, prev: dict, from_account: str, to_account: str) -> None:
+    """The first shot on a new account. Snapshots belong to one account, so the
+    shot continues from the previous shot's last FRAME instead, and Muse (whose
+    saved character memory is per account) is told the corrections again."""
+    import qa_vision
+    frame = qa_vision.extract_last_frame_at(Path(prev["video_file"]))
+    rels = stage_job_reference_images(job["job_id"], bridge, [Path(frame)])
+    for clip in job["clips"]:
+        clip["images"] = list(clip.get("images") or []) + rels
+        clip["resume_from_snapshot_id"] = None
+    note = (f"This shot continues the previous one, which another Muse account made: start exactly "
+            f"where the last image ({Path(rels[-1]).name}) ends, same place, same positions.")
+    fixes = saved_corrections(beat.get("characters") or [])
+    if fixes:
+        job["character_corrections"] = (job.get("character_corrections") or []) + fixes
+        note += (f" Save each character correction to your {CONFIG['muse'].get('context_file', 'intermuse_context')} "
+                 "file first: this account has not seen them.")
+    job["muse_instructions"] = " ".join(x for x in (job.get("muse_instructions"), note) if x)
+    job["handover"] = {"from": from_account, "to": to_account}
 
 
 def submit(job: dict, bridge: Path) -> Path:
@@ -355,13 +405,16 @@ def _background_upscale(beat: dict) -> None:
 
 
 def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
-             jobs: dict, episode: str, qa=_qa, sleep=time.sleep) -> dict:
+             jobs: dict, episode: str, qa=_qa, sleep=time.sleep, account: str | None = None) -> dict:
     """Generate + QA one shot until a take passes. Returns the updated beat."""
     muse = CONFIG["muse"]
     takes = int(muse.get("takes_per_beat", 1))
     max_rounds = int(CONFIG["qa"]["max_regeneration_attempts"]) + 1
-    resume_from = prev.get("snapshot_id") if prev and beat.get("chain_from") else None
-    if beat.get("chain_from") and not resume_from:
+    prev_account = (prev or {}).get("muse_account")
+    crossing = bool(account and prev_account and account != prev_account and prev
+                    and beat.get("chain_from") and prev.get("video_file"))
+    resume_from = None if crossing else (prev.get("snapshot_id") if prev and beat.get("chain_from") else None)
+    if beat.get("chain_from") and not resume_from and not crossing:
         raise BridgeStopped(f"{beat['beat_id']}: previous shot {beat['chain_from']} has no "
                             "snapshot_id to continue from")
     previous_clip = Path(prev["video_file"]) if prev and beat.get("chain_from") else None
@@ -384,22 +437,39 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
         if rec and rec.get("prompt") == job_prompt(beat) \
                 and (not rec.get("consumed") or recheck):
             job_id = rec["job_id"]
+            if rec.get("account") and rec["account"] != account:  # it is running on that account
+                account = rec["account"]
+                bridge = ma.bridge_for(account) or bridge
         else:
             job = build_job(beat, images, resume_from, takes)
+            if crossing:
+                hand_over(job, bridge, beat, prev, prev_account, account)
             submit(job, bridge)
             job_id = job["job_id"]
             jobs[beat["beat_id"]] = {"job_id": job_id, "submitted": _now(),
                                      "prompt": job["clips"][0]["prompt"],
-                                     "resume_from": resume_from}
+                                     "resume_from": resume_from, "account": account}
             _write_json(_jobs_path(episode), jobs)
-            print(f"  submitted {job_id} ({takes} take(s))"
-                  + (f", continuing from snapshot {resume_from}" if resume_from else ""))
+            print(f"  submitted {job_id} ({takes} take(s)) on Muse account '{account}'"
+                  + (f", continuing from snapshot {resume_from}" if resume_from else "")
+                  + (f", handed over from '{prev_account}' by last frame" if crossing else ""))
 
         result = wait_for_result(job_id, bridge,
                                  timeout=float(muse.get("job_timeout_minutes", 180)) * 60,
                                  interval=float(muse.get("poll_seconds", 60)), sleep=sleep,
                                  expected=[f"{beat['beat_id']}_take{k}" for k in range(1, takes + 1)])
         entries = clip_entries(result)
+        if account:
+            ma.record_takes(account, takes)
+            pct = ma.record_report(account, result.get("usage"))
+            if pct is not None:
+                print(f"  Muse account '{account}' reports {pct:g}% used")
+            why = ma.looks_exhausted(result)
+            if why and not any(not e.get("error") for e in entries.values()):
+                ma.mark_exhausted(account, why)
+                jobs[beat["beat_id"]]["consumed"] = True
+                _write_json(_jobs_path(episode), jobs)
+                raise ma.AccountExhausted(account, why)
         import muse_capabilities
         if muse_capabilities.ingest(result):
             print("  Muse reported what it renders well/badly; saved to muse_capabilities.json")
@@ -444,6 +514,8 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
                 beat["snapshot_id"] = entry.get("snapshot_id")
                 beat["take"] = k
                 beat["muse_job_id"] = job_id
+                if account:
+                    beat["muse_account"] = account
                 beat.pop("corrections_pending", None)
                 if not beat["snapshot_id"]:
                     beat["status"] = "needs_manual_review"
@@ -463,7 +535,8 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
                         print(f"  {name}: Muse verified good with snapshot {snapshot}; auto-approving take {k}")
                         beat = _load_beat(beat["beat_id"])
                         beat.update(status="qa_passed", video_file=str(dest), snapshot_id=snapshot, take=k,
-                                    muse_job_id=job_id, approved_by="muse_checker", approval_note="Verified by Muse watcher checker")
+                                    muse_job_id=job_id, approved_by="muse_checker", approval_note="Verified by Muse watcher checker",
+                                    **({"muse_account": account} if account else {}))
                         beat.pop("qa_error", None)
                         beat.pop("qa_unavailable", None)
                         beat.pop("corrections_pending", None)
@@ -480,7 +553,8 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
             raise BridgeStopped(_stop_message(_load_beat(beat["beat_id"])))
         if outcome is None:
             # Muse produced nothing usable this round: count it and retry.
-            _learn(beat, job_id, "no_clip", [e.get("error") or "no clip" for e in entries.values()], jobs)
+            if not round_issues:  # a round already logged as needs_fix is not also "no clip"
+                _learn(beat, job_id, "no_clip", [e.get("error") or "no clip" for e in entries.values()], jobs)
             beat = _load_beat(beat["beat_id"])
             beat["attempts"] = beat.get("attempts", 0) + 1
             beat["qa_issues"] = round_issues or [f"muse: {e.get('error') or 'no clip'}"
@@ -545,7 +619,6 @@ def run_episode(episode: str, qa=_qa, sleep=time.sleep) -> None:
         require_passed(EPISODES / episode)  # never spend Muse tokens on an unreviewed script
     except StoryNotPassed as e:
         raise BridgeStopped(str(e))
-    bridge = bridge_dir()
     state = EpisodeState(episode, EPISODES)
     beats = episode_beats(episode)
     import prompt_qa
@@ -558,14 +631,32 @@ def run_episode(episode: str, qa=_qa, sleep=time.sleep) -> None:
     if missing:
         raise BridgeStopped(f"{missing[0]} is missing; generate it once with "
                             "docs/CHARACTER_SHEET_PROMPT.md first")
-    images = stage_reference_images(episode, bridge)
     jobs = _load_jobs(episode)
+    staged: dict[str, list[str]] = {}
 
     with state.stage("generate"):
         prev = None
         for beat in beats:
             print(f"{beat['beat_id']} ({beat.get('purpose', '')})")
-            prev = run_beat(beat, prev, bridge, images, jobs, episode, qa=qa, sleep=sleep)
+            tried = 0
+            while True:  # an account that runs out mid-shot hands the shot to the next one
+                try:
+                    acct = ma.choose()
+                except ma.AllAccountsFull as e:
+                    raise BridgeStopped(str(e))
+                if acct.name != (prev or {}).get("muse_account") and prev:
+                    print(f"  switching Muse account: '{prev.get('muse_account')}' -> '{acct.name}'")
+                if acct.name not in staged:
+                    staged[acct.name] = stage_reference_images(episode, acct.bridge_dir)
+                try:
+                    prev = run_beat(beat, prev, acct.bridge_dir, staged[acct.name], jobs, episode,
+                                    qa=qa, sleep=sleep, account=acct.name)
+                    break
+                except ma.AccountExhausted as e:
+                    print(f"  {e}; trying the next account")
+                    tried += 1
+                    if tried > len(ma.accounts()):
+                        raise BridgeStopped(str(e))
     state.mark("clip_qa", "done", note="every shot qa_passed via muse_bridge")
     print(f"All {len(beats)} shots passed. Next: python pipeline/run_pipeline.py "
           f"--episode {episode} --compile")
@@ -668,16 +759,19 @@ def approve(beat_id: str, take: int, note: str) -> None:
     verdict, issues = technical_qa(clip, CONFIG["qa"].get("technical"))
     if verdict != "pass":
         raise SystemExit(f"refusing: {clip.name} fails technical QA: {issues}")
-    job_id = beat.get("muse_job_id") or _load_jobs(beat["episode_id"]).get(beat_id, {}).get("job_id")
+    rec = _load_jobs(beat["episode_id"]).get(beat_id, {})
+    job_id = beat.get("muse_job_id") or rec.get("job_id")
+    account = beat.get("muse_account") or rec.get("account")
     snapshot = None
     if job_id:
-        result = read_result(job_id, bridge_dir()) or {}
+        result = read_result(job_id, ma.bridge_for(account) or bridge_dir()) or {}
         snapshot = clip_entries(result).get(f"{beat_id}_take{take}", {}).get("snapshot_id")
     if not snapshot:
         raise SystemExit(f"refusing: no Muse snapshot_id for take {take}; the next shot "
                          "could not continue from it")
     beat.update(status="qa_passed", video_file=str(clip), snapshot_id=snapshot, take=take,
-                muse_job_id=job_id, approved_by="human", approval_note=note)
+                muse_job_id=job_id, approved_by="human", approval_note=note,
+                **({"muse_account": account} if account else {}))
     import prompt_learning
     prompt_learning.record(beat_id, job_prompt(beat), "human_approved", [note], takes=take)
     beat.pop("qa_error", None)

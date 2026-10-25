@@ -463,6 +463,135 @@ class TestFinalStatus(unittest.TestCase):
         self.assertFalse(mb._is_final({"status": "partial", "clips": [{"name": "a"}]}, ["a", "b"]))
 
 
+class QuotaMuse(FakeMuse):
+    """A Muse account that has run out of credits: every clip fails with the quota message."""
+
+    def run_once(self, *_):
+        self.fail_names = {c["name"] for j in (self.bridge / "inbox").glob("*.json")
+                           for c in json.loads(j.read_text())["clips"]}
+        super().run_once()
+        for res in (self.bridge / "outbox").glob("*/result.json"):
+            r = json.loads(res.read_text())
+            for c in r["clips"]:
+                if c.get("error"):
+                    c["error"] = "Usage limit reached for your plan. Upgrade your plan or wait for the reset."
+            res.write_text(json.dumps(r))
+
+
+class TestAccountSwitching(BridgeTestBase):
+    """Several Muse accounts: switch between shots at 90%, hand the shot over by
+    its last frame, and move on when an account is out of credits."""
+
+    def setUp(self):
+        super().setUp()
+        import muse_accounts as ma
+        self.ma = ma
+        os.environ.pop("VIDEO_BRIDGE_DIR", None)
+        self.bridge_a, self.bridge_b = self.tmp / "bridge_a", self.tmp / "bridge_b"
+        self.muse_a, self.muse_b = FakeMuse(self.bridge_a), FakeMuse(self.bridge_b)
+        self.write_registry(takes_limit_a=2)
+        frame = self.tmp / "last_frame.png"
+        frame.write_bytes(b"png")
+        p = mock.patch("qa_vision.extract_last_frame_at", return_value=frame)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def write_registry(self, takes_limit_a=None):
+        ma = self.ma
+        ma.REGISTRY.write_text(json.dumps({"switch_at_percent": 90, "accounts": [
+            {"name": "a", "bridge_dir": str(self.bridge_a), "takes_limit": takes_limit_a},
+            {"name": "b", "bridge_dir": str(self.bridge_b)}]}))
+
+    def sleep(self, *_):
+        self.muse_a.run_once()
+        self.muse_b.run_once()
+
+    def run_two_accounts(self, n=3):
+        self.add_beats(n)
+        mb.run_episode("ep950", qa=self.fake_qa, sleep=self.sleep)
+
+    def test_switches_at_the_limit_and_finishes_the_episode(self):
+        # a's allowance is 2 takes and every shot uses 2: after shot 1 it is at 100%
+        self.run_two_accounts(3)
+        self.assertEqual([j["beat_id"] for j in self.muse_a.seen_jobs], ["ep950_beat_01"])
+        self.assertEqual([j["beat_id"] for j in self.muse_b.seen_jobs], ["ep950_beat_02", "ep950_beat_03"])
+        self.assertEqual([self.beat(i)["muse_account"] for i in (1, 2, 3)], ["a", "b", "b"])
+        self.assertTrue(all(self.beat(i)["status"] == "qa_passed" for i in (1, 2, 3)))
+
+    def test_the_new_account_continues_from_the_last_frame_not_a_snapshot(self):
+        self.run_two_accounts(3)
+        first_on_b = self.muse_b.seen_jobs[0]
+        clip = first_on_b["clips"][0]
+        self.assertIsNone(clip["resume_from_snapshot_id"], "snapshots belong to one account")
+        self.assertIn("images/last_frame.png", clip["images"])
+        self.assertTrue((self.bridge_b / "inbox" / first_on_b["job_id"] / "images" / "last_frame.png").exists())
+        self.assertIn("another Muse account made", first_on_b["muse_instructions"])
+        self.assertEqual(first_on_b["handover"], {"from": "a", "to": "b"})
+        second_on_b = self.muse_b.seen_jobs[1]
+        self.assertEqual(second_on_b["clips"][0]["resume_from_snapshot_id"], "snap-ep950_beat_02_take1",
+                         "inside one account the snapshot chain is back")
+        self.assertNotIn("handover", second_on_b)
+
+    def test_saved_character_corrections_are_sent_again_to_the_new_account(self):
+        mb.CORRECTIONS_LOG.write_text("\n".join(json.dumps(r) for r in [
+            {"episode": "ep950", "beat_id": "x", "characters": ["Viv: shirt is purple instead of green"]},
+            {"episode": "ep950", "beat_id": "y", "characters": [
+                "Viv: Frame image was not accessible for visual inspection.",  # the blind checker's junk
+                "Mom: hair is loose instead of a low ponytail"]}]))
+        self.run_two_accounts(2)
+        job = self.muse_b.seen_jobs[0]
+        sent = {(c["character"], c["correction"]) for c in job["character_corrections"]}
+        self.assertEqual(sent, {("Viv", "shirt is purple instead of green"),
+                                ("Mom", "hair is loose instead of a low ponytail")})
+        self.assertIn("this account has not seen them", job["muse_instructions"])
+
+    def test_every_job_asks_for_the_accounts_usage(self):
+        self.run_two_accounts(2)
+        self.assertTrue(all("usage" in j["usage_request"] for j in self.muse_a.seen_jobs + self.muse_b.seen_jobs))
+
+    def test_muse_reporting_90_percent_moves_the_next_shot(self):
+        self.write_registry(takes_limit_a=None)
+        orig = FakeMuse.run_once
+
+        def report(m, *_):
+            orig(m)
+            for res in (m.bridge / "outbox").glob("*/result.json"):
+                r = json.loads(res.read_text())
+                r["usage"] = {"percent_used": 92, "remaining": "8 credits left"}
+                res.write_text(json.dumps(r))
+        self.add_beats(2)
+        mb.run_episode("ep950", qa=self.fake_qa, sleep=lambda *_: (report(self.muse_a), self.muse_b.run_once()))
+        self.assertEqual([self.beat(i)["muse_account"] for i in (1, 2)], ["a", "b"])
+
+    def test_an_account_out_of_credits_hands_its_shot_to_the_next_one(self):
+        self.write_registry(takes_limit_a=None)
+        self.muse_a = QuotaMuse(self.bridge_a)
+        self.run_two_accounts(2)
+        self.assertEqual([self.beat(i)["muse_account"] for i in (1, 2)], ["b", "b"])
+        self.assertEqual(self.beat(1)["attempts"], 0, "running out of credits is not a failed take")
+        self.assertEqual(self.ma.percent_used(self.ma.get("a")), 100.0)
+        self.assertEqual(self.muse_b.seen_jobs[0]["beat_id"], "ep950_beat_01")
+
+    def test_every_account_full_stops_with_a_clear_message(self):
+        self.write_registry(takes_limit_a=2)
+        ma = self.ma
+        ma.REGISTRY.write_text(json.dumps({"switch_at_percent": 90, "accounts": [
+            {"name": "a", "bridge_dir": str(self.bridge_a), "takes_limit": 2},
+            {"name": "b", "bridge_dir": str(self.bridge_b), "takes_limit": 2}]}))
+        ma.record_takes("a", 2)
+        ma.record_takes("b", 2)
+        self.add_beats(1)
+        with self.assertRaises(mb.BridgeStopped) as cm:
+            mb.run_episode("ep950", qa=self.fake_qa, sleep=self.sleep)
+        self.assertIn("every Muse account is at or above 90%", str(cm.exception))
+
+    def test_human_approval_reads_the_result_from_the_account_that_made_it(self):
+        self.run_two_accounts(2)
+        b = self.beat(2)
+        self.assertEqual(b["muse_account"], "b")
+        self.assertEqual(self.ma.bridge_for("b"), self.bridge_b)
+
+
 class TestProbe(BridgeTestBase):
     """Owner-approved test renders before prompt QA passes (Muse decides)."""
 
