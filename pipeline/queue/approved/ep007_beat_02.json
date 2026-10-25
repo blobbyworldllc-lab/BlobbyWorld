@@ -37,8 +37,8 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
-  "attempts": 0,
+  "status": "qa_passed",
+  "attempts": 4,
   "prompt_qa": {
     "pass": true,
     "scores": {
@@ -64,5 +64,15 @@
     ],
     "from_job": "job-ep007_beat_02-582b85e5",
     "at": "2026-10-25T08:17:00+00:00"
-  }
+  },
+  "qa_issues": [
+    "muse: no clip",
+    "muse: no clip"
+  ],
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_02_take1.mp4",
+  "snapshot_id": "85003801-dd04-4210-bfc0-599d20de61d5:2vztr7",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_02-ad2b4e03",
+  "approved_by": "human",
+  "approval_note": "Canonical Viv outfit verified: dark tousled hair, green tee, khaki long pants, white sneakers, blue brush held high"
 }
