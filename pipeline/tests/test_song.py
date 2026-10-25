@@ -81,7 +81,7 @@ class TestSong(unittest.TestCase):
         fix = Path(r["fix_file"]).read_text()
         self.assertIn("make it exactly 110 BPM", fix)
         self.assertIn("I hear singing at 1:10-1:20; sing the lyrics only from 0:50 to 1:00", fix)
-        self.assertIn("Keep the length (1:30) exactly as they are.", fix)
+        self.assertIn("Keep the length (1:30) exactly as it is.", fix)
         self.assertIn("the song you made at 96 BPM (sung 1:10-1:20)", fix)
 
     def test_half_tempo_reading_counts_as_the_real_beat(self):
@@ -96,6 +96,14 @@ class TestSong(unittest.TestCase):
         self.assertEqual(in_place["kept"], "song")
         self.assertEqual(moved["kept"], "candidate")
         self.assertTrue((self.ep / "song.wav").exists())
+
+    def test_fix_prompt_starts_from_the_kept_song_when_it_is_better(self):
+        self.fetch(self.mixed([(50, 200), (10, 2000), (30, 200)], "a.wav"), {**GOOD, "tempo": 96.0})
+        r = self.fetch(self.mixed([(15, 2000), (75, 200)], "b.wav"), {**GOOD, "tempo": 96.0})
+        self.assertEqual(r["kept"], "candidate")
+        fix = Path(r["fix_file"]).read_text()
+        self.assertIn("the song you made at 96 BPM (sung 0:50-1:00)", fix)
+        self.assertNotIn("I hear singing", fix)
 
     def test_a_passing_song_is_never_replaced_by_a_failing_one(self):
         good = self.fetch(self.mixed([(50, 200), (10, 2000), (30, 200)], "a.wav"), GOOD)

@@ -150,8 +150,8 @@ def fix_text(report: dict, script: dict) -> str:
     sung = ", ".join(f"{_mmss(a)}-{_mmss(b)}" for a, b in report["sung"]) or "no clear singing"
     return (f"Make a new version of the song you made at {report['tempo']:.0f} BPM (sung {sung}): "
             "same lyrics, same style and melody idea, with these changes:\n- " + "\n- ".join(change)
-            + ("\nKeep " + " and ".join(", ".join(keep).rsplit(", ", 1)) + " exactly as they are."
-               if keep else "") + "\n")
+            + ("\nKeep " + " and ".join(", ".join(keep).rsplit(", ", 1))
+               + (" exactly as they are." if len(keep) > 1 else " exactly as it is.") if keep else "") + "\n")
 
 
 # ---------------------------------------------------------------- fetching
@@ -442,7 +442,14 @@ def fetch_many(episode: str, sources: list[str], episodes_dir: Path | None = Non
     keeper = best if installed else None
     if keeper is None and kept:
         result["note"] = "the song already kept ranks higher than every new take"
+    # the follow-up always starts from the best song so far: the new best
+    # take, or the song already kept when that one still ranks higher
     target = best if "error" not in best else None
+    if not installed and kept:
+        song_file = next(ep_dir.glob("song.*"), None)
+        if song_file:
+            target = {**check(song_file, script), "source": kept[-1].get("source")}
+    result["fix_from"] = target.get("source") if target else None
     if target and not target["ok"]:
         fix = episode_paths.output_dir(episode, root=out_root) / "song_fix_request.txt"
         fix.write_text(fix_text(target, script), encoding="utf-8")
@@ -498,7 +505,8 @@ def main():
     elif r.get("note"):
         print(f"Kept the earlier song: {r['note']}")
     if "fix_file" in r:
-        print(f"\nBest take isn't perfect yet. Paste this into the same Gemini chat ({r['fix_file']}):\n")
+        print(f"\nBest song so far ({r['fix_from']}) isn't perfect yet. Paste this into that Gemini "
+              f"chat ({r['fix_file']}):\n")
         print(Path(r["fix_file"]).read_text(encoding="utf-8"))
 
 
