@@ -280,10 +280,10 @@ def _is_final(result: dict, expected: list[str] | None) -> bool:
     if not expected:
         return False
     entries = clip_entries(result)
-    # Otherwise (incl. "partial"): final once every clip asked for is
-    # reported and none is still pending.
-    return set(expected) <= set(entries) and not any(
-        entries[n]["status"] in PENDING_CLIP for n in expected)
+    # A clip with an error recorded is failed/unproduced, not actively pending.
+    pending = [n for n in expected if entries.get(n, {}).get("status") in PENDING_CLIP
+               and not entries.get(n, {}).get("error")]
+    return set(expected) <= set(entries) and not pending
 
 
 def wait_for_result(job_id: str, bridge: Path, timeout: float, interval: float,

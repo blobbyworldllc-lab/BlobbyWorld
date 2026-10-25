@@ -83,7 +83,7 @@
     "clip_seconds_min": 8,
     "clip_seconds_max": 12,
     "aspect_ratio": "16:9",
-    "takes_per_beat": 2,
+    "takes_per_beat": 1,
     "max_prompt_words": 450,
     "bridge_dir": "~/workspace/video-bridge",
     "remote_bridge_dir": "~/workspace/video-bridge",
