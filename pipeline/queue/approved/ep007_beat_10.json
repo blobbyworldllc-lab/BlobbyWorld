@@ -37,8 +37,8 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
-  "attempts": 0,
+  "status": "retry",
+  "attempts": 2,
   "prompt_qa": {
     "pass": true,
     "scores": {
@@ -53,5 +53,63 @@
       "pronoun ('his') with 3 characters: name who does what"
     ],
     "critic_problems": []
-  }
+  },
+  "planned_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Same spot on the rug, where Flamewelp still stands open-mouthed with the green glow and Viv still points at it, the floating beds above. New place: Cozy bedroom at night, on the rug below the floating row of tiny beds.\nACTION (one continuous shot, no cuts): Flamewelp burps a green puff with a small green glow from his mouth, and the floating row of beds wobbles while one Blobby does a funny bounce in its bed. Camera: Held medium shot of Flamewelp and Viv with the wobbling row of beds above.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Flamewelp stands sheepish with his mouth open and the small green glow still shining; one Blobby wobbles in its floating bed while the others giggle; Viv points at the glow; hold this still for the last second.\nMood: Silly, mild suspense.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "qa_issues": [
+    "frame 0: Unable to access the local image files using the available tools. The canonical reference image and clip frame 0 could not be visually inspected. Character presence, identity, traits, and duplicates are unverified.",
+    "frame 0: Flamewelp: not reported by the checker",
+    "frame 0: Blobbies: not reported by the checker",
+    "frame 0: Viv: not reported by the checker",
+    "frame 0: low confidence overall for this frame",
+    "frame 1: Unable to access the local image files using the available tools. Clip frame 1 could not be visually inspected against the canonical reference. Character presence, identity, traits, and duplicates are unverified.",
+    "frame 1: Flamewelp: not reported by the checker",
+    "frame 1: Blobbies: not reported by the checker",
+    "frame 1: Viv: not reported by the checker",
+    "frame 1: low confidence overall for this frame",
+    "frame 2: Unable to access the local image files using the available tools. Clip frame 2 could not be visually inspected against the canonical reference. Character presence, identity, traits, and duplicates are unverified.",
+    "frame 2: Flamewelp: not reported by the checker",
+    "frame 2: Blobbies: not reported by the checker",
+    "frame 2: Viv: not reported by the checker",
+    "frame 2: low confidence overall for this frame",
+    "frame 3: Unable to access the local image files using the available tools. Clip frame 3 could not be visually inspected against the canonical reference. Character presence, identity, traits, and duplicates are unverified.",
+    "frame 3: Flamewelp: not reported by the checker",
+    "frame 3: Blobbies: not reported by the checker",
+    "frame 3: Viv: not reported by the checker",
+    "frame 3: low confidence overall for this frame",
+    "dream-world standard not met (lighting/sparkle/depth/tone)",
+    "action not shown: unclear from the frames",
+    "ending not as scripted: unclear from the frames"
+  ],
+  "corrections_pending": {
+    "characters": [],
+    "scene": [
+      "Exactly one of each character, no clones",
+      "dream-world standard not met (lighting/sparkle/depth/tone)",
+      "action not shown: unclear from the frames",
+      "ending not as scripted: unclear from the frames"
+    ],
+    "from_job": "job-ep007_beat_10-31ca5438",
+    "at": "2026-10-25T19:19:13+00:00"
+  },
+  "corrections_history": [
+    {
+      "characters": [],
+      "scene": [
+        "Exactly one of each character, no clones"
+      ],
+      "from_job": "job-ep007_beat_10-48a529a7",
+      "at": "2026-10-25T19:10:44+00:00"
+    },
+    {
+      "characters": [],
+      "scene": [
+        "Exactly one of each character, no clones",
+        "dream-world standard not met (lighting/sparkle/depth/tone)",
+        "action not shown: unclear from the frames",
+        "ending not as scripted: unclear from the frames"
+      ],
+      "from_job": "job-ep007_beat_10-31ca5438",
+      "at": "2026-10-25T19:19:13+00:00"
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-25T17:42:13+00:00",
+  "updated": "2026-10-25T19:10:43+00:00",
   "reported_by_muse": "2026-10-25T05:42:01+00:00",
   "easy": [
     "One continuous action beat in a single room (yawn + green puff, then a group reaction) with a held end-state pose for the last second",
@@ -106,6 +106,24 @@
     },
     {
       "what": "Frames actually inspected at 1s/5s/9s. BROKEN saved correction (named rule): Flamewelp-visibly-present from intermuse_context (ep007-flamewelp-never-appears, beat-04 correction: the named character must be visibly present in frame throughout the clip) — Flamewelp does not appear in any frame; instead the second character is rendered as Mom (adult woman, ponytail, green smiley tee), who is an extra character breaking the HEADCOUNT rule (exactly one of each: Viv, Flamewelp, no extra characters). Secondary prompt deviations following from the same swap: toothbrush colors are reversed (Viv holds the red brush, should hold blue; the Mom stand-in holds blue, Flamewelp should hold red); positions are reversed (Viv is in the bed under the blanket, should stand beside the bed; the standing role went to the Mom stand-in); END ON thumbs-up is given by the Mom stand-in, not by Viv. KEPT: Viv as a 6-year-old boy (not toddler framing), short dark tousled hair with NO helmet, green smiley tee; faces happy/expressive throughout (sleepy-happy at bedtime); cozy bedroom at night; both characters brush up and down together at 5s. Viv's pants/shoes not visible in any frame (cropped by bed/frame) so the khaki-pants/white-sneakers rule is unverifiable, not broken. No song.wav requested or written: the job's SONG line is acted out, not composed, and its AUDIO line specifies sound effects/ambience only with voices/music added later, so nothing is unsupported. Branding reference folders (branding/characters/*/) remain empty, so no screenshot comparison was possible; the job's own title_characters.png (Mom + Viv, no Flamewelp in it) was inspected and confirms the pipeline substituted Mom for the missing Flamewelp reference.",
+      "avoid_phrases": [],
+      "instead": "",
+      "seen": 1,
+      "sources": [
+        "muse_needs_fix"
+      ]
+    },
+    {
+      "what": "Frames actually inspected at 1s/5s/9s. At 1s the setup matches: Viv (short dark hair, NO helmet, green smiley tee, khaki-tan long pants, white sneakers, 6-year-old look, not toddler framing) and Flamewelp (orange-red dragon) stand side by side on the rug with brushes lowered, floating row of beds behind them, cozy bedroom at night. BUT the scripted action is INVERTED at 5s and 9s: the soft green glow shines from VIV's open mouth, and Flamewelp holds the blue toothbrush pointed at Viv's mouth — the opposite of the script, which requires Flamewelp open-wide with the green glow and Viv pointing at the glow with the blue brush. END ON therefore does NOT match: Flamewelp is closed-mouth and smiling, not open-wide with the glow. BROKEN RULE (needs_fix): scripted action / END ON role assignment (glow-holder and brush-pointer swapped). Otherwise clean: headcount exactly one Viv and one Flamewelp (plush teddies are set dressing, not characters); faces happy/expressive throughout; warm dreamy pastel lighting, sparkle particles. Branding reference folders (branding/characters/*/) are empty, so no screenshot comparison was possible; comparison was against the job's own title_characters.png (md5 68f81399546d75dcf6487a66ad776c3a, same file as prior beats) and the saved intermuse_context corrections (Viv 6-year-old, ep007 Viv outfit). No song.wav requested or written: the job's SONG line is acted out on the beat and its AUDIO line specifies sound effects/ambience only with voices/music added later, so nothing is unsupported.",
+      "avoid_phrases": [],
+      "instead": "",
+      "seen": 1,
+      "sources": [
+        "muse_needs_fix"
+      ]
+    },
+    {
+      "what": "needs_fix — frames actually inspected at 1s/5s/9s/9.5s (clip is 10.0s, so 9s–9.5s is the last-second hold). At 1s the burp action matches: Flamewelp burps a large green puff/glow from his mouth while Viv points at it, floating row of beds above. At 5s the Blobbies match the saved jelly look (mint-green bouncing in its bed, baby-pink, peach, light-blue, lavender crew, dot eyes, smiles, no tentacles) and giggle; Flamewelp sheepish, mouth open, Viv pointing. BUT the END ON does NOT match at 9s and 9.5s (held pose): Flamewelp's mouth is CLOSED in a small smile with only a faint green glow/bubbles at his mouth, not open with the small green glow still shining; and Viv's arm is lowered with eyes closed smiling, NOT pointing at the glow. BROKEN RULE (needs_fix): END ON pose (Viv not pointing; Flamewelp mouth closed). Otherwise clean: headcount one Viv, one Flamewelp, Blobbies as the crew (no clones, no extra characters); faces happy/expressive (Viv's 1s surprise fits the silly/mild-suspense mood). Limitation: framing crops Viv and Flamewelp at the waist/edges in the inspected frames, so Viv's khaki-tan pants and white sneakers could not be verified from these frames (green smiley tee, short dark hair, NO helmet verified). Branding reference folders (branding/characters/*/) are empty, so no screenshot comparison was possible; comparison was against the job's own title_characters.png (md5 68f81399546d75dcf6487a66ad776c3a, same file as prior beats) and the saved intermuse_context corrections (Viv 6-year-old, ep007 Viv outfit, Blobby jelly look). No song.wav requested or written: the job's AUDIO line specifies sound effects/ambience only with voices/music added later, so nothing is unsupported.",
       "avoid_phrases": [],
       "instead": "",
       "seen": 1,
