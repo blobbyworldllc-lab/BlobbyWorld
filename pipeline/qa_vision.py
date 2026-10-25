@@ -118,13 +118,17 @@ VERDICT_SCHEMA = {
             },
         },
         "dream_world_ok": {"type": "boolean"},
+        "anatomical_origin_ok": {"type": "boolean"},
+        "prop_autonomy_ok": {"type": "boolean"},
+        "pose_logic_ok": {"type": "boolean"},
         "action_shown": {"type": "string", "enum": SHOWN},
         "end_state_shown": {"type": "string", "enum": SHOWN},
         "story_issues": {"type": "array", "items": {"type": "string"}},
         "prompt_rewrite": {"type": ["string", "null"]},
     },
-    "required": ["frame_verdicts", "dream_world_ok", "action_shown", "end_state_shown",
-                 "story_issues", "prompt_rewrite"],
+    "required": ["frame_verdicts", "dream_world_ok", "anatomical_origin_ok",
+                 "prop_autonomy_ok", "pose_logic_ok", "action_shown",
+                 "end_state_shown", "story_issues", "prompt_rewrite"],
     "additionalProperties": False,
 }
 
@@ -451,9 +455,11 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
                if beat.get("action") else
                "No scripted action given: report action_shown and end_state_shown as "
                "'yes' and story_issues as [].\n\n")
-            + "Also report dream_world_ok: whether the overall clip meets the "
-            "dream-world standard (warm lighting, sparkle particles, depth layers, "
-            "no dark/scary/off-model content) - a clip-level judgment.\n"
+            + "Also report:\n"
+            "- anatomical_origin_ok: true if any puffs, smoke, clouds, gas or sparks emerge strictly from the character's open mouth/snout. False if smoke/gas/puffs appear to emerge from blankets, bedding, clothing, groin, abdomen, lower body, or rear.\n"
+            "- prop_autonomy_ok: true if characters hold and use their own individual props (e.g. toothbrush). False if characters cross-brush (e.g. one character shoving their brush into another character's mouth) unless specifically scripted as assisted care.\n"
+            "- pose_logic_ok: true if characters follow preschool physical plausibility. False if characters are sleeping while standing upright, sleeping while holding toothbrushes/active props, or brushing teeth while sitting in bed instead of at a washbasin/sink.\n"
+            "- dream_world_ok: whether the overall clip meets the dream-world standard (warm lighting, sparkle particles, depth layers, no dark/scary/off-model content) - a clip-level judgment.\n"
             "If any frame has a real (not just uncertain) mismatch or duplicate, "
             "write prompt_rewrite: the same generation prompt with the fix made "
             "explicit (keep its structure, action and character locks). "
@@ -465,7 +471,8 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
 
     # Schema-level validation even though output_config should enforce this —
     # a provider-side schema bug or partial response must not silently pass.
-    if "frame_verdicts" not in verdict or "dream_world_ok" not in verdict:
+    req_keys = ("frame_verdicts", "dream_world_ok", "anatomical_origin_ok", "prop_autonomy_ok", "pose_logic_ok")
+    if any(k not in verdict for k in req_keys):
         raise QANeedsManualReview(f"vision response missing required fields: {verdict!r}")
     if len(verdict["frame_verdicts"]) != len(frames):
         raise QANeedsManualReview(
@@ -610,9 +617,21 @@ def _rollup(verdict: dict, expected: list[str] | None = None,
                     any_uncertain = True
                     issues.append(f"{name}: {trait} never clearly visible to confirm")
 
-    if not verdict["dream_world_ok"]:
+    if not verdict.get("dream_world_ok", True):
         any_fail = True
         issues.append("dream-world standard not met (lighting/sparkle/depth/tone)")
+
+    if not verdict.get("anatomical_origin_ok", True):
+        any_fail = True
+        issues.append("anatomical origin violation (smoke/gas/puff must originate strictly from mouth/snout)")
+
+    if not verdict.get("prop_autonomy_ok", True):
+        any_fail = True
+        issues.append("prop autonomy violation (characters must hold/use their own props, no cross-brushing)")
+
+    if not verdict.get("pose_logic_ok", True):
+        any_fail = True
+        issues.append("pose logic violation (sleeping upright, sleeping while holding props, or illogical activity pose)")
 
     if check_story:
         detail = "; ".join(verdict.get("story_issues") or []) or "not as scripted"

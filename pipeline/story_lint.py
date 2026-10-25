@@ -313,6 +313,31 @@ def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> d
         if i == 0 and SLOW_OPEN.search(action):
             errors.append(f"scene 1 opens slowly ({SLOW_OPEN.search(action).group(0)!r}); start "
                           "mid-action with the problem already happening")
+        # Physical & Anatomical Plausibility Gates (Preschool Logic)
+        full_text = f"{action} {sc.get('end_state', '')}".lower()
+
+        # 1. Sleeping characters must be lying down in bed, never standing or holding active action props
+        for name in sc.get("characters", []):
+            c_lower = name.lower()
+            is_sleeping = bool(re.search(rf"\b{c_lower}\b[^\.;]{{0,60}}\b(asleep|sleep|sleeping)\b", full_text) or
+                              re.search(rf"\b(asleep|sleep|sleeping)\b[^\.;]{{0,60}}\b{c_lower}\b", full_text))
+            if is_sleeping:
+                if re.search(rf"\b{c_lower}\b[^\.;]{{0,60}}\b(stand|standing|stands)\b", full_text) or \
+                   re.search(rf"\b(stand|standing|stands)\b[^\.;]{{0,60}}\b{c_lower}\b", full_text):
+                    errors.append(f"{sid}: {name} cannot sleep while standing; sleeping characters must be tucked in or lying down in bed")
+                if "toothbrush" in full_text and ("hold" in full_text or "holding" in full_text) and \
+                   re.search(rf"\b{c_lower}\b[^\.;]{{0,60}}\b(hold|holding)\b[^\.;]{{0,30}}\b(brush|toothbrush)\b", full_text):
+                    errors.append(f"{sid}: {name} cannot hold a toothbrush while asleep; toothbrushes must be set down on the nightstand or sink")
+
+        # 2. Puff / Gas / Smoke anatomical origin: must explicitly emerge from mouth / yawn / burp
+        if any(w in full_text for w in ("puff", "smoke", "gas")):
+            if any(w in full_text for w in ("blanket", "lower body", "bedding", "groin", "under the blanket")):
+                errors.append(f"{sid}: puffs or smoke must emerge strictly from the character's open mouth (burp/yawn), never from blankets, bedding, or the lower body")
+
+        # 3. Toothbrush hygiene and autonomy: characters brush their own teeth, no cross-brushing
+        if "brush" in full_text and "teeth" in full_text:
+            if re.search(r"\b(viv|wibbles|mom)\s+(brushes|scrubs|sweeps\s+brush\s+toward)\s+(flamewelp|dragon)", full_text):
+                errors.append(f"{sid}: cross-brushing violation; characters must hold and brush their own teeth independently, never shove a brush into another character's mouth")
 
         prev = sc
 

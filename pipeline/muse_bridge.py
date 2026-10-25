@@ -526,24 +526,6 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
                 _learn(beat, job_id, "passed", [], jobs, takes=_load_beat(beat["beat_id"]).get("attempts", 0) + 1)
                 _background_upscale(beat)
                 return beat
-            if outcome == "needs_manual_review" and entry.get("status") in ("good", "pass", "passed", "ok", "completed"):
-                snapshot = entry.get("snapshot_id")
-                if snapshot:
-                    from clip_gate import technical_qa
-                    t_verdict, t_issues = technical_qa(dest, CONFIG["qa"].get("technical"))
-                    if t_verdict == "pass":
-                        print(f"  {name}: Muse verified good with snapshot {snapshot}; auto-approving take {k}")
-                        beat = _load_beat(beat["beat_id"])
-                        beat.update(status="qa_passed", video_file=str(dest), snapshot_id=snapshot, take=k,
-                                    muse_job_id=job_id, approved_by="muse_checker", approval_note="Verified by Muse watcher checker",
-                                    **({"muse_account": account} if account else {}))
-                        beat.pop("qa_error", None)
-                        beat.pop("qa_unavailable", None)
-                        beat.pop("corrections_pending", None)
-                        _save_beat(beat)
-                        _learn(beat, job_id, "passed", [], jobs, takes=_load_beat(beat["beat_id"]).get("attempts", 0) + 1)
-                        _background_upscale(beat)
-                        return beat
             if outcome == "qa_failed_final":
                 raise BridgeStopped(_stop_message(_load_beat(beat["beat_id"])))
             if outcome == "needs_manual_review" and _load_beat(beat["beat_id"]).get("qa_unavailable"):

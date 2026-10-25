@@ -76,6 +76,21 @@ RISKS = [
      False, "precise hand work often comes out mangled; keep hands simple or off-screen"),
     ("negation", re.compile(r"\b(not|never|without|doesn't|don't|isn't|won't|no longer)\b", re.I),
      False, "models ignore negations; say what to show"),
+    ("puff_from_blanket", re.compile(
+        r"\b(puff|smoke|cloud|gas|fart)s?\b[^.!?\n]{0,60}\b(blanket|bedding|sheet|groin|bottom|body|rear)\b|"
+        r"\b(blanket|bedding|sheet)\b[^.!?\n]{0,60}\b(puff|smoke|cloud|gas)\b", re.I), True,
+     "puffs or smoke must emerge strictly from the character's open mouth (burp/yawn), never blankets, bedding, or body"),
+    ("standing_sleep", re.compile(
+        r"\b(stand(s|ing)?|on (his|her|their)?\s*feet)\b[^.!?\n]{0,60}\b(asleep|fall(s)? asleep|sleeping)\b|"
+        r"\b(asleep|sleeping)\b[^.!?\n]{0,60}\b(stand(s|ing)?|on (his|her|their)?\s*feet)\b", re.I), True,
+     "characters cannot sleep while standing; they must lie down in bed"),
+    ("holding_toothbrush_sleep", re.compile(
+        r"\b(asleep|sleeping)\b[^.!?\n]{0,60}\b(holding|with)\b[^.!?\n]{0,30}\b(toothbrush|brush)\b|"
+        r"\b(holding|with)\b[^.!?\n]{0,30}\b(toothbrush|brush)\b[^.!?\n]{0,60}\b(asleep|sleeping)\b", re.I), True,
+     "characters cannot hold a toothbrush while asleep; toothbrushes must be put away"),
+    ("cross_brushing", re.compile(
+        r"\bbrushes?\s+(?!their\b|his\b|her\b)[A-Za-z]+'s\s+teeth\b", re.I), True,
+     "each character must hold and brush their own teeth; no cross-brushing"),
 ]
 PRONOUNS = re.compile(r"\b(he|she|him|her|his|it|its)\b", re.I)
 MOVING_END = re.compile(r"\b(runs?|running|jumps?|jumping|flies|flying|spinning|falling|chasing|rolling)\b", re.I)
