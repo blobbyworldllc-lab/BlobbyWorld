@@ -1,23 +1,226 @@
 {
   "_about": "Everyday knowledge the logic engine (world_model.py) checks every episode against. DATA, not code: add or change entries here, or let world_model.ensure_routines draft a card for a new activity. Fantasy is allowed (magic, talking dragons, floating beds) as long as it follows the magic rules below; everyday things must behave like the real world.",
-  "place_types": ["bathroom", "bedroom", "kitchen", "dining_room", "living_room", "garden", "outdoors", "street", "playground", "store", "car", "school", "other"],
-  "poses": ["standing", "sitting", "lying", "walking", "running", "dancing", "jumping", "flying", "crawling", "other"],
+  "place_types": [
+    "bathroom",
+    "bedroom",
+    "kitchen",
+    "dining_room",
+    "living_room",
+    "garden",
+    "outdoors",
+    "street",
+    "playground",
+    "store",
+    "car",
+    "school",
+    "other"
+  ],
+  "poses": [
+    "standing",
+    "sitting",
+    "lying",
+    "walking",
+    "running",
+    "dancing",
+    "jumping",
+    "flying",
+    "crawling",
+    "other"
+  ],
   "activities": {
-    "brush_teeth": {"label": "brushing teeth", "places": ["bathroom"], "props": ["toothbrush"], "poses": ["standing", "sitting"], "owner": "own", "target": "self", "after_holding": "none_required"},
-    "sleep": {"label": "sleeping or going to sleep", "places": ["bedroom"], "props": [], "poses": ["lying"], "owner": "none", "target": "self", "after_holding": "empty"},
-    "eat_meal": {"label": "eating a meal or snack", "places": ["kitchen", "dining_room", "garden", "outdoors", "living_room"], "props": [], "poses": ["sitting", "standing"], "owner": "none", "target": "self", "after_holding": "none_required"},
-    "wash_hands": {"label": "washing hands", "places": ["bathroom", "kitchen"], "props": [], "poses": ["standing"], "owner": "none", "target": "self", "after_holding": "none_required"},
-    "take_bath": {"label": "taking a bath", "places": ["bathroom"], "props": [], "poses": ["sitting", "lying", "standing"], "owner": "none", "target": "self", "after_holding": "none_required"},
-    "get_dressed": {"label": "getting dressed", "places": ["bedroom", "bathroom"], "props": [], "poses": ["standing", "sitting"], "owner": "own", "target": "self", "after_holding": "none_required"},
-    "read_story": {"label": "reading a book", "places": ["bedroom", "living_room", "garden", "school"], "props": ["book"], "poses": ["sitting", "lying"], "owner": "none", "target": "self", "after_holding": "none_required"},
-    "play_outside": {"label": "playing outside", "places": ["garden", "outdoors", "playground", "street"], "props": [], "poses": ["running", "jumping", "walking", "dancing", "standing", "sitting"], "owner": "none", "target": "self", "after_holding": "none_required"},
-    "ride_in_car": {"label": "riding in a car", "places": ["car"], "props": [], "poses": ["sitting"], "owner": "none", "target": "self", "after_holding": "none_required"},
-    "cook_or_bake": {"label": "cooking or baking", "places": ["kitchen"], "props": [], "poses": ["standing"], "owner": "none", "target": "self", "after_holding": "none_required"}
+    "brush_teeth": {
+      "label": "brushing teeth",
+      "places": [
+        "bathroom"
+      ],
+      "props": [
+        "toothbrush"
+      ],
+      "poses": [
+        "standing",
+        "sitting"
+      ],
+      "owner": "own",
+      "target": "self",
+      "after_holding": "none_required"
+    },
+    "sleep": {
+      "label": "sleeping or going to sleep",
+      "places": [
+        "bedroom"
+      ],
+      "props": [],
+      "poses": [
+        "lying"
+      ],
+      "owner": "none",
+      "target": "self",
+      "after_holding": "empty"
+    },
+    "eat_meal": {
+      "label": "eating a meal or snack",
+      "places": [
+        "kitchen",
+        "dining_room",
+        "garden",
+        "outdoors",
+        "living_room"
+      ],
+      "props": [],
+      "poses": [
+        "sitting",
+        "standing"
+      ],
+      "owner": "none",
+      "target": "self",
+      "after_holding": "none_required"
+    },
+    "wash_hands": {
+      "label": "washing hands",
+      "places": [
+        "bathroom",
+        "kitchen"
+      ],
+      "props": [],
+      "poses": [
+        "standing"
+      ],
+      "owner": "none",
+      "target": "self",
+      "after_holding": "none_required"
+    },
+    "take_bath": {
+      "label": "taking a bath",
+      "places": [
+        "bathroom"
+      ],
+      "props": [],
+      "poses": [
+        "sitting",
+        "lying",
+        "standing"
+      ],
+      "owner": "none",
+      "target": "self",
+      "after_holding": "none_required"
+    },
+    "get_dressed": {
+      "label": "getting dressed",
+      "places": [
+        "bedroom",
+        "bathroom"
+      ],
+      "props": [],
+      "poses": [
+        "standing",
+        "sitting"
+      ],
+      "owner": "own",
+      "target": "self",
+      "after_holding": "none_required"
+    },
+    "read_story": {
+      "label": "reading a book",
+      "places": [
+        "bedroom",
+        "living_room",
+        "garden",
+        "school"
+      ],
+      "props": [
+        "book"
+      ],
+      "poses": [
+        "sitting",
+        "lying"
+      ],
+      "owner": "none",
+      "target": "self",
+      "after_holding": "none_required"
+    },
+    "play_outside": {
+      "label": "playing outside",
+      "places": [
+        "garden",
+        "outdoors",
+        "playground",
+        "street"
+      ],
+      "props": [],
+      "poses": [
+        "running",
+        "jumping",
+        "walking",
+        "dancing",
+        "standing",
+        "sitting"
+      ],
+      "owner": "none",
+      "target": "self",
+      "after_holding": "none_required"
+    },
+    "ride_in_car": {
+      "label": "riding in a car",
+      "places": [
+        "car"
+      ],
+      "props": [],
+      "poses": [
+        "sitting"
+      ],
+      "owner": "none",
+      "target": "self",
+      "after_holding": "none_required"
+    },
+    "cook_or_bake": {
+      "label": "cooking or baking",
+      "places": [
+        "kitchen"
+      ],
+      "props": [],
+      "poses": [
+        "standing"
+      ],
+      "owner": "none",
+      "target": "self",
+      "after_holding": "none_required"
+    }
   },
   "magic": {
     "_rule": "Imagination is welcome. A magic or impossible event must (1) have a visible cause in the scene, (2) come from a safe source, (3) behave the same way every time it appears, and (4) leave everything else obeying everyday rules.",
-    "safe_sources": ["mouth", "wand", "wings", "hands", "sky", "toy", "light", "song", "sparkle", "bubble", "lamp", "blanket", "tail tip", "nowhere visible but cheerful"],
-    "unsafe_sources": ["bottom", "butt", "behind", "rear", "pants", "tushy", "back end", "underwear"]
+    "safe_sources": [
+      "mouth",
+      "wand",
+      "wings",
+      "hands",
+      "sky",
+      "toy",
+      "light",
+      "song",
+      "sparkle",
+      "bubble",
+      "lamp",
+      "blanket",
+      "tail tip",
+      "nowhere visible but cheerful"
+    ],
+    "unsafe_sources": [
+      "back end",
+      "bedding",
+      "behind",
+      "blanket",
+      "bottom",
+      "butt",
+      "clothing",
+      "groin",
+      "lower body",
+      "pants",
+      "rear",
+      "sheet",
+      "tushy",
+      "under the covers",
+      "underwear"
+    ]
   },
   "invariants": [
     "A character is in one place at a time; a change of place is a new scene that shows or states the move.",

@@ -370,6 +370,12 @@ def _resolve_expected_characters(beat_characters: list[str]) -> list[dict]:
     return resolved
 
 
+def _commonsense_rules() -> str:
+    """The shared everyday-logic knowledge (commonsense.json), so a new card applies to clips too."""
+    import world_model
+    return world_model.rules_text()
+
+
 def vision_qa(beat: dict, frames: list[Path]) -> dict:
     # Resolve/validate characters BEFORE touching the API client, so an
     # unknown-character beat fails fast on a pure lookup error rather than
@@ -458,7 +464,8 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
             + "Also report:\n"
             "- anatomical_origin_ok: true if any puffs, smoke, clouds, gas or sparks emerge strictly from the character's open mouth/snout. False if smoke/gas/puffs appear to emerge from blankets, bedding, clothing, groin, abdomen, lower body, or rear.\n"
             "- prop_autonomy_ok: true if characters hold and use their own individual props (e.g. toothbrush). False if characters cross-brush (e.g. one character shoving their brush into another character's mouth) unless specifically scripted as assisted care.\n"
-            "- pose_logic_ok: true if characters follow preschool physical plausibility. False if characters are sleeping while standing upright, sleeping while holding toothbrushes/active props, or brushing teeth while sitting in bed instead of at a washbasin/sink.\n"
+            "- pose_logic_ok: true if characters follow everyday common sense (the rules listed below). False if characters are sleeping while standing upright, sleeping while holding toothbrushes/active props, or brushing teeth while sitting in bed instead of at a washbasin/sink.\n"
+            + _commonsense_rules() + "\n"
             "- dream_world_ok: whether the overall clip meets the dream-world standard (warm lighting, sparkle particles, depth layers, no dark/scary/off-model content) - a clip-level judgment.\n"
             "If any frame has a real (not just uncertain) mismatch or duplicate, "
             "write prompt_rewrite: the same generation prompt with the fix made "
