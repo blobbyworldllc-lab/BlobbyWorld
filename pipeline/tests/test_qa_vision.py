@@ -728,6 +728,7 @@ class TestCheckerBlindness(QAVisionTestBase):
         "The reference and frame image files are available only through local Windows paths that this session cannot access.",
         "Frame unavailable for visual inspection.",
         "Frame 0 could not be visually inspected.",
+        "Frame image was not accessible for visual inspection.",
         "Unable to access the local image files using the available tools. The canonical reference image and clip frame 0 could not be visually inspected.",
     ]
     REAL_PROBLEMS = [

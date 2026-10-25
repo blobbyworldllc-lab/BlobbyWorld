@@ -518,6 +518,7 @@ def continuity_qa(prev_frame: Path, curr_frame: Path) -> dict:
 _BLIND = re.compile(
     r"(\b(could not|couldn't|cannot|can't|unable to|not able to|not accessible|inaccessible)\b"
     r"[^.;]{0,60}\b(open|opened|access|accessed|view|viewed|see|inspect|inspected|read|load|loaded|verified?)\b"
+    r"|\b(not accessible|inaccessible) for (visual )?inspection\b"
     r"|\bunavailable for (visual )?inspection\b|\b(frame|image|file)s? (is |are )?unavailable\b"
     r"|\bonly through local (windows )?(file )?paths?\b|\bnot visually inspect)", re.I)
 _PICTURE = re.compile(r"\b(image|file|path|frame|picture|reference|visual|visually|inspect\w*)\b", re.I)

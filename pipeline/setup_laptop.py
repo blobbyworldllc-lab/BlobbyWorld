@@ -194,20 +194,27 @@ def check_youtube(r: Report, fix: bool, interactive: bool):
 
 
 def check_bridge(r: Report, fix: bool) -> Path:
+    import muse_accounts
     import muse_bridge
     bridge = muse_bridge.bridge_dir()
-    if fix:
-        for sub in ("inbox", "outbox", "done", "assets"):
-            (bridge / sub).mkdir(parents=True, exist_ok=True)
-    if not bridge.exists():
-        r.add("Muse bridge folder", "you", f"create {bridge}")
-        return bridge
-    results = sorted((bridge / "outbox").glob("*/result.json"), key=lambda p: p.stat().st_mtime)
-    if results:
-        r.add("Muse bridge folder", "ok", f"{bridge} (last Muse result: {results[-1].parent.name})")
-    else:
-        r.add("Muse bridge folder", "you", f"{bridge} exists but Muse has never written to it: send "
-              "Muse the message below once (installs its watcher and sets up the sync)")
+    many = len([a for a in muse_accounts.accounts() if a.enabled]) > 1
+    for acct in muse_accounts.accounts():
+        if not acct.enabled:
+            continue
+        label = f"Muse bridge folder ({acct.name})" if many else "Muse bridge folder"
+        folder = acct.bridge_dir
+        if fix:
+            for sub in ("inbox", "outbox", "done", "assets"):
+                (folder / sub).mkdir(parents=True, exist_ok=True)
+        if not folder.exists():
+            r.add(label, "you", f"create {folder}")
+            continue
+        results = sorted((folder / "outbox").glob("*/result.json"), key=lambda p: p.stat().st_mtime)
+        if results:
+            r.add(label, "ok", f"{folder} (last Muse result: {results[-1].parent.name})")
+        else:
+            r.add(label, "you", f"{folder} exists but Muse has never written to it: paste that account's "
+                  f"setup message into its Muse chat once (python pipeline/muse_accounts.py setup {acct.name})")
     return bridge
 
 
@@ -326,7 +333,7 @@ def main():
 
     todo = r.needs_you()
     lines = [f"- {t['check']}: {t['detail']}" for t in todo]
-    if any(t["check"] == "Muse bridge folder" for t in todo):
+    if any(t["check"] == "Muse bridge folder" for t in todo):  # one account: the message is below
         lines.append("\nMessage for Muse (paste once):\n" + MUSE_MESSAGE.format(bridge=bridge))
     summary = ("Blobby World setup: all set." if not todo else
                f"Blobby World setup: {len(todo)} thing(s) only you can do:\n" + "\n".join(lines))
