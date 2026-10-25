@@ -186,13 +186,19 @@ CRITIC_SCHEMA = {
 }
 
 
-def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json) -> dict:
+def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json, last: dict | None = None) -> dict:
+    """`last`: this critic's verdicts on the previous round, so a rewrite is
+    judged on whether it fixed them (the same memory the story editor has)."""
+    last = last or {}
     rubric = "\n".join(f"- {k}: {v}" for k, v in CRITERIA.items())
     fails = known_failures()
     listing = "\n\n".join(
         f"=== {b['beat_id']} ({', '.join(b.get('characters') or [])})\n{b['prompt']}\n"
         f"code errors (must be rewritten): {'; '.join(checks[b['beat_id']][0]) or 'none'}\n"
-        f"code warnings: {'; '.join(checks[b['beat_id']][1]) or 'none'}" for b in beats)
+        f"code warnings: {'; '.join(checks[b['beat_id']][1]) or 'none'}"
+        + (f"\nyour notes last round (scores {_short(last[b['beat_id']])}): "
+           + ("; ".join(last[b['beat_id']].get("problems") or []) or "none")
+           if b["beat_id"] in last else "") for b in beats)
     prompt = (
         "You are the shot supervisor for Blobby World, sending prompts to an AI video engine "
         "(Muse, ~10 s per clip, continuing each shot from the previous one's last frame). Judge "
@@ -201,6 +207,10 @@ def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json) -> dict:
         f"{rubric}\n\nFor any beat under 8 anywhere, or with code errors, give rewrite_action and rewrite_end_state: "
         "the SAME story event in plainer visual terms the engine renders reliably (simple big "
         "motions, named characters, no on-screen text, 3 or fewer objects, a held end pose). "
+        "The shots are one chain: each starts from the previous shot's END ON. When you change "
+        "an end pose, rewrite the next shot so it starts from the new one; keep props where the "
+        "previous shot left them. Judge a rewritten shot on whether it fixed your notes from last "
+        "round; don't trade one problem for a new one.\n"
         "If the camera chains moves, give rewrite_camera: ONE simple move (a hold, a slow push-in "
         "or a slow pan). If the set has written words (a banner or label reading X), give "
         "rewrite_location without them, otherwise the same place. "
@@ -216,6 +226,10 @@ def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json) -> dict:
     except llm.LLMUnavailable as e:
         raise PromptQAFailed(f"prompt critic could not run ({e}); prompts not passed")
     return {b["beat_id"]: b for b in out["beats"]}
+
+
+def _short(verdict: dict) -> str:
+    return ", ".join(f"{k} {verdict.get(k)}" for k in CRITERIA)
 
 
 def prompts_sha(beats: list[dict]) -> str:
@@ -246,13 +260,14 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
     visual = copy.deepcopy(script)  # Muse wording only; the approved script stays as is
     beats = json.loads((ep_dir / "beats.json").read_text(encoding="utf-8-sig"))
-    report, rejected = {}, {}
+    report, rejected, verdicts_before = {}, {}, {}
     for rnd in range(1, ROUNDS + 1):
         checks = {b["beat_id"]: code_check(b) for b in beats}
         told = {bid: (errs, w + [f"your last rewrite was thrown away ({m}); keep any new one shorter"
                                  for m in rejected.get(bid, [])])
                 for bid, (errs, w) in checks.items()}  # the critic hears why; pass/fail doesn't change
-        verdicts = critic(beats, told, ask)
+        verdicts = critic(beats, told, ask, last=verdicts_before)
+        verdicts_before = verdicts
         report, before = {}, {}
         changed = False
         for b, sc in zip(beats, visual["scenes"]):

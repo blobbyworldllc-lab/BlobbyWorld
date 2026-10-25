@@ -230,6 +230,16 @@ class TestPromptQA(TmpCaps):
         new = {b["beat_id"]: b for b in json.loads((ep / "beats.json").read_text())}
         self.assertEqual(new["ep990_beat_04"]["prompt"], original)
 
+    def test_critic_sees_its_own_notes_from_last_round(self):
+        ep, beats = self._episode()
+        ask, calls, _ = self._critic(low_first="ep990_beat_04",
+                                     rewrite="Zoom-Bot zooms in circles slurping bubbles.")
+        prompt_qa.run("ep990", episodes_dir=self.tmp / "episodes", ask=ask)
+        self.assertNotIn("your notes last round", calls[0])
+        self.assertIn("your notes last round (scores visual_clarity 5", calls[1])
+        self.assertIn("needs a simpler shot", calls[1])
+        self.assertIn("each starts from the previous shot's END ON", calls[0])
+
     def test_weak_prompt_is_rewritten_then_passes(self):
         ep, beats = self._episode()
         ask, calls, _ = self._critic(low_first="ep990_beat_04",
