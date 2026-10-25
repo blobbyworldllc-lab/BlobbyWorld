@@ -41,6 +41,7 @@ import episode_paths  # noqa: E402
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 EPISODES = BASE / "episodes"
 AUDIO_EXT = (".mp3", ".m4a", ".wav", ".aac")
+CLIP_SHARE = 0.0001  # 0.01% of samples at full scale = audible distortion
 GEMINI_HOSTS = ("share.gemini.google", "gemini.google.com", "g.co/gemini")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/130.0 Safari/537.36")
@@ -144,8 +145,11 @@ def fix_text(report: dict, script: dict) -> str:
         change.append(f"Singing: I hear singing at {heard}; sing the lyrics only from {_mmss(start)} "
                       f"to {_mmss(end)}, with no singing or humming before {_mmss(start)} or after "
                       f"{_mmss(end)} (instrumental only there, characters talk over it).")
-    return ("Make a new version of this same song (same lyrics, same style and melody idea) "
-            "with these changes:\n- " + "\n- ".join(change)
+    if report.get("clipping"):
+        change.append("Mix: it distorts (clips) at its loudest; leave a little headroom.")
+    sung = ", ".join(f"{_mmss(a)}-{_mmss(b)}" for a, b in report["sung"]) or "no clear singing"
+    return (f"Make a new version of the song you made at {report['tempo']:.0f} BPM (sung {sung}): "
+            "same lyrics, same style and melody idea, with these changes:\n- " + "\n- ".join(change)
             + ("\nKeep " + " and ".join(", ".join(keep).rsplit(", ", 1)) + " exactly as they are."
                if keep else "") + "\n")
 
@@ -274,6 +278,22 @@ def duration(path: Path) -> float:
         raise SongProblem(f"{path.name} is not a playable audio file")
 
 
+def _voice_shares(path: Path, step: float = 5.0):
+    """Share of the sound in the 1-3 kHz voice band, per `step` seconds."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000",
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+    sr, n = 16000, int(step * 16000)
+    f = np.fft.rfftfreq(n, 1 / sr)
+    band = (f >= 1000) & (f < 3000)
+    out = []
+    for i in range(0, len(x) - n + 1, n):
+        p = np.abs(np.fft.rfft(x[i:i + n] * np.hanning(n))) ** 2
+        out.append(p[band].sum() / max(p.sum(), 1e-9))
+    return np.array(out)
+
+
 def sung_stretches(path: Path, step: float = 5.0, min_len: float = 10.0,
                    max_gap: float = 10.0) -> list[tuple[float, float]]:
     """Every stretch with singing: where the 1-3 kHz voice band carries well
@@ -281,18 +301,9 @@ def sung_stretches(path: Path, step: float = 5.0, min_len: float = 10.0,
     Gaps up to max_gap are bridged (a breath between lines); stretches shorter
     than min_len are ignored (a one-word shout at the end)."""
     import numpy as np
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000",
-                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
-    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
-    sr, n = 16000, int(step * 16000)
-    shares = []
-    for i in range(0, len(x) - n + 1, n):
-        p = np.abs(np.fft.rfft(x[i:i + n] * np.hanning(n))) ** 2
-        f = np.fft.rfftfreq(n, 1 / sr)
-        shares.append(p[(f >= 1000) & (f < 3000)].sum() / max(p.sum(), 1e-9))
-    if not shares:
+    shares = _voice_shares(path, step)
+    if not len(shares):
         return []
-    shares = np.array(shares)
     loud = np.where(shares > max(2 * np.percentile(shares, 25), 0.1))[0]
     runs = []
     for i in loud:
@@ -328,82 +339,174 @@ def check(path: Path, script: dict) -> dict:
          "length_ok": abs(secs - want) <= s["length_tolerance"],
          "sung_ok": len(runs) == 1 and abs(runs[0][0] - start) <= s["sung_tolerance"]
          and abs(runs[0][1] - end) <= s["sung_tolerance"]}
-    r["ok"] = r["tempo_ok"] and r["length_ok"] and r["sung_ok"]
-    # which version to keep when none passes: lyrics over the song scenes
-    # matter most (the pictures act them out), then tempo, then length
-    r["score"] = 2 * r["sung_ok"] + r["tempo_ok"] + r["length_ok"]
+    r.update(quality(path, grid, runs))
+    r["ok"] = r["tempo_ok"] and r["length_ok"] and r["sung_ok"] and not r["clipping"]
+    # which take to keep: lyrics over the song scenes matter most (the
+    # pictures act them out), then tempo, length, no clipping; among equals
+    # the clearer beat and the clearer voice win
+    r["score"] = 2 * r["sung_ok"] + r["tempo_ok"] + r["length_ok"] + (not r["clipping"])
     return r
+
+
+def quality(path: Path, grid: dict, runs) -> dict:
+    """Measured quality, for ranking takes that pass the same checks:
+    beat_clarity  onset strength on the beat / halfway between beats
+                  (>1: a clear pulse to clap to and cut on; <1: the beat
+                  grid sits on the off-beat, so cuts would land off it);
+    vocal_clarity how far the voice stands out in the sung part over the
+                  instrumental part (words a toddler can make out);
+    peak_db       loudest sample (Gemini masters loud: 0 dB alone is normal);
+    clipping      more than CLIP_SHARE of samples flat at full scale (audible
+                  distortion), not just a 0 dB peak."""
+    import beat_sync
+    import numpy as np
+    env = beat_sync.onset_envelope(beat_sync._decode(Path(path)))
+    beats = np.array(grid.get("beats") or [])
+
+    def strength(times):  # strongest onset within +-2 frames of each time
+        idx = np.round(times * beat_sync.SR / beat_sync.HOP).astype(int)
+        return np.mean([env[max(0, i - 2):i + 3].max() for i in idx if 0 <= i < len(env)] or [0.0])
+    beat = float(strength(beats) / max(strength(beats[:-1] + np.diff(beats) / 2), 1e-9)) if len(beats) > 2 else 0.0
+    shares = _voice_shares(path)
+    sung = np.zeros(len(shares), bool)
+    for a, b in runs:
+        sung[int(a // 5):int(b // 5)] = True
+    vocal = float(shares[sung].mean() / max(shares[~sung].mean(), 1e-9)) if sung.any() and (~sung).any() else 0.0
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    y = np.abs(np.frombuffer(raw, dtype=np.int16).astype(np.int32))
+    clipped = float((y >= 32700).mean()) if len(y) else 0.0
+    peak = round(20 * np.log10(max(y.max(), 1) / 32768), 1) if len(y) else -99.0
+    return {"beat_clarity": round(beat, 2), "vocal_clarity": round(vocal, 2), "peak_db": float(peak),
+            "clipped_share": round(clipped, 6), "clipping": clipped > CLIP_SHARE,
+            "quality": round(beat + vocal, 2)}
 
 
 # ---------------------------------------------------------------- one command
 
-def fetch(episode: str, source: str, episodes_dir: Path | None = None, download=_download,
-          out_root: Path | None = None) -> dict:
-    """Download, check, keep the best song, and on a miss write the Gemini
-    follow-up. Returns the report (with "kept" and, on a miss, "fix_file")."""
+def _take(source: str, n: int, ep_dir: Path, script: dict, download) -> dict:
+    """Download (if a link) and check one take; it lands in song_takes/."""
+    src = Path(source).expanduser()
+    work = ep_dir / "song_takes" / f"dl{n}"
+    work.mkdir(parents=True, exist_ok=True)
+    try:
+        got = src if src.is_file() else download(source, work)
+        duration(got)  # fails clearly if it isn't playable audio
+        ext = got.suffix.lower() if got.suffix.lower() in AUDIO_EXT else ".mp3"
+        dest = ep_dir / "song_takes" / f"take{n}{ext}"
+        (shutil.copy2 if src.is_file() else shutil.move)(str(got), str(dest))
+        return {"source": source, "file": str(dest), **check(dest, script)}
+    except (SongProblem, OSError, subprocess.CalledProcessError) as e:
+        return {"source": source, "error": str(e), "score": -1, "quality": 0, "ok": False}
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def _rank(r: dict) -> tuple:
+    return (r["score"], r.get("quality", 0))
+
+
+def fetch_many(episode: str, sources: list[str], episodes_dir: Path | None = None, download=_download,
+               out_root: Path | None = None) -> dict:
+    """Check every take (in parallel), rank them, keep the best as song.*
+    unless the song already kept ranks higher, and write the Gemini follow-up
+    from the best take when it isn't perfect. Every take is logged."""
     t0 = time.monotonic()
     ep_dir = Path(episodes_dir or EPISODES) / episode
     script = _load(ep_dir)
-    src = Path(source).expanduser()
-    got = src if src.is_file() else download(source, ep_dir)
-    duration(got)  # fails clearly if it isn't playable audio
-    report = check(got, script)
-    ext = got.suffix.lower() if got.suffix.lower() in AUDIO_EXT else ".mp3"
     log_file = ep_dir / "songs.json"
     log = json.loads(log_file.read_text(encoding="utf-8")) if log_file.exists() else []
+    start = len(list((ep_dir / "song_takes").glob("take*"))) if (ep_dir / "song_takes").exists() else 0
+    with concurrent.futures.ThreadPoolExecutor(min(4, len(sources))) as pool:
+        takes = list(pool.map(lambda a: _take(a[1], start + a[0] + 1, ep_dir, script, download),
+                              enumerate(sources)))
+    ranked = sorted(takes, key=_rank, reverse=True)
+    best = ranked[0]
     kept = [e for e in log if e.get("kept") == "song"]
-    current = kept[-1].get("score", 4 if kept[-1].get("ok") else 0) if kept and any(ep_dir.glob("song.*")) else -1
-    if report["score"] >= current:  # never replace a song with a worse one
+    current = (kept[-1].get("score", 0), kept[-1].get("quality", 0)) \
+        if kept and any(ep_dir.glob("song.*")) else (-2, 0)
+    installed = best["score"] >= 0 and _rank(best) >= current  # never replace with a worse one
+    if installed:
         for old in ep_dir.glob("song.*"):
             old.unlink()
-        dest, report["kept"] = ep_dir / f"song{ext}", "song"
-    else:
-        dest, report["kept"] = ep_dir / f"song_candidate{ext}", "candidate"
-    (shutil.copy2 if src.is_file() else shutil.move)(str(got), str(dest))
-    report["file"] = str(dest)
-    if not report["ok"]:
-        fix = episode_paths.output_dir(episode, root=out_root) / "song_fix_request.txt"
-        fix.write_text(fix_text(report, script), encoding="utf-8")
-        report["fix_file"] = str(fix)
-    report["took_seconds"] = round(time.monotonic() - t0, 1)
-    log.append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": source,
-                **{k: report[k] for k in ("seconds", "tempo", "sung", "ok", "score", "kept")}})
+        shutil.copy2(best["file"], ep_dir / f"song{Path(best['file']).suffix}")
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for t in takes:
+        t["kept"] = "song" if (installed and t is best) else ("take" if "file" in t else "failed")
+        log.append({"at": now, **{k: t.get(k) for k in ("source", "seconds", "tempo", "sung", "beat_clarity",
+                                                         "vocal_clarity", "peak_db", "ok", "score",
+                                                         "quality", "kept", "error")}})
     log_file.write_text(json.dumps(log, indent=2), encoding="utf-8")
-    return report
+    result = {"takes": ranked, "best": best, "installed": installed,
+              "song": str(next(ep_dir.glob("song.*"), "")) or None}
+    keeper = best if installed else None
+    if keeper is None and kept:
+        result["note"] = "the song already kept ranks higher than every new take"
+    target = best if "error" not in best else None
+    if target and not target["ok"]:
+        fix = episode_paths.output_dir(episode, root=out_root) / "song_fix_request.txt"
+        fix.write_text(fix_text(target, script), encoding="utf-8")
+        result["fix_file"] = str(fix)
+    result["took_seconds"] = round(time.monotonic() - t0, 1)
+    return result
+
+
+def fetch(episode: str, source: str, episodes_dir: Path | None = None, download=_download,
+          out_root: Path | None = None) -> dict:
+    """One take: fetch_many with a single source; returns that take's report."""
+    r = fetch_many(episode, [source], episodes_dir, download, out_root)
+    take = r["best"]
+    if "error" in take:
+        raise SongProblem(take["error"])
+    return {**take, "kept": "song" if r["installed"] else "candidate",
+            **({"fix_file": r["fix_file"]} if "fix_file" in r else {}), "took_seconds": r["took_seconds"]}
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Episode song: brief for Gemini, then fetch + check.")
+    ap = argparse.ArgumentParser(description="Episode song: brief for Gemini, then fetch + check + rank.")
     ap.add_argument("episode", nargs="?", help="e.g. ep007")
-    ap.add_argument("source", nargs="?", help="Gemini share link, Drive link or audio file")
+    ap.add_argument("sources", nargs="*", help="one or more Gemini share links, Drive links or audio files")
     ap.add_argument("--episode", dest="episode_flag")
     ap.add_argument("--brief", action="store_true", help="write the song request for Gemini")
-    ap.add_argument("--fetch", metavar="LINK_OR_FILE")
+    ap.add_argument("--fetch", metavar="LINK_OR_FILE", action="append", default=[])
     args = ap.parse_args()
-    episode, source = args.episode_flag or args.episode, args.fetch or args.source
-    if not episode or not (args.brief or source):
-        ap.error("usage: song.py ep007 --brief   |   song.py ep007 <link or file>")
+    episode, sources = args.episode_flag or args.episode, args.fetch + args.sources
+    if not episode or not (args.brief or sources):
+        ap.error("usage: song.py ep007 --brief   |   song.py ep007 <link> [<link> ...]")
     try:
         if args.brief:
             print(f"Song request for Gemini: {brief(episode)}")
             return
-        r = fetch(episode, source)
+        r = fetch_many(episode, sources)
     except SongProblem as e:
         print(f"STOPPED: {e}")
         sys.exit(1)
-    mark = {True: "OK  ", False: "FIX "}
-    print(f"[{mark[r['tempo_ok']]}] tempo  {r['tempo']:.0f} BPM (target {r['target_bpm']})")
-    print(f"[{mark[r['length_ok']]}] length {_mmss(r['seconds'])} (episode {_mmss(r['episode_seconds'])})")
-    print(f"[{mark[r['sung_ok']]}] sung   " + (", ".join(f"{_mmss(a)}-{_mmss(b)}" for a, b in r["sung"])
-                                               or "not found")
-          + f" (song scenes {_mmss(r['song_scenes'][0])}-{_mmss(r['song_scenes'][1])})")
-    if r["ok"]:
-        print(f"Song OK: saved {r['file']} ({r['took_seconds']} s)")
-    else:
-        print(("Kept the earlier, better song; this one is saved as " if r["kept"] == "candidate"
-               else "Best so far, saved as ") + f"{r['file']} ({r['took_seconds']} s)")
-        print(f"\nPaste this into the same Gemini chat ({r['fix_file']}):\n")
+    ok = {True: "ok ", False: "FIX"}
+    print(f"{'#':>2}  {'tempo':>9}  {'length':>6}  {'sung':<26}  beat  voice  peak   result")
+    for i, t in enumerate(r["takes"], 1):
+        if "error" in t:
+            print(f"{i:>2}  could not read {t['source']}: {t['error']}")
+            continue
+        sung = ", ".join(f"{_mmss(a)}-{_mmss(b)}" for a, b in t["sung"]) or "none"
+        print(f"{i:>2}  {t['tempo']:>4.0f} {ok[t['tempo_ok']]}  {_mmss(t['seconds']):>6}  {sung[:22]:<22} "
+              f"{ok[t['sung_ok']]}  {t['beat_clarity']:>4}  {t['vocal_clarity']:>5}  {t['peak_db']:>5}  "
+              + ("PASS" if t["ok"] else "fix") + ("   <- kept" if r["installed"] and t is r["best"] else ""))
+    best = r["best"]
+    print(f"\nTarget: {song_scenes_line(episode)}; {r['took_seconds']} s for {len(r['takes'])} take(s).")
+    if r["installed"] and best["ok"]:
+        print(f"Song OK: take kept as {r['song']}")
+    elif r.get("note"):
+        print(f"Kept the earlier song: {r['note']}")
+    if "fix_file" in r:
+        print(f"\nBest take isn't perfect yet. Paste this into the same Gemini chat ({r['fix_file']}):\n")
         print(Path(r["fix_file"]).read_text(encoding="utf-8"))
+
+
+def song_scenes_line(episode: str) -> str:
+    script = _load(EPISODES / episode)
+    a, b = _sung_scenes(script)
+    return (f"{settings()['target_bpm']} BPM, length {_mmss(episode_seconds(script))}, "
+            f"sung {_mmss(a)}-{_mmss(b)}")
 
 
 if __name__ == "__main__":
