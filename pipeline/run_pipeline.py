@@ -244,11 +244,15 @@ def main():
         print(state.summary())
         return
 
+    import episode_paths
     if args.compile:
         with state.stage("assemble"):
-            stage_compile(args.episode)
+            master = stage_compile(args.episode)
         with state.stage("package"):
             stage_package(args.episode)
+        pkg_dir = BASE / "episodes" / args.episode / "package"
+        copied = episode_paths.deliver(args.episode, [master, *sorted(pkg_dir.glob("*"))])
+        print(f"Delivered {len(copied)} file(s) to {episode_paths.output_dir(args.episode)}")
         print(f"Next: python pipeline/run_pipeline.py --episode {args.episode} --publish")
         return
 
@@ -256,6 +260,7 @@ def main():
         stage_review_and_publish(args.episode, state)
         return
 
+    print(f"Episode folder: {episode_paths.output_dir(args.episode)}")
     if not args.skip_generate:
         if not args.idea:
             ap.error("--idea is required unless --skip-generate")
