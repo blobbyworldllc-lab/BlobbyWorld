@@ -6,7 +6,14 @@ Patching each test by hand is easy to forget, so it's done here for all of
 them; test_learning_data_is_real checks the real files stay clean.
 """
 
+import sys
+from pathlib import Path
+
 import pytest
+
+PIPELINE = str(Path(__file__).resolve().parent.parent)
+if PIPELINE not in sys.path:  # so a single test file runs on its own too
+    sys.path.insert(0, PIPELINE)
 
 
 @pytest.fixture(autouse=True)
