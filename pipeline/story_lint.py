@@ -174,6 +174,45 @@ def autofix(script: dict, bible: dict | None = None) -> tuple[dict, list[str]]:
     return script, changes
 
 
+BRUSHING = re.compile(r"\b(brush(?:es|ed|ing)?|toothbrush(?:es)?)\b", re.I)
+TEETH_TALK = re.compile(r"\b(teeth|tooth|mouth|gums|smile)\b", re.I)
+BATHROOM = re.compile(r"\b(bathroom|sink|mirror|basin|washroom)\b", re.I)
+SLEEPING = re.compile(r"\b(asleep|sleeps|sleeping|falls? asleep|snor\w+|dozes?|dreams?)\b", re.I)
+UPRIGHT = re.compile(r"\b(stand\w*|dance\w*|hold\w*|clutch\w*|waves?|sweeps?|jump\w*|skips?|march\w*)\b", re.I)
+BODY_GAS = re.compile(r"\b(gas|puffs?|clouds?|smoke|stink\w*|toots?|farts?)\b[^.]{0,60}\b(bottom|butt|behind|rear|"
+                      r"back end|tushy|pants)\b|\b(bottom|butt|behind|rear|back end|tushy|pants)\b[^.]{0,60}\b"
+                      r"(gas|puffs?|clouds?|smoke|toots?|farts?)\b", re.I)
+BRUSHES_OTHER = re.compile(r"\b([A-Z][a-z]+)\b (?:brush(?:es|ing)?|scrub(?:s|bing)?) (?:the )?\b([A-Z][a-z]+)(?:'s)? (?:teeth|tooth)", )
+
+
+def lint_world(script: dict) -> list[str]:
+    """Everyday logic a parent would check, from the screenplay's own words.
+    ep007 passed every other gate with teeth brushed in bed, a dragon's teeth
+    brushed with Viv's brush and everyone standing 'asleep' holding brushes."""
+    errors = []
+    scenes = script.get("scenes") or []
+    for sc in scenes:
+        sid = f"scene {sc.get('id')}"
+        action = str(sc.get("action") or "")
+        end = str(sc.get("end_state") or "")
+        both = f"{action} {end}"
+        where = str(sc.get("location") or "")
+        if BRUSHING.search(both) and TEETH_TALK.search(both) and not BATHROOM.search(where):
+            errors.append(f"{sid}: teeth are brushed in '{where[:50]}'; brushing happens at the bathroom sink "
+                          "(add a scene that goes to the bathroom, and one that comes back)")
+        if SLEEPING.search(both) and UPRIGHT.search(both):
+            errors.append(f"{sid}: someone is asleep or going to sleep while also standing, dancing or holding "
+                          "something; asleep means lying in bed with nothing in their hands")
+        if BODY_GAS.search(both):
+            errors.append(f"{sid}: a puff or gas near a character's bottom reads as a body noise; "
+                          "magic must come from a mouth, wand, wings or the sky")
+        m = BRUSHES_OTHER.search(both)
+        if m and m.group(1) != m.group(2):
+            errors.append(f"{sid}: {m.group(1)} brushes {m.group(2)}'s teeth; each character uses their own "
+                          "brush on their own teeth")
+    return errors
+
+
 def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> dict:
     """Return {"errors": [...], "warnings": [...]}; no errors means PASS."""
     muse = muse or {"clip_seconds_min": 10, "clip_seconds_max": 20}
@@ -340,6 +379,7 @@ def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> d
         errors.append(f"cold open uses scene {cold} ({by_id[cold]['purpose']}): the teaser before "
                       "the intro would give away the ending; pick the funniest setback instead")
 
+    errors += lint_world(script)
     song_errors, song_warnings = lint_song(script)
     errors += song_errors
     warnings += song_warnings
