@@ -1,0 +1,79 @@
+{
+ "what": "ep007: the shot critic's scores before generation vs. how many Muse takes each shot really needed (pipeline/muse_prompt_log.jsonl). Bar is 8; a useful critic would give low scores to the shots that needed many takes.",
+ "run": "2026-10-25",
+ "strict_critic": "the version of the critic before the CALIBRATION STANDARD paragraph (commit dd8e794)",
+ "lenient_critic": "with the laptop agent's CALIBRATION STANDARD paragraph (it scores 8 unless a catastrophic risk)",
+ "shots": {
+  "ep007_beat_01": {
+   "strict_critic_min_score": 8,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": null
+  },
+  "ep007_beat_02": {
+   "strict_critic_min_score": 6,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": 13
+  },
+  "ep007_beat_03": {
+   "strict_critic_min_score": 5,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": 4
+  },
+  "ep007_beat_04": {
+   "strict_critic_min_score": 5,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": 1
+  },
+  "ep007_beat_05": {
+   "strict_critic_min_score": 5,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": 1
+  },
+  "ep007_beat_06": {
+   "strict_critic_min_score": 6,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": 4
+  },
+  "ep007_beat_07": {
+   "strict_critic_min_score": 6,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": 3
+  },
+  "ep007_beat_08": {
+   "strict_critic_min_score": 6,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": 0
+  },
+  "ep007_beat_09": {
+   "strict_critic_min_score": 6,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": 1
+  },
+  "ep007_beat_10": {
+   "strict_critic_min_score": 6,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": 3
+  },
+  "ep007_beat_11": {
+   "strict_critic_min_score": 5,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": 4
+  },
+  "ep007_beat_12": {
+   "strict_critic_min_score": 5,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": null
+  },
+  "ep007_beat_13": {
+   "strict_critic_min_score": 6,
+   "lenient_critic_min_score": 8,
+   "failed_takes_before_approval": null
+  }
+ },
+ "finding": {
+  "avg_failed_takes_when_strict_min_le_5": 2.5,
+  "avg_failed_takes_when_strict_min_ge_6": 4.0,
+  "lenient_critic_scores": "8 on every shot: no information",
+  "conclusion": "Neither version predicted which shots were hard (beat 2 scored 6 and needed 12 failed takes). The critic does not save credits; Muse's own checker and the real outcome log do."
+ }
+}

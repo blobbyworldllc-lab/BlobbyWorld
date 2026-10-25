@@ -40,13 +40,24 @@ class TestPromptLearning(unittest.TestCase):
         self.assertEqual(pl.risky_phrases(min_seen=5), {})
 
     def test_credits_per_approved_shot(self):
+        # shot a: needs_fix, then approved on take 2; shot b: approved first time.
+        # (older logs wrote needs_fix + no_clip for one round: that is one failed take)
         pl.record("a", "p", "needs_fix")
-        pl.record("a", "p", "passed", takes=2)
+        pl.record("a", "p", "no_clip")
+        pl.record("a", "p", "human_approved", takes=1)
         pl.record("b", "p", "passed", takes=1)
         s = pl.stats()
         self.assertEqual((s["approved_shots"], s["takes_used"]), (2, 3))
         self.assertEqual(s["takes_per_approved_shot"], 1.5)
         self.assertEqual(s["first_take_pass_rate"], 0.5)
+
+    def test_a_real_no_clip_round_counts_and_probes_do_not(self):
+        pl.record("a", "p", "no_clip")                 # Muse returned nothing: a failed take
+        pl.record("a", "p", "needs_fix")
+        pl.record("a", "p", "no_clip")                 # same round as the needs_fix
+        pl.record("a", "p", "probe_problems")          # a test render is not a take
+        pl.record("a", "p", "passed")
+        self.assertEqual(pl.stats()["takes_used"], 3)
 
     def test_prompt_qa_warns_on_a_word_that_keeps_failing(self):
         import prompt_qa

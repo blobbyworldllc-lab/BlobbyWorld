@@ -138,5 +138,25 @@ class TestFastCalls(unittest.TestCase):
         self.assertNotIn('\n  "scenes"', sr.build_prompt(script()))
 
 
+class TestFallbackIsVisible(unittest.TestCase):
+    """A review or prompt check answered by Gemini/ChatGPT must say so in its result."""
+
+    def test_fallback_answers_are_counted_and_stored(self):
+        log = Path(tempfile.mkdtemp()) / "fb.jsonl"
+        before = llm.fallback_calls()
+        with mock.patch.object(llm, "FALLBACK_LOG", log), \
+                mock.patch.object(llm, "_chatgpt_fallback", return_value={"ok": True}):
+            self.assertEqual(llm._try_fallback("Score this script", {"type": "object"}), {"ok": True})
+        self.assertEqual(llm.fallback_calls(), before + 1)
+        self.assertEqual(json.loads(log.read_text().splitlines()[0])["via"], "chatgpt")
+
+    def test_reviews_record_how_many_fallback_answers_exist(self):
+        import story_review as sr
+        ep = Path(tempfile.mkdtemp())
+        sr.save_review(ep, script(), {"verdict": "pass", "scores": {}}, [])
+        saved = json.loads((ep / "story_ai_review.json").read_text())
+        self.assertEqual(saved["fallback_calls"], llm.fallback_calls())
+
+
 if __name__ == "__main__":
     unittest.main()

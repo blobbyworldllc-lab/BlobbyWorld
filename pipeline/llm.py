@@ -105,15 +105,44 @@ def _gemini_fallback(prompt: str, schema: dict, images: list[Path] | None = None
     return None
 
 
+FALLBACKS: list[dict] = []   # every answer a fallback model gave in place of Claude, this process
+FALLBACK_LOG = Path(__file__).parent / "llm_fallbacks.jsonl"
+
+
+def fallback_calls() -> int:
+    """How many answers came from a fallback model (Gemini / ChatGPT) instead of
+    Claude. Stored with every story review and prompt QA, so a pass judged by a
+    different model never looks like one judged by the Claude editor."""
+    return len(FALLBACKS)
+
+
+def _note_fallback(via: str, prompt: str) -> None:
+    import datetime
+    row = {"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+           "via": via, "task": " ".join(prompt.split())[:80]}
+    FALLBACKS.append(row)
+    print(f"  [answered by the {via} fallback, not Claude]")
+    try:
+        with FALLBACK_LOG.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
 def _try_fallback(prompt: str, schema: dict, images: list[Path] | None = None) -> dict | None:
     if images:
         fb = _gemini_fallback(prompt, schema, images)
         if fb is not None:
+            _note_fallback("gemini", prompt)
             return fb
     fb = _chatgpt_fallback(prompt, schema)
     if fb is not None:
+        _note_fallback("chatgpt", prompt)
         return fb
-    return _gemini_fallback(prompt, schema, images)
+    fb = _gemini_fallback(prompt, schema, images)
+    if fb is not None:
+        _note_fallback("gemini", prompt)
+    return fb
 
 
 def _chatgpt_fallback(prompt: str, schema: dict) -> dict | None:

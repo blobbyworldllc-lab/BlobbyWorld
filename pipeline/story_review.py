@@ -250,7 +250,8 @@ def saved_review(ep_dir: Path, script: dict) -> dict | None:
 def save_review(ep_dir: Path, script: dict, review: dict, history: list) -> None:
     """Write story_ai_review.json, locked to this exact script."""
     (Path(ep_dir) / "story_ai_review.json").write_text(json.dumps(
-        {**review, "history": history, "script_sha": script_sha(script), "editor": editor_version()},
+        {**review, "history": history, "script_sha": script_sha(script), "editor": editor_version(),
+         "fallback_calls": llm.fallback_calls()},
         indent=2, ensure_ascii=False), encoding="utf-8")
 
 

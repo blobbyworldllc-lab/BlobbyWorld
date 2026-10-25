@@ -18,8 +18,10 @@ if PIPELINE not in sys.path:  # so a single test file runs on its own too
 
 @pytest.fixture(autouse=True)
 def _isolated_learning_data(tmp_path, monkeypatch):
+    import llm
     import muse_capabilities
     import prompt_learning
     monkeypatch.setattr(muse_capabilities, "FILE", tmp_path / "muse_capabilities.json")
     monkeypatch.setattr(prompt_learning, "LOG", tmp_path / "muse_prompt_log.jsonl")
+    monkeypatch.setattr(llm, "FALLBACK_LOG", tmp_path / "llm_fallbacks.jsonl")
     yield

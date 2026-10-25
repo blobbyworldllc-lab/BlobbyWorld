@@ -719,5 +719,47 @@ class TestActionFidelity(QAVisionTestBase):
         self.assertEqual(out, "qa_passed")
 
 
+class TestCheckerBlindness(QAVisionTestBase):
+    """A checker that could not open the images is down, not a verdict (ep007 lost
+    5 takes to it). These are the messages from the real Muse run."""
+
+    BLIND = [
+        "The supplied local file path could not be opened in this conversation; character presence and duplicates cannot be verified.",
+        "The reference and frame image files are available only through local Windows paths that this session cannot access.",
+        "Frame unavailable for visual inspection.",
+        "Frame 0 could not be visually inspected.",
+        "Unable to access the local image files using the available tools. The canonical reference image and clip frame 0 could not be visually inspected.",
+    ]
+    REAL_PROBLEMS = [
+        "action not shown: unclear from the frames",
+        "Flamewelp could not be seen at 5s; only Viv is in the frame",
+        "BROKEN saved correction (named rule): Flamewelp-visibly-present",
+        "duplicate/cloned character in frame",
+        "ending not as scripted: Viv is standing, not holding the brush",
+    ]
+
+    def test_blind_messages_are_recognised(self):
+        for msg in self.BLIND:
+            with self.subTest(msg[:50]):
+                v = _payload([{**_frame_verdict(0, present=False), "issues": [msg]}])
+                self.assertTrue(self.qa_vision.checker_was_blind(v), msg)
+
+    def test_real_problems_are_not_mistaken_for_blindness(self):
+        for msg in self.REAL_PROBLEMS:
+            with self.subTest(msg[:50]):
+                v = _payload([{**_frame_verdict(0), "issues": [msg]}], story_issues=[msg])
+                self.assertEqual(self.qa_vision.checker_was_blind(v), [], msg)
+
+    def test_a_blind_checker_never_counts_as_a_failed_take(self):
+        blind = _payload([{**_frame_verdict(i, present=False), "issues": [self.BLIND[1]]} for i in range(4)])
+        _install_fake_anthropic(lambda **kw: _fake_response(blind))
+        with mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            result = self.qa_vision.process(self.beat_id, self.video)
+        beat = self._read_beat()
+        self.assertEqual(result, "needs_manual_review")
+        self.assertTrue(beat["qa_unavailable"], "re-checked later, not regenerated")
+        self.assertEqual(beat["attempts"], 0, "no regeneration attempt is spent")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

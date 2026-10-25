@@ -335,7 +335,8 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
     for b in beats:
         b["prompt_qa"] = report.get(b["beat_id"])
     (ep_dir / "beats.json").write_text(json.dumps(beats, indent=2, ensure_ascii=False), encoding="utf-8")
-    result = {"verdict": "pass" if passed else "fail", "prompts_sha": prompts_sha(beats), "beats": report}
+    result = {"verdict": "pass" if passed else "fail", "prompts_sha": prompts_sha(beats), "beats": report,
+              "fallback_calls": llm.fallback_calls()}
     (ep_dir / "prompt_qa.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     if not passed:
         bad = [f"{bid}: " + "; ".join(r["code_errors"] + r["critic_problems"])[:200]

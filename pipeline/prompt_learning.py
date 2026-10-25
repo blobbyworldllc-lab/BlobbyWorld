@@ -65,14 +65,32 @@ def _words(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z][a-z'-]+", text.lower()) if w not in STOP and len(w) > 2}
 
 
+def failed_takes(rows: list[dict]) -> dict[str, list[int]]:
+    """{beat_id: [failed takes before each approval]}. A no_clip right after a
+    needs_fix is the same round (older logs wrote both), not another take."""
+    out, fails, prev = {}, {}, {}
+    for r in rows:
+        b = r["beat_id"]
+        if r["outcome"] in GOOD and not r["outcome"].startswith("probe"):
+            out.setdefault(b, []).append(fails.pop(b, 0))
+        elif r["outcome"] in BAD and not r["outcome"].startswith("probe"):
+            if not (r["outcome"] == "no_clip" and prev.get(b) in ("needs_fix", "qa_retry")):
+                fails[b] = fails.get(b, 0) + 1
+        prev[b] = r["outcome"]
+    return out
+
+
 def stats(log: Path | None = None) -> dict:
-    rows = [r for r in load(log) if not r["outcome"].startswith("probe")]
-    passed = [r for r in rows if r["outcome"] in ("passed", "human_approved")]
-    takes = sum(r["takes"] for r in rows if r["outcome"] in BAD) + len(passed)
-    first = [r for r in passed if r["takes"] == 1]
-    return {"approved_shots": len(passed), "takes_used": takes,
-            "takes_per_approved_shot": round(takes / len(passed), 2) if passed else None,
-            "first_take_pass_rate": round(len(first) / len(passed), 2) if passed else None}
+    """Muse credits per usable shot: takes = failed takes + the one approved."""
+    done = failed_takes(load(log))
+    shots = [f for fs in done.values() for f in fs]
+    if not shots:
+        return {"approved_shots": 0, "takes_used": 0, "takes_per_approved_shot": None,
+                "first_take_pass_rate": None}
+    takes = sum(f + 1 for f in shots)
+    return {"approved_shots": len(shots), "takes_used": takes,
+            "takes_per_approved_shot": round(takes / len(shots), 2),
+            "first_take_pass_rate": round(sum(1 for f in shots if f == 0) / len(shots), 2)}
 
 
 def risky_phrases(log: Path | None = None, min_seen: int = 3) -> dict[str, int]:

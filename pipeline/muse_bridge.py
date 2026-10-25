@@ -480,7 +480,8 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
             raise BridgeStopped(_stop_message(_load_beat(beat["beat_id"])))
         if outcome is None:
             # Muse produced nothing usable this round: count it and retry.
-            _learn(beat, job_id, "no_clip", [e.get("error") or "no clip" for e in entries.values()], jobs)
+            if not round_issues:  # a round already logged as needs_fix is not also "no clip"
+                _learn(beat, job_id, "no_clip", [e.get("error") or "no clip" for e in entries.values()], jobs)
             beat = _load_beat(beat["beat_id"])
             beat["attempts"] = beat.get("attempts", 0) + 1
             beat["qa_issues"] = round_issues or [f"muse: {e.get('error') or 'no clip'}"
