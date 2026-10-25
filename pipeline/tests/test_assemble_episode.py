@@ -131,5 +131,53 @@ class TestCaptions(unittest.TestCase):
         self.assertEqual(srt.count("-->"), 2)
 
 
+
+class TestReadiness(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="ready_"))
+        self.approved = self.tmp / "approved"
+        self.approved.mkdir()
+        ep = self.tmp / "episodes" / "ep961"
+        ep.mkdir(parents=True)
+        (ep / "master_script.json").write_text(json.dumps({"scenes": [{"id": 1}, {"id": 2}]}))
+        (ep / "song.m4a").write_bytes(b"x")
+        self.kw = {"approved_dir": self.approved, "episodes_dir": self.tmp / "episodes"}
+        self.clip = self.tmp / "c.mp4"
+        self.clip.write_bytes(b"x")
+
+    def _rec(self, n, **d):
+        (self.approved / f"ep961_beat_{n:02d}.json").write_text(json.dumps(d))
+
+    def test_reports_each_shot_and_what_is_missing(self):
+        self._rec(1, status="qa_passed", video_file=str(self.clip))
+        self._rec(2, status="approved")                    # prompt approved, clip not back
+        r = ae.readiness("ep961", **self.kw)
+        self.assertEqual((r["ready_count"], r["total"], r["ready"]), (1, 2, False))
+        self.assertIn("ep961_beat_02: status 'approved'", r["missing"])
+
+    def test_clip_recorded_but_file_absent_is_not_ready(self):
+        self._rec(1, status="qa_passed", video_file=str(self.tmp / "gone.mp4"))
+        self._rec(2, status="qa_passed", video_file=str(self.clip))
+        self.assertIn("clip file not on this machine", ae.readiness("ep961", **self.kw)["missing"][0])
+
+    def test_waits_until_the_last_clip_arrives(self):
+        self._rec(1, status="qa_passed", video_file=str(self.clip))
+        self._rec(2, status="approved")
+        polls = []
+
+        def sleep(_):
+            polls.append(1)
+            self._rec(2, status="qa_passed", video_file=str(self.clip))
+        with mock.patch.object(ae.shutil, "which", return_value="/usr/bin/ffmpeg"):
+            r = ae.wait_until_ready("ep961", sleep=sleep, **self.kw)
+        self.assertTrue(r["ready"])
+        self.assertEqual(len(polls), 1)
+
+    def test_gives_up_when_the_clip_never_comes(self):
+        self._rec(1, status="qa_passed", video_file=str(self.clip))
+        with self.assertRaises(TimeoutError):
+            ae.wait_until_ready("ep961", timeout_minutes=0, sleep=lambda _: None, **self.kw)
+
+
 if __name__ == "__main__":
     unittest.main()
