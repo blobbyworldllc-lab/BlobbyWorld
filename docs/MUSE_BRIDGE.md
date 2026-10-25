@@ -122,9 +122,15 @@ character there makes QA's checks for the dragons and robots much stronger.
   (story gate allows 8-12 s; technical QA the same).
 - **Clips come with Muse's own synthesized sound**; a song file can't be
   attached. Our assembly lays the episode song over the stitched clips.
-- **Images must be absolute paths on Muse's side.** We send
-  `muse.remote_bridge_dir` + `assets/<episode>/...` (default
-  `~/workspace/video-bridge`). Set it to the real path if Muse's differs.
+- **Reference images are relative paths.** Placed in `inbox/<job-id>/images/`
+  next to the job file and referenced with relative paths (e.g. `images/ref1.png`).
+  Never use a laptop absolute path — Muse cannot read it. For continuity between
+  clips, pass the previous clip's `snapshot_id` as `resume_from_snapshot_id` instead of images.
+- **Watcher limits (hard):** max 6 clips per watcher run (~10 seconds each); a bigger
+  job is processed across runs, in order. Text + still images only — no video-to-video,
+  no audio files, no song requests (Muse cannot compose music or render native 4K).
+- **Character continuity:** Viv is a 6-year-old boy (not a toddler). Standing
+  character bibles and saved corrections in `intermuse_context/` always win over prompts.
 - **`partial` = some clips failed** (retry those names), not "still running".
   Clips over the 6-per-run cap show as `pending`; we wait for those.
 - **`character_corrections`** is a list of `{character, correction}`;
