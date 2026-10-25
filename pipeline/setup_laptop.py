@@ -34,6 +34,7 @@ PY_PACKAGES = {  # import name -> pip name
     "numpy": "numpy", "PIL": "pillow", "requests": "requests", "dotenv": "python-dotenv",
     "googleapiclient": "google-api-python-client", "google_auth_oauthlib": "google-auth-oauthlib",
     "google.auth": "google-auth", "edge_tts": "edge-tts",
+    "playwright": "playwright",  # song.py reads Gemini song links (uses Edge if no Chromium)
 }
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
 MUSE_MESSAGE = ("Yes, install the watcher. Process character_corrections + muse_instructions "

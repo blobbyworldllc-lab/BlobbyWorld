@@ -1,0 +1,78 @@
+[
+  {
+    "at": "2026-10-25T02:42:26+00:00",
+    "source": "https://share.gemini.google/IPFATDH6GE8o",
+    "seconds": 132.3,
+    "tempo": 96.0,
+    "sung": [
+      [
+        50.0,
+        90.0
+      ]
+    ],
+    "beat_clarity": 1.39,
+    "vocal_clarity": 4.33,
+    "peak_db": 0.0,
+    "ok": false,
+    "score": 4,
+    "quality": 5.71,
+    "kept": "song",
+    "error": null
+  },
+  {
+    "at": "2026-10-25T02:42:26+00:00",
+    "source": "https://share.gemini.google/3Vjij6j9aLep",
+    "seconds": 131.8,
+    "tempo": 110.0,
+    "sung": [
+      [
+        0.0,
+        15.0
+      ],
+      [
+        55.0,
+        75.0
+      ],
+      [
+        105.0,
+        120.0
+      ]
+    ],
+    "beat_clarity": 0.45,
+    "vocal_clarity": 2.01,
+    "peak_db": 0.0,
+    "ok": false,
+    "score": 3,
+    "quality": 2.45,
+    "kept": "take",
+    "error": null
+  },
+  {
+    "at": "2026-10-25T02:46:45+00:00",
+    "source": "https://share.gemini.google/3P7PkyJhFhc0",
+    "seconds": 133.6,
+    "tempo": 96.0,
+    "sung": [
+      [
+        0.0,
+        10.0
+      ],
+      [
+        50.0,
+        75.0
+      ],
+      [
+        120.0,
+        130.0
+      ]
+    ],
+    "beat_clarity": 0.54,
+    "vocal_clarity": 2.45,
+    "peak_db": 0.0,
+    "ok": false,
+    "score": 2,
+    "quality": 2.99,
+    "kept": "take",
+    "error": null
+  }
+]
