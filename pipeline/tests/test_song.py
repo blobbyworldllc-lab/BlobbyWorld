@@ -142,12 +142,39 @@ class TestSong(unittest.TestCase):
         self.assertTrue(song.quality(clipped, GOOD, [])["clipping"])
         self.assertFalse(song.quality(loud, GOOD, [])["clipping"])
 
-    def test_target_bpm_from_script_overrides_default(self):
-        script = {"song": {"target_bpm": 96}}
+    def test_owner_lock_keeps_the_song_and_stops_fix_requests(self):
+        self.fetch(self.mixed([(50, 200), (10, 2000), (30, 200)], "a.wav"), {**GOOD, "tempo": 96.0})
+        state = song.lock("ep007", bpm=96, note="bedtime pace", episodes_dir=self.tmp / "episodes")
+        self.assertEqual(state["settings"]["target_bpm"], 96)
+        self.assertTrue(song.locked(self.ep))
+        before = (self.ep / "song.wav").read_bytes()
+        with mock.patch("beat_sync.detect_beats", return_value={**GOOD, "tempo": 96.0}):
+            r = song.fetch_many("ep007", [str(self.mixed([(50, 200), (10, 2000), (30, 200)], "b.wav"))],
+                                episodes_dir=self.tmp / "episodes", out_root=self.tmp)
+        self.assertFalse(r["installed"])
+        self.assertIn("locked", r)
+        self.assertNotIn("fix_file", r)
+        self.assertEqual((self.ep / "song.wav").read_bytes(), before)
+        self.assertTrue(r["best"]["tempo_ok"], "the episode's own 96 BPM target applies")
+        self.assertIn("TEMPO: exactly 96 BPM", song.brief("ep007", episodes_dir=self.tmp / "episodes",
+                                                            out_root=self.tmp).read_text())
+
+    def test_lock_is_void_if_the_song_file_changes(self):
+        self.fetch(self.mixed([(50, 200), (10, 2000), (30, 200)], "a.wav"), GOOD)
+        song.lock("ep007", episodes_dir=self.tmp / "episodes")
+        (self.ep / "song.wav").write_bytes(b"something else")
+        self.assertIsNone(song.locked(self.ep))
+        song.unlock("ep007", episodes_dir=self.tmp / "episodes")
+        self.assertNotIn("locked", json.loads((self.ep / "song.json").read_text()))
+
+    def test_target_bpm_from_the_episode_settings_overrides_default(self):
+        # per episode in pipeline/episodes/<ep>/song.json, never in master_script.json
+        # (editing the approved screenplay would void the story editor's lock)
+        script = {"_song": {"settings": {"target_bpm": 96}}}
         self.assertEqual(song.settings(script)["target_bpm"], 96)
 
-    def test_locked_song_passes_check_even_if_tempo_diverged(self):
-        script = {**self.script, "song": {**self.script["song"], "locked": True, "target_bpm": 96}}
+    def test_song_at_the_episodes_own_target_passes_check(self):
+        script = {**self.script, "_song": {"settings": {"target_bpm": 96}}}
         with mock.patch("beat_sync.detect_beats", return_value={**GOOD, "tempo": 96.0}):
             f = self.mixed([(50, 200), (10, 2000), (30, 200)])
             c = song.check(f, script)

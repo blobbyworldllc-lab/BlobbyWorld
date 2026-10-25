@@ -125,13 +125,32 @@ def check_claude(r: Report, fix: bool, interactive: bool):
     r.add("Claude Code (AI on your Pro plan)", "you", "run `claude auth login` and sign in with your Pro account")
 
 
+ENV_FILE = ROOT / "blobby_pipeline" / ".env"
+
+
+def _read_env_file(path: Path) -> dict:
+    """KEY=VALUE lines of a .env file, read without python-dotenv so the
+    override below never silently depends on an optional package."""
+    out = {}
+    if not Path(path).is_file():
+        return out
+    for line in Path(path).read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.removeprefix("export ").split("=", 1)
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        elif " #" in value:
+            value = value.split(" #", 1)[0].rstrip()
+        out[key.strip()] = value
+    return out
+
+
 def _env():
-    try:
-        from dotenv import dotenv_values
-    except ImportError:
-        return dict(os.environ)
     # Blobby World .env must ALWAYS override system env (hard rule: never send to other bots)
-    blobby_env = {k: v for k, v in dotenv_values(ROOT / "blobby_pipeline" / ".env").items() if v}
+    blobby_env = {k: v for k, v in _read_env_file(ENV_FILE).items() if v}
     return {**os.environ, **blobby_env}
 
 

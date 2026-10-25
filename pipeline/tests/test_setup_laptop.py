@@ -34,10 +34,16 @@ class TestSetupCheck(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "pipeline"))
         import setup_laptop
         with mock.patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "rogue_token", "TELEGRAM_CHAT_ID": "rogue_chat"}):
-            with mock.patch("dotenv.dotenv_values", return_value={"TELEGRAM_BOT_TOKEN": "blobby_token", "TELEGRAM_CHAT_ID": "blobby_chat"}):
+            env_file = Path(tempfile.mkdtemp()) / ".env"
+            env_file.write_text('# Blobby World bot\nTELEGRAM_BOT_TOKEN="blobby_token"\n'
+                                "export TELEGRAM_CHAT_ID=blobby_chat  # the channel\nEMPTY=\n")
+            # works with or without python-dotenv installed (CI has none)
+            with mock.patch.object(setup_laptop, "ENV_FILE", env_file):
                 env = setup_laptop._env()
                 self.assertEqual(env["TELEGRAM_BOT_TOKEN"], "blobby_token")
                 self.assertEqual(env["TELEGRAM_CHAT_ID"], "blobby_chat")
+                self.assertEqual(setup_laptop._read_env_file(env_file)["EMPTY"], "")
+                self.assertIsNone(env.get("EMPTY"), "empty values never override")
 
 
 if __name__ == "__main__":
