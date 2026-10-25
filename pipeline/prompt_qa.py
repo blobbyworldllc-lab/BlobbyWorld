@@ -37,6 +37,7 @@ if str(BASE) not in sys.path:
 
 import llm  # noqa: E402
 import muse_capabilities  # noqa: E402
+from story_lint import MAX_ACTION_SENTENCES, MAX_THEN  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 MIN_SCORE = 8
@@ -171,7 +172,8 @@ def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json) -> dict:
         f"{rubric}\n\nFor any beat under 8 anywhere, or with code errors, give rewrite_action and rewrite_end_state: "
         "the SAME story event in plainer visual terms the engine renders reliably (simple big "
         "motions, named characters, no on-screen text, 3 or fewer objects, a held end pose). "
-        "Keep the same characters. One or two short sentences.\n"
+        f"Keep the same characters. At most {MAX_ACTION_SENTENCES} short sentences and at most "
+        f"{MAX_THEN} 'then' (a longer rewrite breaks the story gate and is thrown away).\n"
         + (("\nThese went wrong on earlier generations; avoid them:\n- " + "\n- ".join(fails) + "\n")
            if fails else "")
         + (("\n" + muse_capabilities.text_block() + "\n") if muse_capabilities.text_block() else "")
@@ -190,6 +192,20 @@ def prompts_sha(beats: list[dict]) -> str:
     return hashlib.sha256(json.dumps(pairs, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
+def _undo_rule_breaks(visual: dict, beats: list[dict], before: dict) -> dict:
+    """Undo, shot by shot, rewrites that break story_lint; {beat_id: [errors]}."""
+    from story_lint import lint
+    by_scene = {f"scene {sc.get('id')}": (b["beat_id"], sc) for b, sc in zip(beats, visual["scenes"])}
+    rejected = {}
+    for err in lint(visual, CONFIG.get("muse"))["errors"]:
+        sid = err.split(":", 1)[0]
+        if sid in by_scene and by_scene[sid][0] in before:
+            bid, sc = by_scene[sid]
+            sc["action"], sc["end_state"] = before[bid]
+            rejected.setdefault(bid, []).append(err.split(":", 1)[1].strip())
+    return rejected
+
+
 def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json) -> dict:
     """Check, rewrite and re-check the episode's prompts; write beats.json and
     prompt_qa.json. Raises PromptQAFailed if any beat is still unsafe."""
@@ -198,11 +214,14 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
     visual = copy.deepcopy(script)  # Muse wording only; the approved script stays as is
     beats = json.loads((ep_dir / "beats.json").read_text(encoding="utf-8-sig"))
-    report = {}
+    report, rejected = {}, {}
     for rnd in range(1, ROUNDS + 1):
         checks = {b["beat_id"]: code_check(b) for b in beats}
-        verdicts = critic(beats, checks, ask)
-        report = {}
+        told = {bid: (errs, w + [f"your last rewrite was thrown away ({m}); keep any new one shorter"
+                                 for m in rejected.get(bid, [])])
+                for bid, (errs, w) in checks.items()}  # the critic hears why; pass/fail doesn't change
+        verdicts = critic(beats, told, ask)
+        report, before = {}, {}
         changed = False
         for b, sc in zip(beats, visual["scenes"]):
             v = verdicts.get(b["beat_id"]) or {}
@@ -212,12 +231,18 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
             report[b["beat_id"]] = {"pass": ok, "scores": scores, "code_errors": errors,
                                     "code_warnings": warnings, "critic_problems": v.get("problems", [])}
             if not ok and rnd < ROUNDS and (v.get("rewrite_action") or v.get("rewrite_end_state")):
+                before[b["beat_id"]] = (sc["action"], sc["end_state"])
                 sc.setdefault("story_action", sc["action"])
                 sc["action"] = v.get("rewrite_action") or sc["action"]
                 sc["end_state"] = v.get("rewrite_end_state") or sc["end_state"]
                 changed = True
         if all(r["pass"] for r in report.values()) or not changed:
             break
+        # A rewrite that breaks a flow rule (3 sentences in one shot...) is
+        # undone for that shot only; the others keep their fixes.
+        rejected = _undo_rule_breaks(visual, beats, before)
+        if rejected:
+            print(f"  prompt QA round {rnd}: undid {len(rejected)} rewrite(s) that broke the flow rules")
         try:
             beats = timeline_parser.build_beats(episode, visual)
         except timeline_parser.StoryGateFailed as e:

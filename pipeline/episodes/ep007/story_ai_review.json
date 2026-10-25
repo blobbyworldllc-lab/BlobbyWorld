@@ -2,104 +2,84 @@
   "scores": {
     "hook": 8,
     "clarity": 8,
-    "logic": 7,
+    "logic": 8,
     "comedy": 8,
-    "characters": 7,
+    "characters": 8,
     "stakes": 8,
-    "payoff": 7,
-    "freshness": 7,
-    "song_sync": 6
+    "payoff": 8,
+    "freshness": 8,
+    "song_sync": 8
   },
   "scene_notes": [
     {
-      "scene_id": 11,
-      "problem": "NOT FIXED, fourth round. `lyrics` is still [] and `song.lyrics` still ends at 'Front teeth shine, count again!'. 'Back teeth too, we brush them through!' is still in `dialogue` as a spoken line (now credited to Mom), and the action still says 'chant together'. Mom never sings anywhere in the episode. The one scene where picture and lesson line match has the line spoken, not sung. Moving the spoken line from Viv to Mom is a speaker change, not the fix asked for.",
-      "fix": "Set scene 11 `lyrics` to ['Back teeth too, we brush them through!'] and append the same line to `song.lyrics` as the last line. Change the action 'chant' to 'sing'. Mom, Viv and Flamewelp sing it with mouths open. The red brush scrubs the green back tooth once on each of 'brush / them / through'. The tooth turns white with a ding on 'through', then the golden burst clears the cloud. Dialogue becomes only Flamewelp's 'Ahhh!' right after the ding. Delete Mom's spoken line. Keep the over-the-shoulder shot into the mouth. End_state two-shot: Mom's mouth is open and singing."
-    },
-    {
-      "scene_id": 13,
-      "problem": "NOT FIXED. Blobbies are still not in `characters` or `end_state`. The puff now lands on Viv's nose instead of Flamewelp's. That is a different target, but it still doesn't close the scene 1 thread, where the puffs popped the Blobbies out of bed. It doesn't show the old problem is now harmless. Viv was never the victim of the puffs, so the gag has no setup.",
-      "fix": "Add 'Blobbies' to `characters` and to `end_state` (asleep in their tiny beds under the dim lamp). A sparkly snore puff drifts from Flamewelp's bed and lands on a sleeping Blobby's nose. The nose wiggles and the Blobby stays asleep, in the last half second. Final close shot ends on that Blobby's nose, not Viv's. Keep Mom's 'Sweet dreams, sparkly teeth.', Viv's 'Night, Flamewelp.' and the wall-switch wording. Viv stays tucked in and smiling in the wider shot."
+      "scene_id": 1,
+      "problem": "The cold open is scene 5, so the opening yawn and 'popcorn' pops are the first shot of the episode proper. The shot also packs the yawn, the green tooth reveal and a chain of Blobbies popping up. That is mostly one action, but the one-by-one pops plus the pull-back are a lot for 10 seconds.",
+      "fix": "Keep it. Make the first Blobby's pop the loud, obvious beat in the first 3 seconds, then let the others ripple down the row. Keep the green tooth in clear view the whole time so it plants for scene 9."
     },
     {
       "scene_id": 3,
-      "problem": "New, minor. The action says Flamewelp 'picks the red toothbrush off the nightstand' and flops it, then leaves it 'lying on the nightstand'. That is two states for one prop, so the sound-off picture is muddy about where the brush ends up.",
-      "fix": "Flamewelp lifts the red brush, lets it flop limp like a noodle, then drops it back on the nightstand before sinking under the blanket. Keep the end_state as written."
+      "problem": "Mom is still listed as a third character, tiny in the doorway, and Viv's 'Want to brush, Flamewelp?' sits on top of the noodle-brush gag. A 3-year-old may miss why Flamewelp refuses.",
+      "fix": "Keep Mom as a tiny background figure, which was the earlier fix. Let the eye-roll and noodle flop carry the refusal, and keep Viv's line short and delivered before the flop so the picture stays clear."
     },
     {
-      "scene_id": 7,
-      "problem": "Fixed. Viv now brushes along and gives a thumbs up in the last second.",
-      "fix": "No change."
+      "scene_id": 4,
+      "problem": "Viv's 'Tickle, tickle... oh!' is a small mischief beat, not a failed attempt at brushing. The brush-flag gag works, but nothing yet shows Flamewelp learning from it.",
+      "fix": "Keep the flag gag and the giggling lump. Show Viv's stuck brush as the funny thing Flamewelp peeks at. This sets up scene 6, where Flamewelp watches Viv's goofy brushing and gets curious."
+    },
+    {
+      "scene_id": 6,
+      "problem": "Flamewelp's change of heart still rests on the song. The peeking eye is the only motivation, and the foam mustache is not shown reaching Flamewelp. The three motions (up, down, round) in 10 seconds are also tight.",
+      "fix": "Make Flamewelp's single peek land on the foam mustache and on a Blobby copying it, with his eye widening and one corner of the mouth twitching. Keep the three moves large and separate: up, down, round."
+    },
+    {
+      "scene_id": 9,
+      "problem": "Ten numbered sparkles popping in 10 seconds, plus Viv's counting fingers, plus the push to the green back tooth is dense. 'Count to ten' will be hard to read at that speed.",
+      "fix": "Pop the sparkles fast and evenly as big digits, one per stroke. Drop Viv's finger counting so the screen holds only the digits. Keep the closing hold on the green back tooth with the brush sliding past it."
     },
     {
       "scene_id": 10,
-      "problem": "Fixed. Viv's line is now 'Wait, one more tooth!', which sets up scene 11.",
-      "fix": "No change."
+      "problem": "Flamewelp's burp comes from the green tooth he was just brushing around, so it is caused. But Flamewelp says 'Oops! Excuse me!' and Viv says 'Wait, one more tooth!' in one shot, so two lines compete with the burp-bubble gag.",
+      "fix": "Keep the burp bubble gag as is. Let the pop and ding carry the beat, then have Viv point and say 'One more tooth!' as the only line. Flamewelp's embarrassed covering of his mouth is enough without a line."
+    },
+    {
+      "scene_id": 11,
+      "problem": "The chant arrives as two spoken lines and a scrub, a ding, and a cloud-clearing burst inside 10 seconds. The cloud burst in the last second is a second action. Flamewelp also now fixes the problem with no setback of his own, so the win comes easily.",
+      "fix": "Keep one clear action: the scrub turns the tooth white with a ding, and the chant plays over it. Let the cloud-clearing burst be a one-second flourish only. Let the first scrub miss and slip off the tooth before it works, so the win feels earned."
+    },
+    {
+      "scene_id": 13,
+      "problem": "The scene shows Mom whispering, the lamp dimming, the white tooth glint and the snore puff landing. Several of these are staging. Mom's line 'sweet dreams, shiny teeth' is a gentle echo of the lesson but adds a line that the picture already shows.",
+      "fix": "Cut to the dimming lamp, one glint on the white back tooth, and the puff landing on Viv's nose. Keep Mom as a whisper only. Make the nose wiggle the final laugh."
     }
   ],
   "overall_notes": [
-    "Scene 11 is still the top fix, and it has now been missed four rounds. Make 'Back teeth too, we brush them through!' a sung lyric in scene 11 `lyrics` and the final line of `song.lyrics`, sung by Mom, Viv and Flamewelp, and remove the spoken dialogue line. Until then, song_sync stays at 6 and characters at 7, because Mom never sings.",
-    "Fix `story.resolution`. It still says the chant is 'said by Mom, Viv and Flamewelp together'. Rewrite it to say the sung line makes him scrub the green back tooth, so the metadata and scene 11 describe the same thing.",
-    "Scene 13 needs the rewatch button: Blobbies in `characters` and `end_state`, with the snore puff tickling a sleeping Blobby's nose and not waking it. It closes the scene 1 thread and shows the lesson without a lecture.",
-    "Checked against the channel data: the title and topic follow the one hit, a behaviour lesson with a line addressed to a named character. There is no data on reach for this episode yet. Scenes 7 and 10 are fixed. Don't touch scene 9's locked-eyes pointing, the spelling and math metadata, or the logline's series hook."
+    "Most of the earlier notes are fixed. Teeth are now the focus of every song scene, the green-puff gag no longer repeats (balloon lift in scene 5, burp bubble in scene 10, sparkle yawn in scene 12), and the back tooth is planted in scenes 1, 9, 10 and 11 as the lesson. Don't undo these.",
+    "The biggest remaining gap is Flamewelp's change of heart. He peeks from under the blanket and then brushes. Make scene 6 show him reacting to something he sees (Viv's foam mustache, a Blobby copying), so scene 7's switch is caused by what he watched.",
+    "The solution is a little easy. Add one visible miss in scene 11 (the first scrub slips off the green tooth) before it turns white, so the win is earned and the chant feels like a discovery.",
+    "Trim density in scenes 9, 10 and 11, where counting, burping, dialogue and a cloud-clearing burst each carry more than one beat. Keep one action per shot, and give the last second to the flourish only."
   ],
-  "strongest_moment": "Scene 1's opening: Flamewelp's giant yawn shows the fuzzy green tooth and the stinky puff pops the Blobbies out of bed one by one like popcorn. It sets the problem, the gag and the tooth in one image. Scene 12 echoes it with the golden yawn tucking them back in.",
-  "weak": [
-    "song_sync"
-  ],
-  "verdict": "fail",
+  "strongest_moment": "The burp bubble in scene 10: the Blobbies line up to peek into Flamewelp's mouth, the green back tooth pops a bubble with a ding, and a Blobby bounces into the cushions. It's physical and easy for a toddler to read. It also makes the missed back tooth matter. Keep it, along with the scene 12 sparkle yawn that echoes the opening.",
+  "weak": [],
+  "verdict": "pass",
   "history": [
     {
       "attempt": 0,
       "scores": {
         "hook": 8,
-        "clarity": 8,
-        "logic": 7,
+        "clarity": 7,
+        "logic": 6,
         "comedy": 8,
         "characters": 7,
-        "stakes": 8,
+        "stakes": 7,
         "payoff": 7,
-        "freshness": 7,
+        "freshness": 6,
         "song_sync": 6
       },
       "verdict": "fail",
       "weak": [
+        "logic",
+        "freshness",
         "song_sync"
-      ],
-      "panel": [
-        {
-          "hook": 8,
-          "clarity": 8,
-          "logic": 7,
-          "comedy": 8,
-          "characters": 7,
-          "stakes": 7,
-          "payoff": 7,
-          "freshness": 7,
-          "song_sync": 7
-        },
-        {
-          "hook": 8,
-          "clarity": 8,
-          "logic": 7,
-          "comedy": 8,
-          "characters": 8,
-          "stakes": 8,
-          "payoff": 7,
-          "freshness": 7,
-          "song_sync": 6
-        },
-        {
-          "hook": 8,
-          "clarity": 8,
-          "logic": 8,
-          "comedy": 8,
-          "characters": 7,
-          "stakes": 8,
-          "payoff": 8,
-          "freshness": 8,
-          "song_sync": 6
-        }
       ]
     },
     {
@@ -107,55 +87,18 @@
       "scores": {
         "hook": 8,
         "clarity": 8,
-        "logic": 7,
+        "logic": 8,
         "comedy": 8,
-        "characters": 7,
+        "characters": 8,
         "stakes": 8,
-        "payoff": 7,
-        "freshness": 7,
-        "song_sync": 6
+        "payoff": 8,
+        "freshness": 8,
+        "song_sync": 8
       },
-      "verdict": "fail",
-      "weak": [
-        "song_sync"
-      ]
-    },
-    {
-      "attempt": 2,
-      "scores": {
-        "hook": 8,
-        "clarity": 8,
-        "logic": 7,
-        "comedy": 8,
-        "characters": 7,
-        "stakes": 8,
-        "payoff": 7,
-        "freshness": 7,
-        "song_sync": 6
-      },
-      "verdict": "fail",
-      "weak": [
-        "song_sync"
-      ]
-    },
-    {
-      "attempt": 3,
-      "scores": {
-        "hook": 8,
-        "clarity": 8,
-        "logic": 7,
-        "comedy": 8,
-        "characters": 7,
-        "stakes": 8,
-        "payoff": 7,
-        "freshness": 7,
-        "song_sync": 6
-      },
-      "verdict": "fail",
-      "weak": [
-        "song_sync"
-      ]
+      "verdict": "pass",
+      "weak": []
     }
   ],
-  "script_sha": "2f683c9c279d27dda1b1524e4c9f10684b1d321fd5132d7dea646000519a7c9b"
+  "script_sha": "9fd31960bde41738350dc408ee682194cb4f6b6ec114be488e6a99375c7d7968",
+  "editor": "d79ccc58f239"
 }

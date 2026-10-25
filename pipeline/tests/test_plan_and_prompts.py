@@ -193,6 +193,31 @@ class TestPromptQA(TmpCaps):
         with self.assertRaises(prompt_qa.PromptQAFailed):
             prompt_qa.require_passed(ep, changed)
 
+    def test_rewrite_that_breaks_a_flow_rule_is_undone_for_that_shot_only(self):
+        # Ep007: one 3-sentence rewrite of scene 13 failed the whole prompt QA.
+        ep, beats = self._episode()
+        original = beats[3]["prompt"]
+        calls = []
+
+        def ask(prompt, schema, **kw):  # beat 4: an over-long rewrite first, fine after
+            calls.append(prompt)
+            out = []
+            for section in prompt.split("=== ")[1:]:
+                bid = section.split(" ", 1)[0]
+                errors = "code errors (must be rewritten): none" not in section
+                weak = len(calls) == 1 and bid == "ep990_beat_04"
+                fix = ("Zoom-Bot zooms. Zoom-Bot slurps. Zoom-Bot spins." if weak else
+                       "Viv and Zoom-Bot watch three big bubbles float by." if errors else "")
+                out.append({"beat_id": bid, **{k: (5 if weak or errors else 9) for k in prompt_qa.CRITERIA},
+                            "problems": [], "rewrite_action": fix,
+                            "rewrite_end_state": "Viv and Zoom-Bot smile, holding still." if errors else ""})
+            return {"beats": out}
+        result = prompt_qa.run("ep990", episodes_dir=self.tmp / "episodes", ask=ask)
+        self.assertEqual(result["verdict"], "pass")
+        self.assertIn("your last rewrite was thrown away (too much happens", calls[1])
+        new = {b["beat_id"]: b for b in json.loads((ep / "beats.json").read_text())}
+        self.assertEqual(new["ep990_beat_04"]["prompt"], original)
+
     def test_weak_prompt_is_rewritten_then_passes(self):
         ep, beats = self._episode()
         ask, calls, _ = self._critic(low_first="ep990_beat_04",
