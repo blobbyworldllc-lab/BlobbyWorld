@@ -78,3 +78,29 @@ class TestOutlineLock(TestStoryLock):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestApprovedScriptsStayClean(unittest.TestCase):
+    """An agent once wrote song settings into an approved master_script.json and
+    taught script_sha to ignore them. Settings belong outside the screenplay
+    (song.json etc.); the review lock covers every byte of the script."""
+
+    def test_script_sha_covers_every_field(self):
+        script = json.loads((BASE / "tests" / "fixtures" / "sample_master_script.json").read_text())
+        for change in ({"song": {**script["song"], "target_bpm": 96}},
+                       {"song": {**script["song"], "locked": True}},
+                       {"extra": 1}):
+            self.assertNotEqual(story_review.script_sha(script), story_review.script_sha({**script, **change}),
+                                f"script_sha ignores {change}")
+
+    def test_approved_scripts_only_carry_screenplay_fields(self):
+        import creative_director as cd
+        top = set(cd.MASTER_SCRIPT_SCHEMA["properties"])
+        song = set(cd.MASTER_SCRIPT_SCHEMA["properties"]["song"].get("properties") or {})
+        for f in sorted((BASE / "episodes").glob("*/story_ai_review.json")):
+            script = json.loads((f.parent / "master_script.json").read_text(encoding="utf-8-sig"))
+            with self.subTest(episode=f.parent.name):
+                self.assertEqual(set(script) - top, set(), "fields outside the screenplay schema")
+                if song and isinstance(script.get("song"), dict):
+                    self.assertEqual(set(script["song"]) - song, set(),
+                                     "song settings go in song.json, not the approved screenplay")
