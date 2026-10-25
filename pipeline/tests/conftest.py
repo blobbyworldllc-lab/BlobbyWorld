@@ -28,3 +28,13 @@ def _isolated_learning_data(tmp_path, monkeypatch):
     monkeypatch.setattr(muse_accounts, "REGISTRY", tmp_path / "muse_accounts.json")
     monkeypatch.setattr(muse_accounts, "USAGE", tmp_path / "muse_usage.json")
     yield
+
+
+@pytest.fixture(autouse=True)
+def _assembler_tests_do_not_need_a_story_review(request, monkeypatch):
+    """The assembler tests build tiny synthetic clips; the real gate (a passing
+    episode_review.json for these exact clips) is tested in test_episode_review.py."""
+    if request.module.__name__.endswith("test_episode_review"):
+        return
+    import episode_review
+    monkeypatch.setattr(episode_review, "require_passed", lambda *a, **k: None)
