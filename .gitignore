@@ -36,6 +36,7 @@ pipeline/episodes/**
 # The episode song (small; made in the Gemini app, fetched by song.py)
 !pipeline/episodes/**/song.m4a
 !pipeline/episodes/**/song.mp3
+!pipeline/episodes/**/songs.json
 pipeline/shorts/
 workspace/
 blobby_pipeline/workspace/

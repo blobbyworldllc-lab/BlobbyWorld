@@ -25,6 +25,12 @@
     "bridge_url": "http://127.0.0.1:5000",
     "timeout_seconds": 600
   },
+  "song": {
+    "target_bpm": 110,
+    "bpm_tolerance": 10,
+    "length_tolerance": 10,
+    "sung_tolerance": 5
+  },
   "output": {
     "root": "output",
     "folder": "Episode {n}"

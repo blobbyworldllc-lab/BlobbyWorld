@@ -1,19 +1,25 @@
 """
-The episode song, made in the Gemini app (free) from a brief this writes.
+The episode song, made in the Gemini app (free), in one fast loop.
 
-  python pipeline/song.py --episode ep007 --brief
-      writes output/Episode 7/song_request.txt: what to paste into Gemini
-      (what the song is about, the exact lyrics, style, the length it must be)
-  python pipeline/song.py --episode ep007 --fetch <public link or file>
-      downloads the song to pipeline/episodes/ep007/song.<ext> (the assembler
-      picks it up from there) and checks its length against the episode
+  1. python pipeline/song.py ep007 --brief
+       writes output/Episode 7/song_request.txt: what to paste into Gemini
+       (story, exact lyrics, style, target BPM, exact length and where the
+       singing goes). run_pipeline.py writes it once the screenplay passes.
+  2. python pipeline/song.py ep007 <Gemini share link | Drive link | file>
+       downloads the song (~10 s), measures it (tempo vs the target BPM,
+       length, where the singing sits) and either says "Song OK" or writes
+       output/Episode N/song_fix_request.txt: the follow-up to paste into
+       the same Gemini chat, naming exactly what to change and what to keep.
 
-run_pipeline.py writes the brief automatically once the screenplay passes.
+A new version never replaces a song that already passed unless it passes
+too (it is kept as song_candidate.* instead). Every attempt is logged in
+pipeline/episodes/<ep>/songs.json. Targets live in config.json "song".
 The song runs under the whole episode after the intro (assemble_episode.py),
-so its length is the episode's length.
+so its length is the episode's length and its beat sets the cuts.
 """
 
 import argparse
+import concurrent.futures
 import html
 import json
 import os
@@ -21,7 +27,9 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 BASE = Path(__file__).parent
@@ -30,16 +38,24 @@ if str(BASE) not in sys.path:
 
 import episode_paths  # noqa: E402
 
+CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 EPISODES = BASE / "episodes"
 AUDIO_EXT = (".mp3", ".m4a", ".wav", ".aac")
-LENGTH_TOLERANCE = 10  # seconds the song may differ from the episode
-TEMPO_OK = (95, 125)   # BPM a toddler song can be cut to (the brief asks 100-115)
-SUNG_TOLERANCE = 5     # seconds the singing may start/end off the song scenes
-GEMINI_HOSTS = ("share.gemini.google", "gemini.google.com", "g.co")
+GEMINI_HOSTS = ("share.gemini.google", "gemini.google.com", "g.co/gemini")
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/130.0 Safari/537.36")
+# Not needed to find the song; skipping them makes the page come up faster.
+SKIP = re.compile(r"googletagmanager|doubleclick|google\.com/ccm|play\.google\.com/log|ogads-pa|"
+                  r"\.(png|jpe?g|gif|svg|webp|woff2?)(\?|$)")
 
 
 class SongProblem(Exception):
     pass
+
+
+def settings() -> dict:
+    return {"target_bpm": 110, "bpm_tolerance": 10, "length_tolerance": 10, "sung_tolerance": 5,
+            **(CONFIG.get("song") or {})}
 
 
 def _seconds(t: str) -> float:
@@ -47,7 +63,8 @@ def _seconds(t: str) -> float:
     return int(m) * 60 + float(s)
 
 
-def _mmss(secs: int) -> str:
+def _mmss(secs: float) -> str:
+    secs = int(round(secs))
     return f"{secs // 60}:{secs % 60:02d}"
 
 
@@ -55,42 +72,118 @@ def episode_seconds(script: dict) -> int:
     return round(max(_seconds(sc["end"]) for sc in script["scenes"]))
 
 
-def brief(episode: str, episodes_dir: Path | None = None, out_root: Path | None = None) -> Path:
-    ep_dir = Path(episodes_dir or EPISODES) / episode
-    script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
-    song = script.get("song") or {}
-    if not song.get("lyrics"):
-        raise SongProblem(f"{episode}: the screenplay has no song lyrics yet")
-    secs = episode_seconds(script)
+def _sung_scenes(script: dict) -> tuple[float, float]:
     sung = [sc for sc in script["scenes"] if sc.get("lyrics")]
     if not sung:
-        raise SongProblem(f"{episode}: no scene carries the lyrics")
-    start, end = round(_seconds(sung[0]["start"])), round(_seconds(sung[-1]["end"]))
+        raise SongProblem(f"{script.get('episode_id')}: no scene carries the lyrics")
+    return _seconds(sung[0]["start"]), _seconds(sung[-1]["end"])
+
+
+def _load(ep_dir: Path) -> dict:
+    return json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+
+
+# ---------------------------------------------------------------- what to ask Gemini
+
+def brief_text(script: dict) -> str:
+    song = script.get("song") or {}
+    if not song.get("lyrics"):
+        raise SongProblem(f"{script.get('episode_id')}: the screenplay has no song lyrics yet")
+    s, secs = settings(), episode_seconds(script)
+    start, end = _sung_scenes(script)
     story = script.get("story") or {}
-    text = (
+    return (
         f"Make an original children's song called \"{song.get('title', script['title'])}\" for a "
         f"YouTube episode for kids aged 2-6.\n\n"
         f"WHAT IT'S ABOUT: {script.get('logline', '')} Lesson: {story.get('lesson', '')}\n\n"
+        f"TEMPO: exactly {s['target_bpm']} BPM, steady from start to finish (the video is cut "
+        "on the beat).\n\n"
         f"LENGTH: exactly {_mmss(secs)} ({secs} seconds), timed like this (the pictures are "
         f"cut to it):\n"
         f"- 0:00-{_mmss(start)}: soft, bouncy instrumental only (characters talk over it)\n"
-        f"- {_mmss(start)}-{_mmss(end)}: the sung lyrics below, about {round((end - start) / len(song['lyrics']), 1)} "
-        "seconds per line\n"
+        f"- {_mmss(start)}-{_mmss(end)}: the sung lyrics below, about "
+        f"{round((end - start) / len(song['lyrics']), 1)} seconds per line\n"
         f"- {_mmss(end)}-{_mmss(secs)}: soft instrumental again, ending with a happy 3-second finish\n\n"
         "STYLE: bright, warm, simple and very catchy; easy for a 3-year-old to sing along; "
-        "steady beat about 100-115 BPM; ukulele, xylophone, soft drums, hand claps; one "
-        "cheerful sung voice. 100% original melody: do not imitate any existing song.\n\n"
-        "LYRICS (sing these exactly, in this order):\n"
-        + "\n".join(song["lyrics"]) + "\n")
+        "ukulele, xylophone, soft drums, hand claps; one cheerful sung voice. 100% original "
+        "melody: do not imitate any existing song.\n\n"
+        "LYRICS (sing these exactly, in this order):\n" + "\n".join(song["lyrics"]) + "\n")
+
+
+def brief(episode: str, episodes_dir: Path | None = None, out_root: Path | None = None) -> Path:
+    text = brief_text(_load(Path(episodes_dir or EPISODES) / episode))
     out = episode_paths.output_dir(episode, root=out_root) / "song_request.txt"
     out.write_text(text, encoding="utf-8")
     return out
 
 
+def fix_text(report: dict, script: dict) -> str:
+    """The follow-up for the same Gemini chat: what to change, what to keep."""
+    s = settings()
+    start, end = _sung_scenes(script)
+    secs = episode_seconds(script)
+    change, keep = [], []
+    if report["tempo_ok"]:
+        keep.append(f"the tempo ({report['tempo']:.0f} BPM)")
+    else:
+        change.append(f"Tempo: it is {report['tempo']:.0f} BPM; make it exactly {s['target_bpm']} BPM, "
+                      "steady all the way through.")
+    if report["length_ok"]:
+        keep.append(f"the length ({_mmss(report['seconds'])})")
+    else:
+        change.append(f"Length: it is {_mmss(report['seconds'])}; make it exactly {_mmss(secs)} "
+                      f"({secs} seconds).")
+    if report["sung_ok"]:
+        keep.append(f"the singing at {_mmss(start)}-{_mmss(end)}")
+    elif report["sung"] is None:
+        change.append(f"Singing: I can't hear the lyrics; sing them clearly from {_mmss(start)} to "
+                      f"{_mmss(end)}, instrumental only before and after.")
+    else:
+        change.append(f"Singing: it is at {_mmss(report['sung'][0])}-{_mmss(report['sung'][1])}; sing "
+                      f"the lyrics exactly from {_mmss(start)} to {_mmss(end)}, instrumental only "
+                      "before and after.")
+    return ("Make a new version of this same song (same lyrics, same style and melody idea) "
+            "with these changes:\n- " + "\n- ".join(change)
+            + ("\nKeep " + " and ".join(", ".join(keep).rsplit(", ", 1)) + " exactly as they are."
+               if keep else "") + "\n")
+
+
+# ---------------------------------------------------------------- fetching
+
 def _direct_url(url: str) -> str:
     """Google Drive share links -> direct download."""
     m = re.search(r"drive\.google\.com/(?:file/d/|open\?id=)([\w-]+)", url)
     return f"https://drive.google.com/uc?export=download&id={m.group(1)}" if m else url
+
+
+def _get(url: str, dest: Path, parts: int = 16) -> Path:
+    """Download in parallel byte ranges (Google's media servers throttle one
+    stream: 11 MB took 68 s in one piece, 1.5 s in 16), else in one piece."""
+    head = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-0"})
+    try:
+        with urllib.request.urlopen(head, timeout=60) as r:
+            final = r.geturl()
+            total = int((r.headers.get("Content-Range") or "/0").split("/")[1] or 0)
+    except (OSError, ValueError):
+        final, total = url, 0
+    if total > 1_000_000:
+        size = -(-total // parts)
+
+        def part(i):
+            a, b = i * size, min(total - 1, (i + 1) * size - 1)
+            req = urllib.request.Request(final, headers={"User-Agent": UA, "Range": f"bytes={a}-{b}"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read()
+        try:
+            with concurrent.futures.ThreadPoolExecutor(parts) as pool:
+                dest.write_bytes(b"".join(pool.map(part, range(parts))))
+            if dest.stat().st_size == total:
+                return dest
+        except OSError:
+            pass
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=300) as r:
+        dest.write_bytes(r.read())
+    return dest
 
 
 def _launch(pw):
@@ -108,74 +201,67 @@ def _launch(pw):
     raise SongProblem("no browser to open the Gemini link: run `playwright install chromium`")
 
 
-def _gemini_download(url: str, dest_dir: Path) -> Path:
-    """A Gemini share link: the page builds its player with scripts, so open it
-    in headless Chromium (Playwright), serving Gemini's script host through
-    urllib (the browser's own fetch of it gets blocked), take the media the
-    player loads, and keep its audio track."""
+def _gemini_media_url(url: str) -> str:
+    """A Gemini share page builds its player with scripts: open it in headless
+    Chromium, serving Gemini's script host through urllib (the browser's own
+    fetch of it is blocked), and read the player's media URL (~8 s)."""
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        raise SongProblem("reading a Gemini link needs Playwright (pip install playwright; "
-                          "playwright install chromium); or share a Google Drive link")
-    ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+        raise SongProblem("reading a Gemini link needs Playwright (pip install playwright); "
+                          "or share a Google Drive link")
 
     def serve(route):
-        req = urllib.request.Request(route.request.url, headers={"User-Agent": ua})
         try:
+            req = urllib.request.Request(route.request.url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=60) as r:
                 body = r.read()
-            ctype = "text/css" if "/ss/" in route.request.url else "text/javascript; charset=UTF-8"
-            route.fulfill(status=200, body=body, content_type=ctype)
+            route.fulfill(status=200, body=body, content_type="text/css" if "/ss/" in route.request.url
+                          else "text/javascript; charset=UTF-8")
         except OSError:
             route.abort()
 
     with sync_playwright() as pw:
         browser = _launch(pw)
-        page = browser.new_context(user_agent=ua).new_page()
+        page = browser.new_context(user_agent=UA).new_page()
+        page.route(SKIP, lambda r: r.abort())
         page.route(re.compile(r"gemini\.gstatic\.com"), serve)
-        page.goto(url, wait_until="load", timeout=60000)
-        src = None
-        for _ in range(30):
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        src, deadline = None, time.monotonic() + 45
+        while not src and time.monotonic() < deadline:
             src = page.evaluate("() => { const e = document.querySelector('audio,video'); "
                                 "return e && (e.currentSrc || e.src) || null; }")
-            if src:
-                break
-            page.wait_for_timeout(1000)
+            if not src:
+                page.wait_for_timeout(250)
         browser.close()
     if not src:
         raise SongProblem("the Gemini page showed no song (is the link public?)")
-    media = dest_dir / "song_download.mp4"
-    with urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": ua}), timeout=120) as r:
-        media.write_bytes(r.read())
-    audio = dest_dir / "song_download.m4a"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(media), "-vn", "-c:a", "copy", str(audio)],
-                   check=True)
-    media.unlink()
-    return audio
+    return src
 
 
 def _download(url: str, dest_dir: Path) -> Path:
     if any(h in url for h in GEMINI_HOSTS):
-        return _gemini_download(url, dest_dir)
-    req = urllib.request.Request(_direct_url(url), headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=120) as r:
+        media = _get(_gemini_media_url(url), dest_dir / "song_download.mp4")
+        audio = dest_dir / "song_download.m4a"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(media), "-vn", "-c:a", "copy", str(audio)],
+                       check=True)
+        media.unlink()
+        return audio
+    url = _direct_url(url)
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
         ctype = r.headers.get("Content-Type", "")
-        data = r.read()
-    if "html" in ctype:
-        # A share page: look for the audio file it points to.
-        page = html.unescape(data.decode("utf-8", "replace"))
-        m = re.search(r"https?://[^\"'\s<>]+?\.(?:mp3|m4a|wav|aac)(?:\?[^\"'\s<>]*)?", page) or \
-            re.search(r'property="og:audio"\s+content="([^"]+)"', page)
-        if not m:
-            raise SongProblem("that link is a web page with no audio file in it; share the "
-                              "song's download link (or a Google Drive link) instead")
-        return _download(m.group(1) if m.groups() else m.group(0), dest_dir)
+        if "html" in ctype:
+            page = html.unescape(r.read().decode("utf-8", "replace"))
+            m = re.search(r"https?://[^\"'\s<>]+?\.(?:mp3|m4a|wav|aac)(?:\?[^\"'\s<>]*)?", page)
+            if not m:
+                raise SongProblem("that link is a web page with no audio file in it; share the "
+                                  "song's download link, a Gemini share link or a Google Drive link")
+            return _download(m.group(0), dest_dir)
     ext = next((e for e in AUDIO_EXT if e[1:] in ctype or url.lower().split("?")[0].endswith(e)), ".mp3")
-    tmp = dest_dir / f"song_download{ext}"
-    tmp.write_bytes(data)
-    return tmp
+    return _get(url, dest_dir / f"song_download{ext}")
 
+
+# ---------------------------------------------------------------- checking
 
 def duration(path: Path) -> float:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
@@ -196,8 +282,7 @@ def sung_window(path: Path, step: float = 5.0) -> tuple[float, float] | None:
     sr, n = 16000, int(step * 16000)
     shares = []
     for i in range(0, len(x) - n + 1, n):
-        seg = x[i:i + n] * np.hanning(n)
-        p = np.abs(np.fft.rfft(seg)) ** 2
+        p = np.abs(np.fft.rfft(x[i:i + n] * np.hanning(n))) ** 2
         f = np.fft.rfftfreq(n, 1 / sr)
         shares.append(p[(f >= 1000) & (f < 3000)].sum() / max(p.sum(), 1e-9))
     if not shares:
@@ -210,63 +295,95 @@ def sung_window(path: Path, step: float = 5.0) -> tuple[float, float] | None:
 
 
 def check(path: Path, script: dict) -> dict:
-    """Length, tempo and where the singing sits, against the episode."""
+    """Tempo vs the target BPM, length vs the episode, singing vs the song scenes."""
     import beat_sync
+    s = settings()
     want = episode_seconds(script)
-    lyric_scenes = [sc for sc in script["scenes"] if sc.get("lyrics")]
-    start, end = _seconds(lyric_scenes[0]["start"]), _seconds(lyric_scenes[-1]["end"])
+    start, end = _sung_scenes(script)
     grid = beat_sync.detect_beats(path)
-    secs, tempo = grid["duration"], grid["tempo"]
+    secs, tempo = float(grid["duration"]), float(grid["tempo"])
+    # a beat tracker can lock onto half or double the real beat
+    tempo = min((tempo, tempo * 2, tempo / 2), key=lambda t: abs(t - s["target_bpm"]))
     sung = sung_window(path)
-    notes = []
-    if abs(secs - want) > LENGTH_TOLERANCE:
-        notes.append(f"song is {secs:.0f}s, the episode is {want}s; ask Gemini for exactly " + _mmss(want))
-    if not TEMPO_OK[0] <= tempo <= TEMPO_OK[1]:
-        notes.append(f"tempo {tempo:.0f} BPM; ask for about 110 BPM")
-    if sung is None:
-        notes.append("no singing found; ask for the lyrics to be sung")
-    elif abs(sung[0] - start) > SUNG_TOLERANCE or abs(sung[1] - end) > SUNG_TOLERANCE:
-        notes.append(f"singing at {_mmss(round(sung[0]))}-{_mmss(round(sung[1]))}, the song scenes are "
-                     f"{_mmss(round(start))}-{_mmss(round(end))}; ask for the lyrics exactly there")
-    return {"seconds": round(secs, 1), "episode_seconds": want, "tempo": round(tempo, 1),
-            "sung": [round(t, 1) for t in sung] if sung else None,
-            "song_scenes": [round(start, 1), round(end, 1)], "ok": not notes, "notes": notes}
+    r = {"seconds": round(secs, 1), "episode_seconds": want, "tempo": round(tempo, 1),
+         "target_bpm": s["target_bpm"], "sung": [round(t, 1) for t in sung] if sung else None,
+         "song_scenes": [round(start, 1), round(end, 1)],
+         "tempo_ok": abs(tempo - s["target_bpm"]) <= s["bpm_tolerance"],
+         "length_ok": abs(secs - want) <= s["length_tolerance"],
+         "sung_ok": bool(sung) and abs(sung[0] - start) <= s["sung_tolerance"]
+         and abs(sung[1] - end) <= s["sung_tolerance"]}
+    r["ok"] = r["tempo_ok"] and r["length_ok"] and r["sung_ok"]
+    return r
 
 
-def fetch(episode: str, source: str, episodes_dir: Path | None = None, download=_download) -> dict:
+# ---------------------------------------------------------------- one command
+
+def fetch(episode: str, source: str, episodes_dir: Path | None = None, download=_download,
+          out_root: Path | None = None) -> dict:
+    """Download, check, keep the best song, and on a miss write the Gemini
+    follow-up. Returns the report (with "kept" and, on a miss, "fix_file")."""
+    t0 = time.monotonic()
     ep_dir = Path(episodes_dir or EPISODES) / episode
-    script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    script = _load(ep_dir)
     src = Path(source).expanduser()
     got = src if src.is_file() else download(source, ep_dir)
-    for old in ep_dir.glob("song.*"):
-        old.unlink()
-    dest = ep_dir / f"song{got.suffix.lower() if got.suffix.lower() in AUDIO_EXT else '.mp3'}"
-    if got != dest:
-        (shutil.copy2 if src.is_file() else shutil.move)(str(got), str(dest))
-    duration(dest)  # fails clearly if it isn't playable audio
-    return {"file": str(dest), **check(dest, script)}
+    duration(got)  # fails clearly if it isn't playable audio
+    report = check(got, script)
+    ext = got.suffix.lower() if got.suffix.lower() in AUDIO_EXT else ".mp3"
+    log_file = ep_dir / "songs.json"
+    log = json.loads(log_file.read_text(encoding="utf-8")) if log_file.exists() else []
+    kept_ok = any(e.get("kept") == "song" and e.get("ok") for e in log) and any(ep_dir.glob("song.*"))
+    if report["ok"] or not kept_ok:  # never replace a passing song with a failing one
+        for old in ep_dir.glob("song.*"):
+            old.unlink()
+        dest, report["kept"] = ep_dir / f"song{ext}", "song"
+    else:
+        dest, report["kept"] = ep_dir / f"song_candidate{ext}", "candidate"
+    (shutil.copy2 if src.is_file() else shutil.move)(str(got), str(dest))
+    report["file"] = str(dest)
+    if not report["ok"]:
+        fix = episode_paths.output_dir(episode, root=out_root) / "song_fix_request.txt"
+        fix.write_text(fix_text(report, script), encoding="utf-8")
+        report["fix_file"] = str(fix)
+    report["took_seconds"] = round(time.monotonic() - t0, 1)
+    log.append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": source,
+                **{k: report[k] for k in ("seconds", "tempo", "sung", "ok", "kept")}})
+    log_file.write_text(json.dumps(log, indent=2), encoding="utf-8")
+    return report
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--episode", required=True)
-    g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--brief", action="store_true")
-    g.add_argument("--fetch", metavar="LINK_OR_FILE")
+    ap = argparse.ArgumentParser(description="Episode song: brief for Gemini, then fetch + check.")
+    ap.add_argument("episode", nargs="?", help="e.g. ep007")
+    ap.add_argument("source", nargs="?", help="Gemini share link, Drive link or audio file")
+    ap.add_argument("--episode", dest="episode_flag")
+    ap.add_argument("--brief", action="store_true", help="write the song request for Gemini")
+    ap.add_argument("--fetch", metavar="LINK_OR_FILE")
     args = ap.parse_args()
+    episode, source = args.episode_flag or args.episode, args.fetch or args.source
+    if not episode or not (args.brief or source):
+        ap.error("usage: song.py ep007 --brief   |   song.py ep007 <link or file>")
     try:
         if args.brief:
-            print(f"Song request for Gemini: {brief(args.episode)}")
-        else:
-            r = fetch(args.episode, args.fetch)
-            print(f"Song saved: {r['file']} ({r['seconds']}s, {r['tempo']} BPM, sung "
-                  f"{r['sung']}, song scenes {r['song_scenes']})")
-            for n in r["notes"]:
-                print(f"WARNING: {n}")
-            print("Song OK for this episode" if r["ok"] else "Ask Gemini for a new version (above)")
+            print(f"Song request for Gemini: {brief(episode)}")
+            return
+        r = fetch(episode, source)
     except SongProblem as e:
         print(f"STOPPED: {e}")
         sys.exit(1)
+    mark = {True: "OK  ", False: "FIX "}
+    print(f"[{mark[r['tempo_ok']]}] tempo  {r['tempo']:.0f} BPM (target {r['target_bpm']})")
+    print(f"[{mark[r['length_ok']]}] length {_mmss(r['seconds'])} (episode {_mmss(r['episode_seconds'])})")
+    print(f"[{mark[r['sung_ok']]}] sung   " + (f"{_mmss(r['sung'][0])}-{_mmss(r['sung'][1])}" if r["sung"]
+                                               else "not found")
+          + f" (song scenes {_mmss(r['song_scenes'][0])}-{_mmss(r['song_scenes'][1])})")
+    if r["ok"]:
+        print(f"Song OK: saved {r['file']} ({r['took_seconds']} s)")
+    else:
+        print(("Kept the earlier passing song; this one is saved as " if r["kept"] == "candidate"
+               else "Saved for now as ") + f"{r['file']} ({r['took_seconds']} s)")
+        print(f"\nPaste this into the same Gemini chat ({r['fix_file']}):\n")
+        print(Path(r["fix_file"]).read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
