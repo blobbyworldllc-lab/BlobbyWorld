@@ -222,8 +222,12 @@ class StoryNotPassed(Exception):
 
 
 def script_sha(script: dict) -> str:
+    import copy
     import hashlib
-    return hashlib.sha256(json.dumps(script, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    clean = copy.deepcopy(script)
+    if "song" in clean and isinstance(clean["song"], dict):
+        clean["song"] = {k: v for k, v in clean["song"].items() if k not in ("target_bpm", "locked")}
+    return hashlib.sha256(json.dumps(clean, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def editor_version() -> str:

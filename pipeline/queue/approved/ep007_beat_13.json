@@ -1,0 +1,42 @@
+{
+  "episode_id": "ep007",
+  "beat_id": "ep007_beat_13",
+  "provider": "muse",
+  "start": "2:00",
+  "end": "2:10",
+  "clip_seconds": 10.0,
+  "purpose": "celebration",
+  "location": "Cozy bedroom at night, Viv's bed and Flamewelp's bed",
+  "camera": "Steady hold on the two beds as the lamp dims.",
+  "characters": [
+    "Mom",
+    "Viv",
+    "Flamewelp"
+  ],
+  "action": "The lamp dims as Flamewelp's sparkly snore bubble floats up while Mom whispers goodnight.",
+  "end_state": "Mom stands by Viv's bed under the dim lamp; Viv lies tucked in with a sleepy smile; Flamewelp sleeps with the sparkly snore bubble above him and a faint glint of his clean white smile.",
+  "enters": [],
+  "exits": [],
+  "chain_from": null,
+  "reference_images": [
+    "branding\\title_characters.png"
+  ],
+  "requires_reference": null,
+  "prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the two beds, where Viv and Flamewelp are already tucked in and Mom already stands beside Viv's bed. New place: Cozy bedroom at night, Viv's bed and Flamewelp's bed.\nACTION (one continuous shot, no cuts): The lamp dims as Flamewelp's sparkly snore bubble floats up while Mom whispers goodnight. Camera: Steady hold on the two beds as the lamp dims.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Mom stands by Viv's bed under the dim lamp; Viv lies tucked in with a sleepy smile; Flamewelp sleeps with the sparkly snore bubble above him and a faint glint of his clean white smile; hold this still for the last second.\nMood: Tender, peaceful and sweet.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the two beds, where Viv and Flamewelp are already tucked in and Mom already stands beside Viv's bed. New place: Cozy bedroom at night, Viv's bed and Flamewelp's bed.\nACTION (one continuous shot, no cuts): The lamp dims as Flamewelp's sparkly snore bubble floats up while Mom whispers goodnight. Camera: Steady hold on the two beds as the lamp dims.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Mom stands by Viv's bed under the dim lamp; Viv lies tucked in with a sleepy smile; Flamewelp sleeps with the sparkly snore bubble above him and a faint glint of his clean white smile; hold this still for the last second.\nMood: Tender, peaceful and sweet.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "aspect_ratio": "16:9",
+  "takes": 2,
+  "dialogue": [
+    {
+      "speaker": "Mom",
+      "line": "Sweet dreams, shiny teeth."
+    },
+    {
+      "speaker": "Viv",
+      "line": "Back teeth too..."
+    }
+  ],
+  "lyrics": [],
+  "status": "approved",
+  "attempts": 0
+}
