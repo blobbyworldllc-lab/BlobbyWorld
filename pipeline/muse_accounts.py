@@ -46,8 +46,11 @@ REPORT_FRESH_HOURS = 36
 
 USAGE_REQUEST = (
     "Also add a top-level \"usage\" object to this job's result.json from your account's "
-    "credit/usage page: {\"percent_used\": 0-100, \"remaining\": \"<what is left, in your own "
-    "units>\", \"resets_at\": \"<ISO date or null>\"}. If you cannot see it, put null.")
+    "usage-limits page: {\"percent_used\": 0-100, \"tokens_used\": <number>, \"tokens_limit\": "
+    "<number>, \"remaining\": \"<what is left, as you show it>\", \"resets_at\": \"<ISO date or "
+    "null>\"}. Give whatever of these you can see (a percentage alone is enough). If you cannot "
+    "see usage at all, put null.")
+RATE_KEEP = 5  # recent per-take costs kept to estimate the next one
 EXHAUSTED = re.compile(
     r"(usage|credit|quota|rate|daily|weekly|monthly|generation)s?[ -]?(limit|quota)|out of (credits|generations)|"
     r"insufficient (credits|balance)|limit (has been )?(reached|exceeded)|quota (exceeded|reached)|"
@@ -74,6 +77,7 @@ class Account:
     email: str = ""
     enabled: bool = True
     takes_limit: int | None = None
+    token_limit: float | None = None   # the plan's allowance in Muse's tokens (free tier: config muse.weekly_token_allowance)
     period_days: int = 7
     notes: str = ""
 
@@ -130,6 +134,7 @@ def accounts() -> list[Account]:
     return [Account(name=r["name"], bridge_dir=Path(os.path.expanduser(r["bridge_dir"])),
                     remote_bridge_dir=r.get("remote_bridge_dir") or r["bridge_dir"], email=r.get("email", ""),
                     enabled=r.get("enabled", True), takes_limit=r.get("takes_limit"),
+                    token_limit=r.get("token_limit") or _config_muse().get("weekly_token_allowance"),
                     period_days=int(r.get("period_days", 7)), notes=r.get("notes", ""))
             for r in rows]
 
@@ -165,7 +170,10 @@ def _fresh(acct: Account, st: dict, now: datetime) -> dict:
 
 
 def percent_used(acct: Account, now: datetime | None = None) -> float | None:
-    """The highest known percentage, or None when nothing is known."""
+    """The highest known percentage, or None when nothing is known.
+    Muse's last report is moved forward by the takes made since it, at the
+    cost per take learned from earlier reports, so a switch at 90% does not
+    wait for the next report."""
     now = now or _now()
     st = _state()
     rec = _fresh(acct, st, now)
@@ -175,10 +183,30 @@ def percent_used(acct: Account, now: datetime | None = None) -> float | None:
     known = []
     if rec.get("reported_percent") is not None and rec.get("reported_at"):
         if now - datetime.fromisoformat(rec["reported_at"]) <= timedelta(hours=REPORT_FRESH_HOURS):
-            known.append(float(rec["reported_percent"]))
+            since = max(0, rec.get("takes", 0) - rec.get("takes_at_report", rec.get("takes", 0)))
+            known.append(min(100.0, float(rec["reported_percent"]) + since * (per_take(rec) or 0.0)))
     if acct.takes_limit:
         known.append(100.0 * rec.get("takes", 0) / acct.takes_limit)
     return max(known) if known else None
+
+
+def per_take(rec: dict) -> float | None:
+    """Percentage points one take costs, learned from Muse's own reports."""
+    rates = rec.get("rates") or []
+    if not rates:
+        return None
+    rates = sorted(rates)
+    return rates[len(rates) // 2]  # the median: one odd report cannot skew it
+
+
+def takes_left(acct: Account, now: datetime | None = None) -> int | None:
+    """About how many more takes before the switch point, once a cost per take is known."""
+    now = now or _now()
+    p = percent_used(acct, now)
+    rate = per_take(_fresh(acct, _state(), now))
+    if p is None or not rate:
+        return None
+    return max(0, int((switch_at() - p) / rate))
 
 
 def _save(st: dict) -> None:
@@ -193,20 +221,54 @@ def record_takes(name: str, n: int) -> None:
     _save(st)
 
 
-def record_report(name: str, usage: dict | None) -> float | None:
-    """Keep what Muse said about its own usage (result.json "usage")."""
+def _first(d: dict, *keys):
+    for k in keys:
+        if d.get(k) is not None:
+            try:
+                return float(d[k])
+            except (TypeError, ValueError):
+                continue
+    return None
+
+
+def usage_percent(usage: dict | None, token_limit: float | None = None) -> float | None:
+    """A percentage from whatever Muse shows: percent_used, or used + limit,
+    or what is left + the limit (the account's token_limit when Muse gives none)."""
     if not isinstance(usage, dict):
         return None
-    try:
-        pct = float(usage["percent_used"])
-    except (KeyError, TypeError, ValueError):
+    pct = _first(usage, "percent_used", "used_percent", "usage_percent", "percent")
+    if pct is None:
+        used = _first(usage, "tokens_used", "credits_used", "used")
+        limit = _first(usage, "tokens_limit", "credits_limit", "limit", "allowance", "total", "tokens_total") \
+            or token_limit
+        left = _first(usage, "tokens_remaining", "credits_remaining", "remaining_tokens", "remaining_number")
+        if used is not None and limit:
+            pct = 100.0 * used / limit
+        elif left is not None and limit:
+            pct = 100.0 * (limit - left) / limit
+    if pct is None:
+        return None
+    return max(0.0, min(100.0, pct))
+
+
+def record_report(name: str, usage: dict | None) -> float | None:
+    """Keep what Muse said about its own usage (result.json "usage") and learn
+    what one take costs from the change since its previous report."""
+    acct = get(name)
+    pct = usage_percent(usage, acct.token_limit)
+    if pct is None:
         return None
     st = _state()
-    rec = _fresh(get(name), st, _now())
-    rec.update(reported_percent=max(0.0, min(100.0, pct)), reported_at=_iso(_now()),
-               remaining=usage.get("remaining"), resets_at=usage.get("resets_at"))
+    rec = _fresh(acct, st, _now())
+    if rec.get("reported_percent") is not None and rec.get("reported_at"):
+        dtakes = rec.get("takes", 0) - rec.get("takes_at_report", 0)
+        dpct = pct - float(rec["reported_percent"])
+        if dtakes > 0 and dpct >= 0:
+            rec["rates"] = ((rec.get("rates") or []) + [round(dpct / dtakes, 4)])[-RATE_KEEP:]
+    rec.update(reported_percent=pct, reported_at=_iso(_now()), takes_at_report=rec.get("takes", 0),
+               remaining=(usage or {}).get("remaining"), resets_at=(usage or {}).get("resets_at"))
     _save(st)
-    return rec["reported_percent"]
+    return pct
 
 
 def mark_exhausted(name: str, why: str = "", hours: float | None = None) -> None:
@@ -285,6 +347,9 @@ def _describe(a: Account, now: datetime) -> str:
     bits = [f"{'on ' if a.enabled else 'OFF'} {a.name:<10} " + (f"{p:5.1f}%" if p is not None else "unknown"),
             f"takes {rec.get('takes', 0)}" + (f"/{a.takes_limit}" if a.takes_limit else ""),
             str(a.bridge_dir)]
+    left = takes_left(a, now)
+    if left is not None:
+        bits.append(f"~{left} takes to the switch point")
     if rec.get("exhausted_until") and datetime.fromisoformat(rec["exhausted_until"]) > now:
         bits.append(f"FULL until {rec['exhausted_until'][:16]}")
     return "  ".join(bits)

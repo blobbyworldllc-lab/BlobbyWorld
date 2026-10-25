@@ -120,6 +120,56 @@ class TestAccounts(unittest.TestCase):
                 self.assertIsNone(ma.looks_exhausted({"clips": [{"name": "x", "error": msg}]}))
         self.assertTrue(ma.looks_exhausted({"error": "Credit limit reached"}))
 
+
+    def test_usage_is_read_from_whatever_muse_shows(self):
+        register(acct("a", token_limit=1_000_000), acct("b"))
+        shapes = [({"percent_used": 42}, 42.0), ({"used_percent": "42"}, 42.0),
+                  ({"tokens_used": 420_000, "tokens_limit": 1_000_000}, 42.0),
+                  ({"tokens_used": 420_000}, 42.0),                      # limit from the account's token_limit
+                  ({"tokens_remaining": 580_000}, 42.0),
+                  ({"percent_used": 140}, 100.0), ({"percent_used": -3}, 0.0)]
+        for usage, want in shapes:
+            with self.subTest(usage):
+                self.assertEqual(ma.usage_percent(usage, 1_000_000), want)
+        self.assertIsNone(ma.usage_percent({"tokens_used": 5}, None), "no limit anywhere: no percentage")
+        self.assertIsNone(ma.usage_percent({"remaining": "plenty"}))
+
+    def test_the_free_plan_allowance_in_the_config_is_the_default_token_limit(self):
+        register(acct("a"))
+        self.assertEqual(ma.get("a").token_limit, ma._config_muse().get("weekly_token_allowance"))
+
+    def test_the_cost_of_a_take_is_learned_and_moves_usage_between_reports(self):
+        register(acct("a"), acct("b"))
+        ma.record_report("a", {"percent_used": 10})
+        ma.record_takes("a", 10)
+        ma.record_report("a", {"percent_used": 30})            # 20 points / 10 takes = 2 per take
+        self.assertEqual(ma.per_take(ma._state()["accounts"]["a"]), 2.0)
+        self.assertEqual(ma.percent_used(ma.get("a")), 30.0)
+        ma.record_takes("a", 20)                                # 20 more takes, no new report
+        self.assertEqual(ma.percent_used(ma.get("a")), 70.0)
+        self.assertEqual(ma.choose(prefer="a").name, "a")
+        ma.record_takes("a", 10)                                # 90: switch without waiting for Muse
+        self.assertEqual(ma.choose().name, "b")
+
+    def test_takes_left_before_the_switch_point(self):
+        register(acct("a"))
+        ma.record_report("a", {"percent_used": 10})
+        ma.record_takes("a", 10)
+        ma.record_report("a", {"percent_used": 30})
+        self.assertEqual(ma.takes_left(ma.get("a")), 30)       # (90-30)/2
+        self.assertIn("~30 takes to the switch point", ma._describe(ma.get("a"), datetime.now(timezone.utc)))
+
+    def test_one_odd_report_cannot_skew_the_cost_per_take(self):
+        register(acct("a"))
+        for pct, takes in ((10, 0), (12, 1), (14, 1), (16, 1), (60, 1), (62, 1)):
+            ma.record_takes("a", takes)
+            ma.record_report("a", {"percent_used": pct})
+        self.assertEqual(ma.per_take(ma._state()["accounts"]["a"]), 2.0)
+
+    def test_the_request_asks_for_tokens_and_a_percentage(self):
+        self.assertIn("tokens_used", ma.USAGE_REQUEST)
+        self.assertIn("percent_used", ma.USAGE_REQUEST)
+
     def test_add_command_registers_the_old_bridge_as_main_and_the_new_account(self):
         folder = BASE.parent / "output" / "_test_muse_account_folder"
         with mock.patch.object(sys, "argv", ["muse_accounts.py", "add", "second", "--email", "x@y.z",
