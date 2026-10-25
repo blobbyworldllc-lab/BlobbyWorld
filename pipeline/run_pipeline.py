@@ -172,6 +172,11 @@ def stage_story_review(episode: str):
         raise SystemExit(f"AI story review FAILED after revisions ({scores}). Notes in "
                          f"episodes/{episode}/story_ai_review.json; try a stronger idea.")
     print(f"AI story review PASSED ({scores})")
+    import song
+    try:  # the song is made in the Gemini app from this brief
+        print(f"Song request for Gemini: {song.brief(episode)}")
+    except song.SongProblem as e:
+        print(f"WARNING no song request: {e}")
 
 
 def stage_compile(episode: str):
