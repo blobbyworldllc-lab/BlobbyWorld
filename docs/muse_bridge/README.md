@@ -60,6 +60,10 @@ call the video tool. A plain Python script cannot call it directly.
   present, also answer it in this job's result.json (see `capabilities`
   below): what you render reliably and what tends to fail. The pipeline
   plans every episode around that answer.
+- `probe: true` + `probe_request`: a TEST render (job id starts with
+  `probe-`). Generate it as usual, then add `probe_report` to result.json
+  (see below). Test clips are only for learning; they never go into the
+  episode.
 - One job = one scene's clips. Keep jobs small; the worker processes
   jobs in arrival order.
 
@@ -103,6 +107,15 @@ Optional, any time (always when the job had `capability_request`):
   "hard": [{"what": "pouring liquids", "avoid_phrases": ["pours", "splash"],
             "instead": "hold the full cup up and smile"}]
 }
+```
+
+On a `probe` job, also:
+
+```json
+"probe_report": {"rendered_cleanly": false,
+                 "problems": ["toothbrush merges with the hand"],
+                 "easy_parts": ["the big yawn"],
+                 "rewrite": "how you would word this shot so it renders cleanly"}
 ```
 
 The pipeline (pipeline/muse_capabilities.py) merges every report into

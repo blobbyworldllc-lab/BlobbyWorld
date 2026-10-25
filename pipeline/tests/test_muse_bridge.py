@@ -449,5 +449,58 @@ class TestFinalStatus(unittest.TestCase):
         self.assertFalse(mb._is_final({"status": "partial", "clips": [{"name": "a"}]}, ["a", "b"]))
 
 
+class TestProbe(BridgeTestBase):
+    """Owner-approved test renders before prompt QA passes (Muse decides)."""
+
+    def _episode(self, reviewed=True):
+        ep = self.episodes / "ep950"
+        ep.mkdir(parents=True, exist_ok=True)
+        script = {"episode_id": "ep950", "scenes": [{"id": i} for i in range(1, 4)]}
+        (ep / "master_script.json").write_text(json.dumps(script))
+        if reviewed:
+            import story_review
+            story_review.save_review(ep, script, {"verdict": "pass", "scores": {}}, [])
+        (ep / "beats.json").write_text(json.dumps([
+            {"episode_id": "ep950", "beat_id": f"ep950_beat_{i:02d}", "characters": ["Viv"],
+             "prompt": f"shot {i}", "requires_reference": "character_sheet.png"} for i in range(1, 4)]))
+        return ep
+
+    def _muse_with_report(self, *_):
+        self.muse.run_once()
+        for res in (self.bridge / "outbox").glob("probe-*/result.json"):
+            r = json.loads(res.read_text())
+            r["probe_report"] = {"rendered_cleanly": False, "problems": ["toothbrush merges with hand"],
+                                 "easy_parts": ["big yawn"], "rewrite": "hold the brush still"}
+            r["capabilities"] = {"easy": ["big yawns"],
+                                 "hard": [{"what": "brushing teeth", "avoid_phrases": ["scrubs"],
+                                           "instead": "brush held near the smile"}]}
+            res.write_text(json.dumps(r))
+
+    def test_probe_renders_chosen_shots_without_prompt_qa_and_learns(self):
+        import muse_capabilities
+        ep = self._episode()
+        report = mb.probe("ep950", [1, 3], sleep=self._muse_with_report)
+        self.assertEqual(sorted(report), ["ep950_beat_01", "ep950_beat_03"])
+        jobs = self.muse.seen_jobs
+        self.assertTrue(all(j["probe"] and j["capability_request"] and j["probe_request"] for j in jobs))
+        self.assertEqual(report["ep950_beat_01"]["rendered_cleanly"], False)
+        self.assertIn("toothbrush merges with hand", report["ep950_beat_01"]["problems"])
+        caps = muse_capabilities.load()
+        self.assertTrue(any(h["what"] == "brushing teeth" for h in caps["hard"]))
+        self.assertTrue(any(h["what"] == "toothbrush merges with hand" for h in caps["hard"]))
+        self.assertTrue((ep / "muse_probe.json").exists())
+        self.assertEqual(list(self.approved.glob("*.json")), [], "test clips never enter the episode")
+
+    def test_probe_needs_the_story_lock(self):
+        self._episode(reviewed=False)
+        with self.assertRaises(mb.BridgeStopped):
+            mb.probe("ep950", [1], sleep=self._muse_with_report)
+
+    def test_unknown_shot_number_is_refused(self):
+        self._episode()
+        with self.assertRaises(mb.BridgeStopped):
+            mb.probe("ep950", [9], sleep=self._muse_with_report)
+
+
 if __name__ == "__main__":
     unittest.main()
