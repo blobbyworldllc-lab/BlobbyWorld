@@ -1,104 +1,173 @@
 {
   "scores": {
-    "hook": 8,
+    "hook": 7,
     "clarity": 8,
     "logic": 8,
-    "comedy": 8,
+    "comedy": 7,
     "characters": 8,
-    "stakes": 8,
+    "stakes": 7,
     "payoff": 8,
-    "freshness": 8,
-    "song_sync": 8
+    "freshness": 7,
+    "song_sync": 8,
+    "filmable": 7
   },
   "scene_notes": [
     {
       "scene_id": 1,
-      "problem": "The cold open is scene 5, so the opening yawn and 'popcorn' pops are the first shot of the episode proper. The shot also packs the yawn, the green tooth reveal and a chain of Blobbies popping up. That is mostly one action, but the one-by-one pops plus the pull-back are a lot for 10 seconds.",
-      "fix": "Keep it. Make the first Blobby's pop the loud, obvious beat in the first 3 seconds, then let the others ripple down the row. Keep the green tooth in clear view the whole time so it plants for scene 9."
+      "problem": "Cold open is scene 5, so scene 1 is not the first thing seen, fine. But scene 1 itself: the green puff 'rolls out' and the Blobbies pop up; the puff is the only cause the viewer needs, yet no cloud is left in the end_state, while scene 2 lists a 'green cloud over Flamewelp's bed' prop that was never established as lingering. Also Flamewelp's mouth is closed at the end, so the stinky-yawn cause is only a fleeting image.",
+      "fix": "Keep the single action (big yawn, green puff, Blobbies pop up holding noses). Add 'a small green cloud hangs over Flamewelp's bed' to the end_state so scene 2's prop is established. Keep the red toothbrush visible."
+    },
+    {
+      "scene_id": 2,
+      "problem": "Enters/exits are fixed. But the end_state has Viv leaving the doorway while scene 3 starts with Viv already at Flamewelp's bed; that is a cut, so it is acceptable. Weak point: Mom's line 'Flamewelp's tooth needs a friend' is odd and a 3-year-old will not decode 'tooth needs a friend'; Mom is also passive, just smiling.",
+      "fix": "Change Mom's line to 'Time to brush, Flamewelp!' with Mom giving one inviting sweep of her arm toward the beds. Keep Viv's tiptoe-skip as the single mover."
     },
     {
       "scene_id": 3,
-      "problem": "Mom is still listed as a third character, tiny in the doorway, and Viv's 'Want to brush, Flamewelp?' sits on top of the noodle-brush gag. A 3-year-old may miss why Flamewelp refuses.",
-      "fix": "Keep Mom as a tiny background figure, which was the earlier fix. Let the eye-roll and noodle flop carry the refusal, and keep Viv's line short and delivered before the flop so the picture stays clear."
+      "problem": "Flamewelp 'flops backward and pulls the blanket over himself' is two beats (flop plus blanket pull), and the blanket pull is a prop hand-off risk for the engine.",
+      "fix": "Show only: Flamewelp flops backward, and the blanket is already half over him, so he just wriggles under it. Start the blanket loosely draped on the bed. End on the lump with the tail tip out as written."
     },
     {
       "scene_id": 4,
-      "problem": "Viv's 'Tickle, tickle... oh!' is a small mischief beat, not a failed attempt at brushing. The brush-flag gag works, but nothing yet shows Flamewelp learning from it.",
-      "fix": "Keep the flag gag and the giggling lump. Show Viv's stuck brush as the funny thing Flamewelp peeks at. This sets up scene 6, where Flamewelp watches Viv's goofy brushing and gets curious."
+      "problem": "Fixed to two beats as asked. Residual risk: a brush wiggled 'near the tail tip' is small and close; the engine may render the tail and brush as a tangle.",
+      "fix": "Frame it wider: Viv leans toward the tail with the brush at arm's length, tail flicks up, Viv sits down hard. Keep the shaking blanket in the end hold."
+    },
+    {
+      "scene_id": 5,
+      "problem": "Strongest idea but heavy for one shot: puff pops out, then the whole row rises to the ceiling. Also this is the cold open (3-second teaser before the jingle), yet the start of the scene is a shaking blanket, which is slow, and the floating is the best image. Viv pinching his nose while holding a brush is minor hand work.",
+      "fix": "Start the scene with the puff already bursting from the blanket top and the beds just lifting, so the rise fills the first 3 seconds. Drop the nose pinch; Viv just looks up, mouth open, brush held."
     },
     {
       "scene_id": 6,
-      "problem": "Flamewelp's change of heart still rests on the song. The peeking eye is the only motivation, and the foam mustache is not shown reaching Flamewelp. The three motions (up, down, round) in 10 seconds are also tight.",
-      "fix": "Make Flamewelp's single peek land on the foam mustache and on a Blobby copying it, with his eye widening and one corner of the mouth twitching. Keep the three moves large and separate: up, down, round."
+      "problem": "Previous note fixed (Viv starts standing, Blobbies mimic as a group, Flamewelp's peek only in the end hold). Remaining issue: the setback of floating beds (scene 5) leads straight to a song with no motive for Viv to sing, so the song feels like a cut to a dance.",
+      "fix": "No structural change. Make the first moments show Viv glancing up at the beds, then lifting the brush, so the song reads as his answer to the problem."
+    },
+    {
+      "scene_id": 7,
+      "problem": "The transition has Flamewelp 'pops out of the blanket already holding the red toothbrush', which is a mover plus an implied prop pick-up (the brush was on the nightstand). Also the end thumbs-up is small hand work, the same thing you asked to remove in scene 13.",
+      "fix": "Start Flamewelp already out of the blanket and sitting on the bed edge with the red brush in his claw; the two just sweep up and down. End both holding brushes with big grins, no thumbs-up."
+    },
+    {
+      "scene_id": 8,
+      "problem": "Fixed: no exits, floating row stays above. Golden sparkle rings trailing from brushes are a good visual. Slight risk that two circle-sweeping characters plus Blobbies is three groups and busy.",
+      "fix": "Keep as written. Let the rings be the main visual and the Blobbies only cheer at the end hold."
     },
     {
       "scene_id": 9,
-      "problem": "Ten numbered sparkles popping in 10 seconds, plus Viv's counting fingers, plus the push to the green back tooth is dense. 'Count to ten' will be hard to read at that speed.",
-      "fix": "Pop the sparkles fast and evenly as big digits, one per stroke. Drop Viv's finger counting so the screen holds only the digits. Keep the closing hold on the green back tooth with the brush sliding past it."
+      "problem": "Fix applied well: the glow is at medium-shot scale. But the action stacks three beats (mouth opens, three sparkles pop, Viv arcs and points), and an open mouth with a glow inside leans toward the mouth close-up the rules avoid. Also the green tooth/glow is first seen here, with no earlier setup.",
+      "fix": "Keep the medium shot. Plant the glow earlier: in scene 7's or 8's end state a faint green shimmer shows when Flamewelp grins. In scene 9 keep sparkles on 'count to three' and the arc plus point on 'back teeth too'; drop any separate mouth-opening beat by starting him open-wide."
     },
     {
       "scene_id": 10,
-      "problem": "Flamewelp's burp comes from the green tooth he was just brushing around, so it is caused. But Flamewelp says 'Oops! Excuse me!' and Viv says 'Wait, one more tooth!' in one shot, so two lines compete with the burp-bubble gag.",
-      "fix": "Keep the burp bubble gag as is. Let the pop and ding carry the beat, then have Viv point and say 'One more tooth!' as the only line. Flamewelp's embarrassed covering of his mouth is enough without a line."
+      "problem": "Fixed to one beat as asked. But a Blobby 'funny bounce' in a floating bed plus the bed row wobbling is two movers, and Flamewelp's burp plus Viv's two lines (7 words total, fine) all land in 10 seconds with no new visual.",
+      "fix": "Make the row wobbling the only mover, with all Blobbies swaying together and one wide-eyed face popping up at the end. Keep both lines."
     },
     {
       "scene_id": 11,
-      "problem": "The chant arrives as two spoken lines and a scrub, a ding, and a cloud-clearing burst inside 10 seconds. The cloud burst in the last second is a second action. Flamewelp also now fixes the problem with no setback of his own, so the win comes easily.",
-      "fix": "Keep one clear action: the scrub turns the tooth white with a ding, and the chant plays over it. Let the cloud-clearing burst be a one-second flourish only. Let the first scrub miss and slip off the tooth before it works, so the win feels earned."
+      "problem": "The key solution moment: the glow turning green to white is a subtle colour change, and 'brush the air' is mime, so the win is less earned. Also Viv and Flamewelp's lines are the lesson chant but not sung.",
+      "fix": "Keep the single sweep, add a big white sparkle burst from Flamewelp's open mouth in the medium shot so the change is unmistakable. Keep the chant as spoken lines."
+    },
+    {
+      "scene_id": 12,
+      "problem": "Fix applied: the yawn lowers the beds. This is the best payoff. Risk: Flamewelp must be in frame yawning while the row of beds is the single mover; the camera says 'hold on the row of beds with Flamewelp and Viv', which is wide enough only if they sit at the bottom of the frame.",
+      "fix": "Frame explicitly as a wide shot: Flamewelp and Viv at the bottom, the row above. Show visible sparkly yawn drifting up before the beds descend. Keep the end hold on the sleeping row."
     },
     {
       "scene_id": 13,
-      "problem": "The scene shows Mom whispering, the lamp dimming, the white tooth glint and the snore puff landing. Several of these are staging. Mom's line 'sweet dreams, shiny teeth' is a gentle echo of the lesson but adds a line that the picture already shows.",
-      "fix": "Cut to the dimming lamp, one glint on the white back tooth, and the puff landing on Viv's nose. Keep Mom as a whisper only. Make the nose wiggle the final laugh."
+      "problem": "Fixed to one beat. But Viv's last line 'Back teeth too...' follows Mom's whisper and tucks the lesson into a murmur, and Viv is tucked in a moment after being up at the floor in scene 12 (acceptable as a cut). A clean white glint in a dim light is hard to read.",
+      "fix": "Keep the one beat. Give Flamewelp's clean smile a tiny sparkle as the bubble floats up, so the lesson shows in a picture. Keep Viv's murmur."
     }
   ],
   "overall_notes": [
-    "Most of the earlier notes are fixed. Teeth are now the focus of every song scene, the green-puff gag no longer repeats (balloon lift in scene 5, burp bubble in scene 10, sparkle yawn in scene 12), and the back tooth is planted in scenes 1, 9, 10 and 11 as the lesson. Don't undo these.",
-    "The biggest remaining gap is Flamewelp's change of heart. He peeks from under the blanket and then brushes. Make scene 6 show him reacting to something he sees (Viv's foam mustache, a Blobby copying), so scene 7's switch is caused by what he watched.",
-    "The solution is a little easy. Add one visible miss in scene 11 (the first scrub slips off the green tooth) before it turns white, so the win is earned and the chant feels like a discovery.",
-    "Trim density in scenes 9, 10 and 11, where counting, burping, dialogue and a cloud-clearing burst each carry more than one beat. Keep one action per shot, and give the last second to the flourish only."
+    "Notes from the last round are mostly fixed: the beds float from scene 5 through scene 11, the yawn in scene 12 lowers them, enters/exits are empty everywhere, scene 6 starts with Viv standing, and scene 13 is one beat. Do not undo these.",
+    "Remaining real gap: the green glow/tooth is set up only in scene 9. Plant a faint green shimmer in Flamewelp's grin in scenes 7-8, and keep the green cloud from scene 1 visible in scene 2, so scenes 10-11 are paid off, not sprung.",
+    "Make the win in scene 11 unmistakable, with a visible white sparkle burst from Flamewelp's mouth, and in scene 13 show a clean smile sparkle. The lesson is then shown, not murmured.",
+    "Remove the remaining small hand work and extra movers: the scene 7 thumbs-up, the scene 5 nose pinch, the scene 3 blanket pull, and the scene 10 extra bouncing Blobby. These are the main filmable and freshness risks."
   ],
-  "strongest_moment": "The burp bubble in scene 10: the Blobbies line up to peek into Flamewelp's mouth, the green back tooth pops a bubble with a ding, and a Blobby bounces into the cushions. It's physical and easy for a toddler to read. It also makes the missed back tooth matter. Keep it, along with the scene 12 sparkle yawn that echoes the opening.",
+  "strongest_moment": "Scene 12 (with scene 1): Flamewelp's stinky yawn floated the beds up, and his clean sparkly yawn drifts the whole row down to the floor as the Blobbies fall asleep. It is a visual callback, rewatchable, and the lesson is shown. Also keep scene 5's whole row of beds rising as one block (the cold open).",
   "weak": [],
   "verdict": "pass",
   "history": [
     {
       "attempt": 0,
       "scores": {
-        "hook": 8,
-        "clarity": 7,
+        "hook": 7,
+        "clarity": 6,
         "logic": 6,
-        "comedy": 8,
+        "comedy": 7,
         "characters": 7,
         "stakes": 7,
         "payoff": 7,
         "freshness": 6,
-        "song_sync": 6
+        "song_sync": 6,
+        "filmable": 4
       },
       "verdict": "fail",
       "weak": [
+        "clarity",
         "logic",
         "freshness",
-        "song_sync"
+        "song_sync",
+        "filmable"
       ]
     },
     {
       "attempt": 1,
       "scores": {
-        "hook": 8,
+        "hook": 7,
+        "clarity": 7,
+        "logic": 7,
+        "comedy": 7,
+        "characters": 8,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 7,
+        "song_sync": 6,
+        "filmable": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "song_sync",
+        "filmable"
+      ]
+    },
+    {
+      "attempt": 2,
+      "scores": {
+        "hook": 7,
+        "clarity": 7,
+        "logic": 6,
+        "comedy": 7,
+        "characters": 8,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 7,
+        "song_sync": 7,
+        "filmable": 7
+      },
+      "verdict": "fail",
+      "weak": [
+        "logic"
+      ]
+    },
+    {
+      "attempt": 3,
+      "scores": {
+        "hook": 7,
         "clarity": 8,
         "logic": 8,
-        "comedy": 8,
+        "comedy": 7,
         "characters": 8,
-        "stakes": 8,
+        "stakes": 7,
         "payoff": 8,
-        "freshness": 8,
-        "song_sync": 8
+        "freshness": 7,
+        "song_sync": 8,
+        "filmable": 7
       },
       "verdict": "pass",
       "weak": []
     }
   ],
-  "script_sha": "9fd31960bde41738350dc408ee682194cb4f6b6ec114be488e6a99375c7d7968",
-  "editor": "d79ccc58f239"
+  "script_sha": "a5108cdaa2891ef5e949eb09bcf72149d8203d02e05b4719ccd857b5f5d9221a",
+  "editor": "0700be4da431"
 }
