@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "warnings": [
+    "scene 2: prop 'blue toothbrush with the word BRUSH printed on the handle' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 3: prop 'Flamewelp's red toothbrush' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 3: prop 'Flamewelp's blanket' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 8: prop 'red toothbrush' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 12: prop 'banner reading SLEEP' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 13: prop 'blue toothbrush glowing gold' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 13: prop 'Viv's blanket' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 9: the song sings 'Open wide, count to ten,' but the action never shows count; show what the words say",
+    "scene 9: the song sings 'Front teeth shine, count again!' but the action never shows count; show what the words say"
+  ],
+  "verdict": "pass"
+}

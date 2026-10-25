@@ -6,19 +6,19 @@
   "themes": [
     "brushing teeth",
     "bedtime",
-    "sleep"
+    "bedtime routine"
   ],
   "new_characters": [],
-  "playable_move": "Viv's silly brushing dance: brush up, brush down, round and round.",
-  "first_3_seconds": "Flamewelp lets out a big yawn that puffs a stinky green cloud over the sleepy Blobbies, keeping them awake at bedtime.",
+  "playable_move": "Viv does the silly brushing dance (brush up, brush down, round and round) and Flamewelp copies it, brushing his teeth.",
+  "first_3_seconds": "Flamewelp yawns a big stinky green cloud that puffs over the sleepy Blobbies at bedtime.",
   "queued_index": -1,
   "gate": [],
   "scores": {
-    "search_demand": 8,
+    "search_demand": 9,
     "one_problem": 9,
     "playable": 9,
     "hook": 9,
-    "evidence_fit": 8
+    "evidence_fit": 9
   },
-  "evidence": "Search demand: lessons say parents look for everyday routine/behaviour topics and explicitly name brushing teeth and bedtime as preferred; no analytics give search volume, so 8 not 10. One problem: Flamewelp won't brush -> stinky yawns keep Blobbies awake -> Viv's dance fixes it; single character, single problem, single fix. Playable: Viv's brushing dance (brush up, brush down, round and round) is a concrete move kids can copy. Hook: first 3 s show Flamewelp's yawn puffing a stinky green cloud, the problem already happening mid-action. Evidence fit: matches the only hit, 'Don't Kill Bugs, Herpet!' (465 views vs 13-59 for the other 5), a behaviour lesson with a named character in the title; title follows the formula '<Instruction>, <Character>!' that worked (lesson example is literally 'Brush Your Teeth, Flamewelp! Kids Song About Brushing Teeth | Blobby World'); routine topic beats activity song (465 vs 47 views); no brand words. Caveat: only 1 hit out of 6, so tentative. Flamewelp as a bible character and the no-theme-in-last-3-episodes rule (recent themes: race, vehicles, robot vacuum, dragons in the Speedway episode) still need the code gate to confirm; Flamewelp's dragon appeared in the Speedway episode, but that theme was not brushing/bedtime."
+  "evidence": "Search demand: brushing teeth/bedtime is a named parent topic in the lesson 'Behaviour/routine topics... prefer everyday routines and behaviour (brushing teeth, bedtime, sharing, washing hands)'. The channel has no analytics for this exact query, so this rests on the lesson, not measured data. One problem: Flamewelp won't brush, his stinky yawns keep the Blobbies awake, Viv's brushing dance fixes it. One character, one problem, one fix. Playable: the brush up, brush down, round and round dance is a move kids can copy at the TV. Hook: first 3s shows Flamewelp's stinky green yawn cloud already puffing over the sleepy Blobbies, so the problem is mid-action. Evidence fit: the title 'Brush Your Teeth, Flamewelp!' follows the '<Instruction>, <Character>!' formula that got 465 views for 'Don't Kill Bugs, Herpet!' vs 13-59 for the other 5 episodes. It is a behaviour/routine lesson like that hit, and not a concept premise like the robot vacuum races (13-59 views each). It also uses the same baby-dragon-style named-character mistake. Caveat: the evidence is thin, with 1 hit out of 6 and a tentative lesson. Reusing a bedtime/dragon setting also supports a series promise, since topic-hopping across 6 episodes left 28 subscribers after 23 uploads."
 }

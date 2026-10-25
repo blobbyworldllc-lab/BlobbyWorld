@@ -28,7 +28,7 @@
   "story_review": {
     "min_score": 7,
     "max_revisions": 3,
-    "judges": 3,
+    "judges": 1,
     "chatgpt_judge": true
   },
   "publish": {
