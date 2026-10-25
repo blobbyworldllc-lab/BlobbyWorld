@@ -59,7 +59,7 @@ FINAL_STATUSES = ("done", "failed", "needs_fix")
 # unfinished clips as "pending"; top-level "partial" means some clips FAILED
 # (final, retry those names), not "still running".
 PENDING_CLIP = ("pending", "queued", "running", "in_progress")
-GOOD_CLIP = (None, "", "ok", "done", "completed", "success", "good", "pass", "passed")
+GOOD_CLIP = (None, "", "ok", "done", "completed", "success", "good", "pass", "passed", "done_with_caveats")
 # Every character mistake Muse made and the correction sent: shows which
 # characters drift most, and what has been added to Muse's context file.
 CORRECTIONS_LOG = BASE / "muse_corrections_log.jsonl"

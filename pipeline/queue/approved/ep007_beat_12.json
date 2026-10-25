@@ -33,8 +33,8 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
-  "attempts": 0,
+  "status": "qa_passed",
+  "attempts": 4,
   "prompt_qa": {
     "pass": true,
     "scores": {
@@ -48,5 +48,14 @@
     "code_warnings": [],
     "critic_problems": []
   },
-  "planned_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the floating row of beds under the garland, where Flamewelp and Viv already stand on the floor below. New place: Cozy bedroom at night, the floating row of tiny beds near the ceiling above the floor, under the garland of paper moons.\nACTION (one continuous shot, no cuts): The floating row of tiny beds descends slowly together to the floor; the Blobbies close their eyes with sleepy smiles. Camera: Hold steady.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: The tiny beds rest beneath the glowing paper moon garland with every Blobby asleep; Viv and Flamewelp stand beside the beds holding their toothbrushes with sleepy smiles; hold this still for the last second.\nMood: Calm, golden and sleepy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly."
+  "planned_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the floating row of beds under the garland, where Flamewelp and Viv already stand on the floor below. New place: Cozy bedroom at night, the floating row of tiny beds near the ceiling above the floor, under the garland of paper moons.\nACTION (one continuous shot, no cuts): The floating row of tiny beds descends slowly together to the floor; the Blobbies close their eyes with sleepy smiles. Camera: Hold steady.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: The tiny beds rest beneath the glowing paper moon garland with every Blobby asleep; Viv and Flamewelp stand beside the beds holding their toothbrushes with sleepy smiles; hold this still for the last second.\nMood: Calm, golden and sleepy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "qa_issues": [
+    "muse: no clip"
+  ],
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_12_take1.mp4",
+  "snapshot_id": "52bb4df9-0ac9-4a7a-a41f-1aa44fbf3bd4:2l6bu9",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_12-e433a1ec",
+  "approved_by": "human",
+  "approval_note": "inspected, floating beds descended to floor, Blobbies asleep, Viv and Flamewelp with toothbrushes verified with snapshot 52bb4df9-0ac9-4a7a-a41f-1aa44fbf3bd4:2l6bu9"
 }
