@@ -142,6 +142,31 @@ class TestSong(unittest.TestCase):
         self.assertTrue(song.quality(clipped, GOOD, [])["clipping"])
         self.assertFalse(song.quality(loud, GOOD, [])["clipping"])
 
+    def test_owner_lock_keeps_the_song_and_stops_fix_requests(self):
+        self.fetch(self.mixed([(50, 200), (10, 2000), (30, 200)], "a.wav"), {**GOOD, "tempo": 96.0})
+        state = song.lock("ep007", bpm=96, note="bedtime pace", episodes_dir=self.tmp / "episodes")
+        self.assertEqual(state["settings"]["target_bpm"], 96)
+        self.assertTrue(song.locked(self.ep))
+        before = (self.ep / "song.wav").read_bytes()
+        with mock.patch("beat_sync.detect_beats", return_value={**GOOD, "tempo": 96.0}):
+            r = song.fetch_many("ep007", [str(self.mixed([(50, 200), (10, 2000), (30, 200)], "b.wav"))],
+                                episodes_dir=self.tmp / "episodes", out_root=self.tmp)
+        self.assertFalse(r["installed"])
+        self.assertIn("locked", r)
+        self.assertNotIn("fix_file", r)
+        self.assertEqual((self.ep / "song.wav").read_bytes(), before)
+        self.assertTrue(r["best"]["tempo_ok"], "the episode's own 96 BPM target applies")
+        self.assertIn("TEMPO: exactly 96 BPM", song.brief("ep007", episodes_dir=self.tmp / "episodes",
+                                                            out_root=self.tmp).read_text())
+
+    def test_lock_is_void_if_the_song_file_changes(self):
+        self.fetch(self.mixed([(50, 200), (10, 2000), (30, 200)], "a.wav"), GOOD)
+        song.lock("ep007", episodes_dir=self.tmp / "episodes")
+        (self.ep / "song.wav").write_bytes(b"something else")
+        self.assertIsNone(song.locked(self.ep))
+        song.unlock("ep007", episodes_dir=self.tmp / "episodes")
+        self.assertNotIn("locked", json.loads((self.ep / "song.json").read_text()))
+
 
 class TestLinks(unittest.TestCase):
     def test_gemini_share_links_go_through_the_browser_reader(self):

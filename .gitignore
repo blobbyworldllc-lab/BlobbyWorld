@@ -37,6 +37,7 @@ pipeline/episodes/**
 !pipeline/episodes/**/song.m4a
 !pipeline/episodes/**/song.mp3
 !pipeline/episodes/**/songs.json
+!pipeline/episodes/**/song.json
 pipeline/shorts/
 workspace/
 blobby_pipeline/workspace/

@@ -54,9 +54,11 @@ class SongProblem(Exception):
     pass
 
 
-def settings() -> dict:
+def settings(script: dict | None = None) -> dict:
+    """config.json "song", then the episode's own pipeline/episodes/<ep>/song.json
+    "settings" (e.g. a calmer target_bpm for a bedtime episode)."""
     return {"target_bpm": 110, "bpm_tolerance": 10, "length_tolerance": 10, "sung_tolerance": 5,
-            **(CONFIG.get("song") or {})}
+            **(CONFIG.get("song") or {}), **((script or {}).get("_song", {}).get("settings") or {})}
 
 
 def _seconds(t: str) -> float:
@@ -81,7 +83,54 @@ def _sung_scenes(script: dict) -> tuple[float, float]:
 
 
 def _load(ep_dir: Path) -> dict:
-    return json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    """The screenplay (read only), with the episode's song.json attached as "_song"."""
+    script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    script["_song"] = _song_state(ep_dir)
+    return script
+
+
+def _song_state(ep_dir: Path) -> dict:
+    f = Path(ep_dir) / "song.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def _sha(path: Path) -> str:
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def lock(episode: str, bpm: float | None = None, note: str = "", episodes_dir: Path | None = None) -> dict:
+    """The owner approves the current song.*: later takes are still checked
+    and logged but never replace it, and no more fix requests are written.
+    `bpm` sets this episode's target tempo (song.json "settings")."""
+    ep_dir = Path(episodes_dir or EPISODES) / episode
+    song_file = next(ep_dir.glob("song.*"), None)
+    if song_file is None or song_file.suffix not in AUDIO_EXT:
+        raise SongProblem(f"{episode}: no song to lock yet")
+    state = _song_state(ep_dir)
+    if bpm:
+        state.setdefault("settings", {})["target_bpm"] = int(bpm) if float(bpm).is_integer() else bpm
+    log = json.loads((ep_dir / "songs.json").read_text(encoding="utf-8")) if (ep_dir / "songs.json").exists() else []
+    kept = [e for e in log if e.get("kept") == "song"]
+    state["locked"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "by": "owner",
+                       "file": song_file.name, "sha256": _sha(song_file),
+                       "source": kept[-1].get("source") if kept else None, "note": note}
+    (ep_dir / "song.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
+    return state
+
+
+def unlock(episode: str, episodes_dir: Path | None = None) -> None:
+    ep_dir = Path(episodes_dir or EPISODES) / episode
+    state = _song_state(ep_dir)
+    state.pop("locked", None)
+    (ep_dir / "song.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+
+def locked(ep_dir: Path) -> dict | None:
+    """The owner's lock, if the locked song file is still the one in place."""
+    lk = _song_state(ep_dir).get("locked")
+    f = Path(ep_dir) / (lk or {}).get("file", "")
+    return lk if lk and f.is_file() and _sha(f) == lk.get("sha256") else None
 
 
 # ---------------------------------------------------------------- what to ask Gemini
@@ -90,14 +139,14 @@ def brief_text(script: dict) -> str:
     song = script.get("song") or {}
     if not song.get("lyrics"):
         raise SongProblem(f"{script.get('episode_id')}: the screenplay has no song lyrics yet")
-    s, secs = settings(), episode_seconds(script)
+    s, secs = settings(script), episode_seconds(script)
     start, end = _sung_scenes(script)
     story = script.get("story") or {}
     return (
         f"Make an original children's song called \"{song.get('title', script['title'])}\" for a "
         f"YouTube episode for kids aged 2-6.\n\n"
         f"WHAT IT'S ABOUT: {script.get('logline', '')} Lesson: {story.get('lesson', '')}\n\n"
-        f"TEMPO: exactly {s['target_bpm']} BPM, steady from start to finish (the video is cut "
+        f"TEMPO: exactly {s['target_bpm']:g} BPM, steady from start to finish (the video is cut "
         "on the beat).\n\n"
         f"LENGTH: exactly {_mmss(secs)} ({secs} seconds), timed like this (the pictures are "
         f"cut to it):\n"
@@ -120,14 +169,14 @@ def brief(episode: str, episodes_dir: Path | None = None, out_root: Path | None 
 
 def fix_text(report: dict, script: dict) -> str:
     """The follow-up for the same Gemini chat: what to change, what to keep."""
-    s = settings()
+    s = settings(script)
     start, end = _sung_scenes(script)
     secs = episode_seconds(script)
     change, keep = [], []
     if report["tempo_ok"]:
         keep.append(f"the tempo ({report['tempo']:.0f} BPM)")
     else:
-        change.append(f"Tempo: it is {report['tempo']:.0f} BPM; make it exactly {s['target_bpm']} BPM, "
+        change.append(f"Tempo: it is {report['tempo']:.0f} BPM; make it exactly {s['target_bpm']:g} BPM, "
                       "steady all the way through.")
     if report["length_ok"]:
         keep.append(f"the length ({_mmss(report['seconds'])})")
@@ -324,7 +373,7 @@ def sung_window(path: Path) -> tuple[float, float] | None:
 def check(path: Path, script: dict) -> dict:
     """Tempo vs the target BPM, length vs the episode, singing vs the song scenes."""
     import beat_sync
-    s = settings()
+    s = settings(script)
     want = episode_seconds(script)
     start, end = _sung_scenes(script)
     grid = beat_sync.detect_beats(path)
@@ -425,7 +474,9 @@ def fetch_many(episode: str, sources: list[str], episodes_dir: Path | None = Non
     kept = [e for e in log if e.get("kept") == "song"]
     current = (kept[-1].get("score", 0), kept[-1].get("quality", 0)) \
         if kept and any(ep_dir.glob("song.*")) else (-2, 0)
-    installed = best["score"] >= 0 and _rank(best) >= current  # never replace with a worse one
+    lk = locked(ep_dir)
+    # never replace with a worse one, and never a song the owner locked
+    installed = not lk and best["score"] >= 0 and _rank(best) >= current
     if installed:
         for old in ep_dir.glob("song.*"):
             old.unlink()
@@ -439,13 +490,15 @@ def fetch_many(episode: str, sources: list[str], episodes_dir: Path | None = Non
     log_file.write_text(json.dumps(log, indent=2), encoding="utf-8")
     result = {"takes": ranked, "best": best, "installed": installed,
               "song": str(next(ep_dir.glob("song.*"), "")) or None}
-    keeper = best if installed else None
-    if keeper is None and kept:
+    if lk:
+        result["locked"] = lk
+        result["note"] = f"the owner locked the song on {lk['at'][:10]}; takes are only logged"
+    elif not installed and kept:
         result["note"] = "the song already kept ranks higher than every new take"
     # the follow-up always starts from the best song so far: the new best
     # take, or the song already kept when that one still ranks higher
-    target = best if "error" not in best else None
-    if not installed and kept:
+    target = best if "error" not in best and not lk else None
+    if not installed and kept and not lk:
         song_file = next(ep_dir.glob("song.*"), None)
         if song_file:
             target = {**check(song_file, script), "source": kept[-1].get("source")}
@@ -476,13 +529,28 @@ def main():
     ap.add_argument("--episode", dest="episode_flag")
     ap.add_argument("--brief", action="store_true", help="write the song request for Gemini")
     ap.add_argument("--fetch", metavar="LINK_OR_FILE", action="append", default=[])
+    ap.add_argument("--lock", action="store_true", help="owner approves the current song")
+    ap.add_argument("--unlock", action="store_true")
+    ap.add_argument("--bpm", type=float, help="with --lock: this episode's target tempo")
+    ap.add_argument("--note", default="")
     args = ap.parse_args()
     episode, sources = args.episode_flag or args.episode, args.fetch + args.sources
-    if not episode or not (args.brief or sources):
-        ap.error("usage: song.py ep007 --brief   |   song.py ep007 <link> [<link> ...]")
+    if not episode or not (args.brief or sources or args.lock or args.unlock):
+        ap.error("usage: song.py ep007 --brief | song.py ep007 <link> [<link> ...] | song.py ep007 --lock [--bpm N]")
     try:
         if args.brief:
             print(f"Song request for Gemini: {brief(episode)}")
+            return
+        if args.unlock:
+            unlock(episode)
+            print(f"{episode}: song unlocked; new takes can replace it again")
+            return
+        if args.lock:
+            st = lock(episode, args.bpm, args.note)
+            r = check(EPISODES / episode / st["locked"]["file"], _load(EPISODES / episode))
+            print(f"{episode}: song locked ({st['locked']['file']}, target {settings(_load(EPISODES / episode))['target_bpm']} "
+                  f"BPM): tempo {r['tempo']:.0f}, sung {r['sung']}, " + ("all checks pass" if r["ok"] else "checks: "
+                  + ", ".join(k for k in ("tempo_ok", "length_ok", "sung_ok") if not r[k])))
             return
         r = fetch_many(episode, sources)
     except SongProblem as e:
