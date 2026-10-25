@@ -108,5 +108,35 @@ class TestTimingLog(unittest.TestCase):
         self.assertIn("Write the outline", row["task"])
 
 
+class TestFastCalls(unittest.TestCase):
+    """Measured on ep007: one review went from 35 s to 11 s on the same model
+    once its answer was short; the CLI also waited 3 s for stdin per call."""
+
+    def test_cli_never_waits_for_stdin(self):
+        seen = {}
+
+        def runner(cmd, **kw):
+            seen.update(kw)
+            return subprocess.CompletedProcess(cmd, 0, json.dumps(
+                {"subtype": "success", "structured_output": {"ok": True}}), "")
+        with mock.patch.object(llm.shutil, "which", return_value="claude"):
+            llm.claude_code_json("x", {"type": "object"}, runner=runner)
+        self.assertIs(seen.get("stdin"), subprocess.DEVNULL)
+
+    def test_editor_and_critic_answers_are_capped(self):
+        import prompt_qa
+        import story_review as sr
+        props = sr.REVIEW_SCHEMA["properties"]
+        self.assertEqual(props["scene_notes"]["maxItems"], sr.MAX_SCENE_NOTES)
+        self.assertEqual(props["overall_notes"]["maxItems"], 3)
+        self.assertIn("Be brief", sr.build_prompt(script()))
+        item = prompt_qa.CRITIC_SCHEMA["properties"]["beats"]["items"]["properties"]
+        self.assertEqual(item["problems"]["maxItems"], 3)
+
+    def test_scripts_go_to_the_model_as_compact_json(self):
+        import story_review as sr
+        self.assertNotIn('\n  "scenes"', sr.build_prompt(script()))
+
+
 if __name__ == "__main__":
     unittest.main()

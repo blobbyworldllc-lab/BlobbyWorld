@@ -92,6 +92,12 @@ def criteria(kind: str = "script") -> dict:
     return OUTLINE_CRITERIA if kind == "outline" else CRITERIA
 
 
+# Short answers are fast answers: a review's time is mostly the notes it
+# writes back (sonnet was no faster than the default model on the same
+# ep007 screenplay: 31 s vs 35 s), so notes are capped in the prompt and schema.
+MAX_SCENE_NOTES = 5
+MAX_NOTE_WORDS = 25
+
 REVIEW_SCHEMA = {
     "type": "object",
     "properties": {
@@ -103,6 +109,7 @@ REVIEW_SCHEMA = {
         },
         "scene_notes": {
             "type": "array",
+            "maxItems": MAX_SCENE_NOTES,
             "items": {
                 "type": "object",
                 "properties": {
@@ -114,7 +121,7 @@ REVIEW_SCHEMA = {
                 "additionalProperties": False,
             },
         },
-        "overall_notes": {"type": "array", "items": {"type": "string"}},
+        "overall_notes": {"type": "array", "maxItems": 3, "items": {"type": "string"}},
         "strongest_moment": {"type": "string"},
     },
     "required": ["scores", "scene_notes", "overall_notes", "strongest_moment"],
@@ -195,18 +202,18 @@ def build_prompt(script: dict, kind: str = "script", previous: dict | None = Non
         + "Score each criterion 1-10 (7 = good enough to ship, 9+ = hit quality). Be honest; "
         "a generous score lets a weak episode spend production time.\n"
         f"{rubric}\n\n"
-        "For every scene that drags the score down, give scene_notes: the concrete problem "
-        "and a concrete fix (what to show instead), keeping each shot to one action of about "
-        "10 seconds and the same characters unless the fix needs a change. overall_notes: "
-        "the 1-4 most important whole-episode changes. strongest_moment: the best beat, so a "
-        "rewrite keeps it.\n"
+        f"Be brief (it is read by code): scene_notes only for scenes that drag a score below "
+        f"{_settings()['min_score']}, at most {MAX_SCENE_NOTES}, each problem and fix in "
+        f"{MAX_NOTE_WORDS} words or fewer (what to show instead; one action of about 10 seconds). "
+        f"overall_notes: at most 3, {MAX_NOTE_WORDS} words each. strongest_moment: one short line, "
+        "so a rewrite keeps it. Nothing else.\n"
         "Production notes (not script problems): cold_open_scene_id is played automatically "
         "as a 3-second teaser BEFORE scene 1 and the intro jingle; voices, music and captions "
         "are added in the edit; each shot continues from the previous shot's end_state.\n\n"
         + (f"{learnings}\nJudge the script against these real-viewer lessons too.\n\n"
            if (learnings := learnings_text()) else "")
         + _previous_block(previous)
-        + f"SCRIPT:\n{json.dumps(script, indent=2, ensure_ascii=False)}"
+        + f"SCRIPT:\n{json.dumps(script, ensure_ascii=False, separators=(',', ':'))}"
     )
 
 

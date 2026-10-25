@@ -312,7 +312,7 @@ def revise_master_script(episode_id: str, script: dict, notes: str) -> dict:
               f"(complete). Keep the "
               f"same number of scenes, same ids, same order.\n\n"
               f"NOTES:\n{notes}\n\n"
-              f"CURRENT SCRIPT:\n{json.dumps(script, indent=1, ensure_ascii=False)}")
+              f"CURRENT SCRIPT:\n{json.dumps(script, ensure_ascii=False, separators=(',', ':'))}")
     if llm.backend(CONFIG) == "claude_code":
         settings = CONFIG.get("llm") or {}
         fast = notes.lstrip().startswith(FIX_PREFIXES)

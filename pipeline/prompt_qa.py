@@ -184,7 +184,7 @@ CRITIC_SCHEMA = {
         "properties": {
             "beat_id": {"type": "string"},
             **{k: {"type": "integer", "minimum": 1, "maximum": 10} for k in CRITERIA},
-            "problems": {"type": "array", "items": {"type": "string"}},
+            "problems": {"type": "array", "maxItems": 3, "items": {"type": "string"}},
             "rewrite_action": {"type": "string", "description": "plainer visual action, same story event; '' if fine"},
             "rewrite_end_state": {"type": "string", "description": "held end pose; '' if fine"},
             "rewrite_camera": {"type": "string", "description": "one simple camera move; '' if fine"},
@@ -218,6 +218,8 @@ def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json, last: dict
         "(Muse, ~10 s per clip, continuing each shot from the previous one's last frame). Judge "
         "each prompt only on whether the engine will render it cleanly and on-model; the story "
         "is already approved. Score 1-10 per criterion (8 = safe to generate).\n"
+        "Be brief (code reads it): for a shot that passes, problems [] and every rewrite ''; "
+        "otherwise at most 3 problems of 12 words or fewer.\n"
         f"{rubric}\n\nFor any beat under 8 anywhere, or with code errors, give rewrite_action and rewrite_end_state: "
         "the SAME story event in plainer visual terms the engine renders reliably (simple big "
         "motions, named characters, no on-screen text, 3 or fewer objects, a held end pose). "

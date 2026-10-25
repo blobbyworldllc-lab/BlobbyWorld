@@ -193,7 +193,7 @@ def claude_revise(episode: str, outline: dict, notes: str, ask=llm.claude_code_j
               f"{MAX_BEAT_COMMAS} commas, no 'then': when a fix adds something, cut something "
               "from that beat or move it to another beat. Keep the same fields and every outline "
               "rule.\n\n"
-              f"NOTES:\n{notes}\n\nOUTLINE:\n{json.dumps(outline, indent=1, ensure_ascii=False)}")
+              f"NOTES:\n{notes}\n\nOUTLINE:\n{json.dumps(outline, ensure_ascii=False, separators=(',', ':'))}")
     return _ask(prompt, build_system_prompt(), ask, model=llm.fast_model(CONFIG) if fast else None)
 
 
