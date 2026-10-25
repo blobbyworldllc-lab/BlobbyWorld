@@ -142,6 +142,9 @@ HARD RULES:
    problem already happening (no waking up, greeting, waving or asking the
    viewer); at most 12 words of dialogue in scene 1 and 22 in any other
    scene; no villains, schemes or stealing; only bible characters.
+   CAMERA: one simple move per scene (a hold, a slow push-in or a slow pan),
+   never a chain of moves or "then". No written words in the picture
+   (banners, labels, signs); captions are added in the edit.
 4. STRUCTURE. 10-14 scenes, each 10 seconds (one Muse clip per scene; Muse
    clip length is fixed at ~10 s, allowed 8-12), total 100-140 seconds, timeline continuous (each scene starts where the
    previous one ends). First scene must hook within 3 seconds (bright motion +

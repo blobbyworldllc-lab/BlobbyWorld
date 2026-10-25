@@ -139,6 +139,18 @@ class TestPromptQA(TmpCaps):
                 errors, _ = prompt_qa.code_check(self.beat(action))
                 self.assertTrue(any(e.startswith(risk) for e in errors), errors)
 
+    def test_chained_camera_and_written_words_in_the_set_are_errors(self):
+        # Ep007: every camera line chained 3-4 moves and the set had "a banner
+        # reading SLEEP"; the rewrites couldn't touch either, so 13/13 failed.
+        b = self.beat("Viv jumps on the rug.")
+        b["camera"] = "Close-up on the tooth, then a fast pull-back to the beds."
+        b["location"] = "Cozy bedroom under an unlit banner reading SLEEP"
+        errors, _ = prompt_qa.code_check(b)
+        self.assertTrue(any(e.startswith("camera (") for e in errors), errors)
+        self.assertTrue(any(e.startswith("text_on_screen in location") for e in errors), errors)
+        b["camera"], b["location"] = "Slow push-in.", "Cozy bedroom with a row of tiny beds"
+        self.assertEqual(prompt_qa.code_check(b)[0], [])
+
     def test_soft_risks_are_warnings(self):
         _, w = prompt_qa.code_check(self.beat("He hands Mom the cup.", end="Mom is running away.",
                                               chars=("Viv", "Mom")))

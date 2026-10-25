@@ -94,6 +94,21 @@ def _lines(prompt: str) -> dict:
     return out
 
 
+# Moves, not framings (close-up, wide, medium are where the camera sits).
+CAMERA_MOVES = re.compile(r"\b(push(es|ing)?[- ]?in|pull(s|ing)?[- ]?back|pans?|panning|tilt(s|ing)?|zoom(s|ing)?|"
+                          r"track(s|ing)?|dolly|crane|glid(e|es|ing)|follow(s|ing)?|snaps?|orbit(s|ing)?|"
+                          r"whip|swoop(s|ing)?)\b", re.I)
+SCREEN_TEXT = re.compile(r"\b(reading|reads|says|saying|spelling|with)\s+[\"']?[A-Z]{2,}\b"
+                         r"|\b(banner|sign|label|poster)s?\b[^.,;]*\b(reading|says|saying)\b")
+
+
+def _camera_and_place(beat: dict) -> tuple[str, str]:
+    parts = _lines(beat.get("prompt") or "")
+    action_line = parts.get("ACTION (one continuous shot, no cuts)", "")
+    camera = beat.get("camera") or (action_line.split("Camera:", 1)[1].strip() if "Camera:" in action_line else "")
+    return camera, beat.get("location") or ""
+
+
 def code_check(beat: dict) -> tuple[list[str], list[str]]:
     """(errors, warnings) for one beat's prompt."""
     parts = _lines(beat.get("prompt") or "")
@@ -108,6 +123,16 @@ def code_check(beat: dict) -> tuple[list[str], list[str]]:
     for hard in muse_capabilities.matches(shown):  # what Muse itself said it renders badly
         errors.append(f"muse_hard ({hard['phrase']!r}): Muse renders this badly: {hard['what']}"
                       + (f"; instead: {hard['instead']}" if hard.get("instead") else ""))
+    camera, place = _camera_and_place(beat)
+    moves = [m.group(0) for m in CAMERA_MOVES.finditer(camera)]
+    if re.search(r"\bthen\b", camera, re.I) or len(moves) > 1:
+        errors.append(f"camera ({camera[:60]!r}): one simple move per 10-second shot (a hold, a slow "
+                      "push-in or a slow pan); chained moves break continuity")
+    for where, text in (("camera", camera), ("location", place)):
+        m = SCREEN_TEXT.search(text)
+        if m:
+            errors.append(f"text_on_screen in {where} ({m.group(0)!r}): models garble written words; "
+                          "captions are added in the edit")
     if len(beat.get("characters") or []) >= 2 and PRONOUNS.search(action):
         warnings.append(f"pronoun ({PRONOUNS.search(action).group(0)!r}) with "
                         f"{len(beat['characters'])} characters: name who does what")
@@ -150,8 +175,12 @@ CRITIC_SCHEMA = {
             "problems": {"type": "array", "items": {"type": "string"}},
             "rewrite_action": {"type": "string", "description": "plainer visual action, same story event; '' if fine"},
             "rewrite_end_state": {"type": "string", "description": "held end pose; '' if fine"},
+            "rewrite_camera": {"type": "string", "description": "one simple camera move; '' if fine"},
+            "rewrite_location": {"type": "string",
+                                 "description": "the set described without written words; '' if fine"},
         },
-        "required": ["beat_id", *CRITERIA, "problems", "rewrite_action", "rewrite_end_state"],
+        "required": ["beat_id", *CRITERIA, "problems", "rewrite_action", "rewrite_end_state",
+                     "rewrite_camera", "rewrite_location"],
         "additionalProperties": False}}},
     "required": ["beats"], "additionalProperties": False,
 }
@@ -172,6 +201,9 @@ def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json) -> dict:
         f"{rubric}\n\nFor any beat under 8 anywhere, or with code errors, give rewrite_action and rewrite_end_state: "
         "the SAME story event in plainer visual terms the engine renders reliably (simple big "
         "motions, named characters, no on-screen text, 3 or fewer objects, a held end pose). "
+        "If the camera chains moves, give rewrite_camera: ONE simple move (a hold, a slow push-in "
+        "or a slow pan). If the set has written words (a banner or label reading X), give "
+        "rewrite_location without them, otherwise the same place. "
         f"Keep the same characters. At most {MAX_ACTION_SENTENCES} short sentences and at most "
         f"{MAX_THEN} 'then' (a longer rewrite breaks the story gate and is thrown away).\n"
         + (("\nThese went wrong on earlier generations; avoid them:\n- " + "\n- ".join(fails) + "\n")
@@ -201,7 +233,7 @@ def _undo_rule_breaks(visual: dict, beats: list[dict], before: dict) -> dict:
         sid = err.split(":", 1)[0]
         if sid in by_scene and by_scene[sid][0] in before:
             bid, sc = by_scene[sid]
-            sc["action"], sc["end_state"] = before[bid]
+            sc.update(before[bid])
             rejected.setdefault(bid, []).append(err.split(":", 1)[1].strip())
     return rejected
 
@@ -230,11 +262,14 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
             ok = not errors and min(scores.values()) >= MIN_SCORE
             report[b["beat_id"]] = {"pass": ok, "scores": scores, "code_errors": errors,
                                     "code_warnings": warnings, "critic_problems": v.get("problems", [])}
-            if not ok and rnd < ROUNDS and (v.get("rewrite_action") or v.get("rewrite_end_state")):
-                before[b["beat_id"]] = (sc["action"], sc["end_state"])
+            fields = {"action": v.get("rewrite_action"), "end_state": v.get("rewrite_end_state"),
+                      "camera": v.get("rewrite_camera"), "location": v.get("rewrite_location")}
+            if not ok and rnd < ROUNDS and any(fields.values()):
+                before[b["beat_id"]] = {k: sc.get(k, "") for k in fields}
                 sc.setdefault("story_action", sc["action"])
-                sc["action"] = v.get("rewrite_action") or sc["action"]
-                sc["end_state"] = v.get("rewrite_end_state") or sc["end_state"]
+                for k, val in fields.items():
+                    if val:
+                        sc[k] = val
                 changed = True
         if all(r["pass"] for r in report.values()) or not changed:
             break

@@ -45,7 +45,7 @@ from story_lint import lint, _seconds  # noqa: E402
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 
 JOY_LOCK = ("Faces stay happy and expressive the whole shot: wide smiles, sparkling eyes, "
-            "giggles; never bored, angry, scared or blank")
+            "giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank")
 
 
 class StoryGateFailed(Exception):
@@ -152,6 +152,7 @@ def build_beats(episode_id: str, script: dict) -> list[dict]:
             "clip_seconds": round(_seconds(scene["end"]) - _seconds(scene["start"]), 2),
             "purpose": scene["purpose"],
             "location": scene["location"],
+            "camera": scene.get("camera", ""),
             "characters": [canon.canonical_name(n) for n in scene["characters"]],
             "action": scene["action"],
             "end_state": scene["end_state"],

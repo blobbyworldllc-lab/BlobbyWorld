@@ -1,0 +1,265 @@
+{
+  "verdict": "fail",
+  "prompts_sha": "0230067d77bfa6e255eab03a4a31b4dd03ad7551ce45f98d856d994424f08883",
+  "beats": {
+    "ep007_beat_01": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 8,
+        "continuity": 8,
+        "render_risk": 4
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 2 characters: name who does what"
+      ],
+      "critic_problems": [
+        "on-screen text banner SLEEP",
+        "fast pull-back and close-up in one shot",
+        "extreme close-up on tooth",
+        "many tiny beds count",
+        "pronoun his"
+      ]
+    },
+    "ep007_beat_02": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 6,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "cut transition conflicts with previous shot",
+        "camera snaps between Viv and Blobbies",
+        "green cloud not established",
+        "Mom entrance vs standing in doorway"
+      ]
+    },
+    "ep007_beat_03": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 7,
+        "continuity": 6,
+        "render_risk": 4
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "text BRUSH on handle",
+        "close-up on dangling brush and eye roll",
+        "tiny distant Mom",
+        "dive under blanket hides character",
+        "faces rule conflicts with sleepy mood"
+      ]
+    },
+    "ep007_beat_04": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 6,
+        "continuity": 6,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('it') with 2 characters: name who does what"
+      ],
+      "critic_problems": [
+        "tail swat flicks small brush: precise object physics",
+        "Mom exit adds third character",
+        "quick swat and fast camera",
+        "pronoun it"
+      ]
+    },
+    "ep007_beat_05": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 6,
+        "continuity": 6,
+        "render_risk": 5
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 3 characters: name who does what"
+      ],
+      "critic_problems": [
+        "Blobbies lifted by puff, floating crowd",
+        "camera tilt from close to wide",
+        "characters inside smoke occlusion",
+        "Viv hand on nose small hand detail",
+        "pronoun his"
+      ]
+    },
+    "ep007_beat_06": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 5,
+        "identity_safety": 5,
+        "physical_plausibility": 6,
+        "continuity": 6,
+        "render_risk": 5
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 3 characters: name who does what"
+      ],
+      "critic_problems": [
+        "close-up on mouth and brush",
+        "Viv pulls brush from pillow not shown in a single clear action",
+        "Blobbies copying on ceiling",
+        "multiple camera moves",
+        "pronoun his"
+      ]
+    },
+    "ep007_beat_07": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 7,
+        "continuity": 6,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('him') with 2 characters: name who does what"
+      ],
+      "critic_problems": [
+        "multiple camera targets",
+        "red toothbrush appearance",
+        "thumbs up end contradicts end state",
+        "pronoun him"
+      ]
+    },
+    "ep007_beat_08": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 7,
+        "continuity": 7,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "close-up on teeth with sparkles",
+        "circles brushing is vague",
+        "camera change close to wide",
+        "Blobbies enter late"
+      ]
+    },
+    "ep007_beat_09": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 4,
+        "identity_safety": 4,
+        "physical_plausibility": 6,
+        "continuity": 5,
+        "render_risk": 3
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 2 characters: name who does what"
+      ],
+      "critic_problems": [
+        "extreme close-up inside mouth",
+        "numbered sparkles 1 to 10 are text and count",
+        "counting fingers hand detail",
+        "Viv partly out of frame in corner",
+        "transition kneeling conflicts",
+        "pronoun his"
+      ]
+    },
+    "ep007_beat_10": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 5,
+        "identity_safety": 6,
+        "physical_plausibility": 6,
+        "continuity": 6,
+        "render_risk": 5
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 3 characters: name who does what"
+      ],
+      "critic_problems": [
+        "bubble swelling and popping",
+        "Blobbies peering into mouth close",
+        "tumble into cushions",
+        "three actions",
+        "pronoun his"
+      ]
+    },
+    "ep007_beat_11": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 5,
+        "identity_safety": 5,
+        "physical_plausibility": 6,
+        "continuity": 6,
+        "render_risk": 5
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('him') with 2 characters: name who does what"
+      ],
+      "critic_problems": [
+        "over-the-shoulder into open mouth",
+        "tooth turning white is tiny detail",
+        "three camera moves",
+        "cloud fading and sparkles",
+        "pronoun him"
+      ]
+    },
+    "ep007_beat_12": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 7,
+        "continuity": 6,
+        "render_risk": 5
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "banner text SLEEP lighting up",
+        "gliding camera along row",
+        "close on yawn",
+        "Blobbies count in beds"
+      ]
+    },
+    "ep007_beat_13": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 7,
+        "continuity": 6,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "glint on tooth tiny detail",
+        "lamp dimming lighting change",
+        "puff following to nose close-up",
+        "sleeping faces conflict with happy-face rule",
+        "pull-back plus close final"
+      ]
+    }
+  }
+}
