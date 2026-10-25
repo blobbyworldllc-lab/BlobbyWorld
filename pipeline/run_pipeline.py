@@ -154,9 +154,13 @@ def stage_story_review(episode: str):
         first = story_review.saved_review(ep_dir, script)  # re-run: start from its notes
         if first:
             print(f"  story review: resuming from the saved review ({first['verdict']})")
+        from creative_director import PATCH_SCHEMA, apply_patch
+        # One call per round: the editor scores and writes the fix. When the
+        # ChatGPT bridge is up, ChatGPT writes the final version instead.
+        own_fix = {} if writers_room.bridge_up() else {"fix_schema": PATCH_SCHEMA, "apply_fix": apply_patch}
         script, review, history = story_review.review_and_revise(
             episode, script, revise=writers_room.reviser(revise_master_script), check=flow,
-            autofix=lambda s: autofix(s)[0], first=first)
+            autofix=lambda s: autofix(s)[0], first=first, **own_fix)
     except story_review.ReviewUnavailable as e:
         raise SystemExit(f"AI story review could not run ({e}); re-run when your plan's "
                          "usage resets. The script is not passed until it's reviewed.")

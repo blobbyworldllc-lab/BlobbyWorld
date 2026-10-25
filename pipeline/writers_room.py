@@ -51,7 +51,9 @@ PUNCH_UP_NOTES = """Make this episode impossible to stop watching for a 3-7 year
 - keep the two best moments."""
 
 WRITE_PROMPT = """You are the head writer of Blobby World, a hit YouTube show for kids aged 3-7.
-Rewrite the episode script (or story outline) below. Return ONLY the full revised version as one JSON object
+Review the episode script (or story outline) below as a tough editor: the notes say what our
+story editor wants fixed; also fix anything else you would fix. Then return the FINAL version you
+recommend, ready to approve. Return ONLY that full version as one JSON object
 with exactly the same keys and structure as the current script (no markdown fences, no
 comments, no text before or after the JSON).
 
@@ -99,6 +101,19 @@ def _token() -> str:
     if not token:
         raise BridgeUnavailable(f"no ChatGPT bridge token ({TOKEN_FILE})")
     return token
+
+
+def bridge_up(s: dict | None = None) -> bool:
+    """Is ChatGPT the writer and its bridge answering? (5 s health check)"""
+    s = s or settings()
+    if s["writer"] != "chatgpt" or not s["enabled"]:
+        return False
+    url = os.environ.get("BRIDGE_SERVER_URL") or s["bridge_url"]
+    try:
+        with urllib.request.urlopen(f"{url}/health", timeout=5) as r:
+            return json.loads(r.read().decode("utf-8")).get("status") == "ok"
+    except (urllib.error.URLError, OSError, ValueError):
+        return False
 
 
 def ask_chatgpt(message: str, session: str, s: dict | None = None) -> str:

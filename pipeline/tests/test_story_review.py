@@ -212,5 +212,37 @@ class TestEditorKnowsTheRules(unittest.TestCase):
         self.assertEqual((outline.MIN_BEATS, outline.MAX_BEATS), (10, 13))
 
 
+class TestEditorWritesTheFix(unittest.TestCase):
+    """One call per round: the editor scores and returns its corrected version."""
+
+    def test_failing_review_carries_the_fix_and_no_separate_rewrite_runs(self):
+        fixed_scene = copy.deepcopy(SAMPLE["scenes"][0])
+        fixed_scene["action"] = "A giant bubble pops over Viv and Zoom-Bot with a splash of sparkles."
+        weak = {**_scores(hook=5), "fixed": {"changed_scenes": [fixed_scene]}}
+        reviewer = FakeReviewer(weak, _scores())
+        revise = mock.Mock()
+        import creative_director as cd
+        script, result, history = sr.review_and_revise(
+            "ep900", SAMPLE, revise, ask=reviewer, fix_schema=cd.PATCH_SCHEMA, apply_fix=cd.apply_patch)
+        revise.assert_not_called()
+        self.assertEqual(script["scenes"][0]["action"], fixed_scene["action"])
+        self.assertEqual(result["verdict"], "pass")
+        self.assertIn("`fixed`", reviewer.prompts[0])
+        self.assertEqual(len(reviewer.prompts), 2, "review, then one re-review of the fix")
+
+    def test_without_a_fix_the_writer_still_rewrites(self):
+        reviewer = FakeReviewer(_scores(hook=5), _scores())
+        revise = mock.Mock(side_effect=lambda e, s, n: copy.deepcopy(s))
+        import creative_director as cd
+        sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer,
+                             fix_schema=cd.PATCH_SCHEMA, apply_fix=cd.apply_patch)
+        revise.assert_called_once()
+
+    def test_fix_is_only_asked_for_when_wired(self):
+        reviewer = FakeReviewer(_scores())
+        sr.review(SAMPLE, ask=reviewer)
+        self.assertNotIn("`fixed`", reviewer.prompts[0])
+
+
 if __name__ == "__main__":
     unittest.main()
