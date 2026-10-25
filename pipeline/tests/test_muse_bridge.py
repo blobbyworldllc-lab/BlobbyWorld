@@ -183,7 +183,7 @@ class TestChaining(BridgeTestBase):
         self.assertEqual([c["name"] for c in job["clips"]],
                          ["ep950_beat_01_take1", "ep950_beat_01_take2"])
         self.assertEqual(job["clips"][0]["images"],
-                         ["~/workspace/video-bridge/assets/ep950/character_sheet.png"])
+                         ["images/character_sheet.png"])
         self.assertTrue((self.bridge / "assets/ep950/character_sheet.png").exists())
         self.assertNotIn("character_bible", job, "Muse already knows the characters")
         self.assertNotIn("character_corrections", job)
