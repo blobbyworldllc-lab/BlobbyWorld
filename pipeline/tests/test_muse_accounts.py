@@ -170,6 +170,21 @@ class TestAccounts(unittest.TestCase):
         self.assertIn("tokens_used", ma.USAGE_REQUEST)
         self.assertIn("percent_used", ma.USAGE_REQUEST)
 
+    def test_muse_reset_date_ends_the_period_and_frees_a_full_account(self):
+        register(acct("a"), acct("b"))
+        ma.record_report("a", {"percent_used": 95, "resets_at": "2026-11-01"})
+        self.assertEqual(ma._parse_date("2026-11-01").tzinfo, timezone.utc)
+        self.assertEqual(ma.percent_used(ma.get("a")), 95.0)
+        later = datetime(2026, 11, 2, tzinfo=timezone.utc)
+        self.assertIsNone(ma.percent_used(ma.get("a"), later), "past Muse's reset date the usage starts again")
+
+    def test_expiry_under_other_names_and_unreadable_dates(self):
+        register(acct("a"))
+        ma.record_report("a", {"percent_used": 10, "expires_at": "2026-12-05T00:00:00Z"})
+        self.assertEqual(ma._state()["accounts"]["a"]["resets_at"][:10], "2026-12-05")
+        ma.record_report("a", {"percent_used": 11, "resets_at": "next Tuesday"})
+        self.assertIsNone(ma._state()["accounts"]["a"]["resets_at"])
+
     def test_add_command_registers_the_old_bridge_as_main_and_the_new_account(self):
         folder = BASE.parent / "output" / "_test_muse_account_folder"
         with mock.patch.object(sys, "argv", ["muse_accounts.py", "add", "second", "--email", "x@y.z",

@@ -47,8 +47,8 @@ REPORT_FRESH_HOURS = 36
 USAGE_REQUEST = (
     "Also add a top-level \"usage\" object to this job's result.json from your account's "
     "usage-limits page: {\"percent_used\": 0-100, \"tokens_used\": <number>, \"tokens_limit\": "
-    "<number>, \"remaining\": \"<what is left, as you show it>\", \"resets_at\": \"<ISO date or "
-    "null>\"}. Give whatever of these you can see (a percentage alone is enough). If you cannot "
+    "<number>, \"remaining\": \"<what is left, as you show it>\", \"resets_at\": \"<the date the "
+    "usage resets or the plan expires, as YYYY-MM-DD or ISO, or null>\"}. Give whatever of these you can see (a percentage alone is enough). If you cannot "
     "see usage at all, put null.")
 RATE_KEEP = 5  # recent per-take costs kept to estimate the next one
 EXHAUSTED = re.compile(
@@ -159,11 +159,25 @@ def _state() -> dict:
     return _read(USAGE, {"current": None, "accounts": {}})
 
 
+def _parse_date(value) -> datetime | None:
+    """A reset/expiry date as Muse writes it (ISO, or a plain date) in UTC; None if unreadable."""
+    if not value:
+        return None
+    try:
+        d = datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
 def _fresh(acct: Account, st: dict, now: datetime) -> dict:
     """The usage record, rolled over when its period has ended."""
     rec = st["accounts"].setdefault(acct.name, {})
     start = rec.get("period_start")
-    if not start or now - datetime.fromisoformat(start) > timedelta(days=acct.period_days):
+    reset = _parse_date(rec.get("resets_at"))
+    if reset and now >= reset:  # Muse told us when the usage resets: trust that over our fixed period
+        start = None
+    if not start or now - datetime.fromisoformat(start) > timedelta(days=acct.period_days + (14 if reset else 0)):
         rec.clear()
         rec.update({"period_start": _iso(now), "takes": 0})
     return rec
@@ -266,7 +280,9 @@ def record_report(name: str, usage: dict | None) -> float | None:
         if dtakes > 0 and dpct >= 0:
             rec["rates"] = ((rec.get("rates") or []) + [round(dpct / dtakes, 4)])[-RATE_KEEP:]
     rec.update(reported_percent=pct, reported_at=_iso(_now()), takes_at_report=rec.get("takes", 0),
-               remaining=(usage or {}).get("remaining"), resets_at=(usage or {}).get("resets_at"))
+               remaining=(usage or {}).get("remaining"),
+               resets_at=_iso(d) if (d := _parse_date((usage or {}).get("resets_at") or (usage or {}).get("expires_at")
+                                                     or (usage or {}).get("expiry"))) else None)
     _save(st)
     return pct
 
@@ -276,10 +292,7 @@ def mark_exhausted(name: str, why: str = "", hours: float | None = None) -> None
     st = _state()
     acct = get(name)
     rec = _fresh(acct, st, _now())
-    resets = rec.get("resets_at")
-    until = datetime.fromisoformat(resets) if resets else _now() + timedelta(hours=hours or 24)
-    if until.tzinfo is None:
-        until = until.replace(tzinfo=timezone.utc)
+    until = _parse_date(rec.get("resets_at")) or _now() + timedelta(hours=hours or 24)
     rec.update(exhausted_until=_iso(until), exhausted_why=why[:200])
     _save(st)
 
