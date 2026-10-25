@@ -547,7 +547,16 @@ def probe(episode: str, numbers: list[int], sleep=time.sleep, wait: bool = True)
         raise BridgeStopped(str(e))
     beats_file = EPISODES / episode / "beats.json"
     if not beats_file.exists():
-        raise BridgeStopped(f"{beats_file} missing; run run_pipeline.py --skip-generate first")
+        # beats.json is generated (not in git), so a fresh checkout has none:
+        # build the prompts from the approved screenplay, no AI call needed.
+        import timeline_parser
+        script = _read_json(EPISODES / episode / "master_script.json")
+        try:
+            built = timeline_parser.build_beats(episode, script)
+        except timeline_parser.StoryGateFailed as e:
+            raise BridgeStopped(f"can't build the shot prompts: {e}")
+        _write_json(beats_file, built)
+        print(f"  built {len(built)} shot prompts from the approved screenplay")
     beats = {int(b["beat_id"].rsplit("_", 1)[1]): b for b in _read_json(beats_file)}
     unknown = [n for n in numbers if n not in beats]
     if unknown:

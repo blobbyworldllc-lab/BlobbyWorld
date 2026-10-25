@@ -55,6 +55,11 @@ don't work around a gate, fix what it reports.
   editor passed in that exact form (`story_ai_review.json` script_sha). Editing
   the script afterwards means reviewing it again.
 
+## Files
+- Finished files for each episode (master, thumbnail, Shorts, package.json)
+  go to `output/Episode <N>/` (laptop: `C:\Users\movov\Videos\BlobbyWorld\output\Episode 7`),
+  created by `pipeline/episode_paths.py`; working files stay in `pipeline/episodes/epNNN/`.
+
 ## Characters
 - The canon is `pipeline/character_bible.json` (via pipeline/canon.py). Viv is a
   6-year-old boy (never "Vivaan"); spelling is "Flamewelp".

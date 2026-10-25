@@ -25,6 +25,10 @@
     "bridge_url": "http://127.0.0.1:5000",
     "timeout_seconds": 600
   },
+  "output": {
+    "root": "output",
+    "folder": "Episode {n}"
+  },
   "story_review": {
     "min_score": 7,
     "max_revisions": 3,

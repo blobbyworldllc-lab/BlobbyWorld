@@ -492,6 +492,22 @@ class TestProbe(BridgeTestBase):
         self.assertTrue((ep / "muse_probe.json").exists())
         self.assertEqual(list(self.approved.glob("*.json")), [], "test clips never enter the episode")
 
+    def test_probe_builds_the_prompts_when_beats_json_is_missing(self):
+        # beats.json isn't in git: on a fresh laptop checkout it doesn't exist.
+        import story_review
+        ep = self.episodes / "ep990"
+        ep.mkdir(parents=True)
+        fixture = Path(__file__).parent / "fixtures" / "sample_master_script.json"
+        script = json.loads(fixture.read_text(encoding="utf-8"))
+        script["episode_id"] = "ep990"
+        (ep / "master_script.json").write_text(json.dumps(script))
+        story_review.save_review(ep, script, {"verdict": "pass", "scores": {}}, [])
+        with mock.patch.object(mb.canon, "reference_images", return_value=[]):  # real-repo paths only
+            report = mb.probe("ep990", [1], sleep=self._muse_with_report)
+        self.assertTrue((ep / "beats.json").exists())
+        self.assertIn("ep990_beat_01", report)
+        self.assertIn("ACTION", self.muse.seen_jobs[0]["clips"][0]["prompt"])
+
     def test_probe_needs_the_story_lock(self):
         self._episode(reviewed=False)
         with self.assertRaises(mb.BridgeStopped):
