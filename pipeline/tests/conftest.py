@@ -38,3 +38,12 @@ def _assembler_tests_do_not_need_a_story_review(request, monkeypatch):
         return
     import episode_review
     monkeypatch.setattr(episode_review, "require_passed", lambda *a, **k: None)
+
+
+@pytest.fixture(autouse=True)
+def _no_model_call_in_the_story_gate(request, monkeypatch):
+    """run_pipeline's gate would ask Claude to read the screenplay; test_world_model.py covers the engine."""
+    if request.module.__name__.endswith("test_world_model"):
+        return
+    import world_model
+    monkeypatch.setattr(world_model, "errors_for", lambda *a, **k: [])

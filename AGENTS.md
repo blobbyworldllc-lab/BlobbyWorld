@@ -60,6 +60,14 @@ don't work around a gate, fix what it reports.
   go to `output/Episode <N>/` (laptop: `C:\Users\movov\Videos\BlobbyWorld\output\Episode 7`),
   created by `pipeline/episode_paths.py`; working files stay in `pipeline/episodes/epNNN/`.
 
+## Everyday logic (one engine for every episode)
+- Don't write logic rules for one episode. `pipeline/world_model.py` reads the
+  screenplay into a state table (place, pose, held items, activity, whose
+  things, magic) and checks it against `pipeline/commonsense.json`. New kind of
+  activity = a new card in that file (`ensure_routines` drafts it), not new code.
+  Magic and fantasy are allowed when they have a visible cause and a safe source.
+  The whole-cut reviewer (`episode_review.py`) uses the same knowledge on the real frames.
+
 ## Characters
 - The canon is `pipeline/character_bible.json` (via pipeline/canon.py). Viv is a
   6-year-old boy (never "Vivaan"); spelling is "Flamewelp".
