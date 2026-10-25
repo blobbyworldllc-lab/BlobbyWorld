@@ -31,7 +31,7 @@
     "Round and round, round and round,",
     "Make a big bright circle round!"
   ],
-  "status": "approved",
+  "status": "qa_passed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -45,5 +45,12 @@
     "code_errors": [],
     "code_warnings": [],
     "critic_problems": []
-  }
+  },
+  "planned_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the rug, where Viv and Flamewelp already stand holding their brushes and the row of tiny beds still floats near the ceiling behind them with the Blobbies in it. New place: Cozy bedroom at night, on the open rug below the floating row of tiny beds.\nACTION (one continuous shot, no cuts): Viv and Flamewelp sweep their brushes in two big circles and round golden sparkle rings trail in the air. Camera: Steady wide shot held on the rug and the floating row of beds above.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Round and round, round and round,' / 'Make a big bright circle round!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv and Flamewelp stand on the rug with brushes lowered, smiling, with golden sparkle rings floating around them; the Blobbies cheer from the floating row of beds near the ceiling above; hold this still for the last second.\nMood: Magical, flowing and warm.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_08_take1.mp4",
+  "snapshot_id": "049e3359-cd4a-4cf7-9ae0-bfe862171bab:8tjr0d",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_08-fb24cdf2",
+  "approved_by": "muse_checker",
+  "approval_note": "Verified by Muse watcher checker"
 }
