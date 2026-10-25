@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-25T19:10:43+00:00",
+  "updated": "2026-10-25T19:26:14+00:00",
   "reported_by_muse": "2026-10-25T05:42:01+00:00",
   "easy": [
     "One continuous action beat in a single room (yawn + green puff, then a group reaction) with a held end-state pose for the last second",
@@ -124,6 +124,15 @@
     },
     {
       "what": "needs_fix — frames actually inspected at 1s/5s/9s/9.5s (clip is 10.0s, so 9s–9.5s is the last-second hold). At 1s the burp action matches: Flamewelp burps a large green puff/glow from his mouth while Viv points at it, floating row of beds above. At 5s the Blobbies match the saved jelly look (mint-green bouncing in its bed, baby-pink, peach, light-blue, lavender crew, dot eyes, smiles, no tentacles) and giggle; Flamewelp sheepish, mouth open, Viv pointing. BUT the END ON does NOT match at 9s and 9.5s (held pose): Flamewelp's mouth is CLOSED in a small smile with only a faint green glow/bubbles at his mouth, not open with the small green glow still shining; and Viv's arm is lowered with eyes closed smiling, NOT pointing at the glow. BROKEN RULE (needs_fix): END ON pose (Viv not pointing; Flamewelp mouth closed). Otherwise clean: headcount one Viv, one Flamewelp, Blobbies as the crew (no clones, no extra characters); faces happy/expressive (Viv's 1s surprise fits the silly/mild-suspense mood). Limitation: framing crops Viv and Flamewelp at the waist/edges in the inspected frames, so Viv's khaki-tan pants and white sneakers could not be verified from these frames (green smiley tee, short dark hair, NO helmet verified). Branding reference folders (branding/characters/*/) are empty, so no screenshot comparison was possible; comparison was against the job's own title_characters.png (md5 68f81399546d75dcf6487a66ad776c3a, same file as prior beats) and the saved intermuse_context corrections (Viv 6-year-old, ep007 Viv outfit, Blobby jelly look). No song.wav requested or written: the job's AUDIO line specifies sound effects/ambience only with voices/music added later, so nothing is unsupported.",
+      "avoid_phrases": [],
+      "instead": "",
+      "seen": 1,
+      "sources": [
+        "muse_needs_fix"
+      ]
+    },
+    {
+      "what": "needs_fix — frames actually inspected at 1s/5s/9s/9.5s (clip is 10.0s, so 9s–9.5s is the last-second hold). At 1s the burp action matches: Flamewelp burps a large green puff from his open mouth while Viv points at it, floating row of beds above. At 5s the Blobbies match the saved jelly look (mint-green, baby-pink, soft-yellow, peach, lavender, light-blue; dot eyes, smiles, no tentacles) bouncing/giggling above the floating beds, warm dreamy pastel lighting and sparkles — but Viv and Flamewelp are OUT of frame at 5s (only the top of Viv's head shows), against the script's 'stay clearly in frame the whole shot'. BUT the decisive break is the END ON at 9s and 9.5s (held pose): Viv stands with eyes closed smiling and his arm LOWERED, NOT pointing at the glow; Flamewelp is sheepish with a small green glow at 9s but his mouth closes and the glow fades by 9.5s, not held open with the small green glow still shining. BROKEN RULE (needs_fix): END ON pose (Viv not pointing; Flamewelp glow not held) — the same END ON break as the prior beat_10 attempt, so this job's own embedded correction ('ending not as scripted') is NOT fixed. Otherwise clean: headcount one Viv, one Flamewelp, Blobbies as the crew (no clones, no extra characters); Viv matches saved corrections (6-year-old look, short dark hair, NO helmet, green smiley tee, khaki-tan long pants); faces happy/expressive throughout. Branding reference folders (branding/characters/*/) are empty, so no screenshot comparison was possible; comparison was against the job's own title_characters.png (md5 68f81399546d75dcf6487a66ad776c3a, same file as prior beats) and the saved intermuse_context corrections (Viv 6-year-old, ep007 Viv outfit, Blobby jelly look). No song.wav requested or written: the job's AUDIO line specifies sound effects/ambience only with voices/music added later, so nothing is unsupported.",
       "avoid_phrases": [],
       "instead": "",
       "seen": 1,
