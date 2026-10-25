@@ -1,0 +1,79 @@
+{
+ "what": "The prompt_qa shot critic scoring prompts that were really rendered and approved (pipeline/queue/approved/ep001_beat_*.json, status approved; earlier engine, kling_prompt format). Pass bar is 8 on every criterion.",
+ "run": "2026-10-25",
+ "approved_after_rendering": 10,
+ "critic_would_pass": 0,
+ "scores": {
+  "ep001_beat_01": {
+   "visual_clarity": 5,
+   "identity_safety": 7,
+   "physical_plausibility": 6,
+   "continuity": 7,
+   "render_risk": 4
+  },
+  "ep001_beat_02": {
+   "visual_clarity": 5,
+   "identity_safety": 6,
+   "physical_plausibility": 6,
+   "continuity": 6,
+   "render_risk": 6
+  },
+  "ep001_beat_03": {
+   "visual_clarity": 3,
+   "identity_safety": 6,
+   "physical_plausibility": 5,
+   "continuity": 5,
+   "render_risk": 2
+  },
+  "ep001_beat_04": {
+   "visual_clarity": 6,
+   "identity_safety": 5,
+   "physical_plausibility": 6,
+   "continuity": 6,
+   "render_risk": 5
+  },
+  "ep001_beat_05": {
+   "visual_clarity": 4,
+   "identity_safety": 6,
+   "physical_plausibility": 6,
+   "continuity": 5,
+   "render_risk": 3
+  },
+  "ep001_beat_06": {
+   "visual_clarity": 4,
+   "identity_safety": 6,
+   "physical_plausibility": 6,
+   "continuity": 5,
+   "render_risk": 3
+  },
+  "ep001_beat_07": {
+   "visual_clarity": 4,
+   "identity_safety": 5,
+   "physical_plausibility": 6,
+   "continuity": 5,
+   "render_risk": 3
+  },
+  "ep001_beat_08": {
+   "visual_clarity": 4,
+   "identity_safety": 4,
+   "physical_plausibility": 4,
+   "continuity": 5,
+   "render_risk": 3
+  },
+  "ep001_beat_09": {
+   "visual_clarity": 4,
+   "identity_safety": 7,
+   "physical_plausibility": 7,
+   "continuity": 5,
+   "render_risk": 3
+  },
+  "ep001_beat_10": {
+   "visual_clarity": 5,
+   "identity_safety": 6,
+   "physical_plausibility": 6,
+   "continuity": 6,
+   "render_risk": 4
+  }
+ },
+ "ep007_for_comparison": "ep007 prompt QA (same day): 1/13 pass, the rest score 5-6 minimum"
+}

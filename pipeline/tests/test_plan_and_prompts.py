@@ -159,6 +159,16 @@ class TestPromptQA(TmpCaps):
         self.assertTrue(any(e.startswith("scene 1: camera") for e in errs), errs)
         self.assertTrue(any(e.startswith("scene 3: text_on_screen in location") for e in errs), errs)
 
+    def test_prompt_template_says_hold_once_and_no_lip_sync(self):
+        import timeline_parser
+        script = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        script["scenes"][0]["end_state"] = "Viv laughs by the bubble; hold still"
+        beats = timeline_parser.build_beats("ep990", script)
+        end = [l for l in beats[0]["prompt"].split("\n") if l.startswith("END ON")][0]
+        self.assertEqual(end.lower().count("hold"), 1, end)
+        song = [b for b in beats if b.get("lyrics")][0]["prompt"]
+        self.assertIn("No lip-sync", song)
+
     def test_soft_risks_are_warnings(self):
         _, w = prompt_qa.code_check(self.beat("He hands Mom the cup.", end="Mom is running away.",
                                               chars=("Viv", "Mom")))

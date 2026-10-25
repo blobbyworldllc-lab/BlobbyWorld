@@ -29,6 +29,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -92,7 +93,7 @@ def scene_to_prompt(scene: dict, prev: dict | None) -> str:
     if sung:
         lines.append("SONG: this shot is set to the episode song; the characters act out "
                      "these sung words with big, bouncy moves on the beat: "
-                     + " / ".join(f"'{l}'" for l in sung) + ".")
+                     + " / ".join(f"'{l}'" for l in sung) + ". No lip-sync: the song is added in the edit.")
 
     if describe:
         lines.append("CHARACTERS: " + " | ".join(canon.lock_text(n, compact=True) for n in names))
@@ -112,7 +113,9 @@ def scene_to_prompt(scene: dict, prev: dict | None) -> str:
         headcount += f" {_join(exits)} {'walks' if len(exits) == 1 else 'walk'} out during the shot (show the exit)."
     lines.append(headcount)
 
-    lines.append(f"END ON: {scene['end_state'].rstrip('.')}; hold this still for the last second.")
+    end = re.sub(r"[;,]?\s*(and )?hold(ing)? (this )?(it )?still\b[^;.]*$", "", scene["end_state"].rstrip(". "),
+                 flags=re.I).rstrip(" ;,.")
+    lines.append(f"END ON: {end}; hold this still for the last second.")
     if scene.get("mood"):
         lines.append(f"Mood: {scene['mood'].rstrip('.')}.")
     lines.append(JOY_LOCK + ".")
