@@ -400,11 +400,13 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
                 round_issues += entry["muse_issues"]
                 import muse_capabilities
                 muse_capabilities.record_issues(entry["muse_issues"])  # planning learns from it
+                _learn(beat, job_id, "needs_fix", entry["muse_issues"], jobs)
                 continue
             outcome = qa(beat["beat_id"], dest, previous_clip)
             print(f"  {name}: {outcome}")
             if outcome == "retry":
                 round_issues += _load_beat(beat["beat_id"]).get("qa_issues") or []
+                _learn(beat, job_id, "qa_retry", _load_beat(beat["beat_id"]).get("qa_issues") or [], jobs)
             if outcome == "qa_passed":
                 beat = _load_beat(beat["beat_id"])
                 beat["snapshot_id"] = entry.get("snapshot_id")
@@ -417,6 +419,7 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
                     _save_beat(beat)
                     raise BridgeStopped(_stop_message(beat))
                 _save_beat(beat)
+                _learn(beat, job_id, "passed", [], jobs, takes=_load_beat(beat["beat_id"]).get("attempts", 0) + 1)
                 _background_upscale(beat)
                 return beat
             if outcome == "qa_failed_final":
@@ -428,6 +431,7 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
             raise BridgeStopped(_stop_message(_load_beat(beat["beat_id"])))
         if outcome is None:
             # Muse produced nothing usable this round: count it and retry.
+            _learn(beat, job_id, "no_clip", [e.get("error") or "no clip" for e in entries.values()], jobs)
             beat = _load_beat(beat["beat_id"])
             beat["attempts"] = beat.get("attempts", 0) + 1
             beat["qa_issues"] = round_issues or [f"muse: {e.get('error') or 'no clip'}"
@@ -444,6 +448,14 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
     beat = _load_beat(beat["beat_id"])
     raise BridgeStopped(f"{beat['beat_id']}: no passing take after {max_rounds} rounds. "
                         + _stop_message(beat))
+
+
+def _learn(beat: dict, job_id: str, outcome: str, issues, jobs: dict, takes: int = 1) -> None:
+    """Every Muse outcome, with the exact prompt sent, goes to the prompt log
+    (prompt_learning.py) so later prompts learn from it."""
+    import prompt_learning
+    prompt = (jobs.get(beat["beat_id"]) or {}).get("prompt") or job_prompt(beat)
+    prompt_learning.record(beat["beat_id"], prompt, outcome, issues, takes=takes)
 
 
 def record_corrections(beat_id: str, job_id: str, issues: list[str], episode: str) -> dict:
@@ -510,6 +522,81 @@ def run_episode(episode: str, qa=_qa, sleep=time.sleep) -> None:
           f"--episode {episode} --compile")
 
 
+PROBE_REQUEST = (
+    "This is a TEST render: we are learning what you generate well before we plan the rest of "
+    "the episode. Generate the clip as usual, then add to this job's result.json a top-level "
+    "\"probe_report\": {\"rendered_cleanly\": true/false, \"problems\": [what went wrong or "
+    "would go wrong, in a few words each], \"easy_parts\": [what came out clean], "
+    "\"rewrite\": \"how you would word this shot so it renders cleanly\"}, and the "
+    "\"capabilities\" object described in capability_request.")
+
+
+def probe(episode: str, numbers: list[int], sleep=time.sleep, wait: bool = True) -> dict:
+    """Owner-approved test renders of a few shots BEFORE prompt QA passes, to
+    learn from Muse itself what it renders well (the shot critic only
+    guesses: it would have failed all 10 approved ep001 shots, see
+    pipeline/calibration/prompt_critic_ep001.json). Needs the story lock.
+    Test clips never go into the episode; every report feeds
+    muse_capabilities.json, which prompt QA and planning use from then on.
+    Results: episodes/<ep>/muse_probe.json."""
+    from story_review import StoryNotPassed, require_passed
+    import muse_capabilities
+    try:
+        require_passed(EPISODES / episode)
+    except StoryNotPassed as e:
+        raise BridgeStopped(str(e))
+    beats_file = EPISODES / episode / "beats.json"
+    if not beats_file.exists():
+        raise BridgeStopped(f"{beats_file} missing; run run_pipeline.py --skip-generate first")
+    beats = {int(b["beat_id"].rsplit("_", 1)[1]): b for b in _read_json(beats_file)}
+    unknown = [n for n in numbers if n not in beats]
+    if unknown:
+        raise BridgeStopped(f"no shot {unknown} in {episode} (1-{max(beats)})")
+    bridge = bridge_dir()
+    images = stage_reference_images(episode, bridge)
+    out_file = EPISODES / episode / "muse_probe.json"
+    report = _read_json(out_file) if out_file.exists() else {}
+    submitted = {}
+    for n in numbers:
+        beat = beats[n]
+        job = build_job(beat, images, None, 1, job_id=f"probe-{beat['beat_id']}-{uuid.uuid4().hex[:6]}")
+        job["probe"] = True
+        job["capability_request"] = muse_capabilities.CAPABILITY_REQUEST
+        job["probe_request"] = PROBE_REQUEST
+        submit(job, bridge)
+        submitted[beat["beat_id"]] = job["job_id"]
+        report[beat["beat_id"]] = {"job_id": job["job_id"], "prompt": job["clips"][0]["prompt"],
+                                   "submitted": _now(), "status": "waiting for Muse"}
+        print(f"  test render queued: {beat['beat_id']} ({job['job_id']})")
+    _write_json(out_file, report)
+    if not wait:
+        return report
+    muse = CONFIG["muse"]
+    for beat_id, job_id in submitted.items():
+        result = wait_for_result(job_id, bridge, timeout=float(muse.get("job_timeout_minutes", 180)) * 60,
+                                 interval=float(muse.get("poll_seconds", 60)), sleep=sleep)
+        muse_capabilities.ingest(result)
+        entries = clip_entries(result)
+        issues = [i for e in entries.values() for i in e["muse_issues"]]
+        pr = result.get("probe_report") or {}
+        issues += [str(x) for x in pr.get("problems") or []]
+        muse_capabilities.record_issues(issues)
+        entry = next(iter(entries.values()), {})
+        clip = locate_clip(job_id, next(iter(entries), ""), entry, bridge) if entries else None
+        import prompt_learning
+        clean = pr.get("rendered_cleanly") is True and not issues
+        prompt_learning.record(beat_id, report[beat_id]["prompt"], "probe_clean" if clean else "probe_problems",
+                               issues, muse_rewrite=pr.get("rewrite", ""))
+        report[beat_id].update(status=entry.get("status") or result.get("status"),
+                               rendered_cleanly=pr.get("rendered_cleanly"), problems=issues,
+                               easy_parts=pr.get("easy_parts") or [], muse_rewrite=pr.get("rewrite", ""),
+                               clip=str(clip) if clip else None, finished=_now())
+        _write_json(out_file, report)
+        print(f"  {beat_id}: {report[beat_id]['status']}; clean={pr.get('rendered_cleanly')}; "
+              f"problems: {'; '.join(issues) or 'none'}")
+    return report
+
+
 # --------------------------------------------------------------------------
 # Human decisions
 # --------------------------------------------------------------------------
@@ -533,6 +620,8 @@ def approve(beat_id: str, take: int, note: str) -> None:
                          "could not continue from it")
     beat.update(status="qa_passed", video_file=str(clip), snapshot_id=snapshot, take=take,
                 muse_job_id=job_id, approved_by="human", approval_note=note)
+    import prompt_learning
+    prompt_learning.record(beat_id, job_prompt(beat), "human_approved", [note], takes=take)
     beat.pop("qa_error", None)
     _save_beat(beat)
     print(f"{beat_id}: approved take {take} by human ({note})")
@@ -541,6 +630,8 @@ def approve(beat_id: str, take: int, note: str) -> None:
 
 def reject(beat_id: str, note: str) -> None:
     beat = _load_beat(beat_id)
+    import prompt_learning
+    prompt_learning.record(beat_id, job_prompt(beat), "human_rejected", [note])
     beat.update(status="approved", attempts=0, human_note=note)
     beat.pop("qa_error", None)
     _save_beat(beat)
@@ -553,7 +644,12 @@ def reject(beat_id: str, note: str) -> None:
 
 def status(episode: str) -> None:
     jobs = _load_jobs(episode)
+    import prompt_learning
+    s = prompt_learning.stats()
     print(f"bridge: {bridge_dir()}")
+    if s["approved_shots"]:
+        print(f"Muse so far: {s['takes_per_approved_shot']} takes per approved shot, "
+              f"{int(s['first_take_pass_rate'] * 100)}% pass on the first take")
     for b in episode_beats(episode):
         rec = jobs.get(b["beat_id"], {})
         print(f"  {b['beat_id']}: {b.get('status'):20s} take={b.get('take', '-')} "
@@ -571,6 +667,10 @@ def main():
     a.add_argument("beat_id")
     a.add_argument("--take", type=int, required=True)
     a.add_argument("--note", required=True)
+    t = sub.add_parser("probe", help="test-render a few shots to learn what Muse renders well")
+    t.add_argument("--episode", required=True)
+    t.add_argument("--shots", required=True, help="shot numbers, e.g. 1,6,11")
+    t.add_argument("--no-wait", action="store_true", help="queue the jobs and return")
     j = sub.add_parser("reject")
     j.add_argument("beat_id")
     j.add_argument("--note", required=True)
@@ -579,6 +679,9 @@ def main():
     try:
         if args.cmd == "run":
             run_episode(args.episode)
+        elif args.cmd == "probe":
+            probe(args.episode, [int(x) for x in args.shots.split(",") if x.strip()],
+                  wait=not args.no_wait)
         elif args.cmd == "status":
             status(args.episode)
         elif args.cmd == "approve":

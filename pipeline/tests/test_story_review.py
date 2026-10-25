@@ -164,8 +164,84 @@ class TestSteadierEditor(unittest.TestCase):
         sr.review(SAMPLE, ask=reviewer)
         self.assertNotIn("stated only in 'because'", reviewer.prompts[0])
 
+    def test_editor_scores_whether_each_scene_can_be_filmed(self):
+        self.assertIn("filmable", sr.CRITERIA)
+        self.assertIn("filmable", sr.OUTLINE_CRITERIA)
+        self.assertIn("no prop hand-offs", sr.build_prompt(SAMPLE))
+
     def test_editor_knows_each_characters_age(self):
         self.assertIn("Viv: protagonist child (6-year-old boy)", sr.build_prompt(SAMPLE))
+
+
+class TestResume(unittest.TestCase):
+    def test_saved_review_of_this_exact_script_is_reused(self):
+        import tempfile
+        d = Path(tempfile.mkdtemp())
+        result = sr.review(SAMPLE, ask=FakeReviewer(_scores(song_sync=6)))
+        sr.save_review(d, SAMPLE, result, [])
+        first = sr.saved_review(d, SAMPLE)
+        self.assertEqual(first["scores"]["song_sync"], 6)
+        changed = copy.deepcopy(SAMPLE)
+        changed["title"] = "Other"
+        self.assertIsNone(sr.saved_review(d, changed), "a changed script is reviewed again")
+        with mock.patch.object(sr, "SCRIPT_RULES", sr.SCRIPT_RULES + "- new rule\n"):
+            self.assertIsNone(sr.saved_review(d, SAMPLE), "a changed editor reviews it again")
+        reviewer = FakeReviewer(_scores())
+        revise = mock.Mock(side_effect=lambda e, s, n: copy.deepcopy(s))
+        script, out, history = sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer, first=first)
+        self.assertEqual(len(reviewer.prompts), 1, "the saved review is not repeated")
+        self.assertIn("song_sync 6/10", revise.call_args[0][2])
+        self.assertEqual(out["verdict"], "pass")
+
+
+class TestEditorKnowsTheRules(unittest.TestCase):
+    def test_editor_is_told_the_rules_the_code_enforces(self):
+        p = sr.build_prompt(SAMPLE)
+        self.assertIn("never ask for a fix that breaks one", p)
+        self.assertIn("Only scenes with purpose 'song' carry lyrics", p)
+        self.assertIn("At most 3 characters on screen", p)
+        self.assertIn("22 words or fewer", sr.build_prompt(SAMPLE, kind="outline"))
+
+    def test_rules_named_to_the_editor_match_the_code(self):
+        import outline
+        import story_lint
+        self.assertEqual(story_lint.MAX_DIALOGUE_WORDS, 22)
+        self.assertEqual(story_lint.MAX_HOOK_DIALOGUE_WORDS, 12)
+        self.assertEqual((outline.MAX_BEAT_WORDS, outline.MAX_BEAT_COMMAS, outline.MAX_RUNNING_GAGS),
+                         (22, 2, 3))
+        self.assertEqual((outline.MIN_BEATS, outline.MAX_BEATS), (10, 13))
+
+
+class TestEditorWritesTheFix(unittest.TestCase):
+    """One call per round: the editor scores and returns its corrected version."""
+
+    def test_failing_review_carries_the_fix_and_no_separate_rewrite_runs(self):
+        fixed_scene = copy.deepcopy(SAMPLE["scenes"][0])
+        fixed_scene["action"] = "A giant bubble pops over Viv and Zoom-Bot with a splash of sparkles."
+        weak = {**_scores(hook=5), "fixed": {"changed_scenes": [fixed_scene]}}
+        reviewer = FakeReviewer(weak, _scores())
+        revise = mock.Mock()
+        import creative_director as cd
+        script, result, history = sr.review_and_revise(
+            "ep900", SAMPLE, revise, ask=reviewer, fix_schema=cd.PATCH_SCHEMA, apply_fix=cd.apply_patch)
+        revise.assert_not_called()
+        self.assertEqual(script["scenes"][0]["action"], fixed_scene["action"])
+        self.assertEqual(result["verdict"], "pass")
+        self.assertIn("`fixed`", reviewer.prompts[0])
+        self.assertEqual(len(reviewer.prompts), 2, "review, then one re-review of the fix")
+
+    def test_without_a_fix_the_writer_still_rewrites(self):
+        reviewer = FakeReviewer(_scores(hook=5), _scores())
+        revise = mock.Mock(side_effect=lambda e, s, n: copy.deepcopy(s))
+        import creative_director as cd
+        sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer,
+                             fix_schema=cd.PATCH_SCHEMA, apply_fix=cd.apply_patch)
+        revise.assert_called_once()
+
+    def test_fix_is_only_asked_for_when_wired(self):
+        reviewer = FakeReviewer(_scores())
+        sr.review(SAMPLE, ask=reviewer)
+        self.assertNotIn("`fixed`", reviewer.prompts[0])
 
 
 if __name__ == "__main__":

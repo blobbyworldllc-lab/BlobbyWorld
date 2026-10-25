@@ -95,7 +95,8 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
     import time
     t0 = time.monotonic()
     try:
-        out = runner(cmd, capture_output=True, text=True, timeout=timeout, env=env)
+        out = runner(cmd, capture_output=True, text=True, timeout=timeout, env=env,
+                     stdin=subprocess.DEVNULL)  # else the CLI waits 3 s for stdin on every call
     except subprocess.TimeoutExpired:
         if runner is subprocess.run:
             _log_timing(time.monotonic() - t0, model, prompt, False)

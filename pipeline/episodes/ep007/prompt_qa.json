@@ -1,0 +1,241 @@
+{
+  "verdict": "fail",
+  "prompts_sha": "76dd3c33f13075ea4d02350e0d9dcde7f59312f35c744935fa536c74c781ce0a",
+  "beats": {
+    "ep007_beat_01": {
+      "pass": true,
+      "scores": {
+        "visual_clarity": 8,
+        "identity_safety": 8,
+        "physical_plausibility": 8,
+        "continuity": 8,
+        "render_risk": 8
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Several tiny Blobbies holding noses is busy but acceptable"
+      ]
+    },
+    "ep007_beat_02": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 7,
+        "identity_safety": 6,
+        "physical_plausibility": 8,
+        "continuity": 6,
+        "render_risk": 7
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Mom and Viv start close together in the doorway and can overlap",
+        "Start does not follow beat 1 end (new characters appear after a cut)",
+        "Doorway plus beds plus brush is busy",
+        "Duplicate hold line in END ON"
+      ]
+    },
+    "ep007_beat_03": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 5,
+        "continuity": 7,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Blanket pulled over a body is cloth work that garbles",
+        "Lying back plus blanket reads as two actions",
+        "Tail poking out of the blanket is a hidden-body pose",
+        "Slow push-in changes the framing of two characters"
+      ]
+    },
+    "ep007_beat_04": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 5,
+        "continuity": 7,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Tail flick, laugh and shaking blanket lump are several actions",
+        "Shaking lump under cloth is hard to render",
+        "Mom far behind in the doorway adds occlusion and tiny size",
+        "Tail pose differs from beat 3 end"
+      ]
+    },
+    "ep007_beat_05": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 6,
+        "continuity": 6,
+        "render_risk": 5
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Row of beds rising as one block can split or duplicate beds and Blobbies",
+        "Rising near the ceiling in a wide frame makes characters tiny",
+        "Start does not match beat 4 end (tail, Mom gone)",
+        "Blanket lump with tail tip out is a hidden-body pose"
+      ]
+    },
+    "ep007_beat_06": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 6,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('it') with 3 characters: name who does what"
+      ],
+      "critic_problems": [
+        "Viv raising and lowering the brush plus Flamewelp sitting up are two actions",
+        "Start does not match beat 5 end (Flamewelp lying down, red toothbrush on nightstand)",
+        "Song words push toward lip-sync and group motion",
+        "Pronoun 'it' with three characters"
+      ]
+    },
+    "ep007_beat_07": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 6,
+        "render_risk": 7
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "several actions at once; one action per shot"
+      ],
+      "critic_problems": [
+        "Two characters waving separately counts as several actions",
+        "Start must match beat 6 end exactly",
+        "Song words push toward lip-sync",
+        "Pronouns with two characters"
+      ]
+    },
+    "ep007_beat_08": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 7,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Glowing glow in the air is a particle effect that may garble or overlap characters",
+        "Floating beds at the top make the frame wide and characters small",
+        "Circle swing of two brushes at once is imprecise",
+        "Start cut: both stand on the rug although beat 7 ends on the bed"
+      ]
+    },
+    "ep007_beat_09": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 6,
+        "continuity": 7,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Glow inside the open mouth risks a face redraw",
+        "Head-to-toe framing conflicts with a mouth-open expression",
+        "Red toothbrush not shown in Flamewelp's hand",
+        "Song words push toward lip-sync and counting"
+      ]
+    },
+    "ep007_beat_10": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 7,
+        "identity_safety": 6,
+        "physical_plausibility": 6,
+        "continuity": 7,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Burp puff plus sheepish look is two beats",
+        "Mild suspense mood conflicts with the happy-face rule",
+        "Start must match beat 9 end (no green glow now)",
+        "Three characters with Blobbies at the top edge"
+      ]
+    },
+    "ep007_beat_11": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 5,
+        "physical_plausibility": 7,
+        "continuity": 7,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Raising brushes plus a changing smile is two actions",
+        "Mouth or tooth color change risks a face redraw",
+        "Start must show both brushes and the green puff gone",
+        "Pronoun 'his' with three characters"
+      ]
+    },
+    "ep007_beat_12": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 6,
+        "identity_safety": 6,
+        "physical_plausibility": 6,
+        "continuity": 6,
+        "render_risk": 5
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Frame spans floating beds and standing characters so all are small",
+        "Descent and Blobbies lying down are two events",
+        "Row of beds descending as one block can split or duplicate",
+        "Start must match beat 11 end (brushes raised, Blobbies sitting)"
+      ]
+    },
+    "ep007_beat_13": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 7,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Mom's smile and the snore bubble are two actions",
+        "Three characters across two beds",
+        "Small bubble detail",
+        "Start must match lamp and bed layout"
+      ]
+    }
+  }
+}

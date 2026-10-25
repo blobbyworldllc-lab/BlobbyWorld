@@ -37,6 +37,8 @@ if str(BASE) not in sys.path:
 
 import llm  # noqa: E402
 import muse_capabilities  # noqa: E402
+import prompt_learning  # noqa: E402
+from story_lint import MAX_ACTION_SENTENCES, MAX_THEN  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 MIN_SCORE = 8
@@ -93,6 +95,21 @@ def _lines(prompt: str) -> dict:
     return out
 
 
+# Moves, not framings (close-up, wide, medium are where the camera sits).
+CAMERA_MOVES = re.compile(r"\b(push(es|ing)?[- ]?in|pull(s|ing)?[- ]?back|pans?|panning|tilt(s|ing)?|zoom(s|ing)?|"
+                          r"track(s|ing)?|dolly|crane|glid(e|es|ing)|follow(s|ing)?|snaps?|orbit(s|ing)?|"
+                          r"whip|swoop(s|ing)?)\b", re.I)
+SCREEN_TEXT = re.compile(r"\b(reading|reads|says|saying|spelling|with)\s+[\"']?[A-Z]{2,}\b"
+                         r"|\b(banner|sign|label|poster)s?\b[^.,;]*\b(reading|says|saying)\b")
+
+
+def _camera_and_place(beat: dict) -> tuple[str, str]:
+    parts = _lines(beat.get("prompt") or "")
+    action_line = parts.get("ACTION (one continuous shot, no cuts)", "")
+    camera = beat.get("camera") or (action_line.split("Camera:", 1)[1].strip() if "Camera:" in action_line else "")
+    return camera, beat.get("location") or ""
+
+
 def code_check(beat: dict) -> tuple[list[str], list[str]]:
     """(errors, warnings) for one beat's prompt."""
     parts = _lines(beat.get("prompt") or "")
@@ -107,16 +124,43 @@ def code_check(beat: dict) -> tuple[list[str], list[str]]:
     for hard in muse_capabilities.matches(shown):  # what Muse itself said it renders badly
         errors.append(f"muse_hard ({hard['phrase']!r}): Muse renders this badly: {hard['what']}"
                       + (f"; instead: {hard['instead']}" if hard.get("instead") else ""))
+    camera, place = _camera_and_place(beat)
+    moves = [m.group(0) for m in CAMERA_MOVES.finditer(camera)]
+    if re.search(r"\bthen\b", camera, re.I) or len(moves) > 1:
+        errors.append(f"camera ({camera[:60]!r}): one simple move per 10-second shot (a hold, a slow "
+                      "push-in or a slow pan); chained moves break continuity")
+    for where, text in (("camera", camera), ("location", place)):
+        m = SCREEN_TEXT.search(text)
+        if m:
+            errors.append(f"text_on_screen in {where} ({m.group(0)!r}): models garble written words; "
+                          "captions are added in the edit")
     if len(beat.get("characters") or []) >= 2 and PRONOUNS.search(action):
         warnings.append(f"pronoun ({PRONOUNS.search(action).group(0)!r}) with "
                         f"{len(beat['characters'])} characters: name who does what")
     if MOVING_END.search(end):
         warnings.append(f"end pose still moving ({MOVING_END.search(end).group(0)!r}): end on a held pose")
+    risky = prompt_learning.risky_phrases()
+    hit = sorted(w for w in prompt_learning._words(shown) if w in risky)
+    if hit:
+        warnings.append("failed on Muse before (" + ", ".join(f"{w} {risky[w]}x" for w in hit)
+                        + "): word it differently")
     if len(action.split()) > MAX_ACTION_WORDS:
         warnings.append(f"action is {len(action.split())} words; keep it under {MAX_ACTION_WORDS}")
     if action.lower().count(" and ") + action.count(",") > 3:
         warnings.append("several actions at once; one action per shot")
     return errors, warnings
+
+
+def script_render_errors(script: dict) -> list[str]:
+    """The same render-risk code checks, run on the screenplay while the story
+    can still change (story review), so a shot Muse can't render is simplified
+    there instead of patched prompt by prompt later."""
+    out = []
+    for sc in script.get("scenes") or []:
+        beat = {k: sc.get(k, "") for k in ("action", "end_state", "camera", "location")}
+        beat["characters"] = sc.get("characters") or []
+        out += [f"scene {sc.get('id')}: {e}" for e in code_check(beat)[0]]
+    return out
 
 
 def known_failures(limit: int = 15) -> list[str]:
@@ -146,35 +190,61 @@ CRITIC_SCHEMA = {
         "properties": {
             "beat_id": {"type": "string"},
             **{k: {"type": "integer", "minimum": 1, "maximum": 10} for k in CRITERIA},
-            "problems": {"type": "array", "items": {"type": "string"}},
+            "problems": {"type": "array", "maxItems": 3, "items": {"type": "string"}},
             "rewrite_action": {"type": "string", "description": "plainer visual action, same story event; '' if fine"},
             "rewrite_end_state": {"type": "string", "description": "held end pose; '' if fine"},
+            "rewrite_camera": {"type": "string", "description": "one simple camera move; '' if fine"},
+            "rewrite_transition": {"type": "string",
+                                   "description": "how this shot starts, matching the previous END ON; '' if fine"},
+            "rewrite_location": {"type": "string",
+                                 "description": "the set described without written words; '' if fine"},
         },
-        "required": ["beat_id", *CRITERIA, "problems", "rewrite_action", "rewrite_end_state"],
+        "required": ["beat_id", *CRITERIA, "problems", "rewrite_action", "rewrite_end_state",
+                     "rewrite_camera", "rewrite_location", "rewrite_transition"],
         "additionalProperties": False}}},
     "required": ["beats"], "additionalProperties": False,
 }
 
 
-def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json) -> dict:
+def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json, last: dict | None = None) -> dict:
+    """`last`: this critic's verdicts on the previous round, so a rewrite is
+    judged on whether it fixed them (the same memory the story editor has)."""
+    last = last or {}
     rubric = "\n".join(f"- {k}: {v}" for k, v in CRITERIA.items())
     fails = known_failures()
     listing = "\n\n".join(
         f"=== {b['beat_id']} ({', '.join(b.get('characters') or [])})\n{b['prompt']}\n"
         f"code errors (must be rewritten): {'; '.join(checks[b['beat_id']][0]) or 'none'}\n"
-        f"code warnings: {'; '.join(checks[b['beat_id']][1]) or 'none'}" for b in beats)
+        f"code warnings: {'; '.join(checks[b['beat_id']][1]) or 'none'}"
+        + (f"\nyour notes last round (scores {_short(last[b['beat_id']])}): "
+           + ("; ".join(last[b['beat_id']].get("problems") or []) or "none")
+           if b["beat_id"] in last else "") for b in beats)
     prompt = (
         "You are the shot supervisor for Blobby World, sending prompts to an AI video engine "
         "(Muse, ~10 s per clip, continuing each shot from the previous one's last frame). Judge "
         "each prompt only on whether the engine will render it cleanly and on-model; the story "
         "is already approved. Score 1-10 per criterion (8 = safe to generate).\n"
+        "Be brief (code reads it): for a shot that passes, problems [] and every rewrite ''; "
+        "otherwise at most 3 problems of 12 words or fewer.\n"
         f"{rubric}\n\nFor any beat under 8 anywhere, or with code errors, give rewrite_action and rewrite_end_state: "
         "the SAME story event in plainer visual terms the engine renders reliably (simple big "
         "motions, named characters, no on-screen text, 3 or fewer objects, a held end pose). "
-        "Keep the same characters. One or two short sentences.\n"
+        "The shots are one chain: each starts from the previous shot's END ON. When you change "
+        "an end pose, rewrite the next shot so it starts from the new one; keep props where the "
+        "previous shot left them. Judge a rewritten shot on whether it fixed your notes from last "
+        "round; don't trade one problem for a new one.\n"
+        "If the shot's TRANSITION or start no longer matches its action or the previous END ON, "
+        "give rewrite_transition. Rewrite a failing shot as a whole (transition, action, camera, "
+        "end pose together) so its parts agree.\n"
+        "If the camera chains moves, give rewrite_camera: ONE simple move (a hold, a slow push-in "
+        "or a slow pan). If the set has written words (a banner or label reading X), give "
+        "rewrite_location without them, otherwise the same place. "
+        f"Keep the same characters. At most {MAX_ACTION_SENTENCES} short sentences and at most "
+        f"{MAX_THEN} 'then' (a longer rewrite breaks the story gate and is thrown away).\n"
         + (("\nThese went wrong on earlier generations; avoid them:\n- " + "\n- ".join(fails) + "\n")
            if fails else "")
         + (("\n" + muse_capabilities.text_block() + "\n") if muse_capabilities.text_block() else "")
+        + (("\n" + prompt_learning.lessons_block() + "\n") if prompt_learning.lessons_block() else "")
         + f"\nPROMPTS:\n{listing}")
     s = CONFIG.get("llm") or {}
     try:
@@ -184,10 +254,28 @@ def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json) -> dict:
     return {b["beat_id"]: b for b in out["beats"]}
 
 
+def _short(verdict: dict) -> str:
+    return ", ".join(f"{k} {verdict.get(k)}" for k in CRITERIA)
+
+
 def prompts_sha(beats: list[dict]) -> str:
     pairs = [[b["beat_id"], b.get("planned_prompt") or b.get("prompt") or b.get("kling_prompt")]
              for b in sorted(beats, key=lambda b: b["beat_id"])]
     return hashlib.sha256(json.dumps(pairs, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def _undo_rule_breaks(visual: dict, beats: list[dict], before: dict) -> dict:
+    """Undo, shot by shot, rewrites that break story_lint; {beat_id: [errors]}."""
+    from story_lint import lint
+    by_scene = {f"scene {sc.get('id')}": (b["beat_id"], sc) for b, sc in zip(beats, visual["scenes"])}
+    rejected = {}
+    for err in lint(visual, CONFIG.get("muse"))["errors"]:
+        sid = err.split(":", 1)[0]
+        if sid in by_scene and by_scene[sid][0] in before:
+            bid, sc = by_scene[sid]
+            sc.update(before[bid])
+            rejected.setdefault(bid, []).append(err.split(":", 1)[1].strip())
+    return rejected
 
 
 def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json) -> dict:
@@ -198,11 +286,15 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
     visual = copy.deepcopy(script)  # Muse wording only; the approved script stays as is
     beats = json.loads((ep_dir / "beats.json").read_text(encoding="utf-8-sig"))
-    report = {}
+    report, rejected, verdicts_before = {}, {}, {}
     for rnd in range(1, ROUNDS + 1):
         checks = {b["beat_id"]: code_check(b) for b in beats}
-        verdicts = critic(beats, checks, ask)
-        report = {}
+        told = {bid: (errs, w + [f"your last rewrite was thrown away ({m}); keep any new one shorter"
+                                 for m in rejected.get(bid, [])])
+                for bid, (errs, w) in checks.items()}  # the critic hears why; pass/fail doesn't change
+        verdicts = critic(beats, told, ask, last=verdicts_before)
+        verdicts_before = verdicts
+        report, before = {}, {}
         changed = False
         for b, sc in zip(beats, visual["scenes"]):
             v = verdicts.get(b["beat_id"]) or {}
@@ -211,13 +303,23 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
             ok = not errors and min(scores.values()) >= MIN_SCORE
             report[b["beat_id"]] = {"pass": ok, "scores": scores, "code_errors": errors,
                                     "code_warnings": warnings, "critic_problems": v.get("problems", [])}
-            if not ok and rnd < ROUNDS and (v.get("rewrite_action") or v.get("rewrite_end_state")):
+            fields = {"action": v.get("rewrite_action"), "end_state": v.get("rewrite_end_state"),
+                      "camera": v.get("rewrite_camera"), "location": v.get("rewrite_location"),
+                      "transition": v.get("rewrite_transition")}
+            if not ok and rnd < ROUNDS and any(fields.values()):
+                before[b["beat_id"]] = {k: sc.get(k, "") for k in fields}
                 sc.setdefault("story_action", sc["action"])
-                sc["action"] = v.get("rewrite_action") or sc["action"]
-                sc["end_state"] = v.get("rewrite_end_state") or sc["end_state"]
+                for k, val in fields.items():
+                    if val:
+                        sc[k] = val
                 changed = True
         if all(r["pass"] for r in report.values()) or not changed:
             break
+        # A rewrite that breaks a flow rule (3 sentences in one shot...) is
+        # undone for that shot only; the others keep their fixes.
+        rejected = _undo_rule_breaks(visual, beats, before)
+        if rejected:
+            print(f"  prompt QA round {rnd}: undid {len(rejected)} rewrite(s) that broke the flow rules")
         try:
             beats = timeline_parser.build_beats(episode, visual)
         except timeline_parser.StoryGateFailed as e:

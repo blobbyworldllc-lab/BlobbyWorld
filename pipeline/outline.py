@@ -193,7 +193,7 @@ def claude_revise(episode: str, outline: dict, notes: str, ask=llm.claude_code_j
               f"{MAX_BEAT_COMMAS} commas, no 'then': when a fix adds something, cut something "
               "from that beat or move it to another beat. Keep the same fields and every outline "
               "rule.\n\n"
-              f"NOTES:\n{notes}\n\nOUTLINE:\n{json.dumps(outline, indent=1, ensure_ascii=False)}")
+              f"NOTES:\n{notes}\n\nOUTLINE:\n{json.dumps(outline, ensure_ascii=False, separators=(',', ':'))}")
     return _ask(prompt, build_system_prompt(), ask, model=llm.fast_model(CONFIG) if fast else None)
 
 
@@ -239,8 +239,10 @@ def plan(episode: str, idea: str, episodes_dir: Path | None = None, ask=llm.clau
     def revise(e, o, n):
         return keep_tight_beats(base(e, o, n), o)
     try:
+        own_fix = ({} if writers_room.bridge_up() else
+                   {"fix_schema": OUTLINE_SCHEMA, "apply_fix": lambda o, f: keep_tight_beats(f, o)})
         outline, result, history = story_review.review_and_revise(
-            episode, outline, revise=revise, ask=ask, kind="outline", check=outline_lint)
+            episode, outline, revise=revise, ask=ask, kind="outline", check=outline_lint, **own_fix)
     except story_review.ReviewUnavailable as e:
         raise OutlineNotPassed(f"outline review could not run ({e}); not passed")
     _save(ep_dir, outline, result, history)

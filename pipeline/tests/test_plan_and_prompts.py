@@ -139,6 +139,36 @@ class TestPromptQA(TmpCaps):
                 errors, _ = prompt_qa.code_check(self.beat(action))
                 self.assertTrue(any(e.startswith(risk) for e in errors), errors)
 
+    def test_chained_camera_and_written_words_in_the_set_are_errors(self):
+        # Ep007: every camera line chained 3-4 moves and the set had "a banner
+        # reading SLEEP"; the rewrites couldn't touch either, so 13/13 failed.
+        b = self.beat("Viv jumps on the rug.")
+        b["camera"] = "Close-up on the tooth, then a fast pull-back to the beds."
+        b["location"] = "Cozy bedroom under an unlit banner reading SLEEP"
+        errors, _ = prompt_qa.code_check(b)
+        self.assertTrue(any(e.startswith("camera (") for e in errors), errors)
+        self.assertTrue(any(e.startswith("text_on_screen in location") for e in errors), errors)
+        b["camera"], b["location"] = "Slow push-in.", "Cozy bedroom with a row of tiny beds"
+        self.assertEqual(prompt_qa.code_check(b)[0], [])
+
+    def test_render_checks_run_on_the_screenplay_before_any_prompt(self):
+        script = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        script["scenes"][0]["camera"] = "Close-up on the tooth, then a fast pull-back"
+        script["scenes"][2]["location"] = "sunny living room under a banner reading HOME"
+        errs = prompt_qa.script_render_errors(script)
+        self.assertTrue(any(e.startswith("scene 1: camera") for e in errs), errs)
+        self.assertTrue(any(e.startswith("scene 3: text_on_screen in location") for e in errs), errs)
+
+    def test_prompt_template_says_hold_once_and_no_lip_sync(self):
+        import timeline_parser
+        script = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        script["scenes"][0]["end_state"] = "Viv laughs by the bubble; hold still"
+        beats = timeline_parser.build_beats("ep990", script)
+        end = [l for l in beats[0]["prompt"].split("\n") if l.startswith("END ON")][0]
+        self.assertEqual(end.lower().count("hold"), 1, end)
+        song = [b for b in beats if b.get("lyrics")][0]["prompt"]
+        self.assertIn("No lip-sync", song)
+
     def test_soft_risks_are_warnings(self):
         _, w = prompt_qa.code_check(self.beat("He hands Mom the cup.", end="Mom is running away.",
                                               chars=("Viv", "Mom")))
@@ -192,6 +222,41 @@ class TestPromptQA(TmpCaps):
         changed[0]["prompt"] += " and also a rocket"
         with self.assertRaises(prompt_qa.PromptQAFailed):
             prompt_qa.require_passed(ep, changed)
+
+    def test_rewrite_that_breaks_a_flow_rule_is_undone_for_that_shot_only(self):
+        # Ep007: one 3-sentence rewrite of scene 13 failed the whole prompt QA.
+        ep, beats = self._episode()
+        original = beats[3]["prompt"]
+        calls = []
+
+        def ask(prompt, schema, **kw):  # beat 4: an over-long rewrite first, fine after
+            calls.append(prompt)
+            out = []
+            for section in prompt.split("=== ")[1:]:
+                bid = section.split(" ", 1)[0]
+                errors = "code errors (must be rewritten): none" not in section
+                weak = len(calls) == 1 and bid == "ep990_beat_04"
+                fix = ("Zoom-Bot zooms. Zoom-Bot slurps. Zoom-Bot spins." if weak else
+                       "Viv and Zoom-Bot watch three big bubbles float by." if errors else "")
+                out.append({"beat_id": bid, **{k: (5 if weak or errors else 9) for k in prompt_qa.CRITERIA},
+                            "problems": [], "rewrite_action": fix,
+                            "rewrite_end_state": "Viv and Zoom-Bot smile, holding still." if errors else ""})
+            return {"beats": out}
+        result = prompt_qa.run("ep990", episodes_dir=self.tmp / "episodes", ask=ask)
+        self.assertEqual(result["verdict"], "pass")
+        self.assertIn("your last rewrite was thrown away (too much happens", calls[1])
+        new = {b["beat_id"]: b for b in json.loads((ep / "beats.json").read_text())}
+        self.assertEqual(new["ep990_beat_04"]["prompt"], original)
+
+    def test_critic_sees_its_own_notes_from_last_round(self):
+        ep, beats = self._episode()
+        ask, calls, _ = self._critic(low_first="ep990_beat_04",
+                                     rewrite="Zoom-Bot zooms in circles slurping bubbles.")
+        prompt_qa.run("ep990", episodes_dir=self.tmp / "episodes", ask=ask)
+        self.assertNotIn("your notes last round", calls[0])
+        self.assertIn("your notes last round (scores visual_clarity 5", calls[1])
+        self.assertIn("needs a simpler shot", calls[1])
+        self.assertIn("each starts from the previous shot's END ON", calls[0])
 
     def test_weak_prompt_is_rewritten_then_passes(self):
         ep, beats = self._episode()

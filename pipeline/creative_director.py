@@ -142,6 +142,9 @@ HARD RULES:
    problem already happening (no waking up, greeting, waving or asking the
    viewer); at most 12 words of dialogue in scene 1 and 22 in any other
    scene; no villains, schemes or stealing; only bible characters.
+   CAMERA: one simple move per scene (a hold, a slow push-in or a slow pan),
+   never a chain of moves or "then". No written words in the picture
+   (banners, labels, signs); captions are added in the edit.
 4. STRUCTURE. 10-14 scenes, each 10 seconds (one Muse clip per scene; Muse
    clip length is fixed at ~10 s, allowed 8-12), total 100-140 seconds, timeline continuous (each scene starts where the
    previous one ends). First scene must hook within 3 seconds (bright motion +
@@ -196,7 +199,8 @@ HARD RULES:
 def _muse_block() -> str:
     """What the video engine renders well and badly (muse_capabilities.json)."""
     from muse_capabilities import text_block
-    text = text_block()
+    from prompt_learning import lessons_block
+    text = "\n".join(t for t in (text_block(), lessons_block()) if t)
     return ("\n\n" + text + "\nPlan every scene from what renders reliably; never plan what "
             "renders badly.") if text else ""
 
@@ -267,14 +271,18 @@ def generate_master_script(episode_id: str, idea: str, outline: dict | None = No
 
 FIX_PREFIXES = ("Fix ONLY", "Fix these flow errors")  # mechanical passes -> fast model
 
+# Every episode-level field a note can ask to change (logline, story,
+# educational_hooks such as spelling_words / math_concept, song...), not just
+# the scenes: a patch that can't carry a field leaves the editor's note on it
+# unfixable, round after round.
+PATCH_FIELDS = [k for k in MASTER_SCRIPT_SCHEMA["properties"] if k not in ("episode_id", "scenes")]
+
 PATCH_SCHEMA = {
     "type": "object",
     "properties": {
         "changed_scenes": {"type": "array", "items": MASTER_SCRIPT_SCHEMA["properties"]["scenes"]["items"],
                            "description": "only the scenes you changed, complete, with their original id"},
-        "title": {"type": "string"},
-        "song": MASTER_SCRIPT_SCHEMA["properties"]["song"],
-        "cold_open_scene_id": {"type": "integer"},
+        **{k: MASTER_SCRIPT_SCHEMA["properties"][k] for k in PATCH_FIELDS},
     },
     "required": ["changed_scenes"],
     "additionalProperties": False,
@@ -283,11 +291,12 @@ PATCH_SCHEMA = {
 
 def apply_patch(script: dict, patch: dict) -> dict:
     """Merge a revision patch: changed scenes replace theirs by id (order and
-    count stay those of the approved outline); title/song/cold open if given."""
+    count stay those of the approved outline); any episode-level field given
+    replaces the old one."""
     out = json.loads(json.dumps(script))
     by_id = {int(sc["id"]): sc for sc in patch.get("changed_scenes") or []}
     out["scenes"] = [by_id.get(int(sc["id"]), sc) for sc in out["scenes"]]
-    for k in ("title", "song", "cold_open_scene_id"):
+    for k in PATCH_FIELDS:
         if patch.get(k) not in (None, "", {}):
             out[k] = patch[k]
     return out
@@ -300,10 +309,11 @@ def revise_master_script(episode_id: str, script: dict, notes: str) -> dict:
     prompt = (f"Revise the master script for episode '{episode_id}' using these notes. Keep what "
               f"works (especially the strongest moment), fix every note, and keep all rules. "
               f"Return ONLY the scenes you change (each complete, with its original id) in "
-              f"changed_scenes, plus title/song/cold_open_scene_id only if they change. Keep the "
+              f"changed_scenes, plus any of {', '.join(PATCH_FIELDS)} only if they change "
+              f"(complete). Keep the "
               f"same number of scenes, same ids, same order.\n\n"
               f"NOTES:\n{notes}\n\n"
-              f"CURRENT SCRIPT:\n{json.dumps(script, indent=1, ensure_ascii=False)}")
+              f"CURRENT SCRIPT:\n{json.dumps(script, ensure_ascii=False, separators=(',', ':'))}")
     if llm.backend(CONFIG) == "claude_code":
         settings = CONFIG.get("llm") or {}
         fast = notes.lstrip().startswith(FIX_PREFIXES)

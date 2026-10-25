@@ -4,6 +4,15 @@ Claude Code, Antigravity/Gemini, Codex and any other agent: these hold in
 every session. The pipeline enforces most of them in code (fail closed);
 don't work around a gate, fix what it reports.
 
+## Fix it in code first (owner's rule for every project)
+- Every fix goes into code first: a check, test, gate or default that makes
+  the mistake impossible, or catches it automatically. Context files
+  (CLAUDE.md, AGENTS.md, GEMINI.md, notes, memory) are an add-on that can be
+  lost between sessions; never rely on them alone for anything that matters.
+- If a rule can be checked, write the check and a test for it. Only what code
+  can't check goes in a context file, and that file names the code that
+  enforces the rest.
+
 ## Facts, not guesses
 - Never state a metric (views, retention, CTR, APV, drop-off %) that isn't in
   `pipeline/analytics/` data, `pipeline/episode_registry.json` or
