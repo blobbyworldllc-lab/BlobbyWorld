@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-25T17:24:58+00:00",
+  "updated": "2026-10-25T17:42:13+00:00",
   "reported_by_muse": "2026-10-25T05:42:01+00:00",
   "easy": [
     "One continuous action beat in a single room (yawn + green puff, then a group reaction) with a held end-state pose for the last second",
@@ -97,6 +97,15 @@
     },
     {
       "what": "Frames actually inspected at 1s/5s/9s. KEPT: Viv as a 6-year-old boy (not toddler framing), short dark hair with NO helmet, green smiley tee, khaki-tan long pants, white sneakers (fully in frame at 1s); blue toothbrush with foam; faces happy throughout (Flamewelp sleepy-happy with closed eyes at 9s, acceptable bedtime mood); END ON held at 9s for Viv (toothbrush lowered, foamy grin) and Flamewelp (orange dragon-like, face and horns peeking over the blanket, smiling). Improvement vs prior beat-06 takes: Flamewelp IS clearly visible at 1s, 5s and 9s. BROKEN saved correction (named rule): Blobbies hand-sized rule from intermuse_context (ep007-blobbies-hand-sized, applies to all future Blobbies clips: 'tiny hand-sized pastel jelly mascots, must fit in hands, never oversized') — the mint/pink/yellow Blobbies stand on the floor at 1s at roughly half Viv's height, and on the bed at 9s at a similar scale, far larger than hand-sized; same oversize class as the beat-02 and prior beat-06 needs_fix clips. SECONDARY prompt deviations (not saved corrections): the floating tiny beds are absent in all three frames — at 9s the Blobbies pose on Flamewelp's regular bed instead of floating beds, so the END ON state 'Blobbies hold matching poses in their floating beds' is not held; Viv is partially cropped at the legs at 5s/9s (feet out of frame); at 5s the Blobbies are only partly visible at the bottom edge. No song.wav requested or written: the job's SONG line is acted out, not composed, and its AUDIO line specifies sound effects/ambience only with voices/music added later, so nothing is unsupported. Branding reference folders (branding/characters/*/) remain empty, so no screenshot comparison was possible.",
+      "avoid_phrases": [],
+      "instead": "",
+      "seen": 1,
+      "sources": [
+        "muse_needs_fix"
+      ]
+    },
+    {
+      "what": "Frames actually inspected at 1s/5s/9s. BROKEN saved correction (named rule): Flamewelp-visibly-present from intermuse_context (ep007-flamewelp-never-appears, beat-04 correction: the named character must be visibly present in frame throughout the clip) — Flamewelp does not appear in any frame; instead the second character is rendered as Mom (adult woman, ponytail, green smiley tee), who is an extra character breaking the HEADCOUNT rule (exactly one of each: Viv, Flamewelp, no extra characters). Secondary prompt deviations following from the same swap: toothbrush colors are reversed (Viv holds the red brush, should hold blue; the Mom stand-in holds blue, Flamewelp should hold red); positions are reversed (Viv is in the bed under the blanket, should stand beside the bed; the standing role went to the Mom stand-in); END ON thumbs-up is given by the Mom stand-in, not by Viv. KEPT: Viv as a 6-year-old boy (not toddler framing), short dark tousled hair with NO helmet, green smiley tee; faces happy/expressive throughout (sleepy-happy at bedtime); cozy bedroom at night; both characters brush up and down together at 5s. Viv's pants/shoes not visible in any frame (cropped by bed/frame) so the khaki-pants/white-sneakers rule is unverifiable, not broken. No song.wav requested or written: the job's SONG line is acted out, not composed, and its AUDIO line specifies sound effects/ambience only with voices/music added later, so nothing is unsupported. Branding reference folders (branding/characters/*/) remain empty, so no screenshot comparison was possible; the job's own title_characters.png (Mom + Viv, no Flamewelp in it) was inspected and confirms the pipeline substituted Mom for the missing Flamewelp reference.",
       "avoid_phrases": [],
       "instead": "",
       "seen": 1,
