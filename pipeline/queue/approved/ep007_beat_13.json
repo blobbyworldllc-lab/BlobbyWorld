@@ -22,8 +22,8 @@
     "branding\\title_characters.png"
   ],
   "requires_reference": null,
-  "prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the two beds, where Viv and Flamewelp are already tucked in and Mom already stands beside Viv's bed. New place: Cozy bedroom at night, Viv's bed and Flamewelp's bed.\nACTION (one continuous shot, no cuts): Mom stands beside Viv's bed as Viv and Flamewelp sleep in adjacent beds; the bedside lamp slowly dims. Camera: Hold steady.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Mom stands beside Viv's bed under the dim lamp; Viv and Flamewelp sleep in adjacent beds with sleepy smiles, and no bubble appears; hold this still for the last second.\nMood: Tender, peaceful and sweet.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the two beds, where Viv and Flamewelp are already tucked in and Mom already stands beside Viv's bed. New place: Cozy bedroom at night, Viv's bed and Flamewelp's bed.\nACTION (one continuous shot, no cuts): Mom stands beside Viv's bed as Viv and Flamewelp sleep in adjacent beds; the bedside lamp slowly dims. Camera: Hold steady.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Mom stands beside Viv's bed under the dim lamp; Viv and Flamewelp sleep in adjacent beds with sleepy smiles, and no bubble appears; hold this still for the last second.\nMood: Tender, peaceful and sweet.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this: TRANSITION: Cut to the two beds, where Viv and Flamewelp are already tucked in and Mom already stands beside Viv's bed. New place: Cozy bedroom at night, Viv's bed and Flamewelp's bed. ACTION (one continuous shot, no cuts): Mom stands beside Viv's bed as Viv and Flamewelp sleep in adjacent beds; the bedside lamp slowly dims. Ensure Mom wears her canonical medium green crew-neck t-shirt with the light-green smiley face and blue denim jeans. Camera: Hold steady. HEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot. END ON: Mom stands beside Viv's bed under the dim lamp; Viv and Flamewelp sleep in adjacent beds with sleepy smiles, and no bubble appears; hold this still for the last second. Mood: Tender, peaceful and sweet. Faces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank. AUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later). original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this: TRANSITION: Cut to the two beds, where Viv and Flamewelp are already tucked in and Mom already stands beside Viv's bed. New place: Cozy bedroom at night, Viv's bed and Flamewelp's bed. ACTION (one continuous shot, no cuts): Mom stands beside Viv's bed as Viv and Flamewelp sleep in adjacent beds; the bedside lamp slowly dims. Ensure Mom wears her canonical medium green crew-neck t-shirt with the light-green smiley face and blue denim jeans. Camera: Hold steady. HEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot. END ON: Mom stands beside Viv's bed under the dim lamp; Viv and Flamewelp sleep in adjacent beds with sleepy smiles, and no bubble appears; hold this still for the last second. Mood: Tender, peaceful and sweet. Faces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank. AUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later). original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
   "takes": 2,
   "dialogue": [
@@ -37,8 +37,8 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
-  "attempts": 0,
+  "status": "qa_passed",
+  "attempts": 1,
   "prompt_qa": {
     "pass": true,
     "scores": {
@@ -52,5 +52,30 @@
     "code_warnings": [],
     "critic_problems": []
   },
-  "planned_prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the two beds, where Viv and Flamewelp are already tucked in and Mom already stands beside Viv's bed. New place: Cozy bedroom at night, Viv's bed and Flamewelp's bed.\nACTION (one continuous shot, no cuts): Mom stands beside Viv's bed as Viv and Flamewelp sleep in adjacent beds; the bedside lamp slowly dims. Camera: Hold steady.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Mom stands beside Viv's bed under the dim lamp; Viv and Flamewelp sleep in adjacent beds with sleepy smiles, and no bubble appears; hold this still for the last second.\nMood: Tender, peaceful and sweet.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly."
+  "planned_prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the two beds, where Viv and Flamewelp are already tucked in and Mom already stands beside Viv's bed. New place: Cozy bedroom at night, Viv's bed and Flamewelp's bed.\nACTION (one continuous shot, no cuts): Mom stands beside Viv's bed as Viv and Flamewelp sleep in adjacent beds; the bedside lamp slowly dims. Camera: Hold steady.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Mom stands beside Viv's bed under the dim lamp; Viv and Flamewelp sleep in adjacent beds with sleepy smiles, and no bubble appears; hold this still for the last second.\nMood: Tender, peaceful and sweet.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "qa_issues": [
+    "frame 0: Mom: Mom is wearing patterned pajamas instead of her canonical green t-shirt.",
+    "frame 0: Mom: top mismatch vs canon",
+    "frame 1: Mom: Mom is wearing patterned pajamas instead of her canonical green t-shirt.",
+    "frame 1: Mom: top mismatch vs canon",
+    "frame 2: Mom: Mom is wearing patterned pajamas instead of her canonical green t-shirt.",
+    "frame 2: Mom: top mismatch vs canon",
+    "frame 3: Mom: Mom is wearing patterned pajamas instead of her canonical green t-shirt.",
+    "frame 3: Mom: top mismatch vs canon",
+    "Mom: top never clearly visible to confirm"
+  ],
+  "corrections_history": [
+    {
+      "characters": [
+        "Mom: Mom is wearing patterned pajamas instead of her canonical green t-shirt."
+      ],
+      "scene": [],
+      "from_job": "job-ep007_beat_13-69626832",
+      "at": "2026-10-25T21:47:58+00:00"
+    }
+  ],
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_13_take1.mp4",
+  "snapshot_id": "cffb639d-388c-40e2-8a77-333c623a48c4:7n4q2q",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_13-8dbf5f1e"
 }
