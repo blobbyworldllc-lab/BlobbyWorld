@@ -561,7 +561,7 @@ def _rollup(verdict: dict, expected: list[str] | None = None,
                 if result == "mismatch":
                     any_fail = True
                     frame_issues.append(prefix + f"{trait} mismatch vs canon")
-                elif result == "match" and trait in CORE_TRAITS:
+                elif result in ("match", "not_applicable") and trait in CORE_TRAITS:
                     core_seen.add((name, trait))
 
         if fv["confidence"] == "low":

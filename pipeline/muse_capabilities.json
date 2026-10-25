@@ -1,6 +1,72 @@
 {
-  "updated": null,
-  "reported_by_muse": null,
-  "easy": [],
-  "hard": []
+  "updated": "2026-10-25T05:42:01+00:00",
+  "reported_by_muse": "2026-10-25T05:42:01+00:00",
+  "easy": [
+    "One continuous action beat in a single room (yawn + green puff, then a group reaction) with a held end-state pose for the last second",
+    "A row of small pastel characters popping up in tiny beds and holding a pose (e.g. holding their noses) with dot eyes, smiles and jelly look kept",
+    "Warm night-bedroom dressing: glowing lamp, nightstand with red toothbrush, dark/unlit paper-moon garland, floating sparkles",
+    "Same-character continuity across takes when chained from the previous clip's snapshot_id (Flamewelp's design matched between take1 and take2)"
+  ],
+  "hard": [
+    {
+      "what": "Holding every named character in frame for the full 10 seconds with a steady camera. Take2 of this job lost Flamewelp mid-shot (5s frame shows only the Blobbies row) even though the prompt demanded a steady medium shot with everyone in frame the whole time.",
+      "avoid_phrases": [
+        "Steady medium shot",
+        "stay clearly in frame the whole shot"
+      ],
+      "instead": "Accept that the camera may reframe mid-shot, or ask for one locked framing with a single character group and no second subject to cut to; verify framing from the delivered frames before locking the edit.",
+      "seen": 1,
+      "sources": [
+        "muse_report"
+      ]
+    },
+    {
+      "what": "Strict headcount enforcement when the scene description itself names another character's bed. Both takes put Viv in his far-end bed (consistent with the scene text) despite the headcount line naming only Flamewelp and Blobbies.",
+      "avoid_phrases": [
+        "No clones, no extra characters",
+        "exactly one of each"
+      ],
+      "instead": "Either leave the other character's bed out of the scene description, or explicitly allow that character in the background (e.g. 'Viv may sit up in his far-end bed').",
+      "seen": 1,
+      "sources": [
+        "muse_report"
+      ]
+    },
+    {
+      "what": "Exact identity for a character with no reference image on file. No Flamewelp reference exists in branding/characters/ or the job's asset folder, so the model invented Flamewelp (orange dragon-like creature) — consistent across both takes here, but with no ground-truth image to check against.",
+      "avoid_phrases": [
+        "100% unchanged",
+        "exactly the same as your saved character references"
+      ],
+      "instead": "Supply a reference image of that exact character in the job's images folder; do not rely on a saved-reference claim alone.",
+      "seen": 1,
+      "sources": [
+        "muse_report"
+      ]
+    },
+    {
+      "what": "Native 4K rendering. The pipeline exposes no resolution setting; the prompt's '4K' wording does not change the output size.",
+      "avoid_phrases": [
+        "4K"
+      ],
+      "instead": "Accept the pipeline's default resolution (this run: 1216x672) and upscale afterwards if a larger frame is needed.",
+      "seen": 1,
+      "sources": [
+        "muse_report"
+      ]
+    },
+    {
+      "what": "Composed songs or vocal music. The pipeline produces sound effects and ambience only; no song.wav can be produced.",
+      "avoid_phrases": [
+        "music with vocals",
+        "singing",
+        "song"
+      ],
+      "instead": "Describe sound effects and ambience only, and add voices/music in post.",
+      "seen": 1,
+      "sources": [
+        "muse_report"
+      ]
+    }
+  ]
 }

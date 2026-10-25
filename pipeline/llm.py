@@ -31,7 +31,93 @@ class LLMUnavailable(Exception):
     a pass."""
 
 
+def _clean_schema_for_gemini(s):
+    if not isinstance(s, dict):
+        return s
+    res = {}
+    for k, v in s.items():
+        if k == "additionalProperties":
+            continue
+        if k == "type" and isinstance(v, list):
+            types = [t for t in v if t != "null"]
+            res["type"] = types[0] if len(types) == 1 else "string"
+            if "null" in v:
+                res["nullable"] = True
+        elif isinstance(v, dict):
+            res[k] = _clean_schema_for_gemini(v)
+        elif isinstance(v, list):
+            res[k] = [_clean_schema_for_gemini(x) for x in v]
+        else:
+            res[k] = v
+    return res
+
+
+def _gemini_fallback(prompt: str, schema: dict, images: list[Path] | None = None) -> dict | None:
+    try:
+        import sys
+        import time
+        ws_root = str(Path(__file__).resolve().parent.parent)
+        if ws_root not in sys.path:
+            sys.path.insert(0, ws_root)
+        from PIL import Image
+        from google.genai import types
+        import blobby_pipeline.key_rotator as kr
+        rotator = kr.KeyRotator()
+
+        contents = []
+        if images:
+            for p in images:
+                p_path = Path(p)
+                if p_path.exists():
+                    try:
+                        contents.append(Image.open(p_path))
+                    except Exception:
+                        pass
+        contents.append(prompt)
+
+        gemini_schema = _clean_schema_for_gemini(schema)
+        models_to_try = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3-flash-preview"]
+        for attempt in range(len(rotator.keys)):
+            client = rotator.get_client()
+            model_name = models_to_try[attempt % len(models_to_try)]
+            try:
+                res = client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=gemini_schema,
+                    )
+                )
+                if res.text:
+                    return json.loads(res.text)
+            except Exception as err:
+                err_str = str(err)
+                if "503" in err_str or "429" in err_str or "UNAVAILABLE" in err_str:
+                    print(f"  [Gemini retry on {model_name}: {err_str[:80]}]")
+                    rotator.rotate_key()
+                    time.sleep(1.5)
+                    continue
+                print(f"  [Gemini fallback warning: {err}]")
+                break
+    except Exception as e:
+        print(f"  [Gemini fallback warning: {e}]")
+    return None
+
+
+def _try_fallback(prompt: str, schema: dict, images: list[Path] | None = None) -> dict | None:
+    if images:
+        fb = _gemini_fallback(prompt, schema, images)
+        if fb is not None:
+            return fb
+    fb = _chatgpt_fallback(prompt, schema)
+    if fb is not None:
+        return fb
+    return _gemini_fallback(prompt, schema, images)
+
+
 def _chatgpt_fallback(prompt: str, schema: dict) -> dict | None:
+
     try:
         import re
         import uuid
@@ -136,7 +222,7 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
         raise LLMUnavailable(f"Claude Code did not answer within {timeout}s")
     except OSError as e:
         if runner is subprocess.run:
-            fb = _chatgpt_fallback(prompt, schema)
+            fb = _try_fallback(prompt, schema, images)
             if fb is not None:
                 return fb
         raise LLMUnavailable(f"could not start Claude Code: {e}")
@@ -147,7 +233,7 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
         data = json.loads(out.stdout or "")
     except json.JSONDecodeError:
         if runner is subprocess.run:
-            fb = _chatgpt_fallback(prompt, schema)
+            fb = _try_fallback(prompt, schema, images)
             if fb is not None:
                 return fb
         detail = (out.stderr or out.stdout or "").strip()[:300]
@@ -155,7 +241,7 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
 
     if data.get("is_error") or data.get("subtype") != "success":
         if runner is subprocess.run:
-            fb = _chatgpt_fallback(prompt, schema)
+            fb = _try_fallback(prompt, schema, images)
             if fb is not None:
                 return fb
         detail = str(data.get("result") or data.get("subtype") or "unknown error")[:300]
@@ -163,10 +249,14 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
     answer = data.get("structured_output")
     if not isinstance(answer, dict):
         if runner is subprocess.run:
-            fb = _chatgpt_fallback(prompt, schema)
+            fb = _try_fallback(prompt, schema, images)
             if fb is not None:
                 return fb
         raise LLMUnavailable("Claude Code answered without structured output")
+    if runner is subprocess.run and "not accessible for visual inspection" in json.dumps(answer):
+        fb = _try_fallback(prompt, schema, images)
+        if fb is not None:
+            return fb
     return answer
 
 

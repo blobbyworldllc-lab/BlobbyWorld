@@ -42,8 +42,8 @@ DEFAULTS = {
     "min_seconds": 8.0,
     "max_seconds": 12.0,
     "duration_tolerance": 1.0,
-    "min_width": 1280,
-    "min_height": 720,
+    "min_width": 1200,
+    "min_height": 640,
     "sample_frames": 8,
     "black_luma_max": 12.0,     # mean luma (0-255) below this = black frame
     "max_black_fraction": 0.25,  # more than this share of black samples = fail

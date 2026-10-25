@@ -215,7 +215,7 @@ def submit(job: dict, bridge: Path) -> Path:
     img_dir = bridge / "inbox" / job_id / "images"
     for clip in job.get("clips", []):
         for img in clip.get("images", []):
-            if not os.path.isabs(img) and img.startswith("images/"):
+            if True:
                 fname = Path(img).name
                 dest = img_dir / fname
                 if not dest.exists():
@@ -224,6 +224,8 @@ def submit(job: dict, bridge: Path) -> Path:
                         if src.name == fname:
                             shutil.copy2(src, dest)
                             break
+        if clip.get("images"):
+            clip["images"] = [f"images/{Path(img).name}" for img in clip["images"]]
     path = bridge / "inbox" / f"{job_id}.json"
     _write_json(path, job)
     return path
