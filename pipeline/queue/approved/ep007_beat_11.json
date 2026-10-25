@@ -37,8 +37,8 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
-  "attempts": 0,
+  "status": "qa_passed",
+  "attempts": 4,
   "prompt_qa": {
     "pass": true,
     "scores": {
@@ -52,5 +52,14 @@
     "code_warnings": [],
     "critic_problems": []
   },
-  "planned_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Same spot on the rug, where Flamewelp already stands with his mouth open wide and the green glow, and Viv beside him, each holding a brush. New place: Cozy bedroom at night, on the rug below the floating row of tiny beds.\nACTION (one continuous shot, no cuts): Viv and Flamewelp brush the air together in one big sweep and the green glow in Flamewelp's mouth turns white while the Blobbies cheer from above. Camera: Steady medium shot of Flamewelp and Viv with the floating beds in frame above.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Flamewelp beams with a shiny white glow in his open smile, holding the red toothbrush; Viv cheers beside him; the Blobbies cheer from the floating row of beds above; hold this still for the last second.\nMood: Triumphant and sparkly.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly."
+  "planned_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Same spot on the rug, where Flamewelp already stands with his mouth open wide and the green glow, and Viv beside him, each holding a brush. New place: Cozy bedroom at night, on the rug below the floating row of tiny beds.\nACTION (one continuous shot, no cuts): Viv and Flamewelp brush the air together in one big sweep and the green glow in Flamewelp's mouth turns white while the Blobbies cheer from above. Camera: Steady medium shot of Flamewelp and Viv with the floating beds in frame above.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Flamewelp beams with a shiny white glow in his open smile, holding the red toothbrush; Viv cheers beside him; the Blobbies cheer from the floating row of beds above; hold this still for the last second.\nMood: Triumphant and sparkly.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "qa_issues": [
+    "muse: no clip"
+  ],
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_11_take1.mp4",
+  "snapshot_id": "82c309c7-e9ec-47e5-bf4d-a857462aaf8e:tn5v0z",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_11-212333e7",
+  "approved_by": "human",
+  "approval_note": "inspected, green glow turned sparkly white, triumphant cheers and headcount verified with snapshot 82c309c7-e9ec-47e5-bf4d-a857462aaf8e:tn5v0z"
 }
