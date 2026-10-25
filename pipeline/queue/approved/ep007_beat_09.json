@@ -31,5 +31,21 @@
     "Back teeth too, we brush them through!"
   ],
   "status": "approved",
-  "attempts": 0
+  "attempts": 0,
+  "prompt_qa": {
+    "pass": true,
+    "scores": {
+      "visual_clarity": 8,
+      "identity_safety": 8,
+      "physical_plausibility": 9,
+      "continuity": 8,
+      "render_risk": 8
+    },
+    "code_errors": [],
+    "code_warnings": [
+      "pronoun ('his') with 2 characters: name who does what",
+      "action is 41 words; keep it under 35"
+    ],
+    "critic_problems": []
+  }
 }

@@ -33,5 +33,19 @@
   ],
   "lyrics": [],
   "status": "approved",
-  "attempts": 0
+  "attempts": 0,
+  "prompt_qa": {
+    "pass": true,
+    "scores": {
+      "visual_clarity": 9,
+      "identity_safety": 9,
+      "physical_plausibility": 9,
+      "continuity": 9,
+      "render_risk": 8
+    },
+    "code_errors": [],
+    "code_warnings": [],
+    "critic_problems": []
+  },
+  "planned_prompt": "Keep Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nOPENING SHOT in Cozy bedroom at night: Flamewelp's bed with a nightstand, a row of tiny pastel beds under an unlit garland of paper moons, Viv's bed at the far end, a glowing ceiling lamp.\nACTION (one continuous shot, no cuts): Flamewelp yawns big, a green puff rolls out, and the Blobbies pop up in their tiny beds holding their noses. Camera: Steady medium shot of Flamewelp on his bed with the whole row of tiny beds visible beside him.\nHEADCOUNT: exactly one of each: Flamewelp, Blobbies. No clones, no extra characters. Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Flamewelp sits on his bed beside the nightstand with his mouth closed and a sheepish look; every Blobby sits up in its tiny bed holding its nose; the red toothbrush lies on the nightstand; the paper moon garland is dark; hold this still for the last second.\nMood: Funny, bright and cozy, with gentle floating sparkles.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly."
 }

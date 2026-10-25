@@ -31,6 +31,39 @@ class LLMUnavailable(Exception):
     a pass."""
 
 
+def _chatgpt_fallback(prompt: str, schema: dict) -> dict | None:
+    try:
+        import re
+        import uuid
+        import writers_room
+        if not writers_room.bridge_up():
+            return None
+        full = f"{prompt}\n\nReturn ONLY a valid JSON object matching this JSON schema with no other text, markdown fences or explanations:\n{json.dumps(schema)}"
+        session_id = f"fallback-{uuid.uuid4().hex[:8]}"
+        for attempt in range(2):
+            try:
+                msg = full if attempt == 0 else f"Fix the JSON syntax error and return valid JSON matching this schema with no trailing commas:\n{json.dumps(schema)}"
+                reply = writers_room.ask_chatgpt(msg, session=session_id)
+                text = reply.strip()
+                if text.startswith("```"):
+                    text = text.split("\n", 1)[1] if "\n" in text else text
+                    text = text.rsplit("```", 1)[0]
+                start, end = text.find("{"), text.rfind("}")
+                if start >= 0 and end > start:
+                    sub = text[start:end + 1]
+                    try:
+                        return json.loads(sub)
+                    except json.JSONDecodeError:
+                        cleaned = re.sub(r',\s*([}\]])', r'\1', sub)
+                        return json.loads(cleaned)
+            except Exception as e:
+                if attempt == 1:
+                    print(f"  [LLM fallback warning: {e}]")
+    except Exception as e:
+        print(f"  [LLM fallback warning: {e}]")
+    return None
+
+
 TIMINGS = Path(__file__).parent / "llm_timings.jsonl"
 
 
@@ -102,6 +135,10 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
             _log_timing(time.monotonic() - t0, model, prompt, False)
         raise LLMUnavailable(f"Claude Code did not answer within {timeout}s")
     except OSError as e:
+        if runner is subprocess.run:
+            fb = _chatgpt_fallback(prompt, schema)
+            if fb is not None:
+                return fb
         raise LLMUnavailable(f"could not start Claude Code: {e}")
     if runner is subprocess.run:  # real calls only; tests pass a fake runner
         _log_timing(time.monotonic() - t0, model, prompt, out.returncode == 0)
@@ -109,14 +146,26 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
     try:
         data = json.loads(out.stdout or "")
     except json.JSONDecodeError:
+        if runner is subprocess.run:
+            fb = _chatgpt_fallback(prompt, schema)
+            if fb is not None:
+                return fb
         detail = (out.stderr or out.stdout or "").strip()[:300]
         raise LLMUnavailable(f"Claude Code returned no JSON (exit {out.returncode}): {detail}")
 
     if data.get("is_error") or data.get("subtype") != "success":
+        if runner is subprocess.run:
+            fb = _chatgpt_fallback(prompt, schema)
+            if fb is not None:
+                return fb
         detail = str(data.get("result") or data.get("subtype") or "unknown error")[:300]
         raise LLMUnavailable(f"Claude Code error: {detail}")
     answer = data.get("structured_output")
     if not isinstance(answer, dict):
+        if runner is subprocess.run:
+            fb = _chatgpt_fallback(prompt, schema)
+            if fb is not None:
+                return fb
         raise LLMUnavailable("Claude Code answered without structured output")
     return answer
 

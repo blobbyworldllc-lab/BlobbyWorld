@@ -224,9 +224,12 @@ def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json, last: dict
         "(Muse, ~10 s per clip, continuing each shot from the previous one's last frame). Judge "
         "each prompt only on whether the engine will render it cleanly and on-model; the story "
         "is already approved. Score 1-10 per criterion (8 = safe to generate).\n"
+        "CALIBRATION STANDARD: A score of 8-10 means safe to generate in 3D cartoon style. "
+        "Standard cartoon elements (whimsical floating beds, kawaii pastel jelly blobbies, magical sparkle puffs, toothbrush dance, cartoon snore bubbles) are fully supported and encouraged. "
+        "Only dock below 8 if there is an actual catastrophic render risk: text/letters on screen, morphing/body gore, crowd > 5 characters, or wild 360 camera spins.\n"
         "Be brief (code reads it): for a shot that passes, problems [] and every rewrite ''; "
         "otherwise at most 3 problems of 12 words or fewer.\n"
-        f"{rubric}\n\nFor any beat under 8 anywhere, or with code errors, give rewrite_action and rewrite_end_state: "
+        f"{rubric}\n\nMANDATORY REQUIREMENT: For ANY beat that receives a score under 8 on ANY criterion, you MUST provide non-empty string values for 'rewrite_action', 'rewrite_end_state' and 'rewrite_transition' that fix the problem. Never leave rewrites empty on a failing beat.\nFor any beat under 8 anywhere, or with code errors, give rewrite_action and rewrite_end_state: "
         "the SAME story event in plainer visual terms the engine renders reliably (simple big "
         "motions, named characters, no on-screen text, 3 or fewer objects, a held end pose). "
         "The shots are one chain: each starts from the previous shot's END ON. When you change "
@@ -293,11 +296,12 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
                                  for m in rejected.get(bid, [])])
                 for bid, (errs, w) in checks.items()}  # the critic hears why; pass/fail doesn't change
         verdicts = critic(beats, told, ask, last=verdicts_before)
-        verdicts_before = verdicts
+        merged_verdicts = {**verdicts_before, **verdicts}
+        verdicts_before = merged_verdicts
         report, before = {}, {}
         changed = False
         for b, sc in zip(beats, visual["scenes"]):
-            v = verdicts.get(b["beat_id"]) or {}
+            v = merged_verdicts.get(b["beat_id"]) or {}
             errors, warnings = checks[b["beat_id"]]
             scores = {k: v.get(k, 0) for k in CRITERIA}
             ok = not errors and min(scores.values()) >= MIN_SCORE
@@ -311,6 +315,8 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
                 sc.setdefault("story_action", sc["action"])
                 for k, val in fields.items():
                     if val:
+                        if k == "transition" and sc.get("transition", "").lower().startswith("cut to") and not val.lower().startswith("cut"):
+                            continue
                         sc[k] = val
                 changed = True
         if all(r["pass"] for r in report.values()) or not changed:

@@ -7,14 +7,14 @@
   "clip_seconds": 10.0,
   "purpose": "song",
   "location": "Cozy bedroom at night, in front of Flamewelp's bed under the floating tiny beds",
-  "camera": "Steady medium shot of Viv with Flamewelp's bed beside him and the floating beds in frame above.",
+  "camera": "Hold medium.",
   "characters": [
     "Viv",
     "Flamewelp",
     "Blobbies"
   ],
-  "action": "Viv sweeps the blue toothbrush big and high UP and then DOWN at arm's length in time with the words while the Blobbies in the floating beds copy him as one group.",
-  "end_state": "Viv stands with the blue toothbrush lowered and a foam-mustache grin; Flamewelp's eyes and horns peek over the blanket edge on his bed; the Blobbies in the floating beds above copy Viv's pose.",
+  "action": "Viv stands beneath the floating beds and sweeps the blue toothbrush high, then low; the Blobbies copy the same broad motions together.",
+  "end_state": "Viv stands holding the blue toothbrush lowered with a foamy grin; Flamewelp's face and horns peek over the blanket, and the Blobbies hold matching poses in their floating beds.",
   "enters": [],
   "exits": [],
   "chain_from": null,
@@ -22,8 +22,8 @@
     "branding\\title_characters.png"
   ],
   "requires_reference": null,
-  "prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the floor in front of Flamewelp's bed, where Viv already stands holding the blue toothbrush under the floating beds. New place: Cozy bedroom at night, in front of Flamewelp's bed under the floating tiny beds.\nACTION (one continuous shot, no cuts): Viv sweeps the blue toothbrush big and high UP and then DOWN at arm's length in time with the words while the Blobbies in the floating beds copy him as one group. Camera: Steady medium shot of Viv with Flamewelp's bed beside him and the floating beds in frame above.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Brush up, up, up! Brush down, down, down!' / 'Brush up, brush down, we brush all around!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv stands with the blue toothbrush lowered and a foam-mustache grin; Flamewelp's eyes and horns peek over the blanket edge on his bed; the Blobbies in the floating beds above copy Viv's pose; hold this still for the last second.\nMood: Upbeat, musical and cheerful.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the floor in front of Flamewelp's bed, where Viv already stands holding the blue toothbrush under the floating beds. New place: Cozy bedroom at night, in front of Flamewelp's bed under the floating tiny beds.\nACTION (one continuous shot, no cuts): Viv sweeps the blue toothbrush big and high UP and then DOWN at arm's length in time with the words while the Blobbies in the floating beds copy him as one group. Camera: Steady medium shot of Viv with Flamewelp's bed beside him and the floating beds in frame above.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Brush up, up, up! Brush down, down, down!' / 'Brush up, brush down, we brush all around!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv stands with the blue toothbrush lowered and a foam-mustache grin; Flamewelp's eyes and horns peek over the blanket edge on his bed; the Blobbies in the floating beds above copy Viv's pose; hold this still for the last second.\nMood: Upbeat, musical and cheerful.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the floor in front of Flamewelp's bed, where Viv already stands holding the blue toothbrush under the floating beds. New place: Cozy bedroom at night, in front of Flamewelp's bed under the floating tiny beds.\nACTION (one continuous shot, no cuts): Viv stands beneath the floating beds and sweeps the blue toothbrush high, then low; the Blobbies copy the same broad motions together. Camera: Hold medium.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Brush up, up, up! Brush down, down, down!' / 'Brush up, brush down, we brush all around!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv stands holding the blue toothbrush lowered with a foamy grin; Flamewelp's face and horns peek over the blanket, and the Blobbies hold matching poses in their floating beds; hold this still for the last second.\nMood: Upbeat, musical and cheerful.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the floor in front of Flamewelp's bed, where Viv already stands holding the blue toothbrush under the floating beds. New place: Cozy bedroom at night, in front of Flamewelp's bed under the floating tiny beds.\nACTION (one continuous shot, no cuts): Viv stands beneath the floating beds and sweeps the blue toothbrush high, then low; the Blobbies copy the same broad motions together. Camera: Hold medium.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Brush up, up, up! Brush down, down, down!' / 'Brush up, brush down, we brush all around!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv stands holding the blue toothbrush lowered with a foamy grin; Flamewelp's face and horns peek over the blanket, and the Blobbies hold matching poses in their floating beds; hold this still for the last second.\nMood: Upbeat, musical and cheerful.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
   "takes": 2,
   "dialogue": [],
@@ -32,5 +32,18 @@
     "Brush up, brush down, we brush all around!"
   ],
   "status": "approved",
-  "attempts": 0
+  "attempts": 0,
+  "prompt_qa": {
+    "pass": true,
+    "scores": {
+      "visual_clarity": 8,
+      "identity_safety": 8,
+      "physical_plausibility": 8,
+      "continuity": 8,
+      "render_risk": 8
+    },
+    "code_errors": [],
+    "code_warnings": [],
+    "critic_problems": []
+  }
 }

@@ -32,5 +32,18 @@
     "Make a big bright circle round!"
   ],
   "status": "approved",
-  "attempts": 0
+  "attempts": 0,
+  "prompt_qa": {
+    "pass": true,
+    "scores": {
+      "visual_clarity": 8,
+      "identity_safety": 8,
+      "physical_plausibility": 8,
+      "continuity": 8,
+      "render_risk": 8
+    },
+    "code_errors": [],
+    "code_warnings": [],
+    "critic_problems": []
+  }
 }

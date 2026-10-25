@@ -7,13 +7,13 @@
   "clip_seconds": 10.0,
   "purpose": "song",
   "location": "Cozy bedroom at night, at Flamewelp's bed beside the nightstand",
-  "camera": "Steady medium shot held on Flamewelp and Viv at the bed.",
+  "camera": "Hold medium.",
   "characters": [
     "Flamewelp",
     "Viv"
   ],
-  "action": "Flamewelp and Viv sweep their brushes up and down together in time with the words.",
-  "end_state": "Flamewelp holds the red toothbrush at his chest with a held grin; Viv beside him holds the blue toothbrush and gives a thumbs-up.",
+  "action": "Flamewelp sits up from beneath the blanket with the red toothbrush already in his hand; Flamewelp and Viv sweep their toothbrushes up and down together.",
+  "end_state": "Flamewelp holds the red toothbrush at his chest with a grin; Viv stands beside him holding the blue toothbrush and giving a thumbs-up.",
   "enters": [],
   "exits": [],
   "chain_from": null,
@@ -21,8 +21,8 @@
     "branding\\title_characters.png"
   ],
   "requires_reference": null,
-  "prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Flamewelp pops out of the blanket already holding the red toothbrush, tail wagging in time with the song. New place: Cozy bedroom at night, at Flamewelp's bed beside the nightstand.\nACTION (one continuous shot, no cuts): Flamewelp and Viv sweep their brushes up and down together in time with the words. Camera: Steady medium shot held on Flamewelp and Viv at the bed.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Up and down, up and down,' / 'Little brush goes up and down!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp holds the red toothbrush at his chest with a held grin; Viv beside him holds the blue toothbrush and gives a thumbs-up; hold this still for the last second.\nMood: Joyful and bouncy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Flamewelp pops out of the blanket already holding the red toothbrush, tail wagging in time with the song. New place: Cozy bedroom at night, at Flamewelp's bed beside the nightstand.\nACTION (one continuous shot, no cuts): Flamewelp and Viv sweep their brushes up and down together in time with the words. Camera: Steady medium shot held on Flamewelp and Viv at the bed.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Up and down, up and down,' / 'Little brush goes up and down!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp holds the red toothbrush at his chest with a held grin; Viv beside him holds the blue toothbrush and gives a thumbs-up; hold this still for the last second.\nMood: Joyful and bouncy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Start with Flamewelp peeking over the blanket and Viv standing beside the bed holding the blue toothbrush; the red toothbrush rests on the nightstand. New place: Cozy bedroom at night, at Flamewelp's bed beside the nightstand.\nACTION (one continuous shot, no cuts): Flamewelp sits up from beneath the blanket with the red toothbrush already in his hand; Flamewelp and Viv sweep their toothbrushes up and down together. Camera: Hold medium.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Up and down, up and down,' / 'Little brush goes up and down!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp holds the red toothbrush at his chest with a grin; Viv stands beside him holding the blue toothbrush and giving a thumbs-up; hold this still for the last second.\nMood: Joyful and bouncy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Start with Flamewelp peeking over the blanket and Viv standing beside the bed holding the blue toothbrush; the red toothbrush rests on the nightstand. New place: Cozy bedroom at night, at Flamewelp's bed beside the nightstand.\nACTION (one continuous shot, no cuts): Flamewelp sits up from beneath the blanket with the red toothbrush already in his hand; Flamewelp and Viv sweep their toothbrushes up and down together. Camera: Hold medium.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Up and down, up and down,' / 'Little brush goes up and down!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp holds the red toothbrush at his chest with a grin; Viv stands beside him holding the blue toothbrush and giving a thumbs-up; hold this still for the last second.\nMood: Joyful and bouncy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
   "takes": 2,
   "dialogue": [],
@@ -31,5 +31,20 @@
     "Little brush goes up and down!"
   ],
   "status": "approved",
-  "attempts": 0
+  "attempts": 0,
+  "prompt_qa": {
+    "pass": true,
+    "scores": {
+      "visual_clarity": 9,
+      "identity_safety": 8,
+      "physical_plausibility": 8,
+      "continuity": 8,
+      "render_risk": 8
+    },
+    "code_errors": [],
+    "code_warnings": [
+      "pronoun ('his') with 2 characters: name who does what"
+    ],
+    "critic_problems": []
+  }
 }
