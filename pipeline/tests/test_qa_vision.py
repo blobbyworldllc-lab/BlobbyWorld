@@ -80,8 +80,12 @@ def _frame_verdict(index, present=True, identity=True, confidence="high",
 
 
 def _payload(frame_verdicts, dream_world_ok=True, prompt_rewrite=None,
-             action_shown="yes", end_state_shown="yes", story_issues=None):
+             action_shown="yes", end_state_shown="yes", story_issues=None,
+             anatomical_origin_ok=True, prop_autonomy_ok=True, pose_logic_ok=True):
     return {"frame_verdicts": frame_verdicts, "dream_world_ok": dream_world_ok,
+            "anatomical_origin_ok": anatomical_origin_ok,
+            "prop_autonomy_ok": prop_autonomy_ok,
+            "pose_logic_ok": pose_logic_ok,
             "action_shown": action_shown, "end_state_shown": end_state_shown,
             "story_issues": story_issues or [], "prompt_rewrite": prompt_rewrite}
 
@@ -760,6 +764,38 @@ class TestCheckerBlindness(QAVisionTestBase):
         self.assertEqual(result, "needs_manual_review")
         self.assertTrue(beat["qa_unavailable"], "re-checked later, not regenerated")
         self.assertEqual(beat["attempts"], 0, "no regeneration attempt is spent")
+
+
+
+class TestPreschoolAnatomicalAndLogicRollup(QAVisionTestBase):
+    """Preschool physical, anatomical, and logic gate rollup tests."""
+
+    def test_anatomical_origin_violation_fails(self):
+        payload = _payload([_frame_verdict(i) for i in range(4)], anatomical_origin_ok=False)
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        with mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            result = self.qa_vision.process(self.beat_id, self.video)
+        self.assertEqual(result, "retry")
+        beat = self._read_beat()
+        self.assertTrue(any("anatomical origin violation" in i for i in beat["qa_issues"]))
+
+    def test_prop_autonomy_violation_fails(self):
+        payload = _payload([_frame_verdict(i) for i in range(4)], prop_autonomy_ok=False)
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        with mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            result = self.qa_vision.process(self.beat_id, self.video)
+        self.assertEqual(result, "retry")
+        beat = self._read_beat()
+        self.assertTrue(any("prop autonomy violation" in i for i in beat["qa_issues"]))
+
+    def test_pose_logic_violation_fails(self):
+        payload = _payload([_frame_verdict(i) for i in range(4)], pose_logic_ok=False)
+        _install_fake_anthropic(lambda **kw: _fake_response(payload))
+        with mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            result = self.qa_vision.process(self.beat_id, self.video)
+        self.assertEqual(result, "retry")
+        beat = self._read_beat()
+        self.assertTrue(any("pose logic violation" in i for i in beat["qa_issues"]))
 
 
 if __name__ == "__main__":

@@ -134,7 +134,11 @@ class TestPromptQA(TmpCaps):
                              ("Ten balloons float up.", "counting"),
                              ("The crowd cheers for Viv.", "crowd"),
                              ("Flamewelp turns into a giant bubble.", "morph"),
-                             ("The camera does a 360 around Viv.", "camera")]:
+                             ("The camera does a 360 around Viv.", "camera"),
+                             ("A green puff rises from under the blanket.", "puff_from_blanket"),
+                             ("Viv stands beside the bed asleep.", "standing_sleep"),
+                             ("Flamewelp is asleep holding a toothbrush.", "holding_toothbrush_sleep"),
+                             ("Viv brushes Flamewelp's teeth.", "cross_brushing")]:
             with self.subTest(risk):
                 errors, _ = prompt_qa.code_check(self.beat(action))
                 self.assertTrue(any(e.startswith(risk) for e in errors), errors)

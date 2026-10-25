@@ -70,10 +70,29 @@
     "style_suffix": "original 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly",
     "ending_anchor": "final shot: Mom, Viv, and Zoom-Bot all together clearly visible in frame with the playroom background behind them",
     "banned_terms": [
-      "disney", "pixar", "dreamworks", "mickey", "elsa", "peppa", "bluey",
-      "cocomelon", "pokemon", "mario", "minion", "baby shark", "paw patrol",
-      "sesame", "elmo", "spongebob", "hello kitty", "sanrio", "nintendo",
-      "marvel", "spiderman", "batman", "moana"
+      "disney",
+      "pixar",
+      "dreamworks",
+      "mickey",
+      "elsa",
+      "peppa",
+      "bluey",
+      "cocomelon",
+      "pokemon",
+      "mario",
+      "minion",
+      "baby shark",
+      "paw patrol",
+      "sesame",
+      "elmo",
+      "spongebob",
+      "hello kitty",
+      "sanrio",
+      "nintendo",
+      "marvel",
+      "spiderman",
+      "batman",
+      "moana"
     ]
   },
   "muse": {
@@ -120,6 +139,16 @@
   "education": {
     "grade_level": 2,
     "spelling_words_per_episode": 3,
-    "math_concepts": ["counting to 100", "skip counting by 2s", "simple addition", "simple subtraction", "shapes", "comparing numbers"]
+    "math_concepts": [
+      "counting to 100",
+      "skip counting by 2s",
+      "simple addition",
+      "simple subtraction",
+      "shapes",
+      "comparing numbers"
+    ]
+  },
+  "assembly": {
+    "cold_open": false
   }
 }
