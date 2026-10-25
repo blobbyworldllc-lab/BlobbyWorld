@@ -1,0 +1,42 @@
+{
+  "episode_id": "ep007",
+  "beat_id": "ep007_beat_04",
+  "provider": "muse",
+  "start": "0:30",
+  "end": "0:40",
+  "clip_seconds": 10.0,
+  "purpose": "attempt",
+  "location": "Cozy bedroom at night, at the foot of Flamewelp's bed, with Mom in the doorway",
+  "camera": "Held medium shot on Viv, the tail and the blanket, with Mom in the doorway behind.",
+  "characters": [
+    "Viv",
+    "Flamewelp",
+    "Mom"
+  ],
+  "action": "Viv wiggles the blue toothbrush near the tail tip, the tail flicks up, and Viv tumbles back onto his bottom in surprise.",
+  "end_state": "Viv sits on the floor by the bed with the blue toothbrush still in his hand; the blanket lump shakes with giggles; Mom smiles in the doorway with a small encouraging wave.",
+  "enters": [],
+  "exits": [],
+  "chain_from": null,
+  "reference_images": [
+    "branding\\title_characters.png"
+  ],
+  "requires_reference": null,
+  "prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the foot of Flamewelp's bed, where Viv already stands holding the blue toothbrush and Mom already stands in the doorway. New place: Cozy bedroom at night, at the foot of Flamewelp's bed, with Mom in the doorway.\nACTION (one continuous shot, no cuts): Viv wiggles the blue toothbrush near the tail tip, the tail flicks up, and Viv tumbles back onto his bottom in surprise. Camera: Held medium shot on Viv, the tail and the blanket, with Mom in the doorway behind.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Viv sits on the floor by the bed with the blue toothbrush still in his hand; the blanket lump shakes with giggles; Mom smiles in the doorway with a small encouraging wave; hold this still for the last second.\nMood: Playful and funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the foot of Flamewelp's bed, where Viv already stands holding the blue toothbrush and Mom already stands in the doorway. New place: Cozy bedroom at night, at the foot of Flamewelp's bed, with Mom in the doorway.\nACTION (one continuous shot, no cuts): Viv wiggles the blue toothbrush near the tail tip, the tail flicks up, and Viv tumbles back onto his bottom in surprise. Camera: Held medium shot on Viv, the tail and the blanket, with Mom in the doorway behind.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Viv sits on the floor by the bed with the blue toothbrush still in his hand; the blanket lump shakes with giggles; Mom smiles in the doorway with a small encouraging wave; hold this still for the last second.\nMood: Playful and funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "aspect_ratio": "16:9",
+  "takes": 2,
+  "dialogue": [
+    {
+      "speaker": "Viv",
+      "line": "Tickle, tickle... oh!"
+    },
+    {
+      "speaker": "Mom",
+      "line": "Try a song, Viv!"
+    }
+  ],
+  "lyrics": [],
+  "status": "approved",
+  "attempts": 0
+}

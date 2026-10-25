@@ -167,6 +167,19 @@ class TestSong(unittest.TestCase):
         song.unlock("ep007", episodes_dir=self.tmp / "episodes")
         self.assertNotIn("locked", json.loads((self.ep / "song.json").read_text()))
 
+    def test_target_bpm_from_the_episode_settings_overrides_default(self):
+        # per episode in pipeline/episodes/<ep>/song.json, never in master_script.json
+        # (editing the approved screenplay would void the story editor's lock)
+        script = {"_song": {"settings": {"target_bpm": 96}}}
+        self.assertEqual(song.settings(script)["target_bpm"], 96)
+
+    def test_song_at_the_episodes_own_target_passes_check(self):
+        script = {**self.script, "_song": {"settings": {"target_bpm": 96}}}
+        with mock.patch("beat_sync.detect_beats", return_value={**GOOD, "tempo": 96.0}):
+            f = self.mixed([(50, 200), (10, 2000), (30, 200)])
+            c = song.check(f, script)
+            self.assertTrue(c["ok"])
+
 
 class TestLinks(unittest.TestCase):
     def test_gemini_share_links_go_through_the_browser_reader(self):

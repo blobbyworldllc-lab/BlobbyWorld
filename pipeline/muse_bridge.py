@@ -171,7 +171,7 @@ def build_job(beat: dict, images: list[str], resume_from: str | None, takes: int
         "clips": [{
             "name": f"{beat['beat_id']}_take{k}",
             "prompt": job_prompt(beat),
-            "images": images,
+            "images": [] if resume_from else images,
             "resume_from_snapshot_id": resume_from,
         } for k in range(1, takes + 1)],
     }
@@ -196,8 +196,35 @@ def build_job(beat: dict, images: list[str], resume_from: str | None, takes: int
     return job
 
 
+def stage_job_reference_images(job_id: str, bridge: Path, sources: list[Path] | None = None) -> list[str]:
+    """Copy reference images into inbox/<job_id>/images/ and return relative paths (images/<name>)."""
+    dest_dir = bridge / "inbox" / job_id / "images"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    sources = sources or canon.reference_images()
+    out = []
+    for src in sources:
+        dest = dest_dir / src.name
+        if not dest.exists() or dest.stat().st_size != src.stat().st_size:
+            shutil.copy2(src, dest)
+        out.append(f"images/{src.name}")
+    return out
+
+
 def submit(job: dict, bridge: Path) -> Path:
-    path = bridge / "inbox" / f"{job['job_id']}.json"
+    job_id = job["job_id"]
+    img_dir = bridge / "inbox" / job_id / "images"
+    for clip in job.get("clips", []):
+        for img in clip.get("images", []):
+            if not os.path.isabs(img) and img.startswith("images/"):
+                fname = Path(img).name
+                dest = img_dir / fname
+                if not dest.exists():
+                    img_dir.mkdir(parents=True, exist_ok=True)
+                    for src in canon.reference_images():
+                        if src.name == fname:
+                            shutil.copy2(src, dest)
+                            break
+    path = bridge / "inbox" / f"{job_id}.json"
     _write_json(path, job)
     return path
 

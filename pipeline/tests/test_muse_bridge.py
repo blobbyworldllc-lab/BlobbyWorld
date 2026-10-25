@@ -200,6 +200,19 @@ class TestChaining(BridgeTestBase):
         self.assertEqual(self.qa_calls[0][2], None)
         self.assertEqual(self.qa_calls[1][2], "ep950_beat_01_take1.mp4")
 
+    def test_chained_shot_passes_empty_images(self):
+        self.add_beats(2)
+        self.run_episode()
+        jobs = self.muse.seen_jobs
+        self.assertEqual(len(jobs), 2)
+        self.assertTrue(len(jobs[0]["clips"][0]["images"]) > 0)
+        self.assertEqual(jobs[1]["clips"][0]["images"], [])
+
+    def test_stage_job_reference_images_copies_to_inbox_images(self):
+        imgs = mb.stage_job_reference_images("job-test-1", self.bridge)
+        self.assertEqual(imgs, ["images/character_sheet.png"])
+        self.assertTrue((self.bridge / "inbox" / "job-test-1" / "images" / "character_sheet.png").exists())
+
     def test_episode_state_marks_generate_done(self):
         self.add_beats(1)
         self.run_episode()

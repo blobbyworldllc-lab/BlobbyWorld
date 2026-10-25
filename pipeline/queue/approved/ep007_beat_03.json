@@ -1,0 +1,41 @@
+{
+  "episode_id": "ep007",
+  "beat_id": "ep007_beat_03",
+  "provider": "muse",
+  "start": "0:20",
+  "end": "0:30",
+  "clip_seconds": 10.0,
+  "purpose": "problem",
+  "location": "Cozy bedroom at night, at Flamewelp's bed beside the nightstand",
+  "camera": "Slow push-in on Flamewelp as he flops back under the blanket.",
+  "characters": [
+    "Flamewelp",
+    "Viv"
+  ],
+  "action": "Flamewelp flops backward onto his bed and pulls the blanket over himself with a big sigh.",
+  "end_state": "Flamewelp is a lump under the blanket with only his tail tip sticking out at the foot of the bed; the red toothbrush lies on the nightstand; Viv stands by the bed holding the blue toothbrush.",
+  "enters": [],
+  "exits": [],
+  "chain_from": null,
+  "reference_images": [
+    "branding\\title_characters.png"
+  ],
+  "requires_reference": null,
+  "prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to Flamewelp's bed, where Viv already stands holding the blue toothbrush; Mom is out of frame. New place: Cozy bedroom at night, at Flamewelp's bed beside the nightstand.\nACTION (one continuous shot, no cuts): Flamewelp flops backward onto his bed and pulls the blanket over himself with a big sigh. Camera: Slow push-in on Flamewelp as he flops back under the blanket.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp is a lump under the blanket with only his tail tip sticking out at the foot of the bed; the red toothbrush lies on the nightstand; Viv stands by the bed holding the blue toothbrush; hold this still for the last second.\nMood: Gently comic, sleepy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to Flamewelp's bed, where Viv already stands holding the blue toothbrush; Mom is out of frame. New place: Cozy bedroom at night, at Flamewelp's bed beside the nightstand.\nACTION (one continuous shot, no cuts): Flamewelp flops backward onto his bed and pulls the blanket over himself with a big sigh. Camera: Slow push-in on Flamewelp as he flops back under the blanket.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp is a lump under the blanket with only his tail tip sticking out at the foot of the bed; the red toothbrush lies on the nightstand; Viv stands by the bed holding the blue toothbrush; hold this still for the last second.\nMood: Gently comic, sleepy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "aspect_ratio": "16:9",
+  "takes": 2,
+  "dialogue": [
+    {
+      "speaker": "Viv",
+      "line": "Want to brush, Flamewelp?"
+    },
+    {
+      "speaker": "Flamewelp",
+      "line": "Boooring."
+    }
+  ],
+  "lyrics": [],
+  "status": "approved",
+  "attempts": 0
+}
