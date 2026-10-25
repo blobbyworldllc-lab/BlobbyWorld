@@ -387,10 +387,69 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
     return out
 
 
+def readiness(episode: str, approved_dir: Path | None = None, episodes_dir: Path | None = None) -> dict:
+    """What stands between this episode and a master, without touching a clip:
+    each shot's state, and whether the song, intro and ffmpeg are there."""
+    s = settings()
+    approved_dir = Path(approved_dir or QUEUE_APPROVED)
+    ep_dir = Path(episodes_dir or EPISODES) / episode
+    script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    shots, waiting = [], []
+    for sc in script["scenes"]:
+        beat_id = f"{episode}_beat_{int(sc['id']):02d}"
+        f = approved_dir / f"{beat_id}.json"
+        rec = json.loads(f.read_text(encoding="utf-8-sig")) if f.exists() else {}
+        video = rec.get("video_file")
+        ready = rec.get("status") == "qa_passed" and bool(video) and Path(video).exists()
+        if not ready:
+            why = ("no record" if not rec else f"status {rec.get('status')!r}" if rec.get("status") != "qa_passed"
+                   else "clip file not on this machine")
+            waiting.append(f"{beat_id}: {why}")
+        shots.append({"beat": beat_id, "ready": ready})
+    intro = Path(s["intro"]) if Path(s["intro"]).is_absolute() else ROOT / s["intro"]
+    missing = list(waiting)
+    if not find_song(ep_dir):
+        missing.append("no song file (episodes/%s/song.m4a)" % episode)
+    if not shutil.which("ffmpeg"):
+        missing.append("ffmpeg is not installed")
+    return {"shots": shots, "ready_count": sum(x["ready"] for x in shots), "total": len(shots),
+            "intro": intro.exists(), "missing": missing, "ready": not missing}
+
+
+def wait_until_ready(episode: str, poll_seconds: float = 30, timeout_minutes: float = 240,
+                     sleep=None, **kw) -> dict:
+    """Block until every shot is qa_passed (the laptop agent finishes the last
+    clip), printing progress only when it changes."""
+    import time
+    sleep = sleep or time.sleep
+    deadline, last = time.monotonic() + timeout_minutes * 60, None
+    while True:
+        r = readiness(episode, **kw)
+        if r["ready"]:
+            return r
+        if r["ready_count"] != last:
+            print(f"  {r['ready_count']}/{r['total']} shots ready; waiting for: {'; '.join(r['missing'][:3])}")
+            last = r["ready_count"]
+        if time.monotonic() > deadline:
+            raise TimeoutError("still waiting: " + "; ".join(r["missing"]))
+        sleep(poll_seconds)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
+    ap.add_argument("--check", action="store_true", help="say what is missing and exit")
+    ap.add_argument("--when-ready", action="store_true",
+                    help="wait for the last clip, then assemble (leave it running)")
     args = ap.parse_args()
+    if args.check:
+        r = readiness(args.episode)
+        print(f"{r['ready_count']}/{r['total']} shots ready; intro {'ok' if r['intro'] else 'MISSING'}")
+        for m in r["missing"]:
+            print(f"  - {m}")
+        sys.exit(0 if r["ready"] else 1)
+    if args.when_ready:
+        wait_until_ready(args.episode)
     encoding.lower_priority()
     try:
         assemble(args.episode)
