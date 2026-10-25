@@ -1,14 +1,40 @@
 [
   {
-    "at": "2026-10-25T02:28:20+00:00",
+    "at": "2026-10-25T02:33:41+00:00",
     "source": "https://share.gemini.google/IPFATDH6GE8o",
     "seconds": 132.3,
     "tempo": 96.0,
     "sung": [
-      50.0,
-      85.0
+      [
+        50.0,
+        90.0
+      ]
     ],
     "ok": false,
+    "score": 3,
     "kept": "song"
+  },
+  {
+    "at": "2026-10-25T02:33:53+00:00",
+    "source": "https://share.gemini.google/3Vjij6j9aLep",
+    "seconds": 131.8,
+    "tempo": 110.0,
+    "sung": [
+      [
+        0.0,
+        15.0
+      ],
+      [
+        55.0,
+        75.0
+      ],
+      [
+        105.0,
+        120.0
+      ]
+    ],
+    "ok": false,
+    "score": 2,
+    "kept": "candidate"
   }
 ]

@@ -59,6 +59,13 @@ class TestSong(unittest.TestCase):
     def test_singing_is_found_where_the_voice_band_is(self):
         self.assertEqual(song.sung_window(self.mixed([(20, 200), (15, 2000), (25, 200)])), (20.0, 35.0))
 
+    def test_every_sung_stretch_is_reported(self):
+        # ep007's 110 BPM take: singing over the opening and after the song scenes too
+        f = self.mixed([(15, 2000), (40, 200), (20, 2000), (30, 200), (15, 2000), (10, 200)])
+        self.assertEqual(song.sung_stretches(f), [(0.0, 15.0), (55.0, 75.0), (105.0, 120.0)])
+        self.assertEqual(song.sung_stretches(self.mixed([(85, 200), (5, 2000)], "shout.wav")), [],
+                         "a one-word shout at the end is not a sung stretch")
+
     def test_good_song_is_saved_where_the_assembler_looks(self):
         r = self.fetch(self.mixed([(50, 200), (10, 2000), (30, 200)]), GOOD)
         self.assertTrue(r["ok"], r)
@@ -72,13 +79,21 @@ class TestSong(unittest.TestCase):
         self.assertFalse(r["ok"])
         fix = Path(r["fix_file"]).read_text()
         self.assertIn("make it exactly 110 BPM", fix)
-        self.assertIn("it is at 1:10-1:20; sing the lyrics exactly from 0:50 to 1:00", fix)
+        self.assertIn("I hear singing at 1:10-1:20; sing the lyrics only from 0:50 to 1:00", fix)
         self.assertIn("Keep the length (1:30) exactly as they are.", fix)
 
     def test_half_tempo_reading_counts_as_the_real_beat(self):
         r = self.fetch(self.mixed([(50, 200), (10, 2000), (30, 200)]), {"tempo": 55.0, "duration": 90.0})
         self.assertEqual(r["tempo"], 110.0)
         self.assertTrue(r["tempo_ok"])
+
+    def test_when_none_passes_the_lyrics_in_place_win(self):
+        in_place = self.fetch(self.mixed([(50, 200), (10, 2000), (30, 200)], "a.wav"),
+                              {"tempo": 96.0, "duration": 90.0})                  # tempo off
+        moved = self.fetch(self.mixed([(15, 2000), (75, 200)], "b.wav"), GOOD)    # singing off
+        self.assertEqual(in_place["kept"], "song")
+        self.assertEqual(moved["kept"], "candidate")
+        self.assertTrue((self.ep / "song.wav").exists())
 
     def test_a_passing_song_is_never_replaced_by_a_failing_one(self):
         good = self.fetch(self.mixed([(50, 200), (10, 2000), (30, 200)], "a.wav"), GOOD)

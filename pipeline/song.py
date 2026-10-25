@@ -135,13 +135,15 @@ def fix_text(report: dict, script: dict) -> str:
                       f"({secs} seconds).")
     if report["sung_ok"]:
         keep.append(f"the singing at {_mmss(start)}-{_mmss(end)}")
-    elif report["sung"] is None:
+    elif not report["sung"]:
         change.append(f"Singing: I can't hear the lyrics; sing them clearly from {_mmss(start)} to "
                       f"{_mmss(end)}, instrumental only before and after.")
     else:
-        change.append(f"Singing: it is at {_mmss(report['sung'][0])}-{_mmss(report['sung'][1])}; sing "
-                      f"the lyrics exactly from {_mmss(start)} to {_mmss(end)}, instrumental only "
-                      "before and after.")
+        spans = [f"{_mmss(a)}-{_mmss(b)}" for a, b in report["sung"]]
+        heard = spans[0] if len(spans) == 1 else ", ".join(spans[:-1]) + " and " + spans[-1]
+        change.append(f"Singing: I hear singing at {heard}; sing the lyrics only from {_mmss(start)} "
+                      f"to {_mmss(end)}, with no singing or humming before {_mmss(start)} or after "
+                      f"{_mmss(end)} (instrumental only there, characters talk over it).")
     return ("Make a new version of this same song (same lyrics, same style and melody idea) "
             "with these changes:\n- " + "\n- ".join(change)
             + ("\nKeep " + " and ".join(", ".join(keep).rsplit(", ", 1)) + " exactly as they are."
@@ -272,9 +274,12 @@ def duration(path: Path) -> float:
         raise SongProblem(f"{path.name} is not a playable audio file")
 
 
-def sung_window(path: Path, step: float = 5.0) -> tuple[float, float] | None:
-    """Where the singing is: the stretch where the 1-3 kHz voice band carries
-    far more of the sound than in the instrumental parts."""
+def sung_stretches(path: Path, step: float = 5.0, min_len: float = 10.0,
+                   max_gap: float = 10.0) -> list[tuple[float, float]]:
+    """Every stretch with singing: where the 1-3 kHz voice band carries well
+    over twice its share in the quietest (instrumental) quarter of the song.
+    Gaps up to max_gap are bridged (a breath between lines); stretches shorter
+    than min_len are ignored (a one-word shout at the end)."""
     import numpy as np
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000",
                           "-f", "s16le", "-"], capture_output=True, check=True).stdout
@@ -286,12 +291,23 @@ def sung_window(path: Path, step: float = 5.0) -> tuple[float, float] | None:
         f = np.fft.rfftfreq(n, 1 / sr)
         shares.append(p[(f >= 1000) & (f < 3000)].sum() / max(p.sum(), 1e-9))
     if not shares:
-        return None
+        return []
     shares = np.array(shares)
-    sung = np.where(shares > max(2.5 * np.median(shares), 0.1))[0]
-    if len(sung) == 0:
-        return None
-    return float(sung[0] * step), float((sung[-1] + 1) * step)
+    loud = np.where(shares > max(2 * np.percentile(shares, 25), 0.1))[0]
+    runs = []
+    for i in loud:
+        t0, t1 = i * step, (i + 1) * step
+        if runs and t0 - runs[-1][1] <= max_gap:
+            runs[-1][1] = t1
+        else:
+            runs.append([t0, t1])
+    return [(float(a), float(b)) for a, b in runs if b - a >= min_len]
+
+
+def sung_window(path: Path) -> tuple[float, float] | None:
+    """The longest sung stretch (None if no singing)."""
+    runs = sung_stretches(path)
+    return max(runs, key=lambda r: r[1] - r[0]) if runs else None
 
 
 def check(path: Path, script: dict) -> dict:
@@ -304,15 +320,18 @@ def check(path: Path, script: dict) -> dict:
     secs, tempo = float(grid["duration"]), float(grid["tempo"])
     # a beat tracker can lock onto half or double the real beat
     tempo = min((tempo, tempo * 2, tempo / 2), key=lambda t: abs(t - s["target_bpm"]))
-    sung = sung_window(path)
+    runs = sung_stretches(path)
     r = {"seconds": round(secs, 1), "episode_seconds": want, "tempo": round(tempo, 1),
-         "target_bpm": s["target_bpm"], "sung": [round(t, 1) for t in sung] if sung else None,
+         "target_bpm": s["target_bpm"], "sung": [[round(a, 1), round(b, 1)] for a, b in runs],
          "song_scenes": [round(start, 1), round(end, 1)],
          "tempo_ok": abs(tempo - s["target_bpm"]) <= s["bpm_tolerance"],
          "length_ok": abs(secs - want) <= s["length_tolerance"],
-         "sung_ok": bool(sung) and abs(sung[0] - start) <= s["sung_tolerance"]
-         and abs(sung[1] - end) <= s["sung_tolerance"]}
+         "sung_ok": len(runs) == 1 and abs(runs[0][0] - start) <= s["sung_tolerance"]
+         and abs(runs[0][1] - end) <= s["sung_tolerance"]}
     r["ok"] = r["tempo_ok"] and r["length_ok"] and r["sung_ok"]
+    # which version to keep when none passes: lyrics over the song scenes
+    # matter most (the pictures act them out), then tempo, then length
+    r["score"] = 2 * r["sung_ok"] + r["tempo_ok"] + r["length_ok"]
     return r
 
 
@@ -332,8 +351,9 @@ def fetch(episode: str, source: str, episodes_dir: Path | None = None, download=
     ext = got.suffix.lower() if got.suffix.lower() in AUDIO_EXT else ".mp3"
     log_file = ep_dir / "songs.json"
     log = json.loads(log_file.read_text(encoding="utf-8")) if log_file.exists() else []
-    kept_ok = any(e.get("kept") == "song" and e.get("ok") for e in log) and any(ep_dir.glob("song.*"))
-    if report["ok"] or not kept_ok:  # never replace a passing song with a failing one
+    kept = [e for e in log if e.get("kept") == "song"]
+    current = kept[-1].get("score", 4 if kept[-1].get("ok") else 0) if kept and any(ep_dir.glob("song.*")) else -1
+    if report["score"] >= current:  # never replace a song with a worse one
         for old in ep_dir.glob("song.*"):
             old.unlink()
         dest, report["kept"] = ep_dir / f"song{ext}", "song"
@@ -347,7 +367,7 @@ def fetch(episode: str, source: str, episodes_dir: Path | None = None, download=
         report["fix_file"] = str(fix)
     report["took_seconds"] = round(time.monotonic() - t0, 1)
     log.append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": source,
-                **{k: report[k] for k in ("seconds", "tempo", "sung", "ok", "kept")}})
+                **{k: report[k] for k in ("seconds", "tempo", "sung", "ok", "score", "kept")}})
     log_file.write_text(json.dumps(log, indent=2), encoding="utf-8")
     return report
 
@@ -374,14 +394,14 @@ def main():
     mark = {True: "OK  ", False: "FIX "}
     print(f"[{mark[r['tempo_ok']]}] tempo  {r['tempo']:.0f} BPM (target {r['target_bpm']})")
     print(f"[{mark[r['length_ok']]}] length {_mmss(r['seconds'])} (episode {_mmss(r['episode_seconds'])})")
-    print(f"[{mark[r['sung_ok']]}] sung   " + (f"{_mmss(r['sung'][0])}-{_mmss(r['sung'][1])}" if r["sung"]
-                                               else "not found")
+    print(f"[{mark[r['sung_ok']]}] sung   " + (", ".join(f"{_mmss(a)}-{_mmss(b)}" for a, b in r["sung"])
+                                               or "not found")
           + f" (song scenes {_mmss(r['song_scenes'][0])}-{_mmss(r['song_scenes'][1])})")
     if r["ok"]:
         print(f"Song OK: saved {r['file']} ({r['took_seconds']} s)")
     else:
-        print(("Kept the earlier passing song; this one is saved as " if r["kept"] == "candidate"
-               else "Saved for now as ") + f"{r['file']} ({r['took_seconds']} s)")
+        print(("Kept the earlier, better song; this one is saved as " if r["kept"] == "candidate"
+               else "Best so far, saved as ") + f"{r['file']} ({r['took_seconds']} s)")
         print(f"\nPaste this into the same Gemini chat ({r['fix_file']}):\n")
         print(Path(r["fix_file"]).read_text(encoding="utf-8"))
 
