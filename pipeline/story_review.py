@@ -52,6 +52,13 @@ CRITERIA = {
     "song_sync": "The song is catchy and simple to sing along to, and every song scene shows "
                  "what its lyrics say (sing 'jump' -> they jump), so the words and the "
                  "pictures teach the same thing.",
+    "real_world_logic": "Everyday logic holds, as a parent would check it: teeth are brushed at "
+                        "the bathroom sink (scenes go to the bathroom, then back); everyone brushes "
+                        "with their OWN brush and nobody brushes another's teeth unless the "
+                        "lesson is helping; going to sleep means lying in bed with the brush put "
+                        "away; nobody stands, dances or holds props while 'asleep'; what a "
+                        "character holds, wears and where they are never changes without a shot "
+                        "that shows it; gas, smoke or green puffs are not a body-noise joke.",
     "filmable": "Each scene is one simple action an AI video engine renders cleanly in 10 "
                 "seconds: one main mover, no prop hand-offs or throws, nobody entering and "
                 "leaving in the same shot, no tiny hand work or mouth close-ups, no written "
@@ -81,6 +88,13 @@ OUTLINE_CRITERIA = {
                  "time it returns (repeating it unchanged counts against this).",
     "song_sync": "The song beats act out the song_hook lines in order (sing 'up' -> brush up), "
                  "and the song helps the story, not a pause in it.",
+    "real_world_logic": "Everyday logic holds, as a parent would check it: teeth are brushed at "
+                        "the bathroom sink (beats go to the bathroom, then back); everyone brushes "
+                        "with their OWN brush and nobody brushes another's teeth unless the "
+                        "lesson is helping; going to sleep means lying in bed with the brush put "
+                        "away; nobody stands, dances or holds props while 'asleep'; what a "
+                        "character holds, wears and where they are never changes without a shot "
+                        "that shows it; gas, smoke or green puffs are not a body-noise joke.",
     "filmable": "Each beat is one big, simple picture an AI video engine renders cleanly: one "
                 "main mover, no prop hand-offs or throws, no tiny hand work or mouth close-ups, "
                 "no written words.",

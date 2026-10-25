@@ -105,7 +105,7 @@ class TestAssembleWithColdOpen(unittest.TestCase):
 
         config = json.loads(json.dumps(ae.CONFIG))
         config["video"].update(width=640, height=360)
-        config["assembly"] = {"intro": str(intro), "work_width": 640, "work_height": 360}
+        config["assembly"] = {"intro": str(intro), "work_width": 640, "work_height": 360, "cold_open": True}
         with mock.patch.object(ae, "CONFIG", config), \
                 mock.patch.object(ae.voices, "_edge_tts", fake_tts(0.6)), \
                 mock.patch.object(ae.voices, "CACHE", tmp / "voice_cache"):

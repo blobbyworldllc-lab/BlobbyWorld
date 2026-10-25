@@ -132,6 +132,11 @@ class TestCaptions(unittest.TestCase):
 
 
 
+class TestDefaults(unittest.TestCase):
+    def test_cold_open_is_opt_in(self):
+        self.assertFalse(ae.DEFAULTS["cold_open"], "ep007: the 3 s teaser read as a random clip before the intro")
+
+
 class TestReadiness(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="ready_"))

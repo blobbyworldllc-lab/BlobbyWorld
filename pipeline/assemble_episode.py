@@ -39,6 +39,7 @@ if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
 import beat_sync  # noqa: E402
+import episode_review  # noqa: E402
 import encoding  # noqa: E402
 import upscale  # noqa: E402
 import voices  # noqa: E402
@@ -63,7 +64,7 @@ DEFAULTS = {
     "beat_sync": True,
     "beat_sync_max_trim_seconds": 0.6,
     # Teaser of the best moment before the intro jingle (hooks in the first seconds).
-    "cold_open": True,
+    "cold_open": False,  # off: its 3 s teaser read as a random clip before the intro (ep007 feedback)
     "cold_open_seconds": 3.5,
     # Redraw Muse's 1080p clips at 4K with Real-ESRGAN (falls back to a sharpened
     # lanczos resize when the engine is not installed).
@@ -215,6 +216,7 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
     beat_ids = [f"{episode}_beat_{int(sc['id']):02d}" for sc in script["scenes"]]
     clips = require_qa_passed(beat_ids, approved_dir)  # raises before any work
+    episode_review.require_passed(episode, clips, ep_dir.parent)  # the cut must make sense, shot after shot
 
     work = ep_dir / "assembly"
     if work.exists():
@@ -412,6 +414,13 @@ def readiness(episode: str, approved_dir: Path | None = None, episodes_dir: Path
         missing.append("no song file (episodes/%s/song.m4a)" % episode)
     if not shutil.which("ffmpeg"):
         missing.append("ffmpeg is not installed")
+    if not waiting:
+        try:
+            episode_review.require_passed(episode, [Path(json.loads((approved_dir / f"{x['beat']}.json")
+                                                                   .read_text(encoding="utf-8-sig"))["video_file"])
+                                                    for x in shots], ep_dir.parent)
+        except episode_review.EpisodeReviewBlocked as e:
+            missing.append(str(e))
     return {"shots": shots, "ready_count": sum(x["ready"] for x in shots), "total": len(shots),
             "intro": intro.exists(), "missing": missing, "ready": not missing}
 

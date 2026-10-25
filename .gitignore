@@ -58,3 +58,8 @@ pipeline/upscale_cache/
 tools/
 pipeline/idea_log.json
 pipeline/llm_timings.jsonl
+# Review sheets and the episode review: small pictures/notes so the finished cut can be checked from anywhere
+!pipeline/episodes/**/review/
+!pipeline/episodes/**/review/*.jpg
+!pipeline/episodes/**/review/review.json
+!pipeline/episodes/**/episode_review.json
