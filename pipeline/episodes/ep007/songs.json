@@ -74,5 +74,25 @@
     "quality": 2.99,
     "kept": "take",
     "error": null
+  },
+  {
+    "at": "2026-10-25T03:08:03+00:00",
+    "source": "https://share.gemini.google/maIw7w2L9ApA",
+    "seconds": 126.7,
+    "tempo": 110.0,
+    "sung": [
+      [
+        60.0,
+        75.0
+      ]
+    ],
+    "beat_clarity": 0.98,
+    "vocal_clarity": 1.62,
+    "peak_db": -0.0,
+    "ok": false,
+    "score": 3,
+    "quality": 2.6,
+    "kept": "take",
+    "error": null
   }
 ]
