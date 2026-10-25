@@ -1,4 +1,5 @@
-"""Tests for preschool physical, anatomical, and story plausibility gates in story_lint."""
+"""Preschool physical/anatomical plausibility cases, now enforced by the general rules in story_lint.lint_world
+(and the world_model engine) instead of per-character patterns."""
 
 import unittest
 import story_lint
@@ -70,7 +71,7 @@ class TestPreschoolLogicGates(unittest.TestCase):
             end_state="Viv stands beside the bed asleep with a sleepy smile."
         )
         res = story_lint.lint(s)
-        self.assertTrue(any("cannot sleep while standing" in e for e in res["errors"]), res["errors"])
+        self.assertTrue(any("asleep means lying in bed" in e for e in res["errors"]), res["errors"])
 
     def test_holding_toothbrush_while_asleep_fails(self):
         s = _sample_script(
@@ -78,7 +79,7 @@ class TestPreschoolLogicGates(unittest.TestCase):
             end_state="Flamewelp is asleep holding a red toothbrush in his hand."
         )
         res = story_lint.lint(s)
-        self.assertTrue(any("cannot hold a toothbrush while asleep" in e for e in res["errors"]), res["errors"])
+        self.assertTrue(any("asleep means lying in bed" in e for e in res["errors"]), res["errors"])
 
     def test_puff_from_blanket_fails(self):
         s = _sample_script(
@@ -86,7 +87,7 @@ class TestPreschoolLogicGates(unittest.TestCase):
             end_state="Flamewelp looks surprised."
         )
         res = story_lint.lint(s)
-        self.assertTrue(any("puffs or smoke must emerge strictly from the character's open mouth" in e for e in res["errors"]), res["errors"])
+        self.assertTrue(any("reads as a body noise" in e for e in res["errors"]), res["errors"])
 
     def test_cross_brushing_fails(self):
         s = _sample_script(
@@ -94,7 +95,7 @@ class TestPreschoolLogicGates(unittest.TestCase):
             end_state="Flamewelp grins."
         )
         res = story_lint.lint(s)
-        self.assertTrue(any("cross-brushing violation" in e for e in res["errors"]), res["errors"])
+        self.assertTrue(any("uses their own" in e for e in res["errors"]), res["errors"])
 
     def test_clean_action_and_mouth_puff_passes(self):
         s = _sample_script(

@@ -174,6 +174,45 @@ def autofix(script: dict, bible: dict | None = None) -> tuple[dict, list[str]]:
     return script, changes
 
 
+BRUSHING = re.compile(r"\b(brush(?:es|ed|ing)?|toothbrush(?:es)?)\b", re.I)
+TEETH_TALK = re.compile(r"\b(teeth|tooth|mouth|gums|smile)\b", re.I)
+BATHROOM = re.compile(r"\b(bathroom|sink|mirror|basin|washroom)\b", re.I)
+SLEEPING = re.compile(r"\b(asleep|sleeps|sleeping|falls? asleep|snor\w+|dozes?|dreams?)\b", re.I)
+UPRIGHT = re.compile(r"\b(stand\w*|dance\w*|hold\w*|clutch\w*|waves?|sweeps?|jump\w*|skips?|march\w*)\b", re.I)
+BODY_GAS = re.compile(r"\b(gas|puffs?|clouds?|smoke|stink\w*|toots?|farts?)\b[^.]{0,60}\b(bottom|butt|behind|rear|"
+                      r"back end|tushy|pants|blankets?|bedding|sheets?|groin|lower body|under the covers)\b|\b(bottom|butt|behind|rear|back end|tushy|pants|blankets?|bedding|sheets?|groin|lower body)\b[^.]{0,60}\b"
+                      r"(gas|puffs?|clouds?|smoke|toots?|farts?)\b", re.I)
+BRUSHES_OTHER = re.compile(r"\b([A-Z][a-z]+)\b (?:brush(?:es|ing)?|scrub(?:s|bing)?) (?:the )?\b([A-Z][a-z]+)(?:'s)? (?:teeth|tooth)", )
+
+
+def lint_world(script: dict) -> list[str]:
+    """Everyday logic a parent would check, from the screenplay's own words.
+    ep007 passed every other gate with teeth brushed in bed, a dragon's teeth
+    brushed with Viv's brush and everyone standing 'asleep' holding brushes."""
+    errors = []
+    scenes = script.get("scenes") or []
+    for sc in scenes:
+        sid = f"scene {sc.get('id')}"
+        action = str(sc.get("action") or "")
+        end = str(sc.get("end_state") or "")
+        both = f"{action} {end}"
+        where = str(sc.get("location") or "")
+        if BRUSHING.search(both) and TEETH_TALK.search(both) and not BATHROOM.search(where):
+            errors.append(f"{sid}: teeth are brushed in '{where[:50]}'; brushing happens at the bathroom sink "
+                          "(add a scene that goes to the bathroom, and one that comes back)")
+        if SLEEPING.search(both) and UPRIGHT.search(both):
+            errors.append(f"{sid}: someone is asleep or going to sleep while also standing, dancing or holding "
+                          "something; asleep means lying in bed with nothing in their hands")
+        if BODY_GAS.search(both):
+            errors.append(f"{sid}: a puff or gas near a character's bottom reads as a body noise; "
+                          "magic must come from a mouth, wand, wings or the sky")
+        m = BRUSHES_OTHER.search(both)
+        if m and m.group(1) != m.group(2):
+            errors.append(f"{sid}: {m.group(1)} brushes {m.group(2)}'s teeth; each character uses their own "
+                          "brush on their own teeth")
+    return errors
+
+
 def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> dict:
     """Return {"errors": [...], "warnings": [...]}; no errors means PASS."""
     muse = muse or {"clip_seconds_min": 10, "clip_seconds_max": 20}
@@ -313,32 +352,6 @@ def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> d
         if i == 0 and SLOW_OPEN.search(action):
             errors.append(f"scene 1 opens slowly ({SLOW_OPEN.search(action).group(0)!r}); start "
                           "mid-action with the problem already happening")
-        # Physical & Anatomical Plausibility Gates (Preschool Logic)
-        full_text = f"{action} {sc.get('end_state', '')}".lower()
-
-        # 1. Sleeping characters must be lying down in bed, never standing or holding active action props
-        for name in sc.get("characters", []):
-            c_lower = name.lower()
-            is_sleeping = bool(re.search(rf"\b{c_lower}\b[^\.;]{{0,60}}\b(asleep|sleep|sleeping)\b", full_text) or
-                              re.search(rf"\b(asleep|sleep|sleeping)\b[^\.;]{{0,60}}\b{c_lower}\b", full_text))
-            if is_sleeping:
-                if re.search(rf"\b{c_lower}\b[^\.;]{{0,60}}\b(stand|standing|stands)\b", full_text) or \
-                   re.search(rf"\b(stand|standing|stands)\b[^\.;]{{0,60}}\b{c_lower}\b", full_text):
-                    errors.append(f"{sid}: {name} cannot sleep while standing; sleeping characters must be tucked in or lying down in bed")
-                if "toothbrush" in full_text and ("hold" in full_text or "holding" in full_text) and \
-                   re.search(rf"\b{c_lower}\b[^\.;]{{0,60}}\b(hold|holding)\b[^\.;]{{0,30}}\b(brush|toothbrush)\b", full_text):
-                    errors.append(f"{sid}: {name} cannot hold a toothbrush while asleep; toothbrushes must be set down on the nightstand or sink")
-
-        # 2. Puff / Gas / Smoke anatomical origin: must explicitly emerge from mouth / yawn / burp
-        if any(w in full_text for w in ("puff", "smoke", "gas")):
-            if any(w in full_text for w in ("blanket", "lower body", "bedding", "groin", "under the blanket")):
-                errors.append(f"{sid}: puffs or smoke must emerge strictly from the character's open mouth (burp/yawn), never from blankets, bedding, or the lower body")
-
-        # 3. Toothbrush hygiene and autonomy: characters brush their own teeth, no cross-brushing
-        if "brush" in full_text and "teeth" in full_text:
-            if re.search(r"\b(viv|wibbles|mom)\s+(brushes|scrubs|sweeps\s+brush\s+toward)\s+(flamewelp|dragon)", full_text):
-                errors.append(f"{sid}: cross-brushing violation; characters must hold and brush their own teeth independently, never shove a brush into another character's mouth")
-
         prev = sc
 
     # Arc shape.
@@ -365,6 +378,7 @@ def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> d
         errors.append(f"cold open uses scene {cold} ({by_id[cold]['purpose']}): the teaser before "
                       "the intro would give away the ending; pick the funniest setback instead")
 
+    errors += lint_world(script)
     song_errors, song_warnings = lint_song(script)
     errors += song_errors
     warnings += song_warnings

@@ -83,7 +83,12 @@ def stage_story_review(episode: str):
     def gate(ep):  # flow rules + what Muse can render, on the draft itself
         result = lint_episode(ep)
         draft = json.loads((BASE / "episodes" / ep / "master_script.json").read_text(encoding="utf-8-sig"))
-        return {**result, "errors": result["errors"] + prompt_qa.script_render_errors(draft)}
+        import world_model  # everyday logic: where, pose, props, ownership, magic (commonsense.json)
+        try:
+            logic = world_model.errors_for(ep)
+        except Exception as e:  # fail closed: a gate that cannot run is not a pass
+            raise SystemExit(f"Everyday-logic check could not run ({e}); re-run when it can.")
+        return {**result, "errors": result["errors"] + prompt_qa.script_render_errors(draft) + logic}
     result = gate(episode)
     fixes = 0
     while result["errors"] and fixes < 2:

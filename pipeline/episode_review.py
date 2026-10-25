@@ -106,8 +106,9 @@ def _review_batch(scenes: list[dict], prev_end: dict, frames: dict[int, list[Pat
         lines.append(_scene_text(sc, prev_end.get(int(sc["id"]))))
         images += paths
         lines.append("  frames (start, middle, end): " + ", ".join(str(p) for p in paths))
+    import world_model
     prompt = ("You are the continuity supervisor for a toddler cartoon (Blobby World). Look at the frames "
-              "of each scene (open the image files) and judge them.\n\n" + CHECKLIST + "\n\n"
+              "of each scene (open the image files) and judge them.\n\n" + CHECKLIST + "\n\n" + world_model.rules_text() + "\n\n"
               + "\n".join(lines) + "\n\nReturn one entry per scene, with an empty problems list when it is clean.")
     return llm.claude_code_json(prompt, REVIEW_SCHEMA, images)["scenes"]
 
@@ -149,13 +150,22 @@ def review(episode: str, approved_dir: Path | None = None, episodes_dir: Path | 
     report = {"episode": episode, "clips_sha": clips_sha(clips), "verdict": "fail" if failed else "pass",
               "scenes": {str(k): v for k, v in results.items()}, "failed_scenes": sorted(failed)}
     (ep_dir / "episode_review.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    flag_failed(episode, failed, approved_dir)
+    flag_failed(episode, failed, approved_dir, ep_dir / "episode_review_findings.jsonl")
     return report
 
 
-def flag_failed(episode: str, failed: dict[int, list[dict]], approved_dir: Path | None = None) -> None:
-    """Put each failed shot's status and fixes on its queue record: it must be regenerated."""
+FINDINGS = BASE / "commonsense_findings.jsonl"
+
+
+def flag_failed(episode: str, failed: dict[int, list[dict]], approved_dir: Path | None = None,
+                findings: Path | None = None) -> None:
+    """Put each failed shot's status and fixes on its queue record: it must be regenerated.
+    Every finding is also logged, so recurring mistakes can become common-sense cards."""
     approved_dir = Path(approved_dir or QUEUE_APPROVED)
+    with (findings or FINDINGS).open("a", encoding="utf-8") as log:
+        for sid, problems in failed.items():
+            for p in problems:
+                log.write(json.dumps({"episode": episode, "scene": sid, **p}, ensure_ascii=False) + "\n")
     for sid, problems in failed.items():
         f = approved_dir / f"{episode}_beat_{sid:02d}.json"
         if not f.exists():
