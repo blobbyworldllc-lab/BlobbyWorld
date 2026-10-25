@@ -179,12 +179,32 @@ class TestResume(unittest.TestCase):
         changed = copy.deepcopy(SAMPLE)
         changed["title"] = "Other"
         self.assertIsNone(sr.saved_review(d, changed), "a changed script is reviewed again")
+        with mock.patch.object(sr, "SCRIPT_RULES", sr.SCRIPT_RULES + "- new rule\n"):
+            self.assertIsNone(sr.saved_review(d, SAMPLE), "a changed editor reviews it again")
         reviewer = FakeReviewer(_scores())
         revise = mock.Mock(side_effect=lambda e, s, n: copy.deepcopy(s))
         script, out, history = sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer, first=first)
         self.assertEqual(len(reviewer.prompts), 1, "the saved review is not repeated")
         self.assertIn("song_sync 6/10", revise.call_args[0][2])
         self.assertEqual(out["verdict"], "pass")
+
+
+class TestEditorKnowsTheRules(unittest.TestCase):
+    def test_editor_is_told_the_rules_the_code_enforces(self):
+        p = sr.build_prompt(SAMPLE)
+        self.assertIn("never ask for a fix that breaks one", p)
+        self.assertIn("Only scenes with purpose 'song' carry lyrics", p)
+        self.assertIn("At most 3 characters on screen", p)
+        self.assertIn("22 words or fewer", sr.build_prompt(SAMPLE, kind="outline"))
+
+    def test_rules_named_to_the_editor_match_the_code(self):
+        import outline
+        import story_lint
+        self.assertEqual(story_lint.MAX_DIALOGUE_WORDS, 22)
+        self.assertEqual(story_lint.MAX_HOOK_DIALOGUE_WORDS, 12)
+        self.assertEqual((outline.MAX_BEAT_WORDS, outline.MAX_BEAT_COMMAS, outline.MAX_RUNNING_GAGS),
+                         (22, 2, 3))
+        self.assertEqual((outline.MIN_BEATS, outline.MAX_BEATS), (10, 13))
 
 
 if __name__ == "__main__":

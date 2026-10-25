@@ -28,7 +28,7 @@ if str(BASE) not in sys.path:
 import canon  # noqa: E402
 import llm  # noqa: E402
 from analytics import learnings_text  # noqa: E402
-from story_lint import lint  # noqa: E402
+from story_lint import MAX_CHARACTERS, MAX_DIALOGUE_WORDS, MAX_HOOK_DIALOGUE_WORDS, lint  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 
@@ -147,6 +147,30 @@ def _previous_block(previous: dict | None) -> str:
             "was wrong. New notes only for real new problems.\n\n")
 
 
+# The rules the code enforces (story_lint, outline_lint, outline.follows).
+# The editor must know them: on Episode 7 it asked four rounds running for a
+# sung line on the solution scene and a 4th character in the last shot, the
+# code threw out every rewrite that did it, and song_sync never moved.
+SCRIPT_RULES = (
+    "RULES THE CODE ENFORCES (a rewrite that breaks one is thrown away, so never ask for a fix "
+    "that breaks one; if the best fix would, give the best fix that keeps them, and don't mark "
+    "the script down for following them):\n"
+    "- Scene count, order, each scene's purpose and its outline characters are fixed by the "
+    "approved outline; a scene may add characters only up to the limit.\n"
+    f"- At most {MAX_CHARACTERS} characters on screen per scene (the Blobbies count as one).\n"
+    "- Only scenes with purpose 'song' carry lyrics; they are consecutive and together are exactly "
+    "song.lyrics; every other scene has lyrics [] (its lines are spoken, not sung).\n"
+    f"- Scene 1 opens mid-action; at most {MAX_HOOK_DIALOGUE_WORDS} words of dialogue in scene 1 "
+    f"and {MAX_DIALOGUE_WORDS} in any other.\n"
+    "- One action per 10-second shot; no villains or schemes; bible characters only.\n\n")
+OUTLINE_RULES = (
+    "RULES THE CODE ENFORCES (a rewrite that breaks one is thrown away, so never ask for a fix "
+    "that breaks one): 10-13 beats in arc order (hook first, celebration last, problem and "
+    "solution present, an attempt or setback between); at most 3 characters per beat (the Blobbies "
+    "count as one); each beat one action, 22 words or fewer, at most 2 commas, no 'then'; at most "
+    "3 running gags; bible characters only; no villains.\n\n")
+
+
 def build_prompt(script: dict, kind: str = "script", previous: dict | None = None) -> str:
     cast = "\n".join(f"- {e['name']}: {e.get('role', '')}"
                      + (f" ({e['locks']['age']})" if (e.get("locks") or {}).get("age") else "")
@@ -159,7 +183,8 @@ def build_prompt(script: dict, kind: str = "script", previous: dict | None = Non
         f"episode {'outline' if kind == 'outline' else 'script'} as a tough, specific editor.\n\n"
         + (OUTLINE_NOTE if kind == "outline" else "")
         + f"CAST:\n{cast}\n\n"
-        "Score each criterion 1-10 (7 = good enough to ship, 9+ = hit quality). Be honest; "
+        + (OUTLINE_RULES if kind == "outline" else SCRIPT_RULES)
+        + "Score each criterion 1-10 (7 = good enough to ship, 9+ = hit quality). Be honest; "
         "a generous score lets a weak episode spend production time.\n"
         f"{rubric}\n\n"
         "For every scene that drags the score down, give scene_notes: the concrete problem "
@@ -186,21 +211,31 @@ def script_sha(script: dict) -> str:
     return hashlib.sha256(json.dumps(script, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
+def editor_version() -> str:
+    """Changes whenever the editor's rubric or rules change, so a re-run never
+    resumes from notes the current editor wouldn't give."""
+    import hashlib
+    text = json.dumps([CRITERIA, OUTLINE_CRITERIA, SCRIPT_RULES, OUTLINE_RULES, OUTLINE_NOTE])
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
 def saved_review(ep_dir: Path, script: dict) -> dict | None:
-    """The saved story_ai_review.json if it is for this exact script, else None."""
+    """The saved story_ai_review.json if it is for this exact script and the
+    current editor, else None."""
     f = Path(ep_dir) / "story_ai_review.json"
     if not f.exists():
         return None
     saved = json.loads(f.read_text(encoding="utf-8"))
-    if saved.get("script_sha") != script_sha(script) or not isinstance(saved.get("scores"), dict):
+    if (saved.get("script_sha") != script_sha(script) or saved.get("editor") != editor_version()
+            or not isinstance(saved.get("scores"), dict)):
         return None
-    return {k: v for k, v in saved.items() if k not in ("history", "script_sha")}
+    return {k: v for k, v in saved.items() if k not in ("history", "script_sha", "editor")}
 
 
 def save_review(ep_dir: Path, script: dict, review: dict, history: list) -> None:
     """Write story_ai_review.json, locked to this exact script."""
     (Path(ep_dir) / "story_ai_review.json").write_text(json.dumps(
-        {**review, "history": history, "script_sha": script_sha(script)},
+        {**review, "history": history, "script_sha": script_sha(script), "editor": editor_version()},
         indent=2, ensure_ascii=False), encoding="utf-8")
 
 
