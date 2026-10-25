@@ -37,6 +37,7 @@ if str(BASE) not in sys.path:
 
 import llm  # noqa: E402
 import muse_capabilities  # noqa: E402
+import prompt_learning  # noqa: E402
 from story_lint import MAX_ACTION_SENTENCES, MAX_THEN  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
@@ -138,6 +139,11 @@ def code_check(beat: dict) -> tuple[list[str], list[str]]:
                         f"{len(beat['characters'])} characters: name who does what")
     if MOVING_END.search(end):
         warnings.append(f"end pose still moving ({MOVING_END.search(end).group(0)!r}): end on a held pose")
+    risky = prompt_learning.risky_phrases()
+    hit = sorted(w for w in prompt_learning._words(shown) if w in risky)
+    if hit:
+        warnings.append("failed on Muse before (" + ", ".join(f"{w} {risky[w]}x" for w in hit)
+                        + "): word it differently")
     if len(action.split()) > MAX_ACTION_WORDS:
         warnings.append(f"action is {len(action.split())} words; keep it under {MAX_ACTION_WORDS}")
     if action.lower().count(" and ") + action.count(",") > 3:
@@ -238,6 +244,7 @@ def critic(beats: list[dict], checks: dict, ask=llm.claude_code_json, last: dict
         + (("\nThese went wrong on earlier generations; avoid them:\n- " + "\n- ".join(fails) + "\n")
            if fails else "")
         + (("\n" + muse_capabilities.text_block() + "\n") if muse_capabilities.text_block() else "")
+        + (("\n" + prompt_learning.lessons_block() + "\n") if prompt_learning.lessons_block() else "")
         + f"\nPROMPTS:\n{listing}")
     s = CONFIG.get("llm") or {}
     try:

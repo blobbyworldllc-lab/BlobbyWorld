@@ -91,6 +91,7 @@ class BridgeTestBase(unittest.TestCase):
                   mock.patch.object(mb.canon, "reference_images", return_value=[ref]),
                   mock.patch.object(mb, "CORRECTIONS_LOG", self.tmp / "corrections.jsonl"),
                   mock.patch("muse_capabilities.FILE", self.tmp / "muse_capabilities.json"),
+                  mock.patch("prompt_learning.LOG", self.tmp / "muse_prompt_log.jsonl"),
                   mock.patch.dict(os.environ, {"VIDEO_BRIDGE_DIR": str(self.bridge)})):
             p.start()
             self.addCleanup(p.stop)

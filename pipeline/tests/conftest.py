@@ -1,0 +1,18 @@
+"""Every test runs against throw-away copies of the pipeline's learning data.
+
+Tests have twice written fake results into real tracked files
+(muse_capabilities.json, episode_registry.json, muse_prompt_log.jsonl).
+Patching each test by hand is easy to forget, so it's done here for all of
+them; test_learning_data_is_real checks the real files stay clean.
+"""
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _isolated_learning_data(tmp_path, monkeypatch):
+    import muse_capabilities
+    import prompt_learning
+    monkeypatch.setattr(muse_capabilities, "FILE", tmp_path / "muse_capabilities.json")
+    monkeypatch.setattr(prompt_learning, "LOG", tmp_path / "muse_prompt_log.jsonl")
+    yield

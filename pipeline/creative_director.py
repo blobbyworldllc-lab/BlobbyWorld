@@ -199,7 +199,8 @@ HARD RULES:
 def _muse_block() -> str:
     """What the video engine renders well and badly (muse_capabilities.json)."""
     from muse_capabilities import text_block
-    text = text_block()
+    from prompt_learning import lessons_block
+    text = "\n".join(t for t in (text_block(), lessons_block()) if t)
     return ("\n\n" + text + "\nPlan every scene from what renders reliably; never plan what "
             "renders badly.") if text else ""
 
