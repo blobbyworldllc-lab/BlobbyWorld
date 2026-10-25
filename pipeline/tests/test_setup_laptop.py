@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -28,6 +29,15 @@ class TestSetupCheck(unittest.TestCase):
                          "Muse bridge folder"} <= {r["check"] for r in rows})
         if not existed:
             status.unlink()
+
+    def test_blobby_env_overrides_system_env(self):
+        sys.path.insert(0, str(ROOT / "pipeline"))
+        import setup_laptop
+        with mock.patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "rogue_token", "TELEGRAM_CHAT_ID": "rogue_chat"}):
+            with mock.patch("dotenv.dotenv_values", return_value={"TELEGRAM_BOT_TOKEN": "blobby_token", "TELEGRAM_CHAT_ID": "blobby_chat"}):
+                env = setup_laptop._env()
+                self.assertEqual(env["TELEGRAM_BOT_TOKEN"], "blobby_token")
+                self.assertEqual(env["TELEGRAM_CHAT_ID"], "blobby_chat")
 
 
 if __name__ == "__main__":

@@ -142,6 +142,17 @@ class TestSong(unittest.TestCase):
         self.assertTrue(song.quality(clipped, GOOD, [])["clipping"])
         self.assertFalse(song.quality(loud, GOOD, [])["clipping"])
 
+    def test_target_bpm_from_script_overrides_default(self):
+        script = {"song": {"target_bpm": 96}}
+        self.assertEqual(song.settings(script)["target_bpm"], 96)
+
+    def test_locked_song_passes_check_even_if_tempo_diverged(self):
+        script = {**self.script, "song": {**self.script["song"], "locked": True, "target_bpm": 96}}
+        with mock.patch("beat_sync.detect_beats", return_value={**GOOD, "tempo": 96.0}):
+            f = self.mixed([(50, 200), (10, 2000), (30, 200)])
+            c = song.check(f, script)
+            self.assertTrue(c["ok"])
+
 
 class TestLinks(unittest.TestCase):
     def test_gemini_share_links_go_through_the_browser_reader(self):

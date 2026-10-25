@@ -40,10 +40,8 @@ ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
 MUSE_MESSAGE = ("Yes, install the watcher. Process character_corrections + muse_instructions "
                 "first (save to intermuse_context), then generate. Viv is a 6-year-old boy, not a "
                 "toddler. Please sync inbox/ and outbox/ with my laptop folder: {bridge}\n"
-                "Two questions, answer in the bridge README: 1) Can you render clips natively in 4K "
-                "(3840x2160)? If yes, do that for every job. 2) Can you compose the episode song "
-                "(full mix with vocals, about 2 minutes, from lyrics + tempo) and write it as "
-                "outbox/<job>/song.wav?")
+                "One question, answer in the bridge README: Can you render clips natively in 4K "
+                "(3840x2160)? If yes, do that for every job.")
 
 WINDOWS = platform.system() == "Windows"
 
@@ -131,8 +129,10 @@ def _env():
     try:
         from dotenv import dotenv_values
     except ImportError:
-        return {}
-    return {**dotenv_values(ROOT / "blobby_pipeline" / ".env"), **os.environ}
+        return dict(os.environ)
+    # Blobby World .env must ALWAYS override system env (hard rule: never send to other bots)
+    blobby_env = {k: v for k, v in dotenv_values(ROOT / "blobby_pipeline" / ".env").items() if v}
+    return {**os.environ, **blobby_env}
 
 
 def check_telegram(r: Report) -> tuple[str | None, str | None]:

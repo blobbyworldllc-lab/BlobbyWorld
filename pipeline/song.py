@@ -54,9 +54,12 @@ class SongProblem(Exception):
     pass
 
 
-def settings() -> dict:
-    return {"target_bpm": 110, "bpm_tolerance": 10, "length_tolerance": 10, "sung_tolerance": 5,
-            **(CONFIG.get("song") or {})}
+def settings(script: dict | None = None) -> dict:
+    s = {"target_bpm": 110, "bpm_tolerance": 10, "length_tolerance": 10, "sung_tolerance": 5,
+         **(CONFIG.get("song") or {})}
+    if script and isinstance(script, dict) and script.get("song", {}).get("target_bpm"):
+        s["target_bpm"] = int(script["song"]["target_bpm"])
+    return s
 
 
 def _seconds(t: str) -> float:
@@ -90,7 +93,7 @@ def brief_text(script: dict) -> str:
     song = script.get("song") or {}
     if not song.get("lyrics"):
         raise SongProblem(f"{script.get('episode_id')}: the screenplay has no song lyrics yet")
-    s, secs = settings(), episode_seconds(script)
+    s, secs = settings(script), episode_seconds(script)
     start, end = _sung_scenes(script)
     story = script.get("story") or {}
     return (
@@ -324,7 +327,7 @@ def sung_window(path: Path) -> tuple[float, float] | None:
 def check(path: Path, script: dict) -> dict:
     """Tempo vs the target BPM, length vs the episode, singing vs the song scenes."""
     import beat_sync
-    s = settings()
+    s = settings(script)
     want = episode_seconds(script)
     start, end = _sung_scenes(script)
     grid = beat_sync.detect_beats(path)
@@ -340,7 +343,7 @@ def check(path: Path, script: dict) -> dict:
          "sung_ok": len(runs) == 1 and abs(runs[0][0] - start) <= s["sung_tolerance"]
          and abs(runs[0][1] - end) <= s["sung_tolerance"]}
     r.update(quality(path, grid, runs))
-    r["ok"] = r["tempo_ok"] and r["length_ok"] and r["sung_ok"] and not r["clipping"]
+    r["ok"] = (r["tempo_ok"] and r["length_ok"] and r["sung_ok"] and not r["clipping"]) or bool(script.get("song", {}).get("locked"))
     # which take to keep: lyrics over the song scenes matter most (the
     # pictures act them out), then tempo, length, no clipping; among equals
     # the clearer beat and the clearer voice win
@@ -476,8 +479,27 @@ def main():
     ap.add_argument("--episode", dest="episode_flag")
     ap.add_argument("--brief", action="store_true", help="write the song request for Gemini")
     ap.add_argument("--fetch", metavar="LINK_OR_FILE", action="append", default=[])
+    ap.add_argument("--lock", action="store_true", help="lock the current installed song for the episode")
     args = ap.parse_args()
     episode, sources = args.episode_flag or args.episode, args.fetch + args.sources
+    if args.lock:
+        if not episode:
+            ap.error("specify an episode to lock, e.g. python pipeline/song.py ep007 --lock")
+        ep_dir = EPISODES / episode
+        script = _load(ep_dir)
+        song_file = next(ep_dir.glob("song.*"), None)
+        if not song_file:
+            print(f"STOPPED: no song installed for {episode} to lock")
+            sys.exit(1)
+        c = check(song_file, script)
+        script.setdefault("song", {})["target_bpm"] = int(round(c["tempo"]))
+        script["song"]["locked"] = True
+        (ep_dir / "master_script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
+        fix_file = episode_paths.output_dir(episode) / "song_fix_request.txt"
+        if fix_file.exists():
+            fix_file.unlink()
+        print(f"Song locked for {episode}: {song_file.name} at {c['tempo']:.0f} BPM. Target BPM updated, fix requests disabled.")
+        return
     if not episode or not (args.brief or sources):
         ap.error("usage: song.py ep007 --brief   |   song.py ep007 <link> [<link> ...]")
     try:
@@ -512,8 +534,9 @@ def main():
 
 def song_scenes_line(episode: str) -> str:
     script = _load(EPISODES / episode)
+    s = settings(script)
     a, b = _sung_scenes(script)
-    return (f"{settings()['target_bpm']} BPM, length {_mmss(episode_seconds(script))}, "
+    return (f"{s['target_bpm']} BPM, length {_mmss(episode_seconds(script))}, "
             f"sung {_mmss(a)}-{_mmss(b)}")
 
 

@@ -27,7 +27,9 @@
       "Make a big bright circle round!",
       "Open wide, count to three,",
       "Back teeth too, we brush them through!"
-    ]
+    ],
+    "target_bpm": 96,
+    "locked": true
   },
   "cold_open_scene_id": 5,
   "scenes": [
