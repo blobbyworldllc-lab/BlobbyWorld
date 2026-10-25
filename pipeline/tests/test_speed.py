@@ -52,6 +52,20 @@ class TestPatchRevision(unittest.TestCase):
         self.assertEqual(merged["scenes"][2], s["scenes"][2])
         self.assertEqual(merged["title"], "Bubble Trouble!!")
 
+    def test_every_episode_field_a_note_can_name_is_patchable(self):
+        # Ep007: the editor asked 3 rounds running for story/hooks fixes the
+        # patch couldn't carry, so they were never made.
+        top = set(cd.MASTER_SCRIPT_SCHEMA["properties"]) - {"episode_id", "scenes"}
+        self.assertEqual(top, set(cd.PATCH_SCHEMA["properties"]) - {"changed_scenes"})
+        s = script()
+        story = {**s["story"], "lesson": "Brush the back teeth too."}
+        merged = cd.apply_patch(s, {"changed_scenes": [], "story": story,
+                                    "logline": "New logline.", "educational_hooks": {"x": 1}})
+        self.assertEqual(merged["story"]["lesson"], "Brush the back teeth too.")
+        self.assertEqual(merged["logline"], "New logline.")
+        self.assertEqual(merged["educational_hooks"], {"x": 1})
+        self.assertEqual(merged["episode_id"], s["episode_id"])
+
     def _revise(self, notes):
         seen = {}
 

@@ -168,5 +168,24 @@ class TestSteadierEditor(unittest.TestCase):
         self.assertIn("Viv: protagonist child (6-year-old boy)", sr.build_prompt(SAMPLE))
 
 
+class TestResume(unittest.TestCase):
+    def test_saved_review_of_this_exact_script_is_reused(self):
+        import tempfile
+        d = Path(tempfile.mkdtemp())
+        result = sr.review(SAMPLE, ask=FakeReviewer(_scores(song_sync=6)))
+        sr.save_review(d, SAMPLE, result, [])
+        first = sr.saved_review(d, SAMPLE)
+        self.assertEqual(first["scores"]["song_sync"], 6)
+        changed = copy.deepcopy(SAMPLE)
+        changed["title"] = "Other"
+        self.assertIsNone(sr.saved_review(d, changed), "a changed script is reviewed again")
+        reviewer = FakeReviewer(_scores())
+        revise = mock.Mock(side_effect=lambda e, s, n: copy.deepcopy(s))
+        script, out, history = sr.review_and_revise("ep900", SAMPLE, revise, ask=reviewer, first=first)
+        self.assertEqual(len(reviewer.prompts), 1, "the saved review is not repeated")
+        self.assertIn("song_sync 6/10", revise.call_args[0][2])
+        self.assertEqual(out["verdict"], "pass")
+
+
 if __name__ == "__main__":
     unittest.main()

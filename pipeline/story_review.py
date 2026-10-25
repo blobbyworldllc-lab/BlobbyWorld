@@ -186,6 +186,17 @@ def script_sha(script: dict) -> str:
     return hashlib.sha256(json.dumps(script, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
+def saved_review(ep_dir: Path, script: dict) -> dict | None:
+    """The saved story_ai_review.json if it is for this exact script, else None."""
+    f = Path(ep_dir) / "story_ai_review.json"
+    if not f.exists():
+        return None
+    saved = json.loads(f.read_text(encoding="utf-8"))
+    if saved.get("script_sha") != script_sha(script) or not isinstance(saved.get("scores"), dict):
+        return None
+    return {k: v for k, v in saved.items() if k not in ("history", "script_sha")}
+
+
 def save_review(ep_dir: Path, script: dict, review: dict, history: list) -> None:
     """Write story_ai_review.json, locked to this exact script."""
     (Path(ep_dir) / "story_ai_review.json").write_text(json.dumps(
@@ -311,16 +322,18 @@ def _panel(result: dict) -> dict:
 
 def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_code_json,
                       max_revisions: int | None = None, kind: str = "script",
-                      check=None, autofix=None) -> tuple[dict, dict, list]:
+                      check=None, autofix=None, first: dict | None = None) -> tuple[dict, dict, list]:
     """Review; while it fails and revisions remain, rewrite with the notes.
     A rewrite that breaks the flow rules (story_lint, or `check` for an
-    outline) is rejected too. Returns (final_script, final_review, history)."""
+    outline) is rejected too. `first` is a saved review of this exact script
+    (a re-run resumes from its notes instead of scoring it again).
+    Returns (final_script, final_review, history)."""
     if max_revisions is None:
         max_revisions = int(_settings()["max_revisions"])
     if check is None:
         def check(candidate):
             return lint(candidate, CONFIG.get("muse"))
-    result = review(script, ask=ask, kind=kind)
+    result = first or review(script, ask=ask, kind=kind)
     history = [{"attempt": 0, "scores": result["scores"], "verdict": result["verdict"],
                 "weak": result["weak"], **_panel(result)}]
     notes = revision_notes(result) if result["verdict"] == "fail" else ""

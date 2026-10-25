@@ -35,7 +35,7 @@
       "id": 1,
       "start": "0:00",
       "end": "0:10",
-      "location": "Cozy bedroom at night with a row of tiny pastel beds, a glowing lamp and a nightstand; a tiny banner above the beds is not lit yet",
+      "location": "Cozy bedroom at night: Flamewelp's bed with a nightstand, a row of tiny pastel beds under an unlit banner reading SLEEP, a soft cushion heap beside the tiny beds, Viv's bed at the far end, a glowing ceiling lamp",
       "purpose": "hook",
       "transition": "",
       "characters": [
@@ -43,33 +43,33 @@
         "Blobbies"
       ],
       "enters": [],
-      "exits": [
-        "Flamewelp"
-      ],
+      "exits": [],
       "props": [
         "Flamewelp's red toothbrush on the nightstand",
         "tiny beds",
-        "lamp"
+        "unlit banner reading SLEEP",
+        "ceiling lamp",
+        "cushion heap"
       ],
-      "action": "Flamewelp lets out a giant yawn and a wavy green stink cloud drifts over the tiny beds, so the sleepy Blobbies pop up out of their blankets one by one like popcorn.",
-      "end_state": "Flamewelp sits by the nightstand with his mouth open mid-yawn; every Blobby is sitting up in bed holding its nose; the red toothbrush still sits untouched on the nightstand.",
+      "action": "Flamewelp lets out a giant yawn, showing a fuzzy green tooth at the back of his mouth, and a small green puff pops the first Blobby straight up out of its bed, then the rest pop up one by one like popcorn.",
+      "end_state": "Flamewelp sits on his bed beside the nightstand with his mouth open mid-yawn and the fuzzy green back tooth visible; every Blobby sits up in its tiny bed holding its nose; the red toothbrush lies on the nightstand; the SLEEP banner is dark.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Blobbies",
-          "line": "Pee-yew! Who smells like that?"
+          "line": "Pee-yew! Who yawned that?"
         }
       ],
-      "camera": "Bright wide shot that swoops in low along the row of beds, then pushes toward Flamewelp's big yawn.",
+      "camera": "Close-up on Flamewelp's yawn and the fuzzy green tooth, then a fast pull-back to the Blobbies popping up along the row of beds.",
       "mood": "Funny, bright and cozy, with gentle floating sparkles"
     },
     {
       "id": 2,
       "start": "0:10",
       "end": "0:20",
-      "location": "Cozy bedroom at night, beside the tiny beds, red toothbrush still on the nightstand",
+      "location": "Cozy bedroom at night, in the doorway beside the tiny beds",
       "purpose": "setup",
-      "transition": "Mom and Viv walk in through the bedroom door and stop beside the tiny beds, where the Blobbies sit holding their noses.",
+      "transition": "Cut to Mom already kneeling in the bedroom doorway with Viv beside her.",
       "characters": [
         "Mom",
         "Viv",
@@ -79,51 +79,47 @@
         "Mom",
         "Viv"
       ],
-      "exits": [
-        "Mom",
-        "Blobbies"
-      ],
+      "exits": [],
       "props": [
-        "blue toothbrush with the word BRUSH printed on the handle",
-        "Flamewelp's red toothbrush on the nightstand"
+        "blue toothbrush"
       ],
-      "action": "Mom walks in, kneels and hands Viv a blue toothbrush with BRUSH printed on its handle, while a leftover green whiff puffs a climbing Blobby back from the bed.",
-      "end_state": "Mom stands and walks to the doorway and out of frame; the Blobbies tuck under their tiny blankets at the far end of the room, out of frame; Viv stands holding the blue toothbrush and looking toward Flamewelp.",
+      "action": "Mom holds out the blue toothbrush and Viv takes it with a grin.",
+      "end_state": "Mom kneels in the doorway; Viv stands grinning and holding the blue toothbrush; the Blobbies still sit in their tiny beds holding their noses.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Mom",
-          "line": "The Blobbies can't sleep until Flamewelp's teeth are clean. Show him it's fun, Viv!"
+          "line": "Flamewelp's tummy-puffs are loud tonight. Got a song for him?"
         },
         {
           "speaker": "Viv",
           "line": "I know a brushing song!"
         }
       ],
-      "camera": "Medium two-shot at kneeling height, then a small cut-in on the BRUSH word on the handle.",
+      "camera": "Medium two-shot at kneeling height, ending on Viv's big grin.",
       "mood": "Warm, loving and playful"
     },
     {
       "id": 3,
       "start": "0:20",
       "end": "0:30",
-      "location": "Cozy bedroom at night, at Flamewelp's bed beside the nightstand",
+      "location": "Cozy bedroom at night, at Flamewelp's bed beside the nightstand, with Viv's bed in the corner",
       "purpose": "problem",
-      "transition": "Viv walks across the room with the blue toothbrush to Flamewelp's bed beside the nightstand, where Flamewelp waddles up to meet him.",
+      "transition": "Viv walks across the room with the blue toothbrush to Flamewelp's bed while Mom sits on the edge of Viv's bed in the corner.",
       "characters": [
         "Flamewelp",
-        "Viv"
+        "Viv",
+        "Mom"
       ],
-      "enters": [
-        "Flamewelp"
-      ],
+      "enters": [],
       "exits": [],
       "props": [
-        "Flamewelp's red toothbrush",
-        "Flamewelp's blanket"
+        "Flamewelp's red toothbrush on the nightstand",
+        "Flamewelp's blanket",
+        "spare pillow at the foot of the bed"
       ],
-      "action": "Flamewelp droops at the red toothbrush, clamps his mouth shut, and dives under the blanket, leaving his tail out with a green puff leaking.",
-      "end_state": "Flamewelp is a lump under the blanket with only his tail sticking out and a thin green puff; Viv stands beside the bed holding the blue toothbrush and looking curious.",
+      "action": "Flamewelp picks the red toothbrush off the nightstand, flops it limp like a noodle, yawns, and drops it back on the nightstand before sinking under the blanket.",
+      "end_state": "Flamewelp is a lump under the blanket with only his tail tip sticking out at the foot of the bed beside a spare pillow; the red toothbrush lies on the nightstand; Viv stands by the bed holding the blue toothbrush; Mom watches from Viv's bed in the corner.",
       "lyrics": [],
       "dialogue": [
         {
@@ -132,232 +128,215 @@
         },
         {
           "speaker": "Flamewelp",
-          "line": "Mmm-mm! Brushing is boring!"
+          "line": "Boooring."
         }
       ],
-      "camera": "Close on Flamewelp's drooping face, then pulls back to see the blanket lump and tail.",
+      "camera": "Close on the limp noodle toothbrush and Flamewelp's yawn, then pulls back to the blanket lump, the tail and the pillow.",
       "mood": "Gently comic, sleepy"
     },
     {
       "id": 4,
       "start": "0:30",
       "end": "0:40",
-      "location": "Cozy bedroom at night, at Flamewelp's bed",
+      "location": "Cozy bedroom at night, at the foot of Flamewelp's bed beside the spare pillow",
       "purpose": "attempt",
-      "transition": "Viv steps back from the nightstand to the foot of the blanket lump, lifting the blue toothbrush to try a new idea.",
+      "transition": "Viv steps to the foot of the blanket lump, lifting the blue toothbrush to try a new idea.",
       "characters": [
         "Viv",
-        "Flamewelp"
+        "Flamewelp",
+        "Mom"
       ],
       "enters": [],
-      "exits": [
-        "Viv"
-      ],
+      "exits": [],
       "props": [
         "blue toothbrush",
-        "pillow"
+        "spare pillow at the foot of the bed"
       ],
-      "action": "Viv zooms the blue toothbrush through the air like a rocket with a whoosh face, and Flamewelp's tail swats it bristles-first into the pillow.",
-      "end_state": "The blue toothbrush is stuck bristles-first in the pillow; Viv stands surprised with empty hands; Flamewelp's blanket lump is shaking with a giggle.",
+      "action": "Viv zooms the blue toothbrush like a rocket toward Flamewelp's tail tip to tickle-brush it, and the tail swats it bristles-first into the pillow where it sticks bristles-up like a flag.",
+      "end_state": "The blue toothbrush stands stuck bristles-up in the pillow like a flag; Viv stands surprised with empty hands; Flamewelp's blanket lump shakes with a giggle; Mom smiles from Viv's bed in the corner.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Viv",
-          "line": "Whoosh! Rocket brush, ready to launch!"
+          "line": "Whoosh! Rocket brush, tickle launch!"
         }
       ],
-      "camera": "Tracking shot follows the toothbrush rocket in an arc, then snaps to the tail swat.",
+      "camera": "Tracking shot follows the toothbrush rocket in an arc, then snaps to the tail swat and the brush flag in the pillow.",
       "mood": "Playful and energetic"
     },
     {
       "id": 5,
       "start": "0:40",
       "end": "0:50",
-      "location": "Cozy bedroom at night, the whole room around the tiny beds and lamp",
+      "location": "Cozy bedroom at night, the whole room around Flamewelp's bed, the tiny beds and the ceiling lamp",
       "purpose": "setback",
-      "transition": "The camera pulls back from the giggling blanket lump to show the whole room, as the Blobbies peek out from their tiny beds near the lamp.",
+      "transition": "The camera pulls back from the giggling blanket lump to show the whole room.",
       "characters": [
         "Flamewelp",
-        "Blobbies"
-      ],
-      "enters": [
-        "Blobbies"
-      ],
-      "exits": [
+        "Blobbies",
         "Viv"
       ],
+      "enters": [],
+      "exits": [],
       "props": [
-        "lamp",
-        "tiny beds"
+        "ceiling lamp",
+        "tiny beds",
+        "spare pillow with the blue toothbrush stuck in it"
       ],
-      "action": "Flamewelp's giggle puffs a green cloud that fills half the room, floating the Blobbies up holding their noses, with one stuck to the lamp.",
-      "end_state": "Blobbies float near the ceiling holding their noses, one stuck to the lamp; Flamewelp pulls the blanket back over his head; Viv has stepped back out of frame.",
+      "action": "On Flamewelp's giggle, the fuzzy green tooth flashes and a big green cloud puffs straight out of it, with a tiny playful flame hiccup, and the cloud lifts the Blobbies up to stick to the ceiling and the lamp like balloons.",
+      "end_state": "Blobbies stick to the ceiling and the lamp holding their noses; the green cloud fills half the room; Flamewelp hides under the blanket with his tail out; Viv stands beside the bed pinching his nose with empty hands, the blue toothbrush still in the pillow.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Blobbies",
-          "line": "Pee-yew! Hold your noses!"
+          "line": "Pee-yew! We're stuck!"
         }
       ],
-      "camera": "Wide shot that tilts up from the giggling blanket to the ceiling and the Blobby stuck on the lamp.",
+      "camera": "Opens in close-up on the giggle and the flashing green tooth as the cloud puffs out, then tilts up to the Blobbies bobbing on the ceiling and the lamp.",
       "mood": "Silly and surprising"
     },
     {
       "id": 6,
       "start": "0:50",
       "end": "1:00",
-      "location": "Cozy bedroom at night, at the foot of Flamewelp's bed",
+      "location": "Cozy bedroom at night, at the foot of Flamewelp's bed under the ceiling Blobbies",
       "purpose": "song",
-      "transition": "Viv walks back in from the side of the room and stops at the foot of Flamewelp's bed, pulling the blue toothbrush out of the pillow.",
+      "transition": "Viv pulls the blue toothbrush out of the pillow and holds it up, still beside Flamewelp's bed.",
       "characters": [
         "Viv",
         "Blobbies",
         "Flamewelp"
       ],
-      "enters": [
-        "Viv"
-      ],
-      "exits": [
-        "Blobbies"
-      ],
+      "enters": [],
+      "exits": [],
       "props": [
-        "blue toothbrush"
+        "blue toothbrush",
+        "spare pillow"
       ],
-      "action": "Viv sings, brushing his blue toothbrush up, up, up and down, down, down in the air, as the ceiling Blobbies copy the moves and Flamewelp's eye peeks out of the blanket.",
-      "end_state": "Viv holds the blue toothbrush at chest height mid-brush; Flamewelp's one eye peeks from the blanket; the Blobbies drift up out of frame.",
+      "action": "Viv brushes his toothbrush up in the air on 'up, up, up', down on 'down, down, down', then in big circles on 'all around', while the Blobbies on the ceiling copy each move and Flamewelp's eye peeks from the blanket.",
+      "end_state": "Viv finishes a circle with the blue toothbrush held at chest height; the Blobbies still bob on the ceiling copying him; one of Flamewelp's eyes peeks out of the blanket.",
       "lyrics": [
         "Brush up, up, up! Brush down, down, down!",
         "Brush up, brush down, we brush all around!"
       ],
       "dialogue": [],
-      "camera": "Low-angle on Viv with the Blobbies above him, then a cut to Flamewelp's peeking eye.",
+      "camera": "Low-angle on Viv with the Blobbies in frame above him, cutting once to Flamewelp's peeking eye.",
       "mood": "Upbeat, musical and cheerful"
     },
     {
       "id": 7,
       "start": "1:00",
       "end": "1:10",
-      "location": "Cozy bedroom at night, at Flamewelp's bed",
+      "location": "Cozy bedroom at night, at Flamewelp's bed beside the nightstand",
       "purpose": "song",
-      "transition": "Flamewelp pops out of the blanket and hops to the side of his bed, next to the red toothbrush, while Viv steps beside him.",
+      "transition": "Flamewelp's tail starts to wag under the blanket.",
       "characters": [
         "Flamewelp",
-        "Viv"
+        "Viv",
+        "Mom"
       ],
       "enters": [],
       "exits": [],
       "props": [
-        "Flamewelp's red toothbrush"
+        "Flamewelp's red toothbrush on the nightstand"
       ],
-      "action": "Flamewelp grabs the red toothbrush waiting by his bed and brushes up and down, then bonks his nose so the brush spins.",
-      "end_state": "Flamewelp holds the red toothbrush with a surprised grin; Viv smiles and gives a thumbs up.",
+      "action": "Flamewelp's tail goes up and down under the blanket, then he pops out and brushes up and down with the red toothbrush while Mom claps from Viv's bed.",
+      "end_state": "Flamewelp holds the red toothbrush with a surprised grin; Viv gives a thumbs up; Mom claps from Viv's bed.",
       "lyrics": [
         "Up and down, up and down,",
         "Little brush goes up and down!"
       ],
       "dialogue": [],
-      "camera": "Medium shot on Flamewelp, then a quick close-up of the spinning brush.",
+      "camera": "Medium shot on Flamewelp's tail going up and down, then on his brush as he pops out.",
       "mood": "Joyful and bouncy"
     },
     {
       "id": 8,
       "start": "1:10",
       "end": "1:20",
-      "location": "Cozy bedroom at night, in the middle of the room",
+      "location": "Cozy bedroom at night, on the open rug in the middle of the room",
       "purpose": "song",
-      "transition": "Viv and Flamewelp skip away from the bed together onto the open rug in the middle of the room, holding their brushes.",
+      "transition": "Viv and Flamewelp skip together onto the open rug holding their brushes.",
       "characters": [
         "Viv",
         "Flamewelp",
         "Blobbies"
       ],
-      "enters": [
-        "Blobbies"
-      ],
-      "exits": [
-        "Blobbies"
-      ],
+      "enters": [],
+      "exits": [],
       "props": [
         "blue toothbrush",
-        "red toothbrush"
+        "red toothbrush",
+        "glowing sparkle trails"
       ],
-      "action": "Viv and Flamewelp brush big circles in the air, and the swirl trails shrink the green cloud as a Blobby drifts lower from the ceiling.",
-      "end_state": "Viv and Flamewelp hold their brushes out after the last circle; the green cloud is small; the Blobby has floated back up out of frame.",
+      "action": "Viv and Flamewelp spin together drawing big glowing circles in the air with their brushes, and the circle trails float the Blobbies down from the ceiling like bubbles as they spin.",
+      "end_state": "Viv and Flamewelp hold their brushes out after the last glowing circle; the Blobbies stand on the rug dizzily smiling; the green cloud still hangs overhead, slightly lighter.",
       "lyrics": [
         "Round and round, round and round,",
         "Make a big bright circle round!"
       ],
       "dialogue": [],
-      "camera": "Slow circling orbit around the pair, matching the circles.",
+      "camera": "Slow circling orbit around the group, matching the circles.",
       "mood": "Magical, flowing and warm"
     },
     {
       "id": 9,
       "start": "1:20",
       "end": "1:30",
-      "location": "Cozy bedroom at night, close in front of Flamewelp's face",
+      "location": "Cozy bedroom at night, on the rug close in front of Flamewelp's face",
       "purpose": "song",
-      "transition": "Viv kneels down and the camera pushes in from the middle of the room until Flamewelp's open mouth fills the view.",
+      "transition": "Viv kneels on the rug and the camera pushes in until Flamewelp's open mouth fills the view.",
       "characters": [
         "Viv",
         "Flamewelp"
       ],
       "enters": [],
-      "exits": [
-        "Viv"
-      ],
+      "exits": [],
       "props": [
         "red toothbrush"
       ],
-      "action": "Flamewelp brushes only his sparkling front teeth in an open-mouth close-up, a green back tooth showing, as Viv holds up five fingers on each hand. Viv asks how many fingers, then waits 2 seconds for the children to answer.",
-      "end_state": "Viv holds up ten fingers; Flamewelp has his mouth open wide, front teeth sparkling and the green back tooth still showing.",
+      "action": "Flamewelp brushes his front teeth while Viv's fingers count up to ten, with one sparkle on each stroke.",
+      "end_state": "Close-up of the green back tooth with the red brush sliding past it; Viv tilts his head at it.",
       "lyrics": [
         "Open wide, count to ten,",
         "Front teeth shine, count again!"
       ],
-      "dialogue": [
-        {
-          "speaker": "Viv",
-          "line": "Five fingers plus five fingers. How many?"
-        },
-        {
-          "speaker": "Viv",
-          "line": "Ten!"
-        }
-      ],
-      "camera": "Close-up on Flamewelp's open mouth, then pans to Viv's fingers, holding a 2-second beat before the answer.",
-      "mood": "Interactive, bright and cheerful"
+      "dialogue": [],
+      "camera": "Close-up on Flamewelp's front teeth and the sparkling strokes with Viv's counting fingers in the corner, ending on the green back tooth as the brush slides past and Viv tilts his head.",
+      "mood": "Bright, rhythmic and cheerful"
     },
     {
       "id": 10,
       "start": "1:30",
       "end": "1:40",
-      "location": "Cozy bedroom at night, beside the tiny beds",
+      "location": "Cozy bedroom at night, beside the tiny beds and the cushion heap",
       "purpose": "setback",
-      "transition": "The camera pulls back from Flamewelp's face as he steps over to the row of tiny beds, where the Blobbies float down to watch.",
+      "transition": "Flamewelp steps over to the row of tiny beds with Viv beside him.",
       "characters": [
         "Flamewelp",
-        "Blobbies"
+        "Blobbies",
+        "Viv"
       ],
-      "enters": [
-        "Blobbies"
-      ],
-      "exits": [
-        "Blobbies"
-      ],
+      "enters": [],
+      "exits": [],
       "props": [
-        "tiny beds"
+        "tiny beds",
+        "cushion heap"
       ],
-      "action": "Flamewelp grins and his green back tooth glows, and an extra-stinky burp wiggles out, flopping the swirly-eyed Blobbies into a droopy heap.",
-      "end_state": "Flamewelp covers his mouth with a surprised look; the droopy Blobby heap tumbles down behind the bed out of frame.",
+      "action": "The Blobbies gather in a row with starry eyes to admire Flamewelp's sparkling front teeth, then his green back tooth flashes with a ding and an extra-big burp bowls them into the cushion heap.",
+      "end_state": "Flamewelp covers his mouth with a surprised look; the Blobbies lie in a wiggly pile on the cushion heap with their feet up; Viv points at the green back tooth.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Flamewelp",
           "line": "Oops! Excuse me!"
+        },
+        {
+          "speaker": "Viv",
+          "line": "Ooh! A green tooth!"
         }
       ],
-      "camera": "Close on the glowing green tooth, then wide as the burp wiggles toward the Blobbies.",
+      "camera": "Close on the starry-eyed Blobbies and the sparkling teeth, then the flashing green tooth, then wide as the burp rolls the Blobbies into the cushions.",
       "mood": "Silly, mild suspense"
     },
     {
@@ -366,105 +345,97 @@
       "end": "1:50",
       "location": "Cozy bedroom at night, at Flamewelp's bed",
       "purpose": "solution",
-      "transition": "Flamewelp tiptoes back to his own bed, and Viv hurries over from the side of the room to stand next to him.",
+      "transition": "Viv leads Flamewelp back to his bed with the red toothbrush while Mom walks over from Viv's bed.",
       "characters": [
         "Viv",
-        "Flamewelp"
+        "Flamewelp",
+        "Mom"
       ],
-      "enters": [
-        "Viv"
-      ],
-      "exits": [
-        "Viv"
-      ],
+      "enters": [],
+      "exits": [],
       "props": [
-        "blue toothbrush",
         "red toothbrush"
       ],
-      "action": "Viv points to his own back teeth and sings the last line, and Flamewelp opens wide and scrubs the green tooth until it dings and a golden sparkle burst makes the word CLEAN glow.",
-      "end_state": "Flamewelp beams with a shiny clean tooth; Viv raises the glowing blue toothbrush and then climbs into his own bed out of frame.",
+      "action": "Flamewelp's red brush scrubs the green back tooth until it turns white with a ding, and a golden sparkle burst dissolves the green cloud overhead.",
+      "end_state": "Flamewelp beams with a shiny white back tooth, holding the red toothbrush; Viv and Mom stand beside him cheering under a clear ceiling.",
       "lyrics": [],
       "dialogue": [
         {
-          "speaker": "Viv",
-          "line": "And the back teeth too!"
+          "speaker": "Mom",
+          "line": "Back teeth too, we brush them through!"
         },
         {
           "speaker": "Flamewelp",
           "line": "Ahhh!"
         }
       ],
-      "camera": "Over-the-shoulder shot to Flamewelp's open mouth, then a push-in on the tooth ding.",
+      "camera": "Over-the-shoulder shot into Flamewelp's open mouth on the scrubbing, then a push-in on the tooth ding and the sparkle burst, tilting up as the green cloud clears.",
       "mood": "Triumphant and sparkly"
     },
     {
       "id": 12,
       "start": "1:50",
       "end": "2:00",
-      "location": "Cozy bedroom at night, the row of tiny beds under a banner reading SLEEP",
+      "location": "Cozy bedroom at night, the row of tiny beds under the banner reading SLEEP",
       "purpose": "celebration",
-      "transition": "Flamewelp walks from his bed to the row of tiny beds, and the camera glides up to show the banner, now lit and reading SLEEP.",
+      "transition": "Flamewelp walks to the cushion heap beside the tiny beds, where the Blobbies lie in a pile, with Viv beside him.",
       "characters": [
         "Flamewelp",
-        "Blobbies"
+        "Blobbies",
+        "Viv"
       ],
-      "enters": [
-        "Blobbies"
-      ],
-      "exits": [
-        "Blobbies"
-      ],
+      "enters": [],
+      "exits": [],
       "props": [
         "banner reading SLEEP",
-        "tiny beds"
+        "tiny beds",
+        "cushion heap"
       ],
-      "action": "Flamewelp's same giant yawn drifts golden sparkles over the tiny beds, tucking each Blobby in, and one Blobby bounces once before settling.",
-      "end_state": "Every Blobby is tucked in and asleep under the SLEEP banner; Flamewelp lies down sleepily beside them.",
+      "action": "Flamewelp's same giant yawn becomes a cloud of golden sparkles that scoops each Blobby into its tiny bed, and the SLEEP banner lights up as the last Blobby lands.",
+      "end_state": "Every Blobby is tucked in and asleep under the glowing SLEEP banner; Flamewelp stands yawning sleepily beside the beds with Viv, trailing golden sparkles.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Blobbies",
-          "line": "Sweet dreams!"
+          "line": "Zzz... hee-hee."
         }
       ],
-      "camera": "Echoes the opening wide shot but gently glides over the beds; ends on the bouncing Blobby settling.",
+      "camera": "Echoes the opening shot, starting close on the yawn and gliding along the row of beds to the banner lighting up.",
       "mood": "Calm, golden and sleepy"
     },
     {
       "id": 13,
       "start": "2:00",
       "end": "2:10",
-      "location": "Cozy bedroom at night, at the doorway and Viv's bed",
+      "location": "Cozy bedroom at night, beside Flamewelp's bed and Viv's bed, with the wall switch by the doorway",
       "purpose": "celebration",
-      "transition": "The camera drifts from the sleeping Blobbies across the room to the doorway, where Mom appears and Viv's bed waits beside it.",
+      "transition": "Viv climbs into his own bed and Flamewelp curls up in his, while Mom walks to the wall switch by the doorway.",
       "characters": [
         "Mom",
         "Viv",
         "Flamewelp"
       ],
-      "enters": [
-        "Mom",
-        "Viv"
-      ],
+      "enters": [],
       "exits": [],
       "props": [
-        "blue toothbrush glowing gold",
-        "Viv's blanket"
+        "wall switch",
+        "ceiling lamp",
+        "sparkly snore puff"
       ],
-      "action": "Mom smiles from the door as Flamewelp's snore floats a golden heart over to Viv, who hugs his toothbrush trophy in bed.",
-      "end_state": "Viv lies in bed hugging the glowing blue toothbrush; Flamewelp is asleep snoring; Mom stands smiling at the door as the golden heart glows over Viv.",
+      "action": "Mom flips the wall switch and the ceiling lamp dims; a sparkly snore puff drifts from Flamewelp's bed and lands on Viv's nose, and the nose wiggles.",
+      "end_state": "Mom stands at the doorway with her hand on the switch under the dim ceiling lamp; Flamewelp sleeps in his bed; Viv lies tucked in his bed with a sparkly puff on his wiggling nose.",
       "lyrics": [],
       "dialogue": [
         {
           "speaker": "Mom",
-          "line": "Sweet dreams, my brave brushers."
+          "line": "Sweet dreams, sparkly teeth."
         },
         {
           "speaker": "Viv",
           "line": "Night, Flamewelp."
         }
       ],
-      "camera": "Slow pull-back from the golden heart over Viv to the doorway.",
+      "camera": "Mirrors the opening: a slow pull-back over the sleeping room as the ceiling lamp dims, then a close final shot on the puff landing on Viv's nose and the nose wiggling.",
       "mood": "Tender, peaceful and sweet"
     }
   ]

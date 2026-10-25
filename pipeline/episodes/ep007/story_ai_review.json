@@ -1,0 +1,307 @@
+{
+  "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "logic": 7,
+    "comedy": 8,
+    "characters": 7,
+    "stakes": 8,
+    "payoff": 7,
+    "freshness": 7,
+    "song_sync": 6
+  },
+  "scene_notes": [
+    {
+      "scene_id": 11,
+      "problem": "The key song fix is still not made. 'Back teeth too, we brush them through!' is a spoken Mom line in dialogue, not in lyrics, and it is not in song.lyrics either. The one scene where picture and lesson line match is spoken, not sung. Mom, whose job is to guide with song, never sings in the whole episode. Also 'Ahhh!' is listed after Mom's line with no placement against the ding.",
+      "fix": "Set lyrics to ['Back teeth too, we brush them through!'] and add the line to song.lyrics as the final line. Mom, Viv and Flamewelp sing it together while the red brush scrubs the green back tooth on the beat until it turns white with a ding. The golden burst then clears the cloud. Dialogue becomes only Flamewelp's 'Ahhh!' right after the ding. Remove the line from dialogue."
+    },
+    {
+      "scene_id": 13,
+      "problem": "The rewatch button was changed, not added as asked. The snore puff lands on Viv's nose, not a Blobby's. Blobbies are still missing from characters, and they are the ones the whole episode is about (a sleeping Blobby's nose is the callback to scene 1, where a puff popped them out of bed). The Blobbies tucked in during scene 12 are also not in the shot.",
+      "fix": "Add Blobbies to characters and to end_state. As the ceiling lamp dims, a sparkly snore puff drifts from Flamewelp's bed and lands on a sleeping Blobby's nose, and the nose wiggles. It must be the last half second, and the Blobby must stay asleep, so a puff that once popped them out now only tickles. Keep Mom's 'Sweet dreams, sparkly teeth.' and Viv's 'Night, Flamewelp.'. Keep the lamp wording as it is now (wall switch dims the ceiling lamp); that part is fixed."
+    },
+    {
+      "scene_id": 2,
+      "problem": "Mom's line says 'tummy-puffs', but scene 1 shows the stink coming from the green back tooth in the yawn. That muddles cause for a 3-year-old and for the lesson. 'enters' for Mom and Viv is still on a scene that opens with them already kneeling.",
+      "fix": "Change Mom's line to 'Flamewelp's stinky puffs are loud tonight. Got a song for him?'. Leave 'enters' as is, since it marks the cut to a new location, and keep the 'already kneeling' transition. This is a pipeline judgment call, not a story problem."
+    },
+    {
+      "scene_id": 10,
+      "problem": "The transition moves only Flamewelp and Viv to the tiny beds. The Blobbies were left dizzy on the rug at the end of scene 8, and scene 9 does not have them, so their arrival in a row is unexplained.",
+      "fix": "Add to the transition: 'The Blobbies tiptoe after them and line up beside the tiny beds.' Do not add walking shots. Keep the action as written."
+    },
+    {
+      "scene_id": 3,
+      "problem": "The action holds four beats in 10 seconds (picks up, flops limp, yawns, drops, sinks under the blanket). Too many for one action per shot.",
+      "fix": "Keep pick up and limp noodle flop as the gag, then he sinks under the blanket. Drop the separate yawn, since scene 1 already used it."
+    }
+  ],
+  "overall_notes": [
+    "Song/lesson sync is half fixed. Scene 9 is now correct (two count lines, one action, setup for the green tooth). Scene 11 is not: move 'Back teeth too, we brush them through!' from dialogue into lyrics and song.lyrics, sung by Mom, Viv and Flamewelp over the scrub and ding. Then it is the one line where words and picture teach the same thing, and Mom finally sings.",
+    "The metadata fixes were not made. Set spelling_words to ['sleep'] only (the one word that appears on screen as the SLEEP banner). Set math_concept to 'counting to ten' (scene 9). Update story.resolution to say the sung line 'Back teeth too, we brush them through!' makes him scrub the green back tooth, and add 'Back teeth too' to the lesson wording consistently.",
+    "Add the real rewatch button in scene 13: the snore puff lands on a sleeping Blobby's nose and it wiggles, with Blobbies added to the cast. Landing on Viv does not close the Blobby thread (they were popped out of bed in scene 1 and are the reason for the whole goal).",
+    "Series framing is still missing. Add a bedtime-routine hook to the logline or end card, for example: 'Bedtime with Blobby World: tonight, teeth.' Do not add view numbers. The only data point (465 views for a behaviour lesson with a named character in the title) supports the title shape, which this episode already follows; it does not yet prove a series."
+  ],
+  "strongest_moment": "Scene 5 (also the cold open): Flamewelp's giggle flashes the green tooth, a big green cloud puffs out, and it lifts the Blobbies up to stick to the ceiling and lamp like balloons. It is physical, readable with the sound off, and it sets up the later clearing of the cloud. Also keep the scene 12 echo of the opening yawn, now gold instead of green.",
+  "panel": [
+    {
+      "hook": 8,
+      "clarity": 8,
+      "logic": 7,
+      "comedy": 8,
+      "characters": 7,
+      "stakes": 7,
+      "payoff": 7,
+      "freshness": 7,
+      "song_sync": 7
+    },
+    {
+      "hook": 8,
+      "clarity": 8,
+      "logic": 7,
+      "comedy": 8,
+      "characters": 8,
+      "stakes": 8,
+      "payoff": 7,
+      "freshness": 7,
+      "song_sync": 6
+    },
+    {
+      "hook": 8,
+      "clarity": 8,
+      "logic": 8,
+      "comedy": 8,
+      "characters": 7,
+      "stakes": 8,
+      "payoff": 8,
+      "freshness": 8,
+      "song_sync": 6
+    }
+  ],
+  "weak": [
+    "song_sync"
+  ],
+  "verdict": "fail",
+  "history": [
+    {
+      "attempt": 0,
+      "scores": {
+        "hook": 6,
+        "clarity": 6,
+        "logic": 5,
+        "comedy": 7,
+        "characters": 6,
+        "stakes": 6,
+        "payoff": 7,
+        "freshness": 5,
+        "song_sync": 5
+      },
+      "verdict": "fail",
+      "weak": [
+        "hook",
+        "clarity",
+        "logic",
+        "characters",
+        "stakes",
+        "freshness",
+        "song_sync"
+      ],
+      "panel": [
+        {
+          "hook": 6,
+          "clarity": 6,
+          "logic": 5,
+          "comedy": 7,
+          "characters": 6,
+          "stakes": 6,
+          "payoff": 7,
+          "freshness": 5,
+          "song_sync": 5
+        },
+        {
+          "hook": 6,
+          "clarity": 6,
+          "logic": 5,
+          "comedy": 6,
+          "characters": 6,
+          "stakes": 6,
+          "payoff": 6,
+          "freshness": 5,
+          "song_sync": 5
+        },
+        {
+          "hook": 7,
+          "clarity": 6,
+          "logic": 5,
+          "comedy": 7,
+          "characters": 6,
+          "stakes": 6,
+          "payoff": 7,
+          "freshness": 5,
+          "song_sync": 5
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "logic": 7,
+        "comedy": 8,
+        "characters": 7,
+        "stakes": 7,
+        "payoff": 8,
+        "freshness": 7,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "song_sync"
+      ],
+      "panel": [
+        {
+          "hook": 7,
+          "clarity": 7,
+          "logic": 7,
+          "comedy": 8,
+          "characters": 8,
+          "stakes": 7,
+          "payoff": 7,
+          "freshness": 8,
+          "song_sync": 6
+        },
+        {
+          "hook": 8,
+          "clarity": 7,
+          "logic": 6,
+          "comedy": 7,
+          "characters": 7,
+          "stakes": 6,
+          "payoff": 8,
+          "freshness": 6,
+          "song_sync": 6
+        },
+        {
+          "hook": 8,
+          "clarity": 8,
+          "logic": 7,
+          "comedy": 8,
+          "characters": 7,
+          "stakes": 7,
+          "payoff": 8,
+          "freshness": 7,
+          "song_sync": 6
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "logic": 7,
+        "comedy": 8,
+        "characters": 8,
+        "stakes": 7,
+        "payoff": 7,
+        "freshness": 7,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "song_sync"
+      ],
+      "panel": [
+        {
+          "hook": 8,
+          "clarity": 7,
+          "logic": 7,
+          "comedy": 7,
+          "characters": 8,
+          "stakes": 7,
+          "payoff": 7,
+          "freshness": 7,
+          "song_sync": 6
+        },
+        {
+          "hook": 8,
+          "clarity": 8,
+          "logic": 8,
+          "comedy": 8,
+          "characters": 8,
+          "stakes": 7,
+          "payoff": 8,
+          "freshness": 7,
+          "song_sync": 6
+        },
+        {
+          "hook": 8,
+          "clarity": 8,
+          "logic": 7,
+          "comedy": 8,
+          "characters": 8,
+          "stakes": 7,
+          "payoff": 7,
+          "freshness": 8,
+          "song_sync": 5
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "logic": 7,
+        "comedy": 8,
+        "characters": 7,
+        "stakes": 8,
+        "payoff": 7,
+        "freshness": 7,
+        "song_sync": 6
+      },
+      "verdict": "fail",
+      "weak": [
+        "song_sync"
+      ],
+      "panel": [
+        {
+          "hook": 8,
+          "clarity": 8,
+          "logic": 7,
+          "comedy": 8,
+          "characters": 7,
+          "stakes": 7,
+          "payoff": 7,
+          "freshness": 7,
+          "song_sync": 7
+        },
+        {
+          "hook": 8,
+          "clarity": 8,
+          "logic": 7,
+          "comedy": 8,
+          "characters": 8,
+          "stakes": 8,
+          "payoff": 7,
+          "freshness": 7,
+          "song_sync": 6
+        },
+        {
+          "hook": 8,
+          "clarity": 8,
+          "logic": 8,
+          "comedy": 8,
+          "characters": 7,
+          "stakes": 8,
+          "payoff": 8,
+          "freshness": 8,
+          "song_sync": 6
+        }
+      ]
+    }
+  ],
+  "script_sha": "68a92f45df438087f5c6f3426b2d80497e0b1f3144b4d10c49877dd8fb8212f6"
+}
