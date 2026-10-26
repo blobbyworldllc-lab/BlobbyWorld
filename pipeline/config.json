@@ -150,5 +150,15 @@
   },
   "assembly": {
     "cold_open": false
+  },
+  "speed": {
+    "calls_per_run": {
+      "draft_card": 3,
+      "read_screenplay": 12,
+      "rewrite_script": 8,
+      "default": 60
+    },
+    "total_seconds_per_run": 1800,
+    "report_over_seconds": 60
   }
 }

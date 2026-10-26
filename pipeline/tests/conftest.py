@@ -47,3 +47,11 @@ def _no_model_call_in_the_story_gate(request, monkeypatch):
         return
     import world_model
     monkeypatch.setattr(world_model, "errors_for", lambda *a, **k: [])
+
+
+@pytest.fixture(autouse=True)
+def _fresh_speed_budget():
+    import speed_budget
+    speed_budget.reset()
+    yield
+    speed_budget.reset()

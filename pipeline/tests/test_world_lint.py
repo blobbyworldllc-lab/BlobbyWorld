@@ -37,9 +37,9 @@ class TestWorldLint(unittest.TestCase):
 
     def test_ep007_as_it_was_written_is_caught(self):
         import json
-        s = json.loads((Path(__file__).resolve().parent.parent / "episodes" / "ep007" / "master_script.json")
+        s = json.loads((Path(__file__).resolve().parent / "fixtures" / "ep007_bedroom_brushing_script.json")
                        .read_text(encoding="utf-8"))
-        self.assertTrue(story_lint.lint_world(s), "the bedroom-only brushing script must fail the new rules")
+        self.assertTrue(story_lint.lint_world(s), "the bedroom-only brushing script must fail the rules")
 
 
 if __name__ == "__main__":

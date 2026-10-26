@@ -197,6 +197,8 @@ def _log_timing(seconds: float, model: str | None, prompt: str, ok: bool) -> Non
                                 "task": prompt[:70].replace("\n", " "), "ok": ok}) + "\n")
     except OSError:
         pass
+    import speed_budget  # count it against the run's budget (raises when a loop runs away)
+    speed_budget.note(prompt, seconds)
 
 
 def backend(config: dict) -> str:

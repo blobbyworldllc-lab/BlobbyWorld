@@ -38,6 +38,7 @@ import llm  # noqa: E402
 
 KB_FILE = BASE / "commonsense.json"
 EPISODES = BASE / "episodes"
+MAX_NEW_CARDS = 3  # a screenplay introduces a routine or two, never a dozen
 CARD_KEYS = {"label", "places", "props", "poses", "owner", "target", "after_holding"}
 
 
@@ -78,14 +79,20 @@ def state_schema(k: dict) -> dict:
                 "who": {"type": "string"},
                 "activity": {"type": "string", "enum": [*k["activities"], "other"]},
                 "label": {"type": "string"},
+                "everyday_routine": {"type": "boolean", "description": "true ONLY for a real daily routine a child does (washing, eating, dressing, sleeping, brushing, bathing, reading); false for any movement, gesture, reaction, magic or play (walking, pointing, sneezing, floating, giggling, tucking in)"},
                 "target": {"type": "string", "description": "whose body or thing it is done to; 'self' if their own"},
                 "items_used": {"type": "array", "items": {"type": "object", "properties": {
                     "item": {"type": "string"}, "owner": {"type": "string"}}, "required": ["item", "owner"]}}},
-                "required": ["who", "activity", "label", "target", "items_used"]}},
+                "required": ["who", "activity", "label", "everyday_routine", "target", "items_used"]}},
             "magic": {"type": "array", "items": {"type": "object", "properties": {
                 "effect": {"type": "string"}, "cause": {"type": "string"}, "source": {"type": "string"}},
                 "required": ["effect", "cause", "source"]}}},
         "required": ["scene_id", "start", "end", "activities", "magic"]}}}, "required": ["scenes"]}
+
+
+def scene_key(sc: dict) -> str:
+    return hashlib.sha256(json.dumps({x: sc.get(x) for x in ("id", "location", "characters", "action", "end_state",
+                                                              "transition")}, sort_keys=True).encode()).hexdigest()[:16]
 
 
 def extract_prompt(script: dict, k: dict) -> str:
@@ -101,10 +108,22 @@ def extract_prompt(script: dict, k: dict) -> str:
             "is a bedroom.\n\nSCENES:\n" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
 
 
-def extract(script: dict, k: dict | None = None, ask=None) -> list[dict]:
+def extract(script: dict, k: dict | None = None, ask=None, cache: dict | None = None) -> list[dict]:
+    """The state table. `cache` ({scene_key: entry}, filled in place) means only scenes whose text changed
+    since the last read go to the model: a rewrite that touches 3 scenes re-reads 3, not 13."""
     k = k or kb()
     ask = ask or (lambda prompt, schema: llm.claude_code_json(prompt, schema))
-    return ask(extract_prompt(script, k), state_schema(k))["scenes"]
+    cache = cache if cache is not None else {}
+    todo = [sc for sc in script["scenes"] if scene_key(sc) not in cache]
+    if todo:
+        for entry in ask(extract_prompt({"scenes": todo}, k), state_schema(k))["scenes"]:
+            sc = next((x for x in todo if int(x["id"]) == int(entry["scene_id"])), None)
+            if sc is not None:
+                cache[scene_key(sc)] = entry
+    missing = [sc["id"] for sc in script["scenes"] if scene_key(sc) not in cache]
+    if missing:
+        raise ValueError(f"the reader gave no state for scene(s) {missing}")
+    return [cache[scene_key(sc)] for sc in script["scenes"]]
 
 
 def check(table: list[dict], k: dict | None = None) -> list[str]:
@@ -170,7 +189,8 @@ def check(table: list[dict], k: dict | None = None) -> list[str]:
 
 
 def unknown_activities(table: list[dict]) -> dict[str, str]:
-    return {a["label"].lower(): a["who"] for sc in table for a in sc["activities"] if a["activity"] == "other"}
+    return {a["label"].lower(): a["who"] for sc in table for a in sc["activities"]
+            if a["activity"] == "other" and a.get("everyday_routine")}
 
 
 def draft_card(label: str, k: dict, ask=None) -> dict:
@@ -198,8 +218,11 @@ def ensure_routines(table: list[dict], k_path: Path | None = None, ask=None) -> 
     path = k_path or KB_FILE
     k = kb(path)
     added = []
-    for label in unknown_activities(table):
-        card = draft_card(label, k, ask)
+    from concurrent.futures import ThreadPoolExecutor
+    labels = list(unknown_activities(table))[:MAX_NEW_CARDS]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        cards = list(pool.map(lambda label: draft_card(label, k, ask), labels))
+    for card in cards:
         cid = card.pop("id")
         if cid not in k["activities"]:
             k["activities"][cid] = card
@@ -209,14 +232,16 @@ def ensure_routines(table: list[dict], k_path: Path | None = None, ask=None) -> 
     return added
 
 
-def check_script(script: dict, ask=None, k_path: Path | None = None) -> dict:
-    """Extract, learn any new routine, re-extract if the knowledge grew, check."""
+def check_script(script: dict, ask=None, k_path: Path | None = None, cache: dict | None = None) -> dict:
+    """Extract, learn any new routine, re-extract only what that changes, check."""
     k = kb(k_path)
-    table = extract(script, k, ask)
+    cache = cache if cache is not None else {}
+    table = extract(script, k, ask, cache)
     if unknown_activities(table):
         if ensure_routines(table, k_path, ask):
             k = kb(k_path)
-            table = extract(script, k, ask)
+            cache.clear()  # the activity list in the schema changed: read again
+            table = extract(script, k, ask, cache)
     return {"table": table, "errors": check(table, k), "kb_sha": hashlib.sha256(
         json.dumps(k, sort_keys=True).encode()).hexdigest()[:12]}
 
@@ -229,13 +254,16 @@ def errors_for(episode: str, ask=None) -> list[str]:
     sha = hashlib.sha256(json.dumps(script, sort_keys=True).encode()).hexdigest()
     saved = ep_dir / "world_model.json"
     k_sha = hashlib.sha256(json.dumps(kb(), sort_keys=True).encode()).hexdigest()[:12]
+    cache = {}
     if saved.exists():
         r = json.loads(saved.read_text(encoding="utf-8"))
-        if r.get("script_sha") == sha and r.get("kb_sha") == k_sha:
-            return check(r["table"])
-    r = check_script(script, ask)
+        if r.get("kb_sha") == k_sha:
+            if r.get("script_sha") == sha:
+                return check(r["table"])
+            cache = r.get("scenes") or {}  # same knowledge, edited script: re-read only the changed scenes
+    r = check_script(script, ask, cache=cache)
     saved.write_text(json.dumps({"script_sha": sha, "kb_sha": r["kb_sha"], "table": r["table"],
-                                 "errors": r["errors"]}, indent=2), encoding="utf-8")
+                                 "scenes": cache, "errors": r["errors"]}, indent=2), encoding="utf-8")
     return r["errors"]
 
 
