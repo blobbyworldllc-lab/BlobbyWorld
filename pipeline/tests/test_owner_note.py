@@ -47,7 +47,8 @@ class TestOwnerNote(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.ep = self.tmp / "episodes" / "ep999"
         self.ep.mkdir(parents=True)
-        self.script = {"episode_id": "ep999", "scenes": [{"id": 1, "action": "old"}]}
+        self.script = {"episode_id": "ep999",
+                       "scenes": [{"id": 1, "action": "old"}, {"id": 2, "action": "keep me"}]}
         (self.ep / "master_script.json").write_text(json.dumps(self.script))
         p = mock.patch.object(run_pipeline, "BASE", self.tmp)
         p.start()
@@ -58,21 +59,44 @@ class TestOwnerNote(unittest.TestCase):
         import writers_room
         seen = {}
 
-        def reviser(_fallback):
+        def reviser(_fallback, ask=None):
             def revise(episode, script, notes):
                 seen.update(episode=episode, notes=notes)
-                return {**script, "scenes": [{"id": 1, "action": "new"}]}
+                # the writer also rewrote scene 2 although nobody asked
+                return {**script, "scenes": [{"id": 1, "action": "new"}, {"id": 2, "action": "drifted"}]}
             return revise
         saved = {}
         with mock.patch.object(writers_room, "reviser", reviser), \
                 mock.patch.object(creative_director, "save_master_script",
                                   lambda s: saved.update(script=s)):
-            run_pipeline.apply_owner_note("ep999", "the Blobbies should pinch their noses")
+            run_pipeline.apply_owner_note("ep999", "the Blobbies should pinch their noses", {1})
         self.assertIn("the Blobbies should pinch their noses", seen["notes"])
-        self.assertIn("change nothing else", seen["notes"])
+        self.assertIn("ONLY scene(s) 1", seen["notes"])
         self.assertEqual(saved["script"]["scenes"][0]["action"], "new")
+        self.assertEqual(saved["script"]["scenes"][1]["action"], "keep me",
+                         "a scene nobody asked about is put back exactly as it was")
         logged = json.loads((self.ep / "owner_notes.jsonl").read_text().splitlines()[-1])
         self.assertEqual(logged["note"], "the Blobbies should pinch their noses")
+        self.assertEqual(logged["scenes"], [1])
+
+
+class TestConfineToScenes(unittest.TestCase):
+    def test_only_allowed_scenes_may_change_and_strays_are_reported(self):
+        import writers_room
+        original = {"episode_id": "e", "song": {"title": "A"},
+                    "scenes": [{"id": 1, "a": "x"}, {"id": 2, "a": "y"}, {"id": 3, "a": "z"}]}
+        revised = {"episode_id": "e", "song": {"title": "CHANGED"},
+                   "scenes": [{"id": 1, "a": "X2"}, {"id": 2, "a": "Y2"}, {"id": 3, "a": "z"}]}
+        out, strayed = writers_room.confine_to_scenes(original, revised, {1})
+        self.assertEqual(out["scenes"], [{"id": 1, "a": "X2"}, {"id": 2, "a": "y"}, {"id": 3, "a": "z"}])
+        self.assertEqual(out["song"], {"title": "A"}, "top-level fields come back too")
+        self.assertEqual(strayed, [2])
+
+    def test_a_scene_the_writer_dropped_is_kept(self):
+        import writers_room
+        original = {"scenes": [{"id": 1, "a": "x"}, {"id": 2, "a": "y"}]}
+        out, _ = writers_room.confine_to_scenes(original, {"scenes": [{"id": 1, "a": "new"}]}, {1, 2})
+        self.assertEqual(out["scenes"], [{"id": 1, "a": "new"}, {"id": 2, "a": "y"}])
 
 
 if __name__ == "__main__":

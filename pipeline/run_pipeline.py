@@ -248,21 +248,31 @@ def room_already_ran(room_file: Path) -> bool:
         return False
 
 
-def apply_owner_note(episode: str, note: str) -> None:
+def apply_owner_note(episode: str, note: str, scenes: set[int]) -> None:
     """Owner feedback goes in as ONE targeted revision through the sanctioned
     writer (ChatGPT, Claude fallback), is logged, and the story editor then
-    re-judges the whole script. No hand edit of master_script.json."""
+    re-judges the whole script. No hand edit of master_script.json. Only the
+    named scenes may change: anything the writer touches elsewhere is put back."""
     import datetime
+    import time
     import writers_room
     from creative_director import revise_master_script, save_master_script
     ep_dir = BASE / "episodes" / episode
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    listed = ", ".join(str(i) for i in sorted(scenes))
     notes = ("OWNER NOTE (the channel owner's own words; fix exactly this, keep the scene count, ids and "
-             f"order, change nothing else): {note}")
-    save_master_script(writers_room.reviser(revise_master_script)(episode, script, notes))
+             f"order, change ONLY scene(s) {listed} and leave every other scene word for word): {note}")
+
+    def fresh_session(prompt, session):  # a reused chat remembers old drafts and leaks them back in
+        return writers_room.ask_chatgpt(prompt, f"{session}-note{int(time.time())}")
+    revised = writers_room.reviser(revise_master_script, ask=fresh_session)(episode, script, notes)
+    revised, strayed = writers_room.confine_to_scenes(script, revised, scenes)
+    if strayed:
+        print(f"  the writer also changed scene(s) {strayed} unasked; those were put back as they were")
+    save_master_script(revised)
     with (ep_dir / "owner_notes.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                            "note": note}, ensure_ascii=False) + "\n")
+                            "scenes": sorted(scenes), "note": note}, ensure_ascii=False) + "\n")
     print(f"Owner note applied to {episode}; the story editor re-judges the script next.")
 
 
@@ -283,8 +293,17 @@ def main():
     ap.add_argument("--owner-note",
                     help="one targeted revision from the owner's feedback (implies --skip-generate); "
                          "the story editor re-judges the whole script afterwards")
+    ap.add_argument("--owner-scenes",
+                    help="scene ids the owner note may change, e.g. 1 or 3,4 (required with --owner-note)")
     args = ap.parse_args()
+    owner_scenes: set[int] = set()
     if args.owner_note:
+        try:
+            owner_scenes = {int(x) for x in (args.owner_scenes or "").split(",") if x.strip()}
+        except ValueError:
+            owner_scenes = set()
+        if not owner_scenes:
+            ap.error("--owner-note needs --owner-scenes (e.g. --owner-scenes 1) so the change stays targeted")
         args.skip_generate = True
 
     sys.path.insert(0, str(BASE))
@@ -315,7 +334,7 @@ def main():
 
     print(f"Episode folder: {episode_paths.output_dir(args.episode)}")
     if args.owner_note:
-        apply_owner_note(args.episode, args.owner_note)
+        apply_owner_note(args.episode, args.owner_note, owner_scenes)
     if not args.skip_generate:
         if not args.idea:
             ap.error("--idea is required unless --skip-generate")

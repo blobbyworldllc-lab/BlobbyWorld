@@ -189,6 +189,22 @@ def chatgpt_write(episode: str, script: dict, notes: str, ask=ask_chatgpt) -> di
         return _parse_script(reply, script)
 
 
+def confine_to_scenes(original: dict, revised: dict, allowed: set[int]) -> tuple[dict, list[int]]:
+    """Keep a targeted rewrite targeted. Only the scenes in `allowed` may differ from `original`;
+    every other scene and every top-level field is put back exactly as it was. Returns the confined
+    script and the ids of the scenes the writer changed without being asked (ep007, 2026-10-26: a
+    one-scene note came back with Zoom-Bot, bed-brushing and a blanket puff in scenes nobody touched)."""
+    def same(a: dict, b: dict) -> bool:
+        return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+    old = {int(sc["id"]): sc for sc in original["scenes"]}
+    new = {int(sc["id"]): sc for sc in revised.get("scenes", [])}
+    strayed = sorted(i for i in old if i not in allowed and i in new and not same(old[i], new[i]))
+    merged = [new[int(sc["id"])] if int(sc["id"]) in allowed and int(sc["id"]) in new else sc
+              for sc in original["scenes"]]
+    return {**original, "scenes": merged}, strayed
+
+
 def reviser(fallback, ask=ask_chatgpt):
     """The rewrite function the pipeline uses: ChatGPT writes when
     writer=chatgpt, falling back to `fallback` (Claude) per rewrite."""
