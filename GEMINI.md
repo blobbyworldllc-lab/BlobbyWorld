@@ -377,3 +377,50 @@ Visual cuts and physical stunts must occur strictly on musical downbeats and lyr
      2. Musical Freeze Dance / Bubble Trap Challenge (Astrid giant bubble trap).
      3. Toddler Slapstick Comedy (Flamewelp marshmallow toast & Viv "Bleh!").
 
+
+---
+
+## 17. Production Reality, Sealed Reviews & Everyday-Logic Engine (HARD RULES)
+
+### 17.1 Facts, Not Guesses (Channel Analytics & Reality)
+- Ground truth from `pipeline/episode_registry.json` and `pipeline/channel_learnings.json`:
+  - 6 published episodes (13 to 465 views), 28 subscribers after 23 uploads.
+  - Reach driver: Character-named instructional title (`"<Instruction>, <Character>!"` e.g. *"Don't Kill Bugs, Herpet!"* at 465 views vs ~20 views for abstract concepts).
+  - Target: Focus on real viewer holding power via daily routines (bedtime, brushing, tidying up) and everyday preschool humor rather than speculative metrics.
+
+### 17.2 Screenplay Gate & Sealed Story Reviews
+1. **Target Score (>= 8.0/10)**:
+   - Every screenplay must achieve >= 8.0 across story criteria (hook, clarity, logic, comedy, characters, stakes, payoff, freshness, song_sync, real_world_logic, filmable, laughs).
+2. **Code-Checked Laugh Rating (`pipeline/laughs.py`)**:
+   - The editor maps gags (0 = none, 1 = giggle, 2 = chuckle, 3 = belly laugh).
+   - Code enforces:
+     - A giggle in every 2-scene window.
+     - At least 3 distinct gag kinds (slapstick, reaction, prop surprise, visual transformation).
+     - A belly laugh (level 3) in the final 40% (climax).
+     - A callback gag (an earlier gag returning with a comical twist).
+     - Zero flat middle stretches.
+3. **Cryptographically Sealed Reviews (ZERO HAND-EDITING)**:
+   - `story_ai_review.json` carries an HMAC/proof over `script_sha`, verdict, scores, editor version, and revision history.
+   - `require_passed()` refuses any hand-edited `master_script.json` or re-pointed review. All script revisions MUST pass through the pipeline editor (`run_pipeline.py --skip-generate`).
+
+### 17.3 Everyday-Logic Engine (`pipeline/world_model.py` + `pipeline/commonsense.json`)
+- Routine activities must follow physical preschool reality:
+  - **Teeth Brushing**: Happens at the bathroom sink with character step stools, not in bed.
+  - **Sleeping**: Means lying down tucked under blankets in bed with empty hands; sleeping standing upright or holding toothbrushes is strictly forbidden.
+  - **Magic & Fantasy**: Allowed when originating from a safe, visible source (mouth yawn/burp, wand, wings, sky), never ambiguous lower-body clouds.
+
+### 17.4 Fast Code-First Prompt QA (`pipeline/prompt_qa.py`)
+- Configured to `"errors_only"` by default:
+  - Deterministic render-risk code checks run instantly (seconds instead of 110s).
+  - The model critic is invoked strictly to repair code errors, never blocking clean shots on noisy subjective scores.
+
+### 17.5 Muse Anti-Hallucination & Visual Continuity Mandates
+Every prompt generated for Muse MUST explicitly command:
+1. **Strict Headcount & Anti-Cloning**:
+   - Explicitly command: `HEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no duplicate humans, no girl with ponytail.`
+2. **Anatomical Origin Lock**:
+   - `All cartoon puffs, smoke, yawns, or burps emerge strictly from the character's open mouth/snout, never from bedding, blankets, clothing, groin, or rear.`
+3. **Prop Autonomy Lock**:
+   - `Each character holds and brushes their own teeth with their own toothbrush independently; never shove a brush into another character's mouth.`
+4. **Bedtime Pose Lock**:
+   - `Toothbrushes rest on the nightstand; characters lie down tucked into bed with eyes closed and sleepy smiles.`
