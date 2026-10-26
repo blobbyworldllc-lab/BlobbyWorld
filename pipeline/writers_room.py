@@ -189,7 +189,8 @@ def chatgpt_write(episode: str, script: dict, notes: str, ask=ask_chatgpt) -> di
         return _parse_script(reply, script)
 
 
-def confine_to_scenes(original: dict, revised: dict, allowed: set[int]) -> tuple[dict, list[int]]:
+def confine_to_scenes(original: dict, revised: dict, allowed: set[int],
+                      keep_top_level: bool = False) -> tuple[dict, list[int]]:
     """Keep a targeted rewrite targeted. Only the scenes in `allowed` may differ from `original`;
     every other scene and every top-level field is put back exactly as it was. Returns the confined
     script and the ids of the scenes the writer changed without being asked (ep007, 2026-10-26: a
@@ -202,7 +203,20 @@ def confine_to_scenes(original: dict, revised: dict, allowed: set[int]) -> tuple
     strayed = sorted(i for i in old if i not in allowed and i in new and not same(old[i], new[i]))
     merged = [new[int(sc["id"])] if int(sc["id"]) in allowed and int(sc["id"]) in new else sc
               for sc in original["scenes"]]
-    return {**original, "scenes": merged}, strayed
+    base = revised if keep_top_level else original
+    return {**base, "scenes": merged}, strayed
+
+
+def scenes_to_fix(errors: list[str], script: dict) -> set[int]:
+    """The scenes a round of flow-error fixes may touch: every scene the errors name, plus each one's
+    neighbours (a continuity error is often fixed in the scene before). Errors that name no scene are
+    about the whole script, so then every scene is open."""
+    import re
+    ids = [int(sc["id"]) for sc in script["scenes"]]
+    named = {int(n) for e in errors for n in re.findall(r"\bscene (\d+)", e, re.IGNORECASE)} & set(ids)
+    if not named:
+        return set(ids)
+    return {i for n in named for i in (n - 1, n, n + 1)} & set(ids)
 
 
 def reviser(fallback, ask=ask_chatgpt):

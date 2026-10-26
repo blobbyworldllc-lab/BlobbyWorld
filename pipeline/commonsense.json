@@ -230,7 +230,7 @@
       "scare": {"label": "a fright (a loud boom, a sudden shadow)", "expected": ["jump_back", "hide_face", "cover_ears"]},
       "loud_noise": {"label": "a very loud noise", "expected": ["cover_ears", "jump_back"]},
       "cold": {"label": "something cold (ice, a chilly splash)", "expected": ["shiver", "hug_self", "jump_back"]},
-      "mess": {"label": "a yucky mess landing on them (mud, goo, spilled food)", "expected": ["wipe_off", "gag_face", "jump_back"]}
+      "mess": {"label": "a yucky mess landing on them (mud, goo, spilled food; NOT playful things like a foam hat, bubbles or sparkles)", "expected": ["wipe_off", "gag_face", "jump_back"]}
     }
   },
   "invariants": [

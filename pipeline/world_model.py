@@ -93,7 +93,8 @@ def state_schema(k: dict) -> dict:
             "reactions": {"type": "array", "description": "every moment in the scene that would make a child react (a smell, a fright, cold, a mess, a loud noise), once per character it happens to",
                           "items": {"type": "object", "properties": {
                               "who": {"type": "string"},
-                              "cause_type": {"type": "string", "enum": [*k["reactions"]["causes"], "none_of_these"]},
+                              "cause_type": {"type": "string", "enum": [*k["reactions"]["causes"], "none_of_these"],
+                                             "description": "only for something UNPLEASANT to the character; a playful or pleasant thing (a foam hat, bubbles, sparkles, confetti, a tickle) is 'none_of_these'"},
                               "cause": {"type": "string"},
                               "shown": {"type": "string", "enum": k["reactions"]["reaction_types"],
                                         "description": "the reaction the SCREENPLAY TEXT says they show; 'not_shown' if it says nothing about how they react"}},

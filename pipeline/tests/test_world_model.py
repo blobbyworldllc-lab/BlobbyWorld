@@ -103,6 +103,14 @@ class TestCheck(unittest.TestCase):
             self.assertTrue(set(card["expected"]) <= set(r["reaction_types"]), name)
             self.assertTrue({"smile", "cheer", "calm", "not_shown"}.isdisjoint(card["expected"]), name)
 
+    def test_a_playful_thing_is_not_a_yucky_mess(self):
+        # ep007 scene 11: "a mountain of foam lands on Viv's head like a puffy hat" is a delight; the
+        # reader must be told so, and a smile after a playful cause must not be flagged.
+        item = wm.state_schema(K)["properties"]["scenes"]["items"]["properties"]["reactions"]["items"]
+        self.assertIn("foam hat", item["properties"]["cause_type"]["description"])
+        s = st("bathroom", ch("Viv"))
+        self.assertEqual(wm.check([scene(1, s, s, reactions=[reacts("none_of_these", "smile")])], K), [])
+
     def test_the_reader_is_asked_for_reactions_and_the_reviewer_sees_the_rule(self):
         self.assertIn("reactions", wm.state_schema(K)["properties"]["scenes"]["items"]["required"])
         self.assertIn("Reactions:", wm.rules_text(K))

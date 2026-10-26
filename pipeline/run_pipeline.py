@@ -116,6 +116,12 @@ def stage_story_review(episode: str):
             fixed = writers_room.reviser(revise_master_script)(episode, draft, notes)
         except RuntimeError as e:
             raise SystemExit(f"Story gate fix could not run ({e}); re-run when usage resets.")
+        # Fix only what the errors point at: an unconfined rewrite re-wrote scenes nobody flagged
+        # (ep007, 2026-10-26: scenes 6-7 drifted while fixing a scene-1 note).
+        fixed, strayed = writers_room.confine_to_scenes(
+            draft, fixed, writers_room.scenes_to_fix(result["errors"], draft), keep_top_level=True)
+        if strayed:
+            print(f"  the writer also changed scene(s) {strayed} unasked; those were put back")
         ep_file.write_text(json.dumps(fixed, indent=2, ensure_ascii=False), encoding="utf-8")
         result = gate(episode)
     for w in result["warnings"]:

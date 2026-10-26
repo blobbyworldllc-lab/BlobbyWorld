@@ -99,5 +99,29 @@ class TestConfineToScenes(unittest.TestCase):
         self.assertEqual(out["scenes"], [{"id": 1, "a": "new"}, {"id": 2, "a": "y"}])
 
 
+class TestGateFixesStayWhereTheErrorsPoint(unittest.TestCase):
+    SCRIPT = {"scenes": [{"id": i} for i in range(1, 8)]}
+
+    def test_named_scenes_and_their_neighbours_may_change(self):
+        import writers_room
+        errs = ["scene 7: Flamewelp holds X but ended the previous scene holding nothing"]
+        self.assertEqual(writers_room.scenes_to_fix(errs, self.SCRIPT), {6, 7})
+        errs = ["scene 3: too much happens", "scene 5: brushing in bed"]
+        self.assertEqual(writers_room.scenes_to_fix(errs, self.SCRIPT), {2, 3, 4, 5, 6})
+
+    def test_an_error_naming_no_scene_opens_the_whole_script(self):
+        import writers_room
+        self.assertEqual(writers_room.scenes_to_fix(["the song is too long"], self.SCRIPT), set(range(1, 8)))
+
+    def test_gate_fixes_may_still_change_top_level_fields(self):
+        import writers_room
+        original = {"song": {"title": "A"}, "scenes": [{"id": 1, "a": "x"}, {"id": 2, "a": "y"}]}
+        revised = {"song": {"title": "B"}, "scenes": [{"id": 1, "a": "x2"}, {"id": 2, "a": "y2"}]}
+        out, strayed = writers_room.confine_to_scenes(original, revised, {1}, keep_top_level=True)
+        self.assertEqual(out["song"], {"title": "B"})
+        self.assertEqual(out["scenes"][1], {"id": 2, "a": "y"})
+        self.assertEqual(strayed, [2])
+
+
 if __name__ == "__main__":
     unittest.main()
