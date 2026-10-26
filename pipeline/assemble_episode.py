@@ -13,6 +13,10 @@ master_script.json and the beats in queue/approved/:
      is one; gentle fade-out; loudness normalised for YouTube (-14 LUFS).
   5. Cuts on the beat: with a song, each shot's tail is trimmed slightly
      (beat_sync.py) so every change of shot lands on a beat of the song.
+     Then punch-ins (punch_in.py): inside the opening window — where every
+     measured retention drop sits — gaps between visual changes longer than
+     the cap get a beat-snapped 1.15x zoom ramp, and a code gate in the cut
+     review fails the master if such a gap survives.
   6. Captions from the script's dialogue, timed to each shot's real length,
      burned in the lower third (playbook style: yellow, black outline).
   7. Cold open: a ~3.5 s teaser of the episode's funniest moment (the
@@ -40,6 +44,7 @@ if str(BASE) not in sys.path:
 
 import beat_sync  # noqa: E402
 import episode_review  # noqa: E402
+import punch_in  # noqa: E402
 import encoding  # noqa: E402
 import upscale  # noqa: E402
 import voices  # noqa: E402
@@ -271,10 +276,11 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
         print(f"  no intro at {intro}; starting on shot 1")
         intro_dur = 0.0
     song = find_song(ep_dir)
-    targets, beat_report = [None] * len(clips), None
+    targets, beat_report, song_beats = [None] * len(clips), None, []
     if song and s["beat_sync"]:
         try:
             grid = beat_sync.detect_beats(song)
+            song_beats = grid["beats"]
             raw = [probe(c)["duration"] for c in clips]
             cuts, per_cut = beat_sync.snap_cuts(
                 raw, intro_dur, grid["beats"], grid["downbeats"],
@@ -290,14 +296,31 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
         durations.append(normalise(prepared(clip), work / name, s, targets[i - 1]))
         segments.append(name)
 
-    (work / "concat.txt").write_text("".join(f"file '{n}'\n" for n in segments), encoding="utf-8")
-    _ff(["-f", "concat", "-safe", "0", "-i", "concat.txt", "-c", "copy", "joined.mp4"], cwd=work)
-    total = probe(work / "joined.mp4")["duration"]
-
     spans, t = [], intro_dur
     for d in durations:
         spans.append((t, t + d))
         t += d
+
+    # Punch-ins: break long gaps between visual changes in the opening window
+    # (punch_in.py; every measured retention drop sits in the first ~25 s).
+    pi = punch_in.settings(CONFIG)
+    punch_events = []
+    if pi["enabled"] and spans:
+        punch_events = punch_in.plan_events(spans, [b + intro_dur for b in song_beats], pi)
+        for shot in sorted({e["shot"] for e in punch_events}):
+            evs = [e for e in punch_events if e["shot"] == shot]
+            src, punched = work / f"seg_{shot:03d}.mp4", f"seg_{shot:03d}_punch.mp4"
+            punch_in.apply_events(src, work / punched, evs, pi,
+                                  s["work_width"], s["work_height"], s["fps"])
+            segments[segments.index(f"seg_{shot:03d}.mp4")] = punched
+    punch_report = {"enabled": pi["enabled"], "window_seconds": pi["window_seconds"],
+                    "max_gap_seconds": pi["max_gap_seconds"], "events": punch_events}
+    (ep_dir / "punchin_report.json").write_text(json.dumps(punch_report, indent=2),
+                                                encoding="utf-8")
+
+    (work / "concat.txt").write_text("".join(f"file '{n}'\n" for n in segments), encoding="utf-8")
+    _ff(["-f", "concat", "-safe", "0", "-i", "concat.txt", "-c", "copy", "joined.mp4"], cwd=work)
+    total = probe(work / "joined.mp4")["duration"]
 
     # Scale first so captions are drawn sharp at the output size.
     vf = [f"scale={out_w}:{out_h}:flags=lanczos"]
@@ -365,6 +388,10 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
              "-movflags", "+faststart", str(main_cut.resolve())]
     _ff(args, cwd=work)
 
+    # Gap gate on the main body (the cold open only adds changes at the front):
+    # pure arithmetic on the assembler's own cut list, fails the cut loudly.
+    gap_probs = punch_in.gap_problems(spans, punch_events, pi)
+
     window = cold_open_window(script, spans, s["cold_open_seconds"]) if s["cold_open"] else None
     cold = 0.0
     if window:
@@ -375,7 +402,10 @@ def assemble(episode: str, approved_dir: Path | None = None, episodes_dir: Path 
         shutil.move(str(main_cut), str(out))
 
     review = cut_review(out, total + cold, s, out_w, out_h)
+    review["problems"].extend(gap_probs)
+    review["verdict"] = "fail" if review["problems"] else "pass"
     review.update(song=str(song) if song else None, shots=len(clips), intro_seconds=intro_dur,
+                  punch_in=punch_report,
                   cold_open=window, voices=voice_report, beat_sync=beat_report,
                   upscale=upscale_report,
                   video=str(out), spans=[[round(a, 3), round(b, 3)] for a, b in spans],
