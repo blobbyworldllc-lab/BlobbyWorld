@@ -35,7 +35,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -45,5 +45,21 @@
       "failed on Muse before (closed 6x): word it differently"
     ],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_13_take1.mp4",
+  "snapshot_id": "cffb639d-388c-40e2-8a77-333c623a48c4:7n4q2q",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_13-8dbf5f1e",
+  "approved_by": "human",
+  "approval_note": "approved valid take",
+  "episode_review_fixes": [
+    "Start with Viv and Flamewelp sitting on the edges of their own beds, then show them swinging their legs up and lying back on the pillows as Mom comes over.",
+    "Mom walks into the gap between the two beds, pulls Viv's blanket up to his chin with one hand and Flamewelp's with the other, and stays standing between the beds, smiling.",
+    "Both Viv's and Flamewelp's arms are tucked under their blankets, with only their sleepy faces showing above the blanket edge."
+  ],
+  "episode_review_problems": [
+    "continuity: The previous scene ended with Viv and Flamewelp sitting up on the edges of their beds, grinning. In frame 0 both are already lying down, tucked in, eyes closed. No lying-down move is shown.",
+    "action_not_shown: Mom stays at the left side of Viv's bed in all three frames. She never walks between the beds and never tucks Flamewelp's blanket. Both blankets are already up from the first frame, so the tucking is not shown happening.",
+    "pose_logic: Flamewelp's arms and claws rest on top of the blanket. Viv's hand also looks to be on or beside the blanket edge. The scene says both should have hands empty and under the blankets."
+  ]
 }

@@ -37,7 +37,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -45,5 +45,23 @@
     "code_errors": [],
     "code_warnings": [],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_12_take1.mp4",
+  "snapshot_id": "9dd553f0-060b-4af0-ad6d-d6b327fed1ed:m3vya6",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_12-e433a1ec",
+  "approved_by": "human",
+  "approval_note": "approved valid take",
+  "episode_review_fixes": [
+    "Viv and Flamewelp have empty hands in every shot, with the brushes left in the brush cup in the bathroom.",
+    "Viv and Flamewelp sit on the edges of their own beds, hands empty, grinning with open eyes.",
+    "Flamewelp yawns cleanly and golden sparkles pop the Blobbies up like popcorn into their tiny beds.",
+    "Viv wears his green tee and khaki pants in every frame."
+  ],
+  "episode_review_problems": [
+    "prop_logic: Viv holds a pink toothbrush and Flamewelp a blue one in the first two frames and at the end. The scene must end with both characters' hands empty. These colours also differ from Viv's blue and Flamewelp's red brushes.",
+    "pose_logic: Viv and Flamewelp stand in every frame, with eyes closed in the middle and end frames, as if sleepy while upright. They should sit on the edges of their own beds with open eyes and a grin. No beds of their own are in frame.",
+    "action_not_shown: No yawn with golden sparkles is shown and no Blobbies pop up like popcorn. They are already lying in bed in the first frames. The nightstand is not clearly shown.",
+    "identity: Viv's clothes change between frames: khaki pants in the middle frame, brown shorts and bare feet in the end frame. The previous scene ended with Viv in a foam hat, which is gone, with no shown reason."
+  ]
 }

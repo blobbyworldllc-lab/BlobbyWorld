@@ -1,14 +1,1 @@
-{
-  "switch_at_percent": 90,
-  "accounts": [
-    {
-      "name": "main",
-      "email": "movovijay0586@gmail.com",
-      "bridge_dir": "~/workspace/video-bridge",
-      "enabled": true,
-      "takes_limit": null,
-      "period_days": 7,
-      "notes": "the account Episode 7 was made on; Muse reports its own usage, set takes_limit if you know the plan size"
-    }
-  ]
-}
+{"switch_at_percent": 90, "accounts": [{"name": "a", "bridge_dir": "C:\\Users\\movov\\AppData\\Local\\Temp\\muse_bridge_un3ixr7y\\bridge_a", "takes_limit": 2}, {"name": "b", "bridge_dir": "C:\\Users\\movov\\AppData\\Local\\Temp\\muse_bridge_un3ixr7y\\bridge_b"}]}

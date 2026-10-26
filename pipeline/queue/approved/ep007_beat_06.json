@@ -39,7 +39,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -49,5 +49,23 @@
       "pronoun ('his') with 3 characters: name who does what"
     ],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_06_take1.mp4",
+  "snapshot_id": "18b89333-4aa7-418f-a55a-6d9f4f1ebbe7:9j7iux",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_06-c2a41b91",
+  "approved_by": "human",
+  "approval_note": "approved valid take",
+  "episode_review_fixes": [
+    "Viv stands still at the bright bathroom doorway threshold with the dark bedroom behind him.",
+    "Flamewelp sighs, hops off his bed with his red toothbrush in hand, and trudges to stand right behind Viv.",
+    "The Blobbies sit droopy and yawning on their tiny beds with heavy eyelids and no toothbrushes.",
+    "Keep the same room and beds as the previous scene, with Flamewelp holding the red toothbrush and the Blobbies on their tiny beds."
+  ],
+  "episode_review_problems": [
+    "location_logic: The scene is meant to be at the bedroom doorway opening onto a bright bathroom, but no doorway or bathroom light appears; Viv is in the middle of the bunk-bed room.",
+    "action_not_shown: Flamewelp never hops off his bed and trudges to Viv; he lies in bed with his eyes closed asleep in the end frame, and no red toothbrush is shown.",
+    "reaction_logic: The Blobbies are wide awake, smiling and holding up toothbrushes, instead of droopy and sleepy as the scene says.",
+    "continuity: The last scene ended with Flamewelp sitting awake on his bed holding the red toothbrush, and the Blobbies in their tiny beds; here the Blobbies stand on Flamewelp's own bed holding blue toothbrushes and the room has changed to bunk beds."
+  ]
 }

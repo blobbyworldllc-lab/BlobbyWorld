@@ -38,7 +38,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -49,5 +49,23 @@
       "several actions at once; one action per shot"
     ],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_03_take1.mp4",
+  "snapshot_id": "79f695ef-c5b4-43cc-ac00-61f36b9affa9:k6bt7s",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_03-29748d94",
+  "approved_by": "human",
+  "approval_note": "approved valid take",
+  "episode_review_fixes": [
+    "Flamewelp flops down and burrows completely under the blanket so only his tail sticks out and wiggles grumpily side to side, with no face or head showing.",
+    "Flamewelp's red toothbrush lies on his pillow, with no other red brushes visible in frame.",
+    "Viv stands beside the bed holding his blue toothbrush with a puzzled face: eyebrows raised, head tilted, looking at the wiggling tail.",
+    "Flamewelp keeps the same baby red dragon design as scene 1: cream horns, orange wings, no pyjamas."
+  ],
+  "episode_review_problems": [
+    "action_not_shown: Flamewelp does not dive under the blanket with only his tail sticking out. His head is on the pillow and his face is fully visible, eyes closed, smiling and asleep. His tail rests on top of the blanket and does not wiggle grumpily.",
+    "prop_logic: The red toothbrush is not on the pillow. It sits in a cup on the nightstand, and another red brush stands on a shelf behind. Viv's blue brush is there as expected.",
+    "reaction_logic: Viv smiles warmly at the sleeping Flamewelp. The scene calls for him to be puzzled when Flamewelp hides from brushing.",
+    "identity: Flamewelp has orange horns, no wings in view and striped pyjamas, and looks much bigger and more orange than in scene 1. The sleep-ready look also does not fit a dragon who is hiding to avoid brushing."
+  ]
 }

@@ -41,7 +41,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -53,5 +53,23 @@
       "several actions at once; one action per shot"
     ],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_11_take1.mp4",
+  "snapshot_id": "0a390c6c-81f1-42c9-b921-10c2a0d52793:yujjz4",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_11-212333e7",
+  "approved_by": "human",
+  "approval_note": "approved valid take",
+  "episode_review_fixes": [
+    "Show Viv and Flamewelp at the bathroom sink with the round mirror and brush cup, no beds in frame.",
+    "Flamewelp brushes his own back tooth with his own red brush, Viv holds only the blue brush, then sparkles lift both brushes into the brush cup.",
+    "A golden ding rings, a mountain of foam lands on Viv's head as a puffy hat, and the Blobbies roll with laughter at the bathroom doorway.",
+    "Start at the bathroom sink with Flamewelp holding the red brush and Viv the blue brush, Blobbies at the doorway."
+  ],
+  "episode_review_problems": [
+    "location_logic: The setting is a bedroom (beds, rug, bunting, lamp), not the bathroom sink with a round mirror, step stool and brush cup.",
+    "prop_logic: Both toothbrushes stay in the hands in all frames and never go into a brush cup, and no cup is visible. In frame 0 Viv brushes Flamewelp's teeth with a red brush while Flamewelp holds another red brush, so nobody uses their own brush.",
+    "action_not_shown: No golden ding or foam mountain is shown, and Viv has no foam hat in the end frame. Flamewelp still holds the red brush at the end. The Blobbies stand and cheer on the beds, not roll with laughter at a doorway.",
+    "continuity: The previous scene ended at a sink with the Blobbies at a doorway. Here the scene is in a bedroom and Viv holds a red brush instead of the blue one, with no explanation."
+  ]
 }

@@ -36,7 +36,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -46,5 +46,24 @@
       "pronoun ('his') with 2 characters: name who does what"
     ],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_05_take1.mp4",
+  "snapshot_id": "3737d7cc-b490-4636-bff9-79994ab99f3e:qqupnv",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_05-5db86b15",
+  "approved_by": "human",
+  "approval_note": "approved valid take with snapshot",
+  "muse_account": "main",
+  "episode_review_fixes": [
+    "Remove Viv from the scene entirely (only Flamewelp and the Blobbies), or if shown, Viv has short hair, green tee and khaki pants.",
+    "Flamewelp is the baby red dragon with cream horns and orange wings, sitting on his bed.",
+    "The green fuzz storm giggles out of Flamewelp's mouth and wand-like toothbrush in a sparkly puff, never from the blanket or bedding.",
+    "Flamewelp holds his red toothbrush up and waves it like a baton while the Blobbies bounce high off their tiny beds, which stay on the floor."
+  ],
+  "episode_review_problems": [
+    "identity: Viv appears with a ponytail, bare feet and green shorts, so he reads as a girl, and he is not in this scene's cast.",
+    "identity: Flamewelp is drawn as a smiling human boy in green pajamas with a flame tail, not as a baby red dragon with cream horns and orange wings.",
+    "weird_effect: A big green cloud rises straight up from the blanket at the foot of the red bed, so it looks like gas coming out of the bedding rather than from Flamewelp's mouth.",
+    "action_not_shown: Flamewelp never grabs or waves a red toothbrush like a baton, and the Blobbies do not bounce off their beds; the whole row of beds floats in the air on sparkles instead."
+  ]
 }

@@ -30,7 +30,7 @@
     "Count to three, T-E-E-T-H, teeth!",
     "And the back teeth too!"
   ],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -38,5 +38,23 @@
     "code_errors": [],
     "code_warnings": [],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_09_take1.mp4",
+  "snapshot_id": "01677f1c-b774-4d89-84d3-2c907a53f2db:vlcgkb",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_09-fe17a895",
+  "approved_by": "human",
+  "approval_note": "approved valid take",
+  "episode_review_fixes": [
+    "Viv has short hair, no ponytail.",
+    "Viv and Flamewelp stand at the bathroom sink with a round mirror, no beds in frame.",
+    "Viv brushes his own teeth with his blue brush; Flamewelp holds his red toothbrush.",
+    "Golden sparkles pop at each stroke, Flamewelp gets a big foam beard and stares at a tiny green gleam in the mirror, no green glow from the mouth."
+  ],
+  "episode_review_problems": [
+    "identity: Viv has a ponytail in all frames.",
+    "location_logic: Setting is a bedroom with several beds and a rug, not the bathroom with sink and round mirror.",
+    "prop_logic: Viv brushes Flamewelp's teeth with his blue brush while Flamewelp holds a blue brush too; Flamewelp's own brush should be red and each brushes their own teeth.",
+    "weird_effect: A bright green glow fills Flamewelp's open mouth and tints Viv's face green, reading as sickly rather than golden sparkles; no foam beard or mirror gleam shown."
+  ]
 }

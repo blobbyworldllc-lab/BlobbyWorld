@@ -30,7 +30,7 @@
     "Round and round, round and round!",
     "C-L-E-A-N, clean, clean, clean!"
   ],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -41,5 +41,23 @@
       "several actions at once; one action per shot"
     ],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_08_take1.mp4",
+  "snapshot_id": "049e3359-cd4a-4cf7-9ae0-bfe862171bab:8tjr0d",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_08-fb24cdf2",
+  "approved_by": "human",
+  "approval_note": "approved valid take",
+  "episode_review_fixes": [
+    "Bathroom at night with sink, round mirror and Flamewelp's step stool, no beds in frame.",
+    "Viv holds his blue toothbrush and Flamewelp his red toothbrush, clearly visible.",
+    "Flamewelp stands on his step stool brushing big circles and spinning like a top, ends wobbling dizzy, while Viv stands still beside him giggling.",
+    "Viv wears his green tee and khaki pants."
+  ],
+  "episode_review_problems": [
+    "location_logic: Scene is in a bedroom with five Blobby beds and a rug; no bathroom sink, mirror or step stool visible.",
+    "prop_logic: Both hold glowing paintbrush-like wands; no blue or red toothbrush is clearly visible.",
+    "action_not_shown: Flamewelp is not on a step stool and does not brush spinning circles or end dizzy; both dance with sparkle trails and Viv does not stand still giggling.",
+    "identity: Viv wears brown shorts and is barefoot instead of khaki pants."
+  ]
 }

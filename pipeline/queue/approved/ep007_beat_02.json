@@ -40,7 +40,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -50,5 +50,23 @@
       "pronoun ('his') with 3 characters: name who does what"
     ],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_02_take1.mp4",
+  "snapshot_id": "85003801-dd04-4210-bfc0-599d20de61d5:2vztr7",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_02-ad2b4e03",
+  "approved_by": "human",
+  "approval_note": "approved previously",
+  "episode_review_fixes": [
+    "Show the same four round, earless Blobbies as scene 1 (pink, blue, yellow, peach) sitting in their tiny beds with open, smiling faces.",
+    "Keep the same dim night bedroom as scene 1: the paper-moon garland, the glowing lamp, the row of tiny beds and the nightstand.",
+    "Viv stands beside the tiny beds holding his blue toothbrush up like a trumpet, and each Blobby sits up with one tiny trumpet hand raised, all in the same shot.",
+    "Keep Viv's feet clear of any extra objects; he marches barefoot or in plain slippers."
+  ],
+  "episode_review_problems": [
+    "identity: The Blobbies are now floppy-eared bunny-like shapes (teal, pink, yellow, only three) with their hands over their faces. In scene 1 they were four round, earless Blobbies (pink, blue, yellow, peach) with open faces.",
+    "continuity: The room does not match scene 1. It is bright pastel pink with string lights, posters and a cloud lamp. Scene 1 had a dark night room with a paper-moon garland, a glowing lamp and a nightstand. The bed style, bed colours and blankets also changed.",
+    "action_not_shown: The Blobbies cover their faces with both hands (or giggle) instead of copying Viv with tiny trumpet hands. In the end frame Viv is not in shot at all, only Mom and the Blobbies.",
+    "prop_logic: A grey object (a slipper or toy) appears near Viv's foot at the bottom of the middle frame, and nothing explains it."
+  ]
 }

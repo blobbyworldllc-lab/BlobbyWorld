@@ -39,7 +39,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -50,5 +50,23 @@
       "failed on Muse before (closed 6x): word it differently"
     ],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_10_take1.mp4",
+  "snapshot_id": "45b7c09f-e43c-4989-aeba-75d9234ead37:ead74j",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_10-9f4eb09d",
+  "approved_by": "human",
+  "approval_note": "approved valid take",
+  "episode_review_fixes": [
+    "Show a bright bathroom at night from the doorway: Flamewelp and Viv at the sink with the round mirror and step stool, no beds in frame.",
+    "Flamewelp keeps his mouth closed in a sneaky grin and wags his tail; the breeze blows Viv's hair up, with no green cloud or glow.",
+    "Flamewelp holds the red toothbrush and Viv the blue toothbrush at the sink in every shot.",
+    "Flamewelp's lips are closed in a sneaky grin, his wagging tail blows Viv's hair straight up, and the Blobbies peek and wave from around the bathroom doorway, continuing from the sink with the foam beard."
+  ],
+  "episode_review_problems": [
+    "location_logic: Scene is set in a bedroom with a row of hanging beds, bunk beds, Blobbies sitting in beds and a rug. No bathroom, sink, round mirror or step stool is visible in any of the three frames.",
+    "weird_effect: Flamewelp tips his head back with his mouth open and a thick green gas cloud billows up on the right over the beds. A green glow also lights his mouth in the end frame. It reads as a green puff, not the scripted tail-wag breeze.",
+    "prop_logic: Neither character holds a toothbrush in any frame. The scene must end with Flamewelp holding the red brush and Viv the blue one. Viv's hands are empty, he only points.",
+    "action_not_shown: Scripted action is not shown: Flamewelp's mouth is open, not clamped shut. Viv's hair is not blown straight up. The Blobbies sit in their beds instead of peeking and waving around the doorway. The scene also starts in a bedroom, not at the sink where the previous scene ended."
+  ]
 }

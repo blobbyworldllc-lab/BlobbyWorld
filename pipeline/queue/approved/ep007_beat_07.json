@@ -30,7 +30,7 @@
     "Brush up, brush down, up and down!",
     "B-R-U-S-H, brush, brush, brush!"
   ],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -38,5 +38,23 @@
     "code_errors": [],
     "code_warnings": [],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_07_take1.mp4",
+  "snapshot_id": "9db52703-3557-4de4-ab98-10d59fcd6398:mqnk08",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_07-dcf75fec",
+  "approved_by": "human",
+  "approval_note": "approved valid take",
+  "episode_review_fixes": [
+    "Viv and Flamewelp stand side by side at the bathroom sink with round mirror and step stool, no bed in frame.",
+    "Both stand at the sink bending their knees like springs on every brush stroke.",
+    "Viv holds exactly one blue toothbrush and Flamewelp exactly one red toothbrush.",
+    "Viv wears his green tee and khaki pants at the bathroom sink, continuing from the threshold."
+  ],
+  "episode_review_problems": [
+    "location_logic: Scene is in a bedroom (bed, pillows, nightstand, lamp); no bathroom sink, round mirror or step stool in frame.",
+    "pose_logic: Flamewelp sits in bed under the blanket instead of standing at the sink; no springy bent-knee strokes shown.",
+    "prop_logic: Viv holds two blue toothbrushes (one in each hand) in the middle frame and Flamewelp holds two red brushes; start frame also shows two blue brushes.",
+    "identity: Viv wears green button-up pajamas instead of his green tee and khaki pants; also the scene does not continue from the threshold with Blobbies behind."
+  ]
 }

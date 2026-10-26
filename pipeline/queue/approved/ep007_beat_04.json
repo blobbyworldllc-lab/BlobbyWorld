@@ -39,7 +39,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "episode_review_failed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -49,5 +49,23 @@
       "pronoun ('his') with 2 characters: name who does what"
     ],
     "critic_problems": []
-  }
+  },
+  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_04_take1.mp4",
+  "snapshot_id": "acc5d356-593b-4dbc-8d9d-b3ecccfa8fca:xal4m1",
+  "take": 1,
+  "muse_job_id": "job-ep007_beat_04-4563bbfe",
+  "approved_by": "human",
+  "approval_note": "approved valid take",
+  "episode_review_fixes": [
+    "Only Viv and Flamewelp are in the bedroom; no adult or other person in frame.",
+    "Flamewelp is a baby red dragon with cream horns and orange wings, and is clearly visible in every shot.",
+    "Viv runs in circles around the bed with arms stretched out like rocket wings, then wobbles dizzily with a spinning head.",
+    "Flamewelp sits on top of his bed with his back to Viv and arms crossed, red toothbrush on the pillow beside him, and Viv wobbles out of frame holding his blue toothbrush."
+  ],
+  "episode_review_problems": [
+    "identity: An adult woman with dark hair in a green smiley tee (a character not in this scene's cast) kneels behind the bed in all three frames, smiling and waving at the end.",
+    "identity: Flamewelp is orange rather than red in the first frame and is absent from the middle and end frames.",
+    "action_not_shown: Viv never zooms in circles with arms out like rocket wings or wobbles dizzy; he just sits on the floor laughing in the middle and end frames.",
+    "continuity: Flamewelp should sit on his bed with his back turned and arms crossed with the red toothbrush on the pillow, but he is lying on the rug in the first frame and gone afterwards; no red toothbrush is visible on the pillow."
+  ]
 }
