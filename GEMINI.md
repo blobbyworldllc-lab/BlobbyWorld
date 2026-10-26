@@ -102,10 +102,10 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 ---
 
 ## 5. Ephemeral Cloud Execution: GitHub Actions (Zero Local Disk/RAM Load)
-- **Account split (HARD RULE)**:
-  - **Blobby World** (this repo, its GitHub Actions, YouTube): `blobbyworldllc@gmail.com`. Workflows run in the repo that owns them and use that repo's secrets, so this repo belongs under the `blobbyworldllc` GitHub account with `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` set there.
-  - **All other projects**: `05vijayjio@gmail.com` (`05vijayjio-stack`). Never put Blobby World work there, and never put other projects under `blobbyworldllc`.
-  - Current state: this repo still lives at `05vijayjio-stack/BlobbyWorld` until it is transferred to `blobbyworldllc`.
+- **Account split (HARD RULE - ZERO EXCEPTIONS)**:
+  - **Blobby World** (repo, GitHub Actions, YouTube): Exclusively `blobbyworldllc-lab/BlobbyWorld` (`blobbyworldllc@gmail.com`). All code, pushes, workflows, and PRs route strictly here.
+  - **Zero 05vijayjio Leakage**: Never push Blobby World code, assets, or workflows to `05vijayjio-stack`. Remotes and git config must strictly point to `blobbyworldllc-lab`.
+  - **Zero Local Test Runs**: The full test suite NEVER runs on the Windows laptop. Tests run 100% in GitHub Actions on every push/PR. The local laptop environment is strictly reserved for downloading generated clips and video assembly/editing.
 - **Workflow**: [`.github/workflows/render_video.yml`](.github/workflows/render_video.yml).
 - **Architecture**:
   - Headless cloud Ubuntu runners execute FFmpeg compositing, audio synchronization, and subtitle burn-in.
@@ -123,7 +123,7 @@ All scenes and generation requests must maintain strict 1:1 continuity anchored 
 
 | Stage | Process & Command | Pre-Condition Checks | Post-Execution Checks & Verification | Automation & Recovery Actions |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Identity & Isolation** | Environment config (`.env`) | Git remote and GitHub Actions under `blobbyworldllc@gmail.com` (repo currently at `05vijayjio-stack/BlobbyWorld` pending transfer). YouTube target is `blobbyworldllc@gmail.com`. `05vijayjio@gmail.com` is for other projects only. | Verified no overlap with trading/personal VM resources. | Strict blast-shield directory and profile isolation. |
+| **1. Identity & Isolation** | Environment config (`.env`) | Git remote and GitHub Actions under `blobbyworldllc-lab/BlobbyWorld` (`blobbyworldllc@gmail.com`). YouTube target is `blobbyworldllc@gmail.com`. Zero connection to 05vijayjio accounts. | Verified no overlap with personal VM resources. Tests run solely in GitHub Actions; laptop used only for video download/edit. | Strict blast-shield directory and profile isolation. |
 | **2. Music & Audio Synthesis** | Master Audio Sync (`assemble_ep003.py`) | Trademark intro asset exists (`blobby_pipeline/assets/intro_master.mp4`). Song audio exists (`zoom_around_the_room.mp3`). | Probe `full_soundtrack.wav` with `ffprobe` to ensure audio stream length matches total video frames (154.6s). Intro theme must NOT be muted. | Automatic WAV decoding and clean filter-complex concat. Falls back to graceful offset if master theme missing. |
 | **3. Video Assembly & Stitching** | Headless FFmpeg render (`assemble_ep003.py --render`) | 11 approved beat clips present in `pipeline/downloads/`. Intro video present (`branding/channel_intro.mp4`). | Video duration matches audio within ±0.05s. Resolution is exactly `1920x1080` @ 30fps. SAR=1:1, DAR=16:9. | Uses `--skip-qa` flag when compiling pre-approved reference cuts. Auto-normalizes mismatched clip scales. |
 | **4. Multi-Shorts Extraction** | Viral vertical cuts (`shorts_engine.py`, `build_ep00*_shorts.py`) | Full master episode MP4 rendered. Clean lyrical phrase downbeat and minimum 15-second kinetic moments tagged. | Rendered clips are vertical `1080x1920` (9:16). Captions burned in lower-third (`MarginV=360`), clear of faces/UI. Opening 0–2.5s hook context banner present. Audio acrossfade (0.25s) and micro fade-in active. | Automatically center-crops or applies dynamic kinetic zoompan. Smooths audio transitions and prevents abrupt mid-sentence cuts. |
