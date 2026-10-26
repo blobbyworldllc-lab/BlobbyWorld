@@ -31,7 +31,7 @@
     "Brush up, up, up! Brush down, down, down!",
     "Brush up, brush down, we brush all around!"
   ],
-  "status": "qa_passed",
+  "status": "stale_script_changed",
   "attempts": 4,
   "prompt_qa": {
     "pass": true,
@@ -89,5 +89,7 @@
   "take": 1,
   "muse_job_id": "job-ep007_beat_06-c2a41b91",
   "approved_by": "human",
-  "approval_note": "Human approved: Viv with foamy toothbrush and Flamewelp peeking over blanket are canonical; Blobbies size readable for dance actions"
+  "approval_note": "Human approved: Viv with foamy toothbrush and Flamewelp peeking over blanket are canonical; Blobbies size readable for dance actions",
+  "stale_reason": "screenplay changed: location, action, end_state",
+  "stale_previous_status": "qa_passed"
 }

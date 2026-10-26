@@ -30,7 +30,7 @@
     "Up and down, up and down,",
     "Little brush goes up and down!"
   ],
-  "status": "qa_passed",
+  "status": "stale_script_changed",
   "attempts": 3,
   "prompt_qa": {
     "pass": true,
@@ -133,5 +133,7 @@
   "take": 1,
   "muse_job_id": "job-ep007_beat_07-dcf75fec",
   "approved_by": "muse_checker",
-  "approval_note": "Verified by Muse watcher checker"
+  "approval_note": "Verified by Muse watcher checker",
+  "stale_reason": "screenplay changed: location, action, end_state",
+  "stale_previous_status": "qa_passed"
 }

@@ -67,6 +67,13 @@ class TestMuseCapabilities(TmpCaps):
         self.assertTrue(mc.matches("Mom pours the juice"))
         self.assertFalse(mc.matches("It downpours outside"))
 
+    def test_a_negated_mention_is_not_a_request(self):
+        mc.ingest({"capabilities": {"hard": [{"what": "text and letters", "avoid_phrases": ["letters"]}]}})
+        self.assertFalse(mc.matches("Viv and Flamewelp brush at the sink. No letters or text appear."))
+        self.assertFalse(mc.matches("Shown without letters on the wall"))
+        self.assertTrue(mc.matches("Big glowing letters float up. No clones."))
+        self.assertTrue(mc.matches("Letters spell the word; nothing else"))
+
     def test_writer_and_job_carry_it(self):
         import creative_director
         import muse_bridge
@@ -336,3 +343,24 @@ class TestGivenDraft(TmpCaps):
         self.assertEqual(len(fix_attempts), 2, "two rule-fix passes, then it stops")
         with self.assertRaises(outline.OutlineNotPassed):
             outline.require_passed(self.tmp / "episodes" / "ep992")
+
+
+class TestFixCamera(unittest.TestCase):
+    def test_chained_camera_is_collapsed_in_code(self):
+        import prompt_qa
+        script = {"scenes": [{"id": 1, "camera": "Slow pan following Viv's loop around the bed."},
+                             {"id": 2, "camera": "Slow push-in, then pan left."},
+                             {"id": 3, "camera": "Hold steady."}]}
+        fixed = prompt_qa.fix_camera(script)
+        self.assertEqual([s["camera"] for s in fixed["scenes"]], ["Slow pan.", "Slow push-in.", "Hold steady."])
+        self.assertEqual(prompt_qa.script_render_errors(fixed), [])
+        self.assertEqual(script["scenes"][0]["camera"], "Slow pan following Viv's loop around the bed.")
+
+
+class TestDespell(unittest.TestCase):
+    def test_spelled_lyrics_reach_muse_as_plain_words(self):
+        import timeline_parser
+        self.assertEqual(timeline_parser.despell("B-R-U-S-H, brush, brush, brush!"), "brush, brush, brush, brush!")
+        self.assertEqual(timeline_parser.despell("Count to ten, T-E-E-T-H, teeth!"), "Count to ten, teeth, teeth!")
+        self.assertEqual(timeline_parser.despell("Up and down, up and down!"), "Up and down, up and down!")
+        self.assertEqual(timeline_parser.despell("A well-known x-ray"), "A well-known x-ray")

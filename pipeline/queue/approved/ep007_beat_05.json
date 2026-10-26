@@ -33,7 +33,7 @@
     }
   ],
   "lyrics": [],
-  "status": "retry",
+  "status": "stale_script_changed",
   "attempts": 1,
   "prompt_qa": {
     "pass": true,
@@ -64,5 +64,7 @@
     "scene": [
       "Anatomical origin: The cartoon green puff must emerge strictly from Flamewelp's open mouth (burp/yawn), NEVER from the blanket, bedding, or lower body."
     ]
-  }
+  },
+  "stale_reason": "screenplay changed: location, action, end_state, characters",
+  "stale_previous_status": "retry"
 }

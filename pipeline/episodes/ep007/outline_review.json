@@ -2,88 +2,23 @@
   "scores": {
     "hook": 8,
     "clarity": 8,
-    "logic": 8,
+    "logic": 7,
     "comedy": 8,
     "characters": 8,
     "stakes": 8,
     "payoff": 8,
     "freshness": 7,
-    "song_sync": 7
+    "song_sync": 8,
+    "real_world_logic": 8,
+    "filmable": 7
   },
-  "scene_notes": [
-    {
-      "scene_id": 5,
-      "problem": "Cause is still muddy. The 'because' says the rocket game made him giggle, but beat 4 only shows a tail swat, and no giggle is set up. The cloud-fills-half-the-room and noses-held-on-the-ceiling picture is good, but beat 5 also says he 'hides again', which is a second action in one shot.",
-      "fix": "End beat 4 with the bristles stuck in the pillow and Flamewelp's shoulders starting to shake with a giggle. Beat 5 then shows only the giggle, the big green cloud, and the Blobbies floating up holding noses, one stuck to the lamp. Put the re-hide in the first second of beat 6, or drop it."
-    },
-    {
-      "scene_id": 6,
-      "problem": "Viv sings only 'up' and 'down', and beat 7 repeats up and down with Flamewelp. The same song lines run across two beats. Because beats 6 and 7 are close to identical, the freshness and song_sync scores suffer.",
-      "fix": "Beat 6: Viv sings 'brush UP' only, the brush and the ceiling Blobbies' tiny arms all go up, and Flamewelp's eye peeks out. Beat 7: Flamewelp grabs his red brush and sings 'brush DOWN'. Make the bonk a downward stroke, so his nose gets bonked and the brush spins. That keeps one lyric per beat, in order."
-    },
-    {
-      "scene_id": 9,
-      "problem": "Two readings compete in one beat. Viv's ten fingers popping up is the count, and the open-mouth close-up with the green back tooth is the setup. A 3-year-old will likely follow the fingers and miss the tooth. The back tooth is the whole punchline of beats 10 and 11, so it has to be seen.",
-      "fix": "Make the close-up the one picture: front teeth sparkle, one green back tooth sits in the corner, and the brush never goes near it. Fingers pop up in a small corner, one per brush stroke. A Blobby on the ceiling can point at the green tooth with a worried face. Viewers see it before Flamewelp does."
-    },
-    {
-      "scene_id": 10,
-      "problem": "The 'extra-stinky burp' is smaller than the beat 5 cloud, so the running gag does not escalate in size. It escalates in smell only, and a toddler cannot see smell. The Blobbies also fall into a heap, which is only a new way of moving, not a bigger one.",
-      "fix": "Make the burp a thin, dark-green, buzzing-fly-lined puff that hits the ceiling Blobbies and drops them one by one, in a pile with swirly eyes. A dark color and flies read as 'smellier' with the sound off. The glowing back tooth stays as the clue."
-    },
-    {
-      "scene_id": 8,
-      "problem": "The circles are fine, but the Blobbies' 'sink lower as the cloud shrinks' gag is only one Blobby drifting down. It is the running-gag promise, and the Blobbies get just a token share of the song.",
-      "fix": "Show the whole ceiling row of Blobbies drifting down a step with each swirl, still holding noses, with the cloud visibly half the size. Then beat 10's burp can lift them again, which makes the setback hurt."
-    },
-    {
-      "scene_id": 13,
-      "problem": "Several things happen at once: Mom at the door, the golden heart, Flamewelp's snore, and Viv hugging his toothbrush. The lesson is carried by 'clean teeth mean sweet dreams' in 'because', which is a stated moral. Mom is also missing from beats 3-12. This is not fatal, since a quiet ending is right.",
-      "fix": "Keep one picture: Viv in bed hugging the blue brush, and a tiny golden heart drifts from the sleeping Flamewelp to him. Mom appears small in the doorway, switching off the light. Cut the 'because' moral. The golden sparkles already show the lesson."
-    }
-  ],
+  "scene_notes": [],
   "overall_notes": [
-    "The previous version's key gaps are fixed. The green back tooth is now seen in beat 9. Viv has a blue brush and Flamewelp a red one from beat 1. The yawn in beat 12 mirrors the one in beat 1. The Blobbies take part in the song beats. The topic and title are in the lane the channel data supports. The score moves up because of that, not because of any new idea.",
-    "Biggest remaining flaw: the song beats are not a clean one-lyric-per-beat match. Beats 6 and 7 both do 'up and down', and beat 9 packs 'count to ten' together with the tooth setup. Give each beat one lyric ('up', 'down', 'round and round', 'ten', 'back teeth too') so a child can sing along with the picture. The song_hook line should also be given as lines in order, not only as actions.",
-    "Escalation across the three stink puffs is real in size for beats 1 and 5, but beat 10 is smaller. Make it smellier in a way you can see (dark green, flies). Beat 5's cause, the giggle, also has to be shown in beat 4.",
-    "Series promise: the title format is a good repeatable one ('<Verb> Your <Thing>, Flamewelp!'), but nothing in the episode itself builds a returning promise. A tiny recurring end beat could do it, such as the golden heart gesture or Flamewelp showing a clean tooth sparkle to the camera. I have no data showing that would hold viewers, so treat it as a test, not a fact. There is also only one behaviour-lesson hit (465 views) in the registry, so the topic fit is a tentative bet."
+    "Previous notes are fixed: fuzz replaces gas, bedroom-to-bathroom-and-back is shown in beats 6 and 12, and the song beats follow the hook in order.",
+    "Watch beat 2's Mom-to-Viv toothbrush hand-off and beat 4's tail swat; they are the likeliest render failures. Prefer Viv already holding the brush.",
+    "Beats 7-9 are similar brushing pictures; let the shrinking fuzz cloud differ visibly each time, and show the cloud in beat 7 first."
   ],
-  "strongest_moment": "Beat 1: Flamewelp's giant yawn drifts a wavy green stink cloud over the tiny beds and the Blobbies pop up one by one like popcorn. Its mirror in beat 12, where the same yawn turns into golden sparkles that tuck each Blobby in, is the payoff. Keep both exactly paired.",
-  "panel": [
-    {
-      "hook": 8,
-      "clarity": 8,
-      "logic": 8,
-      "comedy": 8,
-      "characters": 8,
-      "stakes": 8,
-      "payoff": 8,
-      "freshness": 7,
-      "song_sync": 7
-    },
-    {
-      "hook": 8,
-      "clarity": 8,
-      "logic": 8,
-      "comedy": 8,
-      "characters": 8,
-      "stakes": 8,
-      "payoff": 8,
-      "freshness": 7,
-      "song_sync": 7
-    },
-    {
-      "hook": 8,
-      "clarity": 8,
-      "logic": 8,
-      "comedy": 8,
-      "characters": 8,
-      "stakes": 8,
-      "payoff": 8,
-      "freshness": 7,
-      "song_sync": 7
-    }
-  ],
+  "strongest_moment": "Flamewelp's giant yawn blows green fuzz and Blobbies pop up like popcorn, paid off by the clean yawn's golden sparkles tucking them in.",
   "weak": [],
   "verdict": "pass",
   "history": [
@@ -96,50 +31,19 @@
         "comedy": 7,
         "characters": 7,
         "stakes": 7,
-        "payoff": 7,
+        "payoff": 8,
         "freshness": 6,
-        "song_sync": 6
+        "song_sync": 6,
+        "real_world_logic": 4,
+        "filmable": 6
       },
       "verdict": "fail",
       "weak": [
         "logic",
         "freshness",
-        "song_sync"
-      ],
-      "panel": [
-        {
-          "hook": 8,
-          "clarity": 7,
-          "logic": 6,
-          "comedy": 7,
-          "characters": 7,
-          "stakes": 7,
-          "payoff": 7,
-          "freshness": 6,
-          "song_sync": 6
-        },
-        {
-          "hook": 8,
-          "clarity": 7,
-          "logic": 6,
-          "comedy": 7,
-          "characters": 7,
-          "stakes": 7,
-          "payoff": 7,
-          "freshness": 6,
-          "song_sync": 6
-        },
-        {
-          "hook": 8,
-          "clarity": 7,
-          "logic": 6,
-          "comedy": 7,
-          "characters": 7,
-          "stakes": 7,
-          "payoff": 7,
-          "freshness": 6,
-          "song_sync": 6
-        }
+        "song_sync",
+        "real_world_logic",
+        "filmable"
       ]
     },
     {
@@ -147,52 +51,19 @@
       "scores": {
         "hook": 8,
         "clarity": 8,
-        "logic": 8,
+        "logic": 7,
         "comedy": 8,
         "characters": 8,
         "stakes": 8,
         "payoff": 8,
         "freshness": 7,
-        "song_sync": 7
+        "song_sync": 8,
+        "real_world_logic": 8,
+        "filmable": 7
       },
       "verdict": "pass",
-      "weak": [],
-      "panel": [
-        {
-          "hook": 8,
-          "clarity": 8,
-          "logic": 8,
-          "comedy": 8,
-          "characters": 8,
-          "stakes": 8,
-          "payoff": 8,
-          "freshness": 7,
-          "song_sync": 7
-        },
-        {
-          "hook": 8,
-          "clarity": 8,
-          "logic": 8,
-          "comedy": 8,
-          "characters": 8,
-          "stakes": 8,
-          "payoff": 8,
-          "freshness": 7,
-          "song_sync": 7
-        },
-        {
-          "hook": 8,
-          "clarity": 8,
-          "logic": 8,
-          "comedy": 8,
-          "characters": 8,
-          "stakes": 8,
-          "payoff": 8,
-          "freshness": 7,
-          "song_sync": 7
-        }
-      ]
+      "weak": []
     }
   ],
-  "outline_sha": "dc981eaf769f09642b7043fee9de4f20e5f3fa3d1d22b24bbdf810118b97ebad"
+  "outline_sha": "9d822b44930cbe2ea42842f4f67959b64e9b15f2f2353e9113062fd596925d96"
 }

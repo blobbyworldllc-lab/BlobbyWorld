@@ -33,7 +33,7 @@
     }
   ],
   "lyrics": [],
-  "status": "retry",
+  "status": "stale_script_changed",
   "attempts": 4,
   "prompt_qa": {
     "pass": true,
@@ -62,5 +62,7 @@
     "scene": [
       "Pose logic: Characters cannot sleep standing upright or hold toothbrushes while trying to sleep; toothbrushes must rest on the nightstand."
     ]
-  }
+  },
+  "stale_reason": "screenplay changed: location, action, end_state",
+  "stale_previous_status": "retry"
 }

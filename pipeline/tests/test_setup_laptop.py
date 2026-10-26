@@ -48,3 +48,65 @@ class TestSetupCheck(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestAnalyticsTask(unittest.TestCase):
+    """The daily analytics task pointed at '\\C:\\...\\python.exe\\\\' (quotes mangled by schtasks) and
+    setup called that task 'scheduled' because it merely existed."""
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "pipeline"))
+        import setup_laptop
+        self.sl = setup_laptop
+        self.tmp = Path(tempfile.mkdtemp())
+        self.exe = self.tmp / "python.exe"
+        self.exe.write_text("x")
+
+    def test_a_mangled_or_missing_program_is_broken_a_real_one_is_not(self):
+        self.assertTrue(self.sl.target_is_broken("\\" + str(self.exe) + "\\\\"))
+        self.assertTrue(self.sl.target_is_broken(str(self.tmp / "missing.exe")))
+        self.assertTrue(self.sl.target_is_broken(""))
+        self.assertFalse(self.sl.target_is_broken(str(self.exe)))
+        self.assertFalse(self.sl.target_is_broken(f'"{self.exe}" "{self.tmp / "a.py"}"'))
+
+    def test_task_target_is_read_from_the_verbose_listing(self):
+        out = "TaskName: \\BlobbyWorldAnalytics\nTask To Run:   C:\\x\\run.cmd\nStatus: Ready\n"
+        self.assertEqual(self.sl.task_target(out), "C:\\x\\run.cmd")
+
+    def test_launcher_holds_the_quotes_so_schtasks_gets_a_plain_path(self):
+        with mock.patch.object(self.sl, "ROOT", self.tmp):
+            cmd = self.sl.analytics_launcher()
+        text = cmd.read_text()
+        self.assertIn(f'"{sys.executable}"', text)
+        self.assertIn("analytics.py", text)
+        self.assertEqual(cmd.parent, self.tmp)
+
+    def test_a_broken_existing_task_is_repaired_with_a_quote_free_target(self):
+        calls = []
+
+        def fake_run(cmd, **kw):
+            calls.append(cmd)
+            if "/Query" in cmd:
+                return subprocess.CompletedProcess(cmd, 0, "Task To Run: \\" + str(self.exe) + "\\\\\n", "")
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        report = self.sl.Report()
+        with mock.patch.object(self.sl, "WINDOWS", True), mock.patch.object(self.sl, "run", fake_run), \
+                mock.patch.object(self.sl, "ROOT", self.tmp):
+            self.sl.schedule_analytics(report, fix=True)
+        create = next(c for c in calls if "/Create" in c)
+        target = create[create.index("/TR") + 1]
+        self.assertNotIn('"', target)
+        self.assertTrue(target.endswith("run_analytics.cmd"))
+        self.assertEqual(report.rows[-1]["state"], "fixed")
+        self.assertIn("repaired", report.rows[-1]["detail"])
+
+    def test_a_healthy_task_is_left_alone(self):
+        calls = []
+
+        def fake_run(cmd, **kw):
+            calls.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, f"Task To Run: {self.exe}\n", "")
+        report = self.sl.Report()
+        with mock.patch.object(self.sl, "WINDOWS", True), mock.patch.object(self.sl, "run", fake_run):
+            self.sl.schedule_analytics(report, fix=True)
+        self.assertFalse(any("/Create" in c for c in calls))
+        self.assertEqual(report.rows[-1]["state"], "ok")

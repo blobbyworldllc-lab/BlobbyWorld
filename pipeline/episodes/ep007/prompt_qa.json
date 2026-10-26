@@ -1,13 +1,13 @@
 {
-  "verdict": "pass",
-  "prompts_sha": "472be9e8222b913557fecccf2083d207d10d6271d9c87b6bd9909c46f98d5a8b",
+  "verdict": "fail",
+  "prompts_sha": "9259cc64cb530e9e07c79cea19b1acfa81cbb17707c46ff934fe0f995befbe2e",
   "beats": {
     "ep007_beat_01": {
       "pass": true,
       "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 9,
-        "physical_plausibility": 9,
+        "visual_clarity": 8,
+        "identity_safety": 8,
+        "physical_plausibility": 8,
         "continuity": 9,
         "render_risk": 8
       },
@@ -16,171 +16,220 @@
       "critic_problems": []
     },
     "ep007_beat_02": {
-      "pass": true,
+      "pass": false,
       "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 9,
-        "physical_plausibility": 9,
+        "visual_clarity": 8,
+        "identity_safety": 7,
+        "physical_plausibility": 8,
         "continuity": 8,
-        "render_risk": 8
+        "render_risk": 7
       },
       "code_errors": [],
-      "code_warnings": [],
-      "critic_problems": []
+      "code_warnings": [
+        "pronoun ('her') with 3 characters: name who does what",
+        "several actions at once; one action per shot"
+      ],
+      "critic_problems": [
+        "Mom drifted to pajamas before",
+        "Blobbies rendered oversized before",
+        "Head pat is small hand work"
+      ]
     },
     "ep007_beat_03": {
-      "pass": true,
+      "pass": false,
       "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 9,
-        "physical_plausibility": 9,
-        "continuity": 8,
+        "visual_clarity": 7,
+        "identity_safety": 8,
+        "physical_plausibility": 7,
+        "continuity": 6,
         "render_risk": 8
       },
       "code_errors": [],
       "code_warnings": [
         "pronoun ('his') with 2 characters: name who does what"
       ],
-      "critic_problems": []
+      "critic_problems": [
+        "Flamewelp 'walks in' but starts seated",
+        "Pointing plus sulking is two actions",
+        "Ambiguous pronoun 'his'"
+      ]
     },
     "ep007_beat_04": {
-      "pass": true,
+      "pass": false,
       "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
-      "code_errors": [],
-      "code_warnings": [
-        "pronoun ('his') with 3 characters: name who does what"
-      ],
-      "critic_problems": []
-    },
-    "ep007_beat_05": {
-      "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
-      "code_errors": [],
-      "code_warnings": [],
-      "critic_problems": []
-    },
-    "ep007_beat_06": {
-      "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
-      "code_errors": [],
-      "code_warnings": [],
-      "critic_problems": []
-    },
-    "ep007_beat_07": {
-      "pass": true,
-      "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 6,
         "render_risk": 8
       },
       "code_errors": [],
       "code_warnings": [
         "pronoun ('his') with 2 characters: name who does what"
       ],
-      "critic_problems": []
+      "critic_problems": [
+        "Viv 'walks out' contradicts end pose",
+        "Turning back and flapping are two actions",
+        "Back-to-camera pose risks redraw"
+      ]
     },
-    "ep007_beat_08": {
-      "pass": true,
+    "ep007_beat_05": {
+      "pass": false,
       "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
-      "code_errors": [],
-      "code_warnings": [],
-      "critic_problems": []
-    },
-    "ep007_beat_09": {
-      "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 9,
-        "continuity": 8,
-        "render_risk": 8
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 7,
+        "render_risk": 7
       },
       "code_errors": [],
       "code_warnings": [
-        "pronoun ('his') with 2 characters: name who does what",
-        "action is 41 words; keep it under 35"
+        "pronoun ('his') with 2 characters: name who does what"
       ],
-      "critic_problems": []
+      "critic_problems": [
+        "Turn, grab and giggle combined",
+        "Blobbies bouncing may garble or oversize",
+        "Back-turned start redraws on turn"
+      ]
     },
-    "ep007_beat_10": {
-      "pass": true,
+    "ep007_beat_06": {
+      "pass": false,
       "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 6,
+        "render_risk": 6
       },
       "code_errors": [],
       "code_warnings": [
         "pronoun ('his') with 3 characters: name who does what"
       ],
-      "critic_problems": []
+      "critic_problems": [
+        "Three characters, entrance, two toothbrushes",
+        "Blobbies required in frame invites oversize",
+        "Wave plus walk is two actions"
+      ]
+    },
+    "ep007_beat_07": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 7,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "several actions at once; one action per shot"
+      ],
+      "critic_problems": [
+        "Song lines not renderable as action",
+        "Brushing near mouths risks face redraw"
+      ]
+    },
+    "ep007_beat_08": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 6,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Sparkle swirl trails may garble",
+        "Raised brushes then lowered is two moves"
+      ]
+    },
+    "ep007_beat_09": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 6,
+        "continuity": 6,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Counting strokes too precise",
+        "Back-teeth detail and mouth sparkles",
+        "End pose differs from start"
+      ]
+    },
+    "ep007_beat_10": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 6,
+        "continuity": 7,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 3 characters: name who does what"
+      ],
+      "critic_problems": [
+        "Tail wag implies hidden physics",
+        "Blobbies entrance plus peeking unclear",
+        "Mirror risk in bathroom"
+      ]
     },
     "ep007_beat_11": {
-      "pass": true,
+      "pass": false,
       "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 7,
+        "render_risk": 6
       },
       "code_errors": [],
       "code_warnings": [],
-      "critic_problems": []
+      "critic_problems": [
+        "Sparkle burst and cheering crowd the frame",
+        "Round mirror risk in set"
+      ]
     },
     "ep007_beat_12": {
-      "pass": true,
+      "pass": false,
       "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
+        "visual_clarity": 7,
+        "identity_safety": 7,
+        "physical_plausibility": 6,
+        "continuity": 6,
+        "render_risk": 6
+      },
+      "code_errors": [],
+      "code_warnings": [],
+      "critic_problems": [
+        "Sparkle tucking in is abstract",
+        "Too many actions in a wide shot",
+        "Location jump from bathroom"
+      ]
+    },
+    "ep007_beat_13": {
+      "pass": false,
+      "scores": {
+        "visual_clarity": 8,
+        "identity_safety": 7,
+        "physical_plausibility": 7,
+        "continuity": 7,
         "render_risk": 8
       },
       "code_errors": [],
       "code_warnings": [],
-      "critic_problems": []
-    },
-    "ep007_beat_13": {
-      "pass": true,
-      "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 9,
-        "physical_plausibility": 9,
-        "continuity": 8,
-        "render_risk": 9
-      },
-      "code_errors": [],
-      "code_warnings": [],
-      "critic_problems": []
+      "critic_problems": [
+        "Mom drifted to pajamas before",
+        "Mom entrance adds extra action"
+      ]
     }
-  }
+  },
+  "fallback_calls": 0
 }

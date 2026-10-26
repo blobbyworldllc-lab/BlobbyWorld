@@ -446,6 +446,9 @@ def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_co
                    + "\n- ".join(flow["errors"][:8]))
             candidate = revise(episode, candidate, fix)
             flow = check(candidate)
+            if flow["errors"] and autofix:
+                candidate = autofix(candidate)
+                flow = check(candidate)
         if flow["errors"]:
             # Rewrite broke the flow rules: send it straight back with those
             # added; no point re-reviewing a script that can't be produced.
@@ -453,6 +456,9 @@ def review_and_revise(episode: str, script: dict, revise=None, ask=llm.claude_co
             print(f"  rewrite broke {len(flow['errors'])} flow rules; sending back")
             notes = (revision_notes(result) + "\nYour last rewrite broke these flow rules; "
                      "fix them too:\n- " + "\n- ".join(flow["errors"][:8]))
+            # The editor's own fix was just rejected: never reuse it (ep007 looped on the same
+            # rejected fix three times, scores unchanged); the next round writes with these notes.
+            result = {**result, "fixed": None}
             continue
         script = candidate
         result = review(script, ask=ask, kind=kind, previous=result, **fix_args)

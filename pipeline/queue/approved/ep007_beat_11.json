@@ -37,7 +37,7 @@
     }
   ],
   "lyrics": [],
-  "status": "qa_passed",
+  "status": "stale_script_changed",
   "attempts": 4,
   "prompt_qa": {
     "pass": true,
@@ -61,5 +61,7 @@
   "take": 1,
   "muse_job_id": "job-ep007_beat_11-212333e7",
   "approved_by": "human",
-  "approval_note": "inspected, green glow turned sparkly white, triumphant cheers and headcount verified with snapshot 82c309c7-e9ec-47e5-bf4d-a857462aaf8e:tn5v0z"
+  "approval_note": "inspected, green glow turned sparkly white, triumphant cheers and headcount verified with snapshot 82c309c7-e9ec-47e5-bf4d-a857462aaf8e:tn5v0z",
+  "stale_reason": "screenplay changed: location, action, end_state",
+  "stale_previous_status": "qa_passed"
 }

@@ -166,6 +166,28 @@ def code_check(beat: dict) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def fix_camera(script: dict) -> dict:
+    """Mechanical fix for 'chained camera moves': keep the first move, drop the rest ('Slow pan following
+    Viv around the bed' becomes 'Slow pan.'). No AI round-trip for a wording slip."""
+    import copy
+    out = copy.deepcopy(script)
+    for sc in out.get("scenes") or []:
+        camera = sc.get("camera") or ""
+        moves = [m.group(0).lower() for m in CAMERA_MOVES.finditer(camera)]
+        if not (re.search(r"\bthen\b", camera, re.I) or len(moves) > 1):
+            continue
+        first = re.sub(r"[- ]", "-", moves[0]) if moves else ""
+        if first.startswith("push"):
+            sc["camera"] = "Slow push-in."
+        elif first.startswith("pull"):
+            sc["camera"] = "Slow pull-back."
+        elif first.startswith(("tilt",)):
+            sc["camera"] = "Slow tilt."
+        else:
+            sc["camera"] = "Slow pan."
+    return out
+
+
 def script_render_errors(script: dict) -> list[str]:
     """The same render-risk code checks, run on the screenplay while the story
     can still change (story review), so a shot Muse can't render is simplified

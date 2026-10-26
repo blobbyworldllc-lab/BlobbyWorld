@@ -37,7 +37,7 @@
     }
   ],
   "lyrics": [],
-  "status": "qa_passed",
+  "status": "stale_script_changed",
   "attempts": 1,
   "prompt_qa": {
     "pass": true,
@@ -77,5 +77,7 @@
   "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_13_take1.mp4",
   "snapshot_id": "cffb639d-388c-40e2-8a77-333c623a48c4:7n4q2q",
   "take": 1,
-  "muse_job_id": "job-ep007_beat_13-8dbf5f1e"
+  "muse_job_id": "job-ep007_beat_13-8dbf5f1e",
+  "stale_reason": "screenplay changed: action, end_state",
+  "stale_previous_status": "qa_passed"
 }

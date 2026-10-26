@@ -37,7 +37,7 @@
     }
   ],
   "lyrics": [],
-  "status": "qa_passed",
+  "status": "stale_script_changed",
   "attempts": 4,
   "prompt_qa": {
     "pass": true,
@@ -74,5 +74,7 @@
   "take": 1,
   "muse_job_id": "job-ep007_beat_02-ad2b4e03",
   "approved_by": "human",
-  "approval_note": "Canonical Viv outfit verified: dark tousled hair, green tee, khaki long pants, white sneakers, blue brush held high"
+  "approval_note": "Canonical Viv outfit verified: dark tousled hair, green tee, khaki long pants, white sneakers, blue brush held high",
+  "stale_reason": "screenplay changed: location, action, end_state",
+  "stale_previous_status": "qa_passed"
 }

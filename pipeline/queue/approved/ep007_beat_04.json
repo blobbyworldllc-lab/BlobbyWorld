@@ -37,7 +37,7 @@
     }
   ],
   "lyrics": [],
-  "status": "qa_passed",
+  "status": "stale_script_changed",
   "attempts": 1,
   "prompt_qa": {
     "pass": true,
@@ -144,5 +144,7 @@
   "take": 1,
   "muse_job_id": "job-ep007_beat_04-4563bbfe",
   "approved_by": "human",
-  "approval_note": "Muse verified: Viv beside bed holding blue toothbrush near tail tip, Viv tumbles back laughing, Flamewelp giggling under blanket, Mom smiling in doorway"
+  "approval_note": "Muse verified: Viv beside bed holding blue toothbrush near tail tip, Viv tumbles back laughing, Flamewelp giggling under blanket, Mom smiling in doorway",
+  "stale_reason": "screenplay changed: location, action, end_state, characters",
+  "stale_previous_status": "qa_passed"
 }

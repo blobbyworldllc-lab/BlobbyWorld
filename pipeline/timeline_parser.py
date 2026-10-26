@@ -53,6 +53,15 @@ class StoryGateFailed(Exception):
     """The script failed story_lint; no prompts are built."""
 
 
+SPELLED = re.compile(r"\b[A-Za-z](?:\s?-\s?[A-Za-z]){2,}\b")
+
+
+def despell(line: str) -> str:
+    """'B-R-U-S-H, brush!' becomes 'brush, brush!'. The video engine never needs the spelling (the song is
+    added later) and spelled letters invite it to draw text on screen."""
+    return re.sub(r" {2,}", " ", SPELLED.sub(lambda m: re.sub(r"[\s-]", "", m.group(0)).lower(), line))
+
+
 def _join(names: list[str]) -> str:
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
@@ -89,7 +98,7 @@ def scene_to_prompt(scene: dict, prev: dict | None) -> str:
 
     camera = f" Camera: {scene['camera'].rstrip('.')}." if scene.get("camera") else ""
     lines.append(f"ACTION (one continuous shot, no cuts): {scene['action'].rstrip('.')}.{camera}")
-    sung = [l.strip() for l in scene.get("lyrics") or [] if l.strip()]
+    sung = [despell(l.strip()) for l in scene.get("lyrics") or [] if l.strip()]
     if sung:
         lines.append("SONG: this shot is set to the episode song; the characters act out "
                      "these sung words with big, bouncy moves on the beat: "

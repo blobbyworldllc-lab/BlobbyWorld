@@ -1,18 +1,16 @@
 {
   "errors": [],
   "warnings": [
-    "scene 2: prop 'green cloud wafting from Flamewelp's bed' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 3: prop 'Flamewelp's red toothbrush' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 3: prop 'Flamewelp's blanket' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 3: prop 'spare pillow at the foot of the bed' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 5: prop 'big green puff balloon' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 5: prop 'spare pillow with the blue toothbrush stuck in it' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 8: prop 'red toothbrush' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 8: prop 'round sparkle on each tooth' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 9: prop 'three big round sparkles' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 10: prop 'green burp bubble' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 11: prop 'star chart with gold stars on the wall' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 12: prop 'garland of paper moons' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere"
+    "scene 2: prop 'green fuzz fluff' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 3: prop 'red toothbrush on the pillow' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 6: prop 'blue toothbrush' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 7: prop 'cup' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 7: prop 'round mirror' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 7: prop 'step stool' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 9: prop 'three sparkle pops' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 12: prop 'blankets' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 13: prop 'bedside lamp' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 9: the song sings 'Count to three, T-E-E-T-H, teeth!' but the action never shows count; show what the words say"
   ],
   "verdict": "pass"
 }
