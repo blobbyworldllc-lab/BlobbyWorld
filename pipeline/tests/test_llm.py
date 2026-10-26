@@ -120,5 +120,24 @@ class TestClaudeCodeBackend(unittest.TestCase):
         self.assertEqual(llm.backend(live), "claude_code", "pipeline must default to the subscription")
 
 
+class TestFallbackChain(unittest.TestCase):
+    """A question that carries images may only be answered by a model that can
+    see them: the text-only ChatGPT bridge once judged ep007 vision-QA frames
+    it could not see (2026-10-26)."""
+
+    def test_text_only_fallback_never_answers_an_image_question(self):
+        with mock.patch.object(llm, "_gemini_fallback", return_value=None) as gem, \
+                mock.patch.object(llm, "_chatgpt_fallback") as chat:
+            out = llm._try_fallback("p", SCHEMA, images=[Path("f.jpg")], reason="x")
+        self.assertIsNone(out, "no vision model answered, so there is no answer")
+        chat.assert_not_called()
+        gem.assert_called_once()
+
+    def test_text_question_still_reaches_chatgpt(self):
+        with mock.patch.object(llm, "_gemini_fallback", return_value=None), \
+                mock.patch.object(llm, "_chatgpt_fallback", return_value={"ok": True}):
+            self.assertEqual(llm._try_fallback("p", SCHEMA), {"ok": True})
+
+
 if __name__ == "__main__":
     unittest.main()

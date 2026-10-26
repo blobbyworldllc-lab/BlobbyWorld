@@ -133,17 +133,23 @@ def _note_fallback(via: str, prompt: str) -> None:
         pass
 
 
-def _try_fallback(prompt: str, schema: dict, images: list[Path] | None = None) -> dict | None:
+def _try_fallback(prompt: str, schema: dict, images: list[Path] | None = None,
+                  reason: str = "") -> dict | None:
+    if reason:
+        print(f"  [Claude Code fell back: {reason[:200]}]")
     if images:
+        # A question that carries images may only be answered by a model that
+        # can see them: the text-only ChatGPT bridge once judged vision QA
+        # frames it could not see (ep007, 2026-10-26). Gemini or nothing.
         fb = _gemini_fallback(prompt, schema, images)
         if fb is not None:
             _note_fallback("gemini", prompt)
-            return fb
+        return fb
     fb = _chatgpt_fallback(prompt, schema)
     if fb is not None:
         _note_fallback("chatgpt", prompt)
         return fb
-    fb = _gemini_fallback(prompt, schema, images)
+    fb = _gemini_fallback(prompt, schema)
     if fb is not None:
         _note_fallback("gemini", prompt)
     return fb
@@ -317,7 +323,7 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
         raise LLMUnavailable(f"Claude Code did not answer within {timeout}s")
     except OSError as e:
         if runner is subprocess.run:
-            fb = _try_fallback(prompt, schema, images)
+            fb = _try_fallback(prompt, schema, images, reason=f"could not start: {e}")
             if fb is not None:
                 return fb
         raise LLMUnavailable(f"could not start Claude Code: {e}")
@@ -327,31 +333,33 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
     try:
         data = json.loads(out.stdout or "")
     except json.JSONDecodeError:
+        detail = (out.stderr or out.stdout or "").strip()[:300]
         if runner is subprocess.run:
-            fb = _try_fallback(prompt, schema, images)
+            fb = _try_fallback(prompt, schema, images,
+                               reason=f"no JSON (exit {out.returncode}): {detail}")
             if fb is not None:
                 return fb
-        detail = (out.stderr or out.stdout or "").strip()[:300]
         raise LLMUnavailable(f"Claude Code returned no JSON (exit {out.returncode}): {detail}")
 
     if data.get("is_error") or data.get("subtype") != "success":
+        detail = str(data.get("result") or data.get("subtype") or "unknown error")[:300]
         if runner is subprocess.run:
-            fb = _try_fallback(prompt, schema, images)
+            fb = _try_fallback(prompt, schema, images, reason=detail)
             if fb is not None:
                 return fb
-        detail = str(data.get("result") or data.get("subtype") or "unknown error")[:300]
         if runner is subprocess.run and any(w in detail.lower() for w in SIGNED_OUT_WORDS[:4]):
             _note_signed_out()  # the next callers stop at once instead of starting the CLI again
         raise LLMUnavailable(f"Claude Code error: {detail}")
     answer = data.get("structured_output")
     if not isinstance(answer, dict):
         if runner is subprocess.run:
-            fb = _try_fallback(prompt, schema, images)
+            fb = _try_fallback(prompt, schema, images, reason="no structured output")
             if fb is not None:
                 return fb
         raise LLMUnavailable("Claude Code answered without structured output")
     if runner is subprocess.run and "not accessible for visual inspection" in json.dumps(answer):
-        fb = _try_fallback(prompt, schema, images)
+        fb = _try_fallback(prompt, schema, images,
+                           reason="Claude answered that it could not see the images")
         if fb is not None:
             return fb
     return answer
