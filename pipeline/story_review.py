@@ -112,6 +112,9 @@ def criteria(kind: str = "script") -> dict:
 MAX_SCENE_NOTES = 5
 MAX_NOTE_WORDS = 25
 
+import laughs  # noqa: E402
+from laughs import LAUGH_MAP_SCHEMA  # noqa: E402
+
 REVIEW_SCHEMA = {
     "type": "object",
     "properties": {
@@ -137,6 +140,7 @@ REVIEW_SCHEMA = {
         },
         "overall_notes": {"type": "array", "maxItems": 3, "items": {"type": "string"}},
         "strongest_moment": {"type": "string"},
+        "laugh_map": LAUGH_MAP_SCHEMA,
     },
     "required": ["scores", "scene_notes", "overall_notes", "strongest_moment"],
     "additionalProperties": False,
@@ -220,7 +224,7 @@ def build_prompt(script: dict, kind: str = "script", previous: dict | None = Non
         f"{_settings()['min_score']}, at most {MAX_SCENE_NOTES}, each problem and fix in "
         f"{MAX_NOTE_WORDS} words or fewer (what to show instead; one action of about 10 seconds). "
         f"overall_notes: at most 3, {MAX_NOTE_WORDS} words each. strongest_moment: one short line, "
-        "so a rewrite keeps it. Nothing else.\n"
+        "so a rewrite keeps it. " + (laughs.ASK + " " if kind == "script" else "") + "Nothing else.\n"
         "Production notes (not script problems): cold_open_scene_id is played automatically "
         "as a 3-second teaser BEFORE scene 1 and the intro jingle; voices, music and captions "
         "are added in the edit; each shot continues from the previous shot's end_state.\n\n"
@@ -244,7 +248,9 @@ def editor_version() -> str:
     """Changes whenever the editor's rubric or rules change, so a re-run never
     resumes from notes the current editor wouldn't give."""
     import hashlib
-    text = json.dumps([CRITERIA, OUTLINE_CRITERIA, SCRIPT_RULES, OUTLINE_RULES, OUTLINE_NOTE])
+    import inspect
+    text = json.dumps([CRITERIA, OUTLINE_CRITERIA, SCRIPT_RULES, OUTLINE_RULES, OUTLINE_NOTE, REVIEW_SCHEMA,
+                       laughs.ASK, inspect.getsource(laughs.rate)])  # the laugh rules count as part of the editor
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
 
 
@@ -263,10 +269,21 @@ def saved_review(ep_dir: Path, script: dict) -> dict | None:
 
 def save_review(ep_dir: Path, script: dict, review: dict, history: list) -> None:
     """Write story_ai_review.json, locked to this exact script."""
-    (Path(ep_dir) / "story_ai_review.json").write_text(json.dumps(
-        {**review, "history": history, "script_sha": script_sha(script), "editor": editor_version(),
-         "fallback_calls": llm.fallback_calls()},
-        indent=2, ensure_ascii=False), encoding="utf-8")
+    saved = {**review, "history": history, "script_sha": script_sha(script), "editor": editor_version(),
+             "fallback_calls": llm.fallback_calls()}
+    saved["proof"] = review_proof(saved)
+    (Path(ep_dir) / "story_ai_review.json").write_text(json.dumps(saved, indent=2, ensure_ascii=False),
+                                                       encoding="utf-8")
+
+
+def review_proof(saved: dict) -> str:
+    """Seals the verdict, scores and script sha together. Re-pointing script_sha at a hand-edited script (ep007:
+    the laptop agent rewrote master_script.json and swapped the sha in the review) breaks the seal, so the lock
+    only opens for a review the pipeline itself wrote."""
+    import hashlib
+    body = {k: saved.get(k) for k in ("script_sha", "verdict", "scores", "editor", "history")}
+    return hashlib.sha256(("blobby-story-review:" + json.dumps(body, sort_keys=True, ensure_ascii=False))
+                          .encode("utf-8")).hexdigest()
 
 
 def require_passed(ep_dir: Path) -> None:
@@ -282,6 +299,10 @@ def require_passed(ep_dir: Path) -> None:
     if review.get("verdict") != "pass":
         raise StoryNotPassed(f"{ep_dir.name}: the story editor has not passed this script "
                              f"(scores {review.get('scores')})")
+    if review.get("proof") != review_proof(review):
+        raise StoryNotPassed(f"{ep_dir.name}: story_ai_review.json was not written by the review (its seal does "
+                             "not match); never edit it or the script by hand. Run "
+                             f"python pipeline/run_pipeline.py --episode {ep_dir.name} --skip-generate")
     script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
     if review.get("script_sha") != script_sha(script):
         raise StoryNotPassed(f"{ep_dir.name}: master_script.json changed after the story review "
@@ -382,6 +403,14 @@ def review(script: dict, ask=llm.claude_code_json, kind: str = "script",
         result["scene_notes"] = list(result.get("scene_notes") or []) + list(other.get("scene_notes") or [])
     floor = _settings()["min_score"]
     result["weak"] = [k for k in CRITERIA if result["scores"][k] < floor]
+    if kind == "script":  # the laugh rating is counted by code from the editor's laugh_map
+        rating = laughs.rate(result.get("laugh_map"), script)
+        result["scores"] = {**result["scores"], "laughs": rating["score"]}
+        result["laugh_rating"] = rating
+        if rating["score"] < floor:
+            result["weak"].append("laughs")
+            result["overall_notes"] = list(result.get("overall_notes") or []) + [
+                "Laughs: " + p for p in rating["problems"][:3]]
     result["verdict"] = "fail" if result["weak"] else "pass"
     return result
 

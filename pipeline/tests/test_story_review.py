@@ -17,12 +17,22 @@ SAMPLE = json.loads((Path(__file__).parent / "fixtures" / "sample_master_script.
                     .read_text(encoding="utf-8"))
 
 
-def _scores(**low):
+def funny_map(script=None):
+    """A laugh_map that satisfies every laughs.py rule for the script's scenes."""
+    ids = [int(sc["id"]) for sc in (script or SAMPLE)["scenes"]]
+    kinds = ["slapstick", "silly_sound", "surprise", "reaction"]
+    out = [{"scene_id": i, "laugh": 2, "gag": kinds[n % 4]} for n, i in enumerate(ids)]
+    out[-2]["laugh"], out[-2]["gag"] = 3, "callback"
+    return out
+
+
+def _scores(laugh_map=None, **low):
     s = {k: 8 for k in sr.CRITERIA}
     s.update(low)
     return {"scores": s, "scene_notes": [{"scene_id": 1, "problem": "slow open",
                                           "fix": "start mid-bubble-explosion"}],
-            "overall_notes": ["add a gag in scene 4"], "strongest_moment": "Zoom-Bot in the bubble"}
+            "overall_notes": ["add a gag in scene 4"], "strongest_moment": "Zoom-Bot in the bubble",
+            "laugh_map": funny_map() if laugh_map is None else laugh_map}
 
 
 class FakeReviewer:
