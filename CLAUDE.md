@@ -53,6 +53,8 @@ don't work around a gate, fix what it reports.
 ## Scripts
 - Never hand-edit `master_script.json` to get past a gate. Rewrites go through
   `run_pipeline.py --skip-generate` (ChatGPT writes, Claude's story editor judges).
+  Owner feedback on a scene: `run_pipeline.py --episode epNNN --owner-note "..."` (one logged,
+  targeted revision, then the editor re-judges; the writers' room punches up a script once).
 - Hard limits (pipeline/story_lint.py): scene 1 opens mid-action (no waking up,
   greeting or asking the viewer), max 12 words of dialogue in scene 1 and 22
   elsewhere, spelling letter by letter only in the song, no villains/schemes,

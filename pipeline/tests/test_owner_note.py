@@ -1,0 +1,79 @@
+"""run_pipeline: the writers' room punches up once, and owner feedback is one logged, targeted revision."""
+
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
+import run_pipeline  # noqa: E402
+
+
+class TestRoomRunsOnce(unittest.TestCase):
+    """ep007, 2026-10-26: a round whose result was not adopted (applied None) did not count as
+    'ran', so a one-scene owner note re-punched the whole script and the laughs score fell 10 -> 4."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="room_"))
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.room = self.tmp / "writers_room.json"
+
+    def test_no_file_means_not_yet_run(self):
+        self.assertFalse(run_pipeline.room_already_ran(self.room))
+
+    def test_unadopted_round_still_counts_as_run(self):
+        self.room.write_text(json.dumps([{"round": 1, "applied": None}]))
+        self.assertTrue(run_pipeline.room_already_ran(self.room))
+
+    def test_adopted_round_counts_as_run(self):
+        self.room.write_text(json.dumps([{"round": 1, "applied": True}]))
+        self.assertTrue(run_pipeline.room_already_ran(self.room))
+
+    def test_empty_or_corrupt_record_means_not_run(self):
+        self.room.write_text("[]")
+        self.assertFalse(run_pipeline.room_already_ran(self.room))
+        self.room.write_text("{broken")
+        self.assertFalse(run_pipeline.room_already_ran(self.room))
+
+
+class TestOwnerNote(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="note_"))
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.ep = self.tmp / "episodes" / "ep999"
+        self.ep.mkdir(parents=True)
+        self.script = {"episode_id": "ep999", "scenes": [{"id": 1, "action": "old"}]}
+        (self.ep / "master_script.json").write_text(json.dumps(self.script))
+        p = mock.patch.object(run_pipeline, "BASE", self.tmp)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_note_goes_through_the_writer_and_is_logged_verbatim(self):
+        import creative_director
+        import writers_room
+        seen = {}
+
+        def reviser(_fallback):
+            def revise(episode, script, notes):
+                seen.update(episode=episode, notes=notes)
+                return {**script, "scenes": [{"id": 1, "action": "new"}]}
+            return revise
+        saved = {}
+        with mock.patch.object(writers_room, "reviser", reviser), \
+                mock.patch.object(creative_director, "save_master_script",
+                                  lambda s: saved.update(script=s)):
+            run_pipeline.apply_owner_note("ep999", "the Blobbies should pinch their noses")
+        self.assertIn("the Blobbies should pinch their noses", seen["notes"])
+        self.assertIn("change nothing else", seen["notes"])
+        self.assertEqual(saved["script"]["scenes"][0]["action"], "new")
+        logged = json.loads((self.ep / "owner_notes.jsonl").read_text().splitlines()[-1])
+        self.assertEqual(logged["note"], "the Blobbies should pinch their noses")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -139,9 +139,7 @@ def stage_story_review(episode: str):
     # Claude, not blocking, when the bridge isn't running.
     import writers_room
     room_file = ep_dir / "writers_room.json"
-    already = room_file.exists() and any(
-        r.get("applied") for r in json.loads(room_file.read_text(encoding="utf-8")))
-    if not already:  # a re-run after the room worked doesn't repeat it
+    if not room_already_ran(room_file):  # a re-run after the room ran doesn't repeat it
         script, room = writers_room.punch_up(episode, script, revise_master_script)
         room_file.write_text(json.dumps(room, indent=2, ensure_ascii=False), encoding="utf-8")
         (ep_dir / "master_script.json").write_text(
@@ -236,6 +234,38 @@ def stage_review_and_publish(episode: str, state) -> None:
         raise SystemExit(f"STOPPED: {e}")
 
 
+def room_already_ran(room_file: Path) -> bool:
+    """The writers' room punches up a screenplay ONCE. A round whose result was
+    not adopted (applied None) still counts: re-running it on every later pass
+    re-rewrote the whole script when the owner only wanted one scene changed
+    (ep007, 2026-10-26: laughs 10 -> 4). The story editor still judges every
+    script, so skipping the repeat weakens no gate."""
+    if not room_file.exists():
+        return False
+    try:
+        return bool(json.loads(room_file.read_text(encoding="utf-8")))
+    except json.JSONDecodeError:
+        return False
+
+
+def apply_owner_note(episode: str, note: str) -> None:
+    """Owner feedback goes in as ONE targeted revision through the sanctioned
+    writer (ChatGPT, Claude fallback), is logged, and the story editor then
+    re-judges the whole script. No hand edit of master_script.json."""
+    import datetime
+    import writers_room
+    from creative_director import revise_master_script, save_master_script
+    ep_dir = BASE / "episodes" / episode
+    script = json.loads((ep_dir / "master_script.json").read_text(encoding="utf-8-sig"))
+    notes = ("OWNER NOTE (the channel owner's own words; fix exactly this, keep the scene count, ids and "
+             f"order, change nothing else): {note}")
+    save_master_script(writers_room.reviser(revise_master_script)(episode, script, notes))
+    with (ep_dir / "owner_notes.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                            "note": note}, ensure_ascii=False) + "\n")
+    print(f"Owner note applied to {episode}; the story editor re-judges the script next.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
@@ -250,7 +280,12 @@ def main():
                     help="master_script.json already exists")
     ap.add_argument("--status", action="store_true",
                     help="print the episode's stage status and exit")
+    ap.add_argument("--owner-note",
+                    help="one targeted revision from the owner's feedback (implies --skip-generate); "
+                         "the story editor re-judges the whole script afterwards")
     args = ap.parse_args()
+    if args.owner_note:
+        args.skip_generate = True
 
     sys.path.insert(0, str(BASE))
     import encoding
@@ -279,6 +314,8 @@ def main():
         return
 
     print(f"Episode folder: {episode_paths.output_dir(args.episode)}")
+    if args.owner_note:
+        apply_owner_note(args.episode, args.owner_note)
     if not args.skip_generate:
         if not args.idea:
             ap.error("--idea is required unless --skip-generate")
