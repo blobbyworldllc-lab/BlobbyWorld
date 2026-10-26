@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import episode_review as er  # noqa: E402
@@ -36,8 +37,9 @@ class TestEpisodeReview(unittest.TestCase):
             seen.append(([int(s["id"]) for s in batch], dict(prev_end)))
             return [{"scene_id": int(s["id"]), "problems": problems_by_scene.get(int(s["id"]), [])}
                     for s in batch if int(s["id"]) in problems_by_scene or not kw.get("skip_unanswered")]
-        r = er.review("ep970", self.approved, self.eps, frames_of=lambda v: [v], ask=ask,
-                      only=kw.get("only"))
+        with mock.patch.object(er.llm, "LAST_VIA", "claude_code"):  # a vision model answered
+            r = er.review("ep970", self.approved, self.eps, frames_of=lambda v: [v], ask=ask,
+                          only=kw.get("only"))
         return r, seen
 
     def test_clean_cut_passes_and_unlocks_the_assembler(self):
@@ -83,6 +85,21 @@ class TestEpisodeReview(unittest.TestCase):
         self.assertEqual(r["verdict"], "pass")
         r2, _ = self._run({}, only=[1])
         self.assertEqual(r2["verdict"], "pass")
+
+    def test_a_pass_nobody_earned_is_not_proof(self):
+        # ep007: the master was assembled on an episode_review.json that said "pass" with zero scenes
+        # reviewed and no judge, and shipped gas-looking effects and brushing in bed.
+        self._run({})
+        f = self.eps / "ep970" / "episode_review.json"
+        good = json.loads(f.read_text())
+        for tamper in ({"judged_by": None}, {"judged_by": "chatgpt"}, {"answered_scenes": []},
+                       {"answered_scenes": [1, 2, 3]}):
+            f.write_text(json.dumps({**good, **tamper}))
+            with self.assertRaises(er.EpisodeReviewBlocked) as cm:
+                er.require_passed("ep970", self.clips, self.eps)
+            self.assertIn("NOT PROOF", str(cm.exception), tamper)
+        f.write_text(json.dumps(good))
+        er.require_passed("ep970", self.clips, self.eps)
 
     def test_the_checklist_names_the_mistakes_that_got_through_on_ep007(self):
         text = er.CHECKLIST.lower()

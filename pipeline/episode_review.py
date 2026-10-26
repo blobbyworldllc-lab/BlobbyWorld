@@ -141,9 +141,11 @@ def review(episode: str, approved_dir: Path | None = None, episodes_dir: Path | 
     old = ep_dir / "episode_review.json"
     if only and old.exists():  # re-reviewing a few scenes keeps the other answers
         saved = {int(k): v for k, v in json.loads(old.read_text()).get("scenes", {}).items()}
-    results = {}
+    results, answered = {}, []
     for sc in scenes:
         sid = int(sc["id"])
+        if sid in answers or sid in saved:
+            answered.append(sid)
         if sid in answers:
             problems = answers[sid]
         elif sid in saved:
@@ -153,7 +155,10 @@ def review(episode: str, approved_dir: Path | None = None, episodes_dir: Path | 
                          "fix": "review it again"}]
         results[sid] = problems
     failed = {sid: p for sid, p in results.items() if p}
+    judge = llm.last_answer_via() if answers else ((json.loads(old.read_text()).get("judged_by")
+                                                    if old.exists() else None))
     report = {"episode": episode, "clips_sha": clips_sha(clips), "verdict": "fail" if failed else "pass",
+              "judged_by": judge, "answered_scenes": answered,
               "scenes": {str(k): v for k, v in results.items()}, "failed_scenes": sorted(failed)}
     (ep_dir / "episode_review.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     flag_failed(episode, failed, approved_dir, ep_dir / "episode_review_findings.jsonl")
@@ -191,6 +196,17 @@ def require_passed(episode: str, clips: list[Path], episodes_dir: Path | None = 
     r = json.loads(f.read_text(encoding="utf-8-sig"))
     if r.get("clips_sha") != clips_sha(clips):
         raise EpisodeReviewBlocked("EPISODE REVIEW IS OUT OF DATE: the clips changed since it ran; review again.")
+    # A "pass" is only proof if a vision-capable model really answered for every scene: ep007's master
+    # was assembled on a review file that said "pass" with zero scenes reviewed, and shipped gas-looking
+    # effects and brushing in bed.
+    from clip_gate import VISION_JUDGES
+    script_file = Path(episodes_dir or EPISODES) / episode / "master_script.json"
+    scene_ids = sorted(int(sc["id"]) for sc in json.loads(script_file.read_text(encoding="utf-8-sig"))["scenes"])
+    if r.get("judged_by") not in VISION_JUDGES or sorted(r.get("answered_scenes") or []) != scene_ids:
+        raise EpisodeReviewBlocked(
+            f"EPISODE REVIEW IS NOT PROOF (judged_by={r.get('judged_by')!r}, "
+            f"{len(r.get('answered_scenes') or [])} of {len(scene_ids)} scenes answered): "
+            f"run python pipeline/episode_review.py --episode {episode}")
     if r.get("verdict") != "pass":
         detail = "; ".join(f"scene {s}: " + " / ".join(p["what"] for p in r["scenes"][str(s)][:2])
                            for s in r.get("failed_scenes", []))
