@@ -404,6 +404,21 @@ def _background_upscale(beat: dict) -> None:
         print(f"  {beat['beat_id']}: background upscale not started ({e})")
 
 
+def refresh_for_policy(beat: dict, version) -> bool:
+    """Attempts spent under older QA rules (blind or stricter checkers) must not block a run under
+    the current ones: a shot that has not passed gets a fresh attempt budget once per policy version
+    (ep007 beat 1 arrived at the cap with 3 attempts the old checker had burned). Returns True if changed."""
+    if beat.get("status") == "qa_passed" or beat.get("qa_policy") == version:
+        return False
+    beat["qa_policy"] = version
+    beat["attempts"] = 0
+    if beat.get("status") in ("qa_failed_final", "needs_manual_review", "rejected"):
+        beat["status"] = "retry"
+    for stale in ("qa_error", "qa_issues", "qa_unavailable"):
+        beat.pop(stale, None)
+    return True
+
+
 def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
              jobs: dict, episode: str, qa=_qa, sleep=time.sleep, account: str | None = None) -> dict:
     """Generate + QA one shot until a take passes. Returns the updated beat."""
@@ -423,6 +438,8 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
         beat = _load_beat(beat["beat_id"])
         if beat.get("status") == "qa_passed":
             return beat
+        if refresh_for_policy(beat, CONFIG["qa"].get("policy_version")):
+            _save_beat(beat)
         # The checker could not run last time (usage limit, offline): the takes
         # were never judged, so re-check the same takes instead of asking a human.
         recheck = beat.get("status") == "needs_manual_review" and beat.get("qa_unavailable")
