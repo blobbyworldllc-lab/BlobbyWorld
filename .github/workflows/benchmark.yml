@@ -1,0 +1,48 @@
+name: Search benchmarks
+
+# What ranks on YouTube for the searches our parents type, recorded weekly to
+# pipeline/benchmarks/ (title, length, views, channel, publish date per video).
+# Uses the same repo secret as analytics.yml:
+#   YOUTUBE_TOKEN_JSON = contents of blobby_pipeline/token.json
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 14 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Need the YouTube sign-in secret
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          if [ -z "$YOUTUBE_TOKEN_JSON" ]; then
+            echo "Add the repo secret YOUTUBE_TOKEN_JSON (contents of blobby_pipeline/token.json)."
+            exit 1
+          fi
+      - name: Install
+        run: pip install google-api-python-client google-auth google-auth-oauthlib requests
+      - name: Write the sign-in
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: printf '%s' "$YOUTUBE_TOKEN_JSON" > blobby_pipeline/token.json
+      - name: Fetch benchmarks and print the report
+        run: |
+          python pipeline/benchmark.py
+          python pipeline/benchmark.py --report
+      - name: Commit the numbers
+        run: |
+          git config user.name "benchmark-bot"
+          git config user.email "benchmark-bot@users.noreply.github.com"
+          git add pipeline/benchmarks
+          git diff --cached --quiet || (git commit -m "Search benchmarks (automatic)" && git push)
