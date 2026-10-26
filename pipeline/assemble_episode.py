@@ -48,6 +48,7 @@ import punch_in  # noqa: E402
 import encoding  # noqa: E402
 import upscale  # noqa: E402
 import voices  # noqa: E402
+import clip_gate  # noqa: E402
 from clip_gate import require_qa_passed  # noqa: E402
 from paths import EPISODES, QUEUE_APPROVED, ROOT  # noqa: E402
 
@@ -432,10 +433,11 @@ def readiness(episode: str, approved_dir: Path | None = None, episodes_dir: Path
         f = approved_dir / f"{beat_id}.json"
         rec = json.loads(f.read_text(encoding="utf-8-sig")) if f.exists() else {}
         video = rec.get("video_file")
-        ready = rec.get("status") == "qa_passed" and bool(video) and Path(video).exists()
+        judge = clip_gate.judge_problem(rec) if rec.get("status") == "qa_passed" else None
+        ready = rec.get("status") == "qa_passed" and not judge and bool(video) and Path(video).exists()
         if not ready:
             why = ("no record" if not rec else f"status {rec.get('status')!r}" if rec.get("status") != "qa_passed"
-                   else "clip file not on this machine")
+                   else judge or "clip file not on this machine")
             waiting.append(f"{beat_id}: {why}")
         shots.append({"beat": beat_id, "ready": ready})
     intro = Path(s["intro"]) if Path(s["intro"]).is_absolute() else ROOT / s["intro"]

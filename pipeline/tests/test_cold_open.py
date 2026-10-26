@@ -103,7 +103,7 @@ class TestAssembleWithColdOpen(unittest.TestCase):
         for i, colour in enumerate(("blue", "red", "green"), 1):
             clip = _clip(tmp / f"c{i}.mp4", 6, colour)
             (approved / f"ep962_beat_{i:02d}.json").write_text(
-                json.dumps({"status": "qa_passed", "video_file": str(clip)}))
+                json.dumps({"status": "qa_passed", "judged_by": "claude_code", "video_file": str(clip)}))
 
         config = json.loads(json.dumps(ae.CONFIG))
         config["video"].update(width=640, height=360)

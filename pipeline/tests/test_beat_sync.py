@@ -167,7 +167,7 @@ class TestAssembleOnTheBeat(unittest.TestCase):
         for i, secs in enumerate((3.3, 3.2, 3.4), 1):
             clip = _clip(tmp / f"c{i}.mp4", secs)
             (approved / f"ep961_beat_{i:02d}.json").write_text(
-                json.dumps({"status": "qa_passed", "video_file": str(clip)}))
+                json.dumps({"status": "qa_passed", "judged_by": "claude_code", "video_file": str(clip)}))
         click_song(ep_dir / "song.wav", 120, 0.0, seconds=16)
 
         config = json.loads(json.dumps(ae.CONFIG))

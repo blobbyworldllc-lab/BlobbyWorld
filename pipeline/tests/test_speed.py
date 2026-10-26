@@ -121,7 +121,9 @@ class TestFastCalls(unittest.TestCase):
                 {"subtype": "success", "structured_output": {"ok": True}}), "")
         with mock.patch.object(llm.shutil, "which", return_value="claude"):
             llm.claude_code_json("x", {"type": "object"}, runner=runner)
-        self.assertIs(seen.get("stdin"), subprocess.DEVNULL)
+        # The prompt rides stdin and closes it, so the CLI never waits on a terminal.
+        self.assertEqual(seen.get("input"), "x")
+        self.assertNotIn("stdin", seen)
 
     def test_editor_and_critic_answers_are_capped(self):
         import prompt_qa

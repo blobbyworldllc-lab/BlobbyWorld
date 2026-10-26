@@ -53,12 +53,18 @@ CHECKLIST = """Check EVERY scene against this list. Report each problem you can 
   Nobody stands, dances or sits up holding a brush while asleep.
 6 continuity: this scene starts where the previous one ended (place, pose, what is held, who is present).
 7 action_not_shown: the scene's scripted action is clearly what happens on screen.
+8 reaction_logic: when something unpleasant happens to a character (a bad smell, a fright, cold, a mess,
+  a loud noise) the characters it happens to visibly react the way the REACTIONS rule below says, big and
+  readable. Smiling, cheering or a blank face while it happens is wrong.
+9 other_illogical: anything else a parent of a 4-year-old would stop and say "that makes no sense" about
+  (cause without effect, an object doing something it cannot, a character acting against the scene).
+  Use this only for a problem you can SEE and none of 1-8 fits; say exactly what and where.
 Be strict: a parent watching with a toddler will notice each of these. If a frame is unclear, say so under
 action_not_shown. Only report what you see; never invent problems. 'fix' is one sentence a video
 prompt can follow (e.g. "Viv stands at the bathroom sink brushing his own teeth, no bed in frame")."""
 
 PROBLEM_TYPES = ["identity", "weird_effect", "location_logic", "prop_logic", "pose_logic",
-                 "continuity", "action_not_shown"]
+                 "continuity", "action_not_shown", "reaction_logic", "other_illogical"]
 REVIEW_SCHEMA = {
     "type": "object",
     "properties": {"scenes": {"type": "array", "items": {

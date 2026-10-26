@@ -40,6 +40,15 @@ REQUIRED_STATUS = "qa_passed"
 # shots were approved while the checker was a blind text fallback).
 VISION_JUDGES = ("claude_code", "gemini")
 
+
+def judge_problem(beat: dict) -> str | None:
+    """Why a qa_passed record may not be trusted, or None. One rule for the
+    assembly guard and the readiness report, so they can never disagree."""
+    if beat.get("judged_by") in VISION_JUDGES or beat.get("approved_by") == "human":
+        return None
+    return (f"qa_passed but no valid judge (judged_by={beat.get('judged_by')!r}); "
+            "re-run vision QA")
+
 # Defaults match Muse's fixed ~10 s clips. config.json's
 # qa.technical block overrides any of them.
 DEFAULTS = {
@@ -192,9 +201,9 @@ def require_qa_passed(beat_ids, approved_dir: Path | None = None) -> list[Path]:
         if status != REQUIRED_STATUS:
             blocked.append((beat_id, f"status={status!r}"))
             continue
-        if beat.get("judged_by") not in VISION_JUDGES and beat.get("approved_by") != "human":
-            blocked.append((beat_id, f"qa_passed but no valid judge "
-                                     f"(judged_by={beat.get('judged_by')!r}); re-run vision QA"))
+        problem = judge_problem(beat)
+        if problem:
+            blocked.append((beat_id, problem))
             continue
         video = beat.get("video_file")
         if not video or not Path(video).exists():

@@ -27,7 +27,7 @@ class TestEpisodeReview(unittest.TestCase):
             c.write_bytes(b"x" * i)
             self.clips.append(c)
             (self.approved / f"ep970_beat_{i:02d}.json").write_text(
-                json.dumps({"status": "qa_passed", "video_file": str(c)}))
+                json.dumps({"status": "qa_passed", "judged_by": "claude_code", "video_file": str(c)}))
 
     def _run(self, problems_by_scene, **kw):
         seen = []
@@ -78,7 +78,7 @@ class TestEpisodeReview(unittest.TestCase):
         with self.assertRaises(Exception):  # flagged: the review cannot re-run until the shot is regenerated
             self._run({2: []}, only=[2])
         (self.approved / "ep970_beat_02.json").write_text(
-            json.dumps({"status": "qa_passed", "video_file": str(self.clips[1])}))
+            json.dumps({"status": "qa_passed", "judged_by": "claude_code", "video_file": str(self.clips[1])}))
         r, _ = self._run({2: []}, only=[2])
         self.assertEqual(r["verdict"], "pass")
         r2, _ = self._run({}, only=[1])

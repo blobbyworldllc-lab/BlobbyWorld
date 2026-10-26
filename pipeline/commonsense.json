@@ -222,6 +222,17 @@
       "underwear"
     ]
   },
+  "reactions": {
+    "_rule": "When something would make a child react (a bad smell, a scare, cold, a mess, a loud noise), the characters it happens to must visibly react the way a 4-year-old reads at a glance: broad, physical and held for a beat. The reaction is the joke. A cheerful or blank face is wrong for a cause that is not pleasant.",
+    "reaction_types": ["nose_pinch", "fan_air", "gag_face", "tumble_back", "wilt_flop", "shiver", "hug_self", "cover_ears", "jump_back", "hide_face", "wipe_off", "cheer", "smile", "calm", "not_shown"],
+    "causes": {
+      "bad_smell": {"label": "a bad smell (stinky breath, a stinky puff)", "expected": ["nose_pinch", "fan_air", "gag_face", "tumble_back", "wilt_flop"]},
+      "scare": {"label": "a fright (a loud boom, a sudden shadow)", "expected": ["jump_back", "hide_face", "cover_ears"]},
+      "loud_noise": {"label": "a very loud noise", "expected": ["cover_ears", "jump_back"]},
+      "cold": {"label": "something cold (ice, a chilly splash)", "expected": ["shiver", "hug_self", "jump_back"]},
+      "mess": {"label": "a yucky mess landing on them (mud, goo, spilled food)", "expected": ["wipe_off", "gag_face", "jump_back"]}
+    }
+  },
   "invariants": [
     "A character is in one place at a time; a change of place is a new scene that shows or states the move.",
     "What a character holds at the end of one scene is what they hold at the start of the next, unless the next scene shows it being put down or picked up.",

@@ -21,8 +21,13 @@ def st(place, *chars):
     return {"place": place, "characters": list(chars)}
 
 
-def scene(i, start, end, activities=(), magic=()):
-    return {"scene_id": i, "start": start, "end": end, "activities": list(activities), "magic": list(magic)}
+def scene(i, start, end, activities=(), magic=(), reactions=()):
+    return {"scene_id": i, "start": start, "end": end, "activities": list(activities), "magic": list(magic),
+            "reactions": list(reactions)}
+
+
+def reacts(cause_type, shown, who="Blobbies", cause="Flamewelp's stinky yawn"):
+    return {"who": who, "cause_type": cause_type, "cause": cause, "shown": shown}
 
 
 def brush(who="Viv", target="self", owner="Viv"):
@@ -81,6 +86,26 @@ class TestCheck(unittest.TestCase):
         changed = {"effect": "green puff", "cause": "a sneeze", "source": "nose"}
         errs = wm.check([scene(1, s, s, magic=[yawn]), scene(2, s, s, magic=[changed])], K)
         self.assertTrue(any("same each time" in e for e in errs), errs)
+
+    def test_a_bad_smell_needs_a_reaction_a_four_year_old_can_read(self):
+        # ep007 scene 1: stinky breath, and the Blobbies just sat up smiling.
+        s = st("bedroom", ch("Blobbies"))
+        for bad in ("smile", "cheer", "calm", "not_shown"):
+            errs = wm.check([scene(1, s, s, reactions=[reacts("bad_smell", bad)])], K)
+            self.assertTrue(any("Blobbies" in e and "stinky" in e for e in errs), (bad, errs))
+        for good in ("nose_pinch", "fan_air", "tumble_back", "gag_face", "wilt_flop"):
+            self.assertEqual(wm.check([scene(1, s, s, reactions=[reacts("bad_smell", good)])], K), [], good)
+
+    def test_reaction_cards_cover_every_cause_and_use_known_reactions(self):
+        r = K["reactions"]
+        for name, card in r["causes"].items():
+            self.assertTrue(card["expected"], name)
+            self.assertTrue(set(card["expected"]) <= set(r["reaction_types"]), name)
+            self.assertTrue({"smile", "cheer", "calm", "not_shown"}.isdisjoint(card["expected"]), name)
+
+    def test_the_reader_is_asked_for_reactions_and_the_reviewer_sees_the_rule(self):
+        self.assertIn("reactions", wm.state_schema(K)["properties"]["scenes"]["items"]["required"])
+        self.assertIn("Reactions:", wm.rules_text(K))
 
     def test_imagination_is_not_punished(self):
         s = st("bedroom", ch("Viv", "flying"), ch("Flamewelp", "flying"))

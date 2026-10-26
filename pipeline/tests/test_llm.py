@@ -156,9 +156,6 @@ class TestFallbackChain(unittest.TestCase):
             self.assertEqual(llm._try_fallback("p", SCHEMA), {"ok": True})
 
     def test_every_answer_names_its_engine(self):
-        run = FakeRun()
-        llm.claude_code_json("hi", SCHEMA, runner=run)
-        # A fake runner skips the real-call bookkeeping, so set it directly:
         with mock.patch.object(llm, "_gemini_fallback", return_value=None), \
                 mock.patch.object(llm, "_chatgpt_fallback", return_value={"ok": True}):
             llm._try_fallback("p", SCHEMA)

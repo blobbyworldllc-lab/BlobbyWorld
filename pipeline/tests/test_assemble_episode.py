@@ -66,7 +66,7 @@ class TestAssembleEpisode(unittest.TestCase):
     def _pass_all(self, clips=None):
         for i, c in enumerate(clips or self.clips, 1):
             (self.approved / f"ep960_beat_{i:02d}.json").write_text(
-                json.dumps({"status": "qa_passed", "video_file": str(c)}))
+                json.dumps({"status": "qa_passed", "judged_by": "claude_code", "video_file": str(c)}))
 
     def _run(self):
         return ae.assemble("ep960", self.approved, self.tmp / "episodes")
@@ -154,32 +154,41 @@ class TestReadiness(unittest.TestCase):
         (self.approved / f"ep961_beat_{n:02d}.json").write_text(json.dumps(d))
 
     def test_reports_each_shot_and_what_is_missing(self):
-        self._rec(1, status="qa_passed", video_file=str(self.clip))
+        self._rec(1, status="qa_passed", judged_by="claude_code", video_file=str(self.clip))
         self._rec(2, status="approved")                    # prompt approved, clip not back
         r = ae.readiness("ep961", **self.kw)
         self.assertEqual((r["ready_count"], r["total"], r["ready"]), (1, 2, False))
         self.assertIn("ep961_beat_02: status 'approved'", r["missing"])
 
+    def test_a_pass_with_no_judge_is_not_ready(self):
+        # Same rule as the assembly guard: readiness may never say "ready" for a
+        # shot the compile would then refuse.
+        self._rec(1, status="qa_passed", video_file=str(self.clip))
+        self._rec(2, status="qa_passed", judged_by="chatgpt", video_file=str(self.clip))
+        r = ae.readiness("ep961", **self.kw)
+        self.assertEqual(r["ready_count"], 0)
+        self.assertTrue(all("no valid judge" in m for m in r["missing"][:2]), r["missing"])
+
     def test_clip_recorded_but_file_absent_is_not_ready(self):
-        self._rec(1, status="qa_passed", video_file=str(self.tmp / "gone.mp4"))
-        self._rec(2, status="qa_passed", video_file=str(self.clip))
+        self._rec(1, status="qa_passed", judged_by="claude_code", video_file=str(self.tmp / "gone.mp4"))
+        self._rec(2, status="qa_passed", judged_by="claude_code", video_file=str(self.clip))
         self.assertIn("clip file not on this machine", ae.readiness("ep961", **self.kw)["missing"][0])
 
     def test_waits_until_the_last_clip_arrives(self):
-        self._rec(1, status="qa_passed", video_file=str(self.clip))
+        self._rec(1, status="qa_passed", judged_by="claude_code", video_file=str(self.clip))
         self._rec(2, status="approved")
         polls = []
 
         def sleep(_):
             polls.append(1)
-            self._rec(2, status="qa_passed", video_file=str(self.clip))
+            self._rec(2, status="qa_passed", judged_by="claude_code", video_file=str(self.clip))
         with mock.patch.object(ae.shutil, "which", return_value="/usr/bin/ffmpeg"):
             r = ae.wait_until_ready("ep961", sleep=sleep, **self.kw)
         self.assertTrue(r["ready"])
         self.assertEqual(len(polls), 1)
 
     def test_gives_up_when_the_clip_never_comes(self):
-        self._rec(1, status="qa_passed", video_file=str(self.clip))
+        self._rec(1, status="qa_passed", judged_by="claude_code", video_file=str(self.clip))
         with self.assertRaises(TimeoutError):
             ae.wait_until_ready("ep961", timeout_minutes=0, sleep=lambda _: None, **self.kw)
 

@@ -56,6 +56,9 @@ def rules_text(k: dict | None = None) -> str:
         lines.append(f"- {a['label']}: in {'/'.join(a['places'])}, {'/'.join(a['poses'])}{props}"
                      + (", each uses their own" if a["owner"] == "own" else "")
                      + (", ends with empty hands" if a["after_holding"] == "empty" else ""))
+    r = k["reactions"]
+    lines.append(f"- Reactions: {r['_rule']} " + "; ".join(
+        f"{c['label']} -> {'/'.join(c['expected'])}" for c in r["causes"].values()))
     m = k["magic"]
     lines.append(f"- Magic: {m['_rule']} Safe sources: {', '.join(m['safe_sources'])}. Never from: "
                  f"{', '.join(m['unsafe_sources'])}.")
@@ -86,13 +89,23 @@ def state_schema(k: dict) -> dict:
                 "required": ["who", "activity", "label", "everyday_routine", "target", "items_used"]}},
             "magic": {"type": "array", "items": {"type": "object", "properties": {
                 "effect": {"type": "string"}, "cause": {"type": "string"}, "source": {"type": "string"}},
-                "required": ["effect", "cause", "source"]}}},
-        "required": ["scene_id", "start", "end", "activities", "magic"]}}}, "required": ["scenes"]}
+                "required": ["effect", "cause", "source"]}},
+            "reactions": {"type": "array", "description": "every moment in the scene that would make a child react (a smell, a fright, cold, a mess, a loud noise), once per character it happens to",
+                          "items": {"type": "object", "properties": {
+                              "who": {"type": "string"},
+                              "cause_type": {"type": "string", "enum": [*k["reactions"]["causes"], "none_of_these"]},
+                              "cause": {"type": "string"},
+                              "shown": {"type": "string", "enum": k["reactions"]["reaction_types"],
+                                        "description": "the reaction the SCREENPLAY TEXT says they show; 'not_shown' if it says nothing about how they react"}},
+                              "required": ["who", "cause_type", "cause", "shown"]}}},
+        "required": ["scene_id", "start", "end", "activities", "magic", "reactions"]}}}, "required": ["scenes"]}
 
 
 def scene_key(sc: dict) -> str:
-    return hashlib.sha256(json.dumps({x: sc.get(x) for x in ("id", "location", "characters", "action", "end_state",
-                                                              "transition")}, sort_keys=True).encode()).hexdigest()[:16]
+    # "v": bump when the state table gains a field, so cached scenes are re-read once.
+    return hashlib.sha256(json.dumps({"v": 2, **{x: sc.get(x) for x in (
+        "id", "location", "characters", "action", "end_state", "transition")}},
+        sort_keys=True).encode()).hexdigest()[:16]
 
 
 def extract_prompt(script: dict, k: dict) -> str:
@@ -103,7 +116,10 @@ def extract_prompt(script: dict, k: dict) -> str:
             "SCREENPLAY TEXT says (do not fix, improve or guess beyond it): where each character is at the "
             "start and at the end (place type, pose, what they hold), which everyday activities happen and to "
             "whom with whose items (activity id from the list, or 'other' with a label), and any magic or "
-            "impossible event with its visible cause and its source (the body part or object it comes from). "
+            "impossible event with its visible cause and its source (the body part or object it comes from), "
+            "and every moment that would make a child react (a bad smell, a fright, cold, a mess, a loud noise) "
+            "with the reaction the screenplay text actually shows for each character it happens to "
+            "('not_shown' if the text says nothing about how they react; never assume a cheerful one). "
             "If the text does not say, give the most natural reading of it. Be literal about places: a bedroom "
             "is a bedroom.\n\nSCENES:\n" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
 
@@ -175,6 +191,12 @@ def check(table: list[dict], k: dict | None = None) -> list[str]:
                 errors.append(f"{sid}: '{m['effect']}' is caused by '{m['cause']}' here but by "
                               f"'{magic_cause[key]}' before; magic must behave the same each time")
             magic_cause.setdefault(key, m["cause"].lower().strip())
+        for r in sc.get("reactions", []):
+            card = k["reactions"]["causes"].get(r["cause_type"])
+            if card and r["shown"] not in card["expected"]:
+                shown = "no visible reaction" if r["shown"] == "not_shown" else f"'{r['shown']}'"
+                errors.append(f"{sid}: {r['who']} gets {card['label']} ('{r['cause']}') but shows {shown}; "
+                              f"a 4-year-old must read it at a glance: {' / '.join(card['expected'])}")
         if prev is not None:
             names = {c["name"] for c in sc["start"]["characters"]} & {c["name"] for c in prev["end"]["characters"]}
             before = {c["name"]: c for c in prev["end"]["characters"]}

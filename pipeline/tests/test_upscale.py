@@ -145,7 +145,7 @@ class TestAssembleUpscaled(unittest.TestCase):
         for i in (1, 2):
             clip = _clip(tmp / f"c{i}.mp4", 2)
             (approved / f"ep963_beat_{i:02d}.json").write_text(
-                json.dumps({"status": "qa_passed", "video_file": str(clip)}))
+                json.dumps({"status": "qa_passed", "judged_by": "claude_code", "video_file": str(clip)}))
         config = json.loads(json.dumps(ae.CONFIG))
         config["video"].update(width=1280, height=720)
         config["assembly"] = {"intro": str(tmp / "no_intro.mp4"), "work_width": 640, "work_height": 360,
