@@ -1,0 +1,46 @@
+{
+  "video": {
+    "video_id": "ASQfyHN_K8U",
+    "title": "Rescue Team Go! 🚒 Fire Truck, Ambulance & Freeze Dance Song for Kids | Blobby World",
+    "published_at": "2026-10-06T15:09:38Z",
+    "seconds": 144,
+    "is_short": false,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-06",
+        "2026-10-08"
+      ],
+      "kpis": {
+        "views": 7,
+        "estimatedMinutesWatched": 9,
+        "averageViewDuration": 84,
+        "averageViewPercentage": 58.63,
+        "subscribersGained": 0,
+        "likes": 1
+      },
+      "drops": [],
+      "holds": []
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-06",
+        "2026-10-13"
+      ],
+      "kpis": {
+        "views": 8,
+        "estimatedMinutesWatched": 12,
+        "averageViewDuration": 91,
+        "averageViewPercentage": 63.800000000000004,
+        "subscribersGained": 0,
+        "likes": 1
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

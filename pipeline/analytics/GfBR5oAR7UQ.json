@@ -1,0 +1,159 @@
+{
+  "video": {
+    "video_id": "GfBR5oAR7UQ",
+    "title": "Glitch Boy and the Theme Park of Doom 🎮 | Kids Book Trailer | Anxiety & Children's Books",
+    "published_at": "2026-06-16T19:18:09Z",
+    "seconds": 22,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-16",
+        "2026-06-18"
+      ],
+      "kpis": {
+        "views": 48,
+        "estimatedMinutesWatched": 5,
+        "averageViewDuration": 14,
+        "averageViewPercentage": 64.48,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [
+        {
+          "time": "0:04",
+          "seconds": 4.6,
+          "change": -0.087
+        },
+        {
+          "time": "0:06",
+          "seconds": 6.4,
+          "change": -0.087
+        },
+        {
+          "time": "0:07",
+          "seconds": 7.3,
+          "change": -0.0869
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:20",
+          "seconds": 20.9,
+          "relative": 0.6063000000000001
+        },
+        {
+          "time": "0:20",
+          "seconds": 20.7,
+          "relative": 0.59745
+        },
+        {
+          "time": "0:20",
+          "seconds": 20.5,
+          "relative": 0.58805
+        }
+      ]
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-16",
+        "2026-06-23"
+      ],
+      "kpis": {
+        "views": 57,
+        "estimatedMinutesWatched": 6,
+        "averageViewDuration": 13,
+        "averageViewPercentage": 63.07000000000001,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [
+        {
+          "time": "0:05",
+          "seconds": 5.3,
+          "change": -0.077
+        },
+        {
+          "time": "0:07",
+          "seconds": 7.3,
+          "change": -0.077
+        },
+        {
+          "time": "0:08",
+          "seconds": 8.1,
+          "change": -0.077
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:20",
+          "seconds": 20.9,
+          "relative": 0.6153500000000001
+        },
+        {
+          "time": "0:20",
+          "seconds": 20.7,
+          "relative": 0.6057
+        },
+        {
+          "time": "0:20",
+          "seconds": 20.5,
+          "relative": 0.59555
+        }
+      ]
+    },
+    "28d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-16",
+        "2026-07-14"
+      ],
+      "kpis": {
+        "views": 58,
+        "estimatedMinutesWatched": 6,
+        "averageViewDuration": 13,
+        "averageViewPercentage": 63.07000000000001,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [
+        {
+          "time": "0:05",
+          "seconds": 5.3,
+          "change": -0.077
+        },
+        {
+          "time": "0:07",
+          "seconds": 7.3,
+          "change": -0.077
+        },
+        {
+          "time": "0:08",
+          "seconds": 8.1,
+          "change": -0.077
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:20",
+          "seconds": 20.9,
+          "relative": 0.6153500000000001
+        },
+        {
+          "time": "0:20",
+          "seconds": 20.7,
+          "relative": 0.6057
+        },
+        {
+          "time": "0:20",
+          "seconds": 20.5,
+          "relative": 0.59555
+        }
+      ]
+    }
+  }
+}

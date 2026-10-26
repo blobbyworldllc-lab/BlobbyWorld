@@ -1,0 +1,46 @@
+{
+  "video": {
+    "video_id": "V_a2zt72ix4",
+    "title": "Ready Set Go! 🏎️💨 Robot Race Launch & Backflip #Shorts",
+    "published_at": "2026-10-08T21:10:23Z",
+    "seconds": 21,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-08",
+        "2026-10-10"
+      ],
+      "kpis": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "likes": 1
+      },
+      "drops": [],
+      "holds": []
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-08",
+        "2026-10-15"
+      ],
+      "kpis": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

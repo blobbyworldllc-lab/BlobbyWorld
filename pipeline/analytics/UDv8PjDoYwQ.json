@@ -1,0 +1,46 @@
+{
+  "video": {
+    "video_id": "UDv8PjDoYwQ",
+    "title": "Steer Left, Steer Right! 🚒 Fire Truck Rescue Song #Shorts",
+    "published_at": "2026-10-06T21:07:42Z",
+    "seconds": 20,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-06",
+        "2026-10-08"
+      ],
+      "kpis": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 19,
+        "averageViewPercentage": 95.21,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-06",
+        "2026-10-13"
+      ],
+      "kpis": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 19,
+        "averageViewPercentage": 95.21,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "video": {
+    "video_id": "R9zIf2NyD1U",
+    "title": "The Grand Speedway Race! 🏁 Roomba Race Car Song + Dragon Stunts | Blobby World Ep 6",
+    "published_at": "2026-10-15T05:24:53Z",
+    "seconds": 156,
+    "is_short": false,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-15",
+        "2026-10-17"
+      ],
+      "kpis": {
+        "views": 10,
+        "estimatedMinutesWatched": 13,
+        "averageViewDuration": 83,
+        "averageViewPercentage": 53.63,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [
+        {
+          "time": "0:07",
+          "seconds": 7.8,
+          "change": -0.1
+        },
+        {
+          "time": "0:09",
+          "seconds": 9.4,
+          "change": -0.1
+        },
+        {
+          "time": "0:12",
+          "seconds": 12.5,
+          "change": -0.1
+        }
+      ],
+      "holds": [
+        {
+          "time": "2:28",
+          "seconds": 148.2,
+          "relative": 0.52155
+        },
+        {
+          "time": "2:26",
+          "seconds": 146.6,
+          "relative": 0.51655
+        },
+        {
+          "time": "2:25",
+          "seconds": 145.1,
+          "relative": 0.51355
+        }
+      ]
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-15",
+        "2026-10-22"
+      ],
+      "kpis": {
+        "views": 20,
+        "estimatedMinutesWatched": 29,
+        "averageViewDuration": 88,
+        "averageViewPercentage": 56.52,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [
+        {
+          "time": "0:09",
+          "seconds": 9.4,
+          "change": -0.1111
+        },
+        {
+          "time": "0:07",
+          "seconds": 7.8,
+          "change": -0.0556
+        },
+        {
+          "time": "0:21",
+          "seconds": 21.8,
+          "change": -0.0556
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:40",
+          "seconds": 40.6,
+          "relative": 0.7797499999999999
+        },
+        {
+          "time": "0:42",
+          "seconds": 42.1,
+          "relative": 0.7751
+        },
+        {
+          "time": "0:39",
+          "seconds": 39.0,
+          "relative": 0.77475
+        }
+      ]
+    }
+  }
+}

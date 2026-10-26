@@ -1,0 +1,63 @@
+{
+  "video": {
+    "video_id": "ONclkFYMU0o",
+    "title": "Summer Camp Song 🏕️ Blobby World | Kids Animation #Shorts",
+    "published_at": "2026-06-22T04:20:12Z",
+    "seconds": 23,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-22",
+        "2026-06-24"
+      ],
+      "kpis": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 49.03,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-22",
+        "2026-06-29"
+      ],
+      "kpis": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 49.03,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    },
+    "28d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-22",
+        "2026-07-20"
+      ],
+      "kpis": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 49.03,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

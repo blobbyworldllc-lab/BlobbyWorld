@@ -1,0 +1,46 @@
+{
+  "video": {
+    "video_id": "JVe1MnT3L6Y",
+    "title": "Freeze Dance Challenge! 🧊 3... 2... 1... Stop & Freeze! #Shorts",
+    "published_at": "2026-10-06T21:07:39Z",
+    "seconds": 17,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-06",
+        "2026-10-08"
+      ],
+      "kpis": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-06",
+        "2026-10-13"
+      ],
+      "kpis": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

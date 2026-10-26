@@ -1,0 +1,78 @@
+{
+  "video": {
+    "video_id": "U3MRXiURp74",
+    "title": "Zoom Around the Room! 🤖 Clean-Up Song for Kids + Freeze Dance | Blobby World",
+    "published_at": "2026-10-06T02:37:29Z",
+    "seconds": 155,
+    "is_short": false,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-06",
+        "2026-10-08"
+      ],
+      "kpis": {
+        "views": 7,
+        "estimatedMinutesWatched": 7,
+        "averageViewDuration": 62,
+        "averageViewPercentage": 40.23,
+        "subscribersGained": 0,
+        "likes": 2
+      },
+      "drops": [],
+      "holds": []
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-06",
+        "2026-10-13"
+      ],
+      "kpis": {
+        "views": 11,
+        "estimatedMinutesWatched": 12,
+        "averageViewDuration": 69,
+        "averageViewPercentage": 44.93,
+        "subscribersGained": 0,
+        "likes": 2
+      },
+      "drops": [
+        {
+          "time": "0:23",
+          "seconds": 23.2,
+          "change": -0.091
+        },
+        {
+          "time": "0:07",
+          "seconds": 7.8,
+          "change": -0.0909
+        },
+        {
+          "time": "0:10",
+          "seconds": 10.9,
+          "change": -0.0909
+        }
+      ],
+      "holds": [
+        {
+          "time": "2:27",
+          "seconds": 147.2,
+          "relative": 0.52155
+        },
+        {
+          "time": "2:25",
+          "seconds": 145.7,
+          "relative": 0.51655
+        },
+        {
+          "time": "2:24",
+          "seconds": 144.2,
+          "relative": 0.51355
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "video": {
+    "video_id": "iuw4h9Ja0xQ",
+    "title": "The Summer Camp Song ⛺️ Grab Your Hat & Let’s Play! | Kids Music Video ",
+    "published_at": "2026-06-22T02:03:38Z",
+    "seconds": 56,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-22",
+        "2026-06-24"
+      ],
+      "kpis": {
+        "views": 17,
+        "estimatedMinutesWatched": 9,
+        "averageViewDuration": 34,
+        "averageViewPercentage": 62.18,
+        "subscribersGained": 3,
+        "likes": 2
+      },
+      "drops": [
+        {
+          "time": "0:02",
+          "seconds": 2.8,
+          "change": -0.0589
+        },
+        {
+          "time": "0:05",
+          "seconds": 5.0,
+          "change": -0.0589
+        },
+        {
+          "time": "0:20",
+          "seconds": 20.2,
+          "change": -0.0589
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:52",
+          "seconds": 52.6,
+          "relative": 0.51385
+        },
+        {
+          "time": "0:53",
+          "seconds": 53.2,
+          "relative": 0.51385
+        },
+        {
+          "time": "0:52",
+          "seconds": 52.1,
+          "relative": 0.5138
+        }
+      ]
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-22",
+        "2026-06-29"
+      ],
+      "kpis": {
+        "views": 20,
+        "estimatedMinutesWatched": 12,
+        "averageViewDuration": 36,
+        "averageViewPercentage": 65.5,
+        "subscribersGained": 3,
+        "likes": 2
+      },
+      "drops": [
+        {
+          "time": "0:30",
+          "seconds": 30.8,
+          "change": -0.1
+        },
+        {
+          "time": "0:02",
+          "seconds": 2.8,
+          "change": -0.05
+        },
+        {
+          "time": "0:05",
+          "seconds": 5.0,
+          "change": -0.05
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:53",
+          "seconds": 53.2,
+          "relative": 0.51375
+        },
+        {
+          "time": "0:52",
+          "seconds": 52.1,
+          "relative": 0.5137
+        },
+        {
+          "time": "0:52",
+          "seconds": 52.6,
+          "relative": 0.5137
+        }
+      ]
+    },
+    "28d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-22",
+        "2026-07-20"
+      ],
+      "kpis": {
+        "views": 25,
+        "estimatedMinutesWatched": 13,
+        "averageViewDuration": 33,
+        "averageViewPercentage": 59.58,
+        "subscribersGained": 3,
+        "likes": 2
+      },
+      "drops": [
+        {
+          "time": "0:30",
+          "seconds": 30.8,
+          "change": -0.08
+        },
+        {
+          "time": "0:02",
+          "seconds": 2.2,
+          "change": -0.04
+        },
+        {
+          "time": "0:02",
+          "seconds": 2.8,
+          "change": -0.04
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:53",
+          "seconds": 53.2,
+          "relative": 0.5137
+        },
+        {
+          "time": "0:52",
+          "seconds": 52.1,
+          "relative": 0.51365
+        },
+        {
+          "time": "0:52",
+          "seconds": 52.6,
+          "relative": 0.51365
+        }
+      ]
+    }
+  }
+}

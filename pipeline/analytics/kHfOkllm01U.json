@@ -1,0 +1,46 @@
+{
+  "video": {
+    "video_id": "kHfOkllm01U",
+    "title": "Giant Bubble Trap! 🫧🛑 Flying Dragon Stunt #Shorts",
+    "published_at": "2026-10-15T11:09:48Z",
+    "seconds": 20,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-15",
+        "2026-10-17"
+      ],
+      "kpis": {
+        "views": 3,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 63.39,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-15",
+        "2026-10-22"
+      ],
+      "kpis": {
+        "views": 3,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 63.39,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

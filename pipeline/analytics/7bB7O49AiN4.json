@@ -1,0 +1,159 @@
+{
+  "video": {
+    "video_id": "7bB7O49AiN4",
+    "title": "Don't Kill Bugs, Herpet! 🐝 Kids Song About Being Kind to Insects | Blobby World",
+    "published_at": "2026-06-06T18:45:03Z",
+    "seconds": 135,
+    "is_short": false,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-06",
+        "2026-06-08"
+      ],
+      "kpis": {
+        "views": 254,
+        "estimatedMinutesWatched": 318,
+        "averageViewDuration": 75,
+        "averageViewPercentage": 55.65,
+        "subscribersGained": 18,
+        "likes": 23
+      },
+      "drops": [
+        {
+          "time": "0:05",
+          "seconds": 5.4,
+          "change": -0.0635
+        },
+        {
+          "time": "0:10",
+          "seconds": 10.8,
+          "change": -0.0357
+        },
+        {
+          "time": "0:21",
+          "seconds": 21.6,
+          "change": -0.0357
+        }
+      ],
+      "holds": [
+        {
+          "time": "2:05",
+          "seconds": 125.6,
+          "relative": 0.9306000000000001
+        },
+        {
+          "time": "2:06",
+          "seconds": 126.9,
+          "relative": 0.93045
+        },
+        {
+          "time": "2:04",
+          "seconds": 124.2,
+          "relative": 0.93035
+        }
+      ]
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-06",
+        "2026-06-13"
+      ],
+      "kpis": {
+        "views": 310,
+        "estimatedMinutesWatched": 369,
+        "averageViewDuration": 71,
+        "averageViewPercentage": 52.94,
+        "subscribersGained": 22,
+        "likes": 30
+      },
+      "drops": [
+        {
+          "time": "0:05",
+          "seconds": 5.4,
+          "change": -0.0619
+        },
+        {
+          "time": "0:06",
+          "seconds": 6.8,
+          "change": -0.0358
+        },
+        {
+          "time": "0:10",
+          "seconds": 10.8,
+          "change": -0.0326
+        }
+      ],
+      "holds": [
+        {
+          "time": "2:06",
+          "seconds": 126.9,
+          "relative": 0.9369
+        },
+        {
+          "time": "2:08",
+          "seconds": 128.2,
+          "relative": 0.93685
+        },
+        {
+          "time": "2:05",
+          "seconds": 125.6,
+          "relative": 0.93665
+        }
+      ]
+    },
+    "28d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-06-06",
+        "2026-07-04"
+      ],
+      "kpis": {
+        "views": 396,
+        "estimatedMinutesWatched": 452,
+        "averageViewDuration": 68,
+        "averageViewPercentage": 50.8,
+        "subscribersGained": 23,
+        "likes": 34
+      },
+      "drops": [
+        {
+          "time": "0:05",
+          "seconds": 5.4,
+          "change": -0.0611
+        },
+        {
+          "time": "0:06",
+          "seconds": 6.8,
+          "change": -0.0381
+        },
+        {
+          "time": "0:17",
+          "seconds": 17.6,
+          "change": -0.0305
+        }
+      ],
+      "holds": [
+        {
+          "time": "2:08",
+          "seconds": 128.2,
+          "relative": 0.9226
+        },
+        {
+          "time": "2:06",
+          "seconds": 126.9,
+          "relative": 0.92175
+        },
+        {
+          "time": "2:05",
+          "seconds": 125.6,
+          "relative": 0.9204
+        }
+      ]
+    }
+  }
+}

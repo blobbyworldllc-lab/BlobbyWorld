@@ -1,0 +1,110 @@
+{
+  "video": {
+    "video_id": "q5CPPyLpKfU",
+    "title": "Oops, We Won! 🏎️💨 Robot Race Car Action Song for Kids | Blobby World Ep 5",
+    "published_at": "2026-10-08T21:08:56Z",
+    "seconds": 158,
+    "is_short": false,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-08",
+        "2026-10-10"
+      ],
+      "kpis": {
+        "views": 19,
+        "estimatedMinutesWatched": 41,
+        "averageViewDuration": 131,
+        "averageViewPercentage": 83.1,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [
+        {
+          "time": "0:53",
+          "seconds": 53.7,
+          "change": -0.5264
+        },
+        {
+          "time": "0:58",
+          "seconds": 58.5,
+          "change": -0.1052
+        },
+        {
+          "time": "0:34",
+          "seconds": 34.8,
+          "change": -0.0527
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:37",
+          "seconds": 37.9,
+          "relative": 0.8427
+        },
+        {
+          "time": "0:42",
+          "seconds": 42.7,
+          "relative": 0.84205
+        },
+        {
+          "time": "0:44",
+          "seconds": 44.2,
+          "relative": 0.84205
+        }
+      ]
+    },
+    "7d": {
+      "taken_at": "2026-10-26T02:42:50+00:00",
+      "period": [
+        "2026-10-08",
+        "2026-10-15"
+      ],
+      "kpis": {
+        "views": 30,
+        "estimatedMinutesWatched": 61,
+        "averageViewDuration": 122,
+        "averageViewPercentage": 77.67,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [
+        {
+          "time": "0:53",
+          "seconds": 53.7,
+          "change": -0.5172
+        },
+        {
+          "time": "0:34",
+          "seconds": 34.8,
+          "change": -0.069
+        },
+        {
+          "time": "0:58",
+          "seconds": 58.5,
+          "change": -0.069
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:47",
+          "seconds": 47.4,
+          "relative": 0.8456
+        },
+        {
+          "time": "0:45",
+          "seconds": 45.8,
+          "relative": 0.8443
+        },
+        {
+          "time": "0:48",
+          "seconds": 49.0,
+          "relative": 0.8441
+        }
+      ]
+    }
+  }
+}
