@@ -420,6 +420,20 @@ def job_is_dead(rec: dict, timeout_minutes: float, known_accounts: set[str], now
     return None
 
 
+def apply_review_fixes(beat: dict) -> None:
+    """A shot the whole-cut review failed goes back to regeneration carrying the reviewer's fixes as
+    pending corrections (appended to the prompt; the planned prompt the prompt gate fingerprints is
+    untouched). Its old clip, approval and snapshot are dropped so nothing downstream trusts them."""
+    fixes = beat.pop("episode_review_fixes", None) or []
+    beat["last_review_problems"] = beat.pop("episode_review_problems", None) or []
+    pending = beat.setdefault("corrections_pending", {})
+    pending["scene"] = list(dict.fromkeys((pending.get("scene") or []) + fixes))
+    beat["status"], beat["attempts"] = "retry", 0
+    for stale in ("video_file", "take", "snapshot_id", "muse_job_id", "judged_by", "approved_by",
+                  "approval_note", "human_note"):
+        beat.pop(stale, None)
+
+
 def refresh_for_policy(beat: dict, version) -> bool:
     """Attempts spent under older QA rules (blind or stricter checkers) must not block a run under
     the current ones: a shot that has not passed gets a fresh attempt budget once per policy version
@@ -454,6 +468,9 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
         beat = _load_beat(beat["beat_id"])
         if beat.get("status") == "qa_passed":
             return beat
+        if beat.get("status") == "episode_review_failed":
+            apply_review_fixes(beat)
+            _save_beat(beat)
         if refresh_for_policy(beat, CONFIG["qa"].get("policy_version")):
             _save_beat(beat)
         # The checker could not run last time (usage limit, offline): the takes

@@ -58,5 +58,38 @@ class TestDeadJobsAreNotResumed(unittest.TestCase):
         self.assertIsNone(muse_bridge.job_is_dead({"account": "main"}, 180, {"main"}, self.NOW))
 
 
+class TestReviewFixesReachTheRetake(unittest.TestCase):
+    def failed_beat(self):
+        return {"status": "episode_review_failed", "planned_prompt": "Viv brushes at the sink.",
+                "prompt": "Viv brushes at the sink.", "attempts": 3, "video_file": "old.mp4", "take": 1,
+                "snapshot_id": "s", "approved_by": "human", "judged_by": "claude_code",
+                "episode_review_fixes": ["Set the scene in the bathroom", "No green puff near Viv"],
+                "episode_review_problems": ["location_logic: brushing in bed"]}
+
+    def test_a_failed_shot_regenerates_with_the_reviewers_fixes_in_its_prompt(self):
+        beat = self.failed_beat()
+        muse_bridge.apply_review_fixes(beat)
+        self.assertEqual((beat["status"], beat["attempts"]), ("retry", 0))
+        prompt = muse_bridge.job_prompt(beat)
+        self.assertIn("Set the scene in the bathroom", prompt)
+        self.assertIn("No green puff near Viv", prompt)
+        self.assertEqual(beat["planned_prompt"], "Viv brushes at the sink.",
+                         "the planned prompt the prompt gate fingerprints is untouched")
+
+    def test_the_old_clip_and_approval_are_dropped(self):
+        beat = self.failed_beat()
+        muse_bridge.apply_review_fixes(beat)
+        for gone in ("video_file", "take", "snapshot_id", "approved_by", "judged_by"):
+            self.assertNotIn(gone, beat)
+        self.assertEqual(beat["last_review_problems"], ["location_logic: brushing in bed"])
+
+    def test_repeated_fixes_do_not_stack(self):
+        beat = self.failed_beat()
+        muse_bridge.apply_review_fixes(beat)
+        beat.update(status="episode_review_failed", episode_review_fixes=["Set the scene in the bathroom"])
+        muse_bridge.apply_review_fixes(beat)
+        self.assertEqual(beat["corrections_pending"]["scene"].count("Set the scene in the bathroom"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
