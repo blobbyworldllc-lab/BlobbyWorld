@@ -88,11 +88,12 @@ def clients():
     token = BLOBBY_PIPELINE / "token.json"
     if not token.exists():
         raise AnalyticsBlocked("YouTube sign-in missing: run python blobby_pipeline/auth_youtube.py")
-    granted = json.loads(token.read_text(encoding="utf-8-sig")).get("scopes") or []
+    token_data = json.loads(token.read_text(encoding="utf-8-sig"))
+    granted = token_data.get("scopes") or []
     if granted and SCOPES[2] not in granted:
         raise AnalyticsBlocked("the YouTube sign-in has no Analytics access yet: re-run "
                                "python blobby_pipeline/auth_youtube.py once")
-    creds = Credentials.from_authorized_user_file(str(token), SCOPES)
+    creds = Credentials.from_authorized_user_info(token_data, SCOPES)
     if not creds.valid and creds.refresh_token:
         creds.refresh(Request())
         token.write_text(creds.to_json(), encoding="utf-8")
