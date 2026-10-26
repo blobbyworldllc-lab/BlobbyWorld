@@ -63,6 +63,13 @@ don't work around a gate, fix what it reports.
   editor passed in that exact form (`story_ai_review.json` script_sha). Editing
   the script afterwards means reviewing it again.
 
+## Shots: creative freedom, no human approving takes
+- Owner's rule (2026-10-26): silly and different-from-the-script is welcome, but it must flow for a
+  4-5-year-old. `qa_vision._rollup` fails only HARD defects (wrong/duplicate character, rude effect,
+  scary shape, upright sleeping, broken clip) and a clip that does not flow; a variation a child can
+  follow passes with a note. An unsure checker looks again with more frames, then regenerates; nothing
+  waits for a person to approve a take. Do not spend days polishing one scene: ship, then read the data.
+
 ## Files
 - Finished files for each episode (master, thumbnail, Shorts, package.json)
   go to `output/Episode <N>/` (laptop: `C:\Users\movov\Videos\BlobbyWorld\output\Episode 7`),

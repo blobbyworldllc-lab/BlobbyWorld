@@ -81,13 +81,16 @@ def _frame_verdict(index, present=True, identity=True, confidence="high",
 
 def _payload(frame_verdicts, dream_world_ok=True, prompt_rewrite=None,
              action_shown="yes", end_state_shown="yes", story_issues=None,
-             anatomical_origin_ok=True, prop_autonomy_ok=True, pose_logic_ok=True):
+             anatomical_origin_ok=True, prop_autonomy_ok=True, pose_logic_ok=True,
+             flows_for_age_4_5=None, flow_note=""):
     return {"frame_verdicts": frame_verdicts, "dream_world_ok": dream_world_ok,
             "anatomical_origin_ok": anatomical_origin_ok,
             "prop_autonomy_ok": prop_autonomy_ok,
             "pose_logic_ok": pose_logic_ok,
             "action_shown": action_shown, "end_state_shown": end_state_shown,
-            "story_issues": story_issues or [], "prompt_rewrite": prompt_rewrite}
+            "story_issues": story_issues or [], "prompt_rewrite": prompt_rewrite,
+            **({"flows_for_age_4_5": flows_for_age_4_5, "flow_note": flow_note}
+               if flows_for_age_4_5 else {})}
 
 
 class QAVisionTestBase(unittest.TestCase):
@@ -699,9 +702,40 @@ class TestActionFidelity(QAVisionTestBase):
                                      end_state_shown="partly", story_issues=["ends mid-jump"]))
         self.assertEqual(out, "retry")
 
-    def test_unclear_needs_review_not_pass(self):
+    def test_unclear_is_never_a_pass_and_never_waits_for_a_human(self):
+        # Two looks, still unsure: the shot is regenerated automatically, not parked for a person.
         out = self._process(_payload([_frame_verdict(i) for i in range(4)], action_shown="unclear"))
-        self.assertEqual(out, "needs_manual_review")
+        self.assertEqual(out, "retry")
+        self.assertIn("could not be confirmed after two looks", "; ".join(self._read_beat()["qa_issues"]))
+
+    def test_a_variation_a_four_year_old_can_follow_is_accepted(self):
+        # Creative freedom: the clip differs from the script but flows, so it passes with a note.
+        out = self._process(_payload([_frame_verdict(i) for i in range(4)], action_shown="partly",
+                                     end_state_shown="no", flows_for_age_4_5="yes",
+                                     story_issues=["the Blobbies giggle instead of pinching their noses"]))
+        self.assertEqual(out, "qa_passed")
+        self.assertIn(self._read_beat()["judged_by"], ("claude_code", "anthropic_api"))
+
+    def test_a_clip_that_does_not_flow_still_fails(self):
+        out = self._process(_payload([_frame_verdict(i) for i in range(4)], action_shown="yes",
+                                     end_state_shown="yes", flows_for_age_4_5="no",
+                                     flow_note="a puff appears with no visible cause"))
+        self.assertEqual(out, "retry")
+        self.assertIn("does not flow for a 4-5-year-old: a puff appears with no visible cause",
+                      self._read_beat()["qa_issues"])
+
+    def test_creative_freedom_never_excuses_a_hard_defect(self):
+        # Flows for a child, but the dragon's puff comes from the wrong place: still a hard fail.
+        out = self._process(_payload([_frame_verdict(i) for i in range(4)], flows_for_age_4_5="yes",
+                                     anatomical_origin_ok=False))
+        self.assertEqual(out, "retry")
+
+    def test_the_second_look_can_settle_an_unsure_first_look(self):
+        answers = iter([_payload([_frame_verdict(i) for i in range(4)], action_shown="unclear"),
+                        _payload([_frame_verdict(i) for i in range(4)])])
+        _install_fake_anthropic(lambda **kw: _fake_response(next(answers)))
+        with mock.patch.object(self.qa_vision, "extract_keyframes", return_value=self._fake_frames()):
+            self.assertEqual(self.qa_vision.process(self.beat_id, self.video), "qa_passed")
 
     def test_scripted_shot_shown_passes_and_prompt_carries_it(self):
         captured = {}

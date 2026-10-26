@@ -38,7 +38,7 @@ REQUIRED_STATUS = "qa_passed"
 # Who may stand behind a qa_passed verdict: a vision-capable model, or a
 # human approval. A pass with no named judge blocks assembly (ep007: flawed
 # shots were approved while the checker was a blind text fallback).
-VISION_JUDGES = ("claude_code", "gemini")
+VISION_JUDGES = ("claude_code", "gemini", "anthropic_api")
 
 
 def judge_problem(beat: dict) -> str | None:

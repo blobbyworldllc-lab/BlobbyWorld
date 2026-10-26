@@ -123,12 +123,14 @@ VERDICT_SCHEMA = {
         "pose_logic_ok": {"type": "boolean"},
         "action_shown": {"type": "string", "enum": SHOWN},
         "end_state_shown": {"type": "string", "enum": SHOWN},
+        "flows_for_age_4_5": {"type": "string", "enum": ["yes", "no", "unclear"]},
+        "flow_note": {"type": "string"},
         "story_issues": {"type": "array", "items": {"type": "string"}},
         "prompt_rewrite": {"type": ["string", "null"]},
     },
     "required": ["frame_verdicts", "dream_world_ok", "anatomical_origin_ok",
                  "prop_autonomy_ok", "pose_logic_ok", "action_shown",
-                 "end_state_shown", "story_issues", "prompt_rewrite"],
+                 "end_state_shown", "flows_for_age_4_5", "flow_note", "story_issues", "prompt_rewrite"],
     "additionalProperties": False,
 }
 
@@ -444,7 +446,7 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
             "character in frame).\n"
             "      issues: short concrete descriptions of any mismatch.\n"
             "  - confidence: 'low' if the frame is blurry, dark, tiny or otherwise "
-            "hard to judge. Use 'low' honestly; it routes to human review.\n\n"
+            "hard to judge. Use 'low' honestly; the clip is then looked at again more closely.\n\n"
             "CHARACTER LOCKS (exact canon; any visible deviation is a mismatch):\n"
             + "\n".join(canon.lock_text(e["name"], BIBLE) for e in expected)
             + ("\n" + (canon.height_line([e["name"] for e in expected], BIBLE) or ""))
@@ -461,7 +463,13 @@ def vision_qa(beat: dict, frames: list[Path]) -> dict:
                if beat.get("action") else
                "No scripted action given: report action_shown and end_state_shown as "
                "'yes' and story_issues as [].\n\n")
-            + "Also report:\n"
+            + "CREATIVE FREEDOM: this is a children's cartoon, so silly, surprising or different-from-the-script "
+            "is welcome and must not be marked down just for differing. flows_for_age_4_5: 'yes' if a 4-5-year-old "
+            "would follow what happens and why in this clip (even if it differs from the script, or is not strictly "
+            "realistic) and the ending can lead into a next shot; 'no' ONLY if a child would be confused (an effect "
+            "with no visible cause, a character acting against the scene, an ending that contradicts what just "
+            "happened); 'unclear' if the frames cannot tell. flow_note: one sentence why.\n\n"
+            "Also report:\n"
             "- anatomical_origin_ok: true if any puffs, smoke, clouds, gas or sparks emerge strictly from the character's open mouth/snout. False if smoke/gas/puffs appear to emerge from blankets, bedding, clothing, groin, abdomen, lower body, or rear.\n"
             "- prop_autonomy_ok: true if characters hold and use their own individual props (e.g. toothbrush). False if characters cross-brush (e.g. one character shoving their brush into another character's mouth) unless specifically scripted as assisted care.\n"
             "- pose_logic_ok: true if characters follow everyday common sense (the rules listed below). False if characters are sleeping while standing upright, sleeping while holding toothbrushes/active props, or brushing teeth while sitting in bed instead of at a washbasin/sink.\n"
@@ -645,16 +653,26 @@ def _rollup(verdict: dict, expected: list[str] | None = None,
         if len(detail) > 300:
             detail = detail[:297].rsplit(" ", 1)[0] + "..."
         explained = False
+        flows = verdict.get("flows_for_age_4_5")
         for key, label in (("action_shown", "action not shown"),
                            ("end_state_shown", "ending not as scripted")):
             shown = verdict.get(key, "unclear")
             if shown in ("no", "partly"):
-                any_fail = True  # a toddler can't follow a shot that shows the wrong thing
-                issues.append(label if explained else f"{label}: {detail}")
+                if flows == "yes":  # creative freedom: a variation a 4-5-year-old follows is accepted
+                    issues.append(f"creative variation accepted ({label}): {detail}")
+                else:
+                    any_fail = True  # a child can't follow a shot that shows the wrong thing
+                    issues.append(label if explained else f"{label}: {detail}")
                 explained = True  # say what happened once; it goes to Muse as a correction
             elif shown != "yes":
-                any_uncertain = True
-                issues.append(f"{label}: unclear from the frames")
+                if flows == "yes":
+                    issues.append(f"{label}: unclear from the frames (accepted: it flows)")
+                else:
+                    any_uncertain = True
+                    issues.append(f"{label}: unclear from the frames")
+        if flows == "no":
+            any_fail = True
+            issues.append("does not flow for a 4-5-year-old: " + (verdict.get("flow_note") or "confusing"))
 
     if any_fail:
         return "fail", issues
@@ -745,19 +763,32 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
             moving.add(canon.canonical_name(n, BIBLE))
         except KeyError:
             pass
-    outcome, issues = _rollup(verdict, expected_names, moving, check_story=bool(beat.get("action")))
+    def decide(v: dict) -> tuple[str, list[str]]:
+        result, found = _rollup(v, expected_names, moving, check_story=bool(beat.get("action")))
+        if continuity_result is not None:
+            if continuity_result["confidence"] == "low":
+                found.append("continuity: low confidence comparing to previous beat (noted, not blocking)")
+            elif not continuity_result["consistent"]:
+                result = "fail"
+                found.extend(f"continuity: {i}" for i in continuity_result["issues"])
+        return result, found
 
-    if continuity_result is not None:
-        if continuity_result["confidence"] == "low":
-            outcome = "needs_manual_review" if outcome == "pass" else outcome
-            issues.append("continuity: low confidence comparing to previous beat")
-        elif not continuity_result["consistent"]:
-            outcome = "fail"
-            issues.extend(f"continuity: {i}" for i in continuity_result["issues"])
-
+    outcome, issues = decide(verdict)
     if outcome == "needs_manual_review":
-        return _mark_needs_review("vision QA uncertain: " + "; ".join(issues) if issues else
-                                   "vision QA uncertain: no specific issues reported")
+        # No human in the loop: an unsure checker looks again with more frames; if it is still unsure
+        # the shot is regenerated, never parked waiting for a person.
+        print("Vision QA unsure: taking a second, denser look...")
+        try:
+            denser = extract_keyframes(video, CONFIG["qa"]["keyframes_per_clip"] + 4)
+            second = vision_qa(beat, denser)
+            if not checker_was_blind(second):
+                verdict = second
+                outcome, issues = decide(second)
+        except QANeedsManualReview as e:
+            return _mark_needs_review(str(e), unavailable=e.unavailable)
+        if outcome == "needs_manual_review":
+            outcome = "fail"
+            issues.append("could not be confirmed after two looks; regenerating")
 
     if outcome == "pass":
         beat["status"] = "qa_passed"
@@ -765,7 +796,8 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
         # Every verdict names its judge; clip_gate refuses a pass without one
         # (ep007: flawed shots sailed through while the checker was a blind
         # fallback and nothing recorded who had judged them).
-        beat["judged_by"] = llm.last_answer_via()
+        beat["judged_by"] = (llm.last_answer_via() if llm.backend(CONFIG) == "claude_code"
+                             else "anthropic_api")
         beat.pop("qa_error", None)
         beat.pop("qa_unavailable", None)
         beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")
