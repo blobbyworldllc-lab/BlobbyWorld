@@ -66,3 +66,4 @@ pipeline/llm_timings.jsonl
 
 # sign-in cooldown stamps (setup_laptop.py)
 .signin_*_opened
+.claude_signed_out

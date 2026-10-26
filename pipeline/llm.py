@@ -209,6 +209,64 @@ def backend(config: dict) -> str:
     return (config.get("llm") or {}).get("backend", "api")
 
 
+SIGNED_OUT_FILE = Path(__file__).parent.parent / ".claude_signed_out"
+SIGNED_OUT_SECONDS = 600   # after a signed-out answer, no process starts the CLI again for this long
+STATUS_CACHE_SECONDS = 300
+_status_seen: dict = {"at": 0.0, "ok": None}
+SIGNED_OUT_WORDS = ("not logged in", "please run /login", "/login", "invalid api key", "oauth", "sign in",
+                    "authentication", "expired")
+
+
+def signed_out_recently(now: float | None = None) -> bool:
+    import time
+    try:
+        return (time.time() if now is None else now) - float(SIGNED_OUT_FILE.read_text().strip()) < SIGNED_OUT_SECONDS
+    except (OSError, ValueError):
+        return False
+
+
+def _note_signed_out(now: float | None = None) -> None:
+    import time
+    try:
+        SIGNED_OUT_FILE.write_text(str(time.time() if now is None else now))
+    except OSError:
+        pass
+
+
+def _note_signed_in() -> None:
+    try:
+        SIGNED_OUT_FILE.unlink()
+    except OSError:
+        pass
+
+
+def require_signed_in(exe: str, run=subprocess.run, now: float | None = None) -> None:
+    """Never start `claude -p` while Claude Code is signed out. A signed-out CLI opens its sign-in page in the
+    browser on every call, and loops that retry (clip QA, reviews) made that a new tab every few seconds.
+    `claude auth status` never opens a browser; its answer is cached for 5 minutes, and a signed-out answer
+    is remembered across processes for 10 minutes (.claude_signed_out)."""
+    import time
+    t = time.time() if now is None else now
+    if signed_out_recently(t):
+        raise LLMUnavailable("Claude Code is signed out. Run `claude auth login` once in PowerShell and finish "
+                             "the sign-in; nothing starts it again until then (no new browser tabs).")
+    if _status_seen["ok"] and t - _status_seen["at"] < STATUS_CACHE_SECONDS:
+        return
+    try:
+        out = run([exe, "auth", "status"], capture_output=True, text=True, timeout=30,
+                  stdin=subprocess.DEVNULL, shell=(os.name == "nt"))
+        logged_in = bool(json.loads(out.stdout or "{}").get("loggedIn"))
+    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
+        return  # cannot tell: let the call itself report what is wrong
+    if not logged_in:
+        _note_signed_out(t)
+        _status_seen.update(at=0.0, ok=None)
+        raise LLMUnavailable("Claude Code is signed out. Run `claude auth login` once in PowerShell and finish "
+                             "the sign-in; nothing starts it again until then (no new browser tabs).")
+    _status_seen.update(at=t, ok=True)
+    _note_signed_in()
+
+
 def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None,
                      system: str | None = None, model: str | None = None,
                      timeout: int = 900, runner=subprocess.run) -> dict:
@@ -246,6 +304,8 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
         cmd += ["--model", model]
 
     env = {k: v for k, v in os.environ.items() if k not in BILLING_ENV}
+    if runner is subprocess.run:  # real calls only; tests pass a fake runner
+        require_signed_in(exe)
     import time
     t0 = time.monotonic()
     try:
@@ -280,6 +340,8 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
             if fb is not None:
                 return fb
         detail = str(data.get("result") or data.get("subtype") or "unknown error")[:300]
+        if runner is subprocess.run and any(w in detail.lower() for w in SIGNED_OUT_WORDS[:4]):
+            _note_signed_out()  # the next callers stop at once instead of starting the CLI again
         raise LLMUnavailable(f"Claude Code error: {detail}")
     answer = data.get("structured_output")
     if not isinstance(answer, dict):
