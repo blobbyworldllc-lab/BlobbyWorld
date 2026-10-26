@@ -139,19 +139,33 @@ def channel_videos(yt) -> list[dict]:
 
 
 def kpis(ya, video_id: str, start: str, end: str) -> dict:
-    res = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end,
-                             metrics=METRICS, filters=f"video=={video_id}").execute()
-    cols = [h["name"] for h in res.get("columnHeaders", [])]
-    row = (res.get("rows") or [[0] * len(cols)])[0]
-    return dict(zip(cols, row))
+    try:
+        res = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end,
+                                 metrics=METRICS, filters=f"video=={video_id}").execute()
+        cols = [h["name"] for h in res.get("columnHeaders", [])]
+        row = (res.get("rows") or [[0] * len(cols)])[0]
+        return dict(zip(cols, row))
+    except Exception:
+        return {}
 
 
 def retention(ya, video_id: str, start: str, end: str) -> list[dict]:
-    res = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end,
-                             metrics="audienceWatchRatio,relativeRetentionPerformance",
-                             dimensions="elapsedVideoTimeRatio",
-                             filters=f"video=={video_id}").execute()
-    return [{"at": r[0], "watch": r[1], "relative": r[2]} for r in res.get("rows") or []]
+    try:
+        res = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end,
+                                 metrics="audienceWatchRatio,relativeRetentionPerformance",
+                                 dimensions="elapsedVideoTimeRatio",
+                                 filters=f"video=={video_id}").execute()
+        return [{"at": r[0], "watch": r[1], "relative": r[2]} for r in res.get("rows") or []]
+    except Exception as e:
+        # Lower-view videos or fresh uploads often have no relative retention or trigger 500 backendError
+        try:
+            res = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end,
+                                     metrics="audienceWatchRatio",
+                                     dimensions="elapsedVideoTimeRatio",
+                                     filters=f"video=={video_id}").execute()
+            return [{"at": r[0], "watch": r[1], "relative": 0.0} for r in res.get("rows") or []]
+        except Exception:
+            return []
 
 
 # --------------------------------------------------------------------------
