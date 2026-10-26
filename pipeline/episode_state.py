@@ -43,6 +43,9 @@ STAGES = [
     "publish",       # YouTube upload
 ]
 STATUSES = ("pending", "running", "done", "failed")
+# Wall-clock a stage should not exceed (seconds). Muse stages (generate, clip_qa) depend on Muse's own
+# queue and are not budgeted; everything the code controls is. A stage over its budget is marked SLOW.
+STAGE_BUDGET_SECONDS = {"parse_gate": 300, "assemble": 900, "package": 600, "script_review": 900}
 
 
 def _now() -> str:
@@ -86,6 +89,9 @@ class EpisodeState:
         entry["updated"] = _now()
         if status == "running":
             entry["started"] = entry["updated"]
+        if status in ("done", "failed") and entry.get("started"):
+            entry["seconds"] = max(0, int((datetime.fromisoformat(entry["updated"])
+                                           - datetime.fromisoformat(entry["started"])).total_seconds()))
         if status == "done":
             entry.pop("error", None)
         if note is not None:
@@ -118,12 +124,25 @@ class EpisodeState:
         for name in STAGES:
             e = self.data["stages"][name]
             line = f"  {e['status']:8s} {name}"
+            if e.get("seconds") is not None:
+                line += f" [{_clock(e['seconds'])}" + (" SLOW" if e["seconds"] > STAGE_BUDGET_SECONDS.get(name, 10 ** 9) else "") + "]"
             if e.get("error"):
                 line += f"   <- {e['error']}"
             elif e.get("note"):
                 line += f"   ({e['note']})"
             lines.append(line)
+        total = sum(e.get("seconds") or 0 for e in self.data["stages"].values())
+        if total:
+            lines.append(f"  total timed: {_clock(total)}")
         return "\n".join(lines)
+
+    def slow_stages(self) -> list[str]:
+        return [n for n, e in self.data["stages"].items()
+                if (e.get("seconds") or 0) > STAGE_BUDGET_SECONDS.get(n, 10 ** 9)]
+
+
+def _clock(seconds: int) -> str:
+    return f"{seconds // 60}m{seconds % 60:02d}s" if seconds >= 60 else f"{seconds}s"
 
 
 if __name__ == "__main__":
