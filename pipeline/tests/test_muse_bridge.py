@@ -92,6 +92,10 @@ class BridgeTestBase(unittest.TestCase):
                   mock.patch.object(mb, "CORRECTIONS_LOG", self.tmp / "corrections.jsonl"),
                   mock.patch("muse_capabilities.FILE", self.tmp / "muse_capabilities.json"),
                   mock.patch("prompt_learning.LOG", self.tmp / "muse_prompt_log.jsonl"),
+                  # Never touch the real account registry or usage counters: a test run once left
+                  # temp-dir accounts in them and a live run then waited 180 min on a bridge nobody serves.
+                  mock.patch("muse_accounts.REGISTRY", self.tmp / "muse_accounts.json"),
+                  mock.patch("muse_accounts.USAGE", self.tmp / "muse_usage.json"),
                   mock.patch.dict(os.environ, {"VIDEO_BRIDGE_DIR": str(self.bridge)})):
             p.start()
             self.addCleanup(p.stop)
