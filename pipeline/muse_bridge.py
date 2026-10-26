@@ -512,17 +512,20 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
 
         outcome, unsure, round_issues = None, False, []
         for k, name, entry, dest in downloaded:
-            if entry.get("status") == "needs_fix":
-                # Muse's own checker already rejected this take: don't spend a
-                # QA check on it; its reasons go into the retake's correction.
-                print(f"  {name}: needs_fix (Muse) {'; '.join(entry['muse_issues'])}")
+            # Muse's own checker may flag a take ("needs_fix"), but it cannot veto it: its nitpicks
+            # (one puff instead of tiny puffs, a tail still at the frame edge) discarded clips that
+            # rendered fine (ep007 beat 1, 2026-10-26). Our QA is the one authority; Muse's reasons
+            # are kept as learning only when our QA also rejects the take.
+            muse_flagged = entry.get("status") == "needs_fix"
+            if muse_flagged:
+                print(f"  {name}: Muse's checker flagged it ({'; '.join(entry['muse_issues'])[:160]}); our QA decides")
+            outcome = qa(beat["beat_id"], dest, previous_clip)
+            print(f"  {name}: {outcome}")
+            if muse_flagged and outcome != "qa_passed":
                 round_issues += entry["muse_issues"]
                 import muse_capabilities
                 muse_capabilities.record_issues(entry["muse_issues"])  # planning learns from it
                 _learn(beat, job_id, "needs_fix", entry["muse_issues"], jobs)
-                continue
-            outcome = qa(beat["beat_id"], dest, previous_clip)
-            print(f"  {name}: {outcome}")
             if outcome == "retry":
                 round_issues += _load_beat(beat["beat_id"]).get("qa_issues") or []
                 _learn(beat, job_id, "qa_retry", _load_beat(beat["beat_id"]).get("qa_issues") or [], jobs)

@@ -293,22 +293,24 @@ class TestTakesAndRetries(BridgeTestBase):
         self.assertEqual(self.beat(1)["status"], "qa_passed")
         self.assertEqual(self.beat(1)["attempts"], 1)
 
-    def test_muse_rejected_takes_skip_our_qa_and_feed_the_correction(self):
+    def test_muse_flagged_takes_are_judged_by_our_qa_and_feed_the_correction_when_ours_rejects(self):
+        # Muse's own checker cannot veto a take (ep007 beat 1: it discarded clips that rendered fine).
+        # Our QA judges every take; Muse's reasons go into the retake only because ours rejected them too.
         self.add_beats(1)
+        self.qa_script["ep950_beat_01"] = ["retry", "retry", "qa_passed"]
         self.muse.needs_fix = {
             "ep950_beat_01_take1": ["Flamewelp: wings missing"],
             "ep950_beat_01_take2": ["Flamewelp: wings missing", "Astrid: breathing fire instead of bubbles"],
         }
         self.run_episode()
         self.assertEqual(len(self.muse.seen_jobs), 2)
-        self.assertEqual([c[1] for c in self.qa_calls], ["ep950_beat_01_take1.mp4"],
-                         "only the retake's take 1 needed our QA")
-        retake = self.muse.seen_jobs[1]
-        self.assertEqual(retake["character_corrections"], [
-            {"character": "Flamewelp", "correction": "wings missing"},
-            {"character": "Astrid", "correction": "breathing fire instead of bubbles"}])
+        self.assertEqual([c[1] for c in self.qa_calls[:2]],
+                         ["ep950_beat_01_take1.mp4", "ep950_beat_01_take2.mp4"],
+                         "both flagged takes were judged by our QA")
+        corrections = self.muse.seen_jobs[1]["character_corrections"]
+        self.assertIn({"character": "Flamewelp", "correction": "wings missing"}, corrections)
+        self.assertIn({"character": "Astrid", "correction": "breathing fire instead of bubbles"}, corrections)
         self.assertEqual(self.beat(1)["status"], "qa_passed")
-        self.assertEqual(self.beat(1)["attempts"], 1)
 
     def test_partial_with_one_failed_take_uses_the_other_without_waiting(self):
         self.add_beats(1)
@@ -318,12 +320,13 @@ class TestTakesAndRetries(BridgeTestBase):
         self.assertEqual(self.beat(1)["take"], 2)
         self.assertEqual(self.qa_calls[0][1], "ep950_beat_01_take2.mp4")
 
-    def test_one_muse_rejected_take_other_passes(self):
+    def test_a_muse_flagged_take_that_passes_our_qa_is_used(self):
         self.add_beats(1)
         self.muse.needs_fix = {"ep950_beat_01_take1": ["Viv: hat added"]}
         self.run_episode()
-        self.assertEqual(len(self.muse.seen_jobs), 1)
-        self.assertEqual(self.beat(1)["take"], 2)
+        self.assertEqual(len(self.muse.seen_jobs), 1, "no retake: our QA accepted the flagged take")
+        self.assertEqual(self.beat(1)["take"], 1)
+        self.assertEqual(self.qa_calls[0][1], "ep950_beat_01_take1.mp4")
 
     def test_partial_result_keeps_waiting(self):
         self.add_beats(1)
