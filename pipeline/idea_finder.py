@@ -100,7 +100,9 @@ def _evidence() -> str:
     reg = _read(REGISTRY, {"episodes": []})
     learn = _read(LEARNINGS, {})
     rows = [f"- {e['title']} ({e.get('kind')}, themes {', '.join(e.get('themes', []))}): "
-            f"{e.get('views', '?')} views" for e in reg["episodes"]]
+            f"{e.get('views', '?')} views"
+            + (f" ({e['views_note']})" if e.get("views_note") else "")
+            for e in reg["episodes"]]
     lessons = [f"- {x}" for k in ("what_holds_viewers", "what_loses_viewers", "title_thumbnail_lessons")
                for x in learn.get(k, [])]
     return ("PUBLISHED EPISODES (real numbers):\n" + "\n".join(rows)

@@ -3,16 +3,15 @@
   "based_on_videos": 6,
   "source": "public view counts on 2026-10-24 (no Analytics API data yet); replace with analytics.py once it runs",
   "what_holds_viewers": [
-    "The only video with real reach (465 views vs 13-59 for the other 5) is 'Don't Kill Bugs, Herpet!': a behaviour lesson parents look for, built around one named character's mistake in the title. Do more episodes like that (tentative: 1 hit out of 6).",
-    "Behaviour/routine topics: the one behaviour-lesson video has 465 views vs 47 for the same-age activity song (Summer Camp); prefer everyday routines and behaviour (brushing teeth, bedtime, sharing, washing hands).",
-    "Title shape '<line to a character>!' ('Don't Kill Bugs, Herpet!', 465 views) beat action-description titles (13-59 views each)."
+    "No organic hit yet: the 465 views on 'Don't Kill Bugs, Herpet!' came from the owner sharing it with friends and relatives (owner, 2026-10-26), so no title or topic lesson rests on that count; the other 5 episodes got 13-59 organic views each.",
+    "Routine topics are where the biggest channels win: top YouTube results for brush-teeth/wash-hands/clean-up/getting-dressed/potty searches have median views of 5.1M-37M per video (pipeline/benchmarks/, fetched 2026-10-26); prefer everyday routines parents search for."
   ],
   "what_loses_viewers": [
     "Concept/action premises with no search demand (robot vacuum races, speedways, clean-up stunts) got 13-59 views each across 4 episodes.",
     "Changing topic every episode (6 episodes, 6 different topics): no series promise a parent can come back for; 28 subscribers after 23 uploads."
   ],
   "title_thumbnail_lessons": [
-    "Title formula that worked (465 views): '<Instruction or problem>, <Character>!' + the lesson in plain words + 'Kids Song' (e.g. 'Brush Your Teeth, Flamewelp! Kids Song About Brushing Teeth | Blobby World').",
+    "Copy the winners, not our own shared video: 0 of 150 top results for our target searches use a '<Instruction>, <Character>!' title; they lead with the plain parent search phrase, e.g. 'Brush Your Teeth | Kids Songs | <Brand>' (pipeline/benchmarks/, fetched 2026-10-26). Open every title with the search phrase.",
     "Titles with product/brand words ('Roomba Race Car Song', 20 views) never surfaced; put the parent search phrase in the first 50 characters instead."
   ],
   "shorts_lessons": [

@@ -188,3 +188,12 @@ class TestDataFilesHoldEvidence(unittest.TestCase):
             self.assertTrue(e.get("title") and e.get("video_id"), e)
             self.assertTrue(e.get("views") is None or isinstance(e["views"], int), e)
             self.assertIsInstance(e.get("themes"), list, e)
+
+    def test_contaminated_views_stay_flagged_and_reach_the_evidence(self):
+        # The 465 views on 'Don't Kill Bugs, Herpet!' were friends-and-family
+        # shares (owner, 2026-10-26); the flag must survive registry edits and
+        # be shown to the idea model, or lessons get drawn from a fake hit.
+        reg = json.loads(idf.REGISTRY.read_text(encoding="utf-8"))
+        herpet = next(e for e in reg["episodes"] if e["video_id"] == "7bB7O49AiN4")
+        self.assertIn("friends and relatives", herpet.get("views_note", ""), herpet)
+        self.assertIn(herpet["views_note"], idf._evidence())
