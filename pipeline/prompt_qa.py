@@ -298,6 +298,15 @@ def _short(verdict: dict) -> str:
     return ", ".join(f"{k} {verdict.get(k)}" for k in CRITERIA)
 
 
+def critic_mode() -> str:
+    """'errors_only' (default): the code checks decide and the model critic only repairs shots with a code
+    error. 'gate': the critic's scores must also reach MIN_SCORE (the old behaviour). Calibration
+    (pipeline/calibration/): on ep001 the critic would have failed 10 of 10 shots Muse rendered and
+    approved; on ep007 neither critic version predicted which shots needed many takes. It cost ~110 s a run
+    and rewrite rounds that churned; the reviews that see pixels (clip QA, episode review) are the real gate."""
+    return (CONFIG.get("qa") or {}).get("prompt_critic_mode", "errors_only")
+
+
 def prompts_sha(beats: list[dict]) -> str:
     pairs = [[b["beat_id"], b.get("planned_prompt") or b.get("prompt") or b.get("kling_prompt")]
              for b in sorted(beats, key=lambda b: b["beat_id"])]
@@ -327,12 +336,18 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
     visual = copy.deepcopy(script)  # Muse wording only; the approved script stays as is
     beats = json.loads((ep_dir / "beats.json").read_text(encoding="utf-8-sig"))
     report, rejected, verdicts_before = {}, {}, {}
+    gate_mode = critic_mode() == "gate"
     for rnd in range(1, ROUNDS + 1):
         checks = {b["beat_id"]: code_check(b) for b in beats}
         told = {bid: (errs, w + [f"your last rewrite was thrown away ({m}); keep any new one shorter"
                                  for m in rejected.get(bid, [])])
                 for bid, (errs, w) in checks.items()}  # the critic hears why; pass/fail doesn't change
-        verdicts = critic(beats, told, ask, last=verdicts_before)
+        if gate_mode:
+            verdicts = critic(beats, told, ask, last=verdicts_before)
+        else:  # code checks decide; the model is only asked to repair shots that have a code error
+            broken = [b for b in beats if checks[b["beat_id"]][0]]
+            verdicts = critic(broken, {b["beat_id"]: told[b["beat_id"]] for b in broken}, ask,
+                              last=verdicts_before) if broken else {}
         merged_verdicts = {**verdicts_before, **verdicts}
         verdicts_before = merged_verdicts
         report, before = {}, {}
@@ -340,8 +355,8 @@ def run(episode: str, episodes_dir: Path | None = None, ask=llm.claude_code_json
         for b, sc in zip(beats, visual["scenes"]):
             v = merged_verdicts.get(b["beat_id"]) or {}
             errors, warnings = checks[b["beat_id"]]
-            scores = {k: v.get(k, 0) for k in CRITERIA}
-            ok = not errors and min(scores.values()) >= MIN_SCORE
+            scores = {k: v.get(k, 0) for k in CRITERIA} if v else {}
+            ok = not errors and (not gate_mode or min(scores.values(), default=0) >= MIN_SCORE)
             report[b["beat_id"]] = {"pass": ok, "scores": scores, "code_errors": errors,
                                     "code_warnings": warnings, "critic_problems": v.get("problems", [])}
             fields = {"action": v.get("rewrite_action"), "end_state": v.get("rewrite_end_state"),

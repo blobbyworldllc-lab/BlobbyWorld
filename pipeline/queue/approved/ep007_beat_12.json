@@ -6,63 +6,47 @@
   "end": "2:00",
   "clip_seconds": 10.0,
   "purpose": "celebration",
-  "location": "Cozy bedroom at night, the floating row of tiny beds near the ceiling above the floor, under the garland of paper moons",
-  "camera": "Hold steady.",
+  "location": "cozy bedroom at night, a row of tiny beds under a dark paper-moon garland, a nightstand",
+  "camera": "Slow pan along the row of tiny beds as sparkles settle.",
   "characters": [
+    "Viv",
     "Flamewelp",
-    "Blobbies",
-    "Viv"
+    "Blobbies"
   ],
-  "action": "The floating row of tiny beds descends gently to the floor; the Blobbies close their eyes asleep; Viv and Flamewelp place their toothbrushes on the nightstand.",
-  "end_state": "The tiny beds rest on the floor with every Blobby asleep; Viv and Flamewelp step beside their beds ready to tuck in.",
+  "action": "Viv puts his blue toothbrush down on the nightstand and Flamewelp puts his red toothbrush down beside it, then Flamewelp's clean yawn puffs out golden sparkles that pop the Blobbies up like popcorn into their tiny beds.",
+  "end_state": "Every Blobby lies asleep in its tiny bed under its blanket with nothing in its hands; the blue toothbrush and the red toothbrush rest on the nightstand; Viv and Flamewelp sit on the edges of their own beds, hands empty, grinning.",
   "enters": [],
   "exits": [],
   "chain_from": null,
   "reference_images": [
-    "branding\\title_characters.png"
+    "branding/title_characters.png"
   ],
   "requires_reference": null,
-  "prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the bedroom, where Flamewelp and Viv already stand on the floor. New place: Cozy bedroom at night, the floating row of tiny beds under the garland of paper moons.\nACTION (one continuous shot, no cuts): The floating row of tiny beds descends slowly and gently together to the floor; the Blobbies close their eyes with peaceful sleepy smiles. Viv and Flamewelp place their toothbrushes neatly onto the bedside nightstand. No characters sleep while standing upright, and no characters hold toothbrushes while trying to sleep.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: The tiny beds rest beneath the glowing paper moon garland with every Blobby asleep; toothbrushes sit on the nightstand, and Viv and Flamewelp step beside their beds ready to climb under the blankets with sleepy smiles; hold this still for the last second.\nMood: Calm, golden and sleepy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the bedroom, where Flamewelp and Viv already stand on the floor. New place: Cozy bedroom at night, the floating row of tiny beds under the garland of paper moons.\nACTION (one continuous shot, no cuts): The floating row of tiny beds descends slowly and gently together to the floor; the Blobbies close their eyes with peaceful sleepy smiles. Viv and Flamewelp place their toothbrushes neatly onto the bedside nightstand. No characters sleep while standing upright, and no characters hold toothbrushes while trying to sleep.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: The tiny beds rest beneath the glowing paper moon garland with every Blobby asleep; toothbrushes sit on the nightstand, and Viv and Flamewelp step beside their beds ready to climb under the blankets with sleepy smiles; hold this still for the last second.\nMood: Calm, golden and sleepy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Viv and Flamewelp trot from the bathroom into the bedroom, Viv holding his blue toothbrush and Flamewelp holding his red toothbrush, with the Blobbies hopping along behind. New place: cozy bedroom at night, a row of tiny beds under a dark paper-moon garland, a nightstand.\nACTION (one continuous shot, no cuts): Viv puts his blue toothbrush down on the nightstand and Flamewelp puts his red toothbrush down beside it, then Flamewelp's clean yawn puffs out golden sparkles that pop the Blobbies up like popcorn into their tiny beds. Camera: Slow pan along the row of tiny beds as sparkles settle.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Every Blobby lies asleep in its tiny bed under its blanket with nothing in its hands; the blue toothbrush and the red toothbrush rest on the nightstand; Viv and Flamewelp sit on the edges of their own beds, hands empty, grinning; hold this still for the last second.\nMood: sleepy, golden, funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Viv and Flamewelp trot from the bathroom into the bedroom, Viv holding his blue toothbrush and Flamewelp holding his red toothbrush, with the Blobbies hopping along behind. New place: cozy bedroom at night, a row of tiny beds under a dark paper-moon garland, a nightstand.\nACTION (one continuous shot, no cuts): Viv puts his blue toothbrush down on the nightstand and Flamewelp puts his red toothbrush down beside it, then Flamewelp's clean yawn puffs out golden sparkles that pop the Blobbies up like popcorn into their tiny beds. Camera: Slow pan along the row of tiny beds as sparkles settle.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Every Blobby lies asleep in its tiny bed under its blanket with nothing in its hands; the blue toothbrush and the red toothbrush rest on the nightstand; Viv and Flamewelp sit on the edges of their own beds, hands empty, grinning; hold this still for the last second.\nMood: sleepy, golden, funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
-  "takes": 2,
+  "takes": 1,
   "dialogue": [
     {
+      "speaker": "Flamewelp",
+      "line": "Yaaawn."
+    },
+    {
       "speaker": "Blobbies",
-      "line": "Zzz."
+      "line": "Sweet dreams."
     }
   ],
   "lyrics": [],
-  "status": "stale_script_changed",
-  "attempts": 4,
+  "status": "approved",
+  "attempts": 0,
   "prompt_qa": {
     "pass": true,
-    "scores": {
-      "visual_clarity": 9,
-      "identity_safety": 8,
-      "physical_plausibility": 8,
-      "continuity": 8,
-      "render_risk": 8
-    },
+    "scores": {},
     "code_errors": [],
-    "code_warnings": [],
-    "critic_problems": []
-  },
-  "planned_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the bedroom, where Flamewelp and Viv already stand on the floor. New place: Cozy bedroom at night, the floating row of tiny beds under the garland of paper moons.\nACTION (one continuous shot, no cuts): The floating row of tiny beds descends slowly and gently together to the floor; the Blobbies close their eyes with peaceful sleepy smiles. Viv and Flamewelp place their toothbrushes neatly onto the bedside nightstand. No characters sleep while standing upright, and no characters hold toothbrushes while trying to sleep.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: The tiny beds rest beneath the glowing paper moon garland with every Blobby asleep; toothbrushes sit on the nightstand, and Viv and Flamewelp step beside their beds ready to climb under the blankets with sleepy smiles; hold this still for the last second.\nMood: Calm, golden and sleepy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "qa_issues": [
-    "pose logic violation: characters cannot sleep while standing upright or hold toothbrushes while asleep"
-  ],
-  "snapshot_id": "52bb4df9-0ac9-4a7a-a41f-1aa44fbf3bd4:2l6bu9",
-  "muse_job_id": "job-ep007_beat_12-e433a1ec",
-  "corrections_pending": {
-    "characters": [
-      "Viv: Viv steps toward his bed to tuck in, placing his blue toothbrush on the nightstand.",
-      "Flamewelp: Flamewelp steps toward his bed to tuck in, placing his red toothbrush on the nightstand."
+    "code_warnings": [
+      "pronoun ('his') with 3 characters: name who does what",
+      "action is 37 words; keep it under 35"
     ],
-    "scene": [
-      "Pose logic: Characters cannot sleep standing upright or hold toothbrushes while trying to sleep; toothbrushes must rest on the nightstand."
-    ]
-  },
-  "stale_reason": "screenplay changed: location, action, end_state",
-  "stale_previous_status": "retry"
+    "critic_problems": []
+  }
 }

@@ -1,231 +1,125 @@
 {
-  "verdict": "fail",
-  "prompts_sha": "943c5116ca327d992e75e548c2d81547c9f2d6994826fc6c03e0f201fa40c71e",
+  "verdict": "pass",
+  "prompts_sha": "d42d4cf41121ac7caf8b0c23b09f1df67b1ef6a15ab7ac70a4a686fa981151f3",
   "beats": {
     "ep007_beat_01": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "scores": {},
       "code_errors": [],
       "code_warnings": [],
       "critic_problems": []
     },
     "ep007_beat_02": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 7,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "pass": true,
+      "scores": {},
       "code_errors": [],
       "code_warnings": [
         "pronoun ('her') with 3 characters: name who does what"
       ],
-      "critic_problems": [
-        "Mom drifted to pajamas before",
-        "Entrance plus tucking is busy"
-      ]
+      "critic_problems": []
     },
     "ep007_beat_03": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 7,
-        "identity_safety": 8,
-        "physical_plausibility": 7,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "pass": true,
+      "scores": {},
       "code_errors": [],
       "code_warnings": [
         "pronoun ('his') with 2 characters: name who does what"
       ],
-      "critic_problems": [
-        "Walk-in, point, flop: too many actions"
-      ]
+      "critic_problems": []
     },
     "ep007_beat_04": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 7,
-        "identity_safety": 8,
-        "physical_plausibility": 7,
-        "continuity": 7,
-        "render_risk": 8
-      },
+      "pass": true,
+      "scores": {},
       "code_errors": [],
       "code_warnings": [
         "pronoun ('his') with 2 characters: name who does what"
       ],
-      "critic_problems": [
-        "Flapping, turning and exit: too much",
-        "Start pose has Flamewelp hidden"
-      ]
+      "critic_problems": []
     },
     "ep007_beat_05": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 7,
-        "identity_safety": 8,
-        "physical_plausibility": 7,
-        "continuity": 7,
-        "render_risk": 7
-      },
+      "pass": true,
+      "scores": {},
       "code_errors": [],
       "code_warnings": [
         "pronoun ('his') with 2 characters: name who does what"
       ],
-      "critic_problems": [
-        "Several actions in one shot",
-        "Puff and Blobbies garble; push-in adds camera move"
-      ]
+      "critic_problems": []
     },
     "ep007_beat_06": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 7,
-        "identity_safety": 7,
-        "physical_plausibility": 7,
-        "continuity": 7,
-        "render_risk": 7
-      },
+      "pass": true,
+      "scores": {},
       "code_errors": [],
       "code_warnings": [
-        "pronoun ('his') with 3 characters: name who does what"
+        "pronoun ('his') with 3 characters: name who does what",
+        "several actions at once; one action per shot"
       ],
-      "critic_problems": [
-        "Entrance, wave, walk: too many actions",
-        "Blobbies rendered oversized before",
-        "Flamewelp must stay in frame"
-      ]
+      "critic_problems": []
     },
     "ep007_beat_07": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 6
-      },
+      "pass": true,
+      "scores": {},
       "code_errors": [],
-      "code_warnings": [
-        "several actions at once; one action per shot"
-      ],
-      "critic_problems": [
-        "Mirror reflections often garble",
-        "Several actions at once"
-      ]
+      "code_warnings": [],
+      "critic_problems": []
     },
     "ep007_beat_08": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 7,
-        "identity_safety": 7,
-        "physical_plausibility": 7,
-        "continuity": 7,
-        "render_risk": 6
-      },
-      "code_errors": [],
-      "code_warnings": [],
-      "critic_problems": [
-        "Circles plus spin: several actions",
-        "Mirror and swirl garble risk"
-      ]
-    },
-    "ep007_beat_09": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 7,
-        "identity_safety": 8,
-        "physical_plausibility": 7,
-        "continuity": 7,
-        "render_risk": 6
-      },
-      "code_errors": [],
-      "code_warnings": [],
-      "critic_problems": [
-        "Beard, sparkle, tooth: too much",
-        "Reflection of tooth garbles"
-      ]
-    },
-    "ep007_beat_10": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 7,
-        "identity_safety": 7,
-        "physical_plausibility": 7,
-        "continuity": 8,
-        "render_risk": 7
-      },
+      "pass": true,
+      "scores": {},
       "code_errors": [],
       "code_warnings": [
-        "pronoun ('his') with 3 characters: name who does what"
-      ],
-      "critic_problems": [
-        "Failed on Muse 6x",
-        "Blobbies entering adds too much",
-        "Mirror in set"
-      ]
-    },
-    "ep007_beat_11": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 7,
-        "identity_safety": 7,
-        "physical_plausibility": 7,
-        "continuity": 8,
-        "render_risk": 6
-      },
-      "code_errors": [],
-      "code_warnings": [
-        "pronoun ('his') with 3 characters: name who does what"
-      ],
-      "critic_problems": [
-        "Mouth, sparkle, foam, Blobbies: too many",
-        "Blobbies not in the bathroom"
-      ]
-    },
-    "ep007_beat_12": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 7,
-        "identity_safety": 8,
-        "physical_plausibility": 7,
-        "continuity": 7,
-        "render_risk": 7
-      },
-      "code_errors": [],
-      "code_warnings": [],
-      "critic_problems": [
-        "Two brush placements plus sparkles: too many",
-        "Yawn wording failed on Muse 6x"
-      ]
-    },
-    "ep007_beat_13": {
-      "pass": false,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 7,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 7
-      },
-      "code_errors": [],
-      "code_warnings": [
-        "pronoun ('her') with 3 characters: name who does what",
+        "pronoun ('him') with 2 characters: name who does what",
         "several actions at once; one action per shot"
       ],
-      "critic_problems": [
-        "Mom drifted to pajamas before",
-        "Entrance adds a second action"
-      ]
+      "critic_problems": []
+    },
+    "ep007_beat_09": {
+      "pass": true,
+      "scores": {},
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 2 characters: name who does what",
+        "several actions at once; one action per shot"
+      ],
+      "critic_problems": []
+    },
+    "ep007_beat_10": {
+      "pass": true,
+      "scores": {},
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 3 characters: name who does what",
+        "failed on Muse before (closed 6x): word it differently"
+      ],
+      "critic_problems": []
+    },
+    "ep007_beat_11": {
+      "pass": true,
+      "scores": {},
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 3 characters: name who does what",
+        "several actions at once; one action per shot"
+      ],
+      "critic_problems": []
+    },
+    "ep007_beat_12": {
+      "pass": true,
+      "scores": {},
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 3 characters: name who does what",
+        "action is 37 words; keep it under 35"
+      ],
+      "critic_problems": []
+    },
+    "ep007_beat_13": {
+      "pass": true,
+      "scores": {},
+      "code_errors": [],
+      "code_warnings": [
+        "failed on Muse before (closed 6x): word it differently"
+      ],
+      "critic_problems": []
     }
   },
   "fallback_calls": 0

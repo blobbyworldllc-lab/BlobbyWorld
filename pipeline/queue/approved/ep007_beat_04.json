@@ -6,145 +6,48 @@
   "end": "0:40",
   "clip_seconds": 10.0,
   "purpose": "attempt",
-  "location": "Cozy bedroom at night, at the foot of Flamewelp's bed, with Mom in the doorway",
-  "camera": "Held medium shot on Viv, the tail and the blanket, with Mom in the doorway behind.",
+  "location": "cozy bedroom at night, beside Flamewelp's bed",
+  "camera": "Held medium shot of Flamewelp's bed with Viv zooming around it.",
   "characters": [
     "Viv",
-    "Flamewelp",
-    "Mom"
+    "Flamewelp"
   ],
-  "action": "Viv wiggles the blue toothbrush near the tail tip, the tail flicks up, and Viv tumbles back onto his bottom in surprise.",
-  "end_state": "Viv sits on the floor by the bed with the blue toothbrush still in his hand; the blanket lump shakes with giggles; Mom smiles in the doorway with a small encouraging wave.",
+  "action": "Viv zooms in circles around Flamewelp's bed with his arms stretched out like rocket wings, and Flamewelp peeks out, then turns his back with arms crossed.",
+  "end_state": "Flamewelp sits on his bed with his back turned and arms crossed, red toothbrush on the pillow beside him; Viv steps out of frame, hands empty, blinking.",
   "enters": [],
-  "exits": [],
-  "chain_from": null,
+  "exits": [
+    "Viv"
+  ],
+  "chain_from": "ep007_beat_03",
   "reference_images": [
-    "branding\\title_characters.png"
+    "branding/title_characters.png",
+    "LAST FRAME OF ep007_beat_03"
   ],
   "requires_reference": null,
-  "prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the foot of Flamewelp's bed, where Viv already stands holding the blue toothbrush and Mom already stands in the doorway. New place: Cozy bedroom at night, at the foot of Flamewelp's bed, with Mom in the doorway.\nACTION (one continuous shot, no cuts): Viv wiggles the blue toothbrush near the tail tip, the tail flicks up, and Viv tumbles back onto his bottom in surprise. Camera: Held medium shot on Viv, the tail and the blanket, with Mom in the doorway behind.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Viv sits on the floor by the bed with the blue toothbrush still in his hand; the blanket lump shakes with giggles; Mom smiles in the doorway with a small encouraging wave; hold this still for the last second.\nMood: Playful and funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the foot of Flamewelp's bed, where Viv already stands holding the blue toothbrush and Mom already stands in the doorway. New place: Cozy bedroom at night, at the foot of Flamewelp's bed, with Mom in the doorway.\nACTION (one continuous shot, no cuts): Viv wiggles the blue toothbrush near the tail tip, the tail flicks up, and Viv tumbles back onto his bottom in surprise. Camera: Held medium shot on Viv, the tail and the blanket, with Mom in the doorway behind.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Viv sits on the floor by the bed with the blue toothbrush still in his hand; the blanket lump shakes with giggles; Mom smiles in the doorway with a small encouraging wave; hold this still for the last second.\nMood: Playful and funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nCONTINUE FROM THE PREVIOUS SHOT: it starts exactly where the last shot ended (Only Flamewelp's tail sticks out of the blanket on his bed; his red toothbrush lies on the pillow; Viv stands beside the bed, hands empty, puzzled), same place (cozy bedroom at night, beside Flamewelp's bed), same lighting, same positions.\nACTION (one continuous shot, no cuts): Viv zooms in circles around Flamewelp's bed with his arms stretched out like rocket wings, and Flamewelp peeks out, then turns his back with arms crossed. Camera: Held medium shot of Flamewelp's bed with Viv zooming around it.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Flamewelp stays clearly in frame the whole shot. Viv walks out during the shot (show the exit).\nEND ON: Flamewelp sits on his bed with his back turned and arms crossed, red toothbrush on the pillow beside him; Viv steps out of frame, hands empty, blinking; hold this still for the last second.\nMood: playful, silly.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nCONTINUE FROM THE PREVIOUS SHOT: it starts exactly where the last shot ended (Only Flamewelp's tail sticks out of the blanket on his bed; his red toothbrush lies on the pillow; Viv stands beside the bed, hands empty, puzzled), same place (cozy bedroom at night, beside Flamewelp's bed), same lighting, same positions.\nACTION (one continuous shot, no cuts): Viv zooms in circles around Flamewelp's bed with his arms stretched out like rocket wings, and Flamewelp peeks out, then turns his back with arms crossed. Camera: Held medium shot of Flamewelp's bed with Viv zooming around it.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Flamewelp stays clearly in frame the whole shot. Viv walks out during the shot (show the exit).\nEND ON: Flamewelp sits on his bed with his back turned and arms crossed, red toothbrush on the pillow beside him; Viv steps out of frame, hands empty, blinking; hold this still for the last second.\nMood: playful, silly.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
-  "takes": 2,
+  "takes": 1,
   "dialogue": [
     {
       "speaker": "Viv",
-      "line": "Tickle, tickle... oh!"
+      "line": "Whoooosh! Rocket Viv!"
     },
     {
-      "speaker": "Mom",
-      "line": "Try a song, Viv!"
+      "speaker": "Flamewelp",
+      "line": "Hmph!"
     }
   ],
   "lyrics": [],
-  "status": "stale_script_changed",
-  "attempts": 1,
+  "status": "approved",
+  "attempts": 0,
   "prompt_qa": {
     "pass": true,
-    "scores": {
-      "visual_clarity": 8,
-      "identity_safety": 8,
-      "physical_plausibility": 8,
-      "continuity": 8,
-      "render_risk": 8
-    },
+    "scores": {},
     "code_errors": [],
     "code_warnings": [
-      "pronoun ('his') with 3 characters: name who does what"
+      "pronoun ('his') with 2 characters: name who does what"
     ],
     "critic_problems": []
-  },
-  "planned_prompt": "Keep Mom, Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the foot of Flamewelp's bed, where Viv already stands holding the blue toothbrush and Mom already stands in the doorway. New place: Cozy bedroom at night, at the foot of Flamewelp's bed, with Mom in the doorway.\nACTION (one continuous shot, no cuts): Viv wiggles the blue toothbrush near the tail tip, the tail flicks up, and Viv tumbles back onto his bottom in surprise. Camera: Held medium shot on Viv, the tail and the blanket, with Mom in the doorway behind.\nHEADCOUNT: exactly one of each: Mom, Viv, Flamewelp. No clones, no extra characters. Mom, Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Viv sits on the floor by the bed with the blue toothbrush still in his hand; the blanket lump shakes with giggles; Mom smiles in the doorway with a small encouraging wave; hold this still for the last second.\nMood: Playful and funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "qa_issues": [
-    "frame 0: The reference and frame image files are available only through local Windows paths that this session cannot access.",
-    "frame 0: Viv: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 0: Viv: not present in frame",
-    "frame 0: Flamewelp: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 0: Flamewelp: not present in frame",
-    "frame 0: Mom: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 0: Mom: not present in frame",
-    "frame 0: low confidence overall for this frame",
-    "frame 1: Frame could not be visually inspected.",
-    "frame 1: Viv: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 1: Viv: not present in frame",
-    "frame 1: Flamewelp: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 1: Flamewelp: not present in frame",
-    "frame 1: Mom: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 1: Mom: not present in frame",
-    "frame 1: low confidence overall for this frame",
-    "frame 2: Frame could not be visually inspected.",
-    "frame 2: Viv: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 2: Viv: not present in frame",
-    "frame 2: Flamewelp: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 2: Flamewelp: not present in frame",
-    "frame 2: Mom: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 2: Mom: not present in frame",
-    "frame 2: low confidence overall for this frame",
-    "frame 3: Frame could not be visually inspected.",
-    "frame 3: Viv: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 3: Viv: not present in frame",
-    "frame 3: Flamewelp: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 3: Flamewelp: not present in frame",
-    "frame 3: Mom: Image file could not be opened; presence and canonical appearance cannot be verified.",
-    "frame 3: Mom: not present in frame",
-    "frame 3: low confidence overall for this frame",
-    "Viv: never appears in the clip",
-    "Flamewelp: never appears in the clip",
-    "Mom: never appears in the clip",
-    "dream-world standard not met (lighting/sparkle/depth/tone)",
-    "action not shown: unclear from the frames",
-    "ending not as scripted: unclear from the frames"
-  ],
-  "corrections_pending": {
-    "characters": [
-      "Viv: Image file could not be opened; presence and canonical appearance cannot be verified.",
-      "Viv: not present in frame",
-      "Flamewelp: Image file could not be opened; presence and canonical appearance cannot be verified.",
-      "Flamewelp: not present in frame",
-      "Mom: Image file could not be opened; presence and canonical appearance cannot be verified.",
-      "Mom: not present in frame",
-      "Viv: never appears in the clip",
-      "Flamewelp: never appears in the clip"
-    ],
-    "scene": [
-      "The reference and frame image files are available only through local Windows paths that this session cannot access.",
-      "Frame could not be visually inspected.",
-      "dream-world standard not met (lighting/sparkle/depth/tone)",
-      "action not shown: unclear from the frames",
-      "ending not as scripted: unclear from the frames"
-    ],
-    "from_job": "job-ep007_beat_04-4563bbfe",
-    "at": "2026-10-25T11:47:48+00:00"
-  },
-  "corrections_history": [
-    {
-      "characters": [
-        "Viv: Image file could not be opened; presence and canonical appearance cannot be verified.",
-        "Viv: not present in frame",
-        "Flamewelp: Image file could not be opened; presence and canonical appearance cannot be verified.",
-        "Flamewelp: not present in frame",
-        "Mom: Image file could not be opened; presence and canonical appearance cannot be verified.",
-        "Mom: not present in frame",
-        "Viv: never appears in the clip",
-        "Flamewelp: never appears in the clip"
-      ],
-      "scene": [
-        "The reference and frame image files are available only through local Windows paths that this session cannot access.",
-        "Frame could not be visually inspected.",
-        "dream-world standard not met (lighting/sparkle/depth/tone)",
-        "action not shown: unclear from the frames",
-        "ending not as scripted: unclear from the frames"
-      ],
-      "from_job": "job-ep007_beat_04-4563bbfe",
-      "at": "2026-10-25T11:47:48+00:00"
-    }
-  ],
-  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_04_take1.mp4",
-  "snapshot_id": "acc5d356-593b-4dbc-8d9d-b3ecccfa8fca:xal4m1",
-  "take": 1,
-  "muse_job_id": "job-ep007_beat_04-4563bbfe",
-  "approved_by": "human",
-  "approval_note": "Muse verified: Viv beside bed holding blue toothbrush near tail tip, Viv tumbles back laughing, Flamewelp giggling under blanket, Mom smiling in doorway",
-  "stale_reason": "screenplay changed: location, action, end_state, characters",
-  "stale_previous_status": "qa_passed"
+  }
 }

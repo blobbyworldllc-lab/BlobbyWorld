@@ -6,75 +6,53 @@
   "end": "0:20",
   "clip_seconds": 10.0,
   "purpose": "setup",
-  "location": "Cozy bedroom at night, in the doorway beside the row of tiny beds",
-  "camera": "Steady medium shot held on the doorway as Viv tiptoe-skips away, with the Blobbies in the background.",
+  "location": "cozy bedroom at night, a glowing lamp, a row of tiny beds under a dark paper-moon garland, a nightstand",
+  "camera": "Slow push-in on Mom and Viv by the tiny beds.",
   "characters": [
     "Mom",
     "Viv",
     "Blobbies"
   ],
-  "action": "Viv does an exaggerated tiptoe-skip away from the doorway with the brush held high while the Blobbies in their tiny beds hold their noses.",
-  "end_state": "Viv tiptoes away from the doorway holding the blue toothbrush high; Mom stands in the doorway smiling; the Blobbies sit in their tiny beds holding their noses.",
-  "enters": [],
+  "action": "Mom hums softly and smooths a fuzzy blanket over a wide-eyed Blobby while Viv nods firmly beside her.",
+  "end_state": "Mom kneels beside the tiny beds smiling; Viv stands next to her, hands empty, nodding; the tucked Blobby sits in its bed.",
+  "enters": [
+    "Mom",
+    "Viv"
+  ],
   "exits": [],
   "chain_from": null,
   "reference_images": [
-    "branding\\title_characters.png"
+    "branding/title_characters.png"
   ],
   "requires_reference": null,
-  "prompt": "Keep Mom, Viv and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the bedroom doorway, where Mom and Viv already stand, Viv holding the blue toothbrush. New place: Cozy bedroom at night, in the doorway beside the row of tiny beds.\nACTION (one continuous shot, no cuts): Viv does an exaggerated tiptoe-skip away from the doorway with the brush held high while the Blobbies in their tiny beds hold their noses. Camera: Steady medium shot held on the doorway as Viv tiptoe-skips away, with the Blobbies in the background.\nHEADCOUNT: exactly one of each: Mom, Viv, Blobbies. No clones, no extra characters. Mom, Viv and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv tiptoes away from the doorway holding the blue toothbrush high; Mom stands in the doorway smiling; the Blobbies sit in their tiny beds holding their noses; hold this still for the last second.\nMood: Bouncy, warm and playful.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Mom, Viv and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the bedroom doorway, where Mom and Viv already stand, Viv holding the blue toothbrush. New place: Cozy bedroom at night, in the doorway beside the row of tiny beds.\nACTION (one continuous shot, no cuts): Viv does an exaggerated tiptoe-skip away from the doorway with the brush held high while the Blobbies in their tiny beds hold their noses. Camera: Steady medium shot held on the doorway as Viv tiptoe-skips away, with the Blobbies in the background.\nHEADCOUNT: exactly one of each: Mom, Viv, Blobbies. No clones, no extra characters. Mom, Viv and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv tiptoes away from the doorway holding the blue toothbrush high; Mom stands in the doorway smiling; the Blobbies sit in their tiny beds holding their noses; hold this still for the last second.\nMood: Bouncy, warm and playful.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Mom, Viv and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Mom and Viv walk in through the bedroom door and stop beside the row of tiny beds. New place: cozy bedroom at night, a glowing lamp, a row of tiny beds under a dark paper-moon garland, a nightstand.\nACTION (one continuous shot, no cuts): Mom hums softly and smooths a fuzzy blanket over a wide-eyed Blobby while Viv nods firmly beside her. Camera: Slow push-in on Mom and Viv by the tiny beds.\nHEADCOUNT: exactly one of each: Mom, Viv, Blobbies. No clones, no extra characters. Blobbies stays clearly in frame the whole shot. Mom and Viv walk in during the shot (show the entrance).\nEND ON: Mom kneels beside the tiny beds smiling; Viv stands next to her, hands empty, nodding; the tucked Blobby sits in its bed; hold this still for the last second.\nMood: warm, gentle, determined.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Mom, Viv and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Mom and Viv walk in through the bedroom door and stop beside the row of tiny beds. New place: cozy bedroom at night, a glowing lamp, a row of tiny beds under a dark paper-moon garland, a nightstand.\nACTION (one continuous shot, no cuts): Mom hums softly and smooths a fuzzy blanket over a wide-eyed Blobby while Viv nods firmly beside her. Camera: Slow push-in on Mom and Viv by the tiny beds.\nHEADCOUNT: exactly one of each: Mom, Viv, Blobbies. No clones, no extra characters. Blobbies stays clearly in frame the whole shot. Mom and Viv walk in during the shot (show the entrance).\nEND ON: Mom kneels beside the tiny beds smiling; Viv stands next to her, hands empty, nodding; the tucked Blobby sits in its bed; hold this still for the last second.\nMood: warm, gentle, determined.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
-  "takes": 2,
+  "takes": 1,
   "dialogue": [
     {
       "speaker": "Mom",
-      "line": "Flamewelp's tooth needs a friend, Viv!"
+      "line": "Flamewelp must brush before sleep, Viv."
+    },
+    {
+      "speaker": "Blobbies",
+      "line": "Oh dear!"
     },
     {
       "speaker": "Viv",
-      "line": "Brush, brush, here I come!"
+      "line": "Brush time!"
     }
   ],
   "lyrics": [],
-  "status": "stale_script_changed",
-  "attempts": 4,
+  "status": "approved",
+  "attempts": 0,
   "prompt_qa": {
     "pass": true,
-    "scores": {
-      "visual_clarity": 9,
-      "identity_safety": 9,
-      "physical_plausibility": 9,
-      "continuity": 8,
-      "render_risk": 8
-    },
+    "scores": {},
     "code_errors": [],
-    "code_warnings": [],
+    "code_warnings": [
+      "pronoun ('her') with 3 characters: name who does what"
+    ],
     "critic_problems": []
-  },
-  "planned_prompt": "Keep Mom, Viv and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the bedroom doorway, where Mom and Viv already stand, Viv holding the blue toothbrush. New place: Cozy bedroom at night, in the doorway beside the row of tiny beds.\nACTION (one continuous shot, no cuts): Viv does an exaggerated tiptoe-skip away from the doorway with the brush held high while the Blobbies in their tiny beds hold their noses. Camera: Steady medium shot held on the doorway as Viv tiptoe-skips away, with the Blobbies in the background.\nHEADCOUNT: exactly one of each: Mom, Viv, Blobbies. No clones, no extra characters. Mom, Viv and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv tiptoes away from the doorway holding the blue toothbrush high; Mom stands in the doorway smiling; the Blobbies sit in their tiny beds holding their noses; hold this still for the last second.\nMood: Bouncy, warm and playful.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "human_note": "Costume correction: Viv must have no helmet, khaki long pants, white sneakers; Blobbies must be hand-sized",
-  "corrections_pending": {
-    "characters": [
-      "Viv: must have short tousled dark brown hair with NO helmet, wearing medium green tee, khaki-tan long pants (never shorts), and white sneakers (never red shoes)",
-      "Blobbies: tiny hand-sized pastel jelly mascots (must fit in hands, never oversized)"
-    ],
-    "scene": [
-      "Viv must stay fully visible inside the frame the entire shot and never exit frame right"
-    ],
-    "from_job": "job-ep007_beat_02-582b85e5",
-    "at": "2026-10-25T08:17:00+00:00"
-  },
-  "qa_issues": [
-    "muse: no clip",
-    "muse: no clip"
-  ],
-  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_02_take1.mp4",
-  "snapshot_id": "85003801-dd04-4210-bfc0-599d20de61d5:2vztr7",
-  "take": 1,
-  "muse_job_id": "job-ep007_beat_02-ad2b4e03",
-  "approved_by": "human",
-  "approval_note": "Canonical Viv outfit verified: dark tousled hair, green tee, khaki long pants, white sneakers, blue brush held high",
-  "stale_reason": "screenplay changed: location, action, end_state",
-  "stale_previous_status": "qa_passed"
+  }
 }

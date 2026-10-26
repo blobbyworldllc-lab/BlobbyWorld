@@ -162,6 +162,8 @@
     ]
   },
   "verdict": "pass",
+  "fallback_calls": 0,
+  "proof": "455dbcc21a0e5a2b0a1e5b80d83fd8576dbe2f9be13bb131297480462004d8cb",
   "history": [
     {
       "attempt": 0,
@@ -184,7 +186,5 @@
     }
   ],
   "script_sha": "07204475b90e46ac06fe303acfd671de751eb2eaa02226f5693c2e7105c93785",
-  "editor": "f9c7eac7449b",
-  "fallback_calls": 0,
-  "proof": "455dbcc21a0e5a2b0a1e5b80d83fd8576dbe2f9be13bb131297480462004d8cb"
+  "editor": "f9c7eac7449b"
 }

@@ -6,53 +6,40 @@
   "end": "1:20",
   "clip_seconds": 10.0,
   "purpose": "song",
-  "location": "Cozy bedroom at night, on the open rug below the floating row of tiny beds",
-  "camera": "Steady wide shot held on the rug and the floating row of beds above.",
+  "location": "bright bathroom at night, sink with a round mirror, step stool and a brush cup",
+  "camera": "Slow push-in on the round mirror with Viv and Flamewelp in front.",
   "characters": [
     "Viv",
-    "Flamewelp",
-    "Blobbies"
+    "Flamewelp"
   ],
-  "action": "Viv and Flamewelp sweep their brushes in two big circles and round golden sparkle rings trail in the air.",
-  "end_state": "Viv and Flamewelp stand on the rug with brushes lowered, smiling, with golden sparkle rings floating around them; the Blobbies cheer from the floating row of beds near the ceiling above.",
+  "action": "Viv and Flamewelp brush big circles at the mirror, and Flamewelp's circles spin him round and round like a top until he wobbles dizzy with swirling eyes and Viv giggles.",
+  "end_state": "Viv holds his blue toothbrush, giggling; Flamewelp holds his red toothbrush, wobbling dizzy with a goofy grin, both at the mirror with glittering swirl trails fading.",
   "enters": [],
   "exits": [],
   "chain_from": null,
   "reference_images": [
-    "branding\\title_characters.png"
+    "branding/title_characters.png"
   ],
   "requires_reference": null,
-  "prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the rug, where Viv and Flamewelp already stand holding their brushes and the row of tiny beds still floats near the ceiling behind them with the Blobbies in it. New place: Cozy bedroom at night, on the open rug below the floating row of tiny beds.\nACTION (one continuous shot, no cuts): Viv and Flamewelp sweep their brushes in two big circles and round golden sparkle rings trail in the air. Camera: Steady wide shot held on the rug and the floating row of beds above.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Round and round, round and round,' / 'Make a big bright circle round!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv and Flamewelp stand on the rug with brushes lowered, smiling, with golden sparkle rings floating around them; the Blobbies cheer from the floating row of beds near the ceiling above; hold this still for the last second.\nMood: Magical, flowing and warm.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the rug, where Viv and Flamewelp already stand holding their brushes and the row of tiny beds still floats near the ceiling behind them with the Blobbies in it. New place: Cozy bedroom at night, on the open rug below the floating row of tiny beds.\nACTION (one continuous shot, no cuts): Viv and Flamewelp sweep their brushes in two big circles and round golden sparkle rings trail in the air. Camera: Steady wide shot held on the rug and the floating row of beds above.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Round and round, round and round,' / 'Make a big bright circle round!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv and Flamewelp stand on the rug with brushes lowered, smiling, with golden sparkle rings floating around them; the Blobbies cheer from the floating row of beds near the ceiling above; hold this still for the last second.\nMood: Magical, flowing and warm.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Viv and Flamewelp keep brushing at the sink and turn toward the round mirror. New place: bright bathroom at night, sink with a round mirror, step stool and a brush cup.\nACTION (one continuous shot, no cuts): Viv and Flamewelp brush big circles at the mirror, and Flamewelp's circles spin him round and round like a top until he wobbles dizzy with swirling eyes and Viv giggles. Camera: Slow push-in on the round mirror with Viv and Flamewelp in front.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Round and round, round and round!' / 'clean, clean, clean, clean!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Viv holds his blue toothbrush, giggling; Flamewelp holds his red toothbrush, wobbling dizzy with a goofy grin, both at the mirror with glittering swirl trails fading; hold this still for the last second.\nMood: swirly, giggly.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Viv and Flamewelp keep brushing at the sink and turn toward the round mirror. New place: bright bathroom at night, sink with a round mirror, step stool and a brush cup.\nACTION (one continuous shot, no cuts): Viv and Flamewelp brush big circles at the mirror, and Flamewelp's circles spin him round and round like a top until he wobbles dizzy with swirling eyes and Viv giggles. Camera: Slow push-in on the round mirror with Viv and Flamewelp in front.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Round and round, round and round!' / 'clean, clean, clean, clean!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Viv holds his blue toothbrush, giggling; Flamewelp holds his red toothbrush, wobbling dizzy with a goofy grin, both at the mirror with glittering swirl trails fading; hold this still for the last second.\nMood: swirly, giggly.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
-  "takes": 2,
+  "takes": 1,
   "dialogue": [],
   "lyrics": [
-    "Round and round, round and round,",
-    "Make a big bright circle round!"
+    "Round and round, round and round!",
+    "C-L-E-A-N, clean, clean, clean!"
   ],
-  "status": "stale_script_changed",
+  "status": "approved",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
-    "scores": {
-      "visual_clarity": 8,
-      "identity_safety": 8,
-      "physical_plausibility": 8,
-      "continuity": 8,
-      "render_risk": 8
-    },
+    "scores": {},
     "code_errors": [],
-    "code_warnings": [],
+    "code_warnings": [
+      "pronoun ('him') with 2 characters: name who does what",
+      "several actions at once; one action per shot"
+    ],
     "critic_problems": []
-  },
-  "planned_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to the rug, where Viv and Flamewelp already stand holding their brushes and the row of tiny beds still floats near the ceiling behind them with the Blobbies in it. New place: Cozy bedroom at night, on the open rug below the floating row of tiny beds.\nACTION (one continuous shot, no cuts): Viv and Flamewelp sweep their brushes in two big circles and round golden sparkle rings trail in the air. Camera: Steady wide shot held on the rug and the floating row of beds above.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Round and round, round and round,' / 'Make a big bright circle round!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp, Blobbies. No clones, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: Viv and Flamewelp stand on the rug with brushes lowered, smiling, with golden sparkle rings floating around them; the Blobbies cheer from the floating row of beds near the ceiling above; hold this still for the last second.\nMood: Magical, flowing and warm.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_08_take1.mp4",
-  "snapshot_id": "049e3359-cd4a-4cf7-9ae0-bfe862171bab:8tjr0d",
-  "take": 1,
-  "muse_job_id": "job-ep007_beat_08-fb24cdf2",
-  "approved_by": "muse_checker",
-  "approval_note": "Verified by Muse watcher checker",
-  "stale_reason": "screenplay changed: location, action, end_state, characters",
-  "stale_previous_status": "qa_passed"
+  }
 }
