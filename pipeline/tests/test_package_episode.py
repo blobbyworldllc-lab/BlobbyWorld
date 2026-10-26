@@ -17,7 +17,7 @@ import package_episode as pe  # noqa: E402
 HAVE_FFMPEG = bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
 
 META = {
-    "title": "Viv's Bubble Machine Goes Wild! | Blobby World",
+    "title": "Bubble Song for Kids | Viv's Machine Goes Wild | Blobby World",
     "description_hook": "Viv's bubble machine won't stop! Can Zoom-Bot save the living room?",
     "tags": ["kids cartoon", "bubbles for kids", "robot vacuum cartoon", "kids cartoon"],
     "chapters": [{"scene_id": 1, "title": "Bubble surprise"}, {"scene_id": 2, "title": "Uh-oh"},
@@ -38,6 +38,20 @@ def fake_ask(prompt, schema, images=None):
         assert images and len(images) == 2
         return {"best_index": 1, "text_position": "top", "reason": "big smile"}
     return json.loads(json.dumps(META))
+
+
+class TestTitleOpener(unittest.TestCase):
+    """The upload title must open with the parent search phrase, never a
+    character name (pipeline/benchmarks/: 0 of 150 top results are
+    character-first)."""
+
+    def test_character_first_title_is_flagged(self):
+        self.assertIsNotNone(pe.title_opener_problem(
+            "Flamewelp's Stinky Puffs! | Blobby World"))
+
+    def test_search_phrase_first_title_passes(self):
+        self.assertIsNone(pe.title_opener_problem(
+            "Brush Your Teeth | Flamewelp's Toothbrush Song | Blobby World"))
 
 
 class TestPackaging(unittest.TestCase):

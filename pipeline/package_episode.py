@@ -166,8 +166,10 @@ def metadata_prompt(script: dict, spans: dict) -> str:
         + ((learnings_text(("title_thumbnail_lessons", "shorts_lessons")) + "\n\n")
            if learnings_text(("title_thumbnail_lessons", "shorts_lessons")) else "")
         + "Return:\n"
-        "- title: under 60 characters, starts with the hook (a character + a funny/exciting "
-        "situation), ends with ' | Blobby World'; one emoji at most.\n"
+        "- title: under 60 characters, shaped '<parent search phrase> | <plain descriptor> | "
+        "Blobby World'. It OPENS with the exact phrase parents type (e.g. 'Brush Your Teeth', "
+        "'Clean Up Song') — top-ranking kids videos all do (pipeline/benchmarks/); no character "
+        "name before the first '|' (one may appear in the descriptor); one emoji at most.\n"
         "- description_hook: 2 short sentences for the first lines of the description.\n"
         "- tags: 12-20 search phrases parents type (no hashtags).\n"
         "- chapters: 3-8 chapters; the first must be scene 1; each at least 10 seconds apart; "
@@ -403,12 +405,26 @@ def make_short(master: Path, start: float, end: float, banner: str, cues, out: P
 # 4. Check + orchestration
 # --------------------------------------------------------------------------
 
+def title_opener_problem(title: str) -> str | None:
+    """Search phrase first: winners open with what parents type
+    (pipeline/benchmarks/), so no character name before the first '|'."""
+    opener = title.split("|")[0]
+    named = [e["name"] for e in canon.BIBLE["characters"].values() if e["name"] in opener]
+    if named:
+        return (f"title opens with character name(s) {named}; "
+                "open with the parent search phrase instead")
+    return None
+
+
 def check_package(pkg: dict, folder: Path) -> list[str]:
     from PIL import Image
     s = settings()
     problems = []
     if not 10 <= len(pkg["title"]) <= 100:
         problems.append(f"title length {len(pkg['title'])} (YouTube allows up to 100)")
+    opener_problem = title_opener_problem(pkg["title"])
+    if opener_problem:
+        problems.append(opener_problem)
     if len(pkg["description"]) > 5000:
         problems.append("description over 5000 characters")
     if sum(len(t) for t in pkg["tags"]) + len(pkg["tags"]) > 500:

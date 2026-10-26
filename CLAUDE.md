@@ -30,6 +30,12 @@ don't work around a gate, fix what it reports.
 - Gate rules: lead is a bible character; no new characters, villains or brand
   names; a topic parents search for (behaviour, routine, feelings, first
   experience, seasonal); title names the lead; no theme from the last 3 episodes.
+- The gate's title is the internal working title. The public upload title is
+  built by packaging and must OPEN with the parent search phrase (benchmarks in
+  `pipeline/benchmarks/`: no top result is character-first), never a character
+  name — enforced by `package_episode.title_opener_problem`. Own view counts
+  are not benchmarks (the 465-view video was friends-and-family shares; flagged
+  via `views_note` in `episode_registry.json`).
 
 ## Order of work (enforced by locks in code)
 1. Story outline (`pipeline/outline.py`): 10-13 one-line beats, code rules +
