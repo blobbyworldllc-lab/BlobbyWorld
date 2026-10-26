@@ -38,7 +38,7 @@
     }
   ],
   "lyrics": [],
-  "status": "approved",
+  "status": "needs_manual_review",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -47,5 +47,7 @@
     "code_warnings": [],
     "critic_problems": []
   },
-  "planned_prompt": "Keep Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nOPENING SHOT in cozy bedroom at night, a glowing lamp, a row of tiny beds under a dark paper-moon garland, a nightstand.\nACTION (one continuous shot, no cuts): Flamewelp's giant yawn blows green fuzz fluffs over the row of tiny beds, and the sleepy Blobbies pop up one by one like popcorn. Camera: Held medium shot of the row of tiny beds with the nightstand in the foreground.\nHEADCOUNT: exactly one of each: Flamewelp, Blobbies. No clones, no extra characters. Blobbies stays clearly in frame the whole shot. Flamewelp walks out during the shot (show the exit).\nEND ON: Flamewelp waddles away toward his own bed out of frame; every Blobby sits up wide-eyed in its tiny bed with fuzz on its blanket; hold this still for the last second.\nMood: bright, bouncy, funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly."
+  "planned_prompt": "Keep Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nOPENING SHOT in cozy bedroom at night, a glowing lamp, a row of tiny beds under a dark paper-moon garland, a nightstand.\nACTION (one continuous shot, no cuts): Flamewelp's giant yawn blows green fuzz fluffs over the row of tiny beds, and the sleepy Blobbies pop up one by one like popcorn. Camera: Held medium shot of the row of tiny beds with the nightstand in the foreground.\nHEADCOUNT: exactly one of each: Flamewelp, Blobbies. No clones, no extra characters. Blobbies stays clearly in frame the whole shot. Flamewelp walks out during the shot (show the exit).\nEND ON: Flamewelp waddles away toward his own bed out of frame; every Blobby sits up wide-eyed in its tiny bed with fuzz on its blanket; hold this still for the last second.\nMood: bright, bouncy, funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "qa_error": "vision QA could not run: Claude Code is signed out. Run `claude auth login` once in PowerShell and finish the sign-in; nothing starts it again until then (no new browser tabs).",
+  "qa_unavailable": true
 }

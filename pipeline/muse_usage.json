@@ -1,4 +1,10 @@
 {
   "current": "main",
-  "accounts": {}
+  "accounts": {
+    "main": {
+      "period_start": "2026-10-26T03:17:21+00:00",
+      "takes": 1,
+      "last_used": "2026-10-26T03:17:21+00:00"
+    }
+  }
 }
