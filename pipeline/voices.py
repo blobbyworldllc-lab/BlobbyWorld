@@ -138,14 +138,17 @@ def build_dialogue_track(cues: list[dict], total: float, out: Path, cache: Path 
         delay = int(c["start"] * 1000)
         inputs += ["-i", str(wav)]
         tempo = f"atempo={speed:.3f}," if speed > 1.0 else ""
-        filters.append(f"[{i}:a]{tempo}adelay={delay}|{delay}[l{i}]")
+        filters.append(f"[{i + 1}:a]{tempo}adelay={delay}|{delay}[l{i}]")
     if not cues:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
                         "anullsrc=r=48000:cl=stereo", "-t", f"{total:.3f}", str(out)], check=True)
         return report
-    mix = "".join(f"[l{i}]" for i in range(len(cues)))
-    fc = ";".join(filters) + f";{mix}amix=inputs={len(cues)}:normalize=0:duration=longest," \
-                             f"apad=whole_dur={total:.3f},atrim=0:{total:.3f}[d]"
+    # A silent base track of the exact episode length anchors the mix; apad's
+    # whole_dur is skipped on some ffmpeg builds, so the length must not depend on it.
+    inputs = ["-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=r=48000:cl=stereo", *inputs]
+    mix = "[0:a]" + "".join(f"[l{i}]" for i in range(len(cues)))
+    fc = ";".join(filters) + f";{mix}amix=inputs={len(cues) + 1}:normalize=0:duration=first," \
+                             f"atrim=0:{total:.3f}[d]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[d]",
                     "-ar", "48000", "-ac", "2", str(out)], check=True)
     return report
