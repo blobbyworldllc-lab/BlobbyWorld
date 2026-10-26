@@ -757,6 +757,45 @@ class TestActionFidelity(QAVisionTestBase):
         self.assertEqual(out, "qa_passed")
 
 
+class TestProvisionalCanon(QAVisionTestBase):
+    """Flamewelp's bible entry is a provisional text checklist with no reference picture ("Muse's saved
+    screenshots are the real reference"). Enforcing it as hard canon failed 4 ep007 takes of a dragon that
+    looked fine ("orange, not red"; "cream horns, not gold") while the cut reviewer's own checklist said cream."""
+
+    def _verdict(self, traits):
+        frames = [_frame_verdict(i, names=("Flamewelp",), traits=traits) for i in range(4)]
+        return _payload(frames)
+
+    def test_colour_and_shape_differences_from_a_provisional_canon_do_not_fail(self):
+        v = self._verdict({"skin_tone": "mismatch", "accessories": "mismatch", "relative_height": "mismatch"})
+        outcome, issues = self.qa_vision._rollup(v, ["Flamewelp"], provisional={"flamewelp"})
+        self.assertEqual(outcome, "pass")
+        self.assertTrue(any("provisional canon" in i for i in issues))
+
+    def test_the_same_differences_still_fail_for_a_character_with_a_real_reference(self):
+        v = self._verdict({"skin_tone": "mismatch"})
+        outcome, _ = self.qa_vision._rollup(v, ["Flamewelp"], provisional=set())
+        self.assertEqual(outcome, "fail")
+
+    def test_a_provisional_character_is_still_a_duplicate_failure(self):
+        frames = [_frame_verdict(i, names=("Flamewelp",), duplicate=(i == 1)) for i in range(4)]
+        outcome, _ = self.qa_vision._rollup(_payload(frames), ["Flamewelp"], provisional={"flamewelp"})
+        self.assertEqual(outcome, "fail")
+
+    def test_a_provisional_entry_without_a_reference_picture_is_provisional(self):
+        entry = next(iter(self.qa_vision.BIBLE["characters"].values()))
+        provisional = {**entry, "provisional": "checklist only"}
+        self.assertEqual(self.qa_vision.provisional_names([provisional]), {entry["name"].lower()})
+        plain = {k: v for k, v in entry.items() if k != "provisional"}
+        self.assertEqual(self.qa_vision.provisional_names([plain]), set())
+
+    def test_the_real_bibles_flamewelp_is_provisional(self):
+        # The shipped bible marks Flamewelp provisional and branding/characters holds no picture of him.
+        bible = json.loads((BASE / "character_bible.json").read_text(encoding="utf-8-sig"))
+        flame = next(v for v in bible["characters"].values() if v["name"] == "Flamewelp")
+        self.assertTrue(flame.get("provisional"))
+
+
 class TestCheckerBlindness(QAVisionTestBase):
     """A checker that could not open the images is down, not a verdict (ep007 lost
     5 takes to it). These are the messages from the real Muse run."""

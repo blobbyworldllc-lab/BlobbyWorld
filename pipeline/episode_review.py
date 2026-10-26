@@ -41,8 +41,9 @@ FAILED_STATUS = "episode_review_failed"
 
 CHECKLIST = """Check EVERY scene against this list. Report each problem you can actually SEE in the frames.
 1 identity: exactly one Viv (a 6-year-old BOY: short hair, green tee, khaki pants; never a ponytail,
-  never a girl, never two Vivs), one Flamewelp (baby red dragon, cream horns, orange wings), and only the
-  scene's listed characters. Same faces, clothes and colours as the previous scene.
+  never a girl, never two Vivs), one Flamewelp (a cute baby dragon with wings and horns; his exact colours
+  are not fixed, he only has to look the same in every scene), and only the scene's listed characters.
+  Same faces, clothes and colours as the previous scene.
 2 weird_effect: no effect that reads as a body noise or something rude (green gas, clouds or puffs coming
   from a character's bottom or lower body), no creepy, scary or distorted shapes.
 3 location_logic: the place matches the scene's location. Teeth are brushed at the bathroom sink / mirror,

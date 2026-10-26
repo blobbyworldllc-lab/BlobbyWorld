@@ -557,9 +557,24 @@ def checker_was_blind(verdict: dict) -> list[str]:
     return [t for t in texts if isinstance(t, str) and _BLIND.search(t) and _PICTURE.search(t)]
 
 
+def _has_visual_reference(entry: dict) -> bool:
+    """True if branding/characters/<key>/ holds a reference picture for this character."""
+    key, full = canon.resolve(entry["name"], BIBLE)
+    roots = [BASE.parent / "branding" / "characters" / n
+             for n in dict.fromkeys([key] + [canon._key(a) for a in full.get("aliases", [])])]
+    return any(p.suffix.lower() in (".png", ".jpg", ".jpeg") for d in roots if d.is_dir() for p in d.glob("*"))
+
+
+def provisional_names(entries: list[dict]) -> set[str]:
+    """Characters whose canon is only a provisional text checklist with no reference picture (Flamewelp:
+    the bible says 'Muse's saved screenshots are the real reference'). Colour and shape differences from a
+    guess must never fail a shot; the same-in-every-scene check is the cut reviewer's job."""
+    return {e["name"].lower() for e in entries if e.get("provisional") and not _has_visual_reference(e)}
+
+
 def _rollup(verdict: dict, expected: list[str] | None = None,
             may_be_absent: set[str] | None = None,
-            check_story: bool = False) -> tuple[str, list[str]]:
+            check_story: bool = False, provisional: set[str] | None = None) -> tuple[str, list[str]]:
     """Beat-level result from per-frame, per-character verdicts. Returns
     ('pass' | 'fail' | 'needs_manual_review', issues).
 
@@ -575,6 +590,7 @@ def _rollup(verdict: dict, expected: list[str] | None = None,
     any_fail = False
     any_uncertain = False
     may_be_absent = {n.lower() for n in (may_be_absent or set())}
+    provisional = {n.lower() for n in (provisional or set())}
     seen_present: dict[str, bool] = {}
     core_seen: set[tuple[str, str]] = set()
 
@@ -606,7 +622,10 @@ def _rollup(verdict: dict, expected: list[str] | None = None,
                 any_uncertain = True
                 frame_issues.append(prefix + "identity not reported despite present=true")
             for trait, result in cv["traits"].items():
-                if result == "mismatch":
+                if result == "mismatch" and name.lower() in provisional:
+                    frame_issues.append(prefix + f"{trait} differs from the provisional canon "
+                                                 "(no reference picture; not blocking)")
+                elif result == "mismatch":
                     any_fail = True
                     frame_issues.append(prefix + f"{trait} mismatch vs canon")
                 elif result in ("match", "not_applicable") and trait in CORE_TRAITS:
@@ -623,7 +642,7 @@ def _rollup(verdict: dict, expected: list[str] | None = None,
         if not present:
             any_fail = True
             issues.append(f"{name}: never appears in the clip")
-        else:
+        elif name.lower() not in provisional:
             # Face/hair/top may be hidden in some frames (turned away), but
             # must be confirmed in at least one, or identity is unproven.
             # Legs, shoes and height are often legitimately out of frame.
@@ -764,7 +783,8 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
         except KeyError:
             pass
     def decide(v: dict) -> tuple[str, list[str]]:
-        result, found = _rollup(v, expected_names, moving, check_story=bool(beat.get("action")))
+        result, found = _rollup(v, expected_names, moving, check_story=bool(beat.get("action")),
+                                provisional=provisional_names(_resolve_expected_characters(beat["characters"])))
         if continuity_result is not None:
             if continuity_result["confidence"] == "low":
                 found.append("continuity: low confidence comparing to previous beat (noted, not blocking)")
