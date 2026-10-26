@@ -79,5 +79,7 @@ don't work around a gate, fix what it reports.
   6-year-old boy (never "Vivaan"); spelling is "Flamewelp".
 
 ## Code
-- Run `python -m pytest -q pipeline/tests` before pushing. Never skip, delete or
-  weaken a test or a gate to get green.
+- Tests run in GitHub Actions on every push and pull request (and in cloud sessions with
+  `python -m pytest -q pipeline/tests`). Do NOT run the suite on the Windows laptop: `conftest.py`
+  refuses (it opened hundreds of console windows). Never skip, delete or weaken a test or a gate
+  to get green.

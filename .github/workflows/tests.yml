@@ -2,6 +2,7 @@ name: Pipeline tests
 
 on:
   push:
+    branches: [main]   # branches get their run from the pull request; no duplicate runs
   pull_request:
 
 jobs:

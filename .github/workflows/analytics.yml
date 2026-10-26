@@ -1,0 +1,48 @@
+name: Analytics snapshot
+
+# Real viewer numbers (watch time, average % viewed, retention) without the laptop.
+# One-time setup, repo Settings > Secrets and variables > Actions:
+#   YOUTUBE_TOKEN_JSON  = contents of blobby_pipeline/token.json (after auth_youtube.py on the laptop)
+# Results are committed to pipeline/analytics/ and pipeline/channel_learnings.json.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 13 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Need the YouTube sign-in secret
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          if [ -z "$YOUTUBE_TOKEN_JSON" ]; then
+            echo "Add the repo secret YOUTUBE_TOKEN_JSON (contents of blobby_pipeline/token.json)."
+            exit 1
+          fi
+      - name: Install
+        run: pip install google-api-python-client google-auth google-auth-oauthlib requests
+      - name: Write the sign-in
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: printf '%s' "$YOUTUBE_TOKEN_JSON" > blobby_pipeline/token.json
+      - name: Take snapshots and print the report
+        run: |
+          python pipeline/analytics.py
+          python pipeline/analytics.py --report
+      - name: Commit the numbers
+        run: |
+          git config user.name "analytics-bot"
+          git config user.email "analytics-bot@users.noreply.github.com"
+          git add pipeline/analytics pipeline/channel_learnings.json
+          git diff --cached --quiet || (git commit -m "Analytics snapshots (automatic)" && git push)
