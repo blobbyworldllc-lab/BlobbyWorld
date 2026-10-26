@@ -333,6 +333,8 @@ def next_idea(mark_used: bool = True) -> str | None:
 
 
 def report(history_dir: Path = HISTORY) -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     for f in sorted(history_dir.glob("*.json")):
         hist = _read(f)
         latest = _latest(hist)
