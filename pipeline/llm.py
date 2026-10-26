@@ -21,6 +21,10 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import quiet_console
+
+quiet_console.install()  # hidden child consoles when this process has none
+
 # Variables that would make the CLI bill an API account instead of the plan.
 BILLING_ENV = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
 

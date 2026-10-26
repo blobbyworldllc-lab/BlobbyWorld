@@ -101,6 +101,28 @@ def check_ffmpeg(r: Report, fix: bool):
     r.add("ffmpeg", "you", "install ffmpeg and add it to PATH")
 
 
+SIGN_IN_COOLDOWN_SECONDS = 3600
+
+
+def sign_in_allowed(name: str, now: float | None = None) -> bool:
+    """A browser sign-in page may be opened at most once an hour per service. A loop that re-runs setup
+    (an agent, a scheduled task) used to open a new Claude sign-in tab every few seconds; now the second
+    attempt is refused until the cooldown ends, and the stamp survives restarts."""
+    import time
+    now = time.time() if now is None else now
+    stamp = ROOT / f".signin_{name}_opened"
+    try:
+        if now - float(stamp.read_text().strip()) < SIGN_IN_COOLDOWN_SECONDS:
+            return False
+    except (OSError, ValueError):
+        pass
+    try:
+        stamp.write_text(str(now))
+    except OSError:
+        return False  # cannot record the attempt: do not risk opening it again and again
+    return True
+
+
 def check_claude(r: Report, fix: bool, interactive: bool):
     exe = shutil.which("claude")
     if not exe and fix and shutil.which("npm"):
@@ -116,9 +138,14 @@ def check_claude(r: Report, fix: bool, interactive: bool):
         logged_in = False
     if logged_in:
         return r.add("Claude Code (AI on your Pro plan)", "ok", "signed in")
+    if fix and interactive and not sign_in_allowed("claude"):
+        return r.add("Claude Code (AI on your Pro plan)", "you",
+                     "the Claude sign-in page was opened less than an hour ago; finish it in that browser tab "
+                     "(setup never opens it again before then)")
     if fix and interactive:
         print("    Opening the Claude sign-in in your browser...")
-        subprocess.run([exe, "auth", "login"], shell=WINDOWS)
+        subprocess.run([exe, "auth", "login"], shell=WINDOWS,
+                       **({"creationflags": 0} if WINDOWS else {}))  # interactive: keep its window
         status = run([exe, "auth", "status"], shell=WINDOWS)
         if '"loggedIn": true' in status.stdout:
             return r.add("Claude Code (AI on your Pro plan)", "fixed", "signed in")
@@ -183,6 +210,9 @@ def check_youtube(r: Report, fix: bool, interactive: bool):
     if not secrets.exists():
         return r.add("YouTube sign-in (upload + analytics)", "you",
                      "blobby_pipeline/client_secrets.json is missing (Google Cloud OAuth client)")
+    if fix and interactive and not sign_in_allowed("youtube"):
+        return r.add("YouTube sign-in (upload + analytics)", "you",
+                     "the YouTube sign-in page was opened less than an hour ago; finish it in that browser tab")
     if fix and interactive:
         print("    Opening the YouTube sign-in: choose the Blobby World channel (blobbyworldllc@gmail.com)...")
         subprocess.run([sys.executable, str(ROOT / "blobby_pipeline" / "auth_youtube.py")])
