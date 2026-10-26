@@ -404,6 +404,22 @@ def _background_upscale(beat: dict) -> None:
         print(f"  {beat['beat_id']}: background upscale not started ({e})")
 
 
+def job_is_dead(rec: dict, timeout_minutes: float, known_accounts: set[str], now: datetime | None = None) -> str | None:
+    """Why an in-flight job record must not be resumed, or None. A job on an account that is no
+    longer registered waits on a folder nobody serves, and a job already past the timeout would get
+    a whole new timeout on every restart (ep007, 2026-10-26: 3 hours lost twice on one dead job)."""
+    account = rec.get("account")
+    if account and known_accounts and account not in known_accounts:
+        return f"its account '{account}' is not registered any more"
+    try:
+        age = ((now or datetime.now(timezone.utc)) - datetime.fromisoformat(rec["submitted"])).total_seconds() / 60
+    except (KeyError, ValueError, TypeError):
+        return None
+    if age > timeout_minutes:
+        return f"it was submitted {age:.0f} min ago, past the {timeout_minutes:.0f}-minute timeout"
+    return None
+
+
 def refresh_for_policy(beat: dict, version) -> bool:
     """Attempts spent under older QA rules (blind or stricter checkers) must not block a run under
     the current ones: a shot that has not passed gets a fresh attempt budget once per policy version
@@ -448,6 +464,13 @@ def run_beat(beat: dict, prev: dict | None, bridge: Path, images: list[str],
 
         # Reuse an in-flight job after a restart instead of submitting twice.
         rec = jobs.get(beat["beat_id"])
+        if rec and not rec.get("consumed"):
+            dead = job_is_dead(rec, float(muse.get("job_timeout_minutes", 180)),
+                               {a.name for a in ma.accounts()})
+            if dead:
+                print(f"  dropping the earlier job {rec['job_id']}: {dead}; submitting a fresh one")
+                rec["consumed"] = True
+                _write_json(_jobs_path(episode), jobs)
         if not beat.get("planned_prompt"):
             beat["planned_prompt"] = beat.get("prompt") or beat["kling_prompt"]
             _save_beat(beat)
