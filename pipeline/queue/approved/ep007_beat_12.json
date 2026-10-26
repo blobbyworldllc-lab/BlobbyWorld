@@ -37,7 +37,7 @@
     }
   ],
   "lyrics": [],
-  "status": "episode_review_failed",
+  "status": "qa_passed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,

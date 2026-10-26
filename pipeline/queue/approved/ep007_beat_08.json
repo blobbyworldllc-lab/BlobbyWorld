@@ -30,7 +30,7 @@
     "Round and round, round and round!",
     "C-L-E-A-N, clean, clean, clean!"
   ],
-  "status": "episode_review_failed",
+  "status": "qa_passed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,

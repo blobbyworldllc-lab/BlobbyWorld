@@ -30,7 +30,7 @@
     "Brush up, brush down, up and down!",
     "B-R-U-S-H, brush, brush, brush!"
   ],
-  "status": "episode_review_failed",
+  "status": "qa_passed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,

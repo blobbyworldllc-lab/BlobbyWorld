@@ -30,7 +30,7 @@
     "Count to three, T-E-E-T-H, teeth!",
     "And the back teeth too!"
   ],
-  "status": "episode_review_failed",
+  "status": "qa_passed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,

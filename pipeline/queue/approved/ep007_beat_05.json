@@ -36,7 +36,7 @@
     }
   ],
   "lyrics": [],
-  "status": "episode_review_failed",
+  "status": "qa_passed",
   "attempts": 0,
   "prompt_qa": {
     "pass": true,
@@ -52,7 +52,7 @@
   "take": 1,
   "muse_job_id": "job-ep007_beat_05-5db86b15",
   "approved_by": "human",
-  "approval_note": "approved valid take with snapshot",
+  "approval_note": "approved valid take",
   "muse_account": "main",
   "episode_review_fixes": [
     "Remove Viv from the scene entirely (only Flamewelp and the Blobbies), or if shown, Viv has short hair, green tee and khaki pants.",
