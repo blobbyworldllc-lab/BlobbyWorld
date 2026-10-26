@@ -146,10 +146,27 @@ class TestRequireQAPassed(unittest.TestCase):
         (self.approved / f"{beat_id}.json").write_text(json.dumps(fields))
 
     def test_all_passed_returns_clips_in_order(self):
-        self._beat("b1", status="qa_passed", video_file=str(self.clip))
-        self._beat("b2", status="qa_passed", video_file=str(self.clip))
+        self._beat("b1", status="qa_passed", video_file=str(self.clip), judged_by="claude_code")
+        self._beat("b2", status="qa_passed", video_file=str(self.clip), judged_by="gemini")
         self.assertEqual(clip_gate.require_qa_passed(["b1", "b2"], self.approved),
                          [self.clip, self.clip])
+
+    def test_pass_without_a_judge_blocks(self):
+        # ep007: flawed shots were approved while the checker was a blind
+        # fallback and nothing recorded who judged them. Never again.
+        self._beat("b1", status="qa_passed", video_file=str(self.clip))
+        with self.assertRaises(clip_gate.QAGateBlocked) as cm:
+            clip_gate.require_qa_passed(["b1"], self.approved)
+        self.assertIn("no valid judge", str(cm.exception))
+
+    def test_text_only_judge_blocks(self):
+        self._beat("b1", status="qa_passed", video_file=str(self.clip), judged_by="chatgpt")
+        with self.assertRaises(clip_gate.QAGateBlocked):
+            clip_gate.require_qa_passed(["b1"], self.approved)
+
+    def test_human_approval_counts_as_a_judge(self):
+        self._beat("b1", status="qa_passed", video_file=str(self.clip), approved_by="human")
+        self.assertEqual(clip_gate.require_qa_passed(["b1"], self.approved), [self.clip])
 
     def test_one_unchecked_beat_blocks_everything(self):
         self._beat("b1", status="qa_passed", video_file=str(self.clip))
@@ -170,7 +187,8 @@ class TestRequireQAPassed(unittest.TestCase):
             clip_gate.require_qa_passed(["nope"], self.approved)
 
     def test_missing_video_file_blocks(self):
-        self._beat("b1", status="qa_passed", video_file=str(self.tmp / "gone.mp4"))
+        self._beat("b1", status="qa_passed", video_file=str(self.tmp / "gone.mp4"),
+                   judged_by="claude_code")
         with self.assertRaises(clip_gate.QAGateBlocked):
             clip_gate.require_qa_passed(["b1"], self.approved)
 

@@ -762,6 +762,10 @@ def process(beat_id: str, video: Path, previous_video: Path | None = None) -> st
     if outcome == "pass":
         beat["status"] = "qa_passed"
         beat["video_file"] = str(video)
+        # Every verdict names its judge; clip_gate refuses a pass without one
+        # (ep007: flawed shots sailed through while the checker was a blind
+        # fallback and nothing recorded who had judged them).
+        beat["judged_by"] = llm.last_answer_via()
         beat.pop("qa_error", None)
         beat.pop("qa_unavailable", None)
         beat_file.write_text(json.dumps(beat, indent=2, ensure_ascii=False), encoding="utf-8")

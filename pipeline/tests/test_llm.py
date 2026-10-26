@@ -136,6 +136,12 @@ class TestFallbackChain(unittest.TestCase):
     see them: the text-only ChatGPT bridge once judged ep007 vision-QA frames
     it could not see (2026-10-26)."""
 
+    def setUp(self):
+        # Keep test runs out of the real fallback ledger.
+        p = mock.patch.object(llm, "FALLBACK_LOG", Path(tempfile.mkdtemp()) / "fb.jsonl")
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_text_only_fallback_never_answers_an_image_question(self):
         with mock.patch.object(llm, "_gemini_fallback", return_value=None) as gem, \
                 mock.patch.object(llm, "_chatgpt_fallback") as chat:
@@ -148,6 +154,15 @@ class TestFallbackChain(unittest.TestCase):
         with mock.patch.object(llm, "_gemini_fallback", return_value=None), \
                 mock.patch.object(llm, "_chatgpt_fallback", return_value={"ok": True}):
             self.assertEqual(llm._try_fallback("p", SCHEMA), {"ok": True})
+
+    def test_every_answer_names_its_engine(self):
+        run = FakeRun()
+        llm.claude_code_json("hi", SCHEMA, runner=run)
+        # A fake runner skips the real-call bookkeeping, so set it directly:
+        with mock.patch.object(llm, "_gemini_fallback", return_value=None), \
+                mock.patch.object(llm, "_chatgpt_fallback", return_value={"ok": True}):
+            llm._try_fallback("p", SCHEMA)
+        self.assertEqual(llm.last_answer_via(), "chatgpt")
 
 
 if __name__ == "__main__":

@@ -35,6 +35,10 @@ if str(BASE) not in sys.path:
 from paths import QUEUE_APPROVED  # noqa: E402
 
 REQUIRED_STATUS = "qa_passed"
+# Who may stand behind a qa_passed verdict: a vision-capable model, or a
+# human approval. A pass with no named judge blocks assembly (ep007: flawed
+# shots were approved while the checker was a blind text fallback).
+VISION_JUDGES = ("claude_code", "gemini")
 
 # Defaults match Muse's fixed ~10 s clips. config.json's
 # qa.technical block overrides any of them.
@@ -187,6 +191,10 @@ def require_qa_passed(beat_ids, approved_dir: Path | None = None) -> list[Path]:
         status = beat.get("status")
         if status != REQUIRED_STATUS:
             blocked.append((beat_id, f"status={status!r}"))
+            continue
+        if beat.get("judged_by") not in VISION_JUDGES and beat.get("approved_by") != "human":
+            blocked.append((beat_id, f"qa_passed but no valid judge "
+                                     f"(judged_by={beat.get('judged_by')!r}); re-run vision QA"))
             continue
         video = beat.get("video_file")
         if not video or not Path(video).exists():

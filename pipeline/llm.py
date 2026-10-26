@@ -111,6 +111,13 @@ def _gemini_fallback(prompt: str, schema: dict, images: list[Path] | None = None
 
 FALLBACKS: list[dict] = []   # every answer a fallback model gave in place of Claude, this process
 FALLBACK_LOG = Path(__file__).parent / "llm_fallbacks.jsonl"
+LAST_VIA: str | None = None  # which engine produced the most recent answer
+
+
+def last_answer_via() -> str | None:
+    """Engine of the most recent successful answer: 'claude_code', 'gemini'
+    or 'chatgpt'. QA records it so every verdict names its judge."""
+    return LAST_VIA
 
 
 def fallback_calls() -> int:
@@ -121,6 +128,8 @@ def fallback_calls() -> int:
 
 
 def _note_fallback(via: str, prompt: str) -> None:
+    global LAST_VIA
+    LAST_VIA = via
     import datetime
     row = {"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "via": via, "task": " ".join(prompt.split())[:80]}
@@ -365,6 +374,8 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
                            reason="Claude answered that it could not see the images")
         if fb is not None:
             return fb
+    global LAST_VIA
+    LAST_VIA = "claude_code"
     return answer
 
 
