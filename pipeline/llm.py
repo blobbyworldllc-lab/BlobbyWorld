@@ -293,7 +293,10 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
         # Claude Code only sees files the prompt names; list any the caller didn't.
         prompt = image_list_text([(f"image {i}", p) for i, p in enumerate(images)]) + "\n\n" + prompt
 
-    cmd = [exe, "-p", prompt,
+    # The prompt goes through stdin, never argv: Windows caps a command line
+    # at ~32K characters, and the vision-QA prompt blew past it (ep007,
+    # 2026-10-26: "The command line is too long").
+    cmd = [exe, "-p",
            "--output-format", "json",
            "--json-schema", json.dumps(schema),
            "--no-session-persistence",
@@ -316,7 +319,7 @@ def claude_code_json(prompt: str, schema: dict, images: list[Path] | None = None
     t0 = time.monotonic()
     try:
         out = runner(cmd, capture_output=True, text=True, timeout=timeout, env=env,
-                     stdin=subprocess.DEVNULL)  # else the CLI waits 3 s for stdin on every call
+                     input=prompt)  # stdin closes after the prompt, so the CLI never waits on it
     except subprocess.TimeoutExpired:
         if runner is subprocess.run:
             _log_timing(time.monotonic() - t0, model, prompt, False)

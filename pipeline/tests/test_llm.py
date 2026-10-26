@@ -29,6 +29,7 @@ class FakeRun:
 
     def __call__(self, cmd, **kw):
         self.cmd, self.env = cmd, kw.get("env")
+        self.stdin_prompt = kw.get("input")
         if self.raise_exc:
             raise self.raise_exc
         return subprocess.CompletedProcess(cmd, self.returncode, self.stdout, "")
@@ -67,7 +68,7 @@ class TestClaudeCodeBackend(unittest.TestCase):
         img.write_bytes(b"x")
         run = FakeRun()
         llm.claude_code_json("pick the best", SCHEMA, [img], runner=run)
-        prompt = run.cmd[run.cmd.index("-p") + 1]
+        prompt = run.stdin_prompt
         self.assertIn(str(img.resolve()), prompt)
         self.assertTrue(prompt.endswith("pick the best"))
 
@@ -77,7 +78,17 @@ class TestClaudeCodeBackend(unittest.TestCase):
         run = FakeRun()
         text = llm.image_list_text([("REF", img)]) + "\nlook"
         llm.claude_code_json(text, SCHEMA, [img], runner=run)
-        self.assertEqual(run.cmd[run.cmd.index("-p") + 1], text)
+        self.assertEqual(run.stdin_prompt, text)
+
+    def test_prompt_rides_stdin_never_argv(self):
+        # Windows caps a command line at ~32K characters; the vision-QA prompt
+        # broke it (ep007, 2026-10-26), so the prompt may never be an argument.
+        run = FakeRun()
+        long_prompt = "x" * 100_000
+        llm.claude_code_json(long_prompt, SCHEMA, runner=run)
+        self.assertEqual(run.stdin_prompt, long_prompt)
+        self.assertTrue(all(len(str(c)) < 5_000 for c in run.cmd),
+                        "no oversized command-line argument")
 
     def test_no_images_means_no_tools(self):
         run = FakeRun()
