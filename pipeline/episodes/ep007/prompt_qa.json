@@ -1,6 +1,6 @@
 {
   "verdict": "pass",
-  "prompts_sha": "d42d4cf41121ac7caf8b0c23b09f1df67b1ef6a15ab7ac70a4a686fa981151f3",
+  "prompts_sha": "982ea7c0a8749a6a7d605649174755d7e3dba0ca016950bfea1a3086fd4caeb7",
   "beats": {
     "ep007_beat_01": {
       "pass": true,
@@ -14,7 +14,7 @@
       "scores": {},
       "code_errors": [],
       "code_warnings": [
-        "pronoun ('her') with 3 characters: name who does what"
+        "pronoun ('his') with 3 characters: name who does what"
       ],
       "critic_problems": []
     },
@@ -23,7 +23,8 @@
       "scores": {},
       "code_errors": [],
       "code_warnings": [
-        "pronoun ('his') with 2 characters: name who does what"
+        "pronoun ('his') with 2 characters: name who does what",
+        "several actions at once; one action per shot"
       ],
       "critic_problems": []
     },
@@ -50,8 +51,7 @@
       "scores": {},
       "code_errors": [],
       "code_warnings": [
-        "pronoun ('his') with 3 characters: name who does what",
-        "several actions at once; one action per shot"
+        "pronoun ('his') with 3 characters: name who does what"
       ],
       "critic_problems": []
     },
@@ -67,7 +67,7 @@
       "scores": {},
       "code_errors": [],
       "code_warnings": [
-        "pronoun ('him') with 2 characters: name who does what",
+        "pronoun ('his') with 2 characters: name who does what",
         "several actions at once; one action per shot"
       ],
       "critic_problems": []
@@ -76,10 +76,7 @@
       "pass": true,
       "scores": {},
       "code_errors": [],
-      "code_warnings": [
-        "pronoun ('his') with 2 characters: name who does what",
-        "several actions at once; one action per shot"
-      ],
+      "code_warnings": [],
       "critic_problems": []
     },
     "ep007_beat_10": {
@@ -98,6 +95,7 @@
       "code_errors": [],
       "code_warnings": [
         "pronoun ('his') with 3 characters: name who does what",
+        "action is 37 words; keep it under 35",
         "several actions at once; one action per shot"
       ],
       "critic_problems": []
@@ -106,10 +104,7 @@
       "pass": true,
       "scores": {},
       "code_errors": [],
-      "code_warnings": [
-        "pronoun ('his') with 3 characters: name who does what",
-        "action is 37 words; keep it under 35"
-      ],
+      "code_warnings": [],
       "critic_problems": []
     },
     "ep007_beat_13": {

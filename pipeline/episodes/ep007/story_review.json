@@ -1,16 +1,15 @@
 {
   "errors": [],
   "warnings": [
-    "scene 2: prop 'green fuzz fluff' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
     "scene 3: prop 'red toothbrush on the pillow' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scene 6: prop 'blue toothbrush' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
     "scene 7: prop 'cup' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
     "scene 7: prop 'round mirror' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
     "scene 7: prop 'step stool' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 8: prop 'Flamewelp's own step stool' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
     "scene 9: prop 'golden sparkles' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
+    "scene 11: prop 'brush cup' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
     "scene 12: prop 'blankets' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
     "scene 13: prop 'bedside lamp' is new but the action never shows it arriving; name it in the action so it does not appear from nowhere",
-    "scenes 7-11 all happen in the same place; give each shot its own picture or a new angle",
     "scene 9: the song sings 'Count to three, T-E-E-T-H, teeth!' but the action never shows count; show what the words say"
   ],
   "verdict": "pass"

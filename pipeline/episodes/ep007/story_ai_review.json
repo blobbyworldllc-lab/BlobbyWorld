@@ -1,7 +1,7 @@
 {
   "scores": {
     "hook": 8,
-    "clarity": 8,
+    "clarity": 7,
     "logic": 8,
     "comedy": 8,
     "characters": 8,
@@ -11,24 +11,24 @@
     "song_sync": 8,
     "real_world_logic": 8,
     "filmable": 7,
-    "laughs": 8
+    "laughs": 10
   },
   "scene_notes": [],
   "overall_notes": [
-    "Strong series-friendly behaviour topic with the title naming Flamewelp, matching the one proven hit shape.",
-    "Watch scene 12: two toothbrush put-downs plus sparkle yawn is busy; the popcorn pop-up repeats scene 1, though as a callback it works.",
-    "Scenes 9 and 11 hinge on a small green tooth; keep the foam beard and big golden ding as the readable visuals."
+    "All three prior notes (scenes 8, 11, 12) are genuinely fixed; start, action and end poses now agree.",
+    "Fits the proven named-character bedtime-behaviour title; viewer data is thin (1 hit in 6), so treat the reach forecast as tentative.",
+    "Scenes 9 to 11 are still the densest shots; if a render fails, trim scene 10's hair-blow first."
   ],
-  "strongest_moment": "Scene 11: the green back tooth dings white and a foam mountain plops over Viv like a hat and beard.",
+  "strongest_moment": "Flamewelp's yawn blows green fuzz and the Blobbies pop up like popcorn, returning as golden sparkles that pop them into bed.",
   "laugh_map": [
     {
       "scene_id": 1,
-      "laugh": 2,
+      "laugh": 3,
       "gag": "slapstick"
     },
     {
       "scene_id": 2,
-      "laugh": 1,
+      "laugh": 2,
       "gag": "reaction"
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "scene_id": 4,
-      "laugh": 2,
+      "laugh": 3,
       "gag": "slapstick"
     },
     {
@@ -53,12 +53,12 @@
     },
     {
       "scene_id": 7,
-      "laugh": 1,
-      "gag": "silly_sound"
+      "laugh": 2,
+      "gag": "slapstick"
     },
     {
       "scene_id": 8,
-      "laugh": 2,
+      "laugh": 3,
       "gag": "slapstick"
     },
     {
@@ -69,7 +69,7 @@
     {
       "scene_id": 10,
       "laugh": 2,
-      "gag": "reaction"
+      "gag": "surprise"
     },
     {
       "scene_id": 11,
@@ -78,30 +78,28 @@
     },
     {
       "scene_id": 12,
-      "laugh": 2,
+      "laugh": 3,
       "gag": "callback"
     },
     {
       "scene_id": 13,
-      "laugh": 0,
+      "laugh": 1,
       "gag": "none"
     }
   ],
   "weak": [],
   "laugh_rating": {
-    "score": 8,
-    "problems": [
-      "scenes 6-7 have no giggle: add a physical gag or silly reaction"
-    ],
+    "score": 10,
+    "problems": [],
     "laughs": [
       {
         "scene_id": 1,
-        "laugh": 2,
+        "laugh": 3,
         "gag": "slapstick"
       },
       {
         "scene_id": 2,
-        "laugh": 1,
+        "laugh": 2,
         "gag": "reaction"
       },
       {
@@ -111,7 +109,7 @@
       },
       {
         "scene_id": 4,
-        "laugh": 2,
+        "laugh": 3,
         "gag": "slapstick"
       },
       {
@@ -126,12 +124,12 @@
       },
       {
         "scene_id": 7,
-        "laugh": 1,
-        "gag": "silly_sound"
+        "laugh": 2,
+        "gag": "slapstick"
       },
       {
         "scene_id": 8,
-        "laugh": 2,
+        "laugh": 3,
         "gag": "slapstick"
       },
       {
@@ -142,7 +140,7 @@
       {
         "scene_id": 10,
         "laugh": 2,
-        "gag": "reaction"
+        "gag": "surprise"
       },
       {
         "scene_id": 11,
@@ -151,25 +149,45 @@
       },
       {
         "scene_id": 12,
-        "laugh": 2,
+        "laugh": 3,
         "gag": "callback"
       },
       {
         "scene_id": 13,
-        "laugh": 0,
+        "laugh": 1,
         "gag": "none"
       }
     ]
   },
   "verdict": "pass",
-  "fallback_calls": 0,
-  "proof": "455dbcc21a0e5a2b0a1e5b80d83fd8576dbe2f9be13bb131297480462004d8cb",
   "history": [
     {
       "attempt": 0,
       "scores": {
         "hook": 8,
-        "clarity": 8,
+        "clarity": 7,
+        "logic": 7,
+        "comedy": 8,
+        "characters": 8,
+        "stakes": 7,
+        "payoff": 8,
+        "freshness": 7,
+        "song_sync": 7,
+        "real_world_logic": 6,
+        "filmable": 6,
+        "laughs": 8
+      },
+      "verdict": "fail",
+      "weak": [
+        "real_world_logic",
+        "filmable"
+      ]
+    },
+    {
+      "attempt": 1,
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
         "logic": 8,
         "comedy": 8,
         "characters": 8,
@@ -179,12 +197,14 @@
         "song_sync": 8,
         "real_world_logic": 8,
         "filmable": 7,
-        "laughs": 8
+        "laughs": 10
       },
       "verdict": "pass",
       "weak": []
     }
   ],
-  "script_sha": "07204475b90e46ac06fe303acfd671de751eb2eaa02226f5693c2e7105c93785",
-  "editor": "f9c7eac7449b"
+  "script_sha": "7321d791ce750789f6a347a0b3f534b8c46ef772711c3d4a52e2b872690c36a7",
+  "editor": "f9c7eac7449b",
+  "fallback_calls": 0,
+  "proof": "2d9a7a53d1ed233abf3b40e9d585dcda840ebf1349287a39413a804746ed70f1"
 }

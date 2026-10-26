@@ -7,14 +7,14 @@
   "clip_seconds": 10.0,
   "purpose": "setup",
   "location": "cozy bedroom at night, a glowing lamp, a row of tiny beds under a dark paper-moon garland, a nightstand",
-  "camera": "Slow push-in on Mom and Viv by the tiny beds.",
+  "camera": "Slow push-in on Viv marching past the row of tiny beds.",
   "characters": [
     "Mom",
     "Viv",
     "Blobbies"
   ],
-  "action": "Mom hums softly and smooths a fuzzy blanket over a wide-eyed Blobby while Viv nods firmly beside her.",
-  "end_state": "Mom kneels beside the tiny beds smiling; Viv stands next to her, hands empty, nodding; the tucked Blobby sits in its bed.",
+  "action": "Viv marches in with his blue toothbrush held up like a trumpet, and the sleepy Blobbies sit up in their beds and copy him with tiny trumpet hands.",
+  "end_state": "Viv stands beside the tiny beds holding his blue toothbrush up like a trumpet, grinning; Mom stands beside him smiling; every Blobby sits in its bed with a tiny trumpet hand raised.",
   "enters": [
     "Mom",
     "Viv"
@@ -25,18 +25,14 @@
     "branding/title_characters.png"
   ],
   "requires_reference": null,
-  "prompt": "Keep Mom, Viv and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Mom and Viv walk in through the bedroom door and stop beside the row of tiny beds. New place: cozy bedroom at night, a glowing lamp, a row of tiny beds under a dark paper-moon garland, a nightstand.\nACTION (one continuous shot, no cuts): Mom hums softly and smooths a fuzzy blanket over a wide-eyed Blobby while Viv nods firmly beside her. Camera: Slow push-in on Mom and Viv by the tiny beds.\nHEADCOUNT: exactly one of each: Mom, Viv, Blobbies. No clones, no extra characters. Blobbies stays clearly in frame the whole shot. Mom and Viv walk in during the shot (show the entrance).\nEND ON: Mom kneels beside the tiny beds smiling; Viv stands next to her, hands empty, nodding; the tucked Blobby sits in its bed; hold this still for the last second.\nMood: warm, gentle, determined.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Mom, Viv and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Mom and Viv walk in through the bedroom door and stop beside the row of tiny beds. New place: cozy bedroom at night, a glowing lamp, a row of tiny beds under a dark paper-moon garland, a nightstand.\nACTION (one continuous shot, no cuts): Mom hums softly and smooths a fuzzy blanket over a wide-eyed Blobby while Viv nods firmly beside her. Camera: Slow push-in on Mom and Viv by the tiny beds.\nHEADCOUNT: exactly one of each: Mom, Viv, Blobbies. No clones, no extra characters. Blobbies stays clearly in frame the whole shot. Mom and Viv walk in during the shot (show the entrance).\nEND ON: Mom kneels beside the tiny beds smiling; Viv stands next to her, hands empty, nodding; the tucked Blobby sits in its bed; hold this still for the last second.\nMood: warm, gentle, determined.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Mom, Viv and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Mom and Viv walk in through the bedroom door and stop beside the row of tiny beds. New place: cozy bedroom at night, a glowing lamp, a row of tiny beds under a dark paper-moon garland, a nightstand.\nACTION (one continuous shot, no cuts): Viv marches in with his blue toothbrush held up like a trumpet, and the sleepy Blobbies sit up in their beds and copy him with tiny trumpet hands. Camera: Slow push-in on Viv marching past the row of tiny beds.\nHEADCOUNT: exactly one of each: Mom, Viv, Blobbies. No clones, no extra characters. Blobbies stays clearly in frame the whole shot. Mom and Viv walk in during the shot (show the entrance).\nEND ON: Viv stands beside the tiny beds holding his blue toothbrush up like a trumpet, grinning; Mom stands beside him smiling; every Blobby sits in its bed with a tiny trumpet hand raised; hold this still for the last second.\nMood: bouncy, silly, warm.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Mom, Viv and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Mom and Viv walk in through the bedroom door and stop beside the row of tiny beds. New place: cozy bedroom at night, a glowing lamp, a row of tiny beds under a dark paper-moon garland, a nightstand.\nACTION (one continuous shot, no cuts): Viv marches in with his blue toothbrush held up like a trumpet, and the sleepy Blobbies sit up in their beds and copy him with tiny trumpet hands. Camera: Slow push-in on Viv marching past the row of tiny beds.\nHEADCOUNT: exactly one of each: Mom, Viv, Blobbies. No clones, no extra characters. Blobbies stays clearly in frame the whole shot. Mom and Viv walk in during the shot (show the entrance).\nEND ON: Viv stands beside the tiny beds holding his blue toothbrush up like a trumpet, grinning; Mom stands beside him smiling; every Blobby sits in its bed with a tiny trumpet hand raised; hold this still for the last second.\nMood: bouncy, silly, warm.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
   "takes": 1,
   "dialogue": [
     {
       "speaker": "Mom",
-      "line": "Flamewelp must brush before sleep, Viv."
-    },
-    {
-      "speaker": "Blobbies",
-      "line": "Oh dear!"
+      "line": "Tooth-brush parade! Now let's help Flamewelp brush too."
     },
     {
       "speaker": "Viv",
@@ -51,7 +47,7 @@
     "scores": {},
     "code_errors": [],
     "code_warnings": [
-      "pronoun ('her') with 3 characters: name who does what"
+      "pronoun ('his') with 3 characters: name who does what"
     ],
     "critic_problems": []
   }
