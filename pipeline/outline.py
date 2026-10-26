@@ -295,6 +295,24 @@ def follows(script: dict, outline: dict) -> list[str]:
     return errors
 
 
+def restore_cast(script: dict, outline: dict) -> dict:
+    """Mechanical fix for 'scene N drops X from outline beat N': put back the characters the approved
+    outline names (a rewrite should never need an AI round-trip to un-drop a cast member)."""
+    import copy
+    out = copy.deepcopy(script)
+    for sc, b in zip(out.get("scenes") or [], outline.get("beats") or []):
+        try:
+            want = [canon.canonical_name(n) for n in b.get("who") or []]
+            have = {canon.canonical_name(n) for n in sc.get("characters") or []}
+        except KeyError:
+            continue
+        for name in want:
+            if name not in have:
+                sc.setdefault("characters", []).append(name)
+                have.add(name)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)

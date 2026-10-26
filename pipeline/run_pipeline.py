@@ -165,7 +165,7 @@ def stage_story_review(episode: str):
         own_fix = {} if writers_room.bridge_up() else {"fix_schema": PATCH_SCHEMA, "apply_fix": apply_patch}
         script, review, history = story_review.review_and_revise(
             episode, script, revise=writers_room.reviser(revise_master_script), check=flow,
-            autofix=lambda s: autofix(s)[0], first=first, **own_fix)
+            autofix=lambda s: prompt_qa.fix_camera(autofix(outline.restore_cast(s, approved))[0]), first=first, **own_fix)
     except story_review.ReviewUnavailable as e:
         raise SystemExit(f"AI story review could not run ({e}); re-run when your plan's "
                          "usage resets. The script is not passed until it's reviewed.")
@@ -177,6 +177,11 @@ def stage_story_review(episode: str):
         raise SystemExit(f"AI story review FAILED after revisions ({scores}). Notes in "
                          f"episodes/{episode}/story_ai_review.json; try a stronger idea.")
     print(f"AI story review PASSED ({scores})")
+    import queue_sync  # clips approved for the old scene text must not stand in for rewritten scenes
+    stale = queue_sync.invalidate_changed(episode)
+    if stale:
+        print(f"  {len(stale)} earlier approved shot(s) no longer match the screenplay and need new clips: "
+              + ", ".join(s.rsplit('_', 1)[-1] for s in stale))
     import song
     try:  # the song is made in the Gemini app from this brief
         print(f"Song request for Gemini: {song.brief(episode)}")

@@ -1,42 +1,26 @@
 {
   "verdict": "pass",
-  "prompts_sha": "472be9e8222b913557fecccf2083d207d10d6271d9c87b6bd9909c46f98d5a8b",
+  "prompts_sha": "d42d4cf41121ac7caf8b0c23b09f1df67b1ef6a15ab7ac70a4a686fa981151f3",
   "beats": {
     "ep007_beat_01": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 9,
-        "physical_plausibility": 9,
-        "continuity": 9,
-        "render_risk": 8
-      },
+      "scores": {},
       "code_errors": [],
       "code_warnings": [],
       "critic_problems": []
     },
     "ep007_beat_02": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 9,
-        "physical_plausibility": 9,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "scores": {},
       "code_errors": [],
-      "code_warnings": [],
+      "code_warnings": [
+        "pronoun ('her') with 3 characters: name who does what"
+      ],
       "critic_problems": []
     },
     "ep007_beat_03": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 9,
-        "physical_plausibility": 9,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "scores": {},
       "code_errors": [],
       "code_warnings": [
         "pronoun ('his') with 2 characters: name who does what"
@@ -45,142 +29,98 @@
     },
     "ep007_beat_04": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
-      "code_errors": [],
-      "code_warnings": [
-        "pronoun ('his') with 3 characters: name who does what"
-      ],
-      "critic_problems": []
-    },
-    "ep007_beat_05": {
-      "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
-      "code_errors": [],
-      "code_warnings": [],
-      "critic_problems": []
-    },
-    "ep007_beat_06": {
-      "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
-      "code_errors": [],
-      "code_warnings": [],
-      "critic_problems": []
-    },
-    "ep007_beat_07": {
-      "pass": true,
-      "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "scores": {},
       "code_errors": [],
       "code_warnings": [
         "pronoun ('his') with 2 characters: name who does what"
       ],
       "critic_problems": []
     },
-    "ep007_beat_08": {
+    "ep007_beat_05": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "scores": {},
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 2 characters: name who does what"
+      ],
+      "critic_problems": []
+    },
+    "ep007_beat_06": {
+      "pass": true,
+      "scores": {},
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('his') with 3 characters: name who does what",
+        "several actions at once; one action per shot"
+      ],
+      "critic_problems": []
+    },
+    "ep007_beat_07": {
+      "pass": true,
+      "scores": {},
       "code_errors": [],
       "code_warnings": [],
       "critic_problems": []
     },
+    "ep007_beat_08": {
+      "pass": true,
+      "scores": {},
+      "code_errors": [],
+      "code_warnings": [
+        "pronoun ('him') with 2 characters: name who does what",
+        "several actions at once; one action per shot"
+      ],
+      "critic_problems": []
+    },
     "ep007_beat_09": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 9,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "scores": {},
       "code_errors": [],
       "code_warnings": [
         "pronoun ('his') with 2 characters: name who does what",
-        "action is 41 words; keep it under 35"
+        "several actions at once; one action per shot"
       ],
       "critic_problems": []
     },
     "ep007_beat_10": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "scores": {},
       "code_errors": [],
       "code_warnings": [
-        "pronoun ('his') with 3 characters: name who does what"
+        "pronoun ('his') with 3 characters: name who does what",
+        "failed on Muse before (closed 6x): word it differently"
       ],
       "critic_problems": []
     },
     "ep007_beat_11": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 8,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "scores": {},
       "code_errors": [],
-      "code_warnings": [],
+      "code_warnings": [
+        "pronoun ('his') with 3 characters: name who does what",
+        "several actions at once; one action per shot"
+      ],
       "critic_problems": []
     },
     "ep007_beat_12": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 8,
-        "physical_plausibility": 8,
-        "continuity": 8,
-        "render_risk": 8
-      },
+      "scores": {},
       "code_errors": [],
-      "code_warnings": [],
+      "code_warnings": [
+        "pronoun ('his') with 3 characters: name who does what",
+        "action is 37 words; keep it under 35"
+      ],
       "critic_problems": []
     },
     "ep007_beat_13": {
       "pass": true,
-      "scores": {
-        "visual_clarity": 9,
-        "identity_safety": 9,
-        "physical_plausibility": 9,
-        "continuity": 8,
-        "render_risk": 9
-      },
+      "scores": {},
       "code_errors": [],
-      "code_warnings": [],
+      "code_warnings": [
+        "failed on Muse before (closed 6x): word it differently"
+      ],
       "critic_problems": []
     }
-  }
+  },
+  "fallback_calls": 0
 }

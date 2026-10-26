@@ -1,173 +1,190 @@
 {
   "scores": {
-    "hook": 7,
+    "hook": 8,
     "clarity": 8,
     "logic": 8,
-    "comedy": 7,
+    "comedy": 8,
     "characters": 8,
     "stakes": 7,
     "payoff": 8,
     "freshness": 7,
     "song_sync": 8,
-    "filmable": 7
+    "real_world_logic": 8,
+    "filmable": 7,
+    "laughs": 8
   },
-  "scene_notes": [
+  "scene_notes": [],
+  "overall_notes": [
+    "Strong series-friendly behaviour topic with the title naming Flamewelp, matching the one proven hit shape.",
+    "Watch scene 12: two toothbrush put-downs plus sparkle yawn is busy; the popcorn pop-up repeats scene 1, though as a callback it works.",
+    "Scenes 9 and 11 hinge on a small green tooth; keep the foam beard and big golden ding as the readable visuals."
+  ],
+  "strongest_moment": "Scene 11: the green back tooth dings white and a foam mountain plops over Viv like a hat and beard.",
+  "laugh_map": [
     {
       "scene_id": 1,
-      "problem": "Cold open is scene 5, so scene 1 is not the first thing seen, fine. But scene 1 itself: the green puff 'rolls out' and the Blobbies pop up; the puff is the only cause the viewer needs, yet no cloud is left in the end_state, while scene 2 lists a 'green cloud over Flamewelp's bed' prop that was never established as lingering. Also Flamewelp's mouth is closed at the end, so the stinky-yawn cause is only a fleeting image.",
-      "fix": "Keep the single action (big yawn, green puff, Blobbies pop up holding noses). Add 'a small green cloud hangs over Flamewelp's bed' to the end_state so scene 2's prop is established. Keep the red toothbrush visible."
+      "laugh": 2,
+      "gag": "slapstick"
     },
     {
       "scene_id": 2,
-      "problem": "Enters/exits are fixed. But the end_state has Viv leaving the doorway while scene 3 starts with Viv already at Flamewelp's bed; that is a cut, so it is acceptable. Weak point: Mom's line 'Flamewelp's tooth needs a friend' is odd and a 3-year-old will not decode 'tooth needs a friend'; Mom is also passive, just smiling.",
-      "fix": "Change Mom's line to 'Time to brush, Flamewelp!' with Mom giving one inviting sweep of her arm toward the beds. Keep Viv's tiptoe-skip as the single mover."
+      "laugh": 1,
+      "gag": "reaction"
     },
     {
       "scene_id": 3,
-      "problem": "Flamewelp 'flops backward and pulls the blanket over himself' is two beats (flop plus blanket pull), and the blanket pull is a prop hand-off risk for the engine.",
-      "fix": "Show only: Flamewelp flops backward, and the blanket is already half over him, so he just wriggles under it. Start the blanket loosely draped on the bed. End on the lump with the tail tip out as written."
+      "laugh": 2,
+      "gag": "reaction"
     },
     {
       "scene_id": 4,
-      "problem": "Fixed to two beats as asked. Residual risk: a brush wiggled 'near the tail tip' is small and close; the engine may render the tail and brush as a tangle.",
-      "fix": "Frame it wider: Viv leans toward the tail with the brush at arm's length, tail flicks up, Viv sits down hard. Keep the shaking blanket in the end hold."
+      "laugh": 2,
+      "gag": "slapstick"
     },
     {
       "scene_id": 5,
-      "problem": "Strongest idea but heavy for one shot: puff pops out, then the whole row rises to the ceiling. Also this is the cold open (3-second teaser before the jingle), yet the start of the scene is a shaking blanket, which is slow, and the floating is the best image. Viv pinching his nose while holding a brush is minor hand work.",
-      "fix": "Start the scene with the puff already bursting from the blanket top and the beds just lifting, so the rise fills the first 3 seconds. Drop the nose pinch; Viv just looks up, mouth open, brush held."
+      "laugh": 3,
+      "gag": "slapstick"
     },
     {
       "scene_id": 6,
-      "problem": "Previous note fixed (Viv starts standing, Blobbies mimic as a group, Flamewelp's peek only in the end hold). Remaining issue: the setback of floating beds (scene 5) leads straight to a song with no motive for Viv to sing, so the song feels like a cut to a dance.",
-      "fix": "No structural change. Make the first moments show Viv glancing up at the beds, then lifting the brush, so the song reads as his answer to the problem."
+      "laugh": 1,
+      "gag": "reaction"
     },
     {
       "scene_id": 7,
-      "problem": "The transition has Flamewelp 'pops out of the blanket already holding the red toothbrush', which is a mover plus an implied prop pick-up (the brush was on the nightstand). Also the end thumbs-up is small hand work, the same thing you asked to remove in scene 13.",
-      "fix": "Start Flamewelp already out of the blanket and sitting on the bed edge with the red brush in his claw; the two just sweep up and down. End both holding brushes with big grins, no thumbs-up."
+      "laugh": 1,
+      "gag": "silly_sound"
     },
     {
       "scene_id": 8,
-      "problem": "Fixed: no exits, floating row stays above. Golden sparkle rings trailing from brushes are a good visual. Slight risk that two circle-sweeping characters plus Blobbies is three groups and busy.",
-      "fix": "Keep as written. Let the rings be the main visual and the Blobbies only cheer at the end hold."
+      "laugh": 2,
+      "gag": "slapstick"
     },
     {
       "scene_id": 9,
-      "problem": "Fix applied well: the glow is at medium-shot scale. But the action stacks three beats (mouth opens, three sparkles pop, Viv arcs and points), and an open mouth with a glow inside leans toward the mouth close-up the rules avoid. Also the green tooth/glow is first seen here, with no earlier setup.",
-      "fix": "Keep the medium shot. Plant the glow earlier: in scene 7's or 8's end state a faint green shimmer shows when Flamewelp grins. In scene 9 keep sparkles on 'count to three' and the arc plus point on 'back teeth too'; drop any separate mouth-opening beat by starting him open-wide."
+      "laugh": 2,
+      "gag": "surprise"
     },
     {
       "scene_id": 10,
-      "problem": "Fixed to one beat as asked. But a Blobby 'funny bounce' in a floating bed plus the bed row wobbling is two movers, and Flamewelp's burp plus Viv's two lines (7 words total, fine) all land in 10 seconds with no new visual.",
-      "fix": "Make the row wobbling the only mover, with all Blobbies swaying together and one wide-eyed face popping up at the end. Keep both lines."
+      "laugh": 2,
+      "gag": "reaction"
     },
     {
       "scene_id": 11,
-      "problem": "The key solution moment: the glow turning green to white is a subtle colour change, and 'brush the air' is mime, so the win is less earned. Also Viv and Flamewelp's lines are the lesson chant but not sung.",
-      "fix": "Keep the single sweep, add a big white sparkle burst from Flamewelp's open mouth in the medium shot so the change is unmistakable. Keep the chant as spoken lines."
+      "laugh": 3,
+      "gag": "slapstick"
     },
     {
       "scene_id": 12,
-      "problem": "Fix applied: the yawn lowers the beds. This is the best payoff. Risk: Flamewelp must be in frame yawning while the row of beds is the single mover; the camera says 'hold on the row of beds with Flamewelp and Viv', which is wide enough only if they sit at the bottom of the frame.",
-      "fix": "Frame explicitly as a wide shot: Flamewelp and Viv at the bottom, the row above. Show visible sparkly yawn drifting up before the beds descend. Keep the end hold on the sleeping row."
+      "laugh": 2,
+      "gag": "callback"
     },
     {
       "scene_id": 13,
-      "problem": "Fixed to one beat. But Viv's last line 'Back teeth too...' follows Mom's whisper and tucks the lesson into a murmur, and Viv is tucked in a moment after being up at the floor in scene 12 (acceptable as a cut). A clean white glint in a dim light is hard to read.",
-      "fix": "Keep the one beat. Give Flamewelp's clean smile a tiny sparkle as the bubble floats up, so the lesson shows in a picture. Keep Viv's murmur."
+      "laugh": 0,
+      "gag": "none"
     }
   ],
-  "overall_notes": [
-    "Notes from the last round are mostly fixed: the beds float from scene 5 through scene 11, the yawn in scene 12 lowers them, enters/exits are empty everywhere, scene 6 starts with Viv standing, and scene 13 is one beat. Do not undo these.",
-    "Remaining real gap: the green glow/tooth is set up only in scene 9. Plant a faint green shimmer in Flamewelp's grin in scenes 7-8, and keep the green cloud from scene 1 visible in scene 2, so scenes 10-11 are paid off, not sprung.",
-    "Make the win in scene 11 unmistakable, with a visible white sparkle burst from Flamewelp's mouth, and in scene 13 show a clean smile sparkle. The lesson is then shown, not murmured.",
-    "Remove the remaining small hand work and extra movers: the scene 7 thumbs-up, the scene 5 nose pinch, the scene 3 blanket pull, and the scene 10 extra bouncing Blobby. These are the main filmable and freshness risks."
-  ],
-  "strongest_moment": "Scene 12 (with scene 1): Flamewelp's stinky yawn floated the beds up, and his clean sparkly yawn drifts the whole row down to the floor as the Blobbies fall asleep. It is a visual callback, rewatchable, and the lesson is shown. Also keep scene 5's whole row of beds rising as one block (the cold open).",
   "weak": [],
+  "laugh_rating": {
+    "score": 8,
+    "problems": [
+      "scenes 6-7 have no giggle: add a physical gag or silly reaction"
+    ],
+    "laughs": [
+      {
+        "scene_id": 1,
+        "laugh": 2,
+        "gag": "slapstick"
+      },
+      {
+        "scene_id": 2,
+        "laugh": 1,
+        "gag": "reaction"
+      },
+      {
+        "scene_id": 3,
+        "laugh": 2,
+        "gag": "reaction"
+      },
+      {
+        "scene_id": 4,
+        "laugh": 2,
+        "gag": "slapstick"
+      },
+      {
+        "scene_id": 5,
+        "laugh": 3,
+        "gag": "slapstick"
+      },
+      {
+        "scene_id": 6,
+        "laugh": 1,
+        "gag": "reaction"
+      },
+      {
+        "scene_id": 7,
+        "laugh": 1,
+        "gag": "silly_sound"
+      },
+      {
+        "scene_id": 8,
+        "laugh": 2,
+        "gag": "slapstick"
+      },
+      {
+        "scene_id": 9,
+        "laugh": 2,
+        "gag": "surprise"
+      },
+      {
+        "scene_id": 10,
+        "laugh": 2,
+        "gag": "reaction"
+      },
+      {
+        "scene_id": 11,
+        "laugh": 3,
+        "gag": "slapstick"
+      },
+      {
+        "scene_id": 12,
+        "laugh": 2,
+        "gag": "callback"
+      },
+      {
+        "scene_id": 13,
+        "laugh": 0,
+        "gag": "none"
+      }
+    ]
+  },
   "verdict": "pass",
+  "fallback_calls": 0,
+  "proof": "455dbcc21a0e5a2b0a1e5b80d83fd8576dbe2f9be13bb131297480462004d8cb",
   "history": [
     {
       "attempt": 0,
       "scores": {
-        "hook": 7,
-        "clarity": 6,
-        "logic": 6,
-        "comedy": 7,
-        "characters": 7,
-        "stakes": 7,
-        "payoff": 7,
-        "freshness": 6,
-        "song_sync": 6,
-        "filmable": 4
-      },
-      "verdict": "fail",
-      "weak": [
-        "clarity",
-        "logic",
-        "freshness",
-        "song_sync",
-        "filmable"
-      ]
-    },
-    {
-      "attempt": 1,
-      "scores": {
-        "hook": 7,
-        "clarity": 7,
-        "logic": 7,
-        "comedy": 7,
-        "characters": 8,
-        "stakes": 7,
-        "payoff": 7,
-        "freshness": 7,
-        "song_sync": 6,
-        "filmable": 6
-      },
-      "verdict": "fail",
-      "weak": [
-        "song_sync",
-        "filmable"
-      ]
-    },
-    {
-      "attempt": 2,
-      "scores": {
-        "hook": 7,
-        "clarity": 7,
-        "logic": 6,
-        "comedy": 7,
-        "characters": 8,
-        "stakes": 7,
-        "payoff": 7,
-        "freshness": 7,
-        "song_sync": 7,
-        "filmable": 7
-      },
-      "verdict": "fail",
-      "weak": [
-        "logic"
-      ]
-    },
-    {
-      "attempt": 3,
-      "scores": {
-        "hook": 7,
+        "hook": 8,
         "clarity": 8,
         "logic": 8,
-        "comedy": 7,
+        "comedy": 8,
         "characters": 8,
         "stakes": 7,
         "payoff": 8,
         "freshness": 7,
         "song_sync": 8,
-        "filmable": 7
+        "real_world_logic": 8,
+        "filmable": 7,
+        "laughs": 8
       },
       "verdict": "pass",
       "weak": []
     }
   ],
-  "script_sha": "c59cc2ed1fb5251ef9f4ace377aef5c58e77ae955e0f9697764a622b2874ae8f",
-  "editor": "0700be4da431"
+  "script_sha": "07204475b90e46ac06fe303acfd671de751eb2eaa02226f5693c2e7105c93785",
+  "editor": "f9c7eac7449b"
 }

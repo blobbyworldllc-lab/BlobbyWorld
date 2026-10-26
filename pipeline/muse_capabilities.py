@@ -113,10 +113,20 @@ def matches(text: str, path: Path | None = None) -> list[dict]:
     found = []
     for item in load(path)["hard"]:
         for phrase in item.get("avoid_phrases") or []:
-            if re.search(r"\b" + re.escape(phrase) + r"\b", text, re.I):
+            if any(not _negated(text, m.start())
+                   for m in re.finditer(r"\b" + re.escape(phrase) + r"\b", text, re.I)):
                 found.append({**item, "phrase": phrase})
                 break
     return found
+
+
+NEGATOR = re.compile(r"\b(no|not|never|without|avoid|zero|none of)\b[^.;,!?]{0,25}$", re.I)
+
+
+def _negated(text: str, at: int) -> bool:
+    """'No letters or text appear' tells the engine to AVOID the thing; it is not a request for it. (ep007: the
+    critic added that sentence, the check flagged 'letters', and the rewrite loop could never pass.)"""
+    return bool(NEGATOR.search(text[max(0, at - 40):at]))
 
 
 def text_block(path: Path | None = None, limit: int = 12) -> str:

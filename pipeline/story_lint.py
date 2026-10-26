@@ -213,6 +213,31 @@ def lint_world(script: dict) -> list[str]:
     return errors
 
 
+def lint_variety(script: dict) -> list[str]:
+    """Warnings (instant, free) for the look of a boring episode: too long in one place, neighbouring shots
+    that are nearly the same picture, one camera for everything. The story editor's laughs rating judges the
+    comedy; these catch the repetition a viewer feels."""
+    import difflib
+    scenes = script.get("scenes") or []
+    out = []
+    place = [re.sub(r"[^a-z ]", "", str(sc.get("location") or "").lower()).split(" with ")[0].split(",")[0].strip()
+             for sc in scenes]
+    run = 1
+    for i in range(1, len(scenes)):
+        run = run + 1 if place[i] and place[i] == place[i - 1] else 1
+        if run == 5:
+            out.append(f"scenes {scenes[i - 4].get('id')}-{scenes[i].get('id')} all happen in the same place; "
+                       "give each shot its own picture or a new angle")
+    for a, b in zip(scenes, scenes[1:]):
+        ratio = difflib.SequenceMatcher(None, str(a.get("action") or "").lower(), str(b.get("action") or "").lower()).ratio()
+        if ratio >= 0.55:
+            out.append(f"scenes {a.get('id')} and {b.get('id')} read as the same picture (actions {ratio:.0%} alike)")
+    cams = [str(sc.get("camera") or "").lower() for sc in scenes if sc.get("camera")]
+    if len(cams) >= 6 and max(cams.count(c) for c in set(cams)) / len(cams) >= 0.6:
+        out.append("most shots use the same camera move; vary hold, push-in and pan")
+    return out
+
+
 def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> dict:
     """Return {"errors": [...], "warnings": [...]}; no errors means PASS."""
     muse = muse or {"clip_seconds_min": 10, "clip_seconds_max": 20}
@@ -379,6 +404,7 @@ def lint(script: dict, muse: dict | None = None, bible: dict | None = None) -> d
                       "the intro would give away the ending; pick the funniest setback instead")
 
     errors += lint_world(script)
+    warnings += lint_variety(script)
     song_errors, song_warnings = lint_song(script)
     errors += song_errors
     warnings += song_warnings

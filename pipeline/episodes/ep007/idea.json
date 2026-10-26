@@ -1,16 +1,15 @@
 {
   "title": "Brush Your Teeth, Flamewelp!",
-  "idea": "At bedtime, baby dragon Flamewelp won't brush, so his yawns puff stinky green clouds that keep the sleepy Blobbies awake. Viv's silly brushing dance (brush up, brush down, round and round) gets Flamewelp brushing, and his next yawn is a golden sparkle that sends everyone to sleep.",
+  "idea": "At bedtime, baby dragon Flamewelp won't brush, so his yawns puff stinky green clouds that keep the sleepy Blobbies awake. Viv's silly brushing dance (brush up, brush down, round and round) at the bathroom sink gets Flamewelp brushing, and back in bed his next yawn is a golden sparkle that sends everyone to sleep.",
   "lead": "Flamewelp",
   "category": "behaviour lesson",
   "themes": [
     "brushing teeth",
-    "bedtime",
-    "bedtime routine"
+    "bedtime"
   ],
   "new_characters": [],
-  "playable_move": "Viv does the silly brushing dance (brush up, brush down, round and round) and Flamewelp copies it, brushing his teeth.",
-  "first_3_seconds": "Flamewelp yawns a big stinky green cloud that puffs over the sleepy Blobbies at bedtime.",
+  "playable_move": "Viv does the silly brushing dance at the bathroom sink: brush up, brush down, round and round, and Flamewelp copies it.",
+  "first_3_seconds": "Flamewelp yawns a big stinky green cloud over the sleepy Blobbies in bed, and they wrinkle their noses.",
   "queued_index": -1,
   "gate": [],
   "scores": {
@@ -18,7 +17,7 @@
     "one_problem": 9,
     "playable": 9,
     "hook": 9,
-    "evidence_fit": 9
+    "evidence_fit": 8
   },
-  "evidence": "Search demand: brushing teeth/bedtime is a named parent topic in the lesson 'Behaviour/routine topics... prefer everyday routines and behaviour (brushing teeth, bedtime, sharing, washing hands)'. The channel has no analytics for this exact query, so this rests on the lesson, not measured data. One problem: Flamewelp won't brush, his stinky yawns keep the Blobbies awake, Viv's brushing dance fixes it. One character, one problem, one fix. Playable: the brush up, brush down, round and round dance is a move kids can copy at the TV. Hook: first 3s shows Flamewelp's stinky green yawn cloud already puffing over the sleepy Blobbies, so the problem is mid-action. Evidence fit: the title 'Brush Your Teeth, Flamewelp!' follows the '<Instruction>, <Character>!' formula that got 465 views for 'Don't Kill Bugs, Herpet!' vs 13-59 for the other 5 episodes. It is a behaviour/routine lesson like that hit, and not a concept premise like the robot vacuum races (13-59 views each). It also uses the same baby-dragon-style named-character mistake. Caveat: the evidence is thin, with 1 hit out of 6 and a tentative lesson. Reusing a bedtime/dragon setting also supports a series promise, since topic-hopping across 6 episodes left 28 subscribers after 23 uploads."
+  "evidence": "Search demand: brushing teeth is a named parent routine topic in the lessons (\"prefer everyday routines and behaviour (brushing teeth, bedtime, sharing, washing hands)\"). The data has no search-volume figures, so 9 rests on the lesson, not a measured number. One problem: Flamewelp won't brush, and Viv's dance fixes it. It is a single character with a single fix. The bedtime setting is context, not a subplot. Playable: brush up, brush down, round and round is a clear move kids can copy at the TV. Hook: the first 3 s show a stinky green yawn cloud and the Blobbies wrinkling their noses, so the problem is already happening. Evidence fit: it matches the only hit, 'Don't Kill Bugs, Herpet!' (465 views vs 13-59 for the other 5). That video is a behaviour lesson built on one named character's mistake, and this idea uses the title shape '<line to a character>!'. The lessons give the exact title example 'Brush Your Teeth, Flamewelp! Kids Song About Brushing Teeth | Blobby World'. Flamewelp is the same dragon as in the Speedway episode, so no new character. Two cautions. One hit in 6 is tentative. The theme is not among the last 3 episodes (race, vehicles, rescue, clean-up, robot vacuum), so the gate passes. I stopped at 8 because of the small sample."
 }

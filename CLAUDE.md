@@ -68,6 +68,12 @@ don't work around a gate, fix what it reports.
   Magic and fantasy are allowed when they have a visible cause and a safe source.
   The whole-cut reviewer (`episode_review.py`) uses the same knowledge on the real frames.
 
+## Speed (enforced by `pipeline/speed_budget.py`)
+- Every model call is classified and counted; a loop that calls the model too
+  often, or a run over its time cap, stops with a message naming the cause.
+  Caps are in `config.json` "speed". Fix the loop (cache, batch, cap); don't raise the cap.
+  `python pipeline/speed_budget.py --since <time>` shows where model time went.
+
 ## Characters
 - The canon is `pipeline/character_bible.json` (via pipeline/canon.py). Viv is a
   6-year-old boy (never "Vivaan"); spelling is "Flamewelp".

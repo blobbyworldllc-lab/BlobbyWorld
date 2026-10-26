@@ -6,66 +6,41 @@
   "end": "1:30",
   "clip_seconds": 10.0,
   "purpose": "song",
-  "location": "Cozy bedroom at night, on the rug below the floating row of tiny beds",
-  "camera": "Steady medium shot of Flamewelp and Viv side by side, the glow clearly visible.",
+  "location": "bright bathroom at night, sink with a round mirror, step stool and a brush cup",
+  "camera": "Held medium shot of Flamewelp and Viv at the mirror.",
   "characters": [
-    "Viv",
-    "Flamewelp"
+    "Flamewelp",
+    "Viv"
   ],
-  "action": "Flamewelp opens his mouth wide with a soft green glow shining inside while three round sparkles pop above him one by one; on 'back teeth too' Viv sweeps his brush in one wide arc toward the glow and points at it.",
-  "end_state": "Flamewelp stands open-wide with the soft green glow shining from his mouth; Viv beside him points at the glow with the blue toothbrush in his other hand.",
+  "action": "Viv and Flamewelp brush three big strokes together, and with each stroke a golden sparkle pops and Flamewelp's foam beard grows bigger; in the mirror his grin shows one fuzzy green back tooth.",
+  "end_state": "Flamewelp stands at the sink with the red toothbrush lowered, a big foam beard on his chin, front teeth shining, one green back tooth glimpsed in the mirror; Viv stands beside him holding the blue toothbrush, laughing.",
   "enters": [],
   "exits": [],
-  "chain_from": null,
+  "chain_from": "ep007_beat_08",
   "reference_images": [
-    "branding\\title_characters.png"
+    "branding/title_characters.png",
+    "LAST FRAME OF ep007_beat_08"
   ],
   "requires_reference": null,
-  "prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to a closer view of the same rug, where Viv and Flamewelp already stand side by side with their brushes lowered, just as they ended the last scene. New place: Cozy bedroom at night, on the rug below the floating row of tiny beds.\nACTION (one continuous shot, no cuts): Flamewelp opens his mouth wide with a soft green glow shining inside while three round sparkles pop above him one by one; on 'back teeth too' Viv sweeps his brush in one wide arc toward the glow and points at it. Camera: Steady medium shot of Flamewelp and Viv side by side, the glow clearly visible.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Open wide, count to three,' / 'Back teeth too, we brush them through!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp stands open-wide with the soft green glow shining from his mouth; Viv beside him points at the glow with the blue toothbrush in his other hand; hold this still for the last second.\nMood: Bright, rhythmic and cheerful.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to a closer view of the same rug, where Viv and Flamewelp already stand side by side with their brushes lowered, just as they ended the last scene. New place: Cozy bedroom at night, on the rug below the floating row of tiny beds.\nACTION (one continuous shot, no cuts): Flamewelp opens his mouth wide with a soft green glow shining inside while three round sparkles pop above him one by one; on 'back teeth too' Viv sweeps his brush in one wide arc toward the glow and points at it. Camera: Steady medium shot of Flamewelp and Viv side by side, the glow clearly visible.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Open wide, count to three,' / 'Back teeth too, we brush them through!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp stands open-wide with the soft green glow shining from his mouth; Viv beside him points at the glow with the blue toothbrush in his other hand; hold this still for the last second.\nMood: Bright, rhythmic and cheerful.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nCONTINUE FROM THE PREVIOUS SHOT: it starts exactly where the last shot ended (Viv holds his blue toothbrush, giggling; Flamewelp holds his red toothbrush, wobbling dizzy with a goofy grin, both at the mirror with glittering swirl trails fading), same place (bright bathroom at night, sink with a round mirror, step stool and a brush cup), same lighting, same positions.\nACTION (one continuous shot, no cuts): Viv and Flamewelp brush three big strokes together, and with each stroke a golden sparkle pops and Flamewelp's foam beard grows bigger; in the mirror his grin shows one fuzzy green back tooth. Camera: Held medium shot of Flamewelp and Viv at the mirror.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Count to three, teeth, teeth!' / 'And the back teeth too!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp stands at the sink with the red toothbrush lowered, a big foam beard on his chin, front teeth shining, one green back tooth glimpsed in the mirror; Viv stands beside him holding the blue toothbrush, laughing; hold this still for the last second.\nMood: proud, giggly.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nCONTINUE FROM THE PREVIOUS SHOT: it starts exactly where the last shot ended (Viv holds his blue toothbrush, giggling; Flamewelp holds his red toothbrush, wobbling dizzy with a goofy grin, both at the mirror with glittering swirl trails fading), same place (bright bathroom at night, sink with a round mirror, step stool and a brush cup), same lighting, same positions.\nACTION (one continuous shot, no cuts): Viv and Flamewelp brush three big strokes together, and with each stroke a golden sparkle pops and Flamewelp's foam beard grows bigger; in the mirror his grin shows one fuzzy green back tooth. Camera: Held medium shot of Flamewelp and Viv at the mirror.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Count to three, teeth, teeth!' / 'And the back teeth too!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp stands at the sink with the red toothbrush lowered, a big foam beard on his chin, front teeth shining, one green back tooth glimpsed in the mirror; Viv stands beside him holding the blue toothbrush, laughing; hold this still for the last second.\nMood: proud, giggly.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
-  "takes": 2,
+  "takes": 1,
   "dialogue": [],
   "lyrics": [
-    "Open wide, count to three,",
-    "Back teeth too, we brush them through!"
+    "Count to three, T-E-E-T-H, teeth!",
+    "And the back teeth too!"
   ],
-  "status": "qa_passed",
-  "attempts": 1,
+  "status": "approved",
+  "attempts": 0,
   "prompt_qa": {
     "pass": true,
-    "scores": {
-      "visual_clarity": 8,
-      "identity_safety": 8,
-      "physical_plausibility": 9,
-      "continuity": 8,
-      "render_risk": 8
-    },
+    "scores": {},
     "code_errors": [],
     "code_warnings": [
       "pronoun ('his') with 2 characters: name who does what",
-      "action is 41 words; keep it under 35"
+      "several actions at once; one action per shot"
     ],
     "critic_problems": []
-  },
-  "planned_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to a closer view of the same rug, where Viv and Flamewelp already stand side by side with their brushes lowered, just as they ended the last scene. New place: Cozy bedroom at night, on the rug below the floating row of tiny beds.\nACTION (one continuous shot, no cuts): Flamewelp opens his mouth wide with a soft green glow shining inside while three round sparkles pop above him one by one; on 'back teeth too' Viv sweeps his brush in one wide arc toward the glow and points at it. Camera: Steady medium shot of Flamewelp and Viv side by side, the glow clearly visible.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Open wide, count to three,' / 'Back teeth too, we brush them through!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp stands open-wide with the soft green glow shining from his mouth; Viv beside him points at the glow with the blue toothbrush in his other hand; hold this still for the last second.\nMood: Bright, rhythmic and cheerful.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "qa_issues": [
-    "Frames actually inspected at 1s/5s/9s. At 1s the setup matches: Viv (short dark hair, NO helmet, green smiley tee, khaki-tan long pants, white sneakers, 6-year-old look, not toddler framing) and Flamewelp (orange-red dragon) stand side by side on the rug with brushes lowered, floating row of beds behind them, cozy bedroom at night. BUT the scripted action is INVERTED at 5s and 9s: the soft green glow shines from VIV's open mouth, and Flamewelp holds the blue toothbrush pointed at Viv's mouth — the opposite of the script, which requires Flamewelp open-wide with the green glow and Viv pointing at the glow with the blue brush. END ON therefore does NOT match: Flamewelp is closed-mouth and smiling, not open-wide with the glow. BROKEN RULE (needs_fix): scripted action / END ON role assignment (glow-holder and brush-pointer swapped). Otherwise clean: headcount exactly one Viv and one Flamewelp (plush teddies are set dressing, not characters); faces happy/expressive throughout; warm dreamy pastel lighting, sparkle particles. Branding reference folders (branding/characters/*/) are empty, so no screenshot comparison was possible; comparison was against the job's own title_characters.png (md5 68f81399546d75dcf6487a66ad776c3a, same file as prior beats) and the saved intermuse_context corrections (Viv 6-year-old, ep007 Viv outfit). No song.wav requested or written: the job's SONG line is acted out on the beat and its AUDIO line specifies sound effects/ambience only with voices/music added later, so nothing is unsupported."
-  ],
-  "corrections_history": [
-    {
-      "characters": [],
-      "scene": [
-        "Frames actually inspected at 1s/5s/9s. At 1s the setup matches: Viv (short dark hair, NO helmet, green smiley tee, khaki-tan long pants, white sneakers, 6-year-old look, not toddler framing) and Flamewelp (orange-red dragon) stand side by side on the rug with brushes lowered, floating row of beds behind them, cozy bedroom at night. BUT the scripted action is INVERTED at 5s and 9s: the soft green glow shines from VIV's open mouth, and Flamewelp holds the blue toothbrush pointed at Viv's mouth — the opposite of the script, which requires Flamewelp open-wide with the green glow and Viv pointing at the glow with the blue brush. END ON therefore does NOT match: Flamewelp is closed-mouth and smiling, not open-wide with the glow. BROKEN RULE (needs_fix): scripted action / END ON role assignment (glow-holder and brush-pointer swapped). Otherwise clean: headcount exactly one Viv and one Flamewelp (plush teddies are set dressing, not characters); faces happy/expressive throughout; warm dreamy pastel lighting, sparkle particles. Branding reference folders (branding/characters/*/) are empty, so no screenshot comparison was possible; comparison was against the job's own title_characters.png (md5 68f81399546d75dcf6487a66ad776c3a, same file as prior beats) and the saved intermuse_context corrections (Viv 6-year-old, ep007 Viv outfit). No song.wav requested or written: the job's SONG line is acted out on the beat and its AUDIO line specifies sound effects/ambience only with voices/music added later, so nothing is unsupported."
-      ],
-      "from_job": "job-ep007_beat_09-a6b4fe49",
-      "at": "2026-10-25T18:55:12+00:00"
-    }
-  ],
-  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_09_take1.mp4",
-  "snapshot_id": "a286b291-8c58-4d19-aff1-1fc105839493:w4p8g8",
-  "take": 1,
-  "muse_job_id": "job-ep007_beat_09-fe17a895",
-  "approved_by": "muse_checker",
-  "approval_note": "Verified by Muse watcher checker"
+  }
 }

@@ -17,12 +17,22 @@ SAMPLE = json.loads((Path(__file__).parent / "fixtures" / "sample_master_script.
                     .read_text(encoding="utf-8"))
 
 
-def _scores(**low):
+def funny_map(script=None):
+    """A laugh_map that satisfies every laughs.py rule for the script's scenes."""
+    ids = [int(sc["id"]) for sc in (script or SAMPLE)["scenes"]]
+    kinds = ["slapstick", "silly_sound", "surprise", "reaction"]
+    out = [{"scene_id": i, "laugh": 2, "gag": kinds[n % 4]} for n, i in enumerate(ids)]
+    out[-2]["laugh"], out[-2]["gag"] = 3, "callback"
+    return out
+
+
+def _scores(laugh_map=None, **low):
     s = {k: 8 for k in sr.CRITERIA}
     s.update(low)
     return {"scores": s, "scene_notes": [{"scene_id": 1, "problem": "slow open",
                                           "fix": "start mid-bubble-explosion"}],
-            "overall_notes": ["add a gag in scene 4"], "strongest_moment": "Zoom-Bot in the bubble"}
+            "overall_notes": ["add a gag in scene 4"], "strongest_moment": "Zoom-Bot in the bubble",
+            "laugh_map": funny_map() if laugh_map is None else laugh_map}
 
 
 class FakeReviewer:
@@ -246,3 +256,46 @@ class TestEditorWritesTheFix(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestRejectedFixIsNeverReused(unittest.TestCase):
+    """ep007: the editor's own fix broke a flow rule, was rejected, and the loop applied the SAME fix on every
+    later round (notes ignored), so scores never changed."""
+
+    def test_a_rejected_editor_fix_is_replaced_by_a_rewrite_with_the_flow_errors(self):
+        failing = _scores(hook=4)
+        failing["fixed"] = {"title": "editor fix"}
+        reviewer = FakeReviewer(failing, _scores())
+        applied = []
+
+        def apply_fix(script, fixed):
+            applied.append(fixed)
+            out = copy.deepcopy(script)
+            out["title"] = fixed["title"]
+            return out
+        calls = []
+
+        def check(candidate):
+            calls.append(candidate["title"])
+            return {"errors": ["scene 10 drops Blobbies from outline beat 10"] if candidate["title"] == "editor fix"
+                    else [], "warnings": []}
+        fixed_by_writer = copy.deepcopy(SAMPLE)
+        fixed_by_writer["title"] = "writer fix"
+        revise = mock.Mock(side_effect=lambda e, sc, notes: copy.deepcopy(sc) if "Fix ONLY" in notes else fixed_by_writer)
+        script, result, history = sr.review_and_revise(
+            "ep900", SAMPLE, revise, ask=reviewer, max_revisions=3, check=check, fix_schema={"type": "object"}, apply_fix=apply_fix)
+        self.assertEqual(len(applied), 1, "the rejected editor fix is applied once, never again")
+        self.assertEqual(script["title"], "writer fix")
+        self.assertIn("drops Blobbies", revise.call_args[0][2])
+        self.assertEqual(result["verdict"], "pass")
+
+    def test_dropped_outline_cast_is_restored_in_code(self):
+        import outline
+        script = {"scenes": [{"id": 1, "characters": ["Viv"]}, {"id": 2, "characters": ["Mom", "Viv"]}]}
+        beats = {"beats": [{"who": ["Viv", "Flamewelp"]}, {"who": ["Mom", "Viv"]}]}
+        fixed = outline.restore_cast(script, beats)
+        self.assertEqual(fixed["scenes"][0]["characters"], ["Viv", "Flamewelp"])
+        self.assertEqual(fixed["scenes"][1]["characters"], ["Mom", "Viv"])
+        self.assertEqual(outline.follows({**fixed, "scenes": [dict(s, purpose="x") for s in fixed["scenes"]]},
+                                         {"beats": [dict(b, purpose="x") for b in beats["beats"]]}), [])
+        self.assertEqual(script["scenes"][0]["characters"], ["Viv"], "the input is not modified")
+

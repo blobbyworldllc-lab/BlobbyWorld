@@ -294,20 +294,49 @@ def check_encoder(r: Report):
               "renders take longer")
 
 
+def task_target(query_output: str) -> str:
+    """The 'Task To Run' line of `schtasks /Query /V /FO LIST`."""
+    for line in query_output.splitlines():
+        if line.lower().startswith("task to run:"):
+            return line.split(":", 1)[1].strip()
+    return ""
+
+
+def target_is_broken(target: str) -> bool:
+    """A task whose program is missing or mangled (a quote left as \\" gives \\C:\\...\\python.exe\\\\)."""
+    exe = target.strip()
+    if exe.startswith('"'):
+        exe = exe[1:].split('"', 1)[0]
+    else:
+        exe = exe.split(" ")[0] if not Path(exe).exists() else exe
+    return not exe or exe.startswith("\\") or exe.endswith("\\") or '\\"' in target or not Path(exe).exists()
+
+
+def analytics_launcher() -> Path:
+    """A one-line .cmd that holds the quoted command: schtasks mangles quotes passed on its own
+    command line (the task target became \\C:\\...\\python.exe\\\\), so it is given only this plain path."""
+    cmd = ROOT / "run_analytics.cmd"
+    cmd.write_text(f'@echo off\r\n"{sys.executable}" "{BASE / "analytics.py"}" >> "{ROOT / "analytics_task.log"}" 2>&1\r\n',
+                   encoding="utf-8")
+    return cmd
+
+
 def schedule_analytics(r: Report, fix: bool):
     task = "BlobbyWorldAnalytics"
     if not WINDOWS:
         return r.add("Daily analytics run", "info",
                      f"add to crontab: 0 9 * * * {sys.executable} {BASE / 'analytics.py'}")
-    exists = run(["schtasks", "/Query", "/TN", task]).returncode == 0
-    if exists:
+    query = run(["schtasks", "/Query", "/TN", task, "/V", "/FO", "LIST"])
+    exists = query.returncode == 0
+    if exists and not target_is_broken(task_target(query.stdout or "")):
         return r.add("Daily analytics run", "ok", "scheduled")
     if fix:
-        cmd = f'"{sys.executable}" "{BASE / "analytics.py"}"'
-        out = run(["schtasks", "/Create", "/SC", "DAILY", "/ST", "09:07", "/TN", task, "/TR", cmd, "/F"])
+        launcher = analytics_launcher()
+        out = run(["schtasks", "/Create", "/SC", "DAILY", "/ST", "09:07", "/TN", task, "/TR", str(launcher), "/F"])
         if out.returncode == 0:
-            return r.add("Daily analytics run", "fixed", "scheduled every day at 09:07")
-    r.add("Daily analytics run", "you", f"schedule `{cmd if fix else 'python pipeline/analytics.py'}` daily")
+            return r.add("Daily analytics run", "fixed",
+                         ("repaired: its program was missing; " if exists else "") + "scheduled every day at 09:07")
+    r.add("Daily analytics run", "you", f"schedule `{ROOT / 'run_analytics.cmd'}` daily (setup_laptop.py writes it)")
 
 
 def main():

@@ -6,63 +6,45 @@
   "end": "0:50",
   "clip_seconds": 10.0,
   "purpose": "setback",
-  "location": "Cozy bedroom at night, the whole room around Flamewelp's bed, the row of tiny beds and the ceiling lamp",
-  "camera": "Hold wide.",
+  "location": "cozy bedroom at night, Flamewelp's bed and the row of tiny beds",
+  "camera": "Slow push-in on the fuzz cloud bouncing the Blobbies.",
   "characters": [
     "Flamewelp",
-    "Blobbies",
-    "Viv"
+    "Blobbies"
   ],
-  "action": "Flamewelp sits up in bed and lets out a sleepy burp, puffing a soft cartoon green cloud strictly from his open mouth, as the row of tiny beds floats toward the ceiling.",
-  "end_state": "The tiny beds hover near the ceiling with the Blobbies holding their noses; Flamewelp sits in bed with a sheepish grin; Viv sits on the floor holding the blue toothbrush and pinching his nose.",
+  "action": "Flamewelp grabs his red toothbrush from the pillow, waves it like a baton, and giggles a green fuzz storm that bounces the Blobbies high off their tiny beds.",
+  "end_state": "The Blobbies bounce in a green fuzz cloud, giggling; Flamewelp sits on his bed holding the red toothbrush, giggling.",
   "enters": [],
   "exits": [],
   "chain_from": null,
   "reference_images": [
-    "branding\\title_characters.png"
+    "branding/title_characters.png"
   ],
   "requires_reference": null,
-  "prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to a wide view of the whole room, where single 6-year-old boy Viv sits on the floor holding the blue toothbrush, and cute baby red dragon Flamewelp is in bed. New place: Cozy bedroom at night, the whole room around Flamewelp's bed, the row of tiny beds and the ceiling lamp.\nACTION (one continuous shot, no cuts): Flamewelp (cute red baby dragon with horns) sits up in bed and lets out a sleepy burp, puffing a soft cartoon green cloud strictly from his open mouth. The puff rises upward, and the row of tiny beds with the Blobbies floats gently toward the ceiling together. Single boy Viv sits on the floor pinching his nose with a funny surprised grin. No human under blanket, no duplicate humans.\nHEADCOUNT: exactly one Viv (6-year-old boy on floor), exactly one Flamewelp (baby red dragon in bed), and pastel Blobbies. No girl with ponytail, no duplicate Viv, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: The tiny beds hover near the ceiling with the Blobbies seated inside holding their noses; Flamewelp sits in bed with a sheepish grin; Viv sits on the floor holding the blue toothbrush and pinching his nose; hold this still for the last second.\nMood: Silly and surprising.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to a wide view of the whole room, where single 6-year-old boy Viv sits on the floor holding the blue toothbrush, and cute baby red dragon Flamewelp is in bed. New place: Cozy bedroom at night, the whole room around Flamewelp's bed, the row of tiny beds and the ceiling lamp.\nACTION (one continuous shot, no cuts): Flamewelp (cute red baby dragon with horns) sits up in bed and lets out a sleepy burp, puffing a soft cartoon green cloud strictly from his open mouth. The puff rises upward, and the row of tiny beds with the Blobbies floats gently toward the ceiling together. Single boy Viv sits on the floor pinching his nose with a funny surprised grin. No human under blanket, no duplicate humans.\nHEADCOUNT: exactly one Viv (6-year-old boy on floor), exactly one Flamewelp (baby red dragon in bed), and pastel Blobbies. No girl with ponytail, no duplicate Viv, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: The tiny beds hover near the ceiling with the Blobbies seated inside holding their noses; Flamewelp sits in bed with a sheepish grin; Viv sits on the floor holding the blue toothbrush and pinching his nose; hold this still for the last second.\nMood: Silly and surprising.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: The view widens from Flamewelp's bed to the row of tiny beds beside it, where the Blobbies sit up wide-eyed. New place: cozy bedroom at night, Flamewelp's bed and the row of tiny beds.\nACTION (one continuous shot, no cuts): Flamewelp grabs his red toothbrush from the pillow, waves it like a baton, and giggles a green fuzz storm that bounces the Blobbies high off their tiny beds. Camera: Slow push-in on the fuzz cloud bouncing the Blobbies.\nHEADCOUNT: exactly one of each: Flamewelp, Blobbies. No clones, no extra characters. Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: The Blobbies bounce in a green fuzz cloud, giggling; Flamewelp sits on his bed holding the red toothbrush, giggling; hold this still for the last second.\nMood: surprising, funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: The view widens from Flamewelp's bed to the row of tiny beds beside it, where the Blobbies sit up wide-eyed. New place: cozy bedroom at night, Flamewelp's bed and the row of tiny beds.\nACTION (one continuous shot, no cuts): Flamewelp grabs his red toothbrush from the pillow, waves it like a baton, and giggles a green fuzz storm that bounces the Blobbies high off their tiny beds. Camera: Slow push-in on the fuzz cloud bouncing the Blobbies.\nHEADCOUNT: exactly one of each: Flamewelp, Blobbies. No clones, no extra characters. Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: The Blobbies bounce in a green fuzz cloud, giggling; Flamewelp sits on his bed holding the red toothbrush, giggling; hold this still for the last second.\nMood: surprising, funny.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
-  "takes": 2,
+  "takes": 1,
   "dialogue": [
     {
+      "speaker": "Flamewelp",
+      "line": "Hee hee hee!"
+    },
+    {
       "speaker": "Blobbies",
-      "line": "Pee-yew! We're floating!"
+      "line": "Wheee!"
     }
   ],
   "lyrics": [],
-  "status": "retry",
-  "attempts": 1,
+  "status": "approved",
+  "attempts": 0,
   "prompt_qa": {
     "pass": true,
-    "scores": {
-      "visual_clarity": 8,
-      "identity_safety": 8,
-      "physical_plausibility": 8,
-      "continuity": 8,
-      "render_risk": 8
-    },
+    "scores": {},
     "code_errors": [],
-    "code_warnings": [],
-    "critic_problems": []
-  },
-  "planned_prompt": "Keep Viv, Flamewelp and Blobbies exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Cut to a wide view of the whole room, where single 6-year-old boy Viv sits on the floor holding the blue toothbrush, and cute baby red dragon Flamewelp is in bed. New place: Cozy bedroom at night, the whole room around Flamewelp's bed, the row of tiny beds and the ceiling lamp.\nACTION (one continuous shot, no cuts): Flamewelp (cute red baby dragon with horns) sits up in bed and lets out a sleepy burp, puffing a soft cartoon green cloud strictly from his open mouth. The puff rises upward, and the row of tiny beds with the Blobbies floats gently toward the ceiling together. Single boy Viv sits on the floor pinching his nose with a funny surprised grin. No human under blanket, no duplicate humans.\nHEADCOUNT: exactly one Viv (6-year-old boy on floor), exactly one Flamewelp (baby red dragon in bed), and pastel Blobbies. No girl with ponytail, no duplicate Viv, no extra characters. Viv, Flamewelp and Blobbies stay clearly in frame the whole shot.\nEND ON: The tiny beds hover near the ceiling with the Blobbies seated inside holding their noses; Flamewelp sits in bed with a sheepish grin; Viv sits on the floor holding the blue toothbrush and pinching his nose; hold this still for the last second.\nMood: Silly and surprising.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "qa_issues": [
-    "duplicate/cloned character in frame: duplicate human on floor and in bed",
-    "anatomical origin violation: green smoke must originate strictly from Flamewelp's open mouth, never bedding or lower body",
-    "character mismatch: Flamewelp must be clearly visible as the cute baby red dragon"
-  ],
-  "snapshot_id": "3737d7cc-b490-4636-bff9-79994ab99f3e:qqupnv",
-  "muse_job_id": "job-ep007_beat_05-5db86b15",
-  "corrections_pending": {
-    "characters": [
-      "Flamewelp: Flamewelp is the cute baby red dragon with cream belly and golden horns in bed, not a human.",
-      "Viv: Exactly one Viv (6-year-old South Asian boy in green shirt) on the floor. No girl with ponytail, no duplicate clones."
+    "code_warnings": [
+      "pronoun ('his') with 2 characters: name who does what"
     ],
-    "scene": [
-      "Anatomical origin: The cartoon green puff must emerge strictly from Flamewelp's open mouth (burp/yawn), NEVER from the blanket, bedding, or lower body."
-    ]
+    "critic_problems": []
   }
 }

@@ -95,7 +95,7 @@ class TestNewRoutinesAreLearnedNotCoded(unittest.TestCase):
         shutil.copy(wm.KB_FILE, kpath)
         s = st("kitchen", ch("Viv"))
         table = [scene(1, s, s, [{"who": "Viv", "activity": "other", "label": "making a sandwich",
-                                  "target": "self", "items_used": []}])]
+                                  "everyday_routine": True, "target": "self", "items_used": []}])]
         card = {"id": "make_sandwich", "label": "making a sandwich", "places": ["kitchen"], "props": [],
                 "poses": ["standing"], "owner": "own", "target": "self", "after_holding": "none_required"}
         added = wm.ensure_routines(table, kpath, ask=lambda p, schema: dict(card))
@@ -117,7 +117,7 @@ class TestNewRoutinesAreLearnedNotCoded(unittest.TestCase):
             act = "make_sandwich" if "make_sandwich" in ids else "other"
             s = st("bedroom", ch("Viv"))
             return {"scenes": [scene(1, s, s, [{"who": "Viv", "activity": act, "label": "making a sandwich",
-                                                "target": "self", "items_used": []}])]}
+                                                "everyday_routine": True, "target": "self", "items_used": []}])]}
         r = wm.check_script({"scenes": [{"id": 1}]}, ask, kpath)
         self.assertEqual(len(calls), 3, "read, draft the card, read again with the card known")
         self.assertTrue(any("belongs in kitchen" in e for e in r["errors"]), r["errors"])
@@ -126,6 +126,50 @@ class TestNewRoutinesAreLearnedNotCoded(unittest.TestCase):
         text = wm.rules_text()
         self.assertIn("brushing teeth: in bathroom", text)
         self.assertIn("Magic:", text)
+
+
+class TestNoJunkCardsAndFastRereads(unittest.TestCase):
+    """ep007: 40 junk cards ('sneezing', 'waddles after viv') cost 269 s and forced waddling into a garden."""
+
+    def test_movements_and_reactions_never_become_cards(self):
+        s = st("bedroom", ch("Viv"))
+        table = [scene(1, s, s, [{"who": "Viv", "activity": "other", "label": "sneezing",
+                                  "everyday_routine": False, "target": "self", "items_used": []}])]
+        self.assertEqual(wm.unknown_activities(table), {})
+        tmp = Path(tempfile.mkdtemp())
+        kpath = tmp / "commonsense.json"
+        shutil.copy(wm.KB_FILE, kpath)
+        self.assertEqual(wm.ensure_routines(table, kpath, ask=lambda p, sch: self.fail("no model call")), [])
+
+    def test_at_most_a_few_cards_per_screenplay(self):
+        s = st("kitchen", ch("Viv"))
+        table = [scene(1, s, s, [{"who": "Viv", "activity": "other", "label": f"routine {i}", "everyday_routine": True,
+                                  "target": "self", "items_used": []} for i in range(8)])]
+        tmp = Path(tempfile.mkdtemp())
+        kpath = tmp / "commonsense.json"
+        shutil.copy(wm.KB_FILE, kpath)
+        n = []
+
+        def ask(prompt, schema):
+            n.append(1)
+            return {"id": f"r{len(n)}", "label": "x", "places": ["kitchen"], "props": [], "poses": ["standing"],
+                    "owner": "none", "target": "self", "after_holding": "none_required"}
+        self.assertEqual(len(wm.ensure_routines(table, kpath, ask)), wm.MAX_NEW_CARDS)
+
+    def test_a_rewrite_rereads_only_the_changed_scenes(self):
+        seen = []
+
+        def ask(prompt, schema):
+            ids = [int(x) for x in __import__("re").findall(r'"scene_id":(\d+)', prompt)]
+            seen.append(ids)
+            s = st("bedroom", ch("Viv"))
+            return {"scenes": [scene(i, s, s) for i in ids]}
+        script = {"scenes": [{"id": i, "action": f"a{i}", "end_state": "e"} for i in (1, 2, 3, 4)]}
+        cache = {}
+        wm.extract(script, K, ask, cache)
+        script["scenes"][2]["action"] = "changed"
+        wm.extract(script, K, ask, cache)
+        self.assertEqual(seen, [[1, 2, 3, 4], [3]])
 
 
 class TestGateCaching(unittest.TestCase):

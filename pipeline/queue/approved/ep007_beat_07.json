@@ -6,132 +6,37 @@
   "end": "1:10",
   "clip_seconds": 10.0,
   "purpose": "song",
-  "location": "Cozy bedroom at night, at Flamewelp's bed beside the nightstand",
-  "camera": "Hold medium.",
+  "location": "bright bathroom at night, sink with a round mirror, step stool and a brush cup",
+  "camera": "Held medium shot of Viv and Flamewelp facing the round mirror.",
   "characters": [
     "Flamewelp",
     "Viv"
   ],
-  "action": "Flamewelp sits up from beneath the blanket with the red toothbrush already in his hand; Flamewelp and Viv sweep their toothbrushes up and down together.",
-  "end_state": "Flamewelp holds the red toothbrush at his chest with a grin; Viv stands beside him holding the blue toothbrush and giving a thumbs-up.",
+  "action": "Viv and Flamewelp brush up and down at the sink, their knees bobbing like springs with every stroke while Flamewelp's tail flaps.",
+  "end_state": "Viv holds his blue toothbrush and Flamewelp holds his red toothbrush, both mid-stroke, standing side by side at the sink, grinning at the mirror.",
   "enters": [],
   "exits": [],
   "chain_from": null,
   "reference_images": [
-    "branding\\title_characters.png"
+    "branding/title_characters.png"
   ],
   "requires_reference": null,
-  "prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Start with Flamewelp peeking over the blanket and Viv standing beside the bed holding the blue toothbrush; the red toothbrush rests on the nightstand. New place: Cozy bedroom at night, at Flamewelp's bed beside the nightstand.\nACTION (one continuous shot, no cuts): Flamewelp sits up from beneath the blanket with the red toothbrush already in his hand; Flamewelp and Viv sweep their toothbrushes up and down together. Camera: Hold medium.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Up and down, up and down,' / 'Little brush goes up and down!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp holds the red toothbrush at his chest with a grin; Viv stands beside him holding the blue toothbrush and giving a thumbs-up; hold this still for the last second.\nMood: Joyful and bouncy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "kling_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Start with Flamewelp peeking over the blanket and Viv standing beside the bed holding the blue toothbrush; the red toothbrush rests on the nightstand. New place: Cozy bedroom at night, at Flamewelp's bed beside the nightstand.\nACTION (one continuous shot, no cuts): Flamewelp sits up from beneath the blanket with the red toothbrush already in his hand; Flamewelp and Viv sweep their toothbrushes up and down together. Camera: Hold medium.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Up and down, up and down,' / 'Little brush goes up and down!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp holds the red toothbrush at his chest with a grin; Viv stands beside him holding the blue toothbrush and giving a thumbs-up; hold this still for the last second.\nMood: Joyful and bouncy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Viv and Flamewelp walk through the doorway into the bright bathroom, each holding their own brush. New place: bright bathroom at night, sink with a round mirror, step stool and a brush cup.\nACTION (one continuous shot, no cuts): Viv and Flamewelp brush up and down at the sink, their knees bobbing like springs with every stroke while Flamewelp's tail flaps. Camera: Held medium shot of Viv and Flamewelp facing the round mirror.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Brush up, brush down, up and down!' / 'brush, brush, brush, brush!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Viv holds his blue toothbrush and Flamewelp holds his red toothbrush, both mid-stroke, standing side by side at the sink, grinning at the mirror; hold this still for the last second.\nMood: cheerful, rhythmic.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
+  "kling_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Viv and Flamewelp walk through the doorway into the bright bathroom, each holding their own brush. New place: bright bathroom at night, sink with a round mirror, step stool and a brush cup.\nACTION (one continuous shot, no cuts): Viv and Flamewelp brush up and down at the sink, their knees bobbing like springs with every stroke while Flamewelp's tail flaps. Camera: Held medium shot of Viv and Flamewelp facing the round mirror.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Brush up, brush down, up and down!' / 'brush, brush, brush, brush!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Viv holds his blue toothbrush and Flamewelp holds his red toothbrush, both mid-stroke, standing side by side at the sink, grinning at the mirror; hold this still for the last second.\nMood: cheerful, rhythmic.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
   "aspect_ratio": "16:9",
-  "takes": 2,
+  "takes": 1,
   "dialogue": [],
   "lyrics": [
-    "Up and down, up and down,",
-    "Little brush goes up and down!"
+    "Brush up, brush down, up and down!",
+    "B-R-U-S-H, brush, brush, brush!"
   ],
-  "status": "qa_passed",
-  "attempts": 3,
+  "status": "approved",
+  "attempts": 0,
   "prompt_qa": {
     "pass": true,
-    "scores": {
-      "visual_clarity": 9,
-      "identity_safety": 8,
-      "physical_plausibility": 8,
-      "continuity": 8,
-      "render_risk": 8
-    },
+    "scores": {},
     "code_errors": [],
-    "code_warnings": [
-      "pronoun ('his') with 2 characters: name who does what"
-    ],
+    "code_warnings": [],
     "critic_problems": []
-  },
-  "planned_prompt": "Keep Viv and Flamewelp exactly the same from all angles, 100% unchanged as in your saved character references (intermuse_context) and the previous video. Then generate this:\nTRANSITION: Start with Flamewelp peeking over the blanket and Viv standing beside the bed holding the blue toothbrush; the red toothbrush rests on the nightstand. New place: Cozy bedroom at night, at Flamewelp's bed beside the nightstand.\nACTION (one continuous shot, no cuts): Flamewelp sits up from beneath the blanket with the red toothbrush already in his hand; Flamewelp and Viv sweep their toothbrushes up and down together. Camera: Hold medium.\nSONG: this shot is set to the episode song; the characters act out these sung words with big, bouncy moves on the beat: 'Up and down, up and down,' / 'Little brush goes up and down!'. No lip-sync: the song is added in the edit.\nHEADCOUNT: exactly one of each: Viv, Flamewelp. No clones, no extra characters. Viv and Flamewelp stay clearly in frame the whole shot.\nEND ON: Flamewelp holds the red toothbrush at his chest with a grin; Viv stands beside him holding the blue toothbrush and giving a thumbs-up; hold this still for the last second.\nMood: Joyful and bouncy.\nFaces stay happy and expressive the whole shot: wide smiles, sparkling eyes, giggles (at bedtime: cozy, sleepy-happy smiles); never bored, angry, scared or blank.\nAUDIO: sound effects and ambience only; no speech, no singing (voices and music are added later).\noriginal 3D cartoon animation, soft rounded shapes, warm dreamy pastel lighting, floating magic sparkle particles, layered depth of field background, gentle constant motion, cinematic, 4K, kid-friendly.",
-  "qa_issues": [
-    "frame 0: Frame 0 could not be visually inspected.",
-    "frame 0: Flamewelp: Image file could not be accessed; presence and canonical appearance could not be verified.",
-    "frame 0: Flamewelp: not present in frame",
-    "frame 0: Viv: Image file could not be accessed; presence and canonical appearance could not be verified.",
-    "frame 0: Viv: not present in frame",
-    "frame 0: low confidence overall for this frame",
-    "frame 1: Frame 1 could not be visually inspected.",
-    "frame 1: Flamewelp: Image file could not be accessed; presence and canonical appearance could not be verified.",
-    "frame 1: Flamewelp: not present in frame",
-    "frame 1: Viv: Image file could not be accessed; presence and canonical appearance could not be verified.",
-    "frame 1: Viv: not present in frame",
-    "frame 1: low confidence overall for this frame",
-    "frame 2: Frame 2 could not be visually inspected.",
-    "frame 2: Flamewelp: Image file could not be accessed; presence and canonical appearance could not be verified.",
-    "frame 2: Flamewelp: not present in frame",
-    "frame 2: Viv: Image file could not be accessed; presence and canonical appearance could not be verified.",
-    "frame 2: Viv: not present in frame",
-    "frame 2: low confidence overall for this frame",
-    "frame 3: Frame 3 could not be visually inspected.",
-    "frame 3: Flamewelp: Image file could not be accessed; presence and canonical appearance could not be verified.",
-    "frame 3: Flamewelp: not present in frame",
-    "frame 3: Viv: Image file could not be accessed; presence and canonical appearance could not be verified.",
-    "frame 3: Viv: not present in frame",
-    "frame 3: low confidence overall for this frame",
-    "Flamewelp: never appears in the clip",
-    "Viv: never appears in the clip",
-    "dream-world standard not met (lighting/sparkle/depth/tone)",
-    "action not shown: unclear from the frames",
-    "ending not as scripted: unclear from the frames"
-  ],
-  "corrections_history": [
-    {
-      "characters": [],
-      "scene": [
-        "Frames actually inspected at 1s/5s/9s. BROKEN saved correction (named rule): Flamewelp-visibly-present from intermuse_context (ep007-flamewelp-never-appears, beat-04 correction: the named character must be visibly present in frame throughout the clip) — Flamewelp does not appear in any frame; instead the second character is rendered as Mom (adult woman, ponytail, green smiley tee), who is an extra character breaking the HEADCOUNT rule (exactly one of each: Viv, Flamewelp, no extra characters). Secondary prompt deviations following from the same swap: toothbrush colors are reversed (Viv holds the red brush, should hold blue; the Mom stand-in holds blue, Flamewelp should hold red); positions are reversed (Viv is in the bed under the blanket, should stand beside the bed; the standing role went to the Mom stand-in); END ON thumbs-up is given by the Mom stand-in, not by Viv. KEPT: Viv as a 6-year-old boy (not toddler framing), short dark tousled hair with NO helmet, green smiley tee; faces happy/expressive throughout (sleepy-happy at bedtime); cozy bedroom at night; both characters brush up and down together at 5s. Viv's pants/shoes not visible in any frame (cropped by bed/frame) so the khaki-pants/white-sneakers rule is unverifiable, not broken. No song.wav requested or written: the job's SONG line is acted out, not composed, and its AUDIO line specifies sound effects/ambience only with voices/music added later, so nothing is unsupported. Branding reference folders (branding/characters/*/) remain empty, so no screenshot comparison was possible; the job's own title_characters.png (Mom + Viv, no Flamewelp in it) was inspected and confirms the pipeline substituted Mom for the missing Flamewelp reference."
-      ],
-      "from_job": "job-ep007_beat_07-a24d52d0",
-      "at": "2026-10-25T17:42:13+00:00"
-    },
-    {
-      "characters": [
-        "Flamewelp: Image file could not be accessed for visual inspection; presence and canonical appearance cannot be verified.",
-        "Flamewelp: not present in frame",
-        "Viv: Image file could not be accessed for visual inspection; presence and canonical appearance cannot be verified.",
-        "Viv: not present in frame",
-        "Flamewelp: never appears in the clip",
-        "Viv: never appears in the clip"
-      ],
-      "scene": [
-        "Frame unavailable for visual inspection.",
-        "dream-world standard not met (lighting/sparkle/depth/tone)",
-        "action not shown: unclear from the frames",
-        "ending not as scripted: unclear from the frames"
-      ],
-      "from_job": "job-ep007_beat_07-9c6ffc5a",
-      "at": "2026-10-25T17:57:53+00:00"
-    },
-    {
-      "characters": [
-        "Flamewelp: Image file could not be accessed; presence and canonical appearance could not be verified.",
-        "Flamewelp: not present in frame",
-        "Viv: Image file could not be accessed; presence and canonical appearance could not be verified.",
-        "Viv: not present in frame",
-        "Flamewelp: never appears in the clip",
-        "Viv: never appears in the clip"
-      ],
-      "scene": [
-        "Frame 0 could not be visually inspected.",
-        "Frame 1 could not be visually inspected.",
-        "Frame 2 could not be visually inspected.",
-        "Frame 3 could not be visually inspected.",
-        "dream-world standard not met (lighting/sparkle/depth/tone)",
-        "action not shown: unclear from the frames",
-        "ending not as scripted: unclear from the frames"
-      ],
-      "from_job": "job-ep007_beat_07-429cbefd",
-      "at": "2026-10-25T18:11:17+00:00"
-    }
-  ],
-  "video_file": "C:\\Users\\movov\\Videos\\BlobbyWorld\\pipeline\\downloads\\ep007_beat_07_take1.mp4",
-  "snapshot_id": "9db52703-3557-4de4-ab98-10d59fcd6398:mqnk08",
-  "take": 1,
-  "muse_job_id": "job-ep007_beat_07-dcf75fec",
-  "approved_by": "muse_checker",
-  "approval_note": "Verified by Muse watcher checker"
+  }
 }

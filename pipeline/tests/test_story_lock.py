@@ -36,6 +36,30 @@ class TestStoryLock(unittest.TestCase):
         p.start()
         self.addCleanup(p.stop)
 
+    def test_a_review_pointed_at_an_edited_script_by_hand_is_refused(self):
+        """ep007: master_script.json was rewritten by script and story_ai_review.json's script_sha swapped to match."""
+        story_review.save_review(self.ep, self.script, {"verdict": "pass", "scores": {"hook": 9}, "weak": []}, [])
+        story_review.require_passed(self.ep)
+        edited = json.loads(json.dumps(self.script))
+        edited["scenes"][0]["action"] = "Someone edited this by hand."
+        (self.ep / "master_script.json").write_text(json.dumps(edited))
+        with self.assertRaises(story_review.StoryNotPassed):
+            story_review.require_passed(self.ep)           # the script changed: caught by the sha
+        review = json.loads((self.ep / "story_ai_review.json").read_text())
+        review["script_sha"] = story_review.script_sha(edited)   # the forgery
+        (self.ep / "story_ai_review.json").write_text(json.dumps(review))
+        with self.assertRaises(story_review.StoryNotPassed) as cm:
+            story_review.require_passed(self.ep)           # caught by the seal
+        self.assertIn("never edit it", str(cm.exception))
+
+    def test_a_review_without_a_seal_is_refused(self):
+        story_review.save_review(self.ep, self.script, {"verdict": "pass", "scores": {}, "weak": []}, [])
+        review = json.loads((self.ep / "story_ai_review.json").read_text())
+        review.pop("proof")
+        (self.ep / "story_ai_review.json").write_text(json.dumps(review))
+        with self.assertRaises(story_review.StoryNotPassed):
+            story_review.require_passed(self.ep)
+
     def test_no_review_blocks_prompts(self):
         with self.assertRaises(story_review.StoryNotPassed):
             timeline_parser.parse_episode("ep980")

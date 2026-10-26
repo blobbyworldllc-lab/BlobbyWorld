@@ -67,6 +67,13 @@ class TestMuseCapabilities(TmpCaps):
         self.assertTrue(mc.matches("Mom pours the juice"))
         self.assertFalse(mc.matches("It downpours outside"))
 
+    def test_a_negated_mention_is_not_a_request(self):
+        mc.ingest({"capabilities": {"hard": [{"what": "text and letters", "avoid_phrases": ["letters"]}]}})
+        self.assertFalse(mc.matches("Viv and Flamewelp brush at the sink. No letters or text appear."))
+        self.assertFalse(mc.matches("Shown without letters on the wall"))
+        self.assertTrue(mc.matches("Big glowing letters float up. No clones."))
+        self.assertTrue(mc.matches("Letters spell the word; nothing else"))
+
     def test_writer_and_job_carry_it(self):
         import creative_director
         import muse_bridge
@@ -227,6 +234,7 @@ class TestPromptQA(TmpCaps):
         with self.assertRaises(prompt_qa.PromptQAFailed):
             prompt_qa.require_passed(ep, changed)
 
+    @mock.patch.dict(prompt_qa.CONFIG["qa"], {"prompt_critic_mode": "gate"})
     def test_rewrite_that_breaks_a_flow_rule_is_undone_for_that_shot_only(self):
         # Ep007: one 3-sentence rewrite of scene 13 failed the whole prompt QA.
         ep, beats = self._episode()
@@ -252,6 +260,7 @@ class TestPromptQA(TmpCaps):
         new = {b["beat_id"]: b for b in json.loads((ep / "beats.json").read_text())}
         self.assertEqual(new["ep990_beat_04"]["prompt"], original)
 
+    @mock.patch.dict(prompt_qa.CONFIG["qa"], {"prompt_critic_mode": "gate"})
     def test_critic_sees_its_own_notes_from_last_round(self):
         ep, beats = self._episode()
         ask, calls, _ = self._critic(low_first="ep990_beat_04",
@@ -262,6 +271,7 @@ class TestPromptQA(TmpCaps):
         self.assertIn("needs a simpler shot", calls[1])
         self.assertIn("each starts from the previous shot's END ON", calls[0])
 
+    @mock.patch.dict(prompt_qa.CONFIG["qa"], {"prompt_critic_mode": "gate"})
     def test_weak_prompt_is_rewritten_then_passes(self):
         ep, beats = self._episode()
         ask, calls, _ = self._critic(low_first="ep990_beat_04",
@@ -275,6 +285,34 @@ class TestPromptQA(TmpCaps):
         script = json.loads((ep / "master_script.json").read_text())
         self.assertNotIn("Zoom-Bot zooms in circles slurping bubbles.", script["scenes"][3]["action"],
                          "the approved script itself is never changed")
+
+    def test_default_mode_is_code_first_and_a_clean_episode_needs_no_model_call(self):
+        ep, beats = self._episode()
+        for b in beats:                       # a script with no render risks at all
+            b["prompt"] = "ACTION: Viv waves.\nEND ON: Viv smiles, holding still."
+            b["action"], b["end_state"] = "Viv waves.", "Viv smiles, holding still."
+        (ep / "beats.json").write_text(json.dumps(beats))
+        calls = []
+        result = prompt_qa.run("ep990", episodes_dir=self.tmp / "episodes",
+                               ask=lambda *a, **k: calls.append(1) or {"beats": []})
+        self.assertEqual((result["verdict"], calls), ("pass", []))
+        self.assertEqual(prompt_qa.critic_mode(), "errors_only")
+
+    def test_the_critic_only_sees_shots_with_a_code_error_and_low_scores_alone_do_not_block(self):
+        ep, beats = self._episode()
+        seen = []
+
+        def ask(prompt, schema, **kw):
+            sections = [x.split(" ", 1)[0] for x in prompt.split("=== ")[1:]]
+            seen.append(sections)
+            return {"beats": [{"beat_id": bid, **{k: 3 for k in prompt_qa.CRITERIA}, "problems": ["meh"],
+                               "rewrite_action": "Viv and Zoom-Bot watch three big bubbles float by.",
+                               "rewrite_end_state": "Viv and Zoom-Bot smile, holding still."} for bid in sections]}
+        result = prompt_qa.run("ep990", episodes_dir=self.tmp / "episodes", ask=ask)
+        self.assertEqual(result["verdict"], "pass", "a 3/10 critic score on a code-clean shot does not block")
+        coded = {b["beat_id"] for b in beats if prompt_qa.code_check(b)[0]}
+        self.assertTrue(coded and all(set(x) <= coded for x in seen), (seen, coded))
+
 
     def test_unsafe_prompt_blocks_muse(self):
         ep, beats = self._episode()
@@ -336,3 +374,24 @@ class TestGivenDraft(TmpCaps):
         self.assertEqual(len(fix_attempts), 2, "two rule-fix passes, then it stops")
         with self.assertRaises(outline.OutlineNotPassed):
             outline.require_passed(self.tmp / "episodes" / "ep992")
+
+
+class TestFixCamera(unittest.TestCase):
+    def test_chained_camera_is_collapsed_in_code(self):
+        import prompt_qa
+        script = {"scenes": [{"id": 1, "camera": "Slow pan following Viv's loop around the bed."},
+                             {"id": 2, "camera": "Slow push-in, then pan left."},
+                             {"id": 3, "camera": "Hold steady."}]}
+        fixed = prompt_qa.fix_camera(script)
+        self.assertEqual([s["camera"] for s in fixed["scenes"]], ["Slow pan.", "Slow push-in.", "Hold steady."])
+        self.assertEqual(prompt_qa.script_render_errors(fixed), [])
+        self.assertEqual(script["scenes"][0]["camera"], "Slow pan following Viv's loop around the bed.")
+
+
+class TestDespell(unittest.TestCase):
+    def test_spelled_lyrics_reach_muse_as_plain_words(self):
+        import timeline_parser
+        self.assertEqual(timeline_parser.despell("B-R-U-S-H, brush, brush, brush!"), "brush, brush, brush, brush!")
+        self.assertEqual(timeline_parser.despell("Count to ten, T-E-E-T-H, teeth!"), "Count to ten, teeth, teeth!")
+        self.assertEqual(timeline_parser.despell("Up and down, up and down!"), "Up and down, up and down!")
+        self.assertEqual(timeline_parser.despell("A well-known x-ray"), "A well-known x-ray")
