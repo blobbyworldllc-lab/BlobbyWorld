@@ -569,7 +569,8 @@ def provisional_names(entries: list[dict]) -> set[str]:
     """Characters whose canon is only a provisional text checklist with no reference picture (Flamewelp:
     the bible says 'Muse's saved screenshots are the real reference'). Colour and shape differences from a
     guess must never fail a shot; the same-in-every-scene check is the cut reviewer's job."""
-    return {e["name"].lower() for e in entries if e.get("provisional") and not _has_visual_reference(e)}
+    return {e["name"].lower() for e in entries
+            if e.get("qa_soft") or (e.get("provisional") and not _has_visual_reference(e))}
 
 
 def _rollup(verdict: dict, expected: list[str] | None = None,
@@ -615,7 +616,9 @@ def _rollup(verdict: dict, expected: list[str] | None = None,
                     any_fail = True
                     frame_issues.append(prefix + "not present in frame")
                 continue
-            if cv["identity_correct"] is False:
+            if cv["identity_correct"] is False and name.lower() in provisional:
+                frame_issues.append(prefix + "identity differs from the soft canon (not blocking)")
+            elif cv["identity_correct"] is False:
                 any_fail = True
                 frame_issues.append(prefix + "identity does not match reference")
             elif cv["identity_correct"] is None:

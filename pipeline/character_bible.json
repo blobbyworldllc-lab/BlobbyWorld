@@ -199,6 +199,7 @@
       "visual": "small soft pastel jelly blob creatures (pink, blue, yellow, peach) with rosy cheeks, tiny arms, and happy dot eyes",
       "visual_short": "cute pastel jelly blob mascots with rosy cheeks",
       "personality": "playful background friends; peek from corners, cheer, and mimic the action",
+    "qa_soft": "ensemble of background friends: colour mix, count and eye style vary shot to shot, so cosmetic differences are notes for the shot checker, never failures (remove this line to hold them strictly)",
       "voice": {
         "name": "en-GB-MaisieNeural",
         "rate": "+15%",

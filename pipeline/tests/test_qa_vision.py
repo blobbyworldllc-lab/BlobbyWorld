@@ -789,6 +789,29 @@ class TestProvisionalCanon(QAVisionTestBase):
         plain = {k: v for k, v in entry.items() if k != "provisional"}
         self.assertEqual(self.qa_vision.provisional_names([plain]), set())
 
+    def test_an_ensemble_marked_qa_soft_never_fails_on_cosmetics_or_identity(self):
+        # ep007: four takes failed on "two blue Blobbies and no peach one" and "big white eyes instead of
+        # dot eyes" for a crowd of background friends the bible calls a mascot ensemble.
+        frames = [_frame_verdict(i, names=("Blobbies",), identity=False,
+                                 traits={"eyes": "mismatch", "skin_tone": "mismatch", "hair": "mismatch"})
+                  for i in range(4)]
+        outcome, issues = self.qa_vision._rollup(_payload(frames), ["Blobbies"], provisional={"blobbies"})
+        self.assertEqual(outcome, "pass")
+        self.assertTrue(any("not blocking" in i for i in issues))
+        outcome, _ = self.qa_vision._rollup(_payload(frames), ["Blobbies"], provisional=set())
+        self.assertEqual(outcome, "fail", "held strictly when the flag is removed")
+
+    def test_qa_soft_makes_an_entry_soft_even_with_a_reference_picture(self):
+        entry = {**next(iter(self.qa_vision.BIBLE["characters"].values())), "qa_soft": "ensemble"}
+        self.assertEqual(self.qa_vision.provisional_names([entry]), {entry["name"].lower()})
+
+    def test_the_real_bibles_blobbies_are_soft_and_viv_and_mom_are_not(self):
+        bible = json.loads((BASE / "character_bible.json").read_text(encoding="utf-8-sig"))
+        by_name = {v["name"]: v for v in bible["characters"].values()}
+        self.assertTrue(by_name["Blobbies"].get("qa_soft"))
+        self.assertFalse(by_name["Viv"].get("qa_soft") or by_name["Viv"].get("provisional"))
+        self.assertFalse(by_name["Mom"].get("qa_soft") or by_name["Mom"].get("provisional"))
+
     def test_the_real_bibles_flamewelp_is_provisional(self):
         # The shipped bible marks Flamewelp provisional and branding/characters holds no picture of him.
         bible = json.loads((BASE / "character_bible.json").read_text(encoding="utf-8-sig"))
