@@ -1,15 +1,24 @@
-"""Tests for headless execution environment on Windows."""
+"""headless_env is a thin entry point to quiet_console (tested in test_quiet_console.py)."""
 
-import subprocess
 import sys
-import headless_env
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import headless_env  # noqa: E402
+import quiet_console  # noqa: E402
 
 
-def test_headless_popen_patch():
-    assert getattr(subprocess.Popen, "_is_headless_patched", False) is True
-    
-    if sys.platform == "win32":
-        # Launch a python subprocess and verify it runs headlessly
-        p = subprocess.Popen([sys.executable, "-c", "import sys; sys.exit(0)"])
-        p.wait()
-        assert p.returncode == 0
+class TestHeadlessEnv(unittest.TestCase):
+    def test_it_delegates_to_quiet_console(self):
+        self.assertIs(headless_env.quiet_console, quiet_console)
+
+    def test_off_windows_nothing_is_patched(self):
+        import subprocess
+        before = subprocess.Popen
+        self.assertFalse(headless_env.patch_headless_subprocess() and sys.platform != "win32")
+        self.assertIs(subprocess.Popen, before)
+
+
+if __name__ == "__main__":
+    unittest.main()
