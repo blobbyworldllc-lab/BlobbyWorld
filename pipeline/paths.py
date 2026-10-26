@@ -11,7 +11,14 @@ Usage:
 """
 
 import os
+import sys
 from pathlib import Path
+
+if str(Path(__file__).parent) not in sys.path:  # importable as pipeline.paths too
+    sys.path.insert(0, str(Path(__file__).parent))
+import quiet_console  # noqa: E402
+
+quiet_console.install()  # no stray console windows on Windows (see quiet_console.py)
 
 ROOT = Path(os.environ.get("BLOBBY_ROOT") or Path(__file__).resolve().parent.parent)
 

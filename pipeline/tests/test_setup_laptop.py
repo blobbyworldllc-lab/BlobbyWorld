@@ -110,3 +110,31 @@ class TestAnalyticsTask(unittest.TestCase):
             self.sl.schedule_analytics(report, fix=True)
         self.assertFalse(any("/Create" in c for c in calls))
         self.assertEqual(report.rows[-1]["state"], "ok")
+
+
+class TestSignInCooldown(unittest.TestCase):
+    """A loop re-running setup opened a new Claude sign-in tab every few seconds."""
+
+    def test_a_second_sign_in_within_the_hour_is_refused_and_after_it_is_allowed(self):
+        sys.path.insert(0, str(ROOT / "pipeline"))
+        import setup_laptop
+        tmp = Path(tempfile.mkdtemp())
+        with mock.patch.object(setup_laptop, "ROOT", tmp):
+            self.assertTrue(setup_laptop.sign_in_allowed("claude", now=1000.0))
+            self.assertFalse(setup_laptop.sign_in_allowed("claude", now=1010.0))
+            self.assertFalse(setup_laptop.sign_in_allowed("claude", now=1000.0 + 3599))
+            self.assertTrue(setup_laptop.sign_in_allowed("claude", now=1000.0 + 3601))
+            self.assertTrue(setup_laptop.sign_in_allowed("youtube", now=1010.0), "each service has its own clock")
+
+    def test_check_claude_opens_the_browser_once_however_often_it_runs(self):
+        sys.path.insert(0, str(ROOT / "pipeline"))
+        import setup_laptop
+        tmp = Path(tempfile.mkdtemp())
+        opened = []
+        fake_status = subprocess.CompletedProcess([], 0, '{"loggedIn": false}', "")
+        with mock.patch.object(setup_laptop, "ROOT", tmp), mock.patch.object(setup_laptop.shutil, "which", return_value="claude"), \
+                mock.patch.object(setup_laptop, "run", return_value=fake_status), \
+                mock.patch.object(setup_laptop.subprocess, "run", side_effect=lambda *a, **k: opened.append(a)):
+            for _ in range(20):
+                setup_laptop.check_claude(setup_laptop.Report(), fix=True, interactive=True)
+        self.assertEqual(len(opened), 1)

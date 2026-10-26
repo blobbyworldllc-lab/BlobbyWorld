@@ -63,3 +63,7 @@ pipeline/llm_timings.jsonl
 !pipeline/episodes/**/review/*.jpg
 !pipeline/episodes/**/review/review.json
 !pipeline/episodes/**/episode_review.json
+
+# sign-in cooldown stamps (setup_laptop.py)
+.signin_*_opened
+.claude_signed_out

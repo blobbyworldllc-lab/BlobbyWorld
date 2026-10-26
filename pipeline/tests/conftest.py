@@ -6,6 +6,7 @@ Patching each test by hand is easy to forget, so it's done here for all of
 them; test_learning_data_is_real checks the real files stay clean.
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -55,3 +56,15 @@ def _fresh_speed_budget():
     speed_budget.reset()
     yield
     speed_budget.reset()
+
+
+def local_tests_blocked(os_name: str, env: dict) -> bool:
+    """The full suite runs in GitHub Actions on every push and in cloud sessions, not on the Windows laptop:
+    there it launched hundreds of console windows and kept the laptop busy for minutes."""
+    return os_name == "nt" and not env.get("CI") and not env.get("BLOBBY_LOCAL_TESTS")
+
+
+def pytest_configure(config):
+    if local_tests_blocked(os.name, os.environ):
+        pytest.exit("The test suite is not run on the laptop. GitHub Actions runs it on every push and pull "
+                    "request; wait for that result. (Owner override: set BLOBBY_LOCAL_TESTS=1.)", returncode=5)
