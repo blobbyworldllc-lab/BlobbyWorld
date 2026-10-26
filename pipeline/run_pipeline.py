@@ -27,6 +27,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = Path(__file__).parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
+import headless_env  # noqa: F401
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 APPROVED = BASE / "queue" / "approved"
 

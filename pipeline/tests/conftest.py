@@ -15,6 +15,7 @@ import pytest
 PIPELINE = str(Path(__file__).resolve().parent.parent)
 if PIPELINE not in sys.path:  # so a single test file runs on its own too
     sys.path.insert(0, PIPELINE)
+import headless_env  # noqa: F401
 
 
 @pytest.fixture(autouse=True)
