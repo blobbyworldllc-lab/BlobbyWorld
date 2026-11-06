@@ -1,0 +1,29 @@
+{
+  "video": {
+    "video_id": "SsBNKohRrVQ",
+    "title": "Day 1 of 25! Pip's Christmas Countdown 🐧⭐ #Shorts",
+    "published_at": "2026-11-01T04:27:10Z",
+    "seconds": 23,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-11-06T20:03:32+00:00",
+      "period": [
+        "2026-11-01",
+        "2026-11-03"
+      ],
+      "kpis": {
+        "views": 4,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 23,
+        "averageViewPercentage": 100.87000000000002,
+        "subscribersGained": 0,
+        "likes": 1
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

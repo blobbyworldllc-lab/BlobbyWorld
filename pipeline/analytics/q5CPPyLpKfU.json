@@ -105,6 +105,55 @@
           "relative": 0.8441
         }
       ]
+    },
+    "28d": {
+      "taken_at": "2026-11-06T20:03:32+00:00",
+      "period": [
+        "2026-10-08",
+        "2026-11-05"
+      ],
+      "kpis": {
+        "views": 59,
+        "estimatedMinutesWatched": 109,
+        "averageViewDuration": 111,
+        "averageViewPercentage": 70.42,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [
+        {
+          "time": "0:53",
+          "seconds": 53.7,
+          "change": -0.5272
+        },
+        {
+          "time": "0:06",
+          "seconds": 6.3,
+          "change": -0.0364
+        },
+        {
+          "time": "0:07",
+          "seconds": 7.9,
+          "change": -0.0364
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:47",
+          "seconds": 47.4,
+          "relative": 0.8619
+        },
+        {
+          "time": "0:45",
+          "seconds": 45.8,
+          "relative": 0.8606
+        },
+        {
+          "time": "0:48",
+          "seconds": 49.0,
+          "relative": 0.85795
+        }
+      ]
     }
   }
 }
