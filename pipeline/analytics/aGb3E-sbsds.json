@@ -1,0 +1,29 @@
+{
+  "video": {
+    "video_id": "aGb3E-sbsds",
+    "title": "Day 6: Snowman Building Fun! ⛄️ Preschool Holiday Activity #Shorts",
+    "published_at": "2026-11-05T21:58:19Z",
+    "seconds": 23,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-11-08T18:23:28+00:00",
+      "period": [
+        "2026-11-05",
+        "2026-11-07"
+      ],
+      "kpis": {
+        "views": 3,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 13,
+        "averageViewPercentage": 57.52,
+        "subscribersGained": 0,
+        "likes": 1
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

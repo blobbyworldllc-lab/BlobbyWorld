@@ -1,0 +1,29 @@
+{
+  "video": {
+    "video_id": "mZRKEG0p5eQ",
+    "title": "Day 4: Winter Sledding Adventure! Screen-Free Bedtime Routine #Shorts",
+    "published_at": "2026-11-05T19:32:54Z",
+    "seconds": 25,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-11-08T18:23:28+00:00",
+      "period": [
+        "2026-11-05",
+        "2026-11-07"
+      ],
+      "kpis": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 19,
+        "averageViewPercentage": 77.24,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

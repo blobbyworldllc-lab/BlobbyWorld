@@ -1,0 +1,29 @@
+{
+  "video": {
+    "video_id": "2HX2XnZ4ans",
+    "title": "Day 5: Baking Christmas Cookies! Toddler Coloring Countdown #Shorts",
+    "published_at": "2026-11-05T19:33:35Z",
+    "seconds": 22,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-11-08T18:23:28+00:00",
+      "period": [
+        "2026-11-05",
+        "2026-11-07"
+      ],
+      "kpis": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 20,
+        "averageViewPercentage": 95.05,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

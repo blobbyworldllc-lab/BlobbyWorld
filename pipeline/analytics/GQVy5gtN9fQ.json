@@ -1,0 +1,61 @@
+{
+  "video": {
+    "video_id": "GQVy5gtN9fQ",
+    "title": "Pip Goes Sledding! ❄️ Cutest Christmas Sled Ride",
+    "published_at": "2026-11-05T19:36:13Z",
+    "seconds": 11,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-11-08T18:23:28+00:00",
+      "period": [
+        "2026-11-05",
+        "2026-11-07"
+      ],
+      "kpis": {
+        "views": 21,
+        "estimatedMinutesWatched": 2,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 108.09,
+        "subscribersGained": 0,
+        "likes": 1
+      },
+      "drops": [
+        {
+          "time": "0:10",
+          "seconds": 10.1,
+          "change": -0.7
+        },
+        {
+          "time": "0:01",
+          "seconds": 1.1,
+          "change": -0.1
+        },
+        {
+          "time": "0:03",
+          "seconds": 3.2,
+          "change": -0.1
+        }
+      ],
+      "holds": [
+        {
+          "time": "0:00",
+          "seconds": 0.4,
+          "relative": 0.66065
+        },
+        {
+          "time": "0:00",
+          "seconds": 0.6,
+          "relative": 0.65655
+        },
+        {
+          "time": "0:00",
+          "seconds": 0.7,
+          "relative": 0.6526
+        }
+      ]
+    }
+  }
+}

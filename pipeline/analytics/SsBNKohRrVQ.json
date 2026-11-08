@@ -1,7 +1,7 @@
 {
   "video": {
     "video_id": "SsBNKohRrVQ",
-    "title": "Day 1 of 25! Pip's Christmas Countdown 🐧⭐ #Shorts",
+    "title": "Day 1: Can Your Toddler Find the Star? Pip's Christmas Countdown #Shorts",
     "published_at": "2026-11-01T04:27:10Z",
     "seconds": 23,
     "is_short": true,
@@ -21,6 +21,23 @@
         "averageViewPercentage": 100.87000000000002,
         "subscribersGained": 0,
         "likes": 1
+      },
+      "drops": [],
+      "holds": []
+    },
+    "7d": {
+      "taken_at": "2026-11-08T18:23:28+00:00",
+      "period": [
+        "2026-11-01",
+        "2026-11-08"
+      ],
+      "kpis": {
+        "views": 5,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 23,
+        "averageViewPercentage": 100.87000000000002,
+        "subscribersGained": 0,
+        "likes": 0
       },
       "drops": [],
       "holds": []
