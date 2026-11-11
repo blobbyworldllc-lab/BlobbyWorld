@@ -1,0 +1,29 @@
+{
+  "video": {
+    "video_id": "NuFvuM8Q2bg",
+    "title": "Pip Goes Ice Skating! Toddler Christmas Bedtime Fun #Shorts",
+    "published_at": "2026-11-09T05:38:50Z",
+    "seconds": 10,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-11-11T20:14:17+00:00",
+      "period": [
+        "2026-11-09",
+        "2026-11-11"
+      ],
+      "kpis": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 5,
+        "averageViewPercentage": 59,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

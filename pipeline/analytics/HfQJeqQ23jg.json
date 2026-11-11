@@ -1,0 +1,29 @@
+{
+  "video": {
+    "video_id": "HfQJeqQ23jg",
+    "title": "Pip Goes Sledding! Cutest Toddler Christmas Sled Ride #Shorts",
+    "published_at": "2026-11-09T05:38:39Z",
+    "seconds": 10,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-11-11T20:14:17+00:00",
+      "period": [
+        "2026-11-09",
+        "2026-11-11"
+      ],
+      "kpis": {
+        "views": 7,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 10,
+        "averageViewPercentage": 100.47,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}

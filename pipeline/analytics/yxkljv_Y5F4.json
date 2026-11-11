@@ -1,0 +1,29 @@
+{
+  "video": {
+    "video_id": "yxkljv_Y5F4",
+    "title": "Pip Decorates the Christmas Tree! Holiday Bedtime Magic #Shorts",
+    "published_at": "2026-11-09T05:38:44Z",
+    "seconds": 10,
+    "is_short": true,
+    "privacy": "public"
+  },
+  "snapshots": {
+    "48h": {
+      "taken_at": "2026-11-11T20:14:17+00:00",
+      "period": [
+        "2026-11-09",
+        "2026-11-11"
+      ],
+      "kpis": {
+        "views": 17,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 6,
+        "averageViewPercentage": 66.9,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
+    }
+  }
+}
