@@ -41,6 +41,23 @@
       },
       "drops": [],
       "holds": []
+    },
+    "28d": {
+      "taken_at": "2026-11-12T20:52:28+00:00",
+      "period": [
+        "2026-10-15",
+        "2026-11-12"
+      ],
+      "kpis": {
+        "views": 7,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 10,
+        "averageViewPercentage": 53.900000000000006,
+        "subscribersGained": 0,
+        "likes": 0
+      },
+      "drops": [],
+      "holds": []
     }
   }
 }
