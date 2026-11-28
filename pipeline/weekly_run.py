@@ -499,6 +499,18 @@ def _notify(text: str) -> None:
     exe = shutil.which("vnotify")  # the VM's Telegram gateway (vijay-ops)
     if exe:
         subprocess.run([exe, text[:3500]], capture_output=True, timeout=60)
+        return
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "8776642470")
+    if token and chat_id:
+        try:
+            import urllib.request
+            payload = json.dumps({"chat_id": chat_id, "text": text[:4000], "disable_web_page_preview": False}).encode("utf-8")
+            req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage",
+                                         data=payload, headers={"Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=15)
+        except Exception as e:
+            print(f"Telegram notify warning: {e}", file=sys.stderr)
 
 
 def main(argv=None) -> int:
