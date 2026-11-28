@@ -1,0 +1,60 @@
+{
+  "note": "Weekly batches run by pipeline/weekly_run.py on the VM (Sunday cron). Everything uploads PRIVATE + made for kids; a batch goes public only with `weekly_run.py release --week N --approved-by NAME` after the owner approves it. Song files come from the media library (pipeline/push_media.py). The new songs themselves are still made on the laptop (Muse); their working slugs here are placeholders until the laptop pipeline names them.",
+  "timezone": "America/New_York",
+  "min_minutes": 25,
+  "max_minutes": 40,
+  "songs": {
+    "dont-kill-bugs-herpet": "Don't Kill Bugs, Herpet!",
+    "summer-camp-song": "The Summer Camp Song",
+    "zoom-around-the-room": "Zoom Around the Room! Clean-Up Song + Freeze Dance",
+    "rescue-team-go": "Rescue Team Go! Fire Truck, Ambulance & Freeze Dance",
+    "oops-we-won": "Oops, We Won! Robot Race Car Action Song",
+    "grand-speedway-race": "The Grand Speedway Race! Roomba Race Car Song",
+    "my-turn-your-turn": "My Turn, Your Turn! Taking Turns Song",
+    "saying-sorry": "Saying Sorry Song",
+    "brave-little-night": "Brave Little Night Bedtime Song",
+    "sort-it-out": "Sort It Out! Color Sorting Clean-Up Song"
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "upload": "2026-12-07",
+      "new_song": "my-turn-your-turn",
+      "lesson": "Taking turns",
+      "compilation": {
+        "title": "Race Car & Robot Songs for Kids | Blobby World",
+        "songs": ["my-turn-your-turn", "oops-we-won", "grand-speedway-race", "rescue-team-go", "zoom-around-the-room", "summer-camp-song"]
+      }
+    },
+    {
+      "week": 2,
+      "upload": "2026-12-14",
+      "new_song": "saying-sorry",
+      "lesson": "Saying sorry and fixing it",
+      "compilation": {
+        "title": "Kindness Songs for Kids | Blobby World",
+        "songs": ["saying-sorry", "dont-kill-bugs-herpet", "my-turn-your-turn", "rescue-team-go", "zoom-around-the-room"]
+      }
+    },
+    {
+      "week": 3,
+      "upload": "2026-12-21",
+      "new_song": "brave-little-night",
+      "lesson": "Not scared of the dark",
+      "compilation": {
+        "title": "Calm Bedtime Songs for Kids | Blobby World",
+        "songs": ["brave-little-night", "summer-camp-song", "saying-sorry", "my-turn-your-turn"]
+      }
+    },
+    {
+      "week": 4,
+      "upload": "2026-12-28",
+      "new_song": "sort-it-out",
+      "lesson": "Tidying and sorting by color",
+      "compilation": {
+        "title": "Clean Up & Sharing Songs for Kids | Best of Blobby World",
+        "songs": ["sort-it-out", "my-turn-your-turn", "saying-sorry", "brave-little-night", "dont-kill-bugs-herpet", "zoom-around-the-room", "oops-we-won", "grand-speedway-race", "rescue-team-go", "summer-camp-song"]
+      }
+    }
+  ]
+}

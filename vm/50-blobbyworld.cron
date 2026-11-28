@@ -1,0 +1,8 @@
+# BLOBBY WORLD — weekly YouTube batch (repo: blobbyworldllc-lab/BlobbyWorld, pipeline/weekly_run.py).
+# Installed by that repo's .github/workflows/deploy_vm.yml; edit it there, not on the VM.
+# Sunday 6:00 AM Eastern, when no market is open: renders the week's compilation with ffmpeg
+# (nice 19), uploads it, the new song and its Shorts PRIVATE + made for kids, and sends the
+# report by Telegram (vnotify). Nothing goes public until the owner approves the batch
+# (`weekly_run.py release`, run from the repo's "VM weekly batch" workflow).
+CRON_TZ=America/New_York
+0 6 * * 0  vrun blobbyworld logs/weekly_run.log env BLOBBY_DATA=/home/opc/blobbyworld-data /home/opc/blobbyworld-data/venv/bin/python pipeline/weekly_run.py run
