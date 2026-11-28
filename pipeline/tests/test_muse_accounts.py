@@ -172,10 +172,11 @@ class TestAccounts(unittest.TestCase):
 
     def test_muse_reset_date_ends_the_period_and_frees_a_full_account(self):
         register(acct("a"), acct("b"))
-        ma.record_report("a", {"percent_used": 95, "resets_at": "2026-11-01"})
-        self.assertEqual(ma._parse_date("2026-11-01").tzinfo, timezone.utc)
+        reset_date = (ma._now() + timedelta(days=2)).replace(microsecond=0)
+        ma.record_report("a", {"percent_used": 95, "resets_at": reset_date.isoformat()})
+        self.assertEqual(ma._parse_date(reset_date.isoformat()).tzinfo, timezone.utc)
         self.assertEqual(ma.percent_used(ma.get("a")), 95.0)
-        later = datetime(2026, 11, 2, tzinfo=timezone.utc)
+        later = reset_date + timedelta(days=1)
         self.assertIsNone(ma.percent_used(ma.get("a"), later), "past Muse's reset date the usage starts again")
 
     def test_expiry_under_other_names_and_unreadable_dates(self):
