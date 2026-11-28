@@ -36,6 +36,14 @@ fi
 "$DATA/venv/bin/pip" install -q --upgrade pip
 "$DATA/venv/bin/pip" install -q google-api-python-client google-auth google-auth-oauthlib
 command -v ffmpeg >/dev/null || "$DATA/venv/bin/pip" install -q imageio-ffmpeg
+# sing-along words heard from each song (pipeline/make_lyrics.py); the weekly run
+# still works without it, just with no automatic sing-along versions
+if "$DATA/venv/bin/pip" install -q faster-whisper; then
+  HF_HOME="$DATA/models" "$DATA/venv/bin/python" -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='cpu', compute_type='int8'); print('lyrics model ready')" \
+    || echo "WARNING: lyrics model not downloaded yet; the weekly run will try again"
+else
+  echo "WARNING: faster-whisper did not install; no automatic sing-along words"
+fi
 "$DATA/venv/bin/python" -c "import sys; sys.path.insert(0, '$APP/pipeline'); import weekly_run; weekly_run.ffmpeg_exe(); print('weekly_run ready, ffmpeg ok')"
 
 # 3. job control: project owner vm, cron file, crontab

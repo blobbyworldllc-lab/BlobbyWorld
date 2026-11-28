@@ -10,6 +10,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
+import make_lyrics
 import package_episode
 import weekly_run as wr
 
@@ -76,6 +77,18 @@ def fake_media(path, mimetype):
     return path
 
 
+def no_words(path):
+    raise make_lyrics.LyricsProblem("only 0 words heard")
+
+
+def sung_words(path):
+    words, t = [], 0.0
+    for i in range(24):
+        words.append({"word": f"la{i}" + ("." if i % 6 == 5 else ""), "start": t, "end": t + 0.03, "prob": 0.9})
+        t += 0.04
+    return words
+
+
 @unittest.skipUnless(FFMPEG, "ffmpeg not installed")
 class TestWeeklyRun(unittest.TestCase):
     def setUp(self):
@@ -92,6 +105,9 @@ class TestWeeklyRun(unittest.TestCase):
         self._free = wr._free_gb
         wr._free_gb = lambda p: 100.0
         self.addCleanup(setattr, wr, "_free_gb", self._free)
+        self._tr = make_lyrics.transcribe
+        make_lyrics.transcribe = no_words
+        self.addCleanup(setattr, make_lyrics, "transcribe", self._tr)
 
     def test_run_uploads_private_made_for_kids_with_chapters(self):
         yt = FakeYouTube()
@@ -106,12 +122,64 @@ class TestWeeklyRun(unittest.TestCase):
         desc = comp["snippet"]["description"]
         self.assertIn("0:00 New Song", desc)
         self.assertIn("Song A (Sing-Along)", desc)  # a has a lyrics file
-        self.assertEqual(ws["compilation"]["chapters"], 5)  # new, a, a sing-along, b, c
+        # new, a, a sing-along, b, c, then the new song once more to get nearer 25 min
+        self.assertEqual(ws["compilation"]["chapters"], 6)
+        self.assertIn("New Song (One More Time!)", desc)
         self.assertEqual(ws["compilation"]["missing_songs"], ["gone"])
-        self.assertAlmostEqual(ws["compilation"]["seconds"], 6, delta=1)
+        self.assertAlmostEqual(ws["compilation"]["seconds"], 7.5, delta=1)
         self.assertTrue(any("under the 25 min" in n for n in ws["notes"]))
         self.assertFalse((self.data / "work" / "week1").exists())  # work files wiped
         self.assertTrue(ws["completed_at"])
+
+    def test_short_week_is_filled_from_fill_list_then_library(self):
+        plan = dict(PLAN, min_minutes=0.08, max_minutes=0.2)  # 4.8 s .. 12 s
+        week = {"week": 1, "new_song": "new", "compilation": {"songs": ["new"], "fill": ["c"]}}
+        order, _ = wr.compilation_order(week, plan, self.data / "media")
+        names = [s + label for s, label, *_ in order]
+        self.assertEqual(names[:2], ["new", "c"])  # the week's song, then its fill list
+        self.assertIn("a (Sing-Along)", names)     # then the library, sung + sing-along
+        self.assertGreaterEqual(sum(d for *_, d in order), 4.8)
+
+    def test_never_over_max_minutes(self):
+        plan = dict(PLAN, min_minutes=0.04, max_minutes=0.05)  # at most 3 s
+        week = {"week": 1, "new_song": "new", "compilation": {"songs": ["new", "a", "b", "c"]}}
+        order, _ = wr.compilation_order(week, plan, self.data / "media")
+        self.assertEqual([s + label for s, label, *_ in order], ["new", "a"])
+        self.assertLessEqual(sum(d for *_, d in order), 3)
+
+    def test_later_weeks_new_song_is_not_used_early(self):
+        plan = dict(PLAN, weeks=[{"week": 1, "new_song": "new"}, {"week": 2, "new_song": "c"}])
+        week = {"week": 1, "new_song": "new", "compilation": {"songs": ["new"], "fill": ["c"]}}
+        order, _ = wr.compilation_order(week, plan, self.data / "media")
+        self.assertNotIn("c", [s for s, *_ in order])
+
+    def test_lyrics_made_once_and_hand_made_wins(self):
+        lib = self.data / "media"
+        calls = []
+
+        def tr(path):
+            calls.append(path.name)
+            return sung_words(path)
+        got = wr.ensure_lyrics(["new", "a", "b"], lib, tr)
+        self.assertEqual(got, {"new": "made", "a": "hand-made", "b": "made"})
+        srt = (lib / "song--new.auto.srt").read_text(encoding="utf-8")
+        self.assertIn("00:00:00,000 --> ", srt)
+        self.assertEqual(wr.song_files(lib, "new")[1].name, "song--new.auto.srt")
+        self.assertEqual(wr.song_files(lib, "a")[1].name, "song--a.srt")
+        self.assertEqual(wr.ensure_lyrics(["new"], lib, tr), {"new": "automatic"})
+        self.assertEqual(len(calls), 2)  # not heard again
+
+    def test_song_without_usable_words_is_not_retried(self):
+        lib = self.data / "media"
+        calls = []
+
+        def tr(path):
+            calls.append(1)
+            return no_words(path)
+        self.assertEqual(wr.ensure_lyrics(["c"], lib, tr), {"c": "only 0 words heard"})
+        wr.ensure_lyrics(["c"], lib, tr)
+        self.assertEqual(len(calls), 1)
+        self.assertIsNone(wr.song_files(lib, "c")[1])
 
     def test_rerun_never_uploads_twice(self):
         yt = FakeYouTube()
@@ -121,6 +189,8 @@ class TestWeeklyRun(unittest.TestCase):
         self.assertEqual(len(yt.inserts), n)
 
     def test_too_few_songs_stops_before_any_upload(self):
+        for slug in ("b", "c", "new"):  # a library this thin cannot fill a compilation
+            (self.data / "media" / f"song--{slug}.mp4").unlink()
         yt = FakeYouTube()
         with self.assertRaises(wr.WeeklyStop):
             wr.run_week(PLAN["weeks"][1], PLAN, self.data, yt=yt, media=fake_media)

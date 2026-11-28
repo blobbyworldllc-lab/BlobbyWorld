@@ -5,4 +5,4 @@
 # report by Telegram (vnotify). Nothing goes public until the owner approves the batch
 # (`weekly_run.py release`, run from the repo's "VM weekly batch" workflow).
 CRON_TZ=America/New_York
-0 6 * * 0  vrun blobbyworld logs/weekly_run.log env BLOBBY_DATA=/home/opc/blobbyworld-data /home/opc/blobbyworld-data/venv/bin/python pipeline/weekly_run.py run
+0 6 * * 0  vrun blobbyworld logs/weekly_run.log env BLOBBY_DATA=/home/opc/blobbyworld-data HF_HOME=/home/opc/blobbyworld-data/models /home/opc/blobbyworld-data/venv/bin/python pipeline/weekly_run.py run

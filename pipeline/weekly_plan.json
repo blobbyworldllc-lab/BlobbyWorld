@@ -4,7 +4,7 @@
   "min_minutes": 25,
   "max_minutes": 40,
   "songs": {
-    "dont-kill-bugs-herpet": "Don't Kill Bugs, Herpet!",
+    "dont-kill-bugs": "Don't Kill Bugs! Be Kind to Bugs Song",
     "summer-camp-song": "The Summer Camp Song",
     "zoom-around-the-room": "Zoom Around the Room! Clean-Up Song + Freeze Dance",
     "rescue-team-go": "Rescue Team Go! Fire Truck, Ambulance & Freeze Dance",
@@ -23,7 +23,17 @@
       "lesson": "Taking turns",
       "compilation": {
         "title": "Race Car & Robot Songs for Kids | Blobby World",
-        "songs": ["my-turn-your-turn", "oops-we-won", "grand-speedway-race", "rescue-team-go", "zoom-around-the-room", "summer-camp-song"]
+        "songs": [
+          "my-turn-your-turn",
+          "oops-we-won",
+          "grand-speedway-race",
+          "rescue-team-go",
+          "zoom-around-the-room",
+          "summer-camp-song"
+        ],
+        "fill": [
+          "dont-kill-bugs"
+        ]
       }
     },
     {
@@ -33,7 +43,18 @@
       "lesson": "Saying sorry and fixing it",
       "compilation": {
         "title": "Kindness Songs for Kids | Blobby World",
-        "songs": ["saying-sorry", "dont-kill-bugs-herpet", "my-turn-your-turn", "rescue-team-go", "zoom-around-the-room"]
+        "songs": [
+          "saying-sorry",
+          "dont-kill-bugs",
+          "my-turn-your-turn",
+          "rescue-team-go",
+          "zoom-around-the-room"
+        ],
+        "fill": [
+          "oops-we-won",
+          "summer-camp-song",
+          "grand-speedway-race"
+        ]
       }
     },
     {
@@ -43,7 +64,17 @@
       "lesson": "Not scared of the dark",
       "compilation": {
         "title": "Calm Bedtime Songs for Kids | Blobby World",
-        "songs": ["brave-little-night", "summer-camp-song", "saying-sorry", "my-turn-your-turn"]
+        "songs": [
+          "brave-little-night",
+          "summer-camp-song",
+          "saying-sorry",
+          "my-turn-your-turn"
+        ],
+        "fill": [
+          "dont-kill-bugs",
+          "zoom-around-the-room",
+          "rescue-team-go"
+        ]
       }
     },
     {
@@ -53,8 +84,21 @@
       "lesson": "Tidying and sorting by color",
       "compilation": {
         "title": "Clean Up & Sharing Songs for Kids | Best of Blobby World",
-        "songs": ["sort-it-out", "my-turn-your-turn", "saying-sorry", "brave-little-night", "dont-kill-bugs-herpet", "zoom-around-the-room", "oops-we-won", "grand-speedway-race", "rescue-team-go", "summer-camp-song"]
+        "songs": [
+          "sort-it-out",
+          "my-turn-your-turn",
+          "saying-sorry",
+          "brave-little-night",
+          "dont-kill-bugs",
+          "zoom-around-the-room",
+          "oops-we-won",
+          "grand-speedway-race",
+          "rescue-team-go",
+          "summer-camp-song"
+        ],
+        "fill": []
       }
     }
-  ]
+  ],
+  "length_note": "Each compilation: the week's songs sung, then as sing-alongs; if under min_minutes, songs from 'fill' then the rest are added, then the new song once more; never over max_minutes. A later week's new song is never used before its own week."
 }

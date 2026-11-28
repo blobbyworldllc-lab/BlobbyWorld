@@ -3,9 +3,11 @@ The weekly batch, run unattended on the VM (cron, Sunday morning Eastern).
 
   run      Pick the week due (weekly_plan.json: upload day within the next 7 days),
            render the compilation with ffmpeg from the media library (each song,
-           plus a sing-along version with burned-in words where a lyrics .srt is
-           there), upload the compilation, the week's new song and its Shorts as
-           PRIVATE + made for kids, and write a short report.
+           then a sing-along version with burned-in words), filled from the rest
+           of the library to 25-40 minutes, upload the compilation, the week's new
+           song and its Shorts as PRIVATE + made for kids, and write a short report.
+           Sing-along words come from a hand-made .srt, or are heard from the song
+           itself the first time (make_lyrics.py, faster-whisper).
   release  Make an approved week public. Needs --approved-by: nothing goes public
            without the owner's approval (pipeline/upload_policy.py).
   status   Print what each week has uploaded and released.
@@ -19,7 +21,8 @@ and never uploads anything twice. Work files are deleted after the uploads.
 
 Data folder: $BLOBBY_DATA (VM: /home/opc/blobbyworld-data), holding
   media/song--<slug>.mp4      a finished song (episode master)
-  media/song--<slug>.srt      optional words for its sing-along version
+  media/song--<slug>.srt      optional hand-made words for its sing-along version
+  media/song--<slug>.auto.srt words heard from the song (made here when there is no .srt)
   media/week<N>--short_<k>.mp4  optional Shorts for week N's new song
   token.json                  the YouTube sign-in (written by the deploy)
   weekly_state.json, reports/week<N>.md
@@ -196,36 +199,119 @@ def stamp(seconds: float) -> str:
 # --------------------------------------------------------------------------
 
 def song_files(media: Path, slug: str) -> tuple[Path | None, Path | None]:
-    mp4, srt = media / f"song--{slug}.mp4", media / f"song--{slug}.srt"
-    return (mp4 if mp4.exists() else None), (srt if srt.exists() else None)
+    """The song and its words: a hand-made .srt wins over the automatic .auto.srt."""
+    mp4 = media / f"song--{slug}.mp4"
+    srt = next((p for p in (media / f"song--{slug}.srt", media / f"song--{slug}.auto.srt") if p.exists()), None)
+    return (mp4 if mp4.exists() else None), srt
+
+
+def ensure_lyrics(slugs: list[str], media: Path, transcriber=None) -> dict:
+    """Make the automatic sing-along words for each song that has none yet.
+    Returns {slug: "made" | "hand-made" | "automatic" | "<why not>"}. A song that
+    gave no usable words is not tried again until its file changes."""
+    import make_lyrics
+    transcriber = transcriber or make_lyrics.transcribe
+    result = {}
+    for slug in dict.fromkeys(slugs):
+        mp4 = media / f"song--{slug}.mp4"
+        if not mp4.exists():
+            continue
+        if (media / f"song--{slug}.srt").exists():
+            result[slug] = "hand-made"
+            continue
+        auto = media / f"song--{slug}.auto.srt"
+        if auto.exists() and auto.stat().st_mtime >= mp4.stat().st_mtime:
+            result[slug] = "automatic"
+            continue
+        skip = media / f"song--{slug}.nolyrics.txt"
+        if skip.exists() and skip.stat().st_mtime >= mp4.stat().st_mtime:
+            result[slug] = skip.read_text(encoding="utf-8").strip()
+            continue
+        try:
+            make_lyrics.make(mp4, auto, transcriber)
+            skip.unlink(missing_ok=True)
+            result[slug] = "made"
+        except make_lyrics.LyricsProblem as e:
+            if "not installed" not in str(e):
+                skip.write_text(str(e), encoding="utf-8")
+            result[slug] = str(e)
+    return result
+
+
+def compilation_order(week: dict, plan: dict, media: Path) -> tuple[list[tuple], list[str]]:
+    """Which parts go in, in order: (slug, label, words file, seconds).
+
+    The week's own songs come first, each sung and then as a sing-along. If that
+    is shorter than min_minutes, more songs from the library are added (the
+    week's "fill" list first, then the rest), then the new song once more, until
+    the target is reached. Nothing is added that would pass max_minutes."""
+    lo, hi = plan.get("min_minutes", 25) * 60, plan.get("max_minutes", 40) * 60
+    order, missing, used, t = [], [], set(), 0.0
+    secs = {}
+
+    def length(slug, mp4):
+        if slug not in secs:
+            secs[slug] = probe(mp4)["seconds"]
+        return secs[slug]
+
+    def add(slug, filler):
+        nonlocal t
+        mp4, srt = song_files(media, slug)
+        if not mp4:
+            if not filler:
+                missing.append(slug)
+            return
+        d = length(slug, mp4)
+        for label, words in [("", None)] + ([(" (Sing-Along)", srt)] if srt else []):
+            if filler and t >= lo:
+                break
+            if t + d > hi:
+                continue
+            order.append((slug, label, words, d))
+            t += d
+        used.add(slug)
+
+    for slug in week["compilation"]["songs"]:
+        add(slug, filler=False)
+    later = {w["new_song"] for w in plan["weeks"] if w["week"] > week["week"]}
+    if t < lo:
+        for slug in list(week["compilation"].get("fill", [])) + list(plan["songs"]):
+            if t >= lo:
+                break
+            if slug not in used and slug not in later:
+                add(slug, filler=True)
+    new = week["new_song"]
+    mp4, _ = song_files(media, new)
+    if t < lo and mp4 and t + length(new, mp4) <= hi:
+        order.append((new, " (One More Time!)", None, secs[new]))
+    return order, missing
 
 
 def build_compilation(week: dict, plan: dict, media: Path, work: Path) -> dict:
     """Render the compilation. Returns file, seconds, chapters and what was missing."""
     work.mkdir(parents=True, exist_ok=True)
-    parts, chapters, missing, no_words = [], [], [], []
+    order, missing = compilation_order(week, plan, media)
+    parts, chapters, no_words, added = [], [], [], []
+    listed = set(week["compilation"]["songs"])
     t = 0.0
-    for slug in week["compilation"]["songs"]:
-        name = plan["songs"].get(slug, slug)
-        mp4, srt = song_files(media, slug)
-        if not mp4:
-            missing.append(slug)
-            continue
-        versions = [("", None)] + ([(" (Sing-Along)", srt)] if srt else [])
-        if not srt:
+    for slug in dict.fromkeys(s for s, *_ in order):
+        if not song_files(media, slug)[1]:
             no_words.append(slug)
-        for label, words in versions:
-            part = work / f"part{len(parts):02d}.mp4"
-            try:
-                normalize(mp4, part, words)
-            except WeeklyStop:
-                if not words:
-                    raise
-                no_words.append(f"{slug} (words could not be drawn: ffmpeg has no subtitles filter)")
-                continue
-            chapters.append((t, f"{name}{label}"))
-            t += probe(part)["seconds"]
-            parts.append(part)
+        if slug not in listed:
+            added.append(slug)
+    for slug, label, words, _ in order:
+        name = plan["songs"].get(slug, slug)
+        part = work / f"part{len(parts):02d}.mp4"
+        try:
+            normalize(media / f"song--{slug}.mp4", part, words)
+        except WeeklyStop:
+            if not words:
+                raise
+            no_words.append(f"{slug} (words could not be drawn: ffmpeg has no subtitles filter)")
+            continue
+        chapters.append((t, f"{name}{label}"))
+        t += probe(part)["seconds"]
+        parts.append(part)
     if len(parts) < 3:
         raise WeeklyStop(f"only {len(parts)} song file(s) in the media library for this compilation; "
                          f"missing: {', '.join(missing) or 'none'} (push them with pipeline/push_media.py)")
@@ -234,7 +320,7 @@ def build_compilation(week: dict, plan: dict, media: Path, work: Path) -> dict:
     for p in parts:
         p.unlink(missing_ok=True)
     return {"file": out, "seconds": probe(out)["seconds"], "chapters": chapters,
-            "missing": missing, "no_words": no_words}
+            "missing": missing, "no_words": no_words, "added": added}
 
 
 def compilation_description(week: dict, comp: dict) -> str:
@@ -288,7 +374,8 @@ def _free_gb(path: Path) -> float:
     return shutil.disk_usage(path).free / 1e9
 
 
-def run_week(week: dict, plan: dict, data: Path, yt=None, media=_media, dry_run=False) -> dict:
+def run_week(week: dict, plan: dict, data: Path, yt=None, media=_media, dry_run=False,
+             transcriber=None) -> dict:
     state_file = data / "weekly_state.json"
     state = _read(state_file, {})
     key = f"week{week['week']}"
@@ -320,13 +407,21 @@ def run_week(week: dict, plan: dict, data: Path, yt=None, media=_media, dry_run=
 
     comp = None
     if "compilation" not in ws["uploads"]:
+        lyrics = ensure_lyrics(list(week["compilation"]["songs"]) + list(week["compilation"].get("fill", []))
+                               + list(plan["songs"]), lib, transcriber)
+        auto = [s for s, v in lyrics.items() if v in ("made", "automatic")]
+        if auto:
+            ws["notes"].append("Sing-along words were made automatically for: " + ", ".join(auto)
+                               + ". Check them in the private compilation before release.")
         comp = build_compilation(week, plan, lib, work)
         mins = comp["seconds"] / 60
         ws["compilation"] = {"seconds": round(comp["seconds"]), "chapters": len(comp["chapters"]),
-                             "missing_songs": comp["missing"], "no_sing_along": comp["no_words"]}
+                             "missing_songs": comp["missing"], "no_sing_along": comp["no_words"],
+                             "songs_added_to_reach_length": comp["added"]}
         if mins < plan.get("min_minutes", 25):
             ws["notes"].append(f"Compilation is {mins:.0f} min, under the {plan.get('min_minutes', 25)} min "
-                               "target; sing-along versions need a lyrics file (song--<slug>.srt).")
+                               "target: the media library needs more songs, or lyrics files for the "
+                               "songs without a sing-along (" + (", ".join(comp["no_words"]) or "none") + ").")
         if comp["missing"]:
             ws["notes"].append("Songs missing from the media library: " + ", ".join(comp["missing"]))
         save()

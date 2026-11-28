@@ -36,6 +36,23 @@ approves the week and runs `release`.
    python pipeline\push_media.py list
    ```
 
+## Length: 25 to 40 minutes
+
+Each compilation plays the week's songs, each one sung and then as a sing-along with the
+words on screen. If that comes to less than 25 minutes, more songs are added from the week's
+`fill` list in `pipeline/weekly_plan.json`, then from the rest of the library, then the new
+song once more. Nothing is added past 40 minutes, and a later week's new song is never used
+early. With about 2 minutes a song, 6 songs sung plus sing-along is about 24 minutes, so most
+weeks add one or two songs.
+
+The sing-along words are heard from each song the first time it is used (faster-whisper on
+the VM, free) and kept as `song--<slug>.auto.srt`. To fix a song's words, push a corrected
+file and it wins over the automatic one:
+
+```
+python pipeline\push_media.py song zoom-around-the-room zoom-around-the-room.srt
+```
+
 ## Releasing a week
 
 After checking the private videos in YouTube Studio, run **VM weekly batch** with

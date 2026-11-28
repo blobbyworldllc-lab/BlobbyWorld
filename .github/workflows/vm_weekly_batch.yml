@@ -59,7 +59,7 @@ jobs:
           [ -n "$WEEK" ] && args="$args --week $WEEK"
           [ "$ACTION" = release ] && args="$args --approved-by '$WHO'"
           ssh -i key -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 opc@"$VM_HOST" \
-            "cd /home/opc/blobbyworld && flock -w 600 /home/opc/blobbyworld-data/.manual.lock env BLOBBY_DATA=/home/opc/blobbyworld-data /home/opc/blobbyworld-data/venv/bin/python pipeline/weekly_run.py $args" \
+            "cd /home/opc/blobbyworld && flock -w 600 /home/opc/blobbyworld-data/.manual.lock env BLOBBY_DATA=/home/opc/blobbyworld-data HF_HOME=/home/opc/blobbyworld-data/models /home/opc/blobbyworld-data/venv/bin/python pipeline/weekly_run.py $args" \
             > out.txt 2>&1 || echo "exit code $?" >> out.txt
           rm -f key
           cat out.txt

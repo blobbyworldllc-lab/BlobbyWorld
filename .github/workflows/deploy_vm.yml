@@ -19,6 +19,7 @@ on:
       - "pipeline/weekly_run.py"
       - "pipeline/upload_policy.py"
       - "pipeline/weekly_plan.json"
+      - "pipeline/make_lyrics.py"
       - "vm/**"
       - ".github/workflows/deploy_vm.yml"
   schedule:
@@ -63,7 +64,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q numpy pillow pytest
-          python -m pytest -q pipeline/tests/test_weekly_run.py pipeline/tests/test_upload_policy.py
+          python -m pytest -q pipeline/tests/test_weekly_run.py pipeline/tests/test_make_lyrics.py pipeline/tests/test_upload_policy.py
 
       - name: Prepare SSH and the code archive
         if: steps.gate.outputs.ready == 'true'
