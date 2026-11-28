@@ -47,7 +47,7 @@ def publish_episode(video_file: str, package_file: str = None):
             'categoryId': '27' # Education
         },
         'status': {
-            'privacyStatus': 'public',
+            'privacyStatus': 'private',  # owner's rule: uploads private, see pipeline/upload_policy.py
             'selfDeclaredMadeForKids': True
         }
     }

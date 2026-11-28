@@ -6,11 +6,13 @@ Approval and YouTube publishing for a packaged episode.
   wait      Wait for your tap (or use `approve` on the laptop). Only taps
             from the configured TELEGRAM_CHAT_ID count.
   approve   Approve from the command line instead of Telegram.
-  publish   Upload, only if approved: the episode (Made for Kids, altered/
-            synthetic content declared, chapters in the description), its
-            thumbnail, add to the playlist, then the Shorts (linking back to
-            the episode, optionally released one per day), then a Telegram
-            message with the links.
+  publish   Upload, only if approved: the episode (PRIVATE, Made for Kids,
+            altered/synthetic content declared, chapters in the description),
+            its thumbnail, add to the playlist, then the Shorts (linking back
+            to the episode, also private), then a Telegram message with the
+            links. Uploads never go public here (pipeline/upload_policy.py);
+            the owner's approved weekly batch is released with
+            `weekly_run.py release`.
 
 Every finished step is saved in episodes/<ep>/publish.json, so a re-run
 continues where it stopped and never uploads anything twice.
@@ -27,7 +29,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 BASE = Path(__file__).parent
@@ -35,13 +37,12 @@ if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
 from paths import BLOBBY_PIPELINE, EPISODES  # noqa: E402
+import upload_policy  # noqa: E402
 
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 DEFAULTS = {
-    "privacy": "public",
     "category_id": "27",
     "playlist": "Blobby World Adventures for Kids",
-    "shorts_stagger_hours": 24,
     "telegram_video_limit_mb": 49,
 }
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
@@ -216,13 +217,10 @@ def _media(path: Path, mimetype: str | None = None):
     return MediaFileUpload(str(path), mimetype=mimetype, chunksize=-1, resumable=True)
 
 
-def _status(publish_at: datetime | None, s: dict) -> dict:
-    st = {"selfDeclaredMadeForKids": True, "containsSyntheticMedia": True,
-          "privacyStatus": s["privacy"]}
-    if publish_at:
-        st.update(privacyStatus="private",
-                  publishAt=publish_at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"))
-    return st
+def _status(publish_at: datetime | None = None, s: dict | None = None) -> dict:
+    """Always private and made for kids (upload_policy). publish_at is ignored on
+    purpose: a scheduled private video turns public by itself, skipping approval."""
+    return upload_policy.upload_status()
 
 
 def _upload(yt, path: Path, title: str, description: str, tags: list, status: dict, s: dict,
@@ -251,7 +249,7 @@ def _playlist_id(yt, title: str) -> str:
     created = yt.playlists().insert(part="snippet,status", body={
         "snippet": {"title": title, "defaultLanguage": "en",
                     "description": "Every Blobby World adventure, in order."},
-        "status": {"privacyStatus": "public"}}).execute()
+        "status": upload_policy.playlist_status()}).execute()
     return created["id"]
 
 
@@ -293,28 +291,25 @@ def publish(episode: str, yt=None, tg: Telegram | None = None, media=_media,
         done["playlist_item"] = item["id"]
         save()
 
-    start = now or datetime.now(timezone.utc)
-    for n, sh in enumerate(pkg["shorts"]):
+    for sh in pkg["shorts"]:
         if sh["file"] in done["shorts"]:
             continue
-        stagger = float(s["shorts_stagger_hours"])
-        when = start + timedelta(hours=stagger * (n + 1)) if stagger > 0 else None
         desc = (f"{sh['title'].replace('#Shorts', '').strip()}\n\n"
                 f"Watch the full episode: {url}\n\n#Shorts #BlobbyWorld #KidsCartoon")
         vid = _upload(yt, p["pkg_dir"] / sh["file"], sh["title"], desc,
-                      pkg["tags"][:10], _status(when, s), s, media)
-        done["shorts"][sh["file"]] = {"video_id": vid,
-                                      "publish_at": when.isoformat() if when else "now"}
+                      pkg["tags"][:10], _status(None, s), s, media)
+        done["shorts"][sh["file"]] = {"video_id": vid, "privacy": upload_policy.PRIVACY}
         save()
 
     if not done.get("notified"):
         try:
             tg = tg or Telegram()
-            lines = "\n".join(f"• https://youtube.com/shorts/{v['video_id']} ({v['publish_at'][:16]})"
+            lines = "\n".join(f"• https://youtube.com/shorts/{v['video_id']}"
                               for v in done["shorts"].values())
             warn = f"\n⚠️ Thumbnail not set: {done['thumbnail_error']}" if done.get("thumbnail_error") else ""
             tg.call("sendMessage", chat_id=tg.chat_id, parse_mode="HTML",
-                    text=f"✅ <b>Published:</b> {pkg['title']}\n{url}\n\nShorts:\n{lines}{warn}")
+                    text=f"✅ <b>Uploaded (private, waiting for your approval):</b> {pkg['title']}\n"
+                         f"{url}\n\nShorts:\n{lines}{warn}")
             done["notified"] = True
             save()
         except Exception as e:
@@ -352,10 +347,10 @@ def main():
             print(f"Decision: {decision}")
             if decision == "approved":
                 done = publish(args.episode)
-                print(f"Published: https://youtu.be/{done['video_id']}")
+                print(f"Uploaded privately: https://youtu.be/{done['video_id']}")
         else:
             done = publish(args.episode)
-            print(f"Published: https://youtu.be/{done['video_id']}")
+            print(f"Uploaded privately: https://youtu.be/{done['video_id']}")
     except PublishBlocked as e:
         print(f"STOPPED: {e}")
         sys.exit(1)

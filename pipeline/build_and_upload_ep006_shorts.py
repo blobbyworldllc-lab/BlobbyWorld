@@ -166,7 +166,7 @@ def upload_shorts():
                 "categoryId": "27"
             },
             "status": {
-                "privacyStatus": "public",
+                "privacyStatus": "private",  # owner's rule: uploads private, see pipeline/upload_policy.py
                 "selfDeclaredMadeForKids": True
             }
         }

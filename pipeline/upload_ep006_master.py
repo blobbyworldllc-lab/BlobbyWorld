@@ -45,7 +45,6 @@ def upload():
     description = pkg.get("description")
     tags = pkg.get("tags")
     category_id = pkg.get("categoryId", "27")
-    made_for_kids = pkg.get("selfDeclaredMadeForKids", True)
 
     body = {
         'snippet': {
@@ -55,8 +54,8 @@ def upload():
             'categoryId': category_id
         },
         'status': {
-            'privacyStatus': 'public',
-            'selfDeclaredMadeForKids': made_for_kids
+            'privacyStatus': 'private',  # owner's rule: uploads private, see pipeline/upload_policy.py
+            'selfDeclaredMadeForKids': True  # always made for kids
         }
     }
 

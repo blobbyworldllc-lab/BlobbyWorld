@@ -78,7 +78,7 @@ pkg = {
         "fair play song for kids"
     ],
     "categoryId": "27",
-    "privacyStatus": "public",
+    "privacyStatus": "private",  # owner's rule: uploads private, see pipeline/upload_policy.py
     "selfDeclaredMadeForKids": True
 }
 

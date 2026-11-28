@@ -42,10 +42,10 @@
     "chatgpt_judge": true
   },
   "publish": {
-    "privacy": "public",
+    "privacy": "private",
+    "privacy_note": "fixed by pipeline/upload_policy.py: every upload is private + made for kids; weekly_run.py release makes an approved batch public",
     "category_id": "27",
-    "playlist": "Blobby World Adventures for Kids",
-    "shorts_stagger_hours": 24
+    "playlist": "Blobby World Adventures for Kids"
   },
   "models": {
     "creative_director": "claude-fable-5",

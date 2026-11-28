@@ -65,7 +65,7 @@ def upload_ep5_shorts():
                 "categoryId": "27"  # Education
             },
             "status": {
-                "privacyStatus": "public",
+                "privacyStatus": "private",  # owner's rule: uploads private, see pipeline/upload_policy.py
                 "selfDeclaredMadeForKids": True
             }
         }

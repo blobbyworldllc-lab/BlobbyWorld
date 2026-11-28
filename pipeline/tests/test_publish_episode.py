@@ -156,15 +156,18 @@ class TestPublish(PublishBase):
         self.assertEqual(main["snippet"]["title"], "Bubble Trouble! | Blobby World")
         self.assertTrue(main["status"]["selfDeclaredMadeForKids"])
         self.assertTrue(main["status"]["containsSyntheticMedia"])
-        self.assertEqual(main["status"]["privacyStatus"], "public")
+        self.assertEqual(main["status"]["privacyStatus"], "private")  # owner approves, then release
         self.assertEqual(yt.thumbs, ["vid1"])
         self.assertEqual(yt.created, ["Blobby World Adventures for Kids"])
         self.assertEqual(yt.items[0]["resourceId"]["videoId"], "vid1")
         short1 = yt.uploads[1]["body"]
         self.assertIn("https://youtu.be/vid1", short1["snippet"]["description"])
         self.assertEqual(short1["status"]["privacyStatus"], "private")
-        self.assertEqual(short1["status"]["publishAt"], "2026-11-02T09:00:00Z")
-        self.assertEqual(yt.uploads[2]["body"]["status"]["publishAt"], "2026-11-03T09:00:00Z")
+        self.assertTrue(short1["status"]["selfDeclaredMadeForKids"])
+        # never scheduled: a private video with publishAt goes public by itself
+        for up in yt.uploads:
+            self.assertNotIn("publishAt", up["body"]["status"])
+            self.assertEqual(up["body"]["status"]["privacyStatus"], "private")
         self.assertTrue(done["notified"])
         self.assertIn("https://youtu.be/vid1", tg.calls[-1][1]["text"])
 

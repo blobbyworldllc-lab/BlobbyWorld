@@ -33,7 +33,7 @@ if not target_pl_id:
                 "defaultLanguage": "en"
             },
             "status": {
-                "privacyStatus": "public"
+                "privacyStatus": "private"  # owner's rule: uploads private, see pipeline/upload_policy.py
             }
         }
     ).execute()

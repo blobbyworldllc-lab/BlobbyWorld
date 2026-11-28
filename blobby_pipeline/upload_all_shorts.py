@@ -72,7 +72,7 @@ def upload_all_shorts():
                 "categoryId": "1"  # Film & Animation
             },
             "status": {
-                "privacyStatus": "public",
+                "privacyStatus": "private",  # owner's rule: uploads private, see pipeline/upload_policy.py
                 "selfDeclaredMadeForKids": True
             }
         }
