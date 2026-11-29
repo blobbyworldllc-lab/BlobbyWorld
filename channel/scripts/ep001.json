@@ -1,1073 +1,1135 @@
 {
-  "title": "Why the 6,000 Planets We've Found Look Nothing Like Earth",
-  "description": "We've confirmed more than 6,000 planets around other stars, yet most are hot, fast and a size our solar system doesn't have. This episode shows how the way we hunt planets shapes what we find, and whether an alien astronomer with our tools would ever spot Earth. Live counts come from the NASA Exoplanet Archive.\n\nNarration: AI voice. Script researched and checked by AI agents against the sources below.",
-  "tags": [
-    "exoplanets",
-    "NASA Exoplanet Archive",
-    "detection bias",
-    "Kepler",
-    "TESS",
-    "transit method",
-    "radial velocity",
-    "hot Jupiters",
-    "sub-Neptune",
-    "super-Earth",
-    "radius gap",
-    "Roman Space Telescope",
-    "Plato",
-    "astronomy",
-    "space"
-  ],
-  "format": "question",
-  "sources": [
-    {
-      "id": "s1",
-      "name": "NASA Exoplanet Archive, Planetary Systems Composite Parameters table (TAP queries, 29 Nov 2026)",
-      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+discoverymethod,count(*)+from+pscomppars+group+by+discoverymethod&format=json"
-    },
-    {
-      "id": "s2",
-      "name": "NASA JPL: Venus Transit and the Search for Other Worlds",
-      "url": "https://www.jpl.nasa.gov/news/venus-transit-and-the-search-for-other-worlds/"
-    },
-    {
-      "id": "s3",
-      "name": "OpenStax Astronomy 2e, 21.4 Planets Beyond the Solar System: Search and Discovery",
-      "url": "https://openstax.org/books/astronomy/pages/21-4-planets-beyond-the-solar-system-search-and-discovery"
-    },
-    {
-      "id": "s4",
-      "name": "OpenStax Astronomy 2e, 21.5 Exoplanets Everywhere: What We Are Learning",
-      "url": "https://openstax.org/books/astronomy/pages/21-5-exoplanets-everywhere-what-we-are-learning"
-    },
-    {
-      "id": "s5",
-      "name": "Scientific American: Fact or Fiction - Wobble, Wobble (Earth's pull on the Sun)",
-      "url": "https://www.scientificamerican.com/article/fact-finder-wobble-wobble/"
-    },
-    {
-      "id": "s6",
-      "name": "Astronomy magazine: What percent of star systems have orbits in the right orientation to find exoplanets by transit?",
-      "url": "https://www.astronomy.com/science/what-percent-of-star-systems-have-orbits-in-the-right-orientation-for-scientists-to-find-exoplanets-through-the-transit-method/"
-    },
-    {
-      "id": "s7",
-      "name": "NASA Exoplanet Catalog: 51 Pegasi b",
-      "url": "https://science.nasa.gov/exoplanet-catalog/51-pegasi-b"
-    },
-    {
-      "id": "s8",
-      "name": "Nobel Prize in Physics 2019, press release",
-      "url": "https://www.nobelprize.org/prizes/physics/2019/press-release/"
-    },
-    {
-      "id": "s9",
-      "name": "Wright et al. 2012, The Frequency of Hot Jupiters Orbiting Nearby Solar-Type Stars (ApJ)",
-      "url": "https://arxiv.org/abs/1205.2273"
-    },
-    {
-      "id": "s10",
-      "name": "Fulton et al. 2017, The California-Kepler Survey III: A Gap in the Radius Distribution of Small Planets (AJ)",
-      "url": "https://arxiv.org/abs/1703.10375"
-    },
-    {
-      "id": "s11",
-      "name": "NASA Science: Exoplanet Types",
-      "url": "https://science.nasa.gov/exoplanets/planet-types/"
-    },
-    {
-      "id": "s12",
-      "name": "NASA: Kepler Mission Announces Largest Collection of Planets Ever Discovered (10 May 2016)",
-      "url": "https://www.nasa.gov/news-release/nasas-kepler-mission-announces-largest-collection-of-planets-ever-discovered/"
-    },
-    {
-      "id": "s13",
-      "name": "MIT TESS: Mission Overview",
-      "url": "https://tess.mit.edu/mission-overview"
-    },
-    {
-      "id": "s14",
-      "name": "NASA: Dark Universe-Seeking Nancy Grace Roman Space Telescope Launches (30 Aug 2026)",
-      "url": "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/"
-    },
-    {
-      "id": "s15",
-      "name": "NASA Science: Roman Space Telescope, Microlensing",
-      "url": "https://science.nasa.gov/mission/roman-space-telescope/microlensing"
-    },
-    {
-      "id": "s16",
-      "name": "ESA: Plato factsheet",
-      "url": "https://www.esa.int/Science_Exploration/Space_Science/Plato_factsheet"
-    },
-    {
-      "id": "s17",
-      "name": "NASA NSSDC Planetary Fact Sheet, ratio to Earth",
-      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html"
-    },
-    {
-      "id": "s19",
-      "name": "NASA Science: Roman Space Telescope launch updates (30 Aug 2026)",
-      "url": "https://science.nasa.gov/blogs/roman/2026/08/30/nasas-roman-space-telescope-launch-updates/"
-    },
-    {
-      "id": "s18",
-      "name": "Space.com: Exoplanet Anniversary, first alien worlds confirmed 25 years ago (PSR B1257+12)",
-      "url": "https://www.space.com/35253-exoplanet-discovery-anniversary-25-years.html"
-    }
-  ],
-  "checks": [
-    {
-      "fact": "total",
-      "op": ">=",
-      "value": 6000,
-      "said": "more than 6,000 planets"
-    },
-    {
-      "fact": "share_period_under_10d",
-      "op": ">=",
-      "value": 0.4,
-      "said": "nearly half of them race around their star in under ten days"
-    },
-    {
-      "fact": "share_period_under_10d",
-      "op": "<",
-      "value": 0.55,
-      "said": "nearly half of them race around their star in under ten days"
-    },
-    {
-      "fact": "share_between_earth_and_neptune",
-      "op": ">=",
-      "value": 0.45,
-      "said": "about half are listed at a size ... wider than Earth, smaller than Neptune"
-    },
-    {
-      "fact": "share_between_earth_and_neptune",
-      "op": "<=",
-      "value": 0.6,
-      "said": "about half are listed at a size ... wider than Earth, smaller than Neptune"
-    },
-    {
-      "fact": "first_year",
-      "op": "~",
-      "value": 1992,
-      "said": "The first confirmed planets beyond the Sun turned up in 1992"
-    },
-    {
-      "fact": "kepler",
-      "op": ">=",
-      "value": 2700,
-      "said": "Kepler's main mission alone accounts for more than 2,700 confirmed planets"
-    },
-    {
-      "fact": "tess",
-      "op": ">=",
-      "value": 900,
-      "said": "TESS has added around a thousand"
-    },
-    {
-      "fact": "tess",
-      "op": "<",
-      "value": 1300,
-      "said": "TESS has added around a thousand"
-    },
-    {
-      "fact": "transit_share",
-      "op": ">=",
-      "value": 0.7,
-      "said": "About three in four were caught by the transit method"
-    },
-    {
-      "fact": "transit_share",
-      "op": "<=",
-      "value": 0.8,
-      "said": "About three in four were caught by the transit method"
-    },
-    {
-      "fact": "rv_share",
-      "op": ">=",
-      "value": 0.15,
-      "said": "Nearly one in five came from the wobble method"
-    },
-    {
-      "fact": "rv_share",
-      "op": "<",
-      "value": 0.2,
-      "said": "Nearly one in five came from the wobble method"
-    },
-    {
-      "fact": "imaging",
-      "op": ">=",
-      "value": 75,
-      "said": "Only about a hundred planets have been photographed directly"
-    },
-    {
-      "fact": "imaging",
-      "op": "<=",
-      "value": 130,
-      "said": "Only about a hundred planets have been photographed directly"
-    },
-    {
-      "fact": "microlensing",
-      "op": ">=",
-      "value": 250,
-      "said": "Microlensing ... has found about three hundred"
-    },
-    {
-      "fact": "microlensing",
-      "op": "<=",
-      "value": 350,
-      "said": "Microlensing ... has found about three hundred"
-    }
-  ],
-  "scenes": [
-    {
-      "narration": "We've now confirmed more than 6,000 planets around other stars. So try a thought experiment. Put an alien astronomer near a distant star, give them our best tools, and point them at the Sun. The odds are they would never notice Earth.",
-      "sources": [
-        "s1",
-        "s2",
-        "s5",
-        "s6"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "Blue Marble Earth from space",
-        "nasa_id": "GSFC_20171208_Archive_e001386"
-      },
-      "label": "Would they find us?"
-    },
-    {
-      "narration": "Earth only crosses the face of the Sun for observers lined up almost exactly with its orbit. For a random star out there, the chance is about one in two hundred. And even then, Earth dims the Sun by less than a hundredth of a percent.",
-      "sources": [
-        "s6",
-        "s2"
-      ],
-      "visual": {
-        "kind": "stat",
-        "big": "1 in 200",
-        "small": "chance a distant observer sees Earth cross the Sun"
-      }
-    },
-    {
-      "narration": "So the planets we've found are not a fair sample of the galaxy. They're the ones our tools catch most easily. Nearly half of them race around their star in under ten days. Mercury, our fastest planet, takes eighty-eight.",
-      "sources": [
-        "s1",
-        "s17"
-      ],
-      "visual": {
-        "kind": "chart",
-        "exo": "period_histogram",
-        "title": "Length of a year on known exoplanets"
-      },
-      "label": "Very short years"
-    },
-    {
-      "narration": "And about half are listed at a size our solar system doesn't make at all: wider than Earth, smaller than Neptune. To see what a normal planet really looks like, we first have to see how we've been fooled.",
-      "sources": [
-        "s1",
-        "s4"
-      ],
-      "visual": {
-        "kind": "chart",
-        "exo": "radius_histogram",
-        "title": "Sizes of known exoplanets (Earth = 1)"
-      },
-      "label": "A missing size"
-    },
-    {
-      "narration": "Part one. How we built a list of thousands of worlds.",
-      "sources": [
-        "s1"
-      ],
-      "visual": {
-        "kind": "title",
-        "text": "Part 1: The census",
-        "kicker": "Thirty years of planet hunting"
-      }
-    },
-    {
-      "narration": "The first confirmed planets beyond the Sun turned up in 1992. They orbit a pulsar, the spinning core of a dead star, about 2,300 light-years away. For years after that, new finds came in a trickle. Three years later came the first planet around a star like the Sun.",
-      "sources": [
-        "s18",
-        "s1"
-      ],
-      "visual": {
-        "kind": "chart",
-        "exo": "discoveries_by_year",
-        "title": "Planets confirmed each year"
-      },
-      "label": "1992: the first"
-    },
-    {
-      "narration": "Then NASA launched Kepler, a space telescope built to do one thing. It stared at a single patch of sky, watching more than 150,000 stars at once, waiting for any of them to blink.",
-      "sources": [
-        "s3",
-        "s12"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "Kepler spacecraft artist concept",
-        "nasa_id": "PIA11825"
-      },
-      "label": "Kepler"
-    },
-    {
-      "narration": "That tall spike in 2016 is mostly one announcement. In May that year, NASA confirmed 1,284 Kepler planets in a single batch. It was the biggest haul of planets ever released at once.",
-      "sources": [
-        "s12",
-        "s1"
-      ],
-      "visual": {
-        "kind": "chart",
-        "exo": "discoveries_by_year",
-        "title": "The 2016 spike: one Kepler announcement"
-      },
-      "label": "One big day"
-    },
-    {
-      "narration": "Kepler's main mission alone accounts for more than 2,700 confirmed planets. Its successor, TESS, has added around a thousand. Between them they found most of the catalogue, and they both use the same trick: they watch stars blink.",
-      "sources": [
-        "s1",
-        "s13"
-      ],
-      "visual": {
-        "kind": "chart",
-        "type": "bar",
-        "title": "Confirmed planets by discovery telescope",
-        "x": [
-          "Kepler",
-          "TESS",
-          "K2",
-          "All others"
-        ],
-        "y": [
-          2787,
-          1027,
-          550,
-          2109
-        ],
-        "source_name": "NASA Exoplanet Archive (fetched 29 Nov 2026)",
-        "ylabel": "confirmed planets",
-        "fmt": "{:,}"
-      },
-      "label": "Who found them"
-    },
-    {
-      "narration": "Sort every planet by how it was found, and the picture is lopsided. About three in four were caught by the transit method. Nearly one in five came from the wobble method. Everything else, including actual photographs, is a thin sliver.",
-      "sources": [
-        "s1"
-      ],
-      "visual": {
-        "kind": "chart",
-        "type": "bar",
-        "title": "Confirmed planets by discovery method",
-        "x": [
-          "Transit",
-          "Radial velocity (wobble)",
-          "Microlensing",
-          "Imaging",
-          "Other methods"
-        ],
-        "y": [
-          4800,
-          1204,
-          296,
-          99,
-          74
-        ],
-        "source_name": "NASA Exoplanet Archive (fetched 29 Nov 2026)",
-        "ylabel": "confirmed planets",
-        "fmt": "{:,}"
-      },
-      "label": "How they were found"
-    },
-    {
-      "narration": "Part two. The method that found most of them, and what it misses.",
-      "sources": [
-        "s1",
-        "s3"
-      ],
-      "visual": {
-        "kind": "title",
-        "text": "Part 2: The blink",
-        "kicker": "Why transits favor fast, close planets"
-      }
-    },
-    {
-      "narration": "A transit is a tiny eclipse. When a planet passes in front of its star, the starlight dips a little, then recovers. A planet the size of Jupiter crossing a Sun-like star blocks about one percent of its light. See that dip repeat on a schedule, and you have a planet, its year, and its size.",
-      "sources": [
-        "s3"
-      ],
-      "visual": {
-        "kind": "video",
-        "query": "exoplanet system illustration TESS",
-        "nasa_id": "GSFC_20190627_TESS_m13223_L98-59_System_WS"
-      },
-      "label": "A tiny eclipse"
-    },
-    {
-      "narration": "Earth would block about 84 parts per million. That's like trying to notice one dimmed bulb in a stadium lit by twelve thousand lights.",
-      "sources": [
-        "s2",
-        "s3"
-      ],
-      "visual": {
-        "kind": "chart",
-        "type": "bar",
-        "title": "How much a transit dims a Sun-like star",
-        "x": [
-          "Jupiter-size planet",
-          "Earth-size planet"
-        ],
-        "y": [
-          10000,
-          84
-        ],
-        "source_name": "OpenStax Astronomy 2e; NASA JPL",
-        "ylabel": "dimming, parts per million",
-        "fmt": "{:,}"
-      },
-      "label": "Earth's dip"
-    },
-    {
-      "narration": "Then there's geometry. A planet hugging its star, with a year of a few days, has a ten to twenty percent chance of lining up with our view. A planet as far out as Earth has under half a percent.",
-      "sources": [
-        "s6"
-      ],
-      "visual": {
-        "kind": "chart",
-        "type": "bar",
-        "title": "Chance a random orbit lines up with us",
-        "x": [
-          "Orbit of a few days (10-20%)",
-          "Earth-like orbit (1 year)"
-        ],
-        "y": [
-          10,
-          0.47
-        ],
-        "source_name": "Astronomy magazine",
-        "ylabel": "% chance of a transit",
-        "fmt": "{:g}"
-      },
-      "label": "Lining up"
-    },
-    {
-      "narration": "And one dip isn't enough. Kepler needed three evenly spaced transits to register a discovery. A planet with a three-day year delivers those in under a week. An Earth twin needs more than two years of unbroken watching.",
-      "sources": [
-        "s4"
-      ],
-      "visual": {
-        "kind": "stat",
-        "big": "3 transits",
-        "small": "needed before Kepler counted a planet"
-      },
-      "label": "Three dips"
-    },
-    {
-      "narration": "Kepler was designed to run for four years. So a planet like Earth had to line up, be big enough to see, and cross its star three times inside that window. Short orbits win every time, which is why hot, close planets pile up in the results.",
-      "sources": [
-        "s3",
-        "s4"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "Kepler in space artist concept",
-        "nasa_id": "PIA11824"
-      }
-    },
-    {
-      "narration": "TESS uses the same trick on almost the whole sky. It watches each strip for about 27 days, then moves on. Across most of the sky, only planets with years of a couple of weeks or less are sure to blink more than once in that time.",
-      "sources": [
-        "s13"
-      ],
-      "visual": {
-        "kind": "chart",
-        "type": "bar",
-        "title": "Transits guaranteed in one 27-day TESS sector",
-        "x": [
-          "3-day year",
-          "10-day year",
-          "30-day year",
-          "1-year orbit (Earth)"
-        ],
-        "y": [
-          9,
-          2,
-          0,
-          0
-        ],
-        "source_name": "Computed from TESS's 27-day sectors (MIT TESS)",
-        "ylabel": "transits seen, at least",
-        "fmt": "{:g}"
-      },
-      "label": "TESS"
-    },
-    {
-      "narration": "Part three. Why the very first finds were scorching giants.",
-      "sources": [
-        "s3",
-        "s7"
-      ],
-      "visual": {
-        "kind": "title",
-        "text": "Part 3: The wobble",
-        "kicker": "Why the first planets were hot giants"
-      }
-    },
-    {
-      "narration": "The other big method watches the star itself. As a planet orbits, it tugs its star back and forth, and the starlight shifts slightly blue, then red. In October 1995, that wobble revealed the first planet around a Sun-like star: 51 Pegasi b.",
-      "sources": [
-        "s8",
-        "s7",
-        "s3"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "hot Jupiter artist concept",
-        "nasa_id": "PIA20687"
-      },
-      "label": "51 Pegasi b"
-    },
-    {
-      "narration": "It was a giant, comparable to Jupiter, circling its star about every four days. Drop it into our solar system and it would sit more than seven times closer to the Sun than Mercury. Its year is shorter than a working week.",
-      "sources": [
-        "s7",
-        "s8",
-        "s17"
-      ],
-      "visual": {
-        "kind": "diagram",
-        "type": "orbits",
-        "title": "51 Pegasi b's orbit vs our inner planets",
-        "star": "Sun-like star",
-        "power": 0.5,
-        "note": "Square-root scale, so small orbits look larger than they are. Mercury and Earth shown for comparison.",
-        "items": [
-          {
-            "name": "51 Pegasi b",
-            "au": 0.052
-          },
-          {
-            "name": "Mercury",
-            "au": 0.387
-          },
-          {
-            "name": "Earth",
-            "au": 1.0
-          }
-        ]
-      },
-      "label": "Closer than Mercury"
-    },
-    {
-      "narration": "Big, close planets pull hardest and fastest, and hard, fast tugs are the easiest to measure. Jupiter swings the Sun at about thirteen meters per second, but one cycle takes twelve years. Earth manages about nine centimeters per second, a slow crawl.",
-      "sources": [
-        "s3",
-        "s5"
-      ],
-      "visual": {
-        "kind": "chart",
-        "type": "bar",
-        "title": "How hard planets tug the Sun",
-        "x": [
-          "Jupiter's pull",
-          "Earth's pull"
-        ],
-        "y": [
-          13,
-          0.09
-        ],
-        "source_name": "OpenStax Astronomy 2e; Scientific American",
-        "ylabel": "wobble speed, meters per second",
-        "fmt": "{:g}"
-      },
-      "label": "The tug"
-    },
-    {
-      "narration": "So the early lists filled up with hot Jupiters, and for a while they looked typical. They aren't. They were simply the easiest planets of all to catch. A careful survey of nearby Sun-like stars found only about one in a hundred has one.",
-      "sources": [
-        "s9",
-        "s4"
-      ],
-      "visual": {
-        "kind": "stat",
-        "big": "about 1 in 100",
-        "small": "Sun-like stars that host a hot Jupiter"
-      },
-      "label": "Rare in reality"
-    },
-    {
-      "narration": "Part four. The kind of planet our solar system never made.",
-      "sources": [
-        "s4"
-      ],
-      "visual": {
-        "kind": "title",
-        "text": "Part 4: The planet we don't have",
-        "kicker": "The most common size in the galaxy"
-      }
-    },
-    {
-      "narration": "Once Kepler had enough planets to correct for its own biases, a surprise came out. The most common planets are between about one and a half and nearly three times Earth's width. Our solar system has none of them. The Sun's family jumps straight from Earth to Neptune, which is nearly four times wider.",
-      "sources": [
-        "s4",
-        "s11",
-        "s17"
-      ],
-      "visual": {
-        "kind": "diagram",
-        "type": "scale",
-        "title": "The galaxy's favorite sizes vs our planets",
-        "items": [
-          {
-            "name": "Earth",
-            "radius": 1.0
-          },
-          {
-            "name": "Super-Earth",
-            "radius": 1.5,
-            "note": "example size",
-            "color": "#e0a040"
-          },
-          {
-            "name": "Sub-Neptune",
-            "radius": 2.5,
-            "note": "example size",
-            "color": "#e0a040"
-          },
-          {
-            "name": "Neptune",
-            "radius": 3.88
-          },
-          {
-            "name": "Jupiter",
-            "radius": 11.21
-          }
-        ]
-      },
-      "label": "Common, but not here"
-    },
-    {
-      "narration": "Astronomers call the smaller ones super-Earths and the larger ones sub-Neptunes. No planets of this size exist around our Sun, so we have nothing nearby to compare them with. What they're made of is still an open question.",
-      "sources": [
-        "s11"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "super Earth artist concept",
-        "nasa_id": "PIA17004"
-      },
-      "label": "Super-Earths and sub-Neptunes"
-    },
-    {
-      "narration": "There's even a strange gap in the middle. A 2017 study of Kepler planets found far fewer worlds between about 1.5 and 2 times Earth's width. That splits small planets into two families that are about equally common.",
-      "sources": [
-        "s10"
-      ],
-      "visual": {
-        "kind": "chart",
-        "exo": "radius_histogram",
-        "title": "The radius gap: few planets at 1.5-2 Earth widths"
-      },
-      "label": "The radius gap"
-    },
-    {
-      "narration": "Whole systems look different too. Most multi-planet systems are packed tight, with most of their planets closer to their star than Mercury is to the Sun. Of more than 800 such systems known by 2022, only one had eight planets, like ours.",
-      "sources": [
-        "s4"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "Kepler-90 system compared to our solar system",
-        "nasa_id": "PIA22193"
-      },
-      "label": "Crowded systems"
-    },
-    {
-      "narration": "Why would the most common kind of planet skip our solar system? Nobody knows for sure yet. What the data do say is that our solar system is not a template. It's one arrangement among many.",
-      "sources": [
-        "s4",
-        "s11"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "55 Cancri e super Earth artist concept",
-        "nasa_id": "PIA22069"
-      },
-      "label": "Not a template"
-    },
-    {
-      "narration": "Part five. Back to our alien astronomer.",
-      "sources": [
-        "s6"
-      ],
-      "visual": {
-        "kind": "title",
-        "text": "Part 5: Would they find us?",
-        "kicker": "Our toolkit, aimed at the Sun"
-      }
-    },
-    {
-      "narration": "So let's finish the thought experiment. Our alien astronomer studies the Sun with something like Kepler and the best wobble spectrographs. What do they actually see?",
-      "sources": [
-        "s17"
-      ],
-      "visual": {
-        "kind": "diagram",
-        "type": "orbits",
-        "title": "Our solar system, seen from far away",
-        "star": "Sun",
-        "power": 0.5,
-        "note": "Square-root scale to fit Saturn on screen.",
-        "items": [
-          {
-            "name": "Mercury",
-            "au": 0.387
-          },
-          {
-            "name": "Venus",
-            "au": 0.723
-          },
-          {
-            "name": "Earth",
-            "au": 1.0
-          },
-          {
-            "name": "Mars",
-            "au": 1.52
-          },
-          {
-            "name": "Jupiter",
-            "au": 5.2
-          },
-          {
-            "name": "Saturn",
-            "au": 9.57
-          }
-        ]
-      },
-      "label": "The test"
-    },
-    {
-      "narration": "Transits first. Earth has about a one in two hundred chance of lining up, and its dip is tiny. Jupiter blinks deeper, but only once every twelve years. Catching three of its transits would take about a quarter of a century.",
-      "sources": [
-        "s6",
-        "s2",
-        "s3",
-        "s17"
-      ],
-      "visual": {
-        "kind": "chart",
-        "type": "bar",
-        "title": "Minimum watching time to see three transits",
-        "x": [
-          "4-day planet",
-          "Earth",
-          "Jupiter"
-        ],
-        "y": [
-          0.02,
-          2,
-          24
-        ],
-        "source_name": "Computed from orbital periods (NASA fact sheet, NASA exoplanet catalog)",
-        "ylabel": "years",
-        "fmt": "{:g}"
-      },
-      "label": "Waiting for three blinks"
-    },
-    {
-      "narration": "The wobble method has the opposite problem. Jupiter's pull is strong enough to measure, but one full swing takes twelve years of patient watching. Earth's nine centimeters per second is far smaller than the signals wobble surveys have mostly been able to measure.",
-      "sources": [
-        "s3",
-        "s5"
-      ],
-      "visual": {
-        "kind": "stat",
-        "big": "9 cm/s",
-        "small": "how fast Earth makes the Sun wobble"
-      },
-      "label": "Too gentle"
-    },
-    {
-      "narration": "The rarer methods find different worlds. Only about a hundred planets have been photographed directly. Taking a picture works for giant planets far from their star's glare. Earth-like planets are still out of reach.",
-      "sources": [
-        "s1",
-        "s14"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "HR 8799 planetary family portrait",
-        "nasa_id": "PIA17010"
-      },
-      "label": "Direct photos"
-    },
-    {
-      "narration": "Microlensing, where a star's gravity briefly magnifies a more distant star, has found about three hundred. It works best for planets at Earth's distance and farther out, exactly the zone the other methods struggle with.",
-      "sources": [
-        "s1",
-        "s15"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "map of exoplanets found in our galaxy microlensing",
-        "nasa_id": "PIA19333"
-      },
-      "label": "Microlensing"
-    },
-    {
-      "narration": "Put it together, and an alien using our toolkit would most likely confirm Jupiter, after a decade or more of watching, and miss Earth. Seen that way, our home would look like a system with one giant planet and not much else. Turn that around, and planets like Earth could be common out there while barely showing up in our lists.",
-      "sources": [
-        "s3",
-        "s5",
-        "s6"
-      ],
-      "visual": {
-        "kind": "diagram",
-        "type": "scale",
-        "title": "What a distant observer would probably detect",
-        "items": [
-          {
-            "name": "Earth",
-            "radius": 1.0,
-            "note": "probably missed",
-            "color": "#7a8a9a"
-          },
-          {
-            "name": "Jupiter",
-            "radius": 11.21,
-            "note": "likely found, after 12+ years",
-            "color": "#e0a040"
-          }
-        ]
-      },
-      "label": "The verdict"
-    },
-    {
-      "narration": "Part six. The telescopes built to see what we keep missing.",
-      "sources": [
-        "s14",
-        "s16"
-      ],
-      "visual": {
-        "kind": "title",
-        "text": "Part 6: Filling the gaps",
-        "kicker": "The next planet hunters"
-      }
-    },
-    {
-      "narration": "On August 30th, 2026, NASA launched the Nancy Grace Roman Space Telescope on a Falcon Heavy rocket. One of its main surveys uses microlensing, staring toward the dense bulge of stars at the center of our galaxy.",
-      "sources": [
-        "s14",
-        "s15"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "Nancy Grace Roman Space Telescope launch Falcon Heavy",
-        "nasa_id": "NHQ202608300015-2"
-      },
-      "label": "Roman"
-    },
-    {
-      "narration": "NASA expects that survey to find analogs of every planet in our solar system except Mercury, including worlds as small as Earth or smaller. For the first time, the census could include the cold, distant planets today's list mostly skips.",
-      "sources": [
-        "s15"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "Milky Way center stars",
-        "nasa_id": "PIA13932"
-      },
-      "label": "Cold, distant worlds"
-    },
-    {
-      "narration": "NASA expects Roman's surveys to turn up roughly 100,000 new planets in all. That would dwarf the entire catalogue we've built over three decades.",
-      "sources": [
-        "s19",
-        "s1"
-      ],
-      "visual": {
-        "kind": "chart",
-        "type": "bar",
-        "title": "Planets confirmed so far vs Roman's expected finds",
-        "x": [
-          "Confirmed so far",
-          "Roman, expected"
-        ],
-        "y": [
-          6473,
-          100000
-        ],
-        "source_name": "NASA Exoplanet Archive (29 Nov 2026); NASA Roman launch blog",
-        "ylabel": "planets",
-        "fmt": "{:,}"
-      },
-      "label": "A bigger census"
-    },
-    {
-      "narration": "Europe's Plato mission, planned for 2027, goes after the transit problem head-on. It will watch more than 200,000 stars, each for at least two years, hunting for rocky planets in Earth-like orbits around Sun-like stars. That's long enough to catch an Earth-like year more than once.",
-      "sources": [
-        "s16"
-      ],
-      "visual": {
-        "kind": "stat",
-        "big": "200,000+",
-        "small": "stars ESA's Plato will watch, each for 2+ years"
-      },
-      "label": "Plato"
-    },
-    {
-      "narration": "Microlensing has already hinted at a twist. A 2016 study suggested that ice giants, like Uranus and Neptune, may be the most common kind of planet in the galaxy. If that holds up, the next census may look nothing like today's.",
-      "sources": [
-        "s15"
-      ],
-      "visual": {
-        "kind": "photo",
-        "query": "Neptune Voyager 2",
-        "nasa_id": "PIA02210"
-      },
-      "label": "A twist"
-    },
-    {
-      "narration": "So when you hear that most planets are hot, fast and strange, remember who's doing the counting. The galaxy hasn't shown us what's normal yet. It has shown us what's easy to see, and every new telescope pushes that line a little further.",
-      "sources": [
-        "s1",
-        "s4"
-      ],
-      "visual": {
-        "kind": "chart",
-        "exo": "period_histogram",
-        "title": "Today's census: what our tools see best"
-      },
-      "label": "Easy to see"
-    }
-  ],
-  "short": {
-    "title": "Would aliens with our telescopes find Earth?",
-    "scenes": [
-      {
-        "narration": "If aliens pointed our best planet-hunting tools at the Sun, they would probably miss Earth. Here's why.",
-        "sources": [
-          "s6",
-          "s5"
-        ],
-        "visual": {
-          "kind": "stat",
-          "big": "1 in 200",
-          "small": "chance Earth lines up for a distant observer"
-        }
-      },
-      {
-        "narration": "We've confirmed more than 6,000 planets. Nearly half orbit their star in under ten days. Mercury takes eighty-eight.",
-        "sources": [
-          "s1",
-          "s17"
-        ],
-        "visual": {
-          "kind": "chart",
-          "exo": "period_histogram",
-          "title": "Most known planets have very short years"
-        }
-      },
-      {
-        "narration": "Most were found by watching stars dim. Earth would dim the Sun by just 84 parts per million.",
-        "sources": [
-          "s1",
-          "s2",
-          "s3"
-        ],
-        "visual": {
-          "kind": "chart",
-          "type": "bar",
-          "title": "How much a transit dims a Sun-like star",
-          "x": [
-            "Jupiter-size",
-            "Earth-size"
-          ],
-          "y": [
-            10000,
-            84
-          ],
-          "source_name": "OpenStax Astronomy 2e; NASA JPL",
-          "ylabel": "parts per million",
-          "fmt": "{:,}"
-        }
-      },
-      {
-        "narration": "And Earth's orbit only lines up for about one in two hundred distant observers.",
-        "sources": [
-          "s6"
-        ],
-        "visual": {
-          "kind": "chart",
-          "type": "bar",
-          "title": "Chance a random orbit lines up with us",
-          "x": [
-            "Few-day orbit",
-            "Earth-like orbit"
-          ],
-          "y": [
-            10,
-            0.47
-          ],
-          "source_name": "Astronomy magazine",
-          "ylabel": "% chance",
-          "fmt": "{:g}"
-        }
-      },
-      {
-        "narration": "So our catalogue is full of easy catches. Even the galaxy's most common planet size, bigger than Earth but smaller than Neptune, doesn't exist around our Sun.",
-        "sources": [
-          "s4",
-          "s11"
-        ],
-        "visual": {
-          "kind": "diagram",
-          "type": "scale",
-          "title": "Common out there, missing here",
-          "items": [
-            {
-              "name": "Earth",
-              "radius": 1.0
-            },
-            {
-              "name": "Sub-Neptune",
-              "radius": 2.5,
-              "note": "example size",
-              "color": "#e0a040"
-            },
-            {
-              "name": "Neptune",
-              "radius": 3.88
-            }
-          ]
-        }
-      },
-      {
-        "narration": "NASA's Roman telescope, launched in August 2026, will hunt for the cold, distant planets we keep missing.",
-        "sources": [
-          "s14",
-          "s15"
-        ],
-        "visual": {
-          "kind": "photo",
-          "query": "Nancy Grace Roman Space Telescope launch",
-          "nasa_id": "NHQ202608300015-2"
-        }
-      },
-      {
-        "narration": "The galaxy hasn't shown us what's normal yet. Only what's easy to see.",
-        "sources": [
-          "s1",
-          "s4"
-        ],
-        "visual": {
-          "kind": "stat",
-          "big": "6,000+",
-          "small": "planets found, mostly the easy ones"
-        }
-      }
-    ]
+ "title": "Why the 6,000 Planets We've Found Look Nothing Like Earth",
+ "description": "We've confirmed more than 6,000 planets around other stars, yet many are hot and fast, and about half are a size our solar system doesn't have. This episode shows how the way we hunt planets shapes what we find, and whether an alien astronomer with our tools would ever spot Earth. Live counts come from the NASA Exoplanet Archive.\n\nNarration: AI voice. Script researched and checked by AI agents against the sources below.",
+ "tags": [
+  "exoplanets",
+  "NASA Exoplanet Archive",
+  "detection bias",
+  "Kepler",
+  "TESS",
+  "transit method",
+  "radial velocity",
+  "hot Jupiters",
+  "sub-Neptune",
+  "super-Earth",
+  "radius gap",
+  "Roman Space Telescope",
+  "Plato",
+  "astronomy",
+  "space"
+ ],
+ "format": "question",
+ "sources": [
+  {
+   "id": "s1",
+   "name": "NASA Exoplanet Archive, Planetary Systems Composite Parameters table (TAP queries, 29 Nov 2026)",
+   "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+discoverymethod,count(*)+from+pscomppars+group+by+discoverymethod&format=json"
+  },
+  {
+   "id": "s2",
+   "name": "NASA JPL: Venus Transit and the Search for Other Worlds",
+   "url": "https://www.jpl.nasa.gov/news/venus-transit-and-the-search-for-other-worlds/"
+  },
+  {
+   "id": "s3",
+   "name": "OpenStax Astronomy 2e, 21.4 Planets Beyond the Solar System: Search and Discovery",
+   "url": "https://openstax.org/books/astronomy/pages/21-4-planets-beyond-the-solar-system-search-and-discovery"
+  },
+  {
+   "id": "s4",
+   "name": "OpenStax Astronomy 2e, 21.5 Exoplanets Everywhere: What We Are Learning",
+   "url": "https://openstax.org/books/astronomy/pages/21-5-exoplanets-everywhere-what-we-are-learning"
+  },
+  {
+   "id": "s5",
+   "name": "Scientific American: Fact or Fiction - Wobble, Wobble (Earth's pull on the Sun)",
+   "url": "https://www.scientificamerican.com/article/fact-finder-wobble-wobble/"
+  },
+  {
+   "id": "s6",
+   "name": "Astronomy magazine: What percent of star systems have orbits in the right orientation to find exoplanets by transit?",
+   "url": "https://www.astronomy.com/science/what-percent-of-star-systems-have-orbits-in-the-right-orientation-for-scientists-to-find-exoplanets-through-the-transit-method/"
+  },
+  {
+   "id": "s7",
+   "name": "NASA Exoplanet Catalog: 51 Pegasi b",
+   "url": "https://science.nasa.gov/exoplanet-catalog/51-pegasi-b"
+  },
+  {
+   "id": "s8",
+   "name": "Nobel Prize in Physics 2019, press release",
+   "url": "https://www.nobelprize.org/prizes/physics/2019/press-release/"
+  },
+  {
+   "id": "s9",
+   "name": "Wright et al. 2012, The Frequency of Hot Jupiters Orbiting Nearby Solar-Type Stars (ApJ)",
+   "url": "https://arxiv.org/abs/1205.2273"
+  },
+  {
+   "id": "s10",
+   "name": "Fulton et al. 2017, The California-Kepler Survey III: A Gap in the Radius Distribution of Small Planets (AJ)",
+   "url": "https://arxiv.org/abs/1703.10375"
+  },
+  {
+   "id": "s11",
+   "name": "NASA Science: Exoplanet Types",
+   "url": "https://science.nasa.gov/exoplanets/planet-types/"
+  },
+  {
+   "id": "s12",
+   "name": "NASA: Kepler Mission Announces Largest Collection of Planets Ever Discovered (10 May 2016)",
+   "url": "https://www.nasa.gov/news-release/nasas-kepler-mission-announces-largest-collection-of-planets-ever-discovered/"
+  },
+  {
+   "id": "s13",
+   "name": "MIT TESS: Mission Overview",
+   "url": "https://tess.mit.edu/mission-overview"
+  },
+  {
+   "id": "s14",
+   "name": "NASA: Dark Universe-Seeking Nancy Grace Roman Space Telescope Launches (30 Aug 2026)",
+   "url": "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/"
+  },
+  {
+   "id": "s15",
+   "name": "NASA Science: Roman Space Telescope, Microlensing",
+   "url": "https://science.nasa.gov/mission/roman-space-telescope/microlensing"
+  },
+  {
+   "id": "s16",
+   "name": "ESA: Plato factsheet",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Plato_factsheet"
+  },
+  {
+   "id": "s17",
+   "name": "NASA NSSDC Planetary Fact Sheet, ratio to Earth",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html"
+  },
+  {
+   "id": "s19",
+   "name": "NASA Science: Roman Space Telescope launch updates (30 Aug 2026)",
+   "url": "https://science.nasa.gov/blogs/roman/2026/08/30/nasas-roman-space-telescope-launch-updates/"
+  },
+  {
+   "id": "s20",
+   "name": "Nielsen & Seidel 2022, Keeping Exoplanet Science Caffeinated with ESPRESSO (10 cm/s precision goal)",
+   "url": "https://arxiv.org/abs/2208.04323"
+  },
+  {
+   "id": "s18",
+   "name": "Space.com: Exoplanet Anniversary, first alien worlds confirmed 25 years ago (PSR B1257+12)",
+   "url": "https://www.space.com/35253-exoplanet-discovery-anniversary-25-years.html"
   }
+ ],
+ "checks": [
+  {
+   "fact": "total",
+   "op": ">=",
+   "value": 6000,
+   "said": "more than 6,000 planets"
+  },
+  {
+   "fact": "share_period_under_10d",
+   "op": ">=",
+   "value": 0.4,
+   "said": "nearly half of them race around their star in under ten days"
+  },
+  {
+   "fact": "share_period_under_10d",
+   "op": "<",
+   "value": 0.55,
+   "said": "nearly half of them race around their star in under ten days"
+  },
+  {
+   "fact": "share_between_earth_and_neptune",
+   "op": ">=",
+   "value": 0.45,
+   "said": "about half are listed at a size ... wider than Earth, smaller than Neptune"
+  },
+  {
+   "fact": "share_between_earth_and_neptune",
+   "op": "<=",
+   "value": 0.6,
+   "said": "about half are listed at a size ... wider than Earth, smaller than Neptune"
+  },
+  {
+   "fact": "first_year",
+   "op": "~",
+   "value": 1992,
+   "said": "The first confirmed planets beyond the Sun turned up in 1992"
+  },
+  {
+   "fact": "kepler",
+   "op": ">=",
+   "value": 2700,
+   "said": "Kepler's main mission alone accounts for more than 2,700 confirmed planets"
+  },
+  {
+   "fact": "tess",
+   "op": ">=",
+   "value": 900,
+   "said": "TESS has added around a thousand"
+  },
+  {
+   "fact": "tess",
+   "op": "<",
+   "value": 1300,
+   "said": "TESS has added around a thousand"
+  },
+  {
+   "fact": "transit_share",
+   "op": ">=",
+   "value": 0.7,
+   "said": "About three in four were caught by the transit method"
+  },
+  {
+   "fact": "transit_share",
+   "op": "<=",
+   "value": 0.8,
+   "said": "About three in four were caught by the transit method"
+  },
+  {
+   "fact": "rv_share",
+   "op": ">=",
+   "value": 0.15,
+   "said": "Nearly one in five came from the wobble method"
+  },
+  {
+   "fact": "rv_share",
+   "op": "<",
+   "value": 0.2,
+   "said": "Nearly one in five came from the wobble method"
+  },
+  {
+   "fact": "imaging",
+   "op": ">=",
+   "value": 75,
+   "said": "Only about a hundred planets have been photographed directly"
+  },
+  {
+   "fact": "imaging",
+   "op": "<=",
+   "value": 130,
+   "said": "Only about a hundred planets have been photographed directly"
+  },
+  {
+   "fact": "microlensing",
+   "op": ">=",
+   "value": 250,
+   "said": "Microlensing ... has found about three hundred"
+  },
+  {
+   "fact": "microlensing",
+   "op": "<=",
+   "value": 350,
+   "said": "Microlensing ... has found about three hundred"
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "We've now confirmed more than 6,000 planets around other stars. So try a thought experiment. Put an alien astronomer near a distant star, give them our best tools, and point them at the Sun. The odds are they would never notice Earth.",
+   "sources": [
+    "s1",
+    "s2",
+    "s5",
+    "s6"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "Blue Marble Earth from space",
+    "nasa_id": "GSFC_20171208_Archive_e001386"
+   },
+   "label": "Would they find us?"
+  },
+  {
+   "narration": "Earth only crosses the face of the Sun for observers lined up almost exactly with its orbit. For a random star out there, the chance is about one in two hundred. And even then, Earth dims the Sun by less than a hundredth of a percent.",
+   "sources": [
+    "s6",
+    "s2"
+   ],
+   "visual": {
+    "kind": "stat",
+    "big": "1 in 200",
+    "small": "chance a distant observer sees Earth cross the Sun"
+   }
+  },
+  {
+   "narration": "So the planets we've found are not a fair sample of the galaxy. They're the ones our tools catch most easily. Nearly half of them race around their star in under ten days. Mercury, our fastest planet, takes eighty-eight.",
+   "sources": [
+    "s1",
+    "s17"
+   ],
+   "visual": {
+    "kind": "chart",
+    "exo": "period_histogram",
+    "title": "Length of a year on known exoplanets"
+   },
+   "label": "Very short years"
+  },
+  {
+   "narration": "And about half are listed at a size our solar system doesn't make at all: wider than Earth, smaller than Neptune. To see what a normal planet really looks like, we first have to see how we've been fooled.",
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "visual": {
+    "kind": "chart",
+    "exo": "radius_histogram",
+    "title": "Sizes of known exoplanets (Earth = 1)"
+   },
+   "label": "A missing size"
+  },
+  {
+   "narration": "How did we end up with a list of thousands of worlds?",
+   "sources": [
+    "s1"
+   ],
+   "visual": {
+    "kind": "title",
+    "text": "Part 1: The census",
+    "kicker": "Thirty years of planet hunting"
+   }
+  },
+  {
+   "narration": "The first confirmed planets beyond the Sun turned up in 1992. They orbit a pulsar, the spinning core of a dead star, about 2,300 light-years away. For years after that, new finds came in a trickle. Three years later came the first planet around a star like the Sun.",
+   "sources": [
+    "s18",
+    "s1"
+   ],
+   "visual": {
+    "kind": "chart",
+    "exo": "discoveries_by_year",
+    "title": "Planets confirmed each year"
+   },
+   "label": "1992: the first"
+  },
+  {
+   "narration": "Then NASA launched Kepler, a space telescope built to do one thing. It stared at a single patch of sky, watching more than 150,000 stars at once, waiting for any of them to blink.",
+   "sources": [
+    "s3",
+    "s12"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "Kepler spacecraft artist concept",
+    "nasa_id": "PIA11825"
+   },
+   "label": "Kepler"
+  },
+  {
+   "narration": "That tall spike in 2016 is mostly one announcement. In May that year, NASA confirmed 1,284 Kepler planets in a single batch. It was the biggest haul of planets ever released at once.",
+   "sources": [
+    "s12",
+    "s1"
+   ],
+   "visual": {
+    "kind": "chart",
+    "exo": "discoveries_by_year",
+    "title": "The 2016 spike: one Kepler announcement",
+    "highlight_year": 2016,
+    "years": [
+     2010,
+     2018
+    ]
+   },
+   "label": "One big day"
+  },
+  {
+   "narration": "Kepler's main mission alone accounts for more than 2,700 confirmed planets. Its successor, TESS, has added around a thousand. Between them they found most of the catalogue, and they both use the same trick: they watch stars blink.",
+   "sources": [
+    "s1",
+    "s13"
+   ],
+   "visual": {
+    "kind": "chart",
+    "type": "bar",
+    "title": "Confirmed planets by discovery telescope",
+    "x": [
+     "Kepler",
+     "TESS",
+     "K2",
+     "All others"
+    ],
+    "y": [
+     2787,
+     1027,
+     550,
+     2109
+    ],
+    "source_name": "NASA Exoplanet Archive (fetched 29 Nov 2026)",
+    "ylabel": "confirmed planets",
+    "fmt": "{:,}"
+   },
+   "label": "Who found them"
+  },
+  {
+   "narration": "Sort every planet by how it was found, and the picture is lopsided. About three in four were caught by the transit method. Nearly one in five came from the wobble method. Everything else, including actual photographs, is a thin sliver.",
+   "sources": [
+    "s1"
+   ],
+   "visual": {
+    "kind": "chart",
+    "type": "bar",
+    "title": "Confirmed planets by discovery method",
+    "x": [
+     "Transit",
+     "Radial velocity (wobble)",
+     "Microlensing",
+     "Imaging",
+     "Other methods"
+    ],
+    "y": [
+     4800,
+     1204,
+     296,
+     99,
+     74
+    ],
+    "source_name": "NASA Exoplanet Archive (fetched 29 Nov 2026)",
+    "ylabel": "confirmed planets",
+    "fmt": "{:,}"
+   },
+   "label": "How they were found"
+  },
+  {
+   "narration": "The method behind most of them, and its blind spot.",
+   "sources": [
+    "s1",
+    "s3"
+   ],
+   "visual": {
+    "kind": "title",
+    "text": "Part 2: The blink",
+    "kicker": "Why transits favor fast, close planets"
+   }
+  },
+  {
+   "narration": "A transit is a tiny eclipse. When a planet passes in front of its star, the starlight dips a little, then recovers. A planet the size of Jupiter crossing a Sun-like star blocks about one percent of its light. See that dip repeat on a schedule, and you have a planet, its year, and its size.",
+   "sources": [
+    "s3"
+   ],
+   "visual": {
+    "kind": "video",
+    "query": "exoplanet system illustration TESS",
+    "nasa_id": "GSFC_20190627_TESS_m13223_L98-59_System_WS"
+   },
+   "label": "A tiny eclipse"
+  },
+  {
+   "narration": "Earth would block about 84 parts per million. That's like trying to notice one bulb switched off in a stadium lit by twelve thousand lights.",
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "visual": {
+    "kind": "chart",
+    "type": "bar",
+    "title": "How much a transit dims a Sun-like star",
+    "x": [
+     "Jupiter-size planet",
+     "Earth-size planet"
+    ],
+    "y": [
+     10000,
+     84
+    ],
+    "source_name": "OpenStax Astronomy 2e; NASA JPL",
+    "ylabel": "dimming, parts per million",
+    "fmt": "{:,}"
+   },
+   "label": "Earth's dip"
+  },
+  {
+   "narration": "Then there's geometry. A planet hugging its star, with a year of a few days, has a ten to twenty percent chance of lining up with our view. A planet as far out as Earth has under half a percent.",
+   "sources": [
+    "s6"
+   ],
+   "visual": {
+    "kind": "chart",
+    "type": "bar",
+    "title": "Chance a random orbit lines up with us",
+    "x": [
+     "Orbit of a few days (10-20%)",
+     "Earth-like orbit (1 year)"
+    ],
+    "y": [
+     10,
+     0.47
+    ],
+    "source_name": "Astronomy magazine",
+    "ylabel": "% chance of a transit",
+    "fmt": "{:g}"
+   },
+   "label": "Lining up"
+  },
+  {
+   "narration": "And one dip isn't enough. Kepler needed three evenly spaced transits to register a discovery. A planet with a three-day year delivers those in under a week. An Earth twin needs more than two years of unbroken watching.",
+   "sources": [
+    "s4"
+   ],
+   "visual": {
+    "kind": "stat",
+    "big": "3 transits",
+    "small": "needed before Kepler counted a planet"
+   },
+   "label": "Three dips"
+  },
+  {
+   "narration": "Kepler was designed to run for four years. So a planet like Earth had to line up, be big enough to see, and cross its star three times inside that window. Short orbits win every time, which is why hot, close planets pile up in the results.",
+   "sources": [
+    "s3",
+    "s4"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "Kepler in space artist concept",
+    "nasa_id": "PIA11824"
+   }
+  },
+  {
+   "narration": "TESS uses the same trick on almost the whole sky. It watches each strip for about 27 days, then moves on. Across most of the sky, only planets with years of a couple of weeks or less are sure to blink more than once in that time.",
+   "sources": [
+    "s13"
+   ],
+   "visual": {
+    "kind": "chart",
+    "type": "bar",
+    "title": "Transits guaranteed in one 27-day TESS sector",
+    "x": [
+     "3-day year",
+     "10-day year",
+     "30-day year",
+     "1-year orbit (Earth)"
+    ],
+    "y": [
+     9,
+     2,
+     0,
+     0
+    ],
+    "source_name": "Computed from TESS's 27-day sectors (MIT TESS)",
+    "ylabel": "transits seen, at least",
+    "fmt": "{:g}"
+   },
+   "label": "TESS"
+  },
+  {
+   "narration": "Why were the very first finds scorching giants?",
+   "sources": [
+    "s3",
+    "s7"
+   ],
+   "visual": {
+    "kind": "title",
+    "text": "Part 3: The wobble",
+    "kicker": "Why the first planets were hot giants"
+   }
+  },
+  {
+   "narration": "The other big method watches the star itself. As a planet orbits, it tugs its star back and forth, and the starlight shifts slightly blue, then red. In October 1995, that wobble revealed the first planet around a Sun-like star: 51 Pegasi b.",
+   "sources": [
+    "s8",
+    "s7",
+    "s3"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "hot Jupiter artist concept",
+    "nasa_id": "PIA20687"
+   },
+   "label": "51 Pegasi b"
+  },
+  {
+   "narration": "It was a giant, comparable to Jupiter, circling its star about every four days. Drop it into our solar system and it would sit more than seven times closer to the Sun than Mercury. Its year is shorter than a working week.",
+   "sources": [
+    "s7",
+    "s8",
+    "s17"
+   ],
+   "visual": {
+    "kind": "diagram",
+    "type": "orbits",
+    "title": "51 Pegasi b's orbit vs our inner planets",
+    "star": "Sun-like star",
+    "power": 0.5,
+    "note": "Square-root scale, so small orbits look larger than they are. Mercury and Earth shown for comparison.",
+    "items": [
+     {
+      "name": "51 Pegasi b",
+      "au": 0.052
+     },
+     {
+      "name": "Mercury",
+      "au": 0.387
+     },
+     {
+      "name": "Earth",
+      "au": 1.0
+     }
+    ]
+   },
+   "label": "Closer than Mercury"
+  },
+  {
+   "narration": "Big, close planets pull hardest and fastest, and hard, fast tugs are the easiest to measure. Jupiter swings the Sun at about thirteen meters per second, but one cycle takes twelve years. Earth manages about nine centimeters per second, barely a nudge.",
+   "sources": [
+    "s3",
+    "s5"
+   ],
+   "visual": {
+    "kind": "chart",
+    "type": "bar",
+    "title": "How hard planets tug the Sun",
+    "x": [
+     "Jupiter's pull",
+     "Earth's pull"
+    ],
+    "y": [
+     13,
+     0.09
+    ],
+    "source_name": "OpenStax Astronomy 2e; Scientific American",
+    "ylabel": "wobble speed, meters per second",
+    "fmt": "{:g}"
+   },
+   "label": "The tug"
+  },
+  {
+   "narration": "So the early lists filled up with hot Jupiters, and for a while they looked typical. They aren't. They were simply the easiest planets of all to catch. A careful survey of nearby Sun-like stars found only about one in a hundred has one.",
+   "sources": [
+    "s9",
+    "s4"
+   ],
+   "visual": {
+    "kind": "stat",
+    "big": "about 1 in 100",
+    "small": "Sun-like stars that host a hot Jupiter"
+   },
+   "label": "Rare in reality"
+  },
+  {
+   "narration": "The kind of planet our solar system never made.",
+   "sources": [
+    "s4"
+   ],
+   "visual": {
+    "kind": "title",
+    "text": "Part 4: The planet we don't have",
+    "kicker": "The most common size in close orbits"
+   }
+  },
+  {
+   "narration": "Once Kepler had enough planets to correct for its own biases, a surprise came out. Among planets in close orbits, the most common are between about one and three times Earth's width. Our solar system has none of them. The Sun's family jumps straight from Earth to Neptune, which is nearly four times wider.",
+   "sources": [
+    "s4",
+    "s11",
+    "s17"
+   ],
+   "visual": {
+    "kind": "diagram",
+    "type": "scale",
+    "title": "Most common close-in sizes vs our planets",
+    "items": [
+     {
+      "name": "Earth",
+      "radius": 1.0
+     },
+     {
+      "name": "Super-Earth",
+      "radius": 1.3,
+      "note": "example size",
+      "color": "#e0a040"
+     },
+     {
+      "name": "Sub-Neptune",
+      "radius": 2.5,
+      "note": "example size",
+      "color": "#e0a040"
+     },
+     {
+      "name": "Neptune",
+      "radius": 3.88
+     },
+     {
+      "name": "Jupiter",
+      "radius": 11.21
+     }
+    ]
+   },
+   "label": "Common, but not here"
+  },
+  {
+   "narration": "Astronomers call the smaller ones super-Earths and the larger ones sub-Neptunes. No planets of this size exist around our Sun, so we have nothing nearby to compare them with. What they're made of is still an open question.",
+   "sources": [
+    "s11"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "super Earth artist concept",
+    "nasa_id": "PIA17004"
+   },
+   "label": "Super-Earths and sub-Neptunes"
+  },
+  {
+   "narration": "There's even a strange gap in the middle. Our raw catalogue only hints at it. But when a 2017 study of Kepler planets corrected for detection bias, it found far fewer worlds between about 1.5 and 2 times Earth's width, splitting small planets into two families that are about equally common.",
+   "sources": [
+    "s10"
+   ],
+   "visual": {
+    "kind": "chart",
+    "exo": "radius_histogram",
+    "title": "The radius gap: few planets at 1.5-2 Earth widths",
+    "shade": [
+     1.5,
+     2.0
+    ],
+    "shade_label": "The gap"
+   },
+   "label": "The radius gap"
+  },
+  {
+   "narration": "Whole systems look different too. Most multi-planet systems are packed tight, with most of their planets closer to their star than Mercury is to the Sun. Of more than 800 such systems known by 2022, only one had eight planets, like ours.",
+   "sources": [
+    "s4"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "Kepler-90 system compared to our solar system",
+    "nasa_id": "PIA22193"
+   },
+   "label": "Crowded systems"
+  },
+  {
+   "narration": "Why would the most common kind of close-in planet skip our solar system? Nobody knows for sure yet. What the data do say is that our solar system is not a template. It's one arrangement among many.",
+   "sources": [
+    "s4",
+    "s11"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "55 Cancri e super Earth artist concept",
+    "nasa_id": "PIA22069"
+   },
+   "label": "Not a template"
+  },
+  {
+   "narration": "So, back to our alien astronomer. Would they find us?",
+   "sources": [
+    "s6"
+   ],
+   "visual": {
+    "kind": "title",
+    "text": "Part 5: Would they find us?",
+    "kicker": "Our toolkit, aimed at the Sun"
+   }
+  },
+  {
+   "narration": "So let's finish the thought experiment. Our alien astronomer studies the Sun with something like Kepler and the best wobble spectrographs. What do they actually see?",
+   "sources": [
+    "s17"
+   ],
+   "visual": {
+    "kind": "diagram",
+    "type": "orbits",
+    "title": "Our solar system, seen from far away",
+    "star": "Sun",
+    "power": 0.5,
+    "note": "Square-root scale to fit Saturn on screen.",
+    "items": [
+     {
+      "name": "Mercury",
+      "au": 0.387
+     },
+     {
+      "name": "Venus",
+      "au": 0.723
+     },
+     {
+      "name": "Earth",
+      "au": 1.0
+     },
+     {
+      "name": "Mars",
+      "au": 1.52
+     },
+     {
+      "name": "Jupiter",
+      "au": 5.2
+     },
+     {
+      "name": "Saturn",
+      "au": 9.57
+     }
+    ]
+   },
+   "label": "The test"
+  },
+  {
+   "narration": "Transits first. Earth has about a one in two hundred chance of lining up, and its dip is tiny. Jupiter blinks deeper, but only once every twelve years. Catching three of its transits would take about a quarter of a century.",
+   "sources": [
+    "s6",
+    "s2",
+    "s3",
+    "s17"
+   ],
+   "visual": {
+    "kind": "chart",
+    "type": "bar",
+    "title": "Minimum watching time to see three transits",
+    "x": [
+     "4-day planet",
+     "Earth",
+     "Jupiter"
+    ],
+    "y": [
+     0.02,
+     2,
+     24
+    ],
+    "source_name": "Computed from orbital periods (NASA fact sheet, NASA exoplanet catalog)",
+    "ylabel": "years",
+    "fmt": "{:g}"
+   },
+   "label": "Waiting for three blinks"
+  },
+  {
+   "narration": "The wobble method has the opposite problem. Jupiter's pull is strong enough to measure, but one full swing takes twelve years of patient watching. Spotting Earth's nine centimeters per second takes a precision of about ten centimeters per second or better, still only a goal for Europe's ESPRESSO instrument.",
+   "sources": [
+    "s3",
+    "s5",
+    "s20"
+   ],
+   "visual": {
+    "kind": "stat",
+    "big": "9 cm/s",
+    "small": "how fast Earth makes the Sun wobble"
+   },
+   "label": "Too gentle"
+  },
+  {
+   "narration": "The rarer methods find different worlds. Only about a hundred planets have been photographed directly. Taking a picture works for giant planets far from their star's glare. Earth-like planets are still out of reach.",
+   "sources": [
+    "s1",
+    "s3"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "HR 8799 planetary family portrait",
+    "nasa_id": "PIA17010"
+   },
+   "label": "Direct photos"
+  },
+  {
+   "narration": "Microlensing, where a star's gravity briefly magnifies a more distant star, has found about three hundred. It works best for planets at Earth's distance and farther out, exactly the zone the other methods struggle with.",
+   "sources": [
+    "s1",
+    "s15"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "map of exoplanets found in our galaxy microlensing",
+    "nasa_id": "PIA19333"
+   },
+   "label": "Microlensing"
+  },
+  {
+   "narration": "Put it together, and an alien using our toolkit would most likely confirm Jupiter, after a decade or more of watching, and miss Earth. Seen that way, our home would look like a system with one giant planet and not much else. Turn that around, and planets like Earth could be common out there while barely showing up in our lists.",
+   "sources": [
+    "s3",
+    "s5",
+    "s6"
+   ],
+   "visual": {
+    "kind": "diagram",
+    "type": "scale",
+    "title": "What a distant observer would probably detect",
+    "items": [
+     {
+      "name": "Earth",
+      "radius": 1.0,
+      "note": "probably missed",
+      "color": "#7a8a9a"
+     },
+     {
+      "name": "Jupiter",
+      "radius": 11.21,
+      "note": "likely found, after 12+ years",
+      "color": "#e0a040"
+     }
+    ]
+   },
+   "label": "The verdict"
+  },
+  {
+   "narration": "What comes next? Telescopes built to see what we keep missing.",
+   "sources": [
+    "s14",
+    "s16"
+   ],
+   "visual": {
+    "kind": "title",
+    "text": "Part 6: Filling the gaps",
+    "kicker": "The next planet hunters"
+   }
+  },
+  {
+   "narration": "On August 30th, 2026, NASA launched the Nancy Grace Roman Space Telescope on a Falcon Heavy rocket. One of its main surveys uses microlensing, staring toward the dense bulge of stars at the center of our galaxy.",
+   "sources": [
+    "s14",
+    "s15"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "WFIRST Roman Space Telescope artist concept",
+    "nasa_id": "PIA20060"
+   },
+   "label": "Roman"
+  },
+  {
+   "narration": "NASA expects that survey to find look-alikes of every planet in our solar system except Mercury, including worlds as small as Earth or smaller. For the first time, the census could include the cold, distant planets today's list mostly skips.",
+   "sources": [
+    "s15"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "Milky Way center stars",
+    "nasa_id": "PIA13932"
+   },
+   "label": "Cold, distant worlds"
+  },
+  {
+   "narration": "NASA says Roman's surveys could turn up roughly 100,000 new planets. Those are expected discoveries, and many would still need confirming. Even a fraction would dwarf the catalogue we've built over three decades.",
+   "sources": [
+    "s19",
+    "s1"
+   ],
+   "visual": {
+    "kind": "chart",
+    "type": "bar",
+    "title": "Confirmed planets vs Roman's expected discoveries",
+    "x": [
+     "Confirmed so far",
+     "Roman, expected discoveries"
+    ],
+    "y": [
+     6473,
+     100000
+    ],
+    "source_name": "NASA Exoplanet Archive (29 Nov 2026); NASA Roman launch blog",
+    "ylabel": "planets",
+    "fmt": "{:,}"
+   },
+   "label": "A bigger census"
+  },
+  {
+   "narration": "Europe's Plato mission, planned for 2027, goes after the transit problem head-on. It will watch more than 200,000 stars, each for at least two years, hunting for rocky planets in Earth-like orbits around Sun-like stars. That's long enough to catch an Earth-like year more than once.",
+   "sources": [
+    "s16"
+   ],
+   "visual": {
+    "kind": "stat",
+    "big": "200,000+",
+    "small": "stars ESA's Plato will watch, each for 2+ years"
+   },
+   "label": "Plato"
+  },
+  {
+   "narration": "Farther out, the answer may change. Kepler tells us that close to their stars, the most common planets sit between Earth and Neptune in size. But a 2016 microlensing study, which probes planets farther from their stars, suggested ice giants like Uranus and Neptune may be the most common kind of all. The next census will test both.",
+   "sources": [
+    "s15",
+    "s4",
+    "s10"
+   ],
+   "visual": {
+    "kind": "photo",
+    "query": "Neptune Voyager 2",
+    "nasa_id": "PIA02210"
+   },
+   "label": "A twist"
+  },
+  {
+   "narration": "So when you hear that most planets are hot, fast and strange, remember who's doing the counting. The galaxy hasn't shown us what's normal yet. It has shown us what's easy to see, and every new telescope pushes that line a little further.",
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "visual": {
+    "kind": "chart",
+    "exo": "period_histogram",
+    "title": "Today's census: what our tools see best"
+   },
+   "label": "Easy to see"
+  }
+ ],
+ "short": {
+  "title": "Would aliens with our telescopes find Earth?",
+  "scenes": [
+   {
+    "narration": "If aliens pointed our best planet-hunting tools at the Sun, they would probably miss Earth. Here's why.",
+    "sources": [
+     "s6",
+     "s5"
+    ],
+    "visual": {
+     "kind": "stat",
+     "big": "1 in 200",
+     "small": "chance Earth lines up for a distant observer"
+    }
+   },
+   {
+    "narration": "We've confirmed more than 6,000 planets. Nearly half orbit their star in under ten days. Mercury takes eighty-eight.",
+    "sources": [
+     "s1",
+     "s17"
+    ],
+    "visual": {
+     "kind": "chart",
+     "exo": "period_histogram",
+     "title": "Most known planets have very short years"
+    }
+   },
+   {
+    "narration": "Most were found by watching stars dim. Earth would dim the Sun by just 84 parts per million.",
+    "sources": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "visual": {
+     "kind": "chart",
+     "type": "bar",
+     "title": "How much a transit dims a Sun-like star",
+     "x": [
+      "Jupiter-size",
+      "Earth-size"
+     ],
+     "y": [
+      10000,
+      84
+     ],
+     "source_name": "OpenStax Astronomy 2e; NASA JPL",
+     "ylabel": "parts per million",
+     "fmt": "{:,}"
+    }
+   },
+   {
+    "narration": "And Earth's orbit only lines up for about one in two hundred distant observers.",
+    "sources": [
+     "s6"
+    ],
+    "visual": {
+     "kind": "chart",
+     "type": "bar",
+     "title": "Chance a random orbit lines up with us",
+     "x": [
+      "Few-day orbit",
+      "Earth-like orbit"
+     ],
+     "y": [
+      10,
+      0.47
+     ],
+     "source_name": "Astronomy magazine",
+     "ylabel": "% chance",
+     "fmt": "{:g}"
+    }
+   },
+   {
+    "narration": "So our catalogue is full of easy catches. Even the most common size among close-in planets, bigger than Earth but smaller than Neptune, doesn't exist around our Sun.",
+    "sources": [
+     "s4",
+     "s11"
+    ],
+    "visual": {
+     "kind": "diagram",
+     "type": "scale",
+     "title": "Common out there, missing here",
+     "items": [
+      {
+       "name": "Earth",
+       "radius": 1.0
+      },
+      {
+       "name": "Sub-Neptune",
+       "radius": 2.5,
+       "note": "example size",
+       "color": "#e0a040"
+      },
+      {
+       "name": "Neptune",
+       "radius": 3.88
+      }
+     ]
+    }
+   },
+   {
+    "narration": "NASA's Roman telescope, launched in August 2026, will hunt for the cold, distant planets we keep missing.",
+    "sources": [
+     "s14",
+     "s15"
+    ],
+    "visual": {
+     "kind": "photo",
+     "query": "WFIRST Roman Space Telescope artist concept",
+     "nasa_id": "PIA20060"
+    }
+   },
+   {
+    "narration": "The galaxy hasn't shown us what's normal yet. Only what's easy to see.",
+    "sources": [
+     "s1",
+     "s4"
+    ],
+    "visual": {
+     "kind": "stat",
+     "big": "6,000+",
+     "small": "planets found, mostly the easy ones"
+    }
+   }
+  ]
+ },
+ "review": [
+  {
+   "round": 1,
+   "scores": {
+    "accuracy": 5,
+    "hook": 9,
+    "structure": 8,
+    "originality": 9,
+    "visuals": 7,
+    "policy": 8,
+    "language": 8
+   },
+   "result": "fail",
+   "fixes": 12
+  },
+  {
+   "round": 2,
+   "scores": {
+    "accuracy": 5,
+    "hook": 9,
+    "structure": 9,
+    "originality": 9,
+    "visuals": 8,
+    "policy": 9,
+    "language": 8
+   },
+   "result": "fail",
+   "fixes": 3
+  },
+  {
+   "round": 3,
+   "scores": {
+    "accuracy": 9,
+    "hook": 9,
+    "structure": 9,
+    "originality": 9,
+    "visuals": 8,
+    "policy": 9,
+    "language": 8
+   },
+   "result": "pass",
+   "mean": 8.7
+  }
+ ]
 }

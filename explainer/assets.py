@@ -191,12 +191,15 @@ def _save(fig, ax, out: Path, title: str, note: str) -> Path:
     return out
 
 
-def chart_exo(name: str, work: Path, out: Path, W: int, H: int, title: str = "") -> tuple[Path, str]:
+def chart_exo(name: str, work: Path, out: Path, W: int, H: int, title: str = "", opts: dict | None = None) -> tuple[Path, str]:
+    opts = opts or {}
     rows = exo_planets(work)
     note = f"Data: NASA Exoplanet Archive, confirmed planets, read {_EXO_CACHE['date']}"
     fig, ax = _fig(W, H)
     if name == "discoveries_by_year":
         years = sorted({int(r["disc_year"]) for r in rows if r["disc_year"]})
+        if opts.get("years"):
+            years = [y for y in years if opts["years"][0] <= y <= opts["years"][1]]
         methods = ["Transit", "Radial Velocity", "Microlensing", "Imaging"]
         bottom = np.zeros(len(years))
         for i, m in enumerate(methods + ["Other"]):
@@ -207,6 +210,12 @@ def chart_exo(name: str, work: Path, out: Path, W: int, H: int, title: str = "")
             bottom += c
         ax.legend(frameon=False, loc="upper left")
         ax.set_ylabel("Planets found")
+        hy = opts.get("highlight_year")
+        if hy in years:
+            top = bottom[years.index(hy)]
+            ax.bar([hy], [top], width=0.95, fill=False, edgecolor="white", lw=4)
+            ax.annotate(f"{hy}: {int(top):,}", (hy, top), xytext=(0, 18), textcoords="offset points",
+                        ha="center", color="white", weight="bold")
         title = title or "Planets discovered each year, by method"
     elif name == "radius_histogram":
         rad = np.array([x for x in (_num(r["pl_rade"]) for r in rows) if x and 0.3 < x < 30])
@@ -217,7 +226,10 @@ def chart_exo(name: str, work: Path, out: Path, W: int, H: int, title: str = "")
         ax.set_xticklabels(["½", "Earth\n1", "2", "Neptune\n4", "Jupiter\n11", "25"])
         ax.set_xlabel("Planet size (Earth = 1)")
         ax.set_ylabel("Number of planets")
-        ax.axvspan(1.25, 4, color="#ffffff", alpha=0.07)
+        lo, hi = opts.get("shade", [1.25, 4])
+        ax.axvspan(lo, hi, color="#ffffff", alpha=0.09)
+        if opts.get("shade_label"):
+            ax.text((lo * hi) ** 0.5, ax.get_ylim()[1] * 0.93, opts["shade_label"], ha="center", color="white", weight="bold")
         title = title or "How big are the planets we've found?"
     elif name == "period_histogram":
         per = np.array([x for x in (_num(r["pl_orbper"]) for r in rows) if x and 0.1 < x < 100000])
@@ -365,7 +377,7 @@ def resolve(scenes: list, work: Path, W: int, H: int) -> list:
             credits.append({"scene": i, "url": v["url"], "credit": v["credit"]})
         elif k == "chart":
             if "exo" in v:
-                p, cred = chart_exo(v["exo"], work, work / f"chart_{tag}.png", W, H, v.get("title", ""))
+                p, cred = chart_exo(v["exo"], work, work / f"chart_{tag}.png", W, H, v.get("title", ""), v)
             else:
                 p, cred = chart_values(v, work / f"chart_{tag}.png", W, H)
             v["path"], v["credit"] = str(p), v.get("credit", cred)
