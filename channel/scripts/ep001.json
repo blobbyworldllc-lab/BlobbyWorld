@@ -802,25 +802,13 @@
     "kind": "shots",
     "shots": [
      {
-      "kind": "clip",
-      "site": "eso",
-      "id": "eso2005b",
-      "credit": "Visualization: a fly-to of the star WASP-76 · ESO/L. Calçada/spaceengine.org",
-      "page": "https://www.eso.org/public/videos/eso2005b/",
-      "fallback": {
-       "kind": "anim",
-       "spec": {
-        "type": "globe",
-        "planet": "hot_jupiter",
-        "heading": "WASP-76 b",
-        "zoom": [
-         1.0,
-         1.2
-        ],
-        "note": "Illustration"
-       }
-      },
-      "start": 22.0
+      "kind": "anim",
+      "spec": {
+       "type": "flyby",
+       "planet": "hot_jupiter",
+       "heading": "WASP-76 b",
+       "note": "Illustration: WASP-76 b"
+      }
      },
      {
       "kind": "anim",
@@ -839,7 +827,7 @@
     ]
    },
    "music": "tension",
-   "beat": "Callback to the cold open: a later section of the same ESO clip, building to the iron-rain payoff."
+   "beat": "Scout flies past the day side, then the planet up close, building to the iron-rain payoff."
   },
   {
    "narration": "Winds carry that iron to the cooler night side, where it condenses into drops. Tonight's forecast: probably iron. No umbrella survives it.",
@@ -1395,22 +1383,41 @@
     "s1"
    ],
    "visual": {
-    "kind": "clip",
-    "svs": 11538,
-    "fallback": {
-     "kind": "anim",
-     "spec": {
-      "type": "globe",
-      "planet": "super_earth",
-      "heading": "Kepler-186 f",
-      "zoom": [
-       1.0,
-       1.2
-      ],
-      "note": "Illustration"
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "clip",
+      "svs": 11538,
+      "fallback": {
+       "kind": "anim",
+       "spec": {
+        "type": "globe",
+        "planet": "super_earth",
+        "heading": "Kepler-186 f",
+        "zoom": [
+         1.0,
+         1.2
+        ],
+        "note": "Illustration"
+       }
+      },
+      "credit": "Animation · NASA/Ames, NASA Goddard SVS",
+      "w": 1.7
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "globe",
+       "planet": "super_earth",
+       "heading": "Kepler-186 f",
+       "zoom": [
+        1.0,
+        1.2
+       ],
+       "note": "Illustration"
+      }
      }
-    },
-    "credit": "Animation · NASA/Ames, NASA Goddard SVS"
+    ]
    },
    "music": "wonder",
    "beat": "Real NASA animation of the system.",

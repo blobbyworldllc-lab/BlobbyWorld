@@ -344,6 +344,15 @@ class Frame:
             length = probe_seconds(v["path"])
             start = float(v.get("start", max(0.0, length * 0.15)))
             start = bright_in(v["path"], start, sc["dur"] * float(v.get("speed", 1.0)), length)
+            if start is None:
+                fb = v.get("fallback") or {}
+                if fb.get("kind") == "anim":       # render QC: never sit on black footage
+                    self.kind = "anim"
+                    self.anim = motion.make(fb["spec"], W, H, sc["dur"], rng.randint(0, 10 ** 6), _SURF)
+                    self.credit = self.anim.note_text
+                    self._finish(sc, v, W, H)
+                    return
+                start = float(v.get("start", max(0.0, length * 0.15)))
             speed = float(v.get("speed", 1.0))
             vf = (f"setpts=PTS/{speed},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=rgb24")
             self.proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-ss", f"{start:.2f}",
@@ -359,6 +368,9 @@ class Frame:
             self.move = (1.04, 1.0, 0, 0)
         else:
             raise ValueError(self.kind)
+        self._finish(sc, v, W, H)
+
+    def _finish(self, sc, v, W, H):
         self.label = None
         if sc.get("label") and self.kind in ("image", "video", "stat"):
             self.label = text_block(sc["label"], 40 if W > H else 46, int(W * 0.8), fill=ACCENT, stroke=5)
@@ -511,7 +523,8 @@ _LUMA = {}
 
 def bright_in(path, start: float, need: float, length: float) -> float:
     """Render QC: pick a clip in-point near the screenplay's that never sits on a near-black stretch
-    (98% of pixels under 6% brightness for over 1.5 s) and doesn't run off the clip's end."""
+    (98% of pixels under 6% brightness for more than a quarter second) and doesn't run off the clip's end.
+    Returns None when the clip has no such window, so the scene falls back to its drawn stand-in."""
     if path not in _LUMA:
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-an", "-vf", "fps=4,scale=64:36,format=gray",
                               "-f", "rawvideo", "-"], capture_output=True).stdout
@@ -529,7 +542,7 @@ def bright_in(path, start: float, need: float, length: float) -> float:
         run = 0
         for x in w:
             run = run + 1 if x else 0
-            if run > 6:
+            if run > 1:
                 return False
         return True
     tries = sorted(np.arange(0, max(0.0, length - need) + 0.01, 0.25), key=lambda x: abs(x - start))
@@ -538,8 +551,8 @@ def bright_in(path, start: float, need: float, length: float) -> float:
             if abs(s0 - start) > 0.3:
                 print(f"clip {Path(path).name}: in-point moved {start:.1f} -> {s0:.1f} s to avoid a dark stretch", flush=True)
             return float(s0)
-    print(f"clip {Path(path).name}: no bright {need:.1f} s window; kept {start:.1f} s", flush=True)
-    return start
+    print(f"clip {Path(path).name}: no bright {need:.1f} s window; using the scene's drawn stand-in", flush=True)
+    return None
 
 
 def make_frame(sc: dict, W: int, H: int, rng: random.Random):
