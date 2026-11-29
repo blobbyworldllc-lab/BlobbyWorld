@@ -375,7 +375,7 @@
    "fact": "score:Kepler-62 f",
    "op": ">=",
    "value": 99,
-   "said": "Kepler-62 f: inside our rocky rule, a star a little cooler than the Sun; it maxes out the card"
+   "said": "Kepler-62 f: inside our rocky rule, a star close enough to the Sun's to count as Sun-like; it maxes out the card"
   },
   {
    "fact": "sy_dist:Kepler-62 f",
@@ -515,7 +515,7 @@
    "moment": "brain"
   },
   {
-   "narration": "We've found more than six thousand planets around other stars, and no true Earth twin yet. So I built a scorecard. Four things, twenty-five points each. Is it about Earth's size? Up to about one and a half Earths wide, a planet is likely rocky. Does it have solid ground? Is it the right temperature for liquid water? And is its star like our Sun? Cooler stars get fewer points. Earth gets all one hundred.",
+   "narration": "We've found more than six thousand planets around other stars, and no true Earth twin yet. So I built a scorecard. Four things, twenty-five points each. Is it about Earth's size? Does it have solid ground? Up to about one and a half Earths wide, a planet is likely rocky. Is it the right temperature for liquid water? And is its star like our Sun? The closer a star's temperature is to the Sun's, the more points. Earth gets all one hundred. And one world on this tour ties it.",
    "sources": [
     "s1",
     "s26"
@@ -533,7 +533,7 @@
    "beat": "Each rule is said as its row fills; Earth lands on 100."
   },
   {
-   "narration": "One trick: I score temperature as bare rock, with no air. Air warms a planet, so even Earth comes out at minus nineteen. On the card, anything from about minus ninety to plus thirty-five counts as right for water.",
+   "narration": "One trick: I score temperature as bare rock, with no air. Air can warm a planet a lot, so even Earth reads minus nineteen, and anything from about minus ninety to plus thirty-five could still allow liquid water. One more rule: fail ground or temperature, and a planet can't score above thirty-nine.",
    "sources": [
     "s3"
    ],
@@ -571,15 +571,16 @@
         {
          "name": "about +35 °C",
          "radius": 1.0,
-         "planet": "venus"
+         "planet": "mercury"
         }
-       ]
+       ],
+       "note": "Sizes not to scale"
       }
      }
     ]
    },
    "music": "calm",
-   "beat": "Clears the -19 °C confusion before any card shows a temperature.",
+   "beat": "Clears the -19 °C confusion and states the cap once, before any card.",
    "moment": "brain"
   },
   {
@@ -621,7 +622,7 @@
    "moment": "whoa"
   },
   {
-   "narration": "Back then, nobody thought a giant could sit that close to its star. They caught it by the star's wobble: the planet's pull tugs its star back and forth. It won a share of the 2019 Nobel Prize in Physics.",
+   "narration": "Back then, nobody thought a giant could sit that close to its star. They caught it by the star's wobble: the planet's pull tugs its star toward us and away, so its light shifts a little bluer, then redder. It won a share of the 2019 Nobel Prize in Physics.",
    "sources": [
     "s4",
     "s27"
@@ -639,7 +640,7 @@
    "moment": "brain"
   },
   {
-   "narration": "From here it never passes in front of its star, so its width was never measured: question mark. A giant like this has no solid ground, and it's far too hot. Star: a near twin of the Sun. Twenty-five.",
+   "narration": "We measure a planet's width by how much starlight it blocks when it passes in front of its star. This one never does from here, so its size is a question mark. A giant like this has no solid ground, and it's far too hot. Its star is a near twin of the Sun. Twenty-five.",
    "sources": [
     "s5",
     "s10",
@@ -673,7 +674,7 @@
     },
     {
      "who": "Venus",
-     "text": "Nearly Earth's size, darling, and hot enough to melt lead. Don't score me. I'd only confuse the card.",
+     "text": "Nearly Earth's size, darling. Scored as bare rock, I'd look fine for water. My real surface melts lead. Don't score me.",
      "fact": "Venus: 0.95 Earth's width, surface over 460 °C · NASA"
     }
    ],
@@ -782,7 +783,7 @@
    "beat": "Viewer starts rooting for it."
   },
   {
-   "narration": "Then temperature. As bare rock, about seventeen hundred degrees Celsius. Far too hot. That's a deal-breaker: fail ground or temperature, and the score is capped at thirty-nine, whatever else it gets. Thirty-nine. Sorry, lava friend.",
+   "narration": "Then temperature. As bare rock, about seventeen hundred degrees Celsius. Far too hot. Remember the deal-breaker: fail temperature, and the score is capped. Thirty-nine. Sorry, lava friend.",
    "sources": [
     "s1",
     "s6"
@@ -806,7 +807,7 @@
     }
    },
    "music": "drop",
-   "beat": "The cap rule is taught where it first bites: 54 drops to 39.",
+   "beat": "The cap rule, set up at the start, bites here: 54 drops to 39.",
    "moment": "whoa"
   },
   {
@@ -864,21 +865,18 @@
    "visual": {
     "kind": "anim",
     "spec": {
-     "type": "globe",
+     "type": "ironrain",
      "planet": "ultra_hot",
      "heading": "Night-side forecast: iron rain",
-     "zoom": [
-      1.25,
-      0.95
-     ]
+     "rain_at": 0.28
     }
    },
    "music": "wonder",
-   "beat": "Iron-rain reveal, then the laugh.",
+   "beat": "Day/night split: vapour carried over, drops forming as 'condenses into drops' is said.",
    "moment": "laugh"
   },
   {
-   "narration": "No ground, far too hot. Fifteen, and every point is for its star.",
+   "narration": "No ground, far too hot. Fifteen, all for its star, and even that isn't full marks: its star is a bit hotter than the Sun.",
    "sources": [
     "s1"
    ],
@@ -908,7 +906,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "Cooler now, and famous. K2-18 b, about a hundred and twenty light-years away, in its star's habitable zone.",
+   "narration": "Cooler now, and famous. K2-18 b, about a hundred and twenty light-years away. In 2023, the Webb telescope found methane and carbon dioxide in its air. Headlines everywhere.",
    "sources": [
     "s8",
     "s1"
@@ -928,10 +926,11 @@
     }
    },
    "music": "wonder",
-   "beat": "Real ESA/Hubble footage; the phrase everyone knows."
+   "beat": "Payoff first: the Webb headline.",
+   "moment": "whoa"
   },
   {
-   "narration": "Habitable zone just means the right distance from a star for liquid water, if everything else works out. It doesn't mean anything lives there. Its star is a red dwarf, smaller and cooler than our Sun, so that zone sits much closer in.",
+   "narration": "Why the fuss? It sits in its star's habitable zone. That just means the right distance from a star for liquid water, if everything else works out. It doesn't mean anything lives there. Its star is a red dwarf, smaller and cooler than our Sun, so that zone sits much closer in.",
    "sources": [
     "s8",
     "s16"
@@ -960,26 +959,6 @@
    "music": "calm",
    "beat": "Clears the commonest myth and defines red dwarf.",
    "moment": "share"
-  },
-  {
-   "narration": "In 2023, the Webb telescope found methane and carbon dioxide in its air. Headlines everywhere.",
-   "sources": [
-    "s8"
-   ],
-   "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "globe",
-     "planet": "sub_neptune",
-     "heading": "Webb: methane and carbon dioxide",
-     "zoom": [
-      1.0,
-      1.15
-     ]
-    }
-   },
-   "music": "lift",
-   "beat": "Real result, plainly. No 'signs of life'."
   },
   {
    "narration": "The catch: it's more than twice Earth's width. Too big to be rocky, so no solid ground: a deal-breaker. And a red dwarf earns only five. Thirty-four.",
@@ -1040,7 +1019,8 @@
       "mass_ratio": 0.29
      },
      "max_revs": 1.2,
-     "note": "Orbits to scale in time; sizes not to scale"
+     "note": "Orbits to scale in time; sizes not to scale",
+     "size": 0.8
     }
    },
    "music": "lift",
@@ -1075,7 +1055,7 @@
    "min_seconds": 6
   },
   {
-   "narration": "But it's a gas giant about Saturn's size. No ground: deal-breaker. Thirty-nine.",
+   "narration": "But it's a gas giant about Saturn's size. Its points add up to forty, but no ground is a deal-breaker, so it's held at thirty-nine.",
    "sources": [
     "s9",
     "s1"
@@ -1112,30 +1092,71 @@
     "s10"
    ],
    "visual": {
-    "kind": "clip",
-    "svs": 13022,
-    "fallback": {
-     "kind": "anim",
-     "spec": {
-      "type": "transit",
-      "title": "The transit method",
-      "planets": [
-       {
-        "name": "Planet",
-        "ratio": 0.1
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "lineup",
+       "title": "Five worlds: too hot or too big",
+       "items": [
+        {
+         "name": "51 Pegasi b",
+         "radius": 1.0,
+         "planet": "hot_jupiter"
+        },
+        {
+         "name": "55 Cancri e",
+         "radius": 1.0,
+         "planet": "lava"
+        },
+        {
+         "name": "WASP-76 b",
+         "radius": 1.0,
+         "planet": "ultra_hot"
+        },
+        {
+         "name": "K2-18 b",
+         "radius": 1.0,
+         "planet": "sub_neptune"
+        },
+        {
+         "name": "Kepler-16 b",
+         "radius": 1.0,
+         "planet": "saturn"
+        }
+       ],
+       "note": "Sizes not to scale"
+      }
+     },
+     {
+      "kind": "clip",
+      "svs": 13022,
+      "fallback": {
+       "kind": "anim",
+       "spec": {
+        "type": "transit",
+        "title": "The transit method",
+        "planets": [
+         {
+          "name": "Planet",
+          "ratio": 0.1
+         }
+        ]
        }
-      ]
+      },
+      "credit": "Animation · NASA/JPL, NASA SVS",
+      "w": 0.8,
+      "caption_low": true
      }
-    },
-    "credit": "Animation · NASA/JPL, NASA SVS",
-    "caption_low": true
+    ]
    },
    "music": "tension",
    "beat": "Payoff begins; same question wording as 0:12.",
    "moment": "brain"
   },
   {
-   "narration": "Big planets block more light. Close planets pass in front more often. So the hunt catches big, close, hot worlds first.",
+   "narration": "Big planets block more light. Close planets pass in front more often. So the hunt catches big, close, hot worlds first. Call them the loud planets.",
    "sources": [
     "s10"
    ],
@@ -1159,7 +1180,8 @@
     }
    },
    "music": "calm",
-   "beat": "Earth's tiny dip next to Jupiter's."
+   "beat": "Earth's tiny dip next to Jupiter's.",
+   "moment": "whoa"
   },
   {
    "narration": "Nearly one in five came from the wobble a planet puts on its star. Earth tugs the Sun by about nine centimetres a second. You walk faster than that.",
@@ -1172,11 +1194,13 @@
     "spec": {
      "type": "wobble",
      "title": "Earth moves the Sun about 9 cm/s",
-     "planet": "earth"
+     "planet": "earth",
+     "walk": true
     }
    },
    "music": "calm",
-   "beat": "Concrete comparison, light humor."
+   "beat": "A walker beside the Sun's crawl.",
+   "moment": "laugh"
   },
   {
    "narration": "Our best instruments are only just reaching that, not reliably yet. And from far away, an Earth-like orbit lines up to pass in front of its star about one time in two hundred.",
@@ -1344,7 +1368,7 @@
        "planet": "water_world"
       }
      ],
-     "note": "Illustration; the water is not confirmed"
+     "note": "Imagined look, water not confirmed"
     }
    },
    "music": "calm",
@@ -1459,7 +1483,7 @@
    "moment": "goosebumps"
   },
   {
-   "narration": "Earth-size, likely rocky. As bare rock it's about minus ninety-six, just past the cold edge of our water range: minus one point. And a red dwarf. Seventy-nine. Best on the tour, but it's more than five hundred light-years away. Anything closer?",
+   "narration": "Earth-size, likely rocky. As bare rock it's about minus ninety-six, just past the cold edge of our water range, so it loses one point. And its star is a red dwarf. Seventy-nine. Best on the tour, but it's more than five hundred light-years away. Anything closer?",
    "sources": [
     "s1",
     "s24"
@@ -1685,7 +1709,7 @@
    "min_seconds": 8
   },
   {
-   "narration": "Kepler-62 f, about a thousand light-years away. A bit wider than Earth, but inside our rocky rule, right for water, with a star a little cooler than the Sun. It maxes out the card. One hundred, tied with Earth.",
+   "narration": "Kepler-62 f, about a thousand light-years away. A bit wider than Earth, but inside our rocky rule, right for water, with a star close enough to the Sun's to count as Sun-like. It maxes out the card. One hundred, tied with Earth.",
    "sources": [
     "s16",
     "s1"
@@ -1725,7 +1749,8 @@
       "51 Peg b",
       "WASP-76 b",
       "Kepler-62 f"
-     ]
+     ],
+     "instant": true
     }
    },
    "music": "calm",
@@ -1733,7 +1758,7 @@
    "moment": "brain"
   },
   {
-   "narration": "So, is there another Earth? Probably, yes. We just can't prove it yet. Our tools find the loud planets first, and Earth is still the only world we know has life.",
+   "narration": "So, is there another Earth? Probably, yes. We just can't prove it yet. Earth is still the only world we know has life.",
    "sources": [
     "s2",
     "s10"
@@ -1744,13 +1769,13 @@
      "type": "globe",
      "planet": "earth",
      "zoom": [
-      1.0,
-      1.15
+      1.3,
+      0.85
      ]
     }
    },
    "music": "calm",
-   "beat": "The clear answer; music thins."
+   "beat": "The clear answer; music thins; pull back."
   },
   {
    "narration": "Until we can, Earth still wins.",

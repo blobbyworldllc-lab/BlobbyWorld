@@ -136,6 +136,13 @@ def narrate(scenes: list) -> None:
             sents.append((s, t, t + len(a) / SR))
             parts += [a, np.zeros(int(GAP * SR), np.float32)]
             t += len(a) / SR + GAP
+        bs = (sc.get("visual") or {}).get("spec") or {}
+        if bs.get("type") == "brand" and bs.get("mode") == "subscribe" and "press_at" not in bs:
+            for text, s0, s1 in sents:          # press the button as the voice says "subscribe"
+                i = text.lower().find("subscribe")
+                if i >= 0:
+                    bs["press_at"] = round(s0 + (s1 - s0) * i / max(1, len(text)) + 0.2, 2)
+                    break
         parts.append(np.zeros(int(TAIL * SR), np.float32))
         sc["audio"] = np.concatenate(parts)
         sc["sentences"] = sents
@@ -185,7 +192,7 @@ def ambient_bed(seconds: float, seed: int) -> np.ndarray:
 MUSIC = {"calm": 1.0, "wonder": 1.2, "lift": 1.15, "tension": 0.85, "drop": 0.0, "breakroom": 0.45, "sting": 0.2}
 
 
-def _sting(stab_at: float = 1.85) -> np.ndarray:
+def _sting(stab_at: float = 1.4) -> np.ndarray:
     """The channel sting, identical in every video: an airy rising swell into a bright major chord stab and a high chime,
     landing as the opener's score badge hits 100."""
     n = int((stab_at + 2.6) * SR)
@@ -317,7 +324,7 @@ def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
         bed = bed + g / max(1e-6, float(np.max(np.abs(g)))) * 0.11 * lofi
     ker = np.ones(int(0.4 * SR), np.float32) / int(0.4 * SR)
     duck = np.convolve(talk, ker, mode="same")
-    bed *= 1.0 - 0.62 * duck
+    bed *= 1.0 - 0.72 * duck              # render QC: voice at least 10 dB over the music everywhere
     fade = np.ones(n, np.float32)
     f = int(2 * SR)
     fade[:f] = np.linspace(0, 1, f)
@@ -421,8 +428,15 @@ class Frame:
         if sc.get("label") and self.kind in ("image", "video", "stat"):
             self.label = text_block(sc["label"], 40 if W > H else 46, int(W * 0.8), fill=ACCENT, stroke=5)
         self.credit = clean_credit(self.credit)
-        self.cred = text_block(self.credit, 19 if W > H else 22, int(W * (0.55 if W > H else 0.8)), fill=(205, 205, 215),
-                               stroke=3, bold=False, align="right") if self.credit else None
+        self.cred = None
+        if self.credit:                     # rule 19: one small line in the fixed top-right corner
+            for fs in ((18, 16, 14) if W > H else (21, 18, 16)):
+                cb = text_block(self.credit, fs, int(W * (0.6 if W > H else 0.9)), fill=(205, 205, 215),
+                                stroke=3, bold=False, align="right")
+                bb = cb.getbbox()
+                if bb and bb[3] - bb[1] < fs * 1.7:
+                    break
+            self.cred = cb.crop(bb) if bb else cb
         self.reveal = self.kind == "chart" and not v.get("frames")
         self.low = self.kind in ("chart", "map") or bool(self.anim and self.anim.low_caption) or bool(v.get("caption_low"))
 
@@ -623,8 +637,9 @@ def number_words(n: int) -> str:
     return _TENS[t] + ("-" + _ONES[o] if o else "")
 
 
-ROW_WORDS = {"size": ("size", "earth-sized", "width"), "ground": ("ground",), "temperature": ("temperature",),
-             "star": ("star",)}
+ROW_WORDS = {"size": ("size", "earth-sized", "width", "wider", "big"), "ground": ("ground", "rocky"),
+             "temperature": ("temperature", "bare rock", "water", "too hot", "too cold"),
+             "star": ("star", "red dwarf", "sun-like")}
 
 
 def _word_time(sentences, words, last=False, end=False):
@@ -771,7 +786,9 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
     chapters = []
     timeline = []           # what was cut where, for the render QC agent
     for i, (sc, st) in enumerate(zip(scenes, starts)):
-        caps0 = [] if sc["visual"]["kind"] == "title" else caption_chunks(sc["sentences"])
+        _sp = sc["visual"].get("spec") or {}
+        caps0 = [] if sc["visual"]["kind"] == "title" or (_sp.get("type"), _sp.get("mode")) == ("brand", "opener") \
+            or (vertical and _sp.get("type") == "brand") else caption_chunks(sc["sentences"])
         timeline.append({"scene": i, "start": round(st, 3), "dur": round(sc["dur"], 3), "kind": sc["visual"]["kind"],
                          "music": sc.get("music", "calm"), "moment": sc.get("moment"), "break": bool(sc.get("lines")),
                          "sentences": [[t, round(st + a, 3), round(st + b, 3)] for t, a, b in sc["sentences"]],
@@ -791,6 +808,9 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                 dip_cut = False             # the same card carrying on: no blink
             prev_kind, prev_spec = kind_now, spec_now
             caps = [(text_block(c, cap_size, cap_w, stroke=5), a, b) for c, a, b in caption_chunks(sc["sentences"])]
+            if (spec_now.get("type"), spec_now.get("mode")) == ("brand", "opener") or \
+                    (vertical and spec_now.get("type") == "brand"):
+                caps = []           # the opener already shows the name and tagline (rule 19: no doubled text)
             if sc["visual"]["kind"] == "title":
                 caps = []           # the card already shows the words
                 chapters.append((st, sc["visual"]["text"]))

@@ -66,7 +66,7 @@ def add_brand(script: dict) -> dict:
         return (sc.get("visual") or {}).get("spec", {}).get("type") == "brand"
     scenes = script["scenes"]
     if not any(is_brand(sc) for sc in scenes):
-        opener = {"narration": f"{b['name'].title()}. {b['tagline']}", "lead_in": 2.3, "min_seconds": b.get("opener_seconds", 4.6),
+        opener = {"narration": f"{b['name'].title()}. {b['tagline']}", "lead_in": 1.7, "min_seconds": b.get("opener_seconds", 4.6),
                   "sources": [], "music": "sting", "beat": "Channel opener (rule 18)",
                   "visual": {"kind": "anim", "spec": {"type": "brand", "mode": "opener"}}}
         cut = next((i for i, sc in enumerate(scenes) if (sc.get("visual") or {}).get("spec", {}).get("mode") == "outtake"),
