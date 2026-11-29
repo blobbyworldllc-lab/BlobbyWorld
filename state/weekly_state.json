@@ -1,0 +1,20 @@
+{
+  "week1": {
+    "uploads": {},
+    "notes": [
+      "This week's new song (my-turn-your-turn) is not in the media library yet; it is made on the laptop, then pushed with push_media.py.",
+      "No Shorts for this week in the media library.",
+      "Sing-along words were made automatically for: oops-we-won, grand-speedway-race, rescue-team-go, zoom-around-the-room, summer-camp-song. Check them in the private compilation before release.",
+      "Songs missing from the media library: my-turn-your-turn"
+    ],
+    "compilation": {
+      "seconds": 1570,
+      "chapters": 10,
+      "missing_songs": [
+        "my-turn-your-turn"
+      ],
+      "no_sing_along": [],
+      "songs_added_to_reach_length": []
+    }
+  }
+}

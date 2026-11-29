@@ -1,112 +1,200 @@
 1
-00:00:07,160 --> 00:00:11,150
+00:00:07,180 --> 00:00:11,130
 Are you ready to help rescue team
 
 2
-00:00:11,200 --> 00:00:14,850
-go rescue team go go rescue team
+00:00:11,180 --> 00:00:14,510
+go rescue team go go go rescue
 
 3
-00:00:14,900 --> 00:00:17,530
-go go put your helmets on let's
+00:00:14,560 --> 00:00:16,930
+team go go go put your helmets
 
 4
-00:00:17,580 --> 00:00:21,330
-get the sirens on biv is ready
+00:00:16,980 --> 00:00:20,250
+on let's get the sirens on biv
 
 5
-00:00:21,380 --> 00:00:25,050
-yellow helmet on driving and helping
+00:00:20,300 --> 00:00:24,650
+is ready yellow helmet on driving and
 
 6
-00:00:25,100 --> 00:00:26,480
-from dawn to
+00:00:24,700 --> 00:00:27,190
+helping From dawn to dusk dawn.
 
 7
-00:00:47,260 --> 00:00:52,970
-We're driving very slow to help us
+00:00:27,240 --> 00:00:29,300
+Steer the wheel left,
 
 8
-00:00:53,020 --> 00:00:53,990
-on the go.
+00:00:29,680 --> 00:00:30,930
+steer the wheel right.
 
 9
-00:00:54,040 --> 00:00:56,730
-Zoombox got's a head to his bright
+00:00:30,980 --> 00:00:32,910
+Spray the water hose with all of
 
 10
-00:00:56,780 --> 00:01:00,450
-eyes glow Scan to the left, scan
+00:00:32,960 --> 00:00:33,630
+our might.
 
 11
-00:01:00,500 --> 00:01:02,890
-to the right Give a little bandage
+00:00:33,680 --> 00:00:35,060
+Everything's alright.
 
 12
+00:00:35,420 --> 00:00:38,610
+Ooh, ooh, ooh, ooh, ooh, ooh.
+
+13
+00:00:38,660 --> 00:00:40,610
+Hear the siren blow.
+
+14
+00:00:40,660 --> 00:00:42,690
+Ooh, rescue team, ah.
+
+15
+00:00:42,740 --> 00:00:44,790
+We help our friends big and strong.
+
+16
+00:00:44,840 --> 00:00:47,470
+We are the helpers who answer the
+
+17
+00:00:47,520 --> 00:00:48,460
+call.
+
+18
+00:00:48,840 --> 00:00:50,430
+Rescue team, yeah.
+
+19
+00:00:50,480 --> 00:00:52,990
+We're driving very slow to help our
+
+20
+00:00:53,040 --> 00:00:53,690
+song go.
+
+21
+00:00:53,740 --> 00:00:56,730
+Zoom box, scout ahead, see his bright
+
+22
+00:00:56,780 --> 00:01:00,410
+eyes glow Scan to the left, scan
+
+23
+00:01:00,460 --> 00:01:02,890
+to the right Give a little bandage
+
+24
 00:01:02,940 --> 00:01:04,670
 and make it feel right We protect
 
-13
-00:01:04,720 --> 00:01:06,380
-our friends, safe from any storm
-
-14
-00:01:07,380 --> 00:01:09,790
-Oooh, ooh, ooh, ooh, ooh Hear the
-
-15
-00:01:09,840 --> 00:01:11,500
-siren blow,
-
-16
-00:01:11,920 --> 00:01:14,370
-rescue team com We help our friends
-
-17
-00:01:14,420 --> 00:01:17,090
-beg and call We are the helpers,
-
-18
-00:01:17,140 --> 00:01:20,510
-so answer the call Rescue team, go,
-
-19
-00:01:20,560 --> 00:01:24,430
-go, go Listen to the helpers, listen
-
-20
-00:01:24,480 --> 00:01:28,610
-to the sound When the siren stops,
-
-21
-00:01:28,660 --> 00:01:32,710
-don't you move around Three, two, one,
-
-22
-00:01:32,760 --> 00:01:37,330
-stop and freeze On three, siren Ooo
-
-23
-00:01:37,380 --> 00:01:40,230
-ooo ooo ooo ooo oo ooo ooo
-
-24
-00:01:40,280 --> 00:01:42,770
-Hear the siren go Whoo ooo Rescue
-
 25
-00:01:42,820 --> 00:01:45,510
-team Go We help our friends big
+00:01:04,720 --> 00:01:06,400
+our friends safe from any storm
 
 26
-00:01:45,560 --> 00:01:47,970
-and small We are the helpers who
+00:01:09,560 --> 00:01:11,740
+Fire and glow,
 
 27
-00:01:48,020 --> 00:01:51,420
-answer the call Rescue team
+00:01:12,120 --> 00:01:13,490
+Rescue team, go!
 
 28
-00:02:22,420 --> 00:02:23,520
-you
+00:01:13,540 --> 00:01:15,390
+We help our friends, big and tall
+
+29
+00:01:15,440 --> 00:01:18,210
+We are the helpers who answer the
+
+30
+00:01:18,260 --> 00:01:20,810
+call Rescue team, go!
+
+31
+00:01:20,860 --> 00:01:21,640
+Go!
+
+32
+00:01:22,560 --> 00:01:25,130
+Listen to the helpers, listen to the
+
+33
+00:01:25,180 --> 00:01:28,990
+sound When the siren stops, don't you
+
+34
+00:01:29,040 --> 00:01:33,770
+move around Three, two, one, stop and
+
+35
+00:01:33,820 --> 00:01:36,790
+freeze On three, dance!
+
+36
+00:01:36,840 --> 00:01:40,290
+Ooh, ooh, ooh, ooh, ooh, ooh Hear
+
+37
+00:01:40,340 --> 00:01:42,600
+the siren blow Whoo!
+
+38
+00:01:42,820 --> 00:01:44,170
+Rescue team, go!
+
+39
+00:01:44,220 --> 00:01:46,110
+We help our friends big and small
+
+40
+00:01:46,160 --> 00:01:49,170
+We are the helpers who answer the
+
+41
+00:01:49,220 --> 00:01:51,660
+call Rescue to you
+
+42
+00:01:52,700 --> 00:01:55,700
+Ooh Here we go
+
+43
+00:01:56,220 --> 00:01:59,670
+Here we go Rescue to you We
+
+44
+00:01:59,720 --> 00:02:01,890
+help our friends big and small We
+
+45
+00:02:01,940 --> 00:02:04,850
+are the helpers so answer the call
+
+46
+00:02:04,900 --> 00:02:07,140
+Rescue to you
+
+47
+00:02:08,400 --> 00:02:12,590
+Our work is done and everyone's safe
+
+48
+00:02:12,640 --> 00:02:13,960
+to play
+
+49
+00:02:14,560 --> 00:02:17,570
+Give a big hug, what a wonderful
+
+50
+00:02:17,620 --> 00:02:20,940
+day Rest your peace, Joe!
 
