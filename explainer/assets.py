@@ -15,6 +15,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import textwrap
 import math
 import re
 import subprocess
@@ -176,7 +177,7 @@ def _fig(W, H):
                          "axes.edgecolor": "#8890a8", "axes.labelcolor": "#e8e8f0", "xtick.color": "#c8c8d8",
                          "ytick.color": "#c8c8d8", "text.color": "#f0f0f5"})
     fig = plt.figure(figsize=(W / 100, H / 100), dpi=100, facecolor="#0a0e1c")
-    ax = fig.add_axes([0.1, 0.24, 0.84, 0.58] if W > H else [0.16, 0.3, 0.78, 0.42], facecolor="#0a0e1c")
+    ax = fig.add_axes([0.1, 0.32, 0.84, 0.5] if W > H else [0.16, 0.36, 0.78, 0.38], facecolor="#0a0e1c")  # room below for captions
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     return fig, ax
@@ -267,7 +268,9 @@ def chart_values(spec: dict, out: Path, W: int, H: int) -> tuple[Path, str]:
     if spec.get("type", "bar") == "bar":
         bars = ax.bar(range(len(x)), y, color=[COL[i % len(COL)] for i in range(len(x))])
         ax.set_xticks(range(len(x)))
-        ax.set_xticklabels(x)
+        width = 14 if len(x) <= 4 else 11
+        ax.set_xticklabels([textwrap.fill(str(v), width, break_long_words=False) for v in x],
+                           fontsize=plt.rcParams["font.size"] * (1 if len(x) <= 4 else 0.85))
         for b, v in zip(bars, y):
             ax.text(b.get_x() + b.get_width() / 2, b.get_height(), spec.get("fmt", "{:,}").format(v),
                     ha="center", va="bottom")
@@ -296,11 +299,12 @@ def diagram(spec: dict, out: Path, W: int, H: int) -> tuple[Path, str]:
     if spec["type"] == "scale":
         items = spec["items"]               # [{"name", "radius"(Earth=1), "color"}], drawn on one baseline
         biggest = max(i["radius"] for i in items)
-        slot_min = fs * 7.5
+        px = fs * 100 / 72                  # font size in points -> pixels
+        text_w = [max(0.66 * px * len(it["name"]), 0.52 * px * len(it.get("note", ""))) + 24 for it in items]
         base = H * 0.34
         scale = H * 0.22 / biggest
         while True:
-            widths = [max(2 * it["radius"] * scale, slot_min) for it in items]
+            widths = [max(2 * it["radius"] * scale, tw) for it, tw in zip(items, text_w)]
             if sum(widths) + 30 * len(items) <= W * 0.9 or scale < 0.05:
                 break
             scale *= 0.95

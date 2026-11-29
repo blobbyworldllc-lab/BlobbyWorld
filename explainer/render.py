@@ -149,7 +149,12 @@ def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
     end = int(total * SR)
     fade[max(0, end - f):end] = np.linspace(1, 0, min(f, end))
     fade[end:] = 0
-    return np.clip(voice + bed * fade, -1, 1)
+    out = voice + bed * fade
+    a = np.abs(out)                         # soft limiter: no hard clipping on loud peaks
+    k = 0.85
+    over = a > k
+    out[over] = np.sign(out[over]) * (k + (1 - k) * np.tanh((a[over] - k) / (1 - k)))
+    return np.clip(out * 0.97, -1, 1)
 
 
 def write_wav(path: Path, a: np.ndarray) -> None:
