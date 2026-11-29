@@ -46,3 +46,28 @@ that breaks one does not pass.
     learned (a chapter card alone is not a bridge); the ending answers the opening question in words and
     closes every open loop; nothing could be skipped without losing the thread, and breaks and outtakes echo
     the story. The director scores this as "story flow"; under 8 fails the screenplay.
+16. **Interest meter, every 30 seconds.** An interest-meter agent splits the finished video into 30-second
+    windows and predicts, for each one, how interested a viewer is: is it interesting, does it get to the point,
+    is something new happening, would a viewer click away here. It scores every window 1-10 with a reason. Any
+    window under 8 fails the video: that stretch is rewritten (a sharper line, a cut, a new picture or a
+    reorder, every fact still true), rendered again, and render QC and story flow are run again. Nothing goes to
+    the owner, and nothing is uploaded, until every window is 8 or higher. The owner's report shows the
+    per-window table.
+17. **Story flow near-perfect, checked by a first-time viewer.** Story flow must score 9 or higher (not 8).
+    A first-time-viewer agent who knows nothing about the channel watches the finished video cold and lists
+    every point where it got lost: how the score works, why each world gets its score part by part, why we move
+    to the next world, any term used before it is explained, who is talking. Every confusion is fixed in the
+    script before the next render; the video passes only when the cold viewer lists none.
+18. **Channel opener and subscribe beat in every video.** Right after the cold-open hook (never before it, so
+    it can't cost the first 10 seconds), a 4 to 6 second channel opener from the shared template: the channel
+    name, the premise in one line, and the same sting music and look every episode. Near the end, before the
+    outtakes, one short subscribe beat in the channel's own voice, tied to the next world. Both come from
+    `channel/brand.json` so every video matches; change the brand there, once.
+
+19. **No clutter, no overlap.** Drop "illustration"-type labels wherever they aren't needed. Some notes are
+    needed: a required footage credit, an "imagined view", or "our score, not NASA's". Those go small, in one
+    fixed top corner, and never touch captions, cards or other text. Render QC fails the video for any text
+    overlapping other text.
+20. **3D first.** Planets, orbits, comparisons and score scenes are drawn as lit 3D objects with depth and a
+    moving camera, not flat 2D diagrams. The director picks which shots get upgraded in each episode. Only use
+    free tools, rendered on GitHub Actions.

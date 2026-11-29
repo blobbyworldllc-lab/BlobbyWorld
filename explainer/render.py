@@ -127,6 +127,10 @@ def narrate(scenes: list) -> None:
             for v in _visual_specs(sc.get("visual", {})):
                 v.setdefault("timeline", timeline)
             sc.setdefault("narration", " ".join(ln["text"] for ln in sc["lines"]))
+        if not sc.get("lines") and sc.get("lead_in"):          # e.g. the channel opener: the sting plays first
+            pre = float(sc["lead_in"])
+            parts.append(np.zeros(int(pre * SR), np.float32))
+            t += pre
         for s in ([] if sc.get("lines") else split_sentences(sc["narration"])):
             a = say(s)
             sents.append((s, t, t + len(a) / SR))
@@ -178,7 +182,31 @@ def ambient_bed(seconds: float, seed: int) -> np.ndarray:
     return np.convolve(out[:n], ker, mode="same")
 
 
-MUSIC = {"calm": 1.0, "wonder": 1.2, "lift": 1.15, "tension": 0.85, "drop": 0.0, "breakroom": 0.45}
+MUSIC = {"calm": 1.0, "wonder": 1.2, "lift": 1.15, "tension": 0.85, "drop": 0.0, "breakroom": 0.45, "sting": 0.2}
+
+
+def _sting(stab_at: float = 1.85) -> np.ndarray:
+    """The channel sting, identical in every video: an airy rising swell into a bright major chord stab and a high chime,
+    landing as the opener's score badge hits 100."""
+    n = int((stab_at + 2.6) * SR)
+    out = np.zeros(n, np.float32)
+    rng = np.random.default_rng(2026)
+    m = int(stab_at * SR)
+    sw = rng.standard_normal(m).astype(np.float32)
+    tt = np.linspace(0, 1, m, dtype=np.float32)
+    for k in (60, 25, 10):                    # noise sweep that brightens as it rises
+        seg = slice(int(m * (1 - 10 / k / 1.2)) if k != 60 else 0, m)
+        sw[seg] = np.convolve(sw[seg], np.ones(k, np.float32) / k, mode="same")
+    out[:m] = sw * tt ** 2.2 * 0.35
+    rise = 2 * np.pi * np.cumsum(220 + 220 * tt ** 2) / SR      # a tone gliding up an octave into the stab
+    out[:m] += np.sin(rise).astype(np.float32) * tt ** 3 * 0.18
+    t = np.arange(n - m, dtype=np.float32) / SR
+    env = np.exp(-t * 2.4) * np.minimum(1, t / 0.008)
+    for f, g in ((261.6, 1.0), (329.6, 0.8), (392.0, 0.8), (523.3, 0.6), (130.8, 0.7)):
+        out[m:] += (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t)) * env * g * 0.16
+    c = _chime(1568.0, 2.4)[:n - m]
+    out[m:m + len(c)] += c * 0.5
+    return out
 
 
 def _whoosh(rng, seconds=0.9) -> np.ndarray:
@@ -274,6 +302,9 @@ def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
         hit = _whoosh(rng) * 0.10 if kind == "title" else (_chime(660.0) * 0.06 if kind == "stat" else None)
         if sc.get("sfx") == "whoosh":
             hit = _whoosh(rng) * 0.10
+        if cue == "sting":                     # channel opener: the sting starts on the scene's first frame
+            st_ = _sting() * 0.55
+            sfx[a:a + len(st_)] += st_[:max(0, n - a)]
         if hit is not None:
             i0 = max(0, a - int(0.25 * SR))
             sfx[i0:i0 + len(hit)] += hit[:max(0, n - i0)]
@@ -312,6 +343,21 @@ def write_wav(path: Path, a: np.ndarray) -> None:
 # --------------------------------------------------------------------------
 # pictures
 # --------------------------------------------------------------------------
+
+_KEEP_NOTE = ("not to scale", "imagined", "not nasa", "made-up", "greenhouse", "exaggerated", "bare rock")
+
+
+def clean_credit(text: str) -> str:
+    """Rule 19: keep only notes a viewer needs (footage credits, imagined views, our-score and to-scale hedges)."""
+    text = (text or "").strip()
+    if not text or "·" in text:          # required footage credit
+        return text
+    parts = [p.strip() for p in re.split(r"(?<!\()[;.](?:\s+|$)", text) if p.strip()]
+    keep = [p.split(":", 1)[1].strip() if p.lower().startswith("illustration:") else p
+            for p in parts if any(k in p.lower() for k in _KEEP_NOTE)]
+    keep = [k[0].upper() + k[1:] for k in keep if k]
+    return " · ".join(keep)
+
 
 class Frame:
     """Draws one scene's frames. Each kind prepares a big canvas once, then crops per frame."""
@@ -374,8 +420,9 @@ class Frame:
         self.label = None
         if sc.get("label") and self.kind in ("image", "video", "stat"):
             self.label = text_block(sc["label"], 40 if W > H else 46, int(W * 0.8), fill=ACCENT, stroke=5)
-        self.cred = text_block(self.credit, 22, int(W * 0.6), fill=(220, 220, 225), stroke=3, bold=False,
-                               align="right") if self.credit else None
+        self.credit = clean_credit(self.credit)
+        self.cred = text_block(self.credit, 19 if W > H else 22, int(W * (0.55 if W > H else 0.8)), fill=(205, 205, 215),
+                               stroke=3, bold=False, align="right") if self.credit else None
         self.reveal = self.kind == "chart" and not v.get("frames")
         self.low = self.kind in ("chart", "map") or bool(self.anim and self.anim.low_caption) or bool(v.get("caption_low"))
 
@@ -769,8 +816,8 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                             im.paste(band, ((W - band.width) // 2, y - 2), band)
                         im.paste(img, ((W - img.width) // 2, y), img)
                         break
-                if fr.cred:
-                    im.paste(fr.cred, (W - fr.cred.width - 18, H - fr.cred.height - 10), fr.cred)
+                if fr.cred:                       # rule 19: one small fixed top corner, clear of captions and cards
+                    im.paste(fr.cred, (W - fr.cred.width - 16, 10 if not vertical else int(H * 0.085)), fr.cred)
                 ff.stdin.write(im.tobytes())
                 last = im
             prev_last = fr.at(1.0)

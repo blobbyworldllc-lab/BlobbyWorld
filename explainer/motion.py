@@ -16,6 +16,7 @@ licence questions: planet surfaces are either NASA public-domain maps or generat
 
 from __future__ import annotations
 
+import json
 import math
 import re
 import urllib.request
@@ -152,7 +153,8 @@ PALETTES = {
 ATMOS = {
     "earth": (110, 170, 255), "jupiter": (230, 200, 160), "saturn": (230, 210, 170), "neptune": (90, 140, 255),
     "uranus": (150, 220, 235), "hot_jupiter": (255, 120, 60), "sub_neptune": (170, 215, 255),
-    "super_earth": (140, 180, 255), "lava": (255, 120, 50), "mercury": (0, 0, 0), "venus": (240, 220, 170), "mars": (230, 150, 110),
+    "super_earth": (140, 180, 255), "lava": (255, 120, 50), "ultra_hot": (255, 170, 90), "water_world": (120, 190, 255),
+    "cold_rock": (225, 160, 130), "ocean_earth": (120, 185, 255), "mercury": (0, 0, 0), "venus": (240, 220, 170), "mars": (230, 150, 110),
 }
 
 
@@ -203,6 +205,16 @@ class Surfaces:
             hot = np.array([255, 120, 30], np.float32)
             s["tex"] = np.clip(base * (1 - crack[..., None]) + hot * crack[..., None], 0, 255).astype(np.uint8)
             s["glow"] = (255, 110, 30)
+        elif kind == "ultra_hot":            # WASP-76 b: whiter, brighter bands than 51 Peg b
+            s["tex"] = band_texture([(255, 215, 150), (245, 150, 70), (205, 95, 45), (130, 45, 30), (235, 120, 55)], 14,
+                                    bands=7, turbulence=1.4)
+            s["glow"] = (255, 170, 80)
+        elif kind == "water_world":          # LHS 1140 b: mostly ocean and ice, a possible water world
+            s["tex"] = rocky_texture(15, ocean=(18, 60, 120), land=((200, 215, 230), (235, 240, 248)), sea_level=0.78)
+        elif kind == "cold_rock":            # Kepler-186 f under a dim red sun: rust-coloured, little sea
+            s["tex"] = rocky_texture(17, ocean=(40, 50, 80), land=((130, 75, 55), (175, 115, 80)), sea_level=0.32)
+        elif kind == "ocean_earth":          # Kepler-62 f: wide oceans, green-grey land
+            s["tex"] = rocky_texture(19, ocean=(22, 75, 135), land=((80, 105, 70), (140, 135, 100)), sea_level=0.62)
         elif kind == "venus":
             s["tex"] = band_texture([(220, 190, 140), (240, 215, 170), (210, 175, 120)], 10, bands=3, turbulence=1.5)
         else:
@@ -681,28 +693,43 @@ class Orbits(Anim):
             paste_center(im, spr, x, y)
 
     def frame(self, t: float) -> Image.Image:
+        """Rule 20, 3D first: the camera rises and swings slowly round the system; planets grow as they come
+        toward us and pass behind the star on the far side; the far half of each orbit is dimmer."""
         u = t / self.dur
-        z = 1.0 + 0.06 * ease(u)
+        z = 1.0 + 0.08 * ease(u)
+        self.tilt = 0.24 + 0.2 * ease(u)                 # camera rises from a low, edge-on angle
+        yaw = 0.35 * ease(u)                             # and swings a little round the star
         im = self.sky.draw(t).convert("RGBA")
         d = ImageDraw.Draw(im, "RGBA")
         for it, r, w, p0, g in self.items:
             rz = r * z
-            d.ellipse([self.cx - rz, self.cy - rz * self.tilt, self.cx + rz, self.cy + rz * self.tilt],
-                      outline=(110, 120, 160, 120), width=2)
-        self._draw_stars(im, t)
+            pts = [(self.cx + rz * math.cos(a_), self.cy + rz * self.tilt * math.sin(a_)) for a_ in np.linspace(0, 2 * np.pi, 97)]
+            for k in range(96):
+                front = math.sin(2 * np.pi * (k + 0.5) / 96) > 0
+                d.line([pts[k], pts[k + 1]], fill=(130, 140, 185, 170 if front else 70), width=3 if front else 2)
+        planets = []
         for it, r, w, p0, g in self.items:
             rz = r * z
-            ph = p0 + w * t
+            ph = p0 + w * t + yaw
+            depth = math.sin(ph)                         # +1 nearest the camera, -1 far side
+            sc = 1.0 + 0.28 * depth
             trail = [(self.cx + rz * math.cos(ph - k * 0.04), self.cy + rz * self.tilt * math.sin(ph - k * 0.04))
                      for k in range(0, 26)]
-            for k in range(len(trail) - 1):
-                d.line([trail[k], trail[k + 1]], fill=(255, 220, 150, int(160 * (1 - k / 25))), width=3)
-            x, y = trail[0]
-            paste_center(im, g.render(t), x, y)
-            tb = _text(it["name"], 28 if not self.vertical else 32, int(self.W * 0.25), stroke=3)
-            im.alpha_composite(tb, (int(x - tb.width / 2), int(y + g.R + 6)))
+            planets.append((depth, it, g, trail, sc))
+        for back in (True, False):                       # far-side planets go behind the star
+            if not back:
+                self._draw_stars(im, t)
+            for depth, it, g, trail, sc in sorted(planets, key=lambda q: q[0]):
+                if (depth < 0) != back:
+                    continue
+                for k in range(len(trail) - 1):
+                    d.line([trail[k], trail[k + 1]], fill=(255, 220, 150, int((160 if depth > 0 else 90) * (1 - k / 25))), width=3)
+                x, y = trail[0]
+                paste_center(im, g.render(t), x, y, sc)
+                tb = _text(it["name"], 28 if not self.vertical else 32, int(self.W * 0.25), stroke=3)
+                im.alpha_composite(tb, (int(x - tb.width / 2), int(y + g.R * sc + 6)))
         star_lab = _text(self.spec.get("star", "Star"), 26, int(self.W * 0.25), fill=ACCENT, stroke=3)
-        im.alpha_composite(star_lab, (int(self.cx - star_lab.width / 2), int(self.cy + self.H * 0.045)))
+        im.alpha_composite(star_lab, (int(self.cx - star_lab.width / 2), int(self.cy + self.H * 0.06)))
         self.heading(im, self.spec.get("title", ""), t, y=0.05)
         return im.convert("RGB")
 
@@ -861,8 +888,13 @@ def _score_value(key, v, pts):
         if pts is None:
             return "?", "Earth: rock"
         return ("likely rocky" if pts >= 25 else ("maybe" if pts > 0 else "unlikely")), "Earth: rock"
-    if key == "temperature":
-        return ("?" if v.get("eqt") is None else f"{v['eqt'] - 273:,.0f} °C"), "Earth -19 °C"
+    if key == "temperature":          # plain words first; the bare-rock number is the small grey note
+        t = v.get("eqt")
+        if t is None:
+            return "?", "Earth: right for water"
+        word = ("right for water" if 180 <= t <= 310 else "cold edge" if 100 < t < 180 else "a bit hot" if 310 < t < 500
+                else "far too cold" if t <= 100 else "far too hot")
+        return word, f"bare rock {t - 273:,.0f} °C"
     t = v.get("st_teff")
     if t is None:
         return "?", "Sun 5,772 K"
@@ -874,7 +906,7 @@ class ScoreCard(Anim):
     """The Earth Score card. spec: name, planet (surface), score (filled by assets from the archive),
     rows (which parts to reveal in this shot, in order), done (parts already shown), total (reveal the total)."""
     low_caption = True
-    note_default = "*no-greenhouse temperature (equilibrium). Data: NASA Exoplanet Archive. Our score, not NASA's"
+    note_default = "*bare rock, no air. Data: NASA Exoplanet Archive. Our score, not NASA's"
 
     def __init__(self, *a):
         super().__init__(*a)
@@ -1308,6 +1340,18 @@ class BreakRoom(Anim):
                     d.rounded_rectangle([x1 - fb.width - 30, y1, x1, y1 + fb.height + 16], 12,
                                         fill=(120, 230, 170, int(240 * k)))
                     im.alpha_composite(fb, (int(x1 - fb.width - 15), int(y1 + 8)))
+        if t >= 0.6:                                               # rule 17: always clear this is a made-up scene
+            if not hasattr(self, "bts"):
+                self.bts = _text("BEHIND THE SCENES  ·  just for fun", 34 if not self.vertical else 38, int(W * 0.7),
+                                 fill=(20, 20, 24), stroke=0)
+                self.bts = self.bts.crop(self.bts.getbbox())     # pill hugs the words, clear of the top-right note
+            k2 = ease_out((t - 0.6) / 0.4)
+            dd = ImageDraw.Draw(im, "RGBA")
+            bx, by = 24, (14 if not self.vertical else int(H * 0.085))
+            dd.rounded_rectangle([bx, by, bx + self.bts.width + 28, by + self.bts.height + 14], 14,
+                                 fill=(255, 196, 70, int(235 * k2)) if self.mode == "break" else (235, 235, 235, int(235 * k2)))
+            if k2 > 0.5:
+                im.alpha_composite(self.bts, (bx + 14, by + 7))
         if t < 0.9:                                                # slate wipe in
             k = ease_out(t / 0.45) if t < 0.45 else 1 - ease((t - 0.55) / 0.35)
             d = ImageDraw.Draw(im, "RGBA")
@@ -1361,6 +1405,142 @@ class BreakRoom(Anim):
 
 
 KINDS.update({"breakroom": BreakRoom})
+
+
+# --------------------------------------------------------------------------
+# channel brand (rule 18): the opener after the cold open and the subscribe beat, from channel/brand.json
+# --------------------------------------------------------------------------
+
+def brand() -> dict:
+    p = Path(__file__).resolve().parent.parent / "channel" / "brand.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {"name": "EARTH SCORE", "tagline": "Real planets, scored against home."}
+
+
+class Brand(Anim):
+    """mode opener: a lit Earth inside a tilted 3D score ring that fills to 100, Scout riding the ring, then the
+    channel name and premise. mode subscribe: the same mark, a subscribe button that gets pressed, and the next world."""
+    low_caption = True
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        b = brand()
+        self.mode = self.spec.get("mode", "opener")
+        self.sky = Sky(self.W, self.H, self.seed, "drift", n=420)
+        v = self.vertical
+        small = self.mode == "subscribe"
+        base = min(self.W, self.H)
+        self.R = int(base * (0.17 if small else 0.2))
+        self.globe = Globe(self.surf.get("earth"), self.R, spin=0.05)
+        self.c = ((self.W * 0.5, self.H * 0.36) if v else
+                  ((self.W * 0.3, self.H * 0.44) if small else (self.W * 0.5, self.H * 0.38)))
+        self.name = _text(b.get("name", "EARTH SCORE"), (96 if small else 120) if not v else 104,
+                          int(self.W * 0.9), fill=ACCENT, stroke=0)
+        self.tag = _text(b.get("tagline", ""), 44 if not v else 50, int(self.W * 0.85), stroke=0, bold=False)
+        self.next = _text(self.spec.get("next", ""), 50 if not v else 54, int(self.W * (0.45 if not v else 0.85)),
+                          stroke=0) if self.spec.get("next") else None
+        self.btn_font = __import__("render").font(44 if not v else 50)
+
+    def _ring(self, d, t, back: bool, p: float):
+        cx, cy = self.c
+        rx, ry = self.R * 1.55, self.R * 0.42
+        tilt = math.radians(-12)
+        n = 180
+        pts = []
+        for i in range(n + 1):
+            th = 2 * math.pi * i / n
+            x, y = rx * math.cos(th), ry * math.sin(th)
+            pts.append((th, cx + x * math.cos(tilt) - y * math.sin(tilt), cy + x * math.sin(tilt) + y * math.cos(tilt)))
+        w = max(3, int(self.R * 0.05))
+        for i in range(n):
+            th, x0, y0 = pts[i]
+            _, x1, y1 = pts[i + 1]
+            is_back = math.sin(th) < 0
+            if is_back != back:
+                continue
+            frac = ((th - math.pi / 2) % (2 * math.pi)) / (2 * math.pi)      # fills from the front, around
+            on = frac <= p
+            col = (70, 200, 120, 255) if on else (90, 110, 160, 120)
+            if back:
+                col = col[:3] + (int(col[3] * 0.55),)
+            d.line([(x0, y0), (x1, y1)], fill=col, width=w + (2 if on else 0))
+        return pts
+
+    def frame(self, t: float) -> Image.Image:
+        im = self.sky.draw(t).convert("RGBA")
+        opener = self.mode == "opener"
+        p = ease_out((t - 0.25) / 1.6) if opener else 1.0
+        layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer, "RGBA")
+        pts = self._ring(d, t, True, p)
+        im.alpha_composite(layer)
+        z = 0.9 + 0.1 * ease(t / 2.0) if opener else 1.0
+        paste_center(im, self.globe.render(t), self.c[0], self.c[1], z)
+        layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer, "RGBA")
+        self._ring(d, t, False, p)
+        im.alpha_composite(layer)
+        # Scout rides the ring (smaller and behind the planet on the far side)
+        th = math.pi / 2 + 2 * math.pi * (t * 0.22)
+        k = min(range(len(pts)), key=lambda i: abs(((pts[i][0] - th) + math.pi) % (2 * math.pi) - math.pi))
+        _, sx, sy = pts[k]
+        depth = math.sin(th)
+        sc = 0.75 + 0.25 * depth
+        probe = probe_sprite(int(self.R * 0.22 * sc), t)
+        if depth > -0.15 or abs(sx - self.c[0]) > self.R * 1.02:
+            im.alpha_composite(probe, (int(sx - probe.width / 2), int(sy - probe.height / 2)))
+        # the 100 badge lands when the ring closes
+        if p >= 0.999 or not opener:
+            a = ease_out((t - 1.85) / 0.35) if opener else 1.0
+            br = int(self.R * 0.36 * (0.6 + 0.4 * a))
+            bx, by = self.c[0] + self.R * 1.25, self.c[1] - self.R * 0.95
+            dd = ImageDraw.Draw(im, "RGBA")
+            dd.ellipse([bx - br, by - br, bx + br, by + br], fill=(70, 200, 120, int(235 * a)),
+                       outline=(255, 255, 255, int(220 * a)), width=4)
+            f = __import__("render").font(int(br * 0.9))
+            tw = dd.textlength("100", font=f)
+            dd.text((bx - tw / 2, by - br * 0.58), "100", fill=(255, 255, 255, int(255 * a)), font=f)
+        if opener:
+            for k, (tb, y, t0) in enumerate(((self.name, self.H * (0.7 if not self.vertical else 0.6), 1.4),
+                                             (self.tag, self.H * (0.82 if not self.vertical else 0.68), 1.9))):
+                a = ease((t - t0) / 0.5)
+                if a <= 0:
+                    continue
+                x = tb.copy()
+                x.putalpha(x.getchannel("A").point(lambda v, a=a: int(v * a)))
+                im.alpha_composite(x, (int((self.W - x.width) / 2), int(y + 24 * (1 - a))))
+        else:
+            v = self.vertical
+            nx, ny = (self.W * 0.5, self.H * 0.6) if v else (self.W * 0.66, self.H * 0.26)
+            im.alpha_composite(self.name, (int(nx - self.name.width / 2), int(ny)))
+            pressed = t > 1.6
+            label = "SUBSCRIBED" if pressed else "SUBSCRIBE"
+            dd = ImageDraw.Draw(im, "RGBA")
+            tw = dd.textlength(label, font=self.btn_font)
+            bw, bh = tw + 90, 92
+            bx, by = nx - bw / 2, ny + self.name.height + 40
+            pop = 1 + 0.08 * math.sin(math.pi * clamp01((t - 1.6) / 0.25))
+            cx0, cy0 = nx, by + bh / 2
+            bw2, bh2 = bw * pop / 2, bh * pop / 2
+            dd.rounded_rectangle([cx0 - bw2, cy0 - bh2, cx0 + bw2, cy0 + bh2], 46,
+                                 fill=(90, 90, 100, 255) if pressed else (220, 40, 40, 255))
+            dd.text((cx0 - tw / 2, cy0 - bh * 0.32), label, fill=WHITE + (255,), font=self.btn_font)
+            if t < 1.9:                                   # a pointer moves in and taps
+                u = ease((t - 0.6) / 0.9)
+                px, py = cx0 + bw * 0.6 * (1 - u) + bw * 0.1, cy0 + bh * 1.4 * (1 - u) + bh * 0.1
+                dd.polygon([(px, py), (px + 26, py + 62), (px + 36, py + 38), (px + 62, py + 30)],
+                           fill=(255, 255, 255, 240), outline=(20, 20, 30, 255))
+            if self.next is not None:
+                a = ease((t - 0.8) / 0.5)
+                x = self.next.copy()
+                x.putalpha(x.getchannel("A").point(lambda v, a=a: int(v * a)))
+                im.alpha_composite(x, (int(nx - x.width / 2), int(by + bh + 50)))
+        return im.convert("RGB")
+
+
+KINDS.update({"brand": Brand})
 
 
 def make(spec: dict, W: int, H: int, dur: float, seed: int, surfaces: Surfaces) -> Anim:

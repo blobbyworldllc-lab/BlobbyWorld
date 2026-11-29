@@ -225,7 +225,7 @@
    "fact": "pl_eqt:55 Cnc e",
    "op": "~",
    "value": 1958,
-   "said": "about 1,700 °C even with no air"
+   "said": "as bare rock about 1,700 °C"
   },
   {
    "fact": "score:WASP-76 b",
@@ -393,36 +393,38 @@
    "fact": "pl_eqt:51 Peg b",
    "op": ">",
    "value": 1273,
-   "said": "over a thousand degrees Celsius"
+   "said": "far too hot"
+  },
+  {
+   "fact": "pl_eqt:Kepler-186 f",
+   "op": "~",
+   "value": 177,
+   "said": "as bare rock about minus ninety-six"
+  },
+  {
+   "fact": "pl_eqt:Kepler-186 f",
+   "op": "<",
+   "value": 180,
+   "said": "just past the cold edge of our water range"
+  },
+  {
+   "fact": "pl_rade:Kepler-62 f",
+   "op": "<=",
+   "value": 1.6,
+   "said": "inside our rocky rule"
+  },
+  {
+   "fact": "pl_eqt:Kepler-62 f",
+   "op": ">=",
+   "value": 180,
+   "said": "right for water"
   }
  ],
- "beat_map": {
-  "0": "0:00",
-  "4": "0:39",
-  "5": "0:53",
-  "7": "1:14",
-  "9": "1:35",
-  "12": "1:55",
-  "15": "2:13",
-  "21": "2:42",
-  "19": "2:51",
-  "23": "3:02",
-  "27": "3:28",
-  "31": "4:09",
-  "32": "4:19",
-  "35": "4:50",
-  "38": "5:15",
-  "39": "5:28",
-  "42": "5:47",
-  "44": "6:00",
-  "46": "6:17",
-  "47": "6:29",
-  "49": "6:48",
-  "51": "7:05",
-  "54": "7:22",
-  "55": "7:32",
-  "56": "7:40"
- },
+ "next": "Next: Kepler-452 b",
+ "subscribe_narration": "Next time: Kepler-452 b, the planet NASA once called Earth's bigger, older cousin. Guess its score in the comments, and subscribe so you don't miss it.",
+ "subscribe_sources": [
+  "s17"
+ ],
  "scenes": [
   {
    "narration": "Somewhere out there, it may rain iron. Somewhere else, a year is shorter than one of our days. And you live on the only planet known to have life.",
@@ -444,12 +446,11 @@
        "kind": "anim",
        "spec": {
         "type": "globe",
-        "planet": "hot_jupiter",
+        "planet": "ultra_hot",
         "zoom": [
          1.0,
          1.2
-        ],
-        "note": "Illustration: WASP-76 b"
+        ]
        }
       }
      },
@@ -458,8 +459,7 @@
       "spec": {
        "type": "flyby",
        "planet": "lava",
-       "heading": "",
-       "note": "Illustration: 55 Cancri e"
+       "heading": ""
       }
      },
      {
@@ -470,8 +470,7 @@
        "zoom": [
         1.0,
         1.3
-       ],
-       "note": "Illustration"
+       ]
       }
      }
     ]
@@ -481,7 +480,7 @@
    "moment": "whoa"
   },
   {
-   "narration": "I'm Scout. I score real planets against Earth. Is there another Earth out there? And why does the galaxy seem to hide it? Stick around. The answer's a little embarrassing.",
+   "narration": "I'm Scout, a small probe a long way from home. My question: is there another Earth out there, and why is it so hard to find? The answer is a little embarrassing.",
    "sources": [
     "s10"
    ],
@@ -494,37 +493,31 @@
        "type": "flyby",
        "planet": "earth",
        "heading": "",
-       "direction": -1,
-       "note": "Illustration: an imagined trip"
+       "direction": -1
       }
      },
      {
       "kind": "anim",
       "spec": {
-       "type": "orbits",
-       "title": "Where are the other Earths?",
-       "star": "Sun",
-       "items": [
-        {
-         "name": "Earth",
-         "au": 1.0,
-         "planet": "earth"
-        }
-       ],
-       "note": "Illustration"
+       "type": "globe",
+       "planet": "earth",
+       "heading": "Is there another Earth?",
+       "zoom": [
+        1.3,
+        0.9
+       ]
       }
      }
     ]
    },
    "music": "tension",
-   "beat": "Scout by ~0:09, open loop by ~0:15, paid off at the twist.",
+   "beat": "Scout and the one question, worded the same way it is paid off at the twist.",
    "moment": "brain"
   },
   {
-   "narration": "We've found more than six thousand planets. No true Earth twin yet. So, a card. Earth-sized? Solid ground? Right temperature for liquid water? A star about as hot as the Sun? Earth gets a hundred. Fail ground or temperature: capped at thirty-nine. Let's start with the find that kicked off the hunt, and see what it caught.",
+   "narration": "We've found more than six thousand planets around other stars, and no true Earth twin yet. So I built a scorecard. Four things, twenty-five points each. Is it about Earth's size? Up to about one and a half Earths wide, a planet is likely rocky. Does it have solid ground? Is it the right temperature for liquid water? And is its star like our Sun? Cooler stars get fewer points. Earth gets all one hundred.",
    "sources": [
     "s1",
-    "s3",
     "s26"
    ],
    "visual": {
@@ -537,7 +530,57 @@
     }
    },
    "music": "lift",
-   "beat": "All rules in ~15 s while Earth's card fills to 100."
+   "beat": "Each rule is said as its row fills; Earth lands on 100."
+  },
+  {
+   "narration": "One trick: I score temperature as bare rock, with no air. Air warms a planet, so even Earth comes out at minus nineteen. On the card, anything from about minus ninety to plus thirty-five counts as right for water.",
+   "sources": [
+    "s3"
+   ],
+   "visual": {
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "globe",
+       "planet": "earth",
+       "heading": "Scored as bare rock, no air",
+       "zoom": [
+        1.0,
+        1.25
+       ]
+      }
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "lineup",
+       "title": "Right for water on the card",
+       "items": [
+        {
+         "name": "about -90 °C",
+         "radius": 1.0,
+         "planet": "cold_rock"
+        },
+        {
+         "name": "Earth: -19 °C",
+         "radius": 1.0,
+         "planet": "earth"
+        },
+        {
+         "name": "about +35 °C",
+         "radius": 1.0,
+         "planet": "venus"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "music": "calm",
+   "beat": "Clears the -19 °C confusion before any card shows a temperature.",
+   "moment": "brain"
   },
   {
    "narration": "",
@@ -553,7 +596,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "1995. Two astronomers from Geneva, using a telescope in France, find a planet around a star like our Sun. A giant, about half as heavy as Jupiter or a bit more, with a year of about four days.",
+   "narration": "1995. Two astronomers from Geneva find a planet around a star like our Sun. A giant, about half as heavy as Jupiter or a bit more, with a year of about four days.",
    "sources": [
     "s4",
     "s5",
@@ -569,8 +612,7 @@
      "kind": "anim",
      "spec": {
       "type": "globe",
-      "planet": "hot_jupiter",
-      "note": "Illustration"
+      "planet": "hot_jupiter"
      }
     }
    },
@@ -579,7 +621,7 @@
    "moment": "whoa"
   },
   {
-   "narration": "Back then, astronomers thought a giant planet just couldn't be that close to its star. The discovery won a share of the 2019 Nobel Prize in Physics.",
+   "narration": "Back then, nobody thought a giant could sit that close to its star. They caught it by the star's wobble: the planet's pull tugs its star back and forth. It won a share of the 2019 Nobel Prize in Physics.",
    "sources": [
     "s4",
     "s27"
@@ -593,11 +635,11 @@
     }
    },
    "music": "lift",
-   "beat": "The wobble shows how it was caught.",
+   "beat": "The wobble is explained as it is shown.",
    "moment": "brain"
   },
   {
-   "narration": "From here it never crosses its star, so its size was never measured: question mark. Solid ground: unlikely. Temperature: over a thousand degrees Celsius. Star: a near twin of the Sun. Twenty-five.",
+   "narration": "From here it never passes in front of its star, so its width was never measured: question mark. A giant like this has no solid ground, and it's far too hot. Star: a near twin of the Sun. Twenty-five.",
    "sources": [
     "s5",
     "s10",
@@ -633,18 +675,12 @@
      "who": "Venus",
      "text": "Nearly Earth's size, darling, and hot enough to melt lead. Don't score me. I'd only confuse the card.",
      "fact": "Venus: 0.95 Earth's width, surface over 460 °C · NASA"
-    },
-    {
-     "who": "Earth",
-     "text": "We score everyone bare, no greenhouse blanket. Even me, and I still pass.",
-     "fact": "Earth's no-greenhouse temperature: 254 K · NASA"
     }
    ],
    "sources": [
     "s4",
     "s18",
-    "s19",
-    "s3"
+    "s19"
    ],
    "visual": {
     "kind": "anim",
@@ -660,17 +696,13 @@
       {
        "who": "Venus",
        "tag": "regular cast · surface over 460 °C"
-      },
-      {
-       "who": "Earth",
-       "tag": "regular cast · Earth Score 100"
       }
      ],
      "slate": "BREAK  ·  10 MIN"
     }
    },
    "music": "breakroom",
-   "beat": "Break 1 before 2:00: the owner's idea, early. Pre-empts the '-18 is wrong' comment.",
+   "beat": "Break 1 before 2:00, shorter: the bare-rock line now lives in the rules.",
    "lead_in": 1.0,
    "moment": "laugh"
   },
@@ -688,49 +720,45 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "51 Peg b was a giant. What about a smaller world, even closer in? 55 Cancri e. Under twice Earth's width, and its year lasts less than eighteen hours.",
+   "narration": "51 Peg b was a giant. What about a smaller world, even closer to its star? 55 Cancri e. Under twice Earth's width, and its year lasts less than eighteen hours. Its day side may be an ocean of lava.",
    "sources": [
     "s6",
     "s1"
    ],
    "visual": {
-    "kind": "clip",
-    "site": "esahubble",
-    "id": "heic1603a",
-    "credit": "Artist's impression · ESA/Hubble, M. Kornmesser",
-    "page": "https://esahubble.org/videos/heic1603a/",
-    "fallback": {
-     "kind": "anim",
-     "spec": {
-      "type": "globe",
-      "planet": "lava",
-      "note": "Illustration"
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "clip",
+      "site": "esahubble",
+      "id": "heic1603a",
+      "credit": "Artist's impression · ESA/Hubble, M. Kornmesser",
+      "page": "https://esahubble.org/videos/heic1603a/",
+      "fallback": {
+       "kind": "anim",
+       "spec": {
+        "type": "globe",
+        "planet": "lava"
+       }
+      },
+      "w": 1.4
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "flyby",
+       "planet": "lava",
+       "heading": "An ocean of lava?"
+      }
      }
-    }
+    ]
    },
    "music": "wonder",
-   "beat": "Real ESA/Hubble transit footage.",
+   "beat": "Real ESA/Hubble transit footage, then Scout flies past the glow.",
    "moment": "whoa"
   },
   {
-   "narration": "It hugs its star so tightly that its dayside could melt rock. It may be covered in an ocean of lava.",
-   "sources": [
-    "s6"
-   ],
-   "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "flyby",
-     "planet": "lava",
-     "heading": "Hot enough to melt rock",
-     "note": "Illustration"
-    }
-   },
-   "music": "tension",
-   "beat": "Scout flies past the glow."
-  },
-  {
-   "narration": "Size: a bit big. Solid ground: maybe. Star: Sun-like, full marks. That's fifty-four. Looking good.",
+   "narration": "Size: a bit big. Solid ground: maybe, it's just past our rocky rule. Star: Sun-like, full marks. That's fifty-four so far. Looking good.",
    "sources": [
     "s1"
    ],
@@ -754,7 +782,7 @@
    "beat": "Viewer starts rooting for it."
   },
   {
-   "narration": "Then temperature. On our card, about seventeen hundred degrees Celsius. Deal-breaker. Thirty-nine. Sorry, lava friend.",
+   "narration": "Then temperature. As bare rock, about seventeen hundred degrees Celsius. Far too hot. That's a deal-breaker: fail ground or temperature, and the score is capped at thirty-nine, whatever else it gets. Thirty-nine. Sorry, lava friend.",
    "sources": [
     "s1",
     "s6"
@@ -778,7 +806,7 @@
     }
    },
    "music": "drop",
-   "beat": "The cap hits in silence. Smirk on 'lava friend'.",
+   "beat": "The cap rule is taught where it first bites: 54 drops to 39.",
    "moment": "whoa"
   },
   {
@@ -806,29 +834,27 @@
       "kind": "anim",
       "spec": {
        "type": "flyby",
-       "planet": "hot_jupiter",
-       "heading": "WASP-76 b",
-       "note": "Illustration: WASP-76 b"
+       "planet": "ultra_hot",
+       "heading": "WASP-76 b"
       }
      },
      {
       "kind": "anim",
       "spec": {
        "type": "globe",
-       "planet": "hot_jupiter",
+       "planet": "ultra_hot",
        "heading": "WASP-76 b: the day side",
        "zoom": [
         1.0,
         1.25
-       ],
-       "note": "Illustration"
+       ]
       },
       "w": 1.3
      }
     ]
    },
    "music": "tension",
-   "beat": "Scout flies past the day side, then the planet up close, building to the iron-rain payoff."
+   "beat": "Its own white-hot look, not 51 Peg b's."
   },
   {
    "narration": "Winds carry that iron to the cooler night side, where it condenses into drops. Tonight's forecast: probably iron. No umbrella survives it.",
@@ -839,13 +865,12 @@
     "kind": "anim",
     "spec": {
      "type": "globe",
-     "planet": "hot_jupiter",
+     "planet": "ultra_hot",
      "heading": "Night-side forecast: iron rain",
      "zoom": [
-      1.2,
-      1.0
-     ],
-     "note": "Illustration"
+      1.25,
+      0.95
+     ]
     }
    },
    "music": "wonder",
@@ -853,7 +878,7 @@
    "moment": "laugh"
   },
   {
-   "narration": "Fifteen out of a hundred, and every point is for the star.",
+   "narration": "No ground, far too hot. Fifteen, and every point is for its star.",
    "sources": [
     "s1"
    ],
@@ -863,7 +888,7 @@
      "type": "scorecard",
      "world": "WASP-76 b",
      "name": "WASP-76 b",
-     "planet": "hot_jupiter"
+     "planet": "ultra_hot"
     }
    },
    "music": "calm",
@@ -883,7 +908,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "Every hot world fails on temperature. So let's cool down. Now the famous one. K2-18 b, about a hundred and twenty light-years away, in its star's habitable zone.",
+   "narration": "Cooler now, and famous. K2-18 b, about a hundred and twenty light-years away, in its star's habitable zone.",
    "sources": [
     "s8",
     "s1"
@@ -898,8 +923,7 @@
      "kind": "anim",
      "spec": {
       "type": "globe",
-      "planet": "sub_neptune",
-      "note": "Illustration"
+      "planet": "sub_neptune"
      }
     }
    },
@@ -907,7 +931,7 @@
    "beat": "Real ESA/Hubble footage; the phrase everyone knows."
   },
   {
-   "narration": "Habitable zone just means the right distance for liquid water, if everything else works out. It doesn't mean anything lives there.",
+   "narration": "Habitable zone just means the right distance from a star for liquid water, if everything else works out. It doesn't mean anything lives there. Its star is a red dwarf, smaller and cooler than our Sun, so that zone sits much closer in.",
    "sources": [
     "s8",
     "s16"
@@ -927,13 +951,14 @@
       {
        "name": "K2-18 b",
        "au": 0.15,
-       "planet": "sub_neptune"
+       "planet": "sub_neptune",
+       "px": 24
       }
      ]
     }
    },
    "music": "calm",
-   "beat": "Clears up the most common myth.",
+   "beat": "Clears the commonest myth and defines red dwarf.",
    "moment": "share"
   },
   {
@@ -950,15 +975,14 @@
      "zoom": [
       1.0,
       1.15
-     ],
-     "note": "Illustration"
+     ]
     }
    },
    "music": "lift",
    "beat": "Real result, plainly. No 'signs of life'."
   },
   {
-   "narration": "The catch: it's more than twice Earth's width, too big for our rocky rule, and its star is a cool red dwarf. Thirty-four. Too big.",
+   "narration": "The catch: it's more than twice Earth's width. Too big to be rocky, so no solid ground: a deal-breaker. And a red dwarf earns only five. Thirty-four.",
    "sources": [
     "s1",
     "s8"
@@ -990,35 +1014,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "Too hot, or too big. Every time. Is that just bad luck? Let's test it. This next famous find isn't too hot, and it has two suns. This is a real planet.",
-   "sources": [
-    "s9"
-   ],
-   "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "postcard",
-     "name": "Kepler-16 b",
-     "sky": "dusk",
-     "ground": "clouds",
-     "suns": 2,
-     "sun_size": 0.07,
-     "greeting": "The view near Kepler-16 b",
-     "lines": [
-      "Two suns in the sky.",
-      "No ground to stand on."
-     ],
-     "sign": "— Scout",
-     "note": "Imagined view: a gas giant has no surface"
-    }
-   },
-   "music": "wonder",
-   "beat": "8 s near-silent double-sun postcard first.",
-   "moment": "goosebumps",
-   "min_seconds": 8
-  },
-  {
-   "narration": "Kepler-16 b circles two stars at once. In 2011 it became the first clear case of a planet like that. Its year is two hundred twenty-nine days.",
+   "narration": "Let's try one that isn't too hot. Kepler-16 b circles two stars at once. Sounds like science fiction, but in 2011 it became the first clear case of a real planet like that. Its year is two hundred twenty-nine days.",
    "sources": [
     "s9",
     "s1"
@@ -1048,10 +1044,38 @@
     }
    },
    "music": "lift",
-   "beat": "The facts after the feeling."
+   "beat": "Facts first, then the feeling."
   },
   {
-   "narration": "Bad news: it's a gas giant about Saturn's size. Temperature and star earn points, but there's no ground to stand on. Deal-breaker. Thirty-nine.",
+   "narration": "From its cloud tops, you'd watch two suns cross the sky.",
+   "sources": [
+    "s9"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "postcard",
+     "name": "Kepler-16 b",
+     "sky": "dusk",
+     "ground": "clouds",
+     "suns": 2,
+     "sun_size": 0.07,
+     "greeting": "The view near Kepler-16 b",
+     "lines": [
+      "Two suns in the sky.",
+      "No ground to stand on."
+     ],
+     "sign": "— Scout",
+     "note": "Imagined view: a gas giant has no surface"
+    }
+   },
+   "music": "wonder",
+   "beat": "Near-silent double-sun postcard.",
+   "moment": "goosebumps",
+   "min_seconds": 6
+  },
+  {
+   "narration": "But it's a gas giant about Saturn's size. No ground: deal-breaker. Thirty-nine.",
    "sources": [
     "s9",
     "s1"
@@ -1066,7 +1090,7 @@
     }
    },
    "music": "calm",
-   "beat": "Second cap, different reason."
+   "beat": "One quick verdict."
   },
   {
    "narration": "",
@@ -1074,7 +1098,7 @@
    "sources": [],
    "visual": {
     "kind": "title",
-    "text": "Why so weird?",
+    "text": "Why so hard to find?",
     "kicker": "The twist"
    },
    "music": "lift",
@@ -1082,7 +1106,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "Five worlds. Every one too hot or too big. That's not bad luck. Remember our question? Why is another Earth so hard to find? It's how we look. About three in four planets were found by watching a star dim as a planet crosses it.",
+   "narration": "Five worlds. Every one too hot or too big. That's not bad luck. Remember our question? Why is another Earth so hard to find? It's how we look. About three in four planets were found by watching a star dim a tiny bit as a planet passes in front of it.",
    "sources": [
     "s1",
     "s10"
@@ -1107,11 +1131,11 @@
     "caption_low": true
    },
    "music": "tension",
-   "beat": "Payoff begins.",
+   "beat": "Payoff begins; same question wording as 0:12.",
    "moment": "brain"
   },
   {
-   "narration": "Big planets block more light. Close planets cross more often. So the hunt catches big, close, hot worlds first.",
+   "narration": "Big planets block more light. Close planets pass in front more often. So the hunt catches big, close, hot worlds first.",
    "sources": [
     "s10"
    ],
@@ -1119,15 +1143,17 @@
     "kind": "anim",
     "spec": {
      "type": "transit",
-     "title": "Bigger dip = easier find",
+     "title": "Bigger planet, bigger dip",
      "planets": [
       {
        "name": "Jupiter-size",
-       "ratio": 0.1
+       "ratio": 0.1,
+       "dip_label": "Jupiter-size: 1% dip"
       },
       {
        "name": "Earth-size",
-       "ratio": 0.009
+       "ratio": 0.009,
+       "dip_label": "Earth-size: about 100 times smaller"
       }
      ]
     }
@@ -1153,7 +1179,7 @@
    "beat": "Concrete comparison, light humor."
   },
   {
-   "narration": "Our best instruments still can't reliably measure that. And from far away, an Earth-like orbit lines up for a transit about one time in two hundred.",
+   "narration": "Our best instruments are only just reaching that, not reliably yet. And from far away, an Earth-like orbit lines up to pass in front of its star about one time in two hundred.",
    "sources": [
     "s12",
     "s13",
@@ -1167,12 +1193,11 @@
       "spec": {
        "type": "globe",
        "planet": "earth",
-       "heading": "Best instruments aim for about 10 cm/s",
+       "heading": "Best instruments: about 10 cm/s, at best",
        "zoom": [
         1.0,
         1.15
-       ],
-       "note": "Illustration"
+       ]
       }
      },
      {
@@ -1183,11 +1208,11 @@
        "planets": [
         {
          "name": "Earth-size",
-         "ratio": 0.009
+         "ratio": 0.009,
+         "dip_label": "Earth: a tiny dip"
         }
        ],
-       "axis_depth": 0.0125,
-       "note": "Illustration; same brightness scale as the Jupiter-size dip"
+       "axis_depth": 0.0125
       }
      }
     ]
@@ -1211,8 +1236,7 @@
      "zoom": [
       1.0,
       0.07
-     ],
-     "note": "Illustration"
+     ]
     }
    },
    "music": "drop",
@@ -1231,11 +1255,6 @@
      "fact": "Jupiter: about 11 Earths wide · NASA"
     },
     {
-     "who": "K2-18 b",
-     "text": "I'm in the habitable zone. That alone doesn't make me habitable. Stop asking.",
-     "fact": "K2-18 b: in its star's habitable zone · NASA"
-    },
-    {
      "who": "Neptune",
      "text": "Has anyone seen my script? It's very windy where I live.",
      "fact": "Winds about 2,000 km/h · NASA"
@@ -1247,7 +1266,6 @@
    ],
    "sources": [
     "s19",
-    "s8",
     "s20"
    ],
    "visual": {
@@ -1259,15 +1277,6 @@
       {
        "who": "Jupiter",
        "tag": "regular cast · about 318 Earth masses"
-      },
-      {
-       "who": "K2-18 b",
-       "planet": "sub_neptune",
-       "tag": "guest star · habitable zone"
-      },
-      {
-       "who": "Earth",
-       "tag": "regular cast · Earth Score 100"
       },
       {
        "who": "Neptune",
@@ -1296,7 +1305,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "So let's skip the loud ones and go find quieter worlds. LHS 1140 b, about forty-nine light-years away. A year of about twenty-five days, around a small red dwarf.",
+   "narration": "So let's skip the loud ones and find quieter worlds. LHS 1140 b, about forty-nine light-years away. A year of about twenty-five days, around a red dwarf.",
    "sources": [
     "s22",
     "s1"
@@ -1304,58 +1313,46 @@
    "visual": {
     "kind": "anim",
     "spec": {
-     "type": "globe",
-     "planet": "uranus",
-     "heading": "LHS 1140 b",
-     "zoom": [
-      1.0,
-      1.2
-     ],
-     "note": "Illustration"
+     "type": "flyby",
+     "planet": "water_world",
+     "heading": "LHS 1140 b"
     }
    },
    "music": "wonder",
    "beat": "Quieter world, hope rises."
   },
   {
-   "narration": "It's about 1.7 times Earth's width, but lighter than a rocky planet that big should be. So it might hold lots of water, maybe as ice, maybe with an ocean. Nobody knows yet.",
+   "narration": "It's about 1.7 times Earth's width, but lighter than a rocky planet that big should be. So it might hold lots of water, maybe as ice, maybe with an ocean.",
    "sources": [
     "s22",
     "s1"
    ],
    "visual": {
-    "kind": "shots",
-    "shots": [
-     {
-      "kind": "anim",
-      "spec": {
-       "type": "flyby",
-       "planet": "uranus",
-       "heading": "Lighter than rock should be",
-       "note": "Illustration: LHS 1140 b"
+    "kind": "anim",
+    "spec": {
+     "type": "lineup",
+     "title": "Same size, less weight than rock",
+     "items": [
+      {
+       "name": "A rock planet this size",
+       "radius": 1.73,
+       "planet": "mercury"
+      },
+      {
+       "name": "LHS 1140 b: lighter",
+       "radius": 1.73,
+       "planet": "water_world"
       }
-     },
-     {
-      "kind": "anim",
-      "spec": {
-       "type": "globe",
-       "planet": "uranus",
-       "heading": "Water world? Not confirmed",
-       "zoom": [
-        1.2,
-        1.0
-       ],
-       "note": "Illustration"
-      }
-     }
-    ]
+     ],
+     "note": "Illustration; the water is not confirmed"
+    }
    },
    "music": "calm",
-   "beat": "Brain beat with an honest hedge.",
+   "beat": "The weight puzzle shown side by side.",
    "moment": "brain"
   },
   {
-   "narration": "Size: a bit big. Ground: maybe. Temperature: right for water. Star: a red dwarf. Sixty-three. Our first final score above fifty. Finally, no deal-breakers. But it's a bit big. Can we find one Earth's size?",
+   "narration": "Right for water, and no deal-breakers. But it's a bit big, ground is only a maybe, and its star is a red dwarf. Sixty-three, our first score above fifty. Can we find one Earth's size?",
    "sources": [
     "s1"
    ],
@@ -1365,7 +1362,7 @@
      "type": "scorecard",
      "world": "LHS 1140 b",
      "name": "LHS 1140 b",
-     "planet": "uranus"
+     "planet": "water_world"
     }
    },
    "music": "lift",
@@ -1401,13 +1398,12 @@
        "kind": "anim",
        "spec": {
         "type": "globe",
-        "planet": "super_earth",
+        "planet": "cold_rock",
         "heading": "Kepler-186 f",
         "zoom": [
          1.0,
          1.2
-        ],
-        "note": "Illustration"
+        ]
        }
       },
       "credit": "Animation · NASA/Ames, NASA Goddard SVS",
@@ -1417,13 +1413,12 @@
       "kind": "anim",
       "spec": {
        "type": "globe",
-       "planet": "super_earth",
+       "planet": "cold_rock",
        "heading": "Kepler-186 f",
        "zoom": [
         1.0,
         1.2
-       ],
-       "note": "Illustration"
+       ]
       }
      }
     ]
@@ -1442,7 +1437,7 @@
     "spec": {
      "type": "postcard",
      "name": "Kepler-186 f",
-     "sky": "night",
+     "sky": "red",
      "ground": "rock",
      "sun_size": 0.08,
      "sun_color": [
@@ -1464,7 +1459,7 @@
    "moment": "goosebumps"
   },
   {
-   "narration": "Size: close to Earth's. Ground: likely rocky. Temperature: a touch too cold, minus one point. Star: a red dwarf. Seventy-nine. Best on the tour. For now. But it's more than five hundred light-years away. Anything closer?",
+   "narration": "Earth-size, likely rocky. As bare rock it's about minus ninety-six, just past the cold edge of our water range: minus one point. And a red dwarf. Seventy-nine. Best on the tour, but it's more than five hundred light-years away. Anything closer?",
    "sources": [
     "s1",
     "s24"
@@ -1475,11 +1470,11 @@
      "type": "scorecard",
      "world": "Kepler-186 f",
      "name": "Kepler-186 f",
-     "planet": "super_earth"
+     "planet": "cold_rock"
     }
    },
    "music": "lift",
-   "beat": "Green badge; sets up the one-point duel."
+   "beat": "Green badge; the one lost point is explained."
   },
   {
    "narration": "",
@@ -1531,7 +1526,8 @@
       {
        "name": "e",
        "au": 0.0293,
-       "planet": "super_earth"
+       "planet": "super_earth",
+       "px": 24
       },
       {
        "name": "f",
@@ -1549,15 +1545,15 @@
        "planet": "moon"
       }
      ],
-     "note": "Illustration: all seven are about Earth-size; sizes not to scale"
+     "note": "All seven are about Earth-size; sizes not to scale"
     }
    },
    "music": "lift",
-   "beat": "Seven orbits spinning.",
+   "beat": "Seven orbits in 3D, camera rising.",
    "moment": "whoa"
   },
   {
-   "narration": "Size: full marks. Ground: likely rocky. Temperature: right in the zone for water.",
+   "narration": "Earth-size, likely rocky, right for water. Three full bars. Only the red dwarf costs it. Eighty, one point ahead of Kepler-186 f.",
    "sources": [
     "s1",
     "s15"
@@ -1568,43 +1564,11 @@
      "type": "scorecard",
      "world": "TRAPPIST-1 e",
      "name": "TRAPPIST-1 e",
-     "planet": "super_earth",
-     "rows": [
-      "size",
-      "ground",
-      "temperature"
-     ],
-     "total": false
-    }
-   },
-   "music": "lift",
-   "beat": "Bars fill green, music rising."
-  },
-  {
-   "narration": "Only the star costs it: a cool red dwarf. Eighty. One point ahead of Kepler-186 f. New best on the tour, so far.",
-   "sources": [
-    "s1"
-   ],
-   "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "scorecard",
-     "world": "TRAPPIST-1 e",
-     "name": "TRAPPIST-1 e",
-     "planet": "super_earth",
-     "rows": [
-      "star"
-     ],
-     "done": [
-      "size",
-      "ground",
-      "temperature"
-     ],
-     "total": true
+     "planet": "super_earth"
     }
    },
    "music": "wonder",
-   "beat": "Green badge: the emotional high.",
+   "beat": "One beat, green badge: the emotional high.",
    "moment": "goosebumps"
   },
   {
@@ -1622,15 +1586,14 @@
      "zoom": [
       1.0,
       1.2
-     ],
-     "note": "Illustration"
+     ]
     }
    },
    "music": "calm",
    "beat": "Honest open question."
   },
   {
-   "narration": "Say it does. Here's your postcard from our best scorer so far. On TRAPPIST-1 e, you'd weigh about eighty percent of what you weigh at home. And a year lasts six days.",
+   "narration": "Say it does. Here's your postcard. You'd weigh about eighty percent of what you weigh at home, a year lasts six days, and the star would look about four times wider than our Sun.",
    "sources": [
     "s1",
     "s15",
@@ -1641,8 +1604,8 @@
     "spec": {
      "type": "postcard",
      "name": "TRAPPIST-1 e",
-     "sky": "night",
-     "ground": "rock",
+     "sky": "dusk",
+     "ground": "ice",
      "sun_size": 0.17,
      "sun_color": [
       255,
@@ -1659,76 +1622,41 @@
     }
    },
    "music": "wonder",
-   "beat": "Personal facts on the postcard.",
+   "beat": "Personal facts on a different-looking postcard.",
    "moment": "share"
   },
   {
-   "narration": "Its star would look about four times wider than our Sun. And its neighbour planets can look bigger than our Moon does to us.",
+   "narration": "And its neighbour planets can look bigger than our Moon does to us.",
    "sources": [
     "s14",
     "s28",
     "s1"
    ],
    "visual": {
-    "kind": "shots",
-    "shots": [
-     {
-      "kind": "anim",
-      "spec": {
-       "type": "lineup",
-       "title": "Your sun, then theirs",
-       "items": [
-        {
-         "name": "The Sun from Earth",
-         "radius": 1.0,
-         "star": [
-          255,
-          236,
-          200
-         ]
-        },
-        {
-         "name": "TRAPPIST-1 from e",
-         "radius": 4.1,
-         "star": [
-          255,
-          140,
-          100
-         ],
-         "note": "about 4× wider"
-        }
-       ],
-       "note": "Apparent sizes in the sky, to scale"
+    "kind": "anim",
+    "spec": {
+     "type": "lineup",
+     "title": "Neighbours can look bigger than our Moon",
+     "items": [
+      {
+       "name": "Our Moon from Earth",
+       "radius": 1.0,
+       "planet": "moon"
+      },
+      {
+       "name": "A neighbour at its closest",
+       "radius": 1.08,
+       "planet": "mars"
       }
-     },
-     {
-      "kind": "anim",
-      "spec": {
-       "type": "lineup",
-       "title": "Neighbours can look bigger than our Moon",
-       "items": [
-        {
-         "name": "Our Moon from Earth",
-         "radius": 1.0,
-         "planet": "moon"
-        },
-        {
-         "name": "A neighbour at its closest",
-         "radius": 1.08,
-         "planet": "mars"
-        }
-       ],
-       "note": "Apparent sizes in the sky, roughly to scale"
-      }
-     }
-    ]
+     ]
+    }
    },
    "music": "wonder",
    "beat": "New shot, not a held postcard.",
    "moment": "whoa"
   },
   {
-   "narration": "Here's the league table. Kepler-186 f has asked for a recount. So, back to our question. Is there another Earth out there? On paper, there's one more world to show you.",
+   "narration": "Here's the league table so far. Kepler-186 f has asked for a recount. But one slot is still empty.",
    "sources": [
     "s1"
    ],
@@ -1749,16 +1677,15 @@
       "Kepler-62 f"
      ],
      "late": "Kepler-62 f",
-     "hold_late": true,
-     "note": "Earth Score: our score from NASA Exoplanet Archive data, not NASA's"
+     "hold_late": true
     }
    },
    "music": "calm",
    "beat": "Rows slide in; row 2 stays '???' so the next card makes the reveal.",
-   "min_seconds": 10
+   "min_seconds": 8
   },
   {
-   "narration": "Kepler-62 f, about a thousand light-years away. A bit wider than Earth, but inside our rocky rule, with a star a little cooler than the Sun. It maxes out the card. But our card sees four things. It can't see air, water, or anything living.",
+   "narration": "Kepler-62 f, about a thousand light-years away. A bit wider than Earth, but inside our rocky rule, right for water, with a star a little cooler than the Sun. It maxes out the card. One hundred, tied with Earth.",
    "sources": [
     "s16",
     "s1"
@@ -1769,19 +1696,47 @@
      "type": "scorecard",
      "world": "Kepler-62 f",
      "name": "Kepler-62 f",
-     "planet": "super_earth",
+     "planet": "ocean_earth",
      "land_on": "maxes out the card"
     }
    },
+   "music": "wonder",
+   "beat": "The reveal lands loud, then the table fills.",
+   "moment": "goosebumps"
+  },
+  {
+   "narration": "But a perfect card still isn't a twin. Our card sees four things. It can't see air, water, or anything living.",
+   "sources": [
+    "s16",
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "league",
+     "worlds": [
+      "Earth",
+      "TRAPPIST-1 e",
+      "Kepler-186 f",
+      "LHS 1140 b",
+      "55 Cnc e",
+      "Kepler-16 b",
+      "K2-18 b",
+      "51 Peg b",
+      "WASP-76 b",
+      "Kepler-62 f"
+     ]
+    }
+   },
    "music": "calm",
-   "beat": "Twist and humility in one.",
+   "beat": "The full table with Kepler-62 f tied at the top.",
    "moment": "brain"
   },
   {
-   "narration": "Kepler-62 f ties Earth on paper. But Earth is the only one we know has life. So other Earths might be out there. Our tools find the loud planets first, and our card can't see life.",
+   "narration": "So, is there another Earth? Probably, yes. We just can't prove it yet. Our tools find the loud planets first, and Earth is still the only world we know has life.",
    "sources": [
     "s2",
-    "s16"
+    "s10"
    ],
    "visual": {
     "kind": "anim",
@@ -1791,12 +1746,11 @@
      "zoom": [
       1.0,
       1.15
-     ],
-     "note": "Illustration"
+     ]
     }
    },
    "music": "calm",
-   "beat": "Music thins under this line."
+   "beat": "The clear answer; music thins."
   },
   {
    "narration": "Until we can, Earth still wins.",
@@ -1811,52 +1765,13 @@
      "zoom": [
       1.15,
       1.35
-     ],
-     "note": "Illustration"
+     ]
     }
    },
    "music": "lift",
    "beat": "A breath of near-quiet, then the lift swells under the title payoff.",
    "moment": "goosebumps",
    "min_seconds": 3.2
-  },
-  {
-   "narration": "Next time: the planet NASA once called Earth's bigger, older cousin, Kepler-452 b. Guess its score in the comments.",
-   "sources": [
-    "s17"
-   ],
-   "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "globe",
-     "planet": "super_earth",
-     "heading": "Next: Kepler-452 b. Guess its score.",
-     "zoom": [
-      1.2,
-      1.0
-     ],
-     "note": "Illustration"
-    }
-   },
-   "music": "calm",
-   "beat": "Comment hook and next-episode loop."
-  },
-  {
-   "narration": "I'm Scout. Thanks for riding along. I'm heading home now. Still the best score I know.",
-   "sources": [
-    "s2"
-   ],
-   "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "flyby",
-     "planet": "earth",
-     "heading": "",
-     "note": "Illustration: an imagined trip"
-    }
-   },
-   "music": "lift",
-   "beat": "Warm release, then outtakes."
   },
   {
    "lines": [
@@ -1891,7 +1806,7 @@
       {
        "who": "TRAPPIST-1 e",
        "planet": "super_earth",
-       "tag": "guest star"
+       "tag": "guest star · TRAPPIST-1 e"
       },
       {
        "who": "Earth",
@@ -2007,8 +1922,7 @@
       "zoom": [
        1.0,
        1.2
-      ],
-      "note": "Illustration"
+      ]
      }
     },
     "music": "wonder",
@@ -2111,13 +2025,12 @@
      "kind": "anim",
      "spec": {
       "type": "globe",
-      "planet": "super_earth",
+      "planet": "ocean_earth",
       "heading": "Guess its score",
       "zoom": [
        1.2,
        1.0
-      ],
-      "note": "Illustration"
+      ]
      }
     },
     "music": "calm",

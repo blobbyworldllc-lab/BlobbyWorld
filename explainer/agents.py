@@ -80,6 +80,7 @@ DIRECTOR_RUBRIC = {
                 "structure, titles) without copying any channel.",
 }
 DIRECTOR_PASS_EACH, DIRECTOR_PASS_MEAN = 8, 8.5
+STORY_FLOW_PASS = 9           # rule 17: story flow must be near-perfect
 
 SCRIPT_SCHEMA = """{
  "title": "under 70 characters, honest, curiosity-driven",
@@ -229,13 +230,19 @@ Return ONLY JSON in this shape:\n{SCRIPT_SCHEMA}""", search=True))
         s, d = review["scores"], direction["scores"]
         facts_ok = (min(s.values()) >= PASS_EACH and sum(s.values()) / len(s) >= PASS_MEAN
                     and not review.get("false_or_unsourced"))
-        director_ok = min(d.values()) >= DIRECTOR_PASS_EACH and sum(d.values()) / len(d) >= DIRECTOR_PASS_MEAN
+        director_ok = (min(d.values()) >= DIRECTOR_PASS_EACH and sum(d.values()) / len(d) >= DIRECTOR_PASS_MEAN
+                       and d.get("story_flow", 0) >= STORY_FLOW_PASS)
+        viewer = first_time_viewer(script)
+        log[-1]["first_time_viewer"] = viewer
+        director_ok = director_ok and not viewer.get("confusions")
         if facts_ok and director_ok:
             script["review"] = log
             return script
         notes = "\n".join(f"- {f}" for f in review.get("fixes", []) + direction.get("fixes", []) +
                           [f"unverified claim, fix or cut: {x}" for x in review.get("false_or_unsourced", [])] +
-                          [f"dead spot: {x}" for x in direction.get("dead_spots", [])])
+                          [f"dead spot: {x}" for x in direction.get("dead_spots", [])] +
+                          [f"first-time viewer lost at {c.get('at')}: {c.get('what')} -> {c.get('fix')}"
+                           for c in viewer.get("confusions", [])])
     return None
 
 
@@ -297,7 +304,7 @@ Return JSON: {{"pass": true/false, "score": 1-10, "problems": ["..."]}}""", imag
 
 QC_RUBRIC = {
     "pictures": "no black, frozen, blank or glitched frames; nothing broken, stretched or mis-cropped; motion between samples",
-    "text": "every caption, label, chip, card and credit readable, inside the frame with margin, not overlapping",
+    "text": "every caption, label, chip, card and credit readable, inside the frame with margin; ANY text touching or overlapping other text or a key picture scores 5 (rule 19); no needless 'illustration'-type labels",
     "sound": "no clipping; true peak -1 dBFS or lower; -20 to -12 LUFS; voice 10 dB or more above music; no unplanned silence",
     "sync": "each caption over its own words; voice starts with its caption; the speaking planet lights up when it talks",
     "cuts": "cuts on sentence boundaries; both sides of each cut make sense; beats land near the beat map",
@@ -314,3 +321,50 @@ The images are frame sheets (every 3 s, both sides of every cut, break and outta
 labelled with its time. Title: {script['title']}. Score each part 1-10: {json.dumps(QC_RUBRIC)}.
 Any part under 8 fails. Return JSON: {{"scores": {{...}}, "pass": true/false, "fixes": [{{"at": "m:ss", "problem": "...", "fix": "..."}}]}}""",
                        images=sheets[:12]))
+
+
+INTEREST_PASS = 8
+
+
+def interest_windows(timeline: list, step: float = 30.0) -> list:
+    """Cut the finished timeline into 30-second windows: the words spoken and what is on screen in each."""
+    end = max((sc["start"] + sc["dur"] for sc in timeline), default=0.0)
+    wins, t = [], 0.0
+    while t < end - 1.0:
+        w = {"from": round(t, 1), "to": round(min(t + step, end), 1), "said": [], "shows": [], "moments": []}
+        for sc in timeline:
+            if sc["start"] < w["to"] and sc["start"] + sc["dur"] > w["from"]:
+                w["shows"].append(sc["kind"] + (" (break)" if sc.get("break") else ""))
+                if sc.get("moment"):
+                    w["moments"].append(sc["moment"])
+                w["said"] += [x[0] for x in sc.get("sentences", []) if w["from"] <= x[1] < w["to"]]
+        wins.append(w)
+        t += step
+    return wins
+
+
+def interest_meter(script: dict, timeline: list, sheets: list | None = None) -> dict:
+    """The interest meter (rule 16): predicted viewer interest in every 30-second window; any window under 8 fails."""
+    wins = interest_windows(timeline)
+    return as_json(ask("reviewer", f"""You are a YouTube retention analyst for top space channels. For each 30-second
+window of this finished video, predict how interested a typical viewer is (1-10): is it interesting, does it get to
+the point, is something new happening, would a viewer click away here? An 8 means almost nobody leaves in this
+window. Under 8 fails: give a concrete rewrite (new line, cut, picture or reorder) that keeps every fact true.
+Title: {script['title']}. Windows: {json.dumps(wins)[:24000]}
+Return JSON: {{"windows": [{{"from": "m:ss", "to": "m:ss", "score": 0, "why": "...", "fix": "only if under 8"}}],
+"pass": true/false, "lowest": 0}}""", images=(sheets or [])[:6]))
+
+
+def first_time_viewer(script: dict, transcript: str | None = None, sheets: list | None = None) -> dict:
+    """Rule 17: a viewer who knows nothing of the channel watches cold and lists every point where they got lost."""
+    body = transcript or json.dumps([{"scene": i, "said": s.get("narration") or s.get("lines"),
+                                      "on_screen": (s.get("visual") or {}).get("kind")}
+                                     for i, s in enumerate(script["scenes"])])
+    return as_json(ask("reviewer", f"""You are a first-time viewer: basic school science, never seen this channel, no
+rules or notes. Go through the video in order and list EVERY point where you got lost: a score you don't understand
+part by part, a number on screen that doesn't match what you heard, a jump to the next world that isn't explained,
+a term used before it is explained, unclear who is talking, the opening question unclear or not answered.
+Title: {script['title']}. Video in order:\n{body[:24000]}
+Return JSON: {{"clarity": 1-10, "confusions": [{{"at": "scene N or m:ss", "what": "...", "fix": "smallest line change"}}]}}""",
+                       images=(sheets or [])[:6]))
+
