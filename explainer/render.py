@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 import os
 import random
+import re
 import subprocess
 import wave
 from pathlib import Path
@@ -27,7 +28,7 @@ _SURF = None        # planet surfaces, shared by every animated scene in a rende
 FPS = 30
 XFADE = 0.45
 GAP = 0.28          # pause between sentences
-TAIL = 0.55         # pause at the end of a scene
+TAIL = 0.4          # pause at the end of a scene (render QC: tighter)
 
 BG = (10, 14, 28)
 ACCENT = (255, 196, 64)
@@ -53,7 +54,7 @@ def font(size: int, bold: bool = True):
 def wrap(text: str, f, width: int) -> list[str]:
     lines, cur = [], ""
     d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-    for w in text.split():
+    for w in [x for x in text.split(" ") if x.strip()]:   # a no-break space (\xa0) keeps a name together
         t = (cur + " " + w).strip()
         if d.textlength(t, font=f) <= width or not cur:
             cur = t
@@ -177,7 +178,7 @@ def ambient_bed(seconds: float, seed: int) -> np.ndarray:
     return np.convolve(out[:n], ker, mode="same")
 
 
-MUSIC = {"calm": 1.0, "wonder": 1.3, "lift": 1.55, "tension": 0.85, "drop": 0.0, "breakroom": 0.45}
+MUSIC = {"calm": 1.0, "wonder": 1.2, "lift": 1.4, "tension": 0.85, "drop": 0.0, "breakroom": 0.45}
 
 
 def _whoosh(rng, seconds=0.9) -> np.ndarray:
@@ -254,7 +255,7 @@ def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
     voice = voice / peak * 0.8
     bed = ambient_bed(total + 1, seed)[:n]
     bed = np.pad(bed, (0, n - len(bed)))
-    bed = bed / max(1e-6, float(np.max(np.abs(bed)))) * 0.16
+    bed = bed / max(1e-6, float(np.max(np.abs(bed)))) * 0.115     # render QC: voice 10 dB+ above the music
     # music cues from the screenplay: each scene can ask for calm, wonder, lift, tension or a drop to silence
     rng = np.random.default_rng(seed + 1)
     gain = np.ones(n, np.float32)
@@ -285,7 +286,7 @@ def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
         bed = bed + g / max(1e-6, float(np.max(np.abs(g)))) * 0.11 * lofi
     ker = np.ones(int(0.4 * SR), np.float32) / int(0.4 * SR)
     duck = np.convolve(talk, ker, mode="same")
-    bed *= 1.0 - 0.55 * duck
+    bed *= 1.0 - 0.62 * duck
     fade = np.ones(n, np.float32)
     f = int(2 * SR)
     fade[:f] = np.linspace(0, 1, f)
@@ -342,6 +343,7 @@ class Frame:
             from assets import probe_seconds
             length = probe_seconds(v["path"])
             start = float(v.get("start", max(0.0, length * 0.15)))
+            start = bright_in(v["path"], start, sc["dur"] * float(v.get("speed", 1.0)), length)
             speed = float(v.get("speed", 1.0))
             vf = (f"setpts=PTS/{speed},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=rgb24")
             self.proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-ss", f"{start:.2f}",
@@ -504,32 +506,106 @@ class Shots:
             self.fr.close()
 
 
+_LUMA = {}
+
+
+def bright_in(path, start: float, need: float, length: float) -> float:
+    """Render QC: pick a clip in-point near the screenplay's that never sits on a near-black stretch
+    (98% of pixels under 6% brightness for over 1.5 s) and doesn't run off the clip's end."""
+    if path not in _LUMA:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-an", "-vf", "fps=4,scale=64:36,format=gray",
+                              "-f", "rawvideo", "-"], capture_output=True).stdout
+        fr = np.frombuffer(raw, np.uint8).reshape(-1, 36 * 64) if raw else np.zeros((0, 2304), np.uint8)
+        _LUMA[path] = (np.mean(fr < 15, axis=1) >= 0.98) if len(fr) else np.zeros(0, bool)
+    dark = _LUMA[path]
+    if not len(dark):
+        return start
+    n = int(round(need * 4))
+
+    def ok(s0):
+        w = dark[int(s0 * 4):int(s0 * 4) + n]
+        if len(w) < min(n, len(dark)):
+            return False
+        run = 0
+        for x in w:
+            run = run + 1 if x else 0
+            if run > 6:
+                return False
+        return True
+    tries = sorted(np.arange(0, max(0.0, length - need) + 0.01, 0.25), key=lambda x: abs(x - start))
+    for s0 in tries:
+        if ok(s0):
+            if abs(s0 - start) > 0.3:
+                print(f"clip {Path(path).name}: in-point moved {start:.1f} -> {s0:.1f} s to avoid a dark stretch", flush=True)
+            return float(s0)
+    print(f"clip {Path(path).name}: no bright {need:.1f} s window; kept {start:.1f} s", flush=True)
+    return start
+
+
 def make_frame(sc: dict, W: int, H: int, rng: random.Random):
     return Shots(sc, W, H, rng) if sc["visual"]["kind"] == "shots" else Frame(sc, W, H, rng)
 
 
-def caption_chunks(sentences: list, max_words: int = 7) -> list:
-    """Split each sentence into short caption chunks, timed in proportion to their letters."""
+CAP_FITS = None      # set by render(): True when a caption fits on one line at the caption size
+
+
+def caption_chunks(sentences: list, max_words: int = 7, fits=None) -> list:
+    """Split each spoken line into short one-line caption chunks, timed in proportion to their letters.
+    Render QC rules: at most 7 words (a speaker's name counts), one line only, never across a sentence end,
+    a speaker's name stays with their first words, and no chunk is up for under 0.8 s if it can be merged."""
+    fits = fits or CAP_FITS or (lambda t: len(t) <= 46)
     out = []
     for text, s0, s1 in sentences:
-        words = text.split()
-        groups, cur = [], []
-        for w in words:
-            cur.append(w)
-            if len(cur) >= max_words or (w[-1] in ",;:" and len(cur) >= 3):
-                groups.append(cur)
-                cur = []
-        if cur:
-            if groups and len(cur) <= 2:
-                groups[-1] += cur
-            else:
-                groups.append(cur)
-        total = sum(len(" ".join(g)) for g in groups) or 1
+        parts = re.split(r"(?<=[.!?])\s+(?=\S)", text.strip())
+        groups = []                                   # list of (words, sentence index)
+        for si, part in enumerate(parts):
+            words = part.split()
+            phrases, cur = [], []                     # break at commas first (a speaker's name stays put)
+            for w in words:
+                cur.append(w)
+                label = w.endswith(":") and si == 0 and not phrases and len(cur) <= 3
+                if w[-1] in ",;:" and len(cur) >= 3 and not label:
+                    phrases.append(cur)
+                    cur = []
+            if cur:
+                phrases.append(cur)
+            merged = []
+            for ph in phrases:                        # rejoin short phrases that fit on one line together
+                if merged and (len(ph) <= 2 or len(merged[-1]) <= 2) and len(merged[-1]) + len(ph) <= max_words \
+                        and fits(" ".join(merged[-1] + ph)):
+                    merged[-1] = merged[-1] + ph
+                else:
+                    merged.append(ph)
+            for ph in merged:                         # then split long phrases evenly, never leaving one word alone
+                for k in range(1, len(ph) + 1):
+                    size = -(-len(ph) // k)
+                    chunks = [ph[a:a + size] for a in range(0, len(ph), size)]
+                    if all(len(c) <= max_words and fits(" ".join(c)) for c in chunks):
+                        break
+                groups += [(c, si) for c in chunks]
+        total = sum(len(" ".join(g)) for g, _ in groups) or 1
+        secs = lambda g: (s1 - s0) * len(" ".join(g)) / total
+        k = 0
+        while k < len(groups) and len(groups) > 1:
+            j = k + 1 if k + 1 < len(groups) else k - 1
+            lo, hi = min(k, j), max(k, j)
+            merged = groups[lo][0] + groups[hi][0]
+            whole = lambda g: sum(1 for x in groups if x[1] == g[1]) == 1 or isinstance(g[1], tuple)
+            same = groups[lo][1] == groups[hi][1] or (whole(groups[lo]) and whole(groups[hi]))   # whole sentences only
+            if secs(groups[k][0]) < 0.8 and same and len(merged) <= max_words and fits(" ".join(merged)):
+                tag = groups[lo][1] if groups[lo][1] == groups[hi][1] else ("joined", groups[lo][1], groups[hi][1])
+                groups[lo:hi + 1] = [(merged, tag)]
+                k = max(0, lo - 1)
+                continue
+            k += 1
         t = s0
-        for g in groups:
-            d = (s1 - s0) * len(" ".join(g)) / total
+        for g, _ in groups:
+            d = secs(g)
             out.append((" ".join(g), t, t + d))
             t += d
+    for i in range(len(out)):                           # hold a caption through the pause that follows it
+        nxt = out[i + 1][1] if i + 1 < len(out) else out[i][2] + 0.5
+        out[i] = (out[i][0], out[i][1], max(out[i][2], min(nxt - 0.05, out[i][2] + 0.5)))
     return out
 
 
@@ -550,12 +626,24 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
     rng = random.Random(seed)
     cap_size = 52 if not vertical else 64
     cap_w = int(W * (0.78 if not vertical else 0.86))
+    global CAP_FITS
+    _cf, _cd = font(cap_size), ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    CAP_FITS = lambda t: _cd.textlength(t, font=_cf) <= cap_w - 12      # one line only
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast",
-           "-crf", "20", "-pix_fmt", "yuv420p", "-threads", str(threads), "-c:a", "aac", "-b:a", "192k",
+           "-crf", "20", "-pix_fmt", "yuv420p", "-threads", str(threads),
+           # render QC: YouTube-level loudness with a true-peak ceiling, so nothing clips after AAC encoding
+           "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k",
            "-shortest", "-movflags", "+faststart", str(out)]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     chapters = []
+    timeline = []           # what was cut where, for the render QC agent
+    for i, (sc, st) in enumerate(zip(scenes, starts)):
+        caps0 = [] if sc["visual"]["kind"] == "title" else caption_chunks(sc["sentences"])
+        timeline.append({"scene": i, "start": round(st, 3), "dur": round(sc["dur"], 3), "kind": sc["visual"]["kind"],
+                         "music": sc.get("music", "calm"), "moment": sc.get("moment"), "break": bool(sc.get("lines")),
+                         "sentences": [[t, round(st + a, 3), round(st + b, 3)] for t, a, b in sc["sentences"]],
+                         "captions": [[t, round(st + a, 3), round(st + b, 3)] for t, a, b in caps0]})
     prev_last = None
     try:
         for sc, st in zip(scenes, starts):
@@ -577,6 +665,9 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                     if a - 0.05 <= lt < b + 0.05:
                         low = fr.low
                         y = int(H * ((0.925 if low else 0.80) if not vertical else (0.86 if low else 0.70))) - img.height // 2
+                        if fr.kind == "video":       # footage can have its own graphics: give the words a backing band
+                            band = Image.new("RGBA", (img.width + 36, img.height + 4), (0, 0, 0, 150))
+                            im.paste(band, ((W - band.width) // 2, y - 2), band)
                         im.paste(img, ((W - img.width) // 2, y), img)
                         break
                 if fr.cred:
@@ -593,7 +684,7 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
         ff.wait()
     if ff.returncode != 0:
         raise RuntimeError("ffmpeg failed")
-    return {"file": str(out), "seconds": round(total, 1), "chapters": chapters}
+    return {"file": str(out), "seconds": round(total, 1), "chapters": chapters, "timeline": timeline}
 
 
 def chapter_text(chapters: list) -> str:

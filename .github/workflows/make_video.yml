@@ -33,4 +33,5 @@ jobs:
             out/*.mp4
             out/*.jpg
             out/*.json
+            out/*--qc/*
           retention-days: 30

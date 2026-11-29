@@ -27,6 +27,7 @@ jobs:
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
           mkdir pub
           cp got/*.jpg got/*.json pub/
+          for d in got/*--qc; do [ -d "$d" ] && cp -r "$d" pub/; done
           for f in got/*.mp4; do
             b=$(basename "$f" .mp4)
             if [ "$(stat -c%s "$f")" -lt 90000000 ]; then cp "$f" "pub/$b.mp4"; else

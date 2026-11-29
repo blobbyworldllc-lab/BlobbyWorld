@@ -289,3 +289,24 @@ finished video, in order. Stats: {json.dumps(stats)}. Title: {script['title']}.
 Check: pictures match the topic, captions readable, nothing broken (black frames, wrong pictures, logos,
 identifiable people), the mix is varied and not a slideshow of the same kind of shot.
 Return JSON: {{"pass": true/false, "score": 1-10, "problems": ["..."]}}""", images=[sheet]))
+
+
+QC_RUBRIC = {
+    "pictures": "no black, frozen, blank or glitched frames; nothing broken, stretched or mis-cropped; motion between samples",
+    "text": "every caption, label, chip, card and credit readable, inside the frame with margin, not overlapping",
+    "sound": "no clipping; true peak -1 dBFS or lower; -20 to -12 LUFS; voice 10 dB or more above music; no unplanned silence",
+    "sync": "each caption over its own words; voice starts with its caption; the speaking planet lights up when it talks",
+    "cuts": "cuts on sentence boundaries; both sides of each cut make sense; beats land near the beat map",
+    "breaks_bloopers": "breaks read as a break and land the joke; first break before 2:00; outtakes 20-40 s, end on a laugh",
+    "captions": "7 words or fewer, long enough to read, at most 4.5 words a second, same words as the voice",
+}
+
+
+def render_qc(script: dict, report: dict, sheets: list) -> dict:
+    """The render QC agent (rule 14): judges the finished file from code measurements and frame sheets."""
+    return as_json(ask("reviewer", f"""You are the render QC lead for a space explainer channel. You check the FINISHED
+video, not the script. Code measurements: {json.dumps({k: v for k, v in report.items() if k != 'sheets'})[:12000]}
+The images are frame sheets (every 3 s, both sides of every cut, break and outtake scenes each second), each frame
+labelled with its time. Title: {script['title']}. Score each part 1-10: {json.dumps(QC_RUBRIC)}.
+Any part under 8 fails. Return JSON: {{"scores": {{...}}, "pass": true/false, "fixes": [{{"at": "m:ss", "problem": "...", "fix": "..."}}]}}""",
+                       images=sheets[:12]))

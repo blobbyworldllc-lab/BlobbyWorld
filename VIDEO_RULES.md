@@ -1,7 +1,8 @@
 # Video rules (global, from the owner, 29 Nov 2026)
 
 Every video this pipeline makes follows these rules. The writer writes to them; the fact reviewer and the
-director score against them on every run, and a video that breaks one does not pass.
+director score the script against them, the render QC agent checks the finished file (rule 14), and a video
+that breaks one does not pass.
 
 1. **No work for the owner.** No creative or review work is handed to him; at most an occasional approve.
 2. **Faceless.** A natural AI voice explains; no presenter, no face.
@@ -30,3 +31,12 @@ director score against them on every run, and a video that breaks one does not p
     but they never state false science as fact; anything invented is clearly played as a gag.
 13. **Bloopers at the end.** Each long video ends with a short run of made-up outtakes (about 20 to 40 seconds),
     labelled as outtakes: genuinely funny, the right amount, never forced, never overboard, and true to rule 12.
+14. **Render QC on the finished file.** After every render, a render QC agent checks the finished mp4, not the
+    script. Code (`explainer/qc.py`) measures: black, frozen or blank frames; clipping, true peak (-1 dBFS or
+    lower) and loudness (-20 to -12 LUFS); the voice at least 10 dB above the music; silent gaps the screenplay
+    didn't ask for; speech under every caption and captions long enough to read; where each beat-map moment
+    lands; first break before 2:00; outtakes 20 to 40 seconds. The agent then looks at a frame every 3 seconds,
+    both sides of every cut, and every break-room and outtake scene each second: no glitched, cut-off or
+    unreadable text, nothing off-screen, cuts land, break and blooper timing works, captions match the voice.
+    It scores pictures, text, sound, sync, cuts, breaks and bloopers, and captions; any score under 8 fails the
+    video, the fixes are made, and it is rendered again until it passes. Nothing goes to the owner before then.

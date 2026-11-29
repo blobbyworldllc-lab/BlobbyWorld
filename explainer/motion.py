@@ -984,15 +984,26 @@ class League(Anim):
         x0, x1 = self.W * 0.12, self.W * 0.88
         order = [x for x in range(n) if self.items[x]["name"] != self.late] + \
                 [x for x in range(n) if self.items[x]["name"] == self.late]
+        rank_w = d.textlength(f"{n}.", font=f)
+        name_x = x0 + 24 + rank_w + 18
         for i, it in enumerate(self.items):
             r = order.index(i)
             delay = 0.3 + 0.22 * r + (2.0 if it["name"] == self.late else 0)
             k = ease_out((t - delay) / 0.8)
+            y = top + i * rh
+            if it["name"] == self.late and k < 1:      # hold its place so the ranks never jump 1 -> 3
+                p = ease_out((t - 0.3 - 0.22 * i) / 0.8) * (1 - k)
+                if p > 0:
+                    d.rounded_rectangle([x0, y + 4, x1, y + rh - 4], 14, fill=(20, 26, 50, int(140 * p)))
+                    rt = f"{i + 1}."
+                    d.text((x0 + 24 + rank_w - d.textlength(rt, font=f), y + rh * 0.22), rt, fill=WHITE + (int(160 * p),), font=f)
+                    d.text((name_x, y + rh * 0.22), "???", fill=(200, 200, 210, int(160 * p)), font=f)
             if k <= 0:
                 continue
-            y = top + i * rh
             d.rounded_rectangle([x0, y + 4, x1, y + rh - 4], 14, fill=(20, 26, 50, int(200 * k)))
-            d.text((x0 + 20, y + rh * 0.22), f"{i + 1}.  {it['name']}", fill=WHITE + (int(255 * k),), font=f)
+            rt = f"{i + 1}."
+            d.text((x0 + 24 + rank_w - d.textlength(rt, font=f), y + rh * 0.22), rt, fill=WHITE + (int(255 * k),), font=f)
+            d.text((name_x, y + rh * 0.22), it["name"], fill=WHITE + (int(255 * k),), font=f)
             bx0, bx1 = x0 + (x1 - x0) * 0.45, x1 - 130
             frac = it["score"] / 100 * k
             d.rounded_rectangle([bx0, y + rh * 0.3, bx0 + max(8, (bx1 - bx0) * frac), y + rh * 0.7], 10,
@@ -1002,7 +1013,7 @@ class League(Anim):
             if chip and k > 0.9:
                 fs = __import__("render").font(int(rh * 0.32))
                 tw = d.textlength(chip, font=fs)
-                cx = x0 + 20 + d.textlength(f"{i + 1}.  {it['name']}", font=f) + 16
+                cx = name_x + d.textlength(it["name"], font=f) + 16
                 d.rounded_rectangle([cx, y + rh * 0.28, cx + tw + 20, y + rh * 0.72], 9, fill=(240, 180, 60, 230))
                 d.text((cx + 10, y + rh * 0.31), chip, fill=(20, 20, 30, 255), font=fs)
         return im.convert("RGB")
@@ -1039,7 +1050,21 @@ class Postcard(Anim):
         gd = ImageDraw.Draw(g)
         xs = np.linspace(0, pw, 60)
         hz = ph * 0.72 + ph * 0.05 * np.sin(xs / pw * 6 + rng.uniform(0, 6)) + ph * 0.02 * rng.standard_normal(60)
-        gd.polygon([(0, ph)] + list(zip(xs, hz)) + [(pw, ph)], fill=gcol[0] + (255,))
+        self.cloud = None
+        if sp.get("ground") == "clouds":                # a gas giant: soft cloud decks, no hard horizon
+            cw2 = pw * 2
+            cl = Image.new("RGBA", (cw2, ph), (0, 0, 0, 0))
+            cdr = ImageDraw.Draw(cl, "RGBA")
+            for band in range(5):
+                yb = ph * (0.62 + 0.08 * band)
+                col = tuple(int(c) for c in np.array(gcol[0]) * (1 - band / 6) + np.array(gcol[1]) * (band / 6))
+                for _ in range(26):
+                    x = rng.uniform(0, cw2)
+                    rw, rh2 = rng.uniform(pw * 0.08, pw * 0.22), rng.uniform(ph * 0.025, ph * 0.06)
+                    cdr.ellipse([x - rw, yb - rh2, x + rw, yb + rh2], fill=col + (int(rng.uniform(90, 170)),))
+            self.cloud = cl.filter(ImageFilter.GaussianBlur(10))
+        else:
+            gd.polygon([(0, ph)] + list(zip(xs, hz)) + [(pw, ph)], fill=gcol[0] + (255,))
         if sp.get("ground") == "lava":
             for _ in range(14):
                 x = rng.uniform(0, pw)
@@ -1052,8 +1077,14 @@ class Postcard(Anim):
                                gran=False)
         self.lines = [_text(x, 34 if not self.vertical else 38, int(cw * (0.38 if not self.vertical else 0.84)),
                             fill=(40, 40, 50), stroke=0, bold=False, align="left") for x in sp.get("lines", [])]
-        self.head = _text(sp.get("greeting", "Greetings from " + sp.get("name", "")), 40, int(cw * 0.4),
-                          fill=(30, 30, 40), stroke=0, align="left")
+        head = sp.get("greeting", "Greetings from " + sp.get("name", ""))
+        head = re.sub(r"(\S+) (\w{1,2})$", "\\1\u00a0\\2", head)        # never "Kepler-186 / f"
+        hw = int(cw * 0.4) if not self.vertical else int(cw * 0.84)
+        hs = 40                                          # render QC: shrink to one line, never "Kepler-186 / f"
+        from render import font as _f
+        while hs > 26 and ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength(head, font=_f(hs)) > hw:
+            hs -= 2
+        self.head = _text(head, hs, hw if hs > 26 else hw, fill=(30, 30, 40), stroke=0, align="left")
         self.sign = _text(sp.get("sign", "— Scout"), 36, int(cw * 0.36), fill=(60, 60, 120), stroke=0, align="left")
 
     def frame(self, t: float) -> Image.Image:
@@ -1068,7 +1099,11 @@ class Postcard(Anim):
             sx = self.pw * (0.35 + 0.25 * k) + 6 * math.sin(t * 0.3 + k)
             sy = self.ph * (0.36 + 0.08 * k) - self.ph * 0.02 * ease(t / self.dur)
             paste_center(pic, self.sun if k == 0 else self.sun.resize((int(self.sun.width * 0.7),) * 2), sx, sy)
-        pic.alpha_composite(self.ground)
+        if self.cloud is not None:
+            off = int((self.cloud.width - self.pw) * (0.5 + 0.5 * math.sin(t * 0.05)) * 0.6)
+            pic.alpha_composite(self.cloud.crop((off, 0, off + self.pw, self.ph)))
+        else:
+            pic.alpha_composite(self.ground)
         card.alpha_composite(pic, (30, 30))
         if not self.vertical:
             tx, ty = 30 + self.pw + 30, 40
@@ -1086,7 +1121,7 @@ class Postcard(Anim):
         pr = probe_sprite(34, t)
         card.alpha_composite(pr, (self.cw - pr.width - 10, self.ch - pr.height - 6))
         a = ease_out(t / 0.9)
-        ang = -7 * (1 - a) - 2
+        ang = -7 * (1 - a) - 2 + 1.2 * ease(t / self.dur)   # keeps turning gently for the whole scene
         card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
         key = round(ang, 1)
         if getattr(self, "_shadow_key", None) != key:              # the shadow only changes while the card turns
@@ -1095,7 +1130,7 @@ class Postcard(Anim):
             self._shadow, self._shadow_key = shadow.filter(ImageFilter.GaussianBlur(14)), key
         shadow = self._shadow
         cx = self.W / 2
-        cy = self.H * 0.46 + self.H * 0.25 * (1 - a)
+        cy = self.H * 0.46 + self.H * 0.25 * (1 - a) - self.H * 0.025 * ease(t / self.dur)
         im.alpha_composite(shadow, (int(cx - card.width / 2 + 12), int(cy - card.height / 2 + 16)))
         im.alpha_composite(card, (int(cx - card.width / 2), int(cy - card.height / 2)))
         return im.convert("RGB")
@@ -1166,7 +1201,7 @@ class BreakRoom(Anim):
             d.ellipse([bx - br, by - br, bx + br, by + br], fill=(255, 210, 150, int(rng.uniform(4, 12))))
         self.bg = self.bg.filter(ImageFilter.GaussianBlur(22))
         self.tl = sp.get("timeline", [])
-        slate = sp.get("slate") or ("BREAK  ·  10 MIN" if self.mode == "break" else f"OUTTAKE  ·  TAKE {sp.get('take', 4)}")
+        slate = sp.get("slate") or ("BREAK" if self.mode == "break" else f"OUTTAKE  ·  TAKE {sp.get('take', 4)}")
         self.slate = _text(slate, 54 if not self.vertical else 58, int(W * 0.9), fill=(20, 20, 24), stroke=0)
         self.grain = rng.integers(0, 255, (H // 4, W // 4), dtype=np.uint8) if self.mode == "outtake" else None
         self.gag = sp.get("gag")

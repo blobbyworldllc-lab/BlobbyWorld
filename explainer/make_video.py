@@ -88,6 +88,16 @@ def build(script: dict, out: Path, slug: str, threads: int = 2, final_review: bo
         credits += assets.resolve(sc, work, 1080, 1920)
         result["short"] = render.render(sc, out / f"{slug}--short.mp4", work, seed=zlib.crc32(slug.encode()) % 1000 + 7,
                                         vertical=True, threads=threads)
+    # render QC: measure the finished files and lay out frame sheets for the render QC agent
+    import qc
+    plan = script.get("beat_map")
+    for key, name in (("long", slug), ("short", f"{slug}--short")):
+        if key in result:
+            tl = result[key].pop("timeline")
+            (out / f"{name}--timeline.json").write_text(json.dumps(tl, indent=1), encoding="utf-8")
+            q = qc.run(out / f"{name}.mp4", tl, out / f"{name}--qc", beat_plan=plan if key == "long" else None)
+            result[key]["qc_issues"] = q["issues"]
+            print(f"render QC {name}: {len(q['issues'])} issues", *q["issues"], sep="\n  ")
     sheet = contact_sheet(out / f"{slug}.mp4", out / f"{slug}--frames.jpg")
     meta = metadata(script, info, credits)
     (out / f"{slug}--youtube.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
@@ -101,6 +111,9 @@ def build(script: dict, out: Path, slug: str, threads: int = 2, final_review: bo
         import agents
         result["video_review"] = agents.review_video(script, sheet, stats)
         result["director_review"] = agents.direct_video(script, sheet, stats)
+        qd = out / f"{slug}--qc"
+        q = json.loads((qd / "qc.json").read_text())
+        result["render_qc"] = agents.render_qc(script, q, [qd / n for n in q["sheets"]])
     (out / f"{slug}--report.json").write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
     print(json.dumps({"minutes": stats["minutes"], "short_seconds": result.get("short", {}).get("seconds"),
                       "video_review": result.get("video_review"),
