@@ -23,3 +23,10 @@ director score against them on every run, and a video that breaks one does not p
     and share-worthy moments, all earned by the story, never announced or forced.
 11. **True and checkable.** Every fact has a source; every number from live data is checked by code before
     upload; illustrations and imagined scenes are labelled; footage carries its credit on screen.
+12. **Accuracy is life or death.** One "this info is wrong" comment kills a video. Every factual claim, including
+    any fact inside a joke, a break-room line or a blooper, is verified against a primary source (NASA, ESA,
+    ESO, JPL, the NASA Exoplanet Archive or a peer-reviewed paper) listed in the script's sources. The fact
+    reviewer fails the script on any claim it cannot tie to such a source. Jokes and bloopers may be made up,
+    but they never state false science as fact; anything invented is clearly played as a gag.
+13. **Bloopers at the end.** Each long video ends with a short run of made-up outtakes (about 20 to 40 seconds),
+    labelled as outtakes: genuinely funny, the right amount, never forced, never overboard, and true to rule 12.

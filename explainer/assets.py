@@ -143,15 +143,18 @@ def _num(v):
 # Earth Score: the channel's fixed, public scoring rule (never tuned per episode)
 # --------------------------------------------------------------------------
 
-EARTH = {"pl_name": "Earth", "pl_rade": 1.0, "pl_bmasse": 1.0, "pl_eqt": 255, "st_teff": 5772, "pl_orbper": 365.25}
+EARTH = {"pl_name": "Earth", "pl_rade": 1.0, "pl_bmasse": 1.0, "pl_eqt": 254, "st_teff": 5772, "pl_orbper": 365.25}
 SCORE_RULES = (
     "Earth Score: four parts, 25 points each, from NASA Exoplanet Archive values. "
     "Size: full points from 0.5 to 1.6 Earth widths, none at 2.5 or more. "
     "Ground (rocky or not): full if 1.6 Earth widths or less (or at most 5 Earth masses when the size is unknown), "
     "none at 2 widths or 10 masses or more. "
-    "Temperature (the planet's equilibrium temperature): full from 180 to 310 K (Earth is 255 K), none below 100 K "
+    "Temperature (the planet's equilibrium temperature): full from 180 to 310 K (Earth is 254 K, NASA fact sheet), none below 100 K "
     "or above 500 K. Star: full for a Sun-like star (4,500 to 6,000 K), 15 for 3,900-4,500 or 6,000-6,500 K, "
-    "5 for cooler or hotter stars. Unknown values score 0 and show as '?'. Our score, not a NASA rating.")
+    "5 for cooler or hotter stars. Unknown values score 0 and show as '?'. Two deal-breakers: no solid ground "
+    "(2 Earth widths or more), or a temperature below 100 K or above 500 K, caps the total at 39 (always red). "
+    "Our score, not a NASA rating.")
+SCORE_CAP = 39
 
 
 def _ramp(x, full_lo, full_hi, zero_lo, zero_hi):
@@ -183,8 +186,10 @@ def earth_score(row: dict) -> dict:
     else:
         star = 5.0
     parts = {"size": size, "ground": ground, "temperature": temp, "star": star}
-    total = int(round(sum(v or 0 for v in parts.values())))
-    return {"parts": parts, "total": total, "values": {"radius": r, "mass": m, "eqt": t, "st_teff": st,
+    raw = int(round(sum(v or 0 for v in parts.values())))
+    breakers = [k for k in ("ground", "temperature") if parts[k] == 0.0]
+    total = min(raw, SCORE_CAP) if breakers else raw
+    return {"parts": parts, "total": total, "raw": raw, "dealbreakers": breakers, "values": {"radius": r, "mass": m, "eqt": t, "st_teff": st,
                                                        "period": _num(row.get("pl_orbper"))}}
 
 
@@ -222,6 +227,8 @@ def exo_facts(work: Path) -> dict:
         "first_year": min(int(r["disc_year"]) for r in rows if r["disc_year"]),
         "share_score_75_plus": sum(1 for r in rows if earth_score(r)["total"] >= 75) / n,
         "count_score_75_plus": sum(1 for r in rows if earth_score(r)["total"] >= 75),
+        "count_score_90_plus": sum(1 for r in rows if earth_score(r)["total"] >= 90),
+        "count_score_100": sum(1 for r in rows if earth_score(r)["total"] >= 100),
         "best_score": max(earth_score(r)["total"] for r in rows),
         "as_of": _EXO_CACHE["date"],
     }
@@ -473,8 +480,17 @@ def resolve_visual(v: dict, tag: str, work: Path, W: int, H: int, used: set, cre
     if k == "shots":
         for j, shot in enumerate(v["shots"]):
             resolve_visual(shot, f"{tag}_{j}", work, W, H, used, credits, i)
-    elif k == "anim":
-        pass                                   # drawn frame by frame in motion.py
+    elif k == "anim":                          # drawn frame by frame in motion.py
+        sp = v.setdefault("spec", {})
+        if sp.get("type") == "scorecard" and sp.get("world"):      # every value on the card comes from the archive
+            row = dict(find_planet(work, sp["world"]))
+            for f in sp.get("ignore", []):     # e.g. a radius the archive estimates for a planet that never transits
+                row[f] = None
+            sp["score"] = earth_score(row)
+            sp.setdefault("name", sp["world"])
+        elif sp.get("type") == "league":
+            sp["items"] = [{"name": w, "score": 100 if w.lower() == "earth" else
+                            earth_score(find_planet(work, w))["total"]} for w in sp.get("worlds", [])]
     elif k == "clip":                          # moving footage from NASA SVS or ESA/Hubble, ESA/Webb, ESO
         try:
             if v.get("svs"):

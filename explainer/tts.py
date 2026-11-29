@@ -69,27 +69,32 @@ def _trim(a: np.ndarray) -> np.ndarray:
     return a[max(0, nz[0] - 600): nz[-1] + 1800] if len(nz) else a
 
 
-def _edge(text: str) -> np.ndarray:
+EDGE_FOR = {"af": "en-US-AvaNeural", "am": "en-US-AndrewNeural", "bf": "en-GB-SoniaNeural", "bm": "en-GB-RyanNeural"}
+
+
+def _edge(text: str, voice: str | None = None) -> np.ndarray:
     import tempfile
     import edge_tts
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as f:
         path = f.name
-    asyncio.run(edge_tts.Communicate(text, EDGE_VOICE, rate="-3%").save(path))
+    ev = EDGE_FOR.get((voice or "")[:2], EDGE_VOICE) if voice else EDGE_VOICE
+    asyncio.run(edge_tts.Communicate(text, ev, rate="-3%").save(path))
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
                          capture_output=True, check=True).stdout
     os.unlink(path)
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
 
-def say(text: str) -> np.ndarray:
-    """One sentence -> mono float32 audio at 24 kHz."""
+def say(text: str, voice: str | None = None, speed: float | None = None) -> np.ndarray:
+    """One sentence -> mono float32 audio at 24 kHz. voice: a Kokoro voice for a cast member (default narrator)."""
     t = speakable(text)
     engine = os.environ.get("EXPLAINER_TTS", "kokoro")
     if engine == "silent":                         # only for checking pictures offline
         return np.zeros(int(SR * (0.3 + 0.33 * len(t.split()))), np.float32)
     if engine == "kokoro":
         try:
-            a, sr = _get_kokoro().create(t, voice=VOICE, speed=SPEED, lang="en-us")
+            v = voice or VOICE
+            a, sr = _get_kokoro().create(t, voice=v, speed=speed or SPEED, lang="en-gb" if v[:1] == "b" else "en-us")
             a = np.asarray(a, np.float32)
             if sr != SR:
                 a = np.interp(np.linspace(0, len(a), int(len(a) * SR / sr), endpoint=False),
@@ -97,4 +102,4 @@ def say(text: str) -> np.ndarray:
             return _trim(a)
         except Exception as e:                     # model download or runtime problem
             print(f"kokoro failed ({e}); using edge-tts", flush=True)
-    return _trim(_edge(t))
+    return _trim(_edge(t, voice))

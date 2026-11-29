@@ -1,0 +1,15 @@
+{
+ "about": "Voices for the behind-the-scenes cast (Kokoro voice names). Scout narrates the takes in the main voice.",
+ "voices": {
+  "director": {"voice": "bm_george", "speed": 0.95},
+  "earth": {"voice": "af_sarah"},
+  "venus": {"voice": "bf_isabella"},
+  "jupiter": {"voice": "am_onyx", "speed": 0.9},
+  "neptune": {"voice": "am_puck"},
+  "mars": {"voice": "am_liam"},
+  "pluto": {"voice": "am_echo", "speed": 1.05},
+  "scout": {"voice": "am_michael"}
+ },
+ "guest_pool": [{"voice": "am_eric"}, {"voice": "af_nicole"}, {"voice": "bm_lewis"}, {"voice": "af_bella"},
+                {"voice": "bf_emma"}, {"voice": "am_adam"}, {"voice": "af_sky"}, {"voice": "bm_daniel"}]
+}

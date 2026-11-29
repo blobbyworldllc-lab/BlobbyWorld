@@ -152,7 +152,7 @@ PALETTES = {
 ATMOS = {
     "earth": (110, 170, 255), "jupiter": (230, 200, 160), "saturn": (230, 210, 170), "neptune": (90, 140, 255),
     "uranus": (150, 220, 235), "hot_jupiter": (255, 120, 60), "sub_neptune": (170, 215, 255),
-    "super_earth": (140, 180, 255), "mercury": (0, 0, 0), "venus": (240, 220, 170), "mars": (230, 150, 110),
+    "super_earth": (140, 180, 255), "lava": (255, 120, 50), "mercury": (0, 0, 0), "venus": (240, 220, 170), "mars": (230, 150, 110),
 }
 
 
@@ -195,6 +195,14 @@ class Surfaces:
             s["tex"] = band_texture(PALETTES["mars"], 8, bands=3, turbulence=2.0)
         elif kind in ("mercury", "moon"):
             s["tex"] = rocky_texture(9, ocean=(110, 105, 100), land=((140, 135, 128), (175, 170, 160)), sea_level=0.4)
+        elif kind == "lava":
+            rng = np.random.default_rng(13)
+            n = _smooth_noise(rng, 512, 1024, 40) * 0.6 + _smooth_noise(rng, 512, 1024, 12) * 0.4
+            crack = np.clip(1 - np.abs(n - 0.5) * 14, 0, 1) ** 2
+            base = np.stack([30 + 40 * n, 22 + 25 * n, 20 + 20 * n], -1)
+            hot = np.array([255, 120, 30], np.float32)
+            s["tex"] = np.clip(base * (1 - crack[..., None]) + hot * crack[..., None], 0, 255).astype(np.uint8)
+            s["glow"] = (255, 110, 30)
         elif kind == "venus":
             s["tex"] = band_texture([(220, 190, 140), (240, 215, 170), (210, 175, 120)], 10, bands=3, turbulence=1.5)
         else:
@@ -645,6 +653,24 @@ class Orbits(Anim):
             g = Globe(self.surf.get(it.get("planet", "mercury")), int(it.get("px", 18)), spin=0.2)
             self.items.append((it, r, w, rng.uniform(0, 6.28), g))
         self.star = star_sprite(self.H * 0.035, (255, 225, 170), glow=1.6, seed=self.seed)
+        self.binary = sp.get("binary")          # {"ratio": star B size, "sep": share of the planet orbit, "rate": x planet speed}
+        if self.binary:
+            self.star_b = star_sprite(self.H * 0.035 * self.binary.get("ratio", 0.5), (255, 170, 120), glow=1.4, seed=self.seed + 1)
+            w_p = self.items[0][2] if self.items else 1.0
+            self.bw = w_p * self.binary.get("rate", 5.6)
+            self.bsep = self.items[0][1] * self.binary.get("sep", 0.3) if self.items else self.H * 0.05
+
+    def _draw_stars(self, im, t):
+        if not self.binary:
+            paste_center(im, self.star, self.cx, self.cy)
+            return
+        m = self.binary.get("mass_ratio", 0.29)            # star B / star A mass: both circle the shared centre
+        ph = self.bw * t
+        ra, rb = self.bsep * m / (1 + m), self.bsep / (1 + m)
+        pa = (self.cx - ra * math.cos(ph), self.cy - ra * self.tilt * math.sin(ph))
+        pb = (self.cx + rb * math.cos(ph), self.cy + rb * self.tilt * math.sin(ph))
+        for (x, y), spr in sorted([(pa, self.star), (pb, self.star_b)], key=lambda q: q[0][1]):
+            paste_center(im, spr, x, y)
 
     def frame(self, t: float) -> Image.Image:
         u = t / self.dur
@@ -655,7 +681,7 @@ class Orbits(Anim):
             rz = r * z
             d.ellipse([self.cx - rz, self.cy - rz * self.tilt, self.cx + rz, self.cy + rz * self.tilt],
                       outline=(110, 120, 160, 120), width=2)
-        paste_center(im, self.star, self.cx, self.cy)
+        self._draw_stars(im, t)
         for it, r, w, p0, g in self.items:
             rz = r * z
             ph = p0 + w * t
@@ -747,6 +773,517 @@ class TitleCard(Anim):
 
 KINDS = {"globe": GlobeScene, "lineup": Lineup, "transit": Transit, "wobble": Wobble, "orbits": Orbits,
          "stat": StatCard, "title": TitleCard}
+
+
+# --------------------------------------------------------------------------
+# the channel's signature: Scout the probe, the Earth Score card, the league table and the postcard
+# --------------------------------------------------------------------------
+
+def badge_color(score: float):
+    return (226, 74, 74) if score < 40 else ((240, 170, 40) if score < 70 else (70, 200, 120))
+
+
+def probe_sprite(size: int, t: float) -> Image.Image:
+    """Scout: a small probe with gold foil body, two solar wings, a dish and a blinking light."""
+    S = size
+    im = Image.new("RGBA", (S * 3, S * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cx, cy = S * 1.5, S
+    w = S * 0.95
+    for sgn in (-1, 1):                                    # solar wings
+        x0 = cx + sgn * S * 0.42
+        x1 = cx + sgn * (S * 0.42 + w)
+        d.line([(cx, cy), (x0, cy)], fill=(190, 190, 200), width=max(2, S // 25))
+        a, b = sorted((x0, x1))
+        d.rectangle([a, cy - S * 0.22, b, cy + S * 0.22], fill=(40, 70, 150), outline=(150, 170, 220), width=2)
+        for k in range(1, 4):
+            xx = a + (b - a) * k / 4
+            d.line([(xx, cy - S * 0.22), (xx, cy + S * 0.22)], fill=(90, 120, 190), width=1)
+    r = S * 0.38                                           # body
+    d.rounded_rectangle([cx - r, cy - r, cx + r, cy + r], radius=int(r * 0.35), fill=(205, 160, 60),
+                        outline=(250, 215, 120), width=3)
+    d.rounded_rectangle([cx - r * 0.6, cy - r * 0.6, cx + r * 0.6, cy + r * 0.6], radius=int(r * 0.2),
+                        fill=(225, 185, 80))
+    d.line([(cx, cy - r), (cx + S * 0.25, cy - r - S * 0.45)], fill=(220, 220, 230), width=max(2, S // 22))
+    d.chord([cx + S * 0.05, cy - r - S * 0.75, cx + S * 0.55, cy - r - S * 0.25], 200, 20, fill=(235, 235, 240))
+    on = (t * 1.6) % 1 < 0.5                               # blinking light
+    lc = (90, 255, 140) if on else (30, 90, 50)
+    d.ellipse([cx - S * 0.07, cy - S * 0.07, cx + S * 0.07, cy + S * 0.07], fill=lc)
+    if on:
+        g = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(g).ellipse([cx - S * 0.2, cy - S * 0.2, cx + S * 0.2, cy + S * 0.2], fill=(90, 255, 140, 90))
+        im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(S * 0.08)))
+    return im
+
+
+class Flyby(Anim):
+    """Scout flies past a planet. spec: planet, heading, direction (1 = left to right)."""
+    note_default = "Illustration"
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        sp = self.spec
+        self.sky = Sky(self.W, self.H, self.seed, "drift")
+        base = min(self.W, self.H)
+        self.globe = Globe(self.surf.get(sp.get("planet", "earth")), int(base * sp.get("size", 0.42)), spin=0.03)
+        self.dir = sp.get("direction", 1)
+
+    def frame(self, t: float) -> Image.Image:
+        u = t / self.dur
+        im = self.sky.draw(t).convert("RGBA")
+        gx = self.W * (0.66 if self.dir > 0 else 0.34) - self.dir * self.W * 0.05 * ease(u)
+        paste_center(im, self.globe.render(t), gx, self.H * 0.55, 0.92 + 0.12 * ease(u))
+        px = self.W * (-0.1 + 1.0 * ease(u * 0.9)) if self.dir > 0 else self.W * (1.1 - 1.0 * ease(u * 0.9))
+        py = self.H * (0.34 + 0.03 * math.sin(t * 1.7))
+        pr = probe_sprite(int(min(self.W, self.H) * 0.07), t)
+        if self.dir < 0:
+            pr = pr.transpose(Image.FLIP_LEFT_RIGHT)
+        im.alpha_composite(pr, (int(px - pr.width / 2), int(py - pr.height / 2)))
+        self.heading(im, self.spec.get("heading", ""), t)
+        return im.convert("RGB")
+
+
+SCORE_ROWS = [("size", "Size"), ("ground", "Solid ground"), ("temperature", "Temperature*"), ("star", "Star")]
+
+
+def _score_value(key, v, pts):
+    if key == "size":
+        return "?" if v.get("radius") is None else f"{v['radius']:.1f}x Earth", "Earth 1.0x"
+    if key == "ground":
+        if pts is None:
+            return "?", "Earth: rock"
+        return ("likely rocky" if pts >= 25 else ("maybe" if pts > 0 else "unlikely")), "Earth: rock"
+    if key == "temperature":
+        return ("?" if v.get("eqt") is None else f"{v['eqt'] - 273:,.0f} °C"), "Earth -18 °C"
+    t = v.get("st_teff")
+    if t is None:
+        return "?", "Sun 5,772 K"
+    kind = "Sun-like" if 4500 <= t <= 6000 else ("red dwarf" if t < 3900 else ("orange" if t < 4500 else "hot, white"))
+    return f"{kind}, {t:,.0f} K", "Sun 5,772 K"
+
+
+class ScoreCard(Anim):
+    """The Earth Score card. spec: name, planet (surface), score (filled by assets from the archive),
+    rows (which parts to reveal in this shot, in order), done (parts already shown), total (reveal the total)."""
+    low_caption = True
+    note_default = "*no-greenhouse temperature (equilibrium). Data: NASA Exoplanet Archive. Our score, not NASA's"
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        sp = self.spec
+        self.sky = Sky(self.W, self.H, self.seed, "drift", n=380)
+        v = self.vertical
+        R = int((self.W * 0.2) if v else self.H * 0.25)
+        self.globe = Globe(self.surf.get(sp.get("planet", "earth")), R, spin=0.035)
+        self.gpos = (self.W * 0.5, self.H * 0.2) if v else (self.W * 0.24, self.H * 0.47)
+        self.sc = sp["score"]
+        self.rows = sp.get("rows", [k for k, _ in SCORE_ROWS])
+        self.done = sp.get("done", [])
+        self.total = sp.get("total", True)
+        n = max(1, len(self.rows))
+        span = 0.62 if self.total else 0.85
+        self.t_row = {k: 0.4 + i * (self.dur * span - 0.4) / n for i, k in enumerate(self.rows)}
+        self.t_total = self.dur * 0.7 if self.total else None
+        self.px = (self.W * 0.08, self.H * 0.4, self.W * 0.92, self.H * 0.85) if v else \
+                  (self.W * 0.45, self.H * 0.17, self.W * 0.95, self.H * 0.8)
+        fs = 34 if not v else 40
+        self.fs = fs
+        self.title = _text(f"EARTH SCORE: {sp['name']}", 44 if not v else 46, int((self.px[2] - self.px[0]) * 1.02),
+                           fill=WHITE, stroke=0)
+        self.cache = {}
+
+    def _row_imgs(self, key, label):
+        if key not in self.cache:
+            pts = self.sc["parts"].get(key)
+            val, ref = _score_value(key, self.sc["values"], pts)
+            w = int((self.px[2] - self.px[0]) * 0.55)
+            self.cache[key] = (_text(label, self.fs, w, fill=(200, 205, 220), stroke=0, bold=False, align="left"),
+                               _text(val, self.fs, w, fill=WHITE, stroke=0, align="left"),
+                               _text(ref, int(self.fs * 0.7), w, fill=(150, 155, 175), stroke=0, bold=False, align="left"))
+        return self.cache[key]
+
+    def frame(self, t: float) -> Image.Image:
+        im = self.sky.draw(t).convert("RGBA")
+        gx, gy = self.gpos
+        paste_center(im, self.globe.render(t), gx, gy, 1.0)
+        d = ImageDraw.Draw(im, "RGBA")
+        x0, y0, x1, y1 = self.px
+        a = ease((t - 0.05) / 0.5)
+        d.rounded_rectangle([x0, y0 + 30 * (1 - a), x1, y1], 28, fill=(12, 16, 34, int(215 * a)),
+                            outline=(90, 100, 140, int(255 * a)), width=2)
+        if a <= 0:
+            return im.convert("RGB")
+        im.alpha_composite(self.title, (int(x0 + 26), int(y0 + 18)))
+        rh = (y1 - y0 - 150) / 4.6
+        for i, (key, label) in enumerate(SCORE_ROWS):
+            y = y0 + 100 + i * rh
+            show = key in self.done or (key in self.t_row and t >= self.t_row[key])
+            lab, val, ref = self._row_imgs(key, label)
+            im.alpha_composite(lab, (int(x0 + 22), int(y)))
+            if not show:
+                d.text((x0 + 26, y + lab.height - 4), "...", fill=(120, 125, 150), font=__import__("render").font(self.fs))
+                continue
+            k = 1.0 if key in self.done else ease_out((t - self.t_row[key]) / 1.0)
+            pts = self.sc["parts"].get(key)
+            im.alpha_composite(val, (int(x0 + 22), int(y + lab.height - 8)))
+            im.alpha_composite(ref, (int(x0 + 26 + val.getbbox()[2] + 14 if val.getbbox() else x0 + 30),
+                                     int(y + lab.height + self.fs * 0.32 - 8)))
+            bx0, bx1 = x0 + (x1 - x0) * 0.6, x1 - 110
+            by = y + lab.height * 0.85
+            d.rounded_rectangle([bx0, by - 12, bx1, by + 12], 12, fill=(40, 46, 70, 255))
+            frac = (pts or 0) / 25 * k
+            if frac > 0.01:
+                d.rounded_rectangle([bx0, by - 12, bx0 + (bx1 - bx0) * frac, by + 12], 12, fill=badge_color(frac * 100) + (255,))
+            num = "?" if pts is None else f"{(pts or 0) * k:.0f}"
+            d.text((bx1 + 16, by - self.fs * 0.6), num, fill=WHITE, font=__import__("render").font(self.fs))
+        if self.t_total is not None and t >= self.t_total:
+            k = ease_out((t - self.t_total) / 1.3)
+            val = self.sc["total"] * k
+            cx, cy = (gx + self.globe.R * 0.78, gy + self.globe.R * 0.78) if not self.vertical else (self.W * 0.5, y1 + 150)
+            rr = 88 * (0.6 + 0.4 * ease_out((t - self.t_total) / 0.4))
+            col = badge_color(val)
+            d.ellipse([cx - rr - 8, cy - rr - 8, cx + rr + 8, cy + rr + 8], fill=col + (70,))
+            d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=col + (255,), outline=WHITE + (255,), width=4)
+            tb = _text(f"{val:.0f}", 84, 220, fill=WHITE, stroke=0)
+            im.alpha_composite(tb, (int(cx - tb.width / 2), int(cy - tb.height / 2)))
+            lt = _text("TOTAL /100", 26, 260, fill=(220, 225, 240), stroke=0)
+            im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 6)))
+            br = self.sc.get("dealbreakers") or []
+            if br and self.sc.get("raw", 0) > self.sc["total"] and t >= self.t_total + 1.0:
+                why = " and ".join({"temperature": "too hot or too cold", "ground": "no solid ground"}[b] for b in br)
+                db = _text(f"DEAL-BREAKER: {why}. Capped at 39", 26, int((x1 - x0) * 0.6), fill=(255, 140, 140),
+                           stroke=0, align="left")
+                im.alpha_composite(db, (int(x0 + 22), int(y1 - db.height - 18)))
+        pr = probe_sprite(46, t)
+        im.alpha_composite(pr, (int(x1 - pr.width + 10), int(y0 - pr.height + 40)))
+        return im.convert("RGB")
+
+
+class League(Anim):
+    """Every world scored so far, ranked, Earth pinned at the top. items: [{name, score}]."""
+    low_caption = True
+    note_default = "Earth Score: our score from NASA Exoplanet Archive data, not NASA's"
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.sky = Sky(self.W, self.H, self.seed, "drift", n=380)
+        items = sorted(self.spec["items"], key=lambda x: -x["score"])
+        self.items = [{"name": "Earth", "score": 100}] + [i for i in items if i["name"] != "Earth"]
+        self.late = self.spec.get("late")            # name revealed last, after a held beat of silence
+        self.chips = self.spec.get("chips", {})      # name -> short chip such as "?" (card can't see air or life)
+        self.title = _text(self.spec.get("title", "THE LEAGUE TABLE"), 50, int(self.W * 0.8), stroke=0)
+
+    def frame(self, t: float) -> Image.Image:
+        im = self.sky.draw(t).convert("RGBA")
+        d = ImageDraw.Draw(im, "RGBA")
+        im.alpha_composite(self.title, ((self.W - self.title.width) // 2, int(self.H * 0.06)))
+        n = len(self.items)
+        top, bot = self.H * 0.17, self.H * (0.82 if not self.vertical else 0.75)
+        rh = min(80, (bot - top) / n)
+        f = __import__("render").font(int(rh * 0.5))
+        x0, x1 = self.W * 0.12, self.W * 0.88
+        order = [x for x in range(n) if self.items[x]["name"] != self.late] + \
+                [x for x in range(n) if self.items[x]["name"] == self.late]
+        for i, it in enumerate(self.items):
+            r = order.index(i)
+            delay = 0.3 + 0.22 * r + (2.0 if it["name"] == self.late else 0)
+            k = ease_out((t - delay) / 0.8)
+            if k <= 0:
+                continue
+            y = top + i * rh
+            d.rounded_rectangle([x0, y + 4, x1, y + rh - 4], 14, fill=(20, 26, 50, int(200 * k)))
+            d.text((x0 + 20, y + rh * 0.22), f"{i + 1}.  {it['name']}", fill=WHITE + (int(255 * k),), font=f)
+            bx0, bx1 = x0 + (x1 - x0) * 0.45, x1 - 130
+            frac = it["score"] / 100 * k
+            d.rounded_rectangle([bx0, y + rh * 0.3, bx0 + max(8, (bx1 - bx0) * frac), y + rh * 0.7], 10,
+                                fill=badge_color(it["score"]) + (255,))
+            d.text((bx1 + 20, y + rh * 0.22), f"{it['score'] * k:.0f}", fill=WHITE + (int(255 * k),), font=f)
+            chip = self.chips.get(it["name"])
+            if chip and k > 0.9:
+                fs = __import__("render").font(int(rh * 0.32))
+                tw = d.textlength(chip, font=fs)
+                cx = x0 + 20 + d.textlength(f"{i + 1}.  {it['name']}", font=f) + 16
+                d.rounded_rectangle([cx, y + rh * 0.28, cx + tw + 20, y + rh * 0.72], 9, fill=(240, 180, 60, 230))
+                d.text((cx + 10, y + rh * 0.31), chip, fill=(20, 20, 30, 255), font=fs)
+        return im.convert("RGB")
+
+
+class Postcard(Anim):
+    """A postcard from the surface: the sky you would see, plus a few true lines about life there.
+    spec: sky (day|dusk|hot|red), suns (1 or 2), sun_size (share of height), ground (lava|rock|ocean|clouds|ice),
+    lines [..], sign, to."""
+    low_caption = True
+    note_default = "Imagined view, painted from measured values"
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        sp = self.spec
+        W, H = self.W, self.H
+        cw, ch = (int(W * 0.8), int(H * 0.72)) if not self.vertical else (int(W * 0.9), int(H * 0.62))
+        self.cw, self.ch = cw, ch
+        rng = np.random.default_rng(self.seed)
+        pal = {"day": ((60, 110, 190), (170, 200, 235)), "dusk": ((40, 30, 80), (240, 140, 90)),
+               "hot": ((60, 15, 10), (255, 130, 50)), "red": ((30, 10, 20), (190, 70, 60)),
+               "pale": ((90, 90, 120), (210, 200, 190)),
+               "night": ((4, 4, 12), (28, 22, 34))}[sp.get("sky", "dusk")]   # airless or unknown air: a black sky
+        pw = int(cw * (0.56 if not self.vertical else 1.0)) - 30
+        ph = ch - 60 if not self.vertical else int(ch * 0.55)
+        y = np.linspace(0, 1, ph, dtype=np.float32)[:, None, None]
+        sky = np.array(pal[0], np.float32) * (1 - y) + np.array(pal[1], np.float32) * y
+        self.sky_img = Image.fromarray(np.repeat(sky, pw, axis=1).astype(np.uint8)).convert("RGBA")
+        self.pw, self.ph = pw, ph
+        gcol = {"lava": ((40, 20, 18), (255, 110, 30)), "rock": ((70, 60, 55), (120, 105, 90)),
+                "ocean": ((20, 50, 90), (70, 120, 170)), "clouds": ((200, 170, 140), (240, 220, 190)),
+                "ice": ((180, 200, 220), (235, 240, 250))}[sp.get("ground", "rock")]
+        g = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(g)
+        xs = np.linspace(0, pw, 60)
+        hz = ph * 0.72 + ph * 0.05 * np.sin(xs / pw * 6 + rng.uniform(0, 6)) + ph * 0.02 * rng.standard_normal(60)
+        gd.polygon([(0, ph)] + list(zip(xs, hz)) + [(pw, ph)], fill=gcol[0] + (255,))
+        if sp.get("ground") == "lava":
+            for _ in range(14):
+                x = rng.uniform(0, pw)
+                yy = rng.uniform(ph * 0.8, ph)
+                gd.line([(x, yy), (x + rng.uniform(20, 90), yy + rng.uniform(-8, 8))], fill=gcol[1] + (255,), width=3)
+        self.ground = g.filter(ImageFilter.GaussianBlur(1.2))
+        self.sun_r = max(6, int(ph * sp.get("sun_size", 0.08)))
+        self.suns = sp.get("suns", 1)
+        self.sun = star_sprite(self.sun_r, tuple(sp.get("sun_color", (255, 236, 200))), glow=1.4, seed=self.seed,
+                               gran=False)
+        self.lines = [_text(x, 34 if not self.vertical else 38, int(cw * (0.38 if not self.vertical else 0.84)),
+                            fill=(40, 40, 50), stroke=0, bold=False, align="left") for x in sp.get("lines", [])]
+        self.head = _text(sp.get("greeting", "Greetings from " + sp.get("name", "")), 40, int(cw * 0.4),
+                          fill=(30, 30, 40), stroke=0, align="left")
+        self.sign = _text(sp.get("sign", "— Scout"), 36, int(cw * 0.36), fill=(60, 60, 120), stroke=0, align="left")
+
+    def frame(self, t: float) -> Image.Image:
+        bg = Sky(self.W, self.H, self.seed, "drift", n=200) if not hasattr(self, "_bg") else self._bg
+        self._bg = bg
+        im = bg.draw(t).convert("RGBA")
+        card = Image.new("RGBA", (self.cw, self.ch), (248, 244, 232, 255))
+        cd = ImageDraw.Draw(card)
+        cd.rectangle([6, 6, self.cw - 7, self.ch - 7], outline=(200, 190, 170), width=3)
+        pic = self.sky_img.copy()
+        for k in range(self.suns):
+            sx = self.pw * (0.35 + 0.25 * k) + 6 * math.sin(t * 0.3 + k)
+            sy = self.ph * (0.36 + 0.08 * k) - self.ph * 0.02 * ease(t / self.dur)
+            paste_center(pic, self.sun if k == 0 else self.sun.resize((int(self.sun.width * 0.7),) * 2), sx, sy)
+        pic.alpha_composite(self.ground)
+        card.alpha_composite(pic, (30, 30))
+        if not self.vertical:
+            tx, ty = 30 + self.pw + 30, 40
+            cd.line([(tx - 15, 40), (tx - 15, self.ch - 40)], fill=(200, 190, 170), width=2)
+        else:
+            tx, ty = 40, 30 + self.ph + 20
+        card.alpha_composite(self.head, (int(tx), int(ty)))
+        y = ty + self.head.height + 10
+        for i, ln in enumerate(self.lines):
+            if t > 0.8 + i * 0.9:
+                card.alpha_composite(ln, (int(tx), int(y)))
+            y += ln.height + 6
+        if t > 0.8 + len(self.lines) * 0.9:
+            card.alpha_composite(self.sign, (int(tx), int(y + 10)))
+        pr = probe_sprite(34, t)
+        card.alpha_composite(pr, (self.cw - pr.width - 10, self.ch - pr.height - 6))
+        a = ease_out(t / 0.9)
+        ang = -7 * (1 - a) - 2
+        card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
+        key = round(ang, 1)
+        if getattr(self, "_shadow_key", None) != key:              # the shadow only changes while the card turns
+            shadow = Image.new("RGBA", card.size, (0, 0, 0, 0))
+            shadow.putalpha(card.getchannel("A").point(lambda v: int(v * 0.5)))
+            self._shadow, self._shadow_key = shadow.filter(ImageFilter.GaussianBlur(14)), key
+        shadow = self._shadow
+        cx = self.W / 2
+        cy = self.H * 0.46 + self.H * 0.25 * (1 - a)
+        im.alpha_composite(shadow, (int(cx - card.width / 2 + 12), int(cy - card.height / 2 + 16)))
+        im.alpha_composite(card, (int(cx - card.width / 2), int(cy - card.height / 2)))
+        return im.convert("RGB")
+
+
+KINDS.update({"flyby": Flyby, "scorecard": ScoreCard, "league": League, "postcard": Postcard})
+
+
+# --------------------------------------------------------------------------
+# behind the scenes: the break room and the outtakes (the cast are realistic globes, no faces)
+# --------------------------------------------------------------------------
+
+CAST_LOOK = {"earth": "earth", "venus": "venus", "jupiter": "jupiter", "neptune": "neptune", "mars": "mars",
+             "saturn": "saturn", "pluto": "moon", "mercury": "mercury", "uranus": "uranus"}
+
+
+def _cast_surface(member: dict) -> str:
+    return member.get("planet") or CAST_LOOK.get(member["who"].lower(), "sub_neptune")
+
+
+class BreakRoom(Anim):
+    """Planets off camera, hanging out between takes. spec: cast [{who, planet, tag}], timeline (filled by the
+    renderer from the voiced lines: [{who, start, end, fact}]), mode "break" | "outtake", take (number),
+    gag: {"type": "gust" | "intruder", "at": seconds, "planet", "card"}."""
+    low_caption = True
+    note_default = "Behind the scenes: made-up banter, real facts. Planets not to scale"
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        sp = self.spec
+        self.mode = sp.get("mode", "break")
+        if self.mode == "outtake":
+            self.note_default = "Outtakes: made-up gags, real facts. Planets not to scale"
+        W, H = self.W, self.H
+        self.cast = sp.get("cast", [])
+        n = max(1, len(self.cast))
+        base = min(W, H)
+        rng = np.random.default_rng(self.seed)
+        if self.vertical:
+            cols = 2
+            R = int(base * 0.17)
+            pos = [(W * (0.28 + 0.44 * (i % cols)), H * (0.3 + 0.2 * (i // cols))) for i in range(n)]
+        else:
+            R = int(min(base * 0.16, W * 0.38 / n))
+            pos = [(W * (0.5 + (i - (n - 1) / 2) * min(0.22, 0.86 / n)), H * (0.5 + 0.05 * ((i % 2) * 2 - 1)))
+                   for i in range(n)]
+        self.members = []
+        for i, m in enumerate(self.cast):
+            g = Globe(self.surf.get(_cast_surface(m)), int(R * m.get("scale", 1.0)), spin=0.02 + 0.01 * (i % 3),
+                      light=(-0.3, 0.5, 0.8))
+            tag = _text(m.get("tag", m["who"]), 26 if not self.vertical else 30, int(W * 0.6), fill=WHITE, stroke=0,
+                        bold=False, align="left")
+            name = _text(m["who"].upper(), 34 if not self.vertical else 38, int(W * 0.5), fill=(255, 214, 120),
+                         stroke=0, align="left")
+            self.members.append({"who": m["who"].lower(), "g": g, "pos": pos[i], "ph": rng.uniform(0, 6.28),
+                                 "tag": tag, "name": name, "R": g.R})
+        warm = (60, 38, 30) if self.mode == "break" else (34, 30, 28)
+        y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+        x = np.linspace(-1, 1, W, dtype=np.float32)[None, :, None]
+        key = np.exp(-((x + 0.35) ** 2 * 1.6 + (y - 0.25) ** 2 * 3.0))
+        bg = np.array((14, 12, 16), np.float32) + np.array(warm, np.float32) * key
+        floor = np.clip((y - 0.72) * 4, 0, 1)
+        bg = bg * (1 - floor * 0.5) + np.array((24, 20, 22), np.float32) * floor * 0.5
+        self.bg = Image.fromarray(np.clip(np.broadcast_to(bg, (H, W, 3)), 0, 255).astype(np.uint8)).convert("RGBA")
+        d = ImageDraw.Draw(self.bg, "RGBA")
+        for _ in range(14):                                   # out-of-focus studio lights
+            bx, by, br = rng.uniform(0, W), rng.uniform(0, H * 0.35), rng.uniform(base * 0.015, base * 0.04)
+            d.ellipse([bx - br, by - br, bx + br, by + br], fill=(255, 210, 150, int(rng.uniform(4, 12))))
+        self.bg = self.bg.filter(ImageFilter.GaussianBlur(22))
+        self.tl = sp.get("timeline", [])
+        slate = sp.get("slate") or ("BREAK  ·  10 MIN" if self.mode == "break" else f"OUTTAKE  ·  TAKE {sp.get('take', 4)}")
+        self.slate = _text(slate, 54 if not self.vertical else 58, int(W * 0.9), fill=(20, 20, 24), stroke=0)
+        self.grain = rng.integers(0, 255, (H // 4, W // 4), dtype=np.uint8) if self.mode == "outtake" else None
+        self.gag = sp.get("gag")
+        self.facts = {}
+
+    def _speaking(self, t):
+        for ln in self.tl:
+            if ln["start"] - 0.1 <= t <= ln["end"] + 0.15:
+                return ln
+        return None
+
+    def _fact(self, txt):
+        if txt not in self.facts:
+            self.facts[txt] = _text("FACT  " + txt, 24 if not self.vertical else 28, int(self.W * 0.42),
+                                    fill=(20, 24, 30), stroke=0, bold=False, align="left")
+        return self.facts[txt]
+
+    def frame(self, t: float) -> Image.Image:
+        W, H = self.W, self.H
+        im = self.bg.copy()
+        ox = 8 * math.sin(t * 0.7) + 4 * math.sin(t * 1.9)        # handheld drift
+        oy = 5 * math.sin(t * 0.9 + 1)
+        cur = self._speaking(t)
+        who = cur["who"].lower() if cur else None
+        for m in self.members:
+            talk = m["who"] == who
+            lvl = 0.0
+            if talk:
+                lvl = clamp01((t - cur["start"]) / 0.15) * clamp01((cur["end"] + 0.15 - t) / 0.15)
+                lvl *= 0.6 + 0.4 * abs(math.sin(t * 11 + m["ph"])) * abs(math.sin(t * 7.3))
+            cx = m["pos"][0] + ox
+            cy = m["pos"][1] + oy + 10 * math.sin(t * 1.1 + m["ph"]) - 10 * lvl
+            if talk:                                           # glow drawn on a small tile, not the full frame
+                rr = m["R"] * (1.12 + 0.08 * lvl)
+                pad = int(rr + m["R"] * 0.6)
+                gl = Image.new("RGBA", (2 * pad, 2 * pad), (0, 0, 0, 0))
+                ImageDraw.Draw(gl).ellipse([pad - rr, pad - rr, pad + rr, pad + rr], fill=(255, 220, 150, int(60 + 70 * lvl)))
+                im.alpha_composite(gl.filter(ImageFilter.GaussianBlur(m["R"] * 0.18)), (int(cx - pad), int(cy - pad)))
+            paste_center(im, m["g"].render(t), cx, cy, 1.0 + 0.035 * lvl)
+            sh = ImageDraw.Draw(im, "RGBA")
+            sh.ellipse([cx - m["R"] * 0.8, m["pos"][1] + m["R"] * 1.15 + oy, cx + m["R"] * 0.8,
+                        m["pos"][1] + m["R"] * 1.3 + oy], fill=(0, 0, 0, 70))
+        if self.gag:
+            im = self._gag(im, t)
+        if cur:                                                    # reality-TV lower third
+            m = next((x for x in self.members if x["who"] == who), None)
+            if m:
+                k = ease_out((t - cur["start"]) / 0.35)
+                x0, y0 = W * 0.05 - 40 * (1 - k), H * (0.8 if not self.vertical else 0.62)
+                d = ImageDraw.Draw(im, "RGBA")
+                w = max(m["name"].width, m["tag"].width) + 40
+                d.rectangle([x0, y0, x0 + 8, y0 + m["name"].height + m["tag"].height + 12], fill=(255, 190, 70, int(255 * k)))
+                d.rectangle([x0 + 8, y0, x0 + 8 + w, y0 + m["name"].height + m["tag"].height + 12], fill=(10, 10, 14, int(200 * k)))
+                im.alpha_composite(m["name"], (int(x0 + 24), int(y0 + 4)))
+                im.alpha_composite(m["tag"], (int(x0 + 24), int(y0 + m["name"].height + 4)))
+            if cur.get("fact"):
+                fb = self._fact(cur["fact"])
+                k = ease_out((t - cur["start"] - 0.3) / 0.3)
+                if k > 0:
+                    d = ImageDraw.Draw(im, "RGBA")
+                    x1, y1 = W * 0.95, H * 0.08
+                    d.rounded_rectangle([x1 - fb.width - 30, y1, x1, y1 + fb.height + 16], 12,
+                                        fill=(120, 230, 170, int(240 * k)))
+                    im.alpha_composite(fb, (int(x1 - fb.width - 15), int(y1 + 8)))
+        if t < 0.9:                                                # slate wipe in
+            k = ease_out(t / 0.45) if t < 0.45 else 1 - ease((t - 0.55) / 0.35)
+            d = ImageDraw.Draw(im, "RGBA")
+            h = self.slate.height + 50
+            y = H * 0.44
+            col = (255, 196, 70) if self.mode == "break" else (235, 235, 235)
+            d.rectangle([0, y, W * k, y + h], fill=col + (255,))
+            if self.mode == "outtake":
+                for i in range(12):
+                    xx = i * W / 12
+                    if xx < W * k:
+                        d.polygon([(xx, y), (xx + W / 24, y), (xx + W / 12, y + 22), (xx + W / 24, y + 22)], fill=(20, 20, 24, 255))
+            if k > 0.6:
+                im.alpha_composite(self.slate, ((W - self.slate.width) // 2, int(y + 25)))
+        out = im.convert("RGB")
+        if self.grain is not None:
+            g = Image.fromarray(np.roll(self.grain, int(t * 997) % 50, axis=1)).resize((W, H)).convert("RGB")
+            out = Image.blend(out, g, 0.06)
+        return out
+
+    def _gag(self, im, t):
+        g = self.gag
+        at = g.get("at", self.dur * 0.5)
+        u = (t - at) / max(0.5, g.get("len", 2.2))
+        if not 0 <= u <= 1:
+            return im
+        d = ImageDraw.Draw(im, "RGBA")
+        if g["type"] == "gust":                                    # script pages blow across the set
+            rng = np.random.default_rng(3)
+            for i in range(9):
+                x = -100 + (self.W + 300) * clamp01(u * 1.4 - i * 0.05)
+                y = self.H * rng.uniform(0.25, 0.75) + 40 * math.sin(u * 8 + i)
+                a = (u * 6 + i) * 40
+                pg = Image.new("RGBA", (70, 92), (240, 238, 228, 255))
+                ImageDraw.Draw(pg).line([(10, 20), (60, 20)], fill=(150, 150, 150), width=2)
+                pg = pg.rotate(a % 360, expand=True)
+                im.alpha_composite(pg, (int(x), int(y)))
+        elif g["type"] == "intruder":                              # a planet drifts through the wrong episode
+            if not hasattr(self, "_intr"):
+                self._intr = Globe(self.surf.get(g.get("planet", "neptune")), int(min(self.W, self.H) * 0.12))
+                self._card = _text(g.get("card", ""), 32, int(self.W * 0.5), fill=(20, 20, 24), stroke=0)
+            x = self.W * (1.15 - 1.3 * u)
+            paste_center(im, self._intr.render(t), x, self.H * 0.18)
+            if self._card.width > 2:
+                yc = self.H * 0.18 - self._intr.R - self._card.height - 30
+                yc = max(8, yc) if yc > 8 else self.H * 0.18 + self._intr.R + 14
+                d.rectangle([x - self._card.width / 2 - 14, yc - 4, x + self._card.width / 2 + 14, yc + self._card.height + 6],
+                            fill=(255, 255, 255, 235))
+                im.alpha_composite(self._card, (int(x - self._card.width / 2), int(yc)))
+        return im
+
+
+KINDS.update({"breakroom": BreakRoom})
 
 
 def make(spec: dict, W: int, H: int, dur: float, seed: int, surfaces: Surfaces) -> Anim:

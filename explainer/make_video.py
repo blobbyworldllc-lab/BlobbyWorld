@@ -68,8 +68,15 @@ def build(script: dict, out: Path, slug: str, threads: int = 2, final_review: bo
             if ":" in c["fact"]:
                 field, name = c["fact"].split(":", 1)
                 row = assets.find_planet(work, name)
-                facts[c["fact"]] = (assets.earth_score(row)["total"] if field == "score"
-                                    else assets._num(row.get(field)))
+                num = lambda f: assets._num(row.get(f))
+                if field == "score":
+                    facts[c["fact"]] = assets.earth_score(row)["total"]
+                elif field == "gravity":         # surface gravity in Earth g: mass / radius squared
+                    facts[c["fact"]] = num("pl_bmasse") / num("pl_rade") ** 2
+                elif field == "star_width":      # how much wider the star looks than our Sun does from Earth
+                    facts[c["fact"]] = num("st_rad") / num("pl_orbsmax")
+                else:
+                    facts[c["fact"]] = num(field)
         bad = agents.check_facts(script, facts)
         if bad:
             raise SystemExit("fact check failed:\n" + "\n".join(bad))

@@ -1,124 +1,163 @@
 {
- "title": "Why the 6,000 Planets We've Found Look Nothing Like Earth",
- "description": "We've confirmed more than 6,000 planets around other stars, yet many are hot and fast, and about half are a size our solar system doesn't have. This episode shows how the way we hunt planets shapes what we find, and whether an alien astronomer with our tools would ever spot Earth. Live counts come from the NASA Exoplanet Archive.\n\nNarration: AI voice. Script researched and checked by AI agents against the sources below.",
+ "title": "We Scored Real Planets Against Earth. Earth Still Wins.",
+ "description": "Scout, a small homesick probe, scores real exoplanets against Earth: size, solid ground, temperature and star, with every planet's score built from NASA Exoplanet Archive values. A lava world, iron rain, a planet with two suns, and a one-point duel near the top of the table. Plus why our planet-hunting tools find the weird ones first. Earth Score is our own score, not a NASA rating. Break-room scenes and outtakes are made-up comedy; the facts in them are real. Imagined views are labelled.\n\nNarration: AI voice. Script researched and checked by AI agents against the sources below.\n\nSources:\nNASA Exoplanet Archive, Planetary Systems Composite Parameters (live query on render day): https://exoplanetarchive.ipac.caltech.edu/\nNASA Science: Earth (the only world known to harbor life): https://science.nasa.gov/earth/facts/\nNASA NSSDC Earth Fact Sheet (black-body temperature 254 K): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\nNobel Prize in Physics 2019, press release (51 Pegasi b, 1995): https://www.nobelprize.org/prizes/physics/2019/press-release/\nNASA Exoplanet Catalog: 51 Pegasi b: https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/\nNASA Exoplanet Catalog: 55 Cancri e: https://science.nasa.gov/exoplanet-catalog/55-cancri-e/\nESO press release eso2005: Exoplanet where it rains iron (Ehrenreich et al. 2020, Nature): https://www.eso.org/public/news/eso2005/\nNASA: Webb discovers methane, carbon dioxide in atmosphere of K2-18 b (Sept 2023): https://science.nasa.gov/missions/webb/webb-discovers-methane-carbon-dioxide-in-atmosphere-of-k2-18-b/\nNASA/JPL: Kepler confirms first planet orbiting two stars, Kepler-16b (Sept 2011): https://www.jpl.nasa.gov/news/nasas-kepler-discovery-confirms-first-planet-orbiting-two-stars/\nNASA: How do we discover worlds around other stars?: https://science.nasa.gov/astrobiology/learning-resources/alp/discover-worlds-around-other-stars/\nKoch et al. 2010, ApJ Letters, Kepler mission design (Earth-Sun analog transit chance about 0.5%): https://arxiv.org/abs/1001.0268\nCrass et al. 2021, NASA/NSF Extreme Precision Radial Velocity Working Group final report (Earth moves the Sun about 9 cm/s): https://arxiv.org/abs/2107.14291\nESO Messenger 2022, Nielsen & Seidel: ESPRESSO 10 cm/s precision goal: https://arxiv.org/abs/2208.04323\nNASA: TRAPPIST-1, seven Earth-size planets around a single star (Feb 2017); neighbours can look larger than our Moon: https://www.nasa.gov/news-release/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/\nNASA Exoplanet Catalog: TRAPPIST-1 e: https://science.nasa.gov/exoplanet-catalog/trappist-1-e/\nNASA: Kepler-62f in the habitable zone (April 2013); distance from the NASA Exoplanet Archive: https://www.nasa.gov/news-release/nasas-kepler-discovers-its-smallest-habitable-zone-planets-to-date/\nNASA: Kepler-452b, Earth's bigger, older cousin (July 2015): https://www.nasa.gov/news-release/nasas-kepler-mission-discovers-bigger-older-cousin-to-earth/\nNASA Science: Venus facts (surface hot enough to melt lead; about 467 °C): https://science.nasa.gov/venus/venus-facts/\nNASA NSSDC Planetary Fact Sheet, ratio to Earth (Jupiter 11.2 Earth diameters; Venus 0.95): https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html\nNASA Science: Neptune facts (winds about 2,000 km/h): https://science.nasa.gov/neptune/neptune-facts/\nIAU 2006 Resolution B5/B6 (Pluto a dwarf planet): https://www.iau.org/news/pressreleases/detail/iau0603/\nNASA: Webb looks at Earth-sized habitable-zone exoplanet TRAPPIST-1 e (Sept 2025): https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e\nNASA/JPL: Kepler discovers first Earth-size planet in the habitable zone, Kepler-186f (April 2014): https://www.jpl.nasa.gov/news/nasas-kepler-telescope-discovers-first-earth-size-planet-in-habitable-zone/\nNASA SVS 11538: Another Earth? (Kepler-186f animation, NASA Ames): https://svs.gsfc.nasa.gov/11538\nNASA Science: Marble in the Sky, the hunt for another Earth (an Earth twin still eludes us): https://science.nasa.gov/earth/marble-in-the-sky-the-hunt-for-another-earth/\nNASA Science: The Planet Hunter and the Unseen Giant (51 Pegasi b surprised astronomers): https://science.nasa.gov/universe/exoplanets/the-planet-hunter-and-the-unseen-giant/\nAgol et al. 2021, Planetary Science Journal 2, 1: TRAPPIST-1 masses, radii and orbits (TRAPPIST-1 e gravity 0.817 g): https://arxiv.org/abs/2010.01074\nCadieux et al. 2024, ApJ Letters: Transmission spectroscopy of the habitable-zone exoplanet LHS 1140 b with JWST/NIRISS (arXiv 2406.15136): lower density than rocky; water world or small-envelope mini-Neptune: https://arxiv.org/abs/2406.15136",
  "tags": [
   "exoplanets",
+  "Earth Score",
+  "TRAPPIST-1 e",
+  "Kepler-186 f",
+  "LHS 1140 b",
+  "K2-18 b",
+  "55 Cancri e",
+  "WASP-76 b",
+  "Kepler-16 b",
+  "51 Pegasi b",
+  "habitable zone",
   "NASA Exoplanet Archive",
-  "detection bias",
-  "Kepler",
-  "TESS",
-  "transit method",
-  "radial velocity",
-  "hot Jupiters",
-  "sub-Neptune",
-  "super-Earth",
-  "radius gap",
-  "Roman Space Telescope",
-  "Plato",
-  "astronomy",
-  "space"
+  "space",
+  "astronomy"
  ],
- "format": "question",
+ "format": "ranking",
  "sources": [
   {
    "id": "s1",
-   "name": "NASA Exoplanet Archive, Planetary Systems Composite Parameters table (TAP queries, 29 Nov 2026)",
-   "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+discoverymethod,count(*)+from+pscomppars+group+by+discoverymethod&format=json"
+   "name": "NASA Exoplanet Archive, Planetary Systems Composite Parameters (live query on render day)",
+   "url": "https://exoplanetarchive.ipac.caltech.edu/"
   },
   {
    "id": "s2",
-   "name": "NASA JPL: Venus Transit and the Search for Other Worlds",
-   "url": "https://www.jpl.nasa.gov/news/venus-transit-and-the-search-for-other-worlds/"
+   "name": "NASA Science: Earth (the only world known to harbor life)",
+   "url": "https://science.nasa.gov/earth/facts/"
   },
   {
    "id": "s3",
-   "name": "OpenStax Astronomy 2e, 21.4 Planets Beyond the Solar System: Search and Discovery",
-   "url": "https://openstax.org/books/astronomy/pages/21-4-planets-beyond-the-solar-system-search-and-discovery"
+   "name": "NASA NSSDC Earth Fact Sheet (black-body temperature 254 K)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
   },
   {
    "id": "s4",
-   "name": "OpenStax Astronomy 2e, 21.5 Exoplanets Everywhere: What We Are Learning",
-   "url": "https://openstax.org/books/astronomy/pages/21-5-exoplanets-everywhere-what-we-are-learning"
-  },
-  {
-   "id": "s5",
-   "name": "Scientific American: Fact or Fiction - Wobble, Wobble (Earth's pull on the Sun)",
-   "url": "https://www.scientificamerican.com/article/fact-finder-wobble-wobble/"
-  },
-  {
-   "id": "s6",
-   "name": "Astronomy magazine: What percent of star systems have orbits in the right orientation to find exoplanets by transit?",
-   "url": "https://www.astronomy.com/science/what-percent-of-star-systems-have-orbits-in-the-right-orientation-for-scientists-to-find-exoplanets-through-the-transit-method/"
-  },
-  {
-   "id": "s7",
-   "name": "NASA Exoplanet Catalog: 51 Pegasi b",
-   "url": "https://science.nasa.gov/exoplanet-catalog/51-pegasi-b"
-  },
-  {
-   "id": "s8",
-   "name": "Nobel Prize in Physics 2019, press release",
+   "name": "Nobel Prize in Physics 2019, press release (51 Pegasi b, 1995)",
    "url": "https://www.nobelprize.org/prizes/physics/2019/press-release/"
   },
   {
+   "id": "s5",
+   "name": "NASA Exoplanet Catalog: 51 Pegasi b",
+   "url": "https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/"
+  },
+  {
+   "id": "s6",
+   "name": "NASA Exoplanet Catalog: 55 Cancri e",
+   "url": "https://science.nasa.gov/exoplanet-catalog/55-cancri-e/"
+  },
+  {
+   "id": "s7",
+   "name": "ESO press release eso2005: Exoplanet where it rains iron (Ehrenreich et al. 2020, Nature)",
+   "url": "https://www.eso.org/public/news/eso2005/"
+  },
+  {
+   "id": "s8",
+   "name": "NASA: Webb discovers methane, carbon dioxide in atmosphere of K2-18 b (Sept 2023)",
+   "url": "https://science.nasa.gov/missions/webb/webb-discovers-methane-carbon-dioxide-in-atmosphere-of-k2-18-b/"
+  },
+  {
    "id": "s9",
-   "name": "Wright et al. 2012, The Frequency of Hot Jupiters Orbiting Nearby Solar-Type Stars (ApJ)",
-   "url": "https://arxiv.org/abs/1205.2273"
+   "name": "NASA/JPL: Kepler confirms first planet orbiting two stars, Kepler-16b (Sept 2011)",
+   "url": "https://www.jpl.nasa.gov/news/nasas-kepler-discovery-confirms-first-planet-orbiting-two-stars/"
   },
   {
    "id": "s10",
-   "name": "Fulton et al. 2017, The California-Kepler Survey III: A Gap in the Radius Distribution of Small Planets (AJ)",
-   "url": "https://arxiv.org/abs/1703.10375"
+   "name": "NASA: How do we discover worlds around other stars?",
+   "url": "https://science.nasa.gov/astrobiology/learning-resources/alp/discover-worlds-around-other-stars/"
   },
   {
    "id": "s11",
-   "name": "NASA Science: Exoplanet Types",
-   "url": "https://science.nasa.gov/exoplanets/planet-types/"
+   "name": "Koch et al. 2010, ApJ Letters, Kepler mission design (Earth-Sun analog transit chance about 0.5%)",
+   "url": "https://arxiv.org/abs/1001.0268"
   },
   {
    "id": "s12",
-   "name": "NASA: Kepler Mission Announces Largest Collection of Planets Ever Discovered (10 May 2016)",
-   "url": "https://www.nasa.gov/news-release/nasas-kepler-mission-announces-largest-collection-of-planets-ever-discovered/"
+   "name": "Crass et al. 2021, NASA/NSF Extreme Precision Radial Velocity Working Group final report (Earth moves the Sun about 9 cm/s)",
+   "url": "https://arxiv.org/abs/2107.14291"
   },
   {
    "id": "s13",
-   "name": "MIT TESS: Mission Overview",
-   "url": "https://tess.mit.edu/mission-overview"
-  },
-  {
-   "id": "s14",
-   "name": "NASA: Dark Universe-Seeking Nancy Grace Roman Space Telescope Launches (30 Aug 2026)",
-   "url": "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/"
-  },
-  {
-   "id": "s15",
-   "name": "NASA Science: Roman Space Telescope, Microlensing",
-   "url": "https://science.nasa.gov/mission/roman-space-telescope/microlensing"
-  },
-  {
-   "id": "s16",
-   "name": "ESA: Plato factsheet",
-   "url": "https://www.esa.int/Science_Exploration/Space_Science/Plato_factsheet"
-  },
-  {
-   "id": "s17",
-   "name": "NASA NSSDC Planetary Fact Sheet, ratio to Earth",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html"
-  },
-  {
-   "id": "s19",
-   "name": "NASA Science: Roman Space Telescope launch updates (30 Aug 2026)",
-   "url": "https://science.nasa.gov/blogs/roman/2026/08/30/nasas-roman-space-telescope-launch-updates/"
-  },
-  {
-   "id": "s20",
-   "name": "Nielsen & Seidel 2022, Keeping Exoplanet Science Caffeinated with ESPRESSO (10 cm/s precision goal)",
+   "name": "ESO Messenger 2022, Nielsen & Seidel: ESPRESSO 10 cm/s precision goal",
    "url": "https://arxiv.org/abs/2208.04323"
   },
   {
+   "id": "s14",
+   "name": "NASA: TRAPPIST-1, seven Earth-size planets around a single star (Feb 2017); neighbours can look larger than our Moon",
+   "url": "https://www.nasa.gov/news-release/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/"
+  },
+  {
+   "id": "s15",
+   "name": "NASA Exoplanet Catalog: TRAPPIST-1 e",
+   "url": "https://science.nasa.gov/exoplanet-catalog/trappist-1-e/"
+  },
+  {
+   "id": "s16",
+   "name": "NASA: Kepler-62f in the habitable zone (April 2013); distance from the NASA Exoplanet Archive",
+   "url": "https://www.nasa.gov/news-release/nasas-kepler-discovers-its-smallest-habitable-zone-planets-to-date/"
+  },
+  {
+   "id": "s17",
+   "name": "NASA: Kepler-452b, Earth's bigger, older cousin (July 2015)",
+   "url": "https://www.nasa.gov/news-release/nasas-kepler-mission-discovers-bigger-older-cousin-to-earth/"
+  },
+  {
    "id": "s18",
-   "name": "Space.com: Exoplanet Anniversary, first alien worlds confirmed 25 years ago (PSR B1257+12)",
-   "url": "https://www.space.com/35253-exoplanet-discovery-anniversary-25-years.html"
+   "name": "NASA Science: Venus facts (surface hot enough to melt lead; about 467 °C)",
+   "url": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  {
+   "id": "s19",
+   "name": "NASA NSSDC Planetary Fact Sheet, ratio to Earth (Jupiter 11.2 Earth diameters; Venus 0.95)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html"
+  },
+  {
+   "id": "s20",
+   "name": "NASA Science: Neptune facts (winds about 2,000 km/h)",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/"
+  },
+  {
+   "id": "s21",
+   "name": "IAU 2006 Resolution B5/B6 (Pluto a dwarf planet)",
+   "url": "https://www.iau.org/news/pressreleases/detail/iau0603/"
+  },
+  {
+   "id": "s23",
+   "name": "NASA: Webb looks at Earth-sized habitable-zone exoplanet TRAPPIST-1 e (Sept 2025)",
+   "url": "https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e"
+  },
+  {
+   "id": "s24",
+   "name": "NASA/JPL: Kepler discovers first Earth-size planet in the habitable zone, Kepler-186f (April 2014)",
+   "url": "https://www.jpl.nasa.gov/news/nasas-kepler-telescope-discovers-first-earth-size-planet-in-habitable-zone/"
+  },
+  {
+   "id": "s25",
+   "name": "NASA SVS 11538: Another Earth? (Kepler-186f animation, NASA Ames)",
+   "url": "https://svs.gsfc.nasa.gov/11538"
+  },
+  {
+   "id": "s26",
+   "name": "NASA Science: Marble in the Sky, the hunt for another Earth (an Earth twin still eludes us)",
+   "url": "https://science.nasa.gov/earth/marble-in-the-sky-the-hunt-for-another-earth/"
+  },
+  {
+   "id": "s27",
+   "name": "NASA Science: The Planet Hunter and the Unseen Giant (51 Pegasi b surprised astronomers)",
+   "url": "https://science.nasa.gov/universe/exoplanets/the-planet-hunter-and-the-unseen-giant/"
+  },
+  {
+   "id": "s28",
+   "name": "Agol et al. 2021, Planetary Science Journal 2, 1: TRAPPIST-1 masses, radii and orbits (TRAPPIST-1 e gravity 0.817 g)",
+   "url": "https://arxiv.org/abs/2010.01074"
+  },
+  {
+   "id": "s22",
+   "name": "Cadieux et al. 2024, ApJ Letters: Transmission spectroscopy of the habitable-zone exoplanet LHS 1140 b with JWST/NIRISS (arXiv 2406.15136): lower density than rocky; water world or small-envelope mini-Neptune",
+   "url": "https://arxiv.org/abs/2406.15136"
   }
  ],
  "checks": [
@@ -126,1010 +165,1853 @@
    "fact": "total",
    "op": ">=",
    "value": 6000,
-   "said": "more than 6,000 planets"
+   "said": "more than six thousand planets"
   },
   {
-   "fact": "share_period_under_10d",
-   "op": ">=",
-   "value": 0.4,
-   "said": "nearly half of them race around their star in under ten days"
-  },
-  {
-   "fact": "share_period_under_10d",
-   "op": "<",
-   "value": 0.55,
-   "said": "nearly half of them race around their star in under ten days"
-  },
-  {
-   "fact": "share_between_earth_and_neptune",
-   "op": ">=",
-   "value": 0.45,
-   "said": "about half are listed at a size ... wider than Earth, smaller than Neptune"
-  },
-  {
-   "fact": "share_between_earth_and_neptune",
-   "op": "<=",
-   "value": 0.6,
-   "said": "about half are listed at a size ... wider than Earth, smaller than Neptune"
-  },
-  {
-   "fact": "first_year",
+   "fact": "score:Earth",
    "op": "~",
-   "value": 1992,
-   "said": "The first confirmed planets beyond the Sun turned up in 1992"
+   "value": 100,
+   "said": "Earth gets a hundred"
   },
   {
-   "fact": "kepler",
+   "fact": "score:51 Peg b",
+   "op": "~",
+   "value": 25,
+   "said": "51 Pegasi b: twenty-five"
+  },
+  {
+   "fact": "pl_bmasse:51 Peg b",
    "op": ">=",
-   "value": 2700,
-   "said": "Kepler's main mission alone accounts for more than 2,700 confirmed planets"
+   "value": 140,
+   "said": "about half as heavy as Jupiter or a bit more"
   },
   {
-   "fact": "tess",
-   "op": ">=",
-   "value": 900,
-   "said": "TESS has added around a thousand"
+   "fact": "pl_bmasse:51 Peg b",
+   "op": "<=",
+   "value": 215,
+   "said": "about half as heavy as Jupiter or a bit more"
   },
   {
-   "fact": "tess",
+   "fact": "pl_orbper:51 Peg b",
+   "op": "~",
+   "value": 4.23,
+   "said": "a year of about four days"
+  },
+  {
+   "fact": "score:55 Cnc e",
+   "op": "~",
+   "value": 39,
+   "said": "55 Cancri e: thirty-nine, capped"
+  },
+  {
+   "fact": "pl_orbper:55 Cnc e",
    "op": "<",
-   "value": 1300,
-   "said": "TESS has added around a thousand"
+   "value": 0.75,
+   "said": "a year under eighteen hours"
+  },
+  {
+   "fact": "pl_orbper:55 Cnc e",
+   "op": "<",
+   "value": 1.0,
+   "said": "a year shorter than one of our days"
+  },
+  {
+   "fact": "pl_rade:55 Cnc e",
+   "op": "<",
+   "value": 2.0,
+   "said": "under twice Earth's width"
+  },
+  {
+   "fact": "pl_eqt:55 Cnc e",
+   "op": "~",
+   "value": 1958,
+   "said": "about 1,700 °C even with no air"
+  },
+  {
+   "fact": "score:WASP-76 b",
+   "op": "~",
+   "value": 15,
+   "said": "WASP-76 b: fifteen"
+  },
+  {
+   "fact": "score:K2-18 b",
+   "op": "~",
+   "value": 34,
+   "said": "K2-18 b: thirty-four"
+  },
+  {
+   "fact": "pl_rade:K2-18 b",
+   "op": ">",
+   "value": 2.0,
+   "said": "more than twice Earth's width"
+  },
+  {
+   "fact": "sy_dist:K2-18 b",
+   "op": "~",
+   "value": 38.0,
+   "said": "about 120 light-years"
+  },
+  {
+   "fact": "score:Kepler-16 b",
+   "op": "~",
+   "value": 39,
+   "said": "Kepler-16 b: thirty-nine, capped"
+  },
+  {
+   "fact": "pl_orbper:Kepler-16 b",
+   "op": "~",
+   "value": 228.8,
+   "said": "a year of 229 days"
   },
   {
    "fact": "transit_share",
    "op": ">=",
    "value": 0.7,
-   "said": "About three in four were caught by the transit method"
+   "said": "about three in four found by transits"
   },
   {
    "fact": "transit_share",
    "op": "<=",
    "value": 0.8,
-   "said": "About three in four were caught by the transit method"
+   "said": "about three in four found by transits"
   },
   {
    "fact": "rv_share",
    "op": ">=",
    "value": 0.15,
-   "said": "Nearly one in five came from the wobble method"
+   "said": "nearly one in five by the wobble"
   },
   {
    "fact": "rv_share",
    "op": "<",
    "value": 0.2,
-   "said": "Nearly one in five came from the wobble method"
+   "said": "nearly one in five by the wobble"
   },
   {
-   "fact": "imaging",
+   "fact": "score:LHS 1140 b",
+   "op": "~",
+   "value": 63,
+   "said": "LHS 1140 b: sixty-three"
+  },
+  {
+   "fact": "sy_dist:LHS 1140 b",
+   "op": "~",
+   "value": 15.0,
+   "said": "about forty-nine light-years"
+  },
+  {
+   "fact": "pl_orbper:LHS 1140 b",
+   "op": "~",
+   "value": 24.7,
+   "said": "a year of about twenty-five days"
+  },
+  {
+   "fact": "pl_rade:LHS 1140 b",
+   "op": "~",
+   "value": 1.73,
+   "said": "about 1.7 times Earth's width"
+  },
+  {
+   "fact": "score:Kepler-186 f",
+   "op": "~",
+   "value": 79,
+   "said": "Kepler-186 f: seventy-nine"
+  },
+  {
+   "fact": "sy_dist:Kepler-186 f",
    "op": ">=",
-   "value": 75,
-   "said": "Only about a hundred planets have been photographed directly"
+   "value": 153,
+   "said": "more than five hundred light-years"
   },
   {
-   "fact": "imaging",
-   "op": "<=",
-   "value": 130,
-   "said": "Only about a hundred planets have been photographed directly"
+   "fact": "pl_orbper:Kepler-186 f",
+   "op": "~",
+   "value": 129.9,
+   "said": "a year of about 130 days"
   },
   {
-   "fact": "microlensing",
+   "fact": "pl_rade:Kepler-16 b",
    "op": ">=",
-   "value": 250,
-   "said": "Microlensing ... has found about three hundred"
+   "value": 7.5,
+   "said": "about the size of Saturn"
   },
   {
-   "fact": "microlensing",
+   "fact": "pl_rade:Kepler-16 b",
    "op": "<=",
-   "value": 350,
-   "said": "Microlensing ... has found about three hundred"
+   "value": 10,
+   "said": "about the size of Saturn"
+  },
+  {
+   "fact": "score:TRAPPIST-1 e",
+   "op": "~",
+   "value": 80,
+   "said": "TRAPPIST-1 e: eighty"
+  },
+  {
+   "fact": "gravity:TRAPPIST-1 e",
+   "op": "~",
+   "value": 0.82,
+   "said": "you'd weigh about eighty percent"
+  },
+  {
+   "fact": "star_width:TRAPPIST-1 e",
+   "op": "~",
+   "value": 4.1,
+   "said": "its star would look about four times wider than our Sun"
+  },
+  {
+   "fact": "sy_dist:TRAPPIST-1 e",
+   "op": "~",
+   "value": 12.4,
+   "said": "about forty light-years"
+  },
+  {
+   "fact": "pl_orbper:TRAPPIST-1 e",
+   "op": "~",
+   "value": 6.1,
+   "said": "a six-day year"
+  },
+  {
+   "fact": "score:Kepler-62 f",
+   "op": ">=",
+   "value": 99,
+   "said": "Kepler-62 f maxes out the card"
+  },
+  {
+   "fact": "sy_dist:Kepler-62 f",
+   "op": ">=",
+   "value": 270,
+   "said": "about a thousand light-years"
+  },
+  {
+   "fact": "sy_dist:Kepler-62 f",
+   "op": "<=",
+   "value": 340,
+   "said": "about a thousand light-years"
+  },
+  {
+   "fact": "pl_eqt:51 Peg b",
+   "op": ">",
+   "value": 1273,
+   "said": "over a thousand degrees"
   }
  ],
  "scenes": [
   {
-   "narration": "We've now confirmed more than 6,000 planets around other stars. So try a thought experiment. Put an alien astronomer near a distant star, give them our best tools, and point them at the Sun. The odds are they would never notice Earth.",
+   "narration": "Somewhere out there, it may rain iron. Somewhere else, a year is shorter than one of our days. And you live on the only planet known to have life.",
    "sources": [
-    "s1",
-    "s2",
-    "s5",
-    "s6"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "Blue Marble Earth from space",
-    "nasa_id": "GSFC_20171208_Archive_e001386"
-   },
-   "label": "Would they find us?"
-  },
-  {
-   "narration": "Earth only crosses the face of the Sun for observers lined up almost exactly with its orbit. For a random star out there, the chance is about one in two hundred. And even then, Earth dims the Sun by less than a hundredth of a percent.",
-   "sources": [
+    "s7",
     "s6",
     "s2"
    ],
    "visual": {
-    "kind": "stat",
-    "big": "1 in 200",
-    "small": "chance a distant observer sees Earth cross the Sun"
-   }
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "clip",
+      "site": "eso",
+      "id": "eso2005b",
+      "credit": "Visualization: a fly-to of the star WASP-76 · ESO/L. Calçada/spaceengine.org",
+      "page": "https://www.eso.org/public/videos/eso2005b/",
+      "fallback": {
+       "kind": "anim",
+       "spec": {
+        "type": "globe",
+        "planet": "hot_jupiter",
+        "zoom": [
+         1.0,
+         1.2
+        ],
+        "note": "Illustration: WASP-76 b"
+       }
+      }
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "flyby",
+       "planet": "lava",
+       "heading": "",
+       "note": "Illustration: 55 Cancri e"
+      }
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "globe",
+       "planet": "earth",
+       "zoom": [
+        1.0,
+        1.3
+       ],
+       "note": "Illustration"
+      }
+     }
+    ]
+   },
+   "music": "wonder",
+   "beat": "0-9 s: three strange images, then Earth and 'you'.",
+   "moment": "whoa"
   },
   {
-   "narration": "So the planets we've found are not a fair sample of the galaxy. They're the ones our tools catch most easily. Nearly half of them race around their star in under ten days. Mercury, our fastest planet, takes eighty-eight.",
+   "narration": "I'm Scout. I score real planets against Earth. Ever notice the galaxy seems to hide other Earths from us? Spoiler: it's our fault.",
    "sources": [
-    "s1",
-    "s17"
+    "s10"
    ],
    "visual": {
-    "kind": "chart",
-    "exo": "period_histogram",
-    "title": "Length of a year on known exoplanets"
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "flyby",
+       "planet": "earth",
+       "heading": "",
+       "direction": -1,
+       "note": "Illustration: an imagined trip"
+      }
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "orbits",
+       "title": "Where are the other Earths?",
+       "star": "Sun",
+       "items": [
+        {
+         "name": "Earth",
+         "au": 1.0,
+         "planet": "earth"
+        }
+       ],
+       "note": "Illustration"
+      }
+     }
+    ]
    },
-   "label": "Very short years"
+   "music": "tension",
+   "beat": "Scout by ~0:09, open loop by ~0:15, paid off at the twist."
   },
   {
-   "narration": "And about half are listed at a size our solar system doesn't make at all: wider than Earth, smaller than Neptune. To see what a normal planet really looks like, we first have to see how we've been fooled.",
+   "narration": "We've found more than six thousand planets. No true Earth twin yet. So, a card. Earth-sized? Solid ground? Right temperature for liquid water? A star about as hot as the Sun? Earth gets a hundred. Fail ground or temperature: capped at thirty-nine.",
    "sources": [
     "s1",
-    "s4"
+    "s3",
+    "s26"
    ],
    "visual": {
-    "kind": "chart",
-    "exo": "radius_histogram",
-    "title": "Sizes of known exoplanets (Earth = 1)"
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "Earth",
+     "name": "Earth",
+     "planet": "earth"
+    }
    },
-   "label": "A missing size"
+   "music": "lift",
+   "beat": "All rules in ~15 s while Earth's card fills to 100."
   },
   {
-   "narration": "How did we end up with a list of thousands of worlds?",
+   "narration": "",
+   "min_seconds": 2.2,
+   "sources": [],
+   "visual": {
+    "kind": "title",
+    "text": "Stop 1: 51 Pegasi b",
+    "kicker": "The one that started it"
+   },
+   "music": "lift",
+   "beat": "Chapter card, whoosh.",
+   "sfx": "whoosh"
+  },
+  {
+   "narration": "1995. Two astronomers from Geneva, using a telescope in France, find a planet around a star like our Sun. A giant, about half as heavy as Jupiter or a bit more, with a year of about four days.",
    "sources": [
+    "s4",
+    "s5",
     "s1"
    ],
    "visual": {
-    "kind": "title",
-    "text": "Part 1: The census",
-    "kicker": "Thirty years of planet hunting"
-   }
+    "kind": "clip",
+    "site": "eso",
+    "id": "eso1517b",
+    "credit": "Artist's impression · ESO/M. Kornmesser/Nick Risinger (skysurvey.org)",
+    "page": "https://www.eso.org/public/videos/eso1517b/",
+    "fallback": {
+     "kind": "anim",
+     "spec": {
+      "type": "globe",
+      "planet": "hot_jupiter",
+      "note": "Illustration"
+     }
+    }
+   },
+   "music": "wonder",
+   "beat": "Real ESO footage. The four-day year lands.",
+   "moment": "whoa"
   },
   {
-   "narration": "The first confirmed planets beyond the Sun turned up in 1992. They orbit a pulsar, the spinning core of a dead star, about 2,300 light-years away. For years after that, new finds came in a trickle. Three years later came the first planet around a star like the Sun.",
+   "narration": "Back then, astronomers thought a giant planet just couldn't be that close to its star. The discovery won a share of the 2019 Nobel Prize in Physics.",
    "sources": [
+    "s4",
+    "s27"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "wobble",
+     "title": "Found by the star's wobble",
+     "planet": "hot_jupiter"
+    }
+   },
+   "music": "lift",
+   "beat": "The wobble shows how it was caught.",
+   "moment": "brain"
+  },
+  {
+   "narration": "From here it never crosses its star, so its size was never measured: question mark. Solid ground: unlikely. Temperature: over a thousand degrees. Star: a near twin of the Sun. Twenty-five.",
+   "sources": [
+    "s5",
+    "s10",
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "51 Peg b",
+     "name": "51 Pegasi b",
+     "planet": "hot_jupiter",
+     "ignore": [
+      "pl_rade"
+     ]
+    }
+   },
+   "music": "calm",
+   "beat": "Honest '?' then the first full score, red badge."
+  },
+  {
+   "lines": [
+    {
+     "who": "Director",
+     "text": "Cut. Ten minutes, everyone."
+    },
+    {
+     "who": "51 Peg b",
+     "text": "I got two astronomers half a Nobel Prize. I get twenty-five.",
+     "fact": "Nobel Prize in Physics 2019 · nobelprize.org"
+    },
+    {
+     "who": "Venus",
+     "text": "Size isn't everything, darling. I'm nearly Earth's size and hot enough to melt lead.",
+     "fact": "Venus: 0.95 Earth's width, surface over 460 °C · NASA"
+    },
+    {
+     "who": "Earth",
+     "text": "That cold number on my card? No greenhouse blanket. We score everyone bare.",
+     "fact": "Earth's no-greenhouse temperature: 254 K · NASA"
+    }
+   ],
+   "sources": [
+    "s4",
     "s18",
-    "s1"
-   ],
-   "visual": {
-    "kind": "chart",
-    "exo": "discoveries_by_year",
-    "title": "Planets confirmed each year"
-   },
-   "label": "1992: the first"
-  },
-  {
-   "narration": "Then NASA launched Kepler, a space telescope built to do one thing. It stared at a single patch of sky, watching more than 150,000 stars at once, waiting for any of them to blink.",
-   "sources": [
-    "s3",
-    "s12"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "Kepler spacecraft artist concept",
-    "nasa_id": "PIA11825"
-   },
-   "label": "Kepler"
-  },
-  {
-   "narration": "That tall spike in 2016 is mostly one announcement. In May that year, NASA confirmed 1,284 Kepler planets in a single batch. It was the biggest haul of planets ever released at once.",
-   "sources": [
-    "s12",
-    "s1"
-   ],
-   "visual": {
-    "kind": "chart",
-    "exo": "discoveries_by_year",
-    "title": "The 2016 spike: one Kepler announcement",
-    "highlight_year": 2016,
-    "years": [
-     2010,
-     2018
-    ]
-   },
-   "label": "One big day"
-  },
-  {
-   "narration": "Kepler's main mission alone accounts for more than 2,700 confirmed planets. Its successor, TESS, has added around a thousand. Between them they found most of the catalogue, and they both use the same trick: they watch stars blink.",
-   "sources": [
-    "s1",
-    "s13"
-   ],
-   "visual": {
-    "kind": "chart",
-    "type": "bar",
-    "title": "Confirmed planets by discovery telescope",
-    "x": [
-     "Kepler",
-     "TESS",
-     "K2",
-     "All others"
-    ],
-    "y": [
-     2787,
-     1027,
-     550,
-     2109
-    ],
-    "source_name": "NASA Exoplanet Archive (fetched 29 Nov 2026)",
-    "ylabel": "confirmed planets",
-    "fmt": "{:,}"
-   },
-   "label": "Who found them"
-  },
-  {
-   "narration": "Sort every planet by how it was found, and the picture is lopsided. About three in four were caught by the transit method. Nearly one in five came from the wobble method. Everything else, including actual photographs, is a thin sliver.",
-   "sources": [
-    "s1"
-   ],
-   "visual": {
-    "kind": "chart",
-    "type": "bar",
-    "title": "Confirmed planets by discovery method",
-    "x": [
-     "Transit",
-     "Radial velocity (wobble)",
-     "Microlensing",
-     "Imaging",
-     "Other methods"
-    ],
-    "y": [
-     4800,
-     1204,
-     296,
-     99,
-     74
-    ],
-    "source_name": "NASA Exoplanet Archive (fetched 29 Nov 2026)",
-    "ylabel": "confirmed planets",
-    "fmt": "{:,}"
-   },
-   "label": "How they were found"
-  },
-  {
-   "narration": "The method behind most of them, and its blind spot.",
-   "sources": [
-    "s1",
-    "s3"
-   ],
-   "visual": {
-    "kind": "title",
-    "text": "Part 2: The blink",
-    "kicker": "Why transits favor fast, close planets"
-   }
-  },
-  {
-   "narration": "A transit is a tiny eclipse. When a planet passes in front of its star, the starlight dips a little, then recovers. A planet the size of Jupiter crossing a Sun-like star blocks about one percent of its light. See that dip repeat on a schedule, and you have a planet, its year, and its size.",
-   "sources": [
-    "s3"
-   ],
-   "visual": {
-    "kind": "video",
-    "query": "exoplanet system illustration TESS",
-    "nasa_id": "GSFC_20190627_TESS_m13223_L98-59_System_WS"
-   },
-   "label": "A tiny eclipse"
-  },
-  {
-   "narration": "Earth would block about 84 parts per million. That's like trying to notice one bulb switched off in a stadium lit by twelve thousand lights.",
-   "sources": [
-    "s2",
-    "s3"
-   ],
-   "visual": {
-    "kind": "chart",
-    "type": "bar",
-    "title": "How much a transit dims a Sun-like star",
-    "x": [
-     "Jupiter-size planet",
-     "Earth-size planet"
-    ],
-    "y": [
-     10000,
-     84
-    ],
-    "source_name": "OpenStax Astronomy 2e; NASA JPL",
-    "ylabel": "dimming, parts per million",
-    "fmt": "{:,}"
-   },
-   "label": "Earth's dip"
-  },
-  {
-   "narration": "Then there's geometry. A planet hugging its star, with a year of a few days, has a ten to twenty percent chance of lining up with our view. A planet as far out as Earth has under half a percent.",
-   "sources": [
-    "s6"
-   ],
-   "visual": {
-    "kind": "chart",
-    "type": "bar",
-    "title": "Chance a random orbit lines up with us",
-    "x": [
-     "Orbit of a few days (10-20%)",
-     "Earth-like orbit (1 year)"
-    ],
-    "y": [
-     10,
-     0.47
-    ],
-    "source_name": "Astronomy magazine",
-    "ylabel": "% chance of a transit",
-    "fmt": "{:g}"
-   },
-   "label": "Lining up"
-  },
-  {
-   "narration": "And one dip isn't enough. Kepler needed three evenly spaced transits to register a discovery. A planet with a three-day year delivers those in under a week. An Earth twin needs more than two years of unbroken watching.",
-   "sources": [
-    "s4"
-   ],
-   "visual": {
-    "kind": "stat",
-    "big": "3 transits",
-    "small": "needed before Kepler counted a planet"
-   },
-   "label": "Three dips"
-  },
-  {
-   "narration": "Kepler was designed to run for four years. So a planet like Earth had to line up, be big enough to see, and cross its star three times inside that window. Short orbits win every time, which is why hot, close planets pile up in the results.",
-   "sources": [
-    "s3",
-    "s4"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "Kepler in space artist concept",
-    "nasa_id": "PIA11824"
-   }
-  },
-  {
-   "narration": "TESS uses the same trick on almost the whole sky. It watches each strip for about 27 days, then moves on. Across most of the sky, only planets with years of a couple of weeks or less are sure to blink more than once in that time.",
-   "sources": [
-    "s13"
-   ],
-   "visual": {
-    "kind": "chart",
-    "type": "bar",
-    "title": "Transits guaranteed in one 27-day TESS sector",
-    "x": [
-     "3-day year",
-     "10-day year",
-     "30-day year",
-     "1-year orbit (Earth)"
-    ],
-    "y": [
-     9,
-     2,
-     0,
-     0
-    ],
-    "source_name": "Computed from TESS's 27-day sectors (MIT TESS)",
-    "ylabel": "transits seen, at least",
-    "fmt": "{:g}"
-   },
-   "label": "TESS"
-  },
-  {
-   "narration": "Why were the very first finds scorching giants?",
-   "sources": [
-    "s3",
-    "s7"
-   ],
-   "visual": {
-    "kind": "title",
-    "text": "Part 3: The wobble",
-    "kicker": "Why the first planets were hot giants"
-   }
-  },
-  {
-   "narration": "The other big method watches the star itself. As a planet orbits, it tugs its star back and forth, and the starlight shifts slightly blue, then red. In October 1995, that wobble revealed the first planet around a Sun-like star: 51 Pegasi b.",
-   "sources": [
-    "s8",
-    "s7",
-    "s3"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "hot Jupiter artist concept",
-    "nasa_id": "PIA20687"
-   },
-   "label": "51 Pegasi b"
-  },
-  {
-   "narration": "It was a giant, comparable to Jupiter, circling its star about every four days. Drop it into our solar system and it would sit more than seven times closer to the Sun than Mercury. Its year is shorter than a working week.",
-   "sources": [
-    "s7",
-    "s8",
-    "s17"
-   ],
-   "visual": {
-    "kind": "diagram",
-    "type": "orbits",
-    "title": "51 Pegasi b's orbit vs our inner planets",
-    "star": "Sun-like star",
-    "power": 0.5,
-    "note": "Square-root scale, so small orbits look larger than they are. Mercury and Earth shown for comparison.",
-    "items": [
-     {
-      "name": "51 Pegasi b",
-      "au": 0.052
-     },
-     {
-      "name": "Mercury",
-      "au": 0.387
-     },
-     {
-      "name": "Earth",
-      "au": 1.0
-     }
-    ]
-   },
-   "label": "Closer than Mercury"
-  },
-  {
-   "narration": "Big, close planets pull hardest and fastest, and hard, fast tugs are the easiest to measure. Jupiter swings the Sun at about thirteen meters per second, but one cycle takes twelve years. Earth manages about nine centimeters per second, barely a nudge.",
-   "sources": [
-    "s3",
-    "s5"
-   ],
-   "visual": {
-    "kind": "chart",
-    "type": "bar",
-    "title": "How hard planets tug the Sun",
-    "x": [
-     "Jupiter's pull",
-     "Earth's pull"
-    ],
-    "y": [
-     13,
-     0.09
-    ],
-    "source_name": "OpenStax Astronomy 2e; Scientific American",
-    "ylabel": "wobble speed, meters per second",
-    "fmt": "{:g}"
-   },
-   "label": "The tug"
-  },
-  {
-   "narration": "So the early lists filled up with hot Jupiters, and for a while they looked typical. They aren't. They were simply the easiest planets of all to catch. A careful survey of nearby Sun-like stars found only about one in a hundred has one.",
-   "sources": [
-    "s9",
-    "s4"
-   ],
-   "visual": {
-    "kind": "stat",
-    "big": "about 1 in 100",
-    "small": "Sun-like stars that host a hot Jupiter"
-   },
-   "label": "Rare in reality"
-  },
-  {
-   "narration": "The kind of planet our solar system never made.",
-   "sources": [
-    "s4"
-   ],
-   "visual": {
-    "kind": "title",
-    "text": "Part 4: The planet we don't have",
-    "kicker": "The most common size in close orbits"
-   }
-  },
-  {
-   "narration": "Once Kepler had enough planets to correct for its own biases, a surprise came out. Among planets in close orbits, the most common are between about one and three times Earth's width. Our solar system has none of them. The Sun's family jumps straight from Earth to Neptune, which is nearly four times wider.",
-   "sources": [
-    "s4",
-    "s11",
-    "s17"
-   ],
-   "visual": {
-    "kind": "diagram",
-    "type": "scale",
-    "title": "Most common close-in sizes vs our planets",
-    "items": [
-     {
-      "name": "Earth",
-      "radius": 1.0
-     },
-     {
-      "name": "Super-Earth",
-      "radius": 1.3,
-      "note": "example size",
-      "color": "#e0a040"
-     },
-     {
-      "name": "Sub-Neptune",
-      "radius": 2.5,
-      "note": "example size",
-      "color": "#e0a040"
-     },
-     {
-      "name": "Neptune",
-      "radius": 3.88
-     },
-     {
-      "name": "Jupiter",
-      "radius": 11.21
-     }
-    ]
-   },
-   "label": "Common, but not here"
-  },
-  {
-   "narration": "Astronomers call the smaller ones super-Earths and the larger ones sub-Neptunes. No planets of this size exist around our Sun, so we have nothing nearby to compare them with. What they're made of is still an open question.",
-   "sources": [
-    "s11"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "super Earth artist concept",
-    "nasa_id": "PIA17004"
-   },
-   "label": "Super-Earths and sub-Neptunes"
-  },
-  {
-   "narration": "There's even a strange gap in the middle. Our raw catalogue only hints at it. But when a 2017 study of Kepler planets corrected for detection bias, it found far fewer worlds between about 1.5 and 2 times Earth's width, splitting small planets into two families that are about equally common.",
-   "sources": [
-    "s10"
-   ],
-   "visual": {
-    "kind": "chart",
-    "exo": "radius_histogram",
-    "title": "The radius gap: few planets at 1.5-2 Earth widths",
-    "shade": [
-     1.5,
-     2.0
-    ],
-    "shade_label": "The gap"
-   },
-   "label": "The radius gap"
-  },
-  {
-   "narration": "Whole systems look different too. Most multi-planet systems are packed tight, with most of their planets closer to their star than Mercury is to the Sun. Of more than 800 such systems known by 2022, only one had eight planets, like ours.",
-   "sources": [
-    "s4"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "Kepler-90 system compared to our solar system",
-    "nasa_id": "PIA22193"
-   },
-   "label": "Crowded systems"
-  },
-  {
-   "narration": "Why would the most common kind of close-in planet skip our solar system? Nobody knows for sure yet. What the data do say is that our solar system is not a template. It's one arrangement among many.",
-   "sources": [
-    "s4",
-    "s11"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "55 Cancri e super Earth artist concept",
-    "nasa_id": "PIA22069"
-   },
-   "label": "Not a template"
-  },
-  {
-   "narration": "So, back to our alien astronomer. Would they find us?",
-   "sources": [
-    "s6"
-   ],
-   "visual": {
-    "kind": "title",
-    "text": "Part 5: Would they find us?",
-    "kicker": "Our toolkit, aimed at the Sun"
-   }
-  },
-  {
-   "narration": "So let's finish the thought experiment. Our alien astronomer studies the Sun with something like Kepler and the best wobble spectrographs. What do they actually see?",
-   "sources": [
-    "s17"
-   ],
-   "visual": {
-    "kind": "diagram",
-    "type": "orbits",
-    "title": "Our solar system, seen from far away",
-    "star": "Sun",
-    "power": 0.5,
-    "note": "Square-root scale to fit Saturn on screen.",
-    "items": [
-     {
-      "name": "Mercury",
-      "au": 0.387
-     },
-     {
-      "name": "Venus",
-      "au": 0.723
-     },
-     {
-      "name": "Earth",
-      "au": 1.0
-     },
-     {
-      "name": "Mars",
-      "au": 1.52
-     },
-     {
-      "name": "Jupiter",
-      "au": 5.2
-     },
-     {
-      "name": "Saturn",
-      "au": 9.57
-     }
-    ]
-   },
-   "label": "The test"
-  },
-  {
-   "narration": "Transits first. Earth has about a one in two hundred chance of lining up, and its dip is tiny. Jupiter blinks deeper, but only once every twelve years. Catching three of its transits would take about a quarter of a century.",
-   "sources": [
-    "s6",
-    "s2",
-    "s3",
-    "s17"
-   ],
-   "visual": {
-    "kind": "chart",
-    "type": "bar",
-    "title": "Minimum watching time to see three transits",
-    "x": [
-     "4-day planet",
-     "Earth",
-     "Jupiter"
-    ],
-    "y": [
-     0.02,
-     2,
-     24
-    ],
-    "source_name": "Computed from orbital periods (NASA fact sheet, NASA exoplanet catalog)",
-    "ylabel": "years",
-    "fmt": "{:g}"
-   },
-   "label": "Waiting for three blinks"
-  },
-  {
-   "narration": "The wobble method has the opposite problem. Jupiter's pull is strong enough to measure, but one full swing takes twelve years of patient watching. Spotting Earth's nine centimeters per second takes a precision of about ten centimeters per second or better, still only a goal for Europe's ESPRESSO instrument.",
-   "sources": [
-    "s3",
-    "s5",
-    "s20"
-   ],
-   "visual": {
-    "kind": "stat",
-    "big": "9 cm/s",
-    "small": "how fast Earth makes the Sun wobble"
-   },
-   "label": "Too gentle"
-  },
-  {
-   "narration": "The rarer methods find different worlds. Only about a hundred planets have been photographed directly. Taking a picture works for giant planets far from their star's glare. Earth-like planets are still out of reach.",
-   "sources": [
-    "s1",
-    "s3"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "HR 8799 planetary family portrait",
-    "nasa_id": "PIA17010"
-   },
-   "label": "Direct photos"
-  },
-  {
-   "narration": "Microlensing, where a star's gravity briefly magnifies a more distant star, has found about three hundred. It works best for planets at Earth's distance and farther out, exactly the zone the other methods struggle with.",
-   "sources": [
-    "s1",
-    "s15"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "map of exoplanets found in our galaxy microlensing",
-    "nasa_id": "PIA19333"
-   },
-   "label": "Microlensing"
-  },
-  {
-   "narration": "Put it together, and an alien using our toolkit would most likely confirm Jupiter, after a decade or more of watching, and miss Earth. Seen that way, our home would look like a system with one giant planet and not much else. Turn that around, and planets like Earth could be common out there while barely showing up in our lists.",
-   "sources": [
-    "s3",
-    "s5",
-    "s6"
-   ],
-   "visual": {
-    "kind": "diagram",
-    "type": "scale",
-    "title": "What a distant observer would probably detect",
-    "items": [
-     {
-      "name": "Earth",
-      "radius": 1.0,
-      "note": "probably missed",
-      "color": "#7a8a9a"
-     },
-     {
-      "name": "Jupiter",
-      "radius": 11.21,
-      "note": "likely found, after 12+ years",
-      "color": "#e0a040"
-     }
-    ]
-   },
-   "label": "The verdict"
-  },
-  {
-   "narration": "What comes next? Telescopes built to see what we keep missing.",
-   "sources": [
-    "s14",
-    "s16"
-   ],
-   "visual": {
-    "kind": "title",
-    "text": "Part 6: Filling the gaps",
-    "kicker": "The next planet hunters"
-   }
-  },
-  {
-   "narration": "On August 30th, 2026, NASA launched the Nancy Grace Roman Space Telescope on a Falcon Heavy rocket. One of its main surveys uses microlensing, staring toward the dense bulge of stars at the center of our galaxy.",
-   "sources": [
-    "s14",
-    "s15"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "WFIRST Roman Space Telescope artist concept",
-    "nasa_id": "PIA20060"
-   },
-   "label": "Roman"
-  },
-  {
-   "narration": "NASA expects that survey to find look-alikes of every planet in our solar system except Mercury, including worlds as small as Earth or smaller. For the first time, the census could include the cold, distant planets today's list mostly skips.",
-   "sources": [
-    "s15"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "Milky Way center stars",
-    "nasa_id": "PIA13932"
-   },
-   "label": "Cold, distant worlds"
-  },
-  {
-   "narration": "NASA says Roman's surveys could turn up roughly 100,000 new planets. Those are expected discoveries, and many would still need confirming. Even a fraction would dwarf the catalogue we've built over three decades.",
-   "sources": [
     "s19",
-    "s1"
+    "s3"
    ],
    "visual": {
-    "kind": "chart",
-    "type": "bar",
-    "title": "Confirmed planets vs Roman's expected discoveries",
-    "x": [
-     "Confirmed so far",
-     "Roman, expected discoveries"
-    ],
-    "y": [
-     6473,
-     100000
-    ],
-    "source_name": "NASA Exoplanet Archive (29 Nov 2026); NASA Roman launch blog",
-    "ylabel": "planets",
-    "fmt": "{:,}"
-   },
-   "label": "A bigger census"
-  },
-  {
-   "narration": "Europe's Plato mission, planned for 2027, goes after the transit problem head-on. It will watch more than 200,000 stars, each for at least two years, hunting for rocky planets in Earth-like orbits around Sun-like stars. That's long enough to catch an Earth-like year more than once.",
-   "sources": [
-    "s16"
-   ],
-   "visual": {
-    "kind": "stat",
-    "big": "200,000+",
-    "small": "stars ESA's Plato will watch, each for 2+ years"
-   },
-   "label": "Plato"
-  },
-  {
-   "narration": "Farther out, the answer may change. Kepler tells us that close to their stars, the most common planets sit between Earth and Neptune in size. But a 2016 microlensing study, which probes planets farther from their stars, suggested ice giants like Uranus and Neptune may be the most common kind of all. The next census will test both.",
-   "sources": [
-    "s15",
-    "s4",
-    "s10"
-   ],
-   "visual": {
-    "kind": "photo",
-    "query": "Neptune Voyager 2",
-    "nasa_id": "PIA02210"
-   },
-   "label": "A twist"
-  },
-  {
-   "narration": "So when you hear that most planets are hot, fast and strange, remember who's doing the counting. The galaxy hasn't shown us what's normal yet. It has shown us what's easy to see, and every new telescope pushes that line a little further.",
-   "sources": [
-    "s1",
-    "s4"
-   ],
-   "visual": {
-    "kind": "chart",
-    "exo": "period_histogram",
-    "title": "Today's census: what our tools see best"
-   },
-   "label": "Easy to see"
-  }
- ],
- "short": {
-  "title": "Would aliens with our telescopes find Earth?",
-  "scenes": [
-   {
-    "narration": "If aliens pointed our best planet-hunting tools at the Sun, they would probably miss Earth. Here's why.",
-    "sources": [
-     "s6",
-     "s5"
-    ],
-    "visual": {
-     "kind": "stat",
-     "big": "1 in 200",
-     "small": "chance Earth lines up for a distant observer"
-    }
-   },
-   {
-    "narration": "We've confirmed more than 6,000 planets. Nearly half orbit their star in under ten days. Mercury takes eighty-eight.",
-    "sources": [
-     "s1",
-     "s17"
-    ],
-    "visual": {
-     "kind": "chart",
-     "exo": "period_histogram",
-     "title": "Most known planets have very short years"
-    }
-   },
-   {
-    "narration": "Most were found by watching stars dim. Earth would dim the Sun by just 84 parts per million.",
-    "sources": [
-     "s1",
-     "s2",
-     "s3"
-    ],
-    "visual": {
-     "kind": "chart",
-     "type": "bar",
-     "title": "How much a transit dims a Sun-like star",
-     "x": [
-      "Jupiter-size",
-      "Earth-size"
-     ],
-     "y": [
-      10000,
-      84
-     ],
-     "source_name": "OpenStax Astronomy 2e; NASA JPL",
-     "ylabel": "parts per million",
-     "fmt": "{:,}"
-    }
-   },
-   {
-    "narration": "And Earth's orbit only lines up for about one in two hundred distant observers.",
-    "sources": [
-     "s6"
-    ],
-    "visual": {
-     "kind": "chart",
-     "type": "bar",
-     "title": "Chance a random orbit lines up with us",
-     "x": [
-      "Few-day orbit",
-      "Earth-like orbit"
-     ],
-     "y": [
-      10,
-      0.47
-     ],
-     "source_name": "Astronomy magazine",
-     "ylabel": "% chance",
-     "fmt": "{:g}"
-    }
-   },
-   {
-    "narration": "So our catalogue is full of easy catches. Even the most common size among close-in planets, bigger than Earth but smaller than Neptune, doesn't exist around our Sun.",
-    "sources": [
-     "s4",
-     "s11"
-    ],
-    "visual": {
-     "kind": "diagram",
-     "type": "scale",
-     "title": "Common out there, missing here",
-     "items": [
+    "kind": "anim",
+    "spec": {
+     "type": "breakroom",
+     "mode": "break",
+     "cast": [
       {
-       "name": "Earth",
-       "radius": 1.0
+       "who": "51 Peg b",
+       "planet": "hot_jupiter",
+       "tag": "guest star · Earth Score 25"
       },
       {
-       "name": "Sub-Neptune",
-       "radius": 2.5,
-       "note": "example size",
-       "color": "#e0a040"
+       "who": "Venus",
+       "tag": "regular cast · surface hotter than 450 °C"
       },
       {
-       "name": "Neptune",
-       "radius": 3.88
+       "who": "Earth",
+       "tag": "regular cast · Earth Score 100"
       }
      ]
     }
    },
+   "music": "breakroom",
+   "beat": "Break 1 before 2:00: the owner's idea, early. Pre-empts the '-18 is wrong' comment.",
+   "lead_in": 1.0,
+   "moment": "laugh"
+  },
+  {
+   "narration": "",
+   "min_seconds": 2.2,
+   "sources": [],
+   "visual": {
+    "kind": "title",
+    "text": "Stop 2: 55 Cancri e",
+    "kicker": "The lava speedrunner"
+   },
+   "music": "lift",
+   "beat": "Chapter card.",
+   "sfx": "whoosh"
+  },
+  {
+   "narration": "55 Cancri e. Under twice Earth's width, and its year lasts less than eighteen hours.",
+   "sources": [
+    "s6",
+    "s1"
+   ],
+   "visual": {
+    "kind": "clip",
+    "site": "esahubble",
+    "id": "heic1603a",
+    "credit": "Artist's impression · ESA/Hubble, M. Kornmesser",
+    "page": "https://esahubble.org/videos/heic1603a/",
+    "fallback": {
+     "kind": "anim",
+     "spec": {
+      "type": "globe",
+      "planet": "lava",
+      "note": "Illustration"
+     }
+    }
+   },
+   "music": "wonder",
+   "beat": "Real ESA/Hubble transit footage.",
+   "moment": "whoa"
+  },
+  {
+   "narration": "It hugs its star so tightly that its dayside could melt rock. It may be covered in an ocean of lava.",
+   "sources": [
+    "s6"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "flyby",
+     "planet": "lava",
+     "heading": "Hot enough to melt rock",
+     "note": "Illustration"
+    }
+   },
+   "music": "tension",
+   "beat": "Scout flies past the glow."
+  },
+  {
+   "narration": "Size: close enough. Solid ground: maybe. Star: Sun-like, full marks. That's fifty-four. Looking good.",
+   "sources": [
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "55 Cnc e",
+     "name": "55 Cancri e",
+     "planet": "lava",
+     "rows": [
+      "size",
+      "ground",
+      "star"
+     ],
+     "total": false
+    }
+   },
+   "music": "lift",
+   "beat": "Viewer starts rooting for it."
+  },
+  {
+   "narration": "Then temperature. On our card, about seventeen hundred degrees Celsius. Deal-breaker. Thirty-nine. Sorry, lava friend.",
+   "sources": [
+    "s1",
+    "s6"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "55 Cnc e",
+     "name": "55 Cancri e",
+     "planet": "lava",
+     "rows": [
+      "temperature"
+     ],
+     "done": [
+      "size",
+      "ground",
+      "star"
+     ],
+     "total": true
+    }
+   },
+   "music": "drop",
+   "beat": "The cap hits in silence. Smirk on 'lava friend'.",
+   "moment": "whoa"
+  },
+  {
+   "narration": "",
+   "min_seconds": 2.2,
+   "sources": [],
+   "visual": {
+    "kind": "title",
+    "text": "Stop 3: WASP-76 b",
+    "kicker": "Forecast: iron"
+   },
+   "music": "lift",
+   "beat": "Chapter card.",
+   "sfx": "whoosh"
+  },
+  {
+   "narration": "WASP-76 b. One side always faces its star, and there it's above two thousand four hundred degrees Celsius. Hot enough to turn iron into vapour.",
+   "sources": [
+    "s7"
+   ],
+   "visual": {
+    "kind": "clip",
+    "site": "eso",
+    "id": "eso2005b",
+    "credit": "Visualization: a fly-to of the star WASP-76 · ESO/L. Calçada/spaceengine.org",
+    "page": "https://www.eso.org/public/videos/eso2005b/",
+    "fallback": {
+     "kind": "anim",
+     "spec": {
+      "type": "globe",
+      "planet": "hot_jupiter",
+      "heading": "WASP-76 b",
+      "zoom": [
+       1.0,
+       1.2
+      ],
+      "note": "Illustration"
+     }
+    },
+    "start": 22.0
+   },
+   "music": "tension",
+   "beat": "Callback to the cold open: a later section of the same ESO clip, building to the iron-rain payoff."
+  },
+  {
+   "narration": "Winds carry that iron to the cooler night side, where it condenses into drops. Tonight's forecast: probably iron. No umbrella survives it.",
+   "sources": [
+    "s7"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "globe",
+     "planet": "hot_jupiter",
+     "heading": "Night-side forecast: iron rain",
+     "zoom": [
+      1.2,
+      1.0
+     ],
+     "note": "Illustration"
+    }
+   },
+   "music": "wonder",
+   "beat": "Iron-rain reveal, then the laugh.",
+   "moment": "laugh"
+  },
+  {
+   "narration": "Fifteen out of a hundred, and every point is for the star.",
+   "sources": [
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "WASP-76 b",
+     "name": "WASP-76 b",
+     "planet": "hot_jupiter"
+    }
+   },
+   "music": "calm",
+   "beat": "Quick red badge."
+  },
+  {
+   "narration": "",
+   "min_seconds": 2.2,
+   "sources": [],
+   "visual": {
+    "kind": "title",
+    "text": "Stop 4: K2-18 b",
+    "kicker": "The one everyone asks about"
+   },
+   "music": "lift",
+   "beat": "Chapter card.",
+   "sfx": "whoosh"
+  },
+  {
+   "narration": "Now the famous one. K2-18 b, about a hundred and twenty light-years away, in its star's habitable zone.",
+   "sources": [
+    "s8",
+    "s1"
+   ],
+   "visual": {
+    "kind": "clip",
+    "site": "esahubble",
+    "id": "heic1916b",
+    "credit": "Artist's impression · ESA/Hubble, M. Kornmesser",
+    "page": "https://esahubble.org/videos/heic1916b/",
+    "fallback": {
+     "kind": "anim",
+     "spec": {
+      "type": "globe",
+      "planet": "sub_neptune",
+      "note": "Illustration"
+     }
+    }
+   },
+   "music": "wonder",
+   "beat": "Real ESA/Hubble footage; the phrase everyone knows."
+  },
+  {
+   "narration": "In 2023, the Webb telescope found methane and carbon dioxide in its air. Headlines everywhere.",
+   "sources": [
+    "s8"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "globe",
+     "planet": "sub_neptune",
+     "heading": "Webb: methane and carbon dioxide",
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "note": "Illustration"
+    }
+   },
+   "music": "lift",
+   "beat": "Real result, plainly. No 'signs of life'."
+  },
+  {
+   "narration": "The catch: it's more than twice Earth's width, too big for our rocky rule, and its star is a cool red dwarf. Thirty-four.",
+   "sources": [
+    "s1",
+    "s8"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "K2-18 b",
+     "name": "K2-18 b",
+     "planet": "sub_neptune"
+    }
+   },
+   "music": "calm",
+   "beat": "Hype meets the card.",
+   "moment": "brain"
+  },
+  {
+   "narration": "Habitable zone just means the right distance for liquid water, if everything else works out. It doesn't mean anything lives there.",
+   "sources": [
+    "s8",
+    "s16"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "orbits",
+     "title": "The habitable zone is a distance, not a promise",
+     "star": "Red dwarf",
+     "items": [
+      {
+       "name": "K2-18 b",
+       "au": 0.15,
+       "planet": "sub_neptune"
+      }
+     ]
+    }
+   },
+   "music": "calm",
+   "beat": "Clears up the most common myth.",
+   "moment": "share"
+  },
+  {
+   "narration": "",
+   "min_seconds": 2.2,
+   "sources": [],
+   "visual": {
+    "kind": "title",
+    "text": "Stop 5: Kepler-16 b",
+    "kicker": "Two suns"
+   },
+   "music": "lift",
+   "beat": "Chapter card.",
+   "sfx": "whoosh"
+  },
+  {
+   "narration": "Two suns. One sky. This is a real planet.",
+   "sources": [
+    "s9"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "postcard",
+     "name": "Kepler-16 b",
+     "sky": "dusk",
+     "ground": "clouds",
+     "suns": 2,
+     "sun_size": 0.07,
+     "greeting": "The view near Kepler-16 b",
+     "lines": [
+      "Two suns in the sky.",
+      "No ground to stand on."
+     ],
+     "sign": "— Scout",
+     "note": "Imagined view: a gas giant has no surface"
+    }
+   },
+   "music": "wonder",
+   "beat": "8 s near-silent double-sun postcard first.",
+   "moment": "goosebumps",
+   "min_seconds": 8
+  },
+  {
+   "narration": "Kepler-16 b circles two stars at once. In 2011 it became the first clear case of a planet like that. Its year is two hundred twenty-nine days.",
+   "sources": [
+    "s9",
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "orbits",
+     "title": "One planet, two stars",
+     "star": "Kepler-16 A and B",
+     "items": [
+      {
+       "name": "Kepler-16 b",
+       "au": 0.7,
+       "planet": "saturn",
+       "px": 26
+      }
+     ],
+     "binary": {
+      "ratio": 0.45,
+      "sep": 0.32,
+      "rate": 5.6,
+      "mass_ratio": 0.29
+     },
+     "max_revs": 1.2,
+     "note": "Orbits to scale in time; sizes not to scale"
+    }
+   },
+   "music": "lift",
+   "beat": "The facts after the feeling."
+  },
+  {
+   "narration": "Bad news: it's a gas giant about Saturn's size. Nowhere to stand. Deal-breaker. Thirty-nine.",
+   "sources": [
+    "s9",
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "Kepler-16 b",
+     "name": "Kepler-16 b",
+     "planet": "saturn"
+    }
+   },
+   "music": "calm",
+   "beat": "Second cap, different reason."
+  },
+  {
+   "narration": "",
+   "min_seconds": 2.2,
+   "sources": [],
+   "visual": {
+    "kind": "title",
+    "text": "Why so weird?",
+    "kicker": "The twist"
+   },
+   "music": "lift",
+   "beat": "Chapter card: the open loop comes due.",
+   "sfx": "whoosh"
+  },
+  {
+   "narration": "So why are the weird ones everywhere? Because of how we look. About three in four planets were found by watching a star dim as a planet crosses it.",
+   "sources": [
+    "s1",
+    "s10"
+   ],
+   "visual": {
+    "kind": "clip",
+    "svs": 13022,
+    "fallback": {
+     "kind": "anim",
+     "spec": {
+      "type": "transit",
+      "title": "The transit method",
+      "planets": [
+       {
+        "name": "Planet",
+        "ratio": 0.1
+       }
+      ]
+     }
+    },
+    "credit": "Animation · NASA/JPL, NASA SVS"
+   },
+   "music": "tension",
+   "beat": "Payoff begins.",
+   "moment": "brain"
+  },
+  {
+   "narration": "Big planets block more light. Close planets cross more often. So the hunt catches big, close, hot worlds first.",
+   "sources": [
+    "s10"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "transit",
+     "title": "Bigger dip = easier find",
+     "planets": [
+      {
+       "name": "Jupiter-size",
+       "ratio": 0.1
+      },
+      {
+       "name": "Earth-size",
+       "ratio": 0.009
+      }
+     ]
+    }
+   },
+   "music": "calm",
+   "beat": "Earth's tiny dip next to Jupiter's."
+  },
+  {
+   "narration": "Nearly one in five came from the wobble a planet puts on its star. Earth tugs the Sun by about nine centimetres a second. You walk faster than that.",
+   "sources": [
+    "s1",
+    "s12"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "wobble",
+     "title": "Earth moves the Sun about 9 cm/s",
+     "planet": "earth"
+    }
+   },
+   "music": "calm",
+   "beat": "Concrete comparison, light humor."
+  },
+  {
+   "narration": "Our best instruments still can't reliably measure that. And from far away, an Earth-like orbit lines up for a transit about one time in two hundred.",
+   "sources": [
+    "s12",
+    "s13",
+    "s11"
+   ],
+   "visual": {
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "globe",
+       "planet": "earth",
+       "heading": "Best instruments aim for about 10 cm/s",
+       "zoom": [
+        1.0,
+        1.15
+       ],
+       "note": "Illustration"
+      }
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "transit",
+       "title": "About 1 in 200 orbits line up for us",
+       "planets": [
+        {
+         "name": "Earth-size",
+         "ratio": 0.009
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "music": "tension",
+   "beat": "Two moving shots: the wobble too small to measure, then the transit that rarely lines up."
+  },
+  {
+   "narration": "So aliens with our tools would probably miss Earth too. The galaxy isn't hiding Earths. Our tools just find the loud planets first.",
+   "sources": [
+    "s11",
+    "s12",
+    "s10"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "globe",
+     "planet": "earth",
+     "heading": "Would they find us?",
+     "zoom": [
+      1.0,
+      0.07
+     ],
+     "note": "Illustration"
+    }
+   },
+   "music": "drop",
+   "beat": "Pull back from Earth to a pale dot in silence. The open loop is paid.",
+   "moment": "share"
+  },
+  {
+   "lines": [
+    {
+     "who": "Director",
+     "text": "Cut. Take five."
+    },
+    {
+     "who": "Jupiter",
+     "text": "Aliens with our tools would spot me first. Obviously.",
+     "fact": "Jupiter: about 11 Earths wide · NASA"
+    },
+    {
+     "who": "K2-18 b",
+     "text": "I'm in the habitable zone. That alone doesn't make me habitable. Stop asking.",
+     "fact": "K2-18 b: in its star's habitable zone · NASA"
+    },
+    {
+     "who": "Neptune",
+     "text": "Has anyone seen my script? It's very windy where I live.",
+     "fact": "Winds about 2,000 km/h · NASA"
+    },
+    {
+     "who": "Director",
+     "text": "Neptune, you're not in this episode."
+    }
+   ],
+   "sources": [
+    "s19",
+    "s8",
+    "s20"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "breakroom",
+     "mode": "break",
+     "cast": [
+      {
+       "who": "Jupiter",
+       "tag": "regular cast · about 318 Earth masses"
+      },
+      {
+       "who": "K2-18 b",
+       "planet": "sub_neptune",
+       "tag": "guest star · habitable zone"
+      },
+      {
+       "who": "Earth",
+       "tag": "regular cast · Earth Score 100"
+      },
+      {
+       "who": "Neptune",
+       "tag": "regular cast · winds about 2,000 km/h"
+      }
+     ]
+    }
+   },
+   "music": "breakroom",
+   "beat": "Break 2 right after the twist: relief, plus the Neptune setup.",
+   "lead_in": 1.0,
+   "moment": "laugh"
+  },
+  {
+   "narration": "",
+   "min_seconds": 2.2,
+   "sources": [],
+   "visual": {
+    "kind": "title",
+    "text": "Stop 6: LHS 1140 b",
+    "kicker": "Getting warmer"
+   },
+   "music": "lift",
+   "beat": "Chapter card; the scores start climbing.",
+   "sfx": "whoosh"
+  },
+  {
+   "narration": "So let's hunt for quieter worlds. LHS 1140 b, about forty-nine light-years away. A year of about twenty-five days, around a small red dwarf.",
+   "sources": [
+    "s22",
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "globe",
+     "planet": "uranus",
+     "heading": "LHS 1140 b",
+     "zoom": [
+      1.0,
+      1.2
+     ],
+     "note": "Illustration"
+    }
+   },
+   "music": "wonder",
+   "beat": "Quieter world, hope rises."
+  },
+  {
+   "narration": "It's about 1.7 times Earth's width, but lighter than a rocky planet that big should be. So it might hold lots of water, maybe as ice, maybe with an ocean. Nobody knows yet.",
+   "sources": [
+    "s22",
+    "s1"
+   ],
+   "visual": {
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "flyby",
+       "planet": "uranus",
+       "heading": "Lighter than rock should be",
+       "note": "Illustration: LHS 1140 b"
+      }
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "globe",
+       "planet": "uranus",
+       "heading": "Water world? Not confirmed",
+       "zoom": [
+        1.2,
+        1.0
+       ],
+       "note": "Illustration"
+      }
+     }
+    ]
+   },
+   "music": "calm",
+   "beat": "Brain beat with an honest hedge.",
+   "moment": "brain"
+  },
+  {
+   "narration": "Size: a bit big. Ground: maybe. Temperature: right for water. Star: a red dwarf. Sixty-three. Our first final score above fifty. Finally, a passing grade.",
+   "sources": [
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "LHS 1140 b",
+     "name": "LHS 1140 b",
+     "planet": "uranus"
+    }
+   },
+   "music": "lift",
+   "beat": "First amber badge: the climb begins."
+  },
+  {
+   "narration": "",
+   "min_seconds": 2.2,
+   "sources": [],
+   "visual": {
+    "kind": "title",
+    "text": "Stop 7: Kepler-186 f",
+    "kicker": "So close"
+   },
+   "music": "lift",
+   "beat": "Chapter card.",
+   "sfx": "whoosh"
+  },
+  {
+   "narration": "In 2014, NASA announced Kepler-186 f, the first Earth-size planet found in a star's habitable zone. It's more than five hundred light-years away, and its year is about a hundred and thirty days.",
+   "sources": [
+    "s24",
+    "s25",
+    "s1"
+   ],
+   "visual": {
+    "kind": "clip",
+    "svs": 11538,
+    "fallback": {
+     "kind": "anim",
+     "spec": {
+      "type": "globe",
+      "planet": "super_earth",
+      "heading": "Kepler-186 f",
+      "zoom": [
+       1.0,
+       1.2
+      ],
+      "note": "Illustration"
+     }
+    },
+    "credit": "Animation · NASA/Ames, NASA Goddard SVS"
+   },
+   "music": "wonder",
+   "beat": "Real NASA animation of the system.",
+   "moment": "whoa"
+  },
+  {
+   "narration": "Stand there at noon, and NASA says its star would look only as bright as our Sun an hour before sunset.",
+   "sources": [
+    "s24"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "postcard",
+     "name": "Kepler-186 f",
+     "sky": "night",
+     "ground": "rock",
+     "sun_size": 0.08,
+     "sun_color": [
+      255,
+      160,
+      110
+     ],
+     "greeting": "Greetings from Kepler-186 f",
+     "lines": [
+      "Noon here looks like an hour before sunset at home.",
+      "Your year: about 130 days."
+     ],
+     "sign": "— Scout",
+     "note": "Imagined view: we don't know if it has air"
+    }
+   },
+   "music": "wonder",
+   "beat": "A sky you can feel.",
+   "moment": "goosebumps"
+  },
+  {
+   "narration": "Size: close to Earth's. Ground: likely rocky. Temperature: in the zone. Star: a red dwarf. Seventy-nine. Best on the tour. For now.",
+   "sources": [
+    "s1",
+    "s24"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "Kepler-186 f",
+     "name": "Kepler-186 f",
+     "planet": "super_earth"
+    }
+   },
+   "music": "lift",
+   "beat": "Green badge; sets up the one-point duel."
+  },
+  {
+   "narration": "",
+   "min_seconds": 2.2,
+   "sources": [],
+   "visual": {
+    "kind": "title",
+    "text": "Stop 8: TRAPPIST-1 e",
+    "kicker": "Hope"
+   },
+   "music": "lift",
+   "beat": "Chapter card; music lifts.",
+   "sfx": "whoosh"
+  },
+  {
+   "narration": "Forty light-years away, a tiny red star has seven planets. TRAPPIST-1 e is about Earth's size, in the habitable zone.",
+   "sources": [
+    "s14",
+    "s15",
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "orbits",
+     "title": "TRAPPIST-1: seven planets",
+     "star": "TRAPPIST-1",
+     "items": [
+      {
+       "name": "b",
+       "au": 0.0115,
+       "planet": "mercury"
+      },
+      {
+       "name": "c",
+       "au": 0.0158,
+       "planet": "mars"
+      },
+      {
+       "name": "d",
+       "au": 0.0223,
+       "planet": "moon"
+      },
+      {
+       "name": "e",
+       "au": 0.0293,
+       "planet": "super_earth"
+      },
+      {
+       "name": "f",
+       "au": 0.0385,
+       "planet": "mercury"
+      },
+      {
+       "name": "g",
+       "au": 0.0469,
+       "planet": "mars"
+      },
+      {
+       "name": "h",
+       "au": 0.0619,
+       "planet": "moon"
+      }
+     ],
+     "note": "Illustration: all seven are about Earth-size; sizes not to scale"
+    }
+   },
+   "music": "lift",
+   "beat": "Seven orbits spinning.",
+   "moment": "whoa"
+  },
+  {
+   "narration": "Size: full marks. Ground: likely rocky. Temperature: right in the zone for water.",
+   "sources": [
+    "s1",
+    "s15"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "TRAPPIST-1 e",
+     "name": "TRAPPIST-1 e",
+     "planet": "super_earth",
+     "rows": [
+      "size",
+      "ground",
+      "temperature"
+     ],
+     "total": false
+    }
+   },
+   "music": "lift",
+   "beat": "Bars fill green, music rising."
+  },
+  {
+   "narration": "Only the star costs it: a cool red dwarf. Eighty. One point ahead of Kepler-186 f. New best on the tour, so far.",
+   "sources": [
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "TRAPPIST-1 e",
+     "name": "TRAPPIST-1 e",
+     "planet": "super_earth",
+     "rows": [
+      "star"
+     ],
+     "done": [
+      "size",
+      "ground",
+      "temperature"
+     ],
+     "total": true
+    }
+   },
+   "music": "wonder",
+   "beat": "Green badge: the emotional high.",
+   "moment": "goosebumps"
+  },
+  {
+   "narration": "We still don't know if it has air. Webb is looking. That's the question that would change everything.",
+   "sources": [
+    "s15",
+    "s23"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "globe",
+     "planet": "super_earth",
+     "heading": "Does it have air? Webb is looking.",
+     "zoom": [
+      1.0,
+      1.2
+     ],
+     "note": "Illustration"
+    }
+   },
+   "music": "calm",
+   "beat": "Honest open question."
+  },
+  {
+   "narration": "Postcard from our top scorer so far. On TRAPPIST-1 e, you'd weigh about eighty percent of what you weigh at home. And a year lasts six days.",
+   "sources": [
+    "s1",
+    "s15",
+    "s28"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "postcard",
+     "name": "TRAPPIST-1 e",
+     "sky": "night",
+     "ground": "rock",
+     "sun_size": 0.17,
+     "sun_color": [
+      255,
+      150,
+      110
+     ],
+     "greeting": "Greetings from TRAPPIST-1 e",
+     "lines": [
+      "You'd weigh about 80% of your Earth weight.",
+      "Your year: about six days."
+     ],
+     "sign": "— Scout",
+     "note": "Imagined view: we don't know if it has air"
+    }
+   },
+   "music": "wonder",
+   "beat": "Personal facts on the postcard.",
+   "moment": "share"
+  },
+  {
+   "narration": "Its star would look about four times wider than our Sun. And its neighbour planets can look bigger than our Moon does to us.",
+   "sources": [
+    "s14",
+    "s28",
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "flyby",
+     "planet": "super_earth",
+     "heading": "Neighbours can look bigger than our Moon",
+     "note": "Illustration"
+    }
+   },
+   "music": "wonder",
+   "beat": "New shot, not a held postcard.",
+   "moment": "whoa"
+  },
+  {
+   "narration": "Here's the league table. Kepler-186 f has asked for a recount. And one more world, which we haven't visited yet.",
+   "sources": [
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "league",
+     "worlds": [
+      "Earth",
+      "TRAPPIST-1 e",
+      "Kepler-186 f",
+      "LHS 1140 b",
+      "55 Cnc e",
+      "Kepler-16 b",
+      "K2-18 b",
+      "51 Peg b",
+      "WASP-76 b",
+      "Kepler-62 f"
+     ],
+     "late": "Kepler-62 f",
+     "chips": {
+      "Kepler-62 f": "? air, life unknown"
+     },
+     "note": "Earth Score: our score from NASA Exoplanet Archive data, not NASA's"
+    }
+   },
+   "music": "calm",
+   "beat": "Rows slide in; 2 s of quiet, then Kepler-62 f lands at 100 with a '?' chip.",
+   "min_seconds": 10
+  },
+  {
+   "narration": "Kepler-62 f, about a thousand light-years away, maxes out the card. But our card sees four things. It can't see air, water, or anything living.",
+   "sources": [
+    "s16",
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "Kepler-62 f",
+     "name": "Kepler-62 f",
+     "planet": "super_earth"
+    }
+   },
+   "music": "calm",
+   "beat": "Twist and humility in one.",
+   "moment": "brain"
+  },
+  {
+   "narration": "Kepler-62 f ties Earth on paper. But Earth is the only one we know has life.",
+   "sources": [
+    "s2",
+    "s16"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "globe",
+     "planet": "earth",
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "note": "Illustration"
+    }
+   },
+   "music": "calm",
+   "beat": "Music thins under this line."
+  },
+  {
+   "narration": "So Earth still wins.",
+   "sources": [
+    "s2"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "globe",
+     "planet": "earth",
+     "zoom": [
+      1.15,
+      1.35
+     ],
+     "note": "Illustration"
+    }
+   },
+   "music": "lift",
+   "beat": "A breath of near-quiet, then the lift swells under the title payoff.",
+   "moment": "goosebumps",
+   "min_seconds": 3.2
+  },
+  {
+   "narration": "Next time: the planet NASA once called Earth's bigger, older cousin, Kepler-452 b. Guess its score in the comments.",
+   "sources": [
+    "s17"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "globe",
+     "planet": "super_earth",
+     "heading": "Next: Kepler-452 b. Guess its score.",
+     "zoom": [
+      1.2,
+      1.0
+     ],
+     "note": "Illustration"
+    }
+   },
+   "music": "calm",
+   "beat": "Comment hook and next-episode loop."
+  },
+  {
+   "narration": "I'm Scout. Thanks for riding along. I'm heading home now. Still the best score I know.",
+   "sources": [
+    "s2"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "flyby",
+     "planet": "earth",
+     "heading": "",
+     "note": "Illustration: an imagined trip"
+    }
+   },
+   "music": "lift",
+   "beat": "Warm release, then outtakes."
+  },
+  {
+   "lines": [
+    {
+     "who": "Director",
+     "text": "You're up, e. Hit your mark."
+    },
+    {
+     "who": "TRAPPIST-1 e",
+     "text": "Which one? There are seven of us.",
+     "fact": "TRAPPIST-1 has 7 known planets · NASA"
+    },
+    {
+     "who": "Director",
+     "text": "The habitable-zone one."
+    },
+    {
+     "who": "TRAPPIST-1 e",
+     "text": "That's three of us.",
+     "fact": "3 TRAPPIST-1 planets in the habitable zone · NASA 2017"
+    }
+   ],
+   "sources": [
+    "s14"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "breakroom",
+     "mode": "outtake",
+     "cast": [
+      {
+       "who": "TRAPPIST-1 e",
+       "planet": "super_earth",
+       "tag": "guest star"
+      },
+      {
+       "who": "Earth",
+       "tag": "regular cast · Earth Score 100"
+      }
+     ],
+     "take": 4
+    }
+   },
+   "music": "breakroom",
+   "beat": "Outtake 1: a missed mark; the joke escalates on true numbers.",
+   "lead_in": 0.8,
+   "moment": "laugh"
+  },
+  {
+   "lines": [
+    {
+     "who": "Neptune",
+     "text": "Okay. Got my lines right here."
+    },
+    {
+     "who": "Neptune",
+     "text": "And they're gone."
+    },
+    {
+     "who": "Director",
+     "text": "Neptune. Again. Not in this episode."
+    }
+   ],
+   "sources": [
+    "s20"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "breakroom",
+     "mode": "outtake",
+     "cast": [
+      {
+       "who": "Neptune",
+       "tag": "regular cast · winds about 2,000 km/h"
+      }
+     ],
+     "take": 7,
+     "gag": {
+      "type": "gust",
+      "at": 2.4,
+      "len": 2.0
+     }
+    }
+   },
+   "music": "breakroom",
+   "beat": "Outtake 2: pays off the Neptune setup from break 2.",
+   "lead_in": 1.0,
+   "moment": "laugh"
+  },
+  {
+   "lines": [
+    {
+     "who": "Pluto",
+     "text": "Hi! Is this the planet episode?",
+     "fact": "Pluto: a dwarf planet since 2006 · IAU"
+    },
+    {
+     "who": "Director",
+     "text": "It's the exoplanet episode."
+    },
+    {
+     "who": "Pluto",
+     "text": "So, still no."
+    },
+    {
+     "who": "Director",
+     "text": "Cut. That's a wrap."
+    }
+   ],
+   "sources": [
+    "s21"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "breakroom",
+     "mode": "outtake",
+     "cast": [
+      {
+       "who": "Pluto",
+       "tag": "dwarf planet since 2006"
+      }
+     ],
+     "take": 9
+    }
+   },
+   "music": "breakroom",
+   "beat": "Outtake 3: Pluto's running gag; ends on a laugh.",
+   "lead_in": 1.0,
+   "moment": "laugh"
+  }
+ ],
+ "short": {
+  "title": "This Earth-size planet scored 80 out of 100",
+  "description": "Narration: AI voice. Earth Score is our own score, not a NASA rating. Imagined views are labelled. #Shorts",
+  "scenes": [
    {
-    "narration": "NASA's Roman telescope, launched in August 2026, will hunt for the cold, distant planets we keep missing.",
+    "narration": "This planet is Earth-sized, forty light-years away, in its star's habitable zone. Let's score it against Earth. Our score, not NASA's.",
     "sources": [
      "s14",
-     "s15"
+     "s15",
+     "s1"
     ],
     "visual": {
-     "kind": "photo",
-     "query": "WFIRST Roman Space Telescope artist concept",
-     "nasa_id": "PIA20060"
-    }
+     "kind": "anim",
+     "spec": {
+      "type": "globe",
+      "planet": "super_earth",
+      "heading": "TRAPPIST-1 e",
+      "zoom": [
+       1.0,
+       1.2
+      ],
+      "note": "Illustration"
+     }
+    },
+    "music": "wonder",
+    "beat": "Hook in 3 s."
    },
    {
-    "narration": "The galaxy hasn't shown us what's normal yet. Only what's easy to see.",
+    "narration": "Size: full marks. Ground: likely rocky. Temperature: in the zone where liquid water could exist.",
     "sources": [
-     "s1",
-     "s4"
+     "s1"
     ],
     "visual": {
-     "kind": "stat",
-     "big": "6,000+",
-     "small": "planets found, mostly the easy ones"
-    }
+     "kind": "anim",
+     "spec": {
+      "type": "scorecard",
+      "world": "TRAPPIST-1 e",
+      "name": "TRAPPIST-1 e",
+      "planet": "super_earth",
+      "rows": [
+       "size",
+       "ground",
+       "temperature"
+      ],
+      "total": false
+     }
+    },
+    "music": "lift",
+    "beat": "Bars fill."
+   },
+   {
+    "narration": "Star: a cool red dwarf. That costs it. Final score: eighty out of a hundred.",
+    "sources": [
+     "s1"
+    ],
+    "visual": {
+     "kind": "anim",
+     "spec": {
+      "type": "scorecard",
+      "world": "TRAPPIST-1 e",
+      "name": "TRAPPIST-1 e",
+      "planet": "super_earth",
+      "rows": [
+       "star"
+      ],
+      "done": [
+       "size",
+       "ground",
+       "temperature"
+      ],
+      "total": true
+     }
+    },
+    "music": "wonder",
+    "beat": "Reveal.",
+    "moment": "goosebumps"
+   },
+   {
+    "lines": [
+     {
+      "who": "TRAPPIST-1 e",
+      "text": "Eighty! I'm framing this."
+     },
+     {
+      "who": "Earth",
+      "text": "Eighty is lovely. One hundred is also a number."
+     }
+    ],
+    "sources": [
+     "s1"
+    ],
+    "visual": {
+     "kind": "anim",
+     "spec": {
+      "type": "breakroom",
+      "mode": "break",
+      "cast": [
+       {
+        "who": "TRAPPIST-1 e",
+        "planet": "super_earth",
+        "tag": "guest star · Earth Score 80"
+       },
+       {
+        "who": "Earth",
+        "tag": "regular cast · Earth Score 100"
+       }
+      ]
+     }
+    },
+    "music": "breakroom",
+    "beat": "Break-room button.",
+    "lead_in": 1.0,
+    "moment": "share"
+   },
+   {
+    "narration": "Next: Kepler-452 b, the one NASA called Earth's bigger, older cousin. Guess its score.",
+    "sources": [
+     "s17"
+    ],
+    "visual": {
+     "kind": "anim",
+     "spec": {
+      "type": "globe",
+      "planet": "super_earth",
+      "heading": "Guess its score",
+      "zoom": [
+       1.2,
+       1.0
+      ],
+      "note": "Illustration"
+     }
+    },
+    "music": "calm",
+    "beat": "Comment hook."
    }
   ]
- },
- "review": [
-  {
-   "round": 1,
-   "scores": {
-    "accuracy": 5,
-    "hook": 9,
-    "structure": 8,
-    "originality": 9,
-    "visuals": 7,
-    "policy": 8,
-    "language": 8
-   },
-   "result": "fail",
-   "fixes": 12
-  },
-  {
-   "round": 2,
-   "scores": {
-    "accuracy": 5,
-    "hook": 9,
-    "structure": 9,
-    "originality": 9,
-    "visuals": 8,
-    "policy": 9,
-    "language": 8
-   },
-   "result": "fail",
-   "fixes": 3
-  },
-  {
-   "round": 3,
-   "scores": {
-    "accuracy": 9,
-    "hook": 9,
-    "structure": 9,
-    "originality": 9,
-    "visuals": 8,
-    "policy": 9,
-    "language": 8
-   },
-   "result": "pass",
-   "mean": 8.7
-  }
- ]
+ }
 }

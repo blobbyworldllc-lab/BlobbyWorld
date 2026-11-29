@@ -83,12 +83,50 @@ def text_block(text: str, size: int, width: int, fill=WHITE, stroke=6, bold=True
 # audio
 # --------------------------------------------------------------------------
 
+CAST_FILE = Path(__file__).resolve().parent.parent / "channel" / "cast.json"
+
+
+def cast_voices() -> dict:
+    import json
+    return json.loads(CAST_FILE.read_text()) if CAST_FILE.exists() else {}
+
+
+def _voice_for(who: str, cast: dict, guests: dict) -> dict:
+    k = who.lower()
+    if k in cast.get("voices", {}):
+        return cast["voices"][k]
+    if k not in guests:
+        pool = cast.get("guest_pool", [{"voice": "am_eric"}])
+        guests[k] = pool[len(guests) % len(pool)]
+    return guests[k]
+
+
 def narrate(scenes: list) -> None:
-    """Adds 'audio' and 'sentences' [(text, start, end)] (relative to the scene) to each scene."""
+    """Adds 'audio' and 'sentences' [(text, start, end)] (relative to the scene) to each scene.
+    A scene with 'lines' [{who, text, fact}] is voiced by its cast (break room, outtakes); the line timings go to
+    the scene's animation so the speaking planet lights up."""
+    cast, guests = cast_voices(), {}
     for sc in scenes:
         parts, t, sents = [], 0.15, []
         parts.append(np.zeros(int(0.15 * SR), np.float32))
-        for s in split_sentences(sc["narration"]):
+        if sc.get("lines"):
+            pre = float(sc.get("lead_in", 1.0))                  # time for the slate
+            parts.append(np.zeros(int(pre * SR), np.float32))
+            t += pre
+            timeline = []
+            for ln in sc["lines"]:
+                v = _voice_for(ln["who"], cast, guests)
+                a = say(ln["text"], v.get("voice"), v.get("speed"))
+                cap = f"{ln['who']}: {ln['text']}" if ln["who"].lower() != "director" else f"DIRECTOR: {ln['text']}"
+                sents.append((cap, t, t + len(a) / SR))
+                timeline.append({"who": ln["who"], "start": t, "end": t + len(a) / SR, "fact": ln.get("fact")})
+                gap = float(ln.get("pause", 0.35))
+                parts += [a, np.zeros(int(gap * SR), np.float32)]
+                t += len(a) / SR + gap
+            for v in _visual_specs(sc.get("visual", {})):
+                v.setdefault("timeline", timeline)
+            sc.setdefault("narration", " ".join(ln["text"] for ln in sc["lines"]))
+        for s in ([] if sc.get("lines") else split_sentences(sc["narration"])):
             a = say(s)
             sents.append((s, t, t + len(a) / SR))
             parts += [a, np.zeros(int(GAP * SR), np.float32)]
@@ -97,6 +135,16 @@ def narrate(scenes: list) -> None:
         sc["audio"] = np.concatenate(parts)
         sc["sentences"] = sents
         sc["dur"] = max(len(sc["audio"]) / SR, float(sc.get("min_seconds", 2.5)))
+
+
+def _visual_specs(v: dict) -> list:
+    """The animation specs inside a visual (and its shots), so narrate() can hand them the line timings."""
+    out = []
+    if v.get("kind") == "anim" and isinstance(v.get("spec"), dict):
+        out.append(v["spec"])
+    for sh in v.get("shots", []):
+        out += _visual_specs(sh)
+    return out
 
 
 def ambient_bed(seconds: float, seed: int) -> np.ndarray:
@@ -129,7 +177,7 @@ def ambient_bed(seconds: float, seed: int) -> np.ndarray:
     return np.convolve(out[:n], ker, mode="same")
 
 
-MUSIC = {"calm": 1.0, "wonder": 1.3, "lift": 1.55, "tension": 0.85, "drop": 0.0}
+MUSIC = {"calm": 1.0, "wonder": 1.3, "lift": 1.55, "tension": 0.85, "drop": 0.0, "breakroom": 0.45}
 
 
 def _whoosh(rng, seconds=0.9) -> np.ndarray:
@@ -160,6 +208,38 @@ def _layers(n: int, rng) -> tuple:
     return pulse.astype(np.float32), shim
 
 
+def _groove(n: int) -> np.ndarray:
+    """Warm lo-fi loop for break-room scenes: soft swung kick, brushed hat and a mellow two-chord pad (78 bpm)."""
+    t = np.arange(n, dtype=np.float32) / SR
+    beat = 60 / 78
+    out = np.zeros(n, np.float32)
+    kick = np.sin(2 * np.pi * 52 * np.arange(int(0.25 * SR)) / SR) * np.exp(-np.arange(int(0.25 * SR)) / SR * 14)
+    rng = np.random.default_rng(7)
+    hat = rng.standard_normal(int(0.06 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.06 * SR)) / SR * 60)
+    hat = np.diff(hat, prepend=0)
+    k = 0
+    pos = 0.0
+    while pos * SR < n:
+        i = int(pos * SR)
+        if k % 4 in (0, 2):
+            out[i:i + len(kick)] += kick[:max(0, n - i)] * 0.9
+        j = int((pos + beat * 0.58) * SR)       # swung off-beat hat
+        out[j:j + len(hat)] += hat[:max(0, n - j)] * 0.25
+        pos += beat
+        k += 1
+    bar = 4 * beat
+    chords = [(220.0, 261.6, 329.6, 392.0), (174.6, 220.0, 261.6, 329.6)]   # Am7 then Fmaj7
+    pad = np.zeros(n, np.float32)
+    for ci, b0 in enumerate(np.arange(0, n / SR, bar)):
+        a0, a1 = int(b0 * SR), min(n, int((b0 + bar) * SR))
+        tt = t[a0:a1] - b0
+        env = np.minimum(1, tt / 0.6) * np.minimum(1, (bar - tt) / 0.6)
+        for f in chords[ci % 2]:
+            pad[a0:a1] += np.sin(2 * np.pi * f * tt + 0.3 * np.sin(2 * np.pi * 0.25 * tt)) * env * 0.18
+    wobble = 1 + 0.004 * np.sin(2 * np.pi * 0.7 * t)              # tape wobble
+    return (out + pad) * wobble
+
+
 def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
     n = int(total * SR) + SR
     voice = np.zeros(n, np.float32)
@@ -180,6 +260,7 @@ def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
     gain = np.ones(n, np.float32)
     tens = np.zeros(n, np.float32)
     wond = np.zeros(n, np.float32)
+    lofi = np.zeros(n, np.float32)
     sfx = np.zeros(n, np.float32)
     for sc, st in zip(scenes, starts):
         a, b = int(st * SR), int((st + sc["dur"]) * SR)
@@ -187,6 +268,7 @@ def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
         gain[a:b] = MUSIC.get(cue, 1.0)
         tens[a:b] = cue == "tension"
         wond[a:b] = cue in ("wonder", "lift")
+        lofi[a:b] = cue == "breakroom"
         kind = sc["visual"].get("kind")
         hit = _whoosh(rng) * 0.10 if kind == "title" else (_chime(660.0) * 0.06 if kind == "stat" else None)
         if sc.get("sfx") == "whoosh":
@@ -195,9 +277,12 @@ def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
             i0 = max(0, a - int(0.25 * SR))
             sfx[i0:i0 + len(hit)] += hit[:max(0, n - i0)]
     sm = np.ones(int(0.8 * SR), np.float32) / int(0.8 * SR)
-    gain, tens, wond = (np.convolve(x, sm, mode="same") for x in (gain, tens, wond))
+    gain, tens, wond, lofi = (np.convolve(x, sm, mode="same") for x in (gain, tens, wond, lofi))
     pulse, shim = _layers(n, rng)
     bed = bed * gain + 0.05 * pulse * tens + 0.035 * shim * wond
+    if lofi.any():
+        g = _groove(n)
+        bed = bed + g / max(1e-6, float(np.max(np.abs(g)))) * 0.11 * lofi
     ker = np.ones(int(0.4 * SR), np.float32) / int(0.4 * SR)
     duck = np.convolve(talk, ker, mode="same")
     bed *= 1.0 - 0.55 * duck

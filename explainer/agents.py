@@ -36,8 +36,11 @@ PASS_EACH, PASS_MEAN = 8, 8.5
 PLAYBOOK = ROOT / "channel" / "playbook.md"
 
 RUBRIC = {
-    "accuracy": "Every factual claim is true, specific and tied to a listed source; numbers match the data checks; "
-                "nothing is overstated; uncertainty is said plainly.",
+    "accuracy": "List every factual claim, including facts inside jokes, break-room lines and bloopers, and tie each "
+                "to a primary source in the script's sources (NASA, ESA, ESO, JPL, NASA Exoplanet Archive or a "
+                "peer-reviewed paper). Any claim you cannot tie to one, or that is wrong, overstated or out of date, "
+                "scores this at most 4 and must be named in fixes. Numbers match the data checks; uncertainty is "
+                "said plainly. Made-up gags pass only if they state no false science as fact.",
     "originality": "One specific angle argued from real data or real findings, not a generic fact list. Clearly "
                    "different in topic, title and structure from the last 30 videos.",
     "visuals": "Each shot's picture matches its words and shows nothing false: illustrations are labelled, clips "
@@ -65,6 +68,8 @@ DIRECTOR_RUBRIC = {
     "arc": "Plays like a movie: an emotional arc with natural beats - goosebumps (scale, awe, the music swells), "
            "whoa reveals, brain-teasers that make you think, and one moment you'd want to show someone. Each beat "
            "is earned by the story, never announced ('this will blow your mind') or forced.",
+    "bloopers": "The video ends with 20 to 40 seconds of labelled, made-up outtakes that are genuinely funny, the "
+                "right amount, never forced, and state no false science as fact.",
     "signature": "The channel's own signature device is used as the playbook says, so the video could only come "
                  "from this channel.",
     "playbook": "Follows every rule in VIDEO_RULES.md and the winning patterns from the research playbook (hooks, "
@@ -80,8 +85,8 @@ SCRIPT_SCHEMA = """{
  "sources": [{"id": "s1", "name": "...", "url": "https://..."}],
  "checks": [{"fact": "total", "op": ">=", "value": 6000, "said": "more than 6,000 planets"}],
  "scenes": [
-   {"narration": "1-4 spoken sentences", "sources": ["s1"], "label": "optional short on-screen heading",
-    "music": "calm | wonder | lift | tension | drop", "beat": "what keeps the viewer here (director's note)",
+   {"narration": "1-4 spoken sentences (or 'lines' for a breakroom scene)", "sources": ["s1"], "label": "optional short on-screen heading",
+    "music": "calm | wonder | lift | tension | drop | breakroom (lo-fi groove under break-room and outtake scenes)", "beat": "what keeps the viewer here (director's note)",
     "moment": "optional: goosebumps | whoa | brain | share (where an emotional beat lands)",
     "visual": one visual, or {"kind": "shots", "shots": [visual, visual, ...]} to cut between 2-4 shots
               (each shot can carry "w": its share of the scene's time). Visuals:
@@ -96,6 +101,12 @@ SCRIPT_SCHEMA = """{
       {"kind": "video", "query": "NASA video search words", "nasa_id": "optional exact id"}
       {"kind": "chart", "exo": "discoveries_by_year | radius_histogram | period_histogram | distance_histogram"}   (bars grow in)
       {"kind": "chart", "type": "bar", "title": "...", "x": [...], "y": [...], "source_name": "..."}
+      {"kind": "anim", "spec": {"type": "scorecard", "world": "archive name, e.g. 55 Cnc e", "name": "display name", "planet": "look: lava|hot_jupiter|super_earth|sub_neptune|...", "rows": ["size", "ground"], "done": [], "total": false}}   (values filled from the archive; reveal rows across several scenes, total last)
+      {"kind": "anim", "spec": {"type": "league", "worlds": ["Earth", "51 Peg b", "..."], "title": "THE LEAGUE TABLE"}}
+      {"kind": "anim", "spec": {"type": "flyby", "planet": "look", "heading": "Stop 2: 55 Cancri e"}}   (Scout flies past)
+      {"kind": "anim", "spec": {"type": "postcard", "name": "...", "sky": "day|dusk|hot|red|pale", "ground": "lava|rock|ocean|clouds|ice", "suns": 1, "sun_size": 0.1, "lines": ["true facts about life there"], "sign": "— Scout"}}
+      {"kind": "anim", "spec": {"type": "breakroom", "mode": "break|outtake", "take": 4, "cast": [{"who": "Venus", "tag": "regular cast · surface about 465 °C", "planet": "optional look"}], "gag": {"type": "gust|intruder", "at": 2.0, "planet": "neptune", "card": "NEPTUNE: NOT IN THIS EPISODE"}}}
+        A breakroom scene has "lines": [{"who": "Venus", "text": "under 15 words", "fact": "short fact + source, if the line states one"}] instead of narration; each cast member speaks in their own voice.
       {"kind": "stat", "big": "6,000+", "small": "confirmed planets"}   (the number counts up)
       {"kind": "title", "text": "chapter name", "kicker": "optional small line above"}
    }
@@ -212,12 +223,14 @@ Return ONLY JSON in this shape:\n{SCRIPT_SCHEMA}""", search=True))
                     "director": direction["scores"], "director_fixes": direction.get("fixes", []),
                     "dead_spots": direction.get("dead_spots", []), "beat_map": direction.get("beat_map", [])})
         s, d = review["scores"], direction["scores"]
-        facts_ok = min(s.values()) >= PASS_EACH and sum(s.values()) / len(s) >= PASS_MEAN
+        facts_ok = (min(s.values()) >= PASS_EACH and sum(s.values()) / len(s) >= PASS_MEAN
+                    and not review.get("false_or_unsourced"))
         director_ok = min(d.values()) >= DIRECTOR_PASS_EACH and sum(d.values()) / len(d) >= DIRECTOR_PASS_MEAN
         if facts_ok and director_ok:
             script["review"] = log
             return script
         notes = "\n".join(f"- {f}" for f in review.get("fixes", []) + direction.get("fixes", []) +
+                          [f"unverified claim, fix or cut: {x}" for x in review.get("false_or_unsourced", [])] +
                           [f"dead spot: {x}" for x in direction.get("dead_spots", [])])
     return None
 
@@ -228,7 +241,9 @@ def review_script(script: dict, past: list) -> dict:
     return as_json(ask("reviewer", f"""Owner's rules and playbook:\n{playbook()}\n
 You are an adversarial reviewer for a YouTube channel. Your job is to stop
 weak, wrong or policy-risky videos. Be strict: an 8 means a professional editor would publish it as is.
-Fact-check claims with web search; any false or unsourced claim caps accuracy at 5.
+Fact-check every claim with web search against primary sources (NASA, ESA, ESO, JPL, NASA Exoplanet Archive,
+peer-reviewed papers), including facts inside jokes, break-room lines and bloopers. One wrong fact kills a video,
+so any claim you cannot verify there goes in false_or_unsourced and fails the script.
 Rubric (score each 1-10):\n{rubric}\nPast titles:\n{titles}\nScript:\n{json.dumps(script)}
 Return JSON: {{"scores": {{{', '.join(f'"{k}": 0' for k in RUBRIC)}}}, "fixes": ["specific change", ...],
 "false_or_unsourced": ["..."]}}""", search=True))
