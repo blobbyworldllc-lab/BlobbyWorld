@@ -5,12 +5,16 @@ on:
     - cron: "0 11 * * 0"  # Sunday 6:00 AM Eastern (standard time, 7:00 AM EDT)
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: "Dry run (render and report, upload nothing)"
-        type: boolean
-        default: true
+      action:
+        description: "Action: dry-run, run, release, or status"
+        type: choice
+        options: [dry-run, run, release, status]
+        default: dry-run
       week:
         description: "Week number (empty = automatically pick week due)"
+        required: false
+      approved_by:
+        description: "release only: name of the owner approving the release"
         required: false
 
 permissions:
@@ -99,15 +103,20 @@ jobs:
           HF_HOME: ${{ runner.temp }}/blobby_data/models
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          DRY_RUN: ${{ github.event.inputs.dry_run || (github.event_name == 'schedule' && 'false' || 'true') }}
+          ACTION: ${{ github.event.inputs.action || (github.event_name == 'schedule' && 'run' || 'dry-run') }}
           WEEK: ${{ github.event.inputs.week }}
+          APPROVED_BY: ${{ github.event.inputs.approved_by }}
         run: |
           start_time=$(date +%s)
-          args="run"
-          if [ "$DRY_RUN" = "true" ]; then
-            args="$args --dry-run"
+          args="$ACTION"
+          if [ "$ACTION" = "dry-run" ]; then
+            args="run --dry-run"
+          elif [ "$ACTION" = "release" ]; then
+            [[ "$WEEK" =~ ^[0-9]{1,2}$ ]] || { echo "release needs the week"; exit 1; }
+            [[ "$APPROVED_BY" =~ ^[A-Za-z0-9._\ -]{2,40}$ ]] || { echo "release needs approved_by"; exit 1; }
+            args="release --week $WEEK --approved-by '$APPROVED_BY'"
           fi
-          if [ -n "$WEEK" ]; then
+          if [ -n "$WEEK" ] && [ "$ACTION" != "release" ]; then
             args="$args --week $WEEK"
           fi
           set +e

@@ -1,75 +1,21 @@
-name: VM weekly batch
+name: VM weekly batch (Retired - Moved to GitHub Actions)
 
-# Run the weekly batch on the VM by hand, or release an approved week. The result is posted
-# as an issue in this repo, so it can be read from anywhere.
-#   run      render + upload the week PRIVATE (the VM's cron does this every Sunday anyway)
-#   dry-run  render + report, upload nothing
-#   release  make an APPROVED week public; needs approved_by (the owner's name)
-#   status   what each week has uploaded and released
+# RETIRED: Weekly batch has migrated completely off the Oracle VM onto GitHub-hosted runners
+# (.github/workflows/weekly_batch_gha.yml).
+# Use "Weekly batch (GitHub Actions)" to run status, dry-run, run, or release.
 
 on:
   workflow_dispatch:
     inputs:
-      action:
-        type: choice
-        options: [status, dry-run, run, release]
-        default: status
-      week:
-        description: "Week number (empty = the week due)"
+      notice:
+        description: "This workflow has moved to .github/workflows/weekly_batch_gha.yml"
+        default: "Use 'Weekly batch (GitHub Actions)' instead"
         required: false
-      approved_by:
-        description: "release only: who approved this week's batch"
-        required: false
-
-permissions:
-  contents: read
-  issues: write
 
 jobs:
-  batch:
+  retired:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
     steps:
-      - name: Check the inputs
-        env:
-          ACTION: ${{ github.event.inputs.action }}
-          WEEK: ${{ github.event.inputs.week }}
-          WHO: ${{ github.event.inputs.approved_by }}
-        run: |
-          [[ -z "$WEEK" || "$WEEK" =~ ^[0-9]{1,2}$ ]] || { echo "week must be a number"; exit 1; }
-          if [ "$ACTION" = release ]; then
-            [[ "$WEEK" =~ ^[0-9]{1,2}$ ]] || { echo "release needs the week"; exit 1; }
-            [[ "$WHO" =~ ^[A-Za-z0-9._\ -]{2,40}$ ]] || { echo "release needs approved_by (letters, digits, space . _ -)"; exit 1; }
-          fi
-
-      - name: Run on the VM
-        env:
-          VM_HOST: ${{ secrets.VIJAY_VM_HOST }}
-          VM_KEY: ${{ secrets.VIJAY_VM_SSH_KEY }}
-          ACTION: ${{ github.event.inputs.action }}
-          WEEK: ${{ github.event.inputs.week }}
-          WHO: ${{ github.event.inputs.approved_by }}
-        run: |
-          set -u
-          [ -n "$VM_HOST" ] && [ -n "$VM_KEY" ] || { echo "add repo secrets VIJAY_VM_HOST and VIJAY_VM_SSH_KEY"; exit 1; }
-          umask 077
-          printf '%s\n' "$VM_KEY" > key
-          args="$ACTION"
-          [ "$ACTION" = dry-run ] && args="run --dry-run"
-          [ -n "$WEEK" ] && args="$args --week $WEEK"
-          [ "$ACTION" = release ] && args="$args --approved-by '$WHO'"
-          ssh -i key -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 opc@"$VM_HOST" \
-            "cd /home/opc/blobbyworld && flock -w 600 /home/opc/blobbyworld-data/.manual.lock env BLOBBY_DATA=/home/opc/blobbyworld-data HF_HOME=/home/opc/blobbyworld-data/models /home/opc/blobbyworld-data/venv/bin/python pipeline/weekly_run.py $args" \
-            > out.txt 2>&1 || echo "exit code $?" >> out.txt
-          rm -f key
-          cat out.txt
-
-      - name: Post the result
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ACTION: ${{ github.event.inputs.action }}
-        run: |
-          [ -f out.txt ] || echo "no output" > out.txt
-          { echo '```'; head -c 60000 out.txt; echo '```'; } > body.md
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "Weekly batch $ACTION $(date -u +%Y-%m-%dT%H:%MZ)" --body-file body.md
+      - run: |
+          echo "This workflow is retired. Weekly batches and releases now run on GitHub-hosted Actions runners via .github/workflows/weekly_batch_gha.yml"
+          exit 0

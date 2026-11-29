@@ -13,17 +13,6 @@ name: Deploy weekly run to the VM
 # first time; run with replace_token to send a newer one.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "pipeline/weekly_run.py"
-      - "pipeline/upload_policy.py"
-      - "pipeline/weekly_plan.json"
-      - "pipeline/make_lyrics.py"
-      - "vm/**"
-      - ".github/workflows/deploy_vm.yml"
-  schedule:
-    - cron: "0 15 * * 6"   # Saturday, so songs pushed during the week are there for Sunday's run
   workflow_dispatch:
     inputs:
       replace_token:
