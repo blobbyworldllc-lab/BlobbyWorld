@@ -206,15 +206,15 @@ class Surfaces:
             s["tex"] = np.clip(base * (1 - crack[..., None]) + hot * crack[..., None], 0, 255).astype(np.uint8)
             s["glow"] = (255, 110, 30)
         elif kind == "ultra_hot":            # WASP-76 b: whiter, brighter bands than 51 Peg b
-            s["tex"] = band_texture([(255, 215, 150), (245, 150, 70), (205, 95, 45), (130, 45, 30), (235, 120, 55)], 14,
-                                    bands=7, turbulence=1.4)
-            s["glow"] = (255, 170, 80)
+            s["tex"] = band_texture([(255, 252, 230), (255, 238, 180), (252, 214, 130), (245, 185, 95), (255, 245, 205)], 14,
+                                    bands=9, turbulence=1.8)       # interest meter: white-hot, unlike 51 Peg b's orange
+            s["glow"] = (255, 235, 175)
         elif kind == "water_world":          # LHS 1140 b: mostly ocean and ice, a possible water world
             s["tex"] = rocky_texture(15, ocean=(18, 60, 120), land=((200, 215, 230), (235, 240, 248)), sea_level=0.78)
         elif kind == "cold_rock":            # Kepler-186 f under a dim red sun: rust-coloured, little sea
             s["tex"] = rocky_texture(17, ocean=(40, 50, 80), land=((130, 75, 55), (175, 115, 80)), sea_level=0.32)
         elif kind == "ocean_earth":          # Kepler-62 f: wide oceans, green-grey land
-            s["tex"] = rocky_texture(19, ocean=(22, 75, 135), land=((80, 105, 70), (140, 135, 100)), sea_level=0.62)
+            s["tex"] = rocky_texture(19, ocean=(18, 118, 142), land=((110, 140, 90), (168, 160, 118)), sea_level=0.76)  # teal, mostly sea
         elif kind == "venus":
             s["tex"] = band_texture([(220, 190, 140), (240, 215, 170), (210, 175, 120)], 10, bands=3, turbulence=1.5)
         else:
@@ -997,7 +997,7 @@ SCORE_ROWS = [("size", "Size"), ("ground", "Solid ground"), ("temperature", "Tem
 
 def _score_value(key, v, pts):
     if key == "size":
-        return "?" if v.get("radius") is None else f"{v['radius']:.1f}x Earth", "Earth 1.0x"
+        return "?" if v.get("radius") is None else f"{v['radius']:.1f}x Earth", "Earth: 1.0x"
     if key == "ground":
         if pts is None:
             return "?", "Earth: rock"
@@ -1131,9 +1131,10 @@ class ScoreCard(Anim):
             lt = _text("TOTAL /100", 26, 260, fill=(220, 225, 240), stroke=0)
             im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 6)))
             br = self.sc.get("dealbreakers") or []
-            if br and self.sc.get("raw", 0) > self.sc["total"] and t >= self.t_total + 1.0:
+            if br and t >= self.t_total + 1.0:        # first-time viewer: show the rule every time it applies
                 why = " and ".join({"temperature": "too hot or too cold", "ground": "no solid ground"}[b] for b in br)
-                db = _text(f"DEAL-BREAKER: {why}. Capped at 39", 26, int((x1 - x0) * 0.6), fill=(255, 140, 140),
+                tail = "Capped at 39" if self.sc.get("raw", 0) > self.sc["total"] else "Already under 39"
+                db = _text(f"DEAL-BREAKER: {why}. {tail}", 26, int((x1 - x0) * 0.6), fill=(255, 140, 140),
                            stroke=0, align="left")
                 im.alpha_composite(db, (int(x0 + 22), int(y1 - db.height - 18)))
         if self.t_sub is not None and t >= self.t_sub and self.t_total is None:
@@ -1148,6 +1149,9 @@ class ScoreCard(Anim):
         pr = probe_sprite(46, t)
         im.alpha_composite(pr, (int(x1 - pr.width + 10), int(y0 - pr.height + 40)))
         return im.convert("RGB")
+
+
+LEAGUE_NAMES = {"55 Cnc e": "55 Cancri e", "51 Peg b": "51 Pegasi b"}   # the names the narration says
 
 
 class League(Anim):
@@ -1179,7 +1183,7 @@ class League(Anim):
         name_x = x0 + 24 + rank_w + 18
         for i, it in enumerate(self.items):
             r = order.index(i)
-            delay = 0.3 + 0.22 * r + (2.0 if it["name"] == self.late else 0)
+            delay = 0.3 + 0.14 * r + (1.6 if it["name"] == self.late else 0)      # interest meter: quicker count-up
             if it["name"] == self.late and self.spec.get("hold_late"):
                 delay = 1e9                                # stays "???": the next card makes the reveal
             elif it["name"] == self.late and self.spec.get("late_t") is not None:
@@ -1188,10 +1192,10 @@ class League(Anim):
                 delay = -1.0                              # interest meter: a repeat table shows final numbers at once
             elif self.spec.get("instant"):
                 delay = 0.6
-            k = ease_out((t - delay) / 0.8)
+            k = ease_out((t - delay) / 0.6)
             y = top + i * rh
             if it["name"] == self.late and k < 1:      # hold its place so the ranks never jump 1 -> 3
-                p = ease_out((t - 0.3 - 0.22 * i) / 0.8) * (1 - k)
+                p = ease_out((t - 0.3 - 0.14 * i) / 0.6) * (1 - k)
                 if p > 0:
                     d.rounded_rectangle([x0, y + 4, x1, y + rh - 4], 14, fill=(20, 26, 50, int(140 * p)))
                     rt = f"{i + 1}."
@@ -1202,7 +1206,7 @@ class League(Anim):
             d.rounded_rectangle([x0, y + 4, x1, y + rh - 4], 14, fill=(20, 26, 50, int(200 * k)))
             rt = f"{i + 1}."
             d.text((x0 + 24 + rank_w - d.textlength(rt, font=f), y + rh * 0.22), rt, fill=WHITE + (int(255 * k),), font=f)
-            d.text((name_x, y + rh * 0.22), it["name"], fill=WHITE + (int(255 * k),), font=f)
+            d.text((name_x, y + rh * 0.22), LEAGUE_NAMES.get(it["name"], it["name"]), fill=WHITE + (int(255 * k),), font=f)
             bx0, bx1 = x0 + (x1 - x0) * 0.45, x1 - 130
             frac = it["score"] / 100 * k
             d.rounded_rectangle([bx0, y + rh * 0.3, bx0 + max(8, (bx1 - bx0) * frac), y + rh * 0.7], 10,
@@ -1212,7 +1216,7 @@ class League(Anim):
             if chip and k > 0.9:
                 fs = __import__("render").font(int(rh * 0.32))
                 tw = d.textlength(chip, font=fs)
-                cx = name_x + d.textlength(it["name"], font=f) + 16
+                cx = name_x + d.textlength(LEAGUE_NAMES.get(it["name"], it["name"]), font=f) + 16
                 d.rounded_rectangle([cx, y + rh * 0.28, cx + tw + 20, y + rh * 0.72], 9, fill=(240, 180, 60, 230))
                 d.text((cx + 10, y + rh * 0.31), chip, fill=(20, 20, 30, 255), font=fs)
         z = 1.0 + 0.045 * ease(t / self.dur)              # render QC: a slow push, never a frozen hold

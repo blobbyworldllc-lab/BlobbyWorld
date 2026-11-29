@@ -58,8 +58,8 @@ def metadata(script: dict, info: dict, credits: list) -> dict:
 
 
 def add_brand(script: dict) -> dict:
-    """Video rule 18: every video gets the channel opener right after its cold-open hook and a subscribe beat before
-    the outtakes (or at the end), both from channel/brand.json, so the look and sting stay the same everywhere."""
+    """Video rule 18: every video gets the channel opener right after its cold-open hook and a subscribe beat at the
+    very end, after the outtakes, both from channel/brand.json, so the look and sting stay the same everywhere."""
     import motion
     b = motion.brand()
     def is_brand(sc):
@@ -69,15 +69,13 @@ def add_brand(script: dict) -> dict:
         opener = {"narration": f"{b['name'].title()}. {b['tagline']}", "lead_in": 1.7, "min_seconds": b.get("opener_seconds", 4.6),
                   "sources": [], "music": "sting", "beat": "Channel opener (rule 18)",
                   "visual": {"kind": "anim", "spec": {"type": "brand", "mode": "opener"}}}
-        cut = next((i for i, sc in enumerate(scenes) if (sc.get("visual") or {}).get("spec", {}).get("mode") == "outtake"),
-                   len(scenes))
         sub = {"narration": script.get("subscribe_narration") or b["subscribe_line"], "sources": script.get("subscribe_sources", []),
                "music": "lift", "beat": "Subscribe beat and next episode (rule 18)", "min_seconds": 5.0,
                "visual": {"kind": "anim", "spec": {"type": "brand", "mode": "subscribe", "next": script.get("next", "")}}}
-        scenes.insert(cut, sub)
+        scenes.append(sub)                  # interest meter: outtakes keep the energy, subscribe closes over the end
         scenes.insert(1, opener)
-        if script.get("beat_map"):          # scene numbers after the inserts
-            script["beat_map"] = {str(int(k) + (int(k) >= 1) + (int(k) >= cut)): v for k, v in script["beat_map"].items()}
+        if script.get("beat_map"):          # scene numbers after the opener insert
+            script["beat_map"] = {str(int(k) + (int(k) >= 1)): v for k, v in script["beat_map"].items()}
     sh = (script.get("short") or {}).get("scenes")
     if sh and not any(is_brand(sc) for sc in sh):
         sh.append({"narration": b.get("short_line", "Subscribe for a new world every week."), "sources": [], "music": "lift",

@@ -696,6 +696,54 @@ def make_frame(sc: dict, W: int, H: int, rng: random.Random):
 CAP_FITS = None      # set by render(): True when a caption fits on one line at the caption size
 
 
+_WEAK_END = {"a", "an", "the", "of", "to", "for", "and", "or", "but", "in", "on", "at", "is", "it's", "its", "our",
+             "your", "their", "by", "with", "from", "as", "than", "that", "so", "if", "about"}
+
+
+_NUMW = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+         "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty",
+         "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "million", "billion"}
+
+
+def _num_cut(a: str, b: str) -> bool:
+    """True when a cut between words a and b would split a number phrase such as 'two thousand four hundred'."""
+    a, b = a.lower().strip(",;:.?!"), b.lower().strip(",;:.?!")
+    an = a in _NUMW or a.split("-")[0] in _NUMW or a.isdigit()
+    bn = b in _NUMW or b.split("-")[0] in _NUMW or b in ("hundred", "thousand", "million", "billion")
+    return (an and (bn or b == "and")) or (a in ("a", "and") and b in _NUMW)
+
+
+def _split_balanced(ph: list, max_words: int, fits) -> list:
+    """Fewest chunks that fit; among those, the cut points that even out the letters per chunk (render QC: no caption
+    flashes by faster than the rest) and never end a chunk on a little word like 'the' or 'a'."""
+    from itertools import combinations
+    n = len(ph)
+    for k in range(1, n + 1):
+        best, best_cost = None, None
+        cuts_iter = combinations(range(1, n), k - 1) if k - 1 <= 4 and n <= 40 else None
+        if cuts_iter is None:
+            size = -(-n // k)
+            chunks = [ph[a:a + size] for a in range(0, n, size)]
+            if all(len(c) <= max_words and fits(" ".join(c)) for c in chunks):
+                return chunks
+            continue
+        for cuts in cuts_iter:
+            idx = (0,) + cuts + (n,)
+            chunks = [ph[idx[i]:idx[i + 1]] for i in range(k)]
+            if not all(len(c) <= max_words and fits(" ".join(c)) for c in chunks):
+                continue
+            lens = [len(" ".join(c)) for c in chunks]
+            cost = max(lens) - min(lens)
+            cost += sum(30 for c in chunks[:-1] if c[-1].lower().strip(",;:") in _WEAK_END)
+            cost += sum(40 for c in chunks if len(c) == 1 and k > 1)
+            cost += sum(60 for i in range(k - 1) if _num_cut(chunks[i][-1], chunks[i + 1][0]))
+            if best_cost is None or cost < best_cost:
+                best, best_cost = chunks, cost
+        if best:
+            return best
+    return [ph]
+
+
 def caption_chunks(sentences: list, max_words: int = 7, fits=None) -> list:
     """Split each spoken line into short one-line caption chunks, timed in proportion to their letters.
     Render QC rules: at most 7 words (a speaker's name counts), one line only, never across a sentence end,
@@ -723,12 +771,8 @@ def caption_chunks(sentences: list, max_words: int = 7, fits=None) -> list:
                     merged[-1] = merged[-1] + ph
                 else:
                     merged.append(ph)
-            for ph in merged:                         # then split long phrases evenly, never leaving one word alone
-                for k in range(1, len(ph) + 1):
-                    size = -(-len(ph) // k)
-                    chunks = [ph[a:a + size] for a in range(0, len(ph), size)]
-                    if all(len(c) <= max_words and fits(" ".join(c)) for c in chunks):
-                        break
+            for ph in merged:                         # then split long phrases, balanced by letters (even reading speed)
+                chunks = _split_balanced(ph, max_words, fits)
                 groups += [(c, si) for c in chunks]
         total = sum(len(" ".join(g)) for g, _ in groups) or 1
         secs = lambda g: (s1 - s0) * len(" ".join(g)) / total

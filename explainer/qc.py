@@ -160,7 +160,8 @@ def run(video: Path, timeline: list, out: Path, step: float = 3.0, beat_plan: di
             sync.append(c)
             if g is not None and c < g + 6:
                 issues.append(f"caption at {mmss(a)} has no speech under it: '{text}'")
-        for text, a, b in sents:            # the voice should start where the caption starts
+        for text, a, b in ([] if s.get("music") == "sting" else sents):   # the voice should start where the caption starts
+            # (the channel opener's sting plays under its first words on purpose)
             env = np.abs(seg(a - 0.3, a + 0.5))
             if len(env):
                 k = np.convolve(env, np.ones(160) / 160, mode="same")

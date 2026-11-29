@@ -60,7 +60,7 @@ that breaks one does not pass.
     script before the next render; the video passes only when the cold viewer lists none.
 18. **Channel opener and subscribe beat in every video.** Right after the cold-open hook (never before it, so
     it can't cost the first 10 seconds), a 4 to 6 second channel opener from the shared template: the channel
-    name, the premise in one line, and the same sting music and look every episode. Near the end, before the
+    name, the premise in one line, and the same sting music and look every episode. At the very end, after the
     outtakes, one short subscribe beat in the channel's own voice, tied to the next world. Both come from
     `channel/brand.json` so every video matches; change the brand there, once.
 

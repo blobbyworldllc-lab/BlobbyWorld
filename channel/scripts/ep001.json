@@ -240,6 +240,30 @@
    "said": "K2-18 b: thirty-four"
   },
   {
+   "fact": "pl_eqt:WASP-76 b",
+   "op": ">",
+   "value": 2073,
+   "said": "as bare rock nearly two thousand degrees"
+  },
+  {
+   "fact": "pl_eqt:WASP-76 b",
+   "op": "<",
+   "value": 2273,
+   "said": "as bare rock nearly two thousand degrees"
+  },
+  {
+   "fact": "pl_eqt:K2-18 b",
+   "op": ">=",
+   "value": 180,
+   "said": "temperature right for water"
+  },
+  {
+   "fact": "pl_eqt:K2-18 b",
+   "op": "<=",
+   "value": 310,
+   "said": "temperature right for water"
+  },
+  {
    "fact": "pl_rade:K2-18 b",
    "op": ">",
    "value": 2.0,
@@ -515,7 +539,7 @@
    "moment": "brain"
   },
   {
-   "narration": "We've found more than six thousand planets around other stars, and no true Earth twin yet. So I built a scorecard. Four things, twenty-five points each. Is it about Earth's size? Does it have solid ground? Up to about one and a half Earths wide, a planet is likely rocky. Is it the right temperature for liquid water? And is its star like our Sun? The closer a star's temperature is to the Sun's, the more points. Earth gets all one hundred. And one world on this tour ties it.",
+   "narration": "We've found more than six thousand planets around other stars, and no true Earth twin yet. So I built a scorecard, and one world on this tour ties Earth on it. Four things, twenty-five points each. Is it about Earth's size? The further off, the fewer points. Does it have solid ground? Up to about one and a half Earths wide, a planet is likely rocky. Is it the right temperature for liquid water? More on that in a second. And is its star like our Sun? Stars close to the Sun's temperature get full marks, others fewer. Earth gets all one hundred.",
    "sources": [
     "s1",
     "s26"
@@ -530,10 +554,11 @@
     }
    },
    "music": "lift",
-   "beat": "Each rule is said as its row fills; Earth lands on 100."
+   "beat": "The tie is an open loop first; each rule is said as its row fills; Earth lands on 100.",
+   "moment": "brain"
   },
   {
-   "narration": "One trick: I score temperature as bare rock, with no air. Air can warm a planet a lot, so even Earth reads minus nineteen, and anything from about minus ninety to plus thirty-five could still allow liquid water. One more rule: fail ground or temperature, and a planet can't score above thirty-nine.",
+   "narration": "Here's the trick: I score temperature as bare rock, with no air. Scored that way, even Earth reads minus nineteen, because air warms a planet a lot. So on my card, anything from about minus ninety to plus thirty-five counts as right for water.",
    "sources": [
     "s3"
    ],
@@ -580,8 +605,53 @@
     ]
    },
    "music": "calm",
-   "beat": "Clears the -19 °C confusion and states the cap once, before any card.",
+   "beat": "Clears the -19 °C confusion; the lineup carries the range.",
    "moment": "brain"
+  },
+  {
+   "lines": [
+    {
+     "who": "Director",
+     "text": "Cut. Ten minutes, everyone."
+    },
+    {
+     "who": "Earth",
+     "text": "Minus nineteen. On camera. Thanks, Scout.",
+     "fact": "Earth as bare rock: about -19 °C · NASA fact sheet"
+    },
+    {
+     "who": "Venus",
+     "text": "Nearly Earth's size, darling. Scored as bare rock, I'd look fine for water. My real surface melts lead. Don't score me.",
+     "fact": "Venus: 0.95 Earth's width, surface over 460 °C · NASA"
+    }
+   ],
+   "sources": [
+    "s3",
+    "s18",
+    "s19"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "breakroom",
+     "mode": "break",
+     "cast": [
+      {
+       "who": "Earth",
+       "tag": "regular cast · Earth Score 100"
+      },
+      {
+       "who": "Venus",
+       "tag": "regular cast · surface over 460 °C"
+      }
+     ],
+     "slate": "BREAK  ·  10 MIN"
+    }
+   },
+   "music": "breakroom",
+   "beat": "Break 1 before 2:00: Earth and Venus react to the bare-rock rule.",
+   "lead_in": 1.0,
+   "moment": "laugh"
   },
   {
    "narration": "",
@@ -640,7 +710,7 @@
    "moment": "brain"
   },
   {
-   "narration": "We measure a planet's width by how much starlight it blocks when it passes in front of its star. This one never does from here, so its size is a question mark. A giant like this has no solid ground, and it's far too hot. Its star is a near twin of the Sun. Twenty-five.",
+   "narration": "Its size? We measure that when a planet passes in front of its star and blocks some light. This one never does from here, so it's a question mark, and earns nothing. A giant like this has no solid ground, and it's far too hot. Its star is a near twin of the Sun. Twenty-five.",
    "sources": [
     "s5",
     "s10",
@@ -660,52 +730,6 @@
    },
    "music": "calm",
    "beat": "Honest '?' then the first full score, red badge."
-  },
-  {
-   "lines": [
-    {
-     "who": "Director",
-     "text": "Cut. Ten minutes, everyone."
-    },
-    {
-     "who": "51 Peg b",
-     "text": "I got two astronomers half a Nobel Prize. I get twenty-five.",
-     "fact": "Nobel Prize in Physics 2019 · nobelprize.org"
-    },
-    {
-     "who": "Venus",
-     "text": "Nearly Earth's size, darling. Scored as bare rock, I'd look fine for water. My real surface melts lead. Don't score me.",
-     "fact": "Venus: 0.95 Earth's width, surface over 460 °C · NASA"
-    }
-   ],
-   "sources": [
-    "s4",
-    "s18",
-    "s19"
-   ],
-   "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "breakroom",
-     "mode": "break",
-     "cast": [
-      {
-       "who": "51 Peg b",
-       "planet": "hot_jupiter",
-       "tag": "guest star · Earth Score 25"
-      },
-      {
-       "who": "Venus",
-       "tag": "regular cast · surface over 460 °C"
-      }
-     ],
-     "slate": "BREAK  ·  10 MIN"
-    }
-   },
-   "music": "breakroom",
-   "beat": "Break 1 before 2:00, shorter: the bare-rock line now lives in the rules.",
-   "lead_in": 1.0,
-   "moment": "laugh"
   },
   {
    "narration": "",
@@ -783,7 +807,7 @@
    "beat": "Viewer starts rooting for it."
   },
   {
-   "narration": "Then temperature. As bare rock, about seventeen hundred degrees Celsius. Far too hot. Remember the deal-breaker: fail temperature, and the score is capped. Thirty-nine. Sorry, lava friend.",
+   "narration": "Then temperature. As bare rock, about seventeen hundred degrees Celsius. Far too hot. And that's a deal-breaker: fail ground or temperature, and a planet can't score above thirty-nine. Fifty-four drops to thirty-nine. Sorry, lava friend.",
    "sources": [
     "s1",
     "s6"
@@ -807,7 +831,7 @@
     }
    },
    "music": "drop",
-   "beat": "The cap rule, set up at the start, bites here: 54 drops to 39.",
+   "beat": "The deal-breaker rule is taught as it bites: 54 drops to 39.",
    "moment": "whoa"
   },
   {
@@ -876,7 +900,7 @@
    "moment": "laugh"
   },
   {
-   "narration": "No ground, far too hot. Fifteen, all for its star, and even that isn't full marks: its star is a bit hotter than the Sun.",
+   "narration": "No ground, and even as bare rock it's nearly two thousand degrees: far too hot. Fifteen, all for its star, and even that isn't full marks: its star is a bit hotter than the Sun.",
    "sources": [
     "s1"
    ],
@@ -961,7 +985,7 @@
    "moment": "share"
   },
   {
-   "narration": "The catch: it's more than twice Earth's width. Too big to be rocky, so no solid ground: a deal-breaker. And a red dwarf earns only five. Thirty-four.",
+   "narration": "Temperature: right for water, full marks. The catch: it's more than twice Earth's width, so size earns almost nothing. Too big to be rocky, so no solid ground: a deal-breaker. And a red dwarf earns only five. Thirty-four, already under the cap.",
    "sources": [
     "s1",
     "s8"
@@ -993,7 +1017,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "Let's try one that isn't too hot. Kepler-16 b circles two stars at once. Sounds like science fiction, but in 2011 it became the first clear case of a real planet like that. Its year is two hundred twenty-nine days.",
+   "narration": "Too big again. Next, a giant with a twist. Kepler-16 b circles two stars at once. Sounds like science fiction, but in 2011 it became the first clear case of a real planet like that. Its year is two hundred twenty-nine days.",
    "sources": [
     "s9",
     "s1"
@@ -1376,7 +1400,7 @@
    "moment": "brain"
   },
   {
-   "narration": "Right for water, and no deal-breakers. But it's a bit big, ground is only a maybe, and its star is a red dwarf. Sixty-three, our first score above fifty. Can we find one Earth's size?",
+   "narration": "Right for water, and no deal-breakers. But it's a bit big, ground is only a maybe, and its star is a red dwarf. Sixty-three, our first final score above fifty. Can we find one Earth's size?",
    "sources": [
     "s1"
    ],
@@ -1844,6 +1868,45 @@
    "music": "breakroom",
    "beat": "Outtake 1: a missed mark; the joke escalates on true numbers.",
    "lead_in": 0.8,
+   "moment": "laugh"
+  },
+  {
+   "lines": [
+    {
+     "who": "51 Peg b",
+     "text": "I got two astronomers half a Nobel Prize.",
+     "fact": "Nobel Prize in Physics 2019 · nobelprize.org"
+    },
+    {
+     "who": "Director",
+     "text": "And twenty-five points."
+    },
+    {
+     "who": "51 Peg b",
+     "text": "Can we not say the number?"
+    }
+   ],
+   "sources": [
+    "s4"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "breakroom",
+     "mode": "outtake",
+     "cast": [
+      {
+       "who": "51 Peg b",
+       "planet": "hot_jupiter",
+       "tag": "guest star · Earth Score 25"
+      }
+     ],
+     "take": 2
+    }
+   },
+   "music": "breakroom",
+   "beat": "Outtake: 51 Peg b's Nobel line, moved from break 1.",
+   "lead_in": 1.0,
    "moment": "laugh"
   },
   {
