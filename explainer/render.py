@@ -716,9 +716,9 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
     CAP_FITS = lambda t: _cd.textlength(t, font=_cf) <= cap_w - 12 and len(t) <= 42      # one line only
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast",
-           "-crf", "20", "-pix_fmt", "yuv420p", "-threads", str(threads),
+           "-crf", "18", "-pix_fmt", "yuv420p", "-threads", str(threads),
            # render QC: YouTube-level loudness with a true-peak ceiling, so nothing clips after AAC encoding
-           "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k",
+           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k",
            "-shortest", "-movflags", "+faststart", str(out)]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     chapters = []

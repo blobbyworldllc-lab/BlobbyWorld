@@ -375,7 +375,7 @@
    "fact": "score:Kepler-62 f",
    "op": ">=",
    "value": 99,
-   "said": "Kepler-62 f maxes out the card"
+   "said": "Kepler-62 f: inside our rocky rule, a star a little cooler than the Sun; it maxes out the card"
   },
   {
    "fact": "sy_dist:Kepler-62 f",
@@ -631,12 +631,12 @@
     },
     {
      "who": "Venus",
-     "text": "Size isn't everything, darling. I'm nearly Earth's size and hot enough to melt lead.",
+     "text": "Nearly Earth's size, darling, and hot enough to melt lead. Don't score me. I'd only confuse the card.",
      "fact": "Venus: 0.95 Earth's width, surface over 460 °C · NASA"
     },
     {
      "who": "Earth",
-     "text": "We score everyone bare, no greenhouse blanket. Even me.",
+     "text": "We score everyone bare, no greenhouse blanket. Even me, and I still pass.",
      "fact": "Earth's no-greenhouse temperature: 254 K · NASA"
     }
    ],
@@ -918,6 +918,11 @@
      "type": "orbits",
      "title": "The habitable zone is a distance, not a promise",
      "star": "Red dwarf",
+     "star_color": [
+      255,
+      150,
+      105
+     ],
      "items": [
       {
        "name": "K2-18 b",
@@ -985,7 +990,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "Big keeps beating us. Is that just bad luck? One more test: a big one with two suns. This is a real planet.",
+   "narration": "Too hot, or too big. Every time. Is that just bad luck? Let's test it. This next famous find isn't too hot, and it has two suns. This is a real planet.",
    "sources": [
     "s9"
    ],
@@ -1046,7 +1051,7 @@
    "beat": "The facts after the feeling."
   },
   {
-   "narration": "Bad news: it's a gas giant about Saturn's size. Nowhere to stand. Deal-breaker. Thirty-nine.",
+   "narration": "Bad news: it's a gas giant about Saturn's size. Temperature and star earn points, but there's no ground to stand on. Deal-breaker. Thirty-nine.",
    "sources": [
     "s9",
     "s1"
@@ -1350,7 +1355,7 @@
    "moment": "brain"
   },
   {
-   "narration": "Size: a bit big. Ground: maybe. Temperature: right for water. Star: a red dwarf. Sixty-three. Our first final score above fifty. Finally, a passing grade. But it's a bit big. Can we find one Earth's size?",
+   "narration": "Size: a bit big. Ground: maybe. Temperature: right for water. Star: a red dwarf. Sixty-three. Our first final score above fifty. Finally, no deal-breakers. But it's a bit big. Can we find one Earth's size?",
    "sources": [
     "s1"
    ],
@@ -1459,7 +1464,7 @@
    "moment": "goosebumps"
   },
   {
-   "narration": "Size: close to Earth's. Ground: likely rocky. Temperature: in the zone. Star: a red dwarf. Seventy-nine. Best on the tour. For now. But it's more than five hundred light-years away. Anything closer?",
+   "narration": "Size: close to Earth's. Ground: likely rocky. Temperature: a touch too cold, minus one point. Star: a red dwarf. Seventy-nine. Best on the tour. For now. But it's more than five hundred light-years away. Anything closer?",
    "sources": [
     "s1",
     "s24"
@@ -1502,6 +1507,11 @@
      "type": "orbits",
      "title": "TRAPPIST-1: seven planets",
      "star": "TRAPPIST-1",
+     "star_color": [
+      255,
+      140,
+      100
+     ],
      "items": [
       {
        "name": "b",
@@ -1739,19 +1749,16 @@
       "Kepler-62 f"
      ],
      "late": "Kepler-62 f",
-     "late_on": "one more world to show you",
-     "chips": {
-      "Kepler-62 f": "? air, life unknown"
-     },
+     "hold_late": true,
      "note": "Earth Score: our score from NASA Exoplanet Archive data, not NASA's"
     }
    },
    "music": "calm",
-   "beat": "Rows slide in; 2 s of quiet, then Kepler-62 f lands at 100 with a '?' chip.",
+   "beat": "Rows slide in; row 2 stays '???' so the next card makes the reveal.",
    "min_seconds": 10
   },
   {
-   "narration": "Kepler-62 f, about a thousand light-years away, maxes out the card. But our card sees four things. It can't see air, water, or anything living.",
+   "narration": "Kepler-62 f, about a thousand light-years away. A bit wider than Earth, but inside our rocky rule, with a star a little cooler than the Sun. It maxes out the card. But our card sees four things. It can't see air, water, or anything living.",
    "sources": [
     "s16",
     "s1"

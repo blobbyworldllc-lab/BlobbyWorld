@@ -660,7 +660,7 @@ class Orbits(Anim):
             w = 2 * np.pi * revs * s / fastest / self.dur
             g = Globe(self.surf.get(it.get("planet", "mercury")), int(it.get("px", 18)), spin=0.2)
             self.items.append((it, r, w, rng.uniform(0, 6.28), g))
-        self.star = star_sprite(self.H * 0.035, (255, 225, 170), glow=1.6, seed=self.seed)
+        self.star = star_sprite(self.H * 0.035, tuple(sp.get("star_color", (255, 225, 170))), glow=1.6, seed=self.seed)
         self.binary = sp.get("binary")          # {"ratio": star B size, "sep": share of the planet orbit, "rate": x planet speed}
         if self.binary:
             self.star_b = star_sprite(self.H * 0.035 * self.binary.get("ratio", 0.5), (255, 170, 120), glow=1.4, seed=self.seed + 1)
@@ -1027,7 +1027,9 @@ class League(Anim):
         for i, it in enumerate(self.items):
             r = order.index(i)
             delay = 0.3 + 0.22 * r + (2.0 if it["name"] == self.late else 0)
-            if it["name"] == self.late and self.spec.get("late_t") is not None:
+            if it["name"] == self.late and self.spec.get("hold_late"):
+                delay = 1e9                                # stays "???": the next card makes the reveal
+            elif it["name"] == self.late and self.spec.get("late_t") is not None:
                 delay = max(0.3 + 0.22 * r, float(self.spec["late_t"]) - 0.2)   # appears as it is introduced
             k = ease_out((t - delay) / 0.8)
             y = top + i * rh
