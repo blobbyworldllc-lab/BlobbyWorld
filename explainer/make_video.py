@@ -1,0 +1,158 @@
+"""Make a video from a script, or run a whole week with no one involved.
+
+  python explainer/make_video.py build --script channel/scripts/ep001.json --out out
+  python explainer/make_video.py weekly --out out            (topic -> script -> review -> video -> check -> private upload)
+
+A video is only finished when it passes: the reviewer's script scores, the code fact
+checks against live data, and the reviewer's look at the finished frames. Uploads are
+always private; nothing goes public without the owner's say-so.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import zlib
+import sys
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+
+import assets  # noqa: E402
+import render  # noqa: E402
+
+NICHE = "space and astronomy"
+
+
+def contact_sheet(video: Path, out: Path, n: int = 16) -> Path:
+    secs = assets.probe_seconds(str(video))
+    tiles = out.parent / (out.stem + "_tiles")
+    tiles.mkdir(exist_ok=True)
+    for i in range(n):
+        t = secs * (i + 0.5) / n
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1",
+                        "-vf", "scale=480:-2", str(tiles / f"{i:02d}.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(tiles / "%02d.jpg"), "-vf", "tile=4x4",
+                    "-frames:v", "1", str(out)], check=True)
+    return out
+
+
+def metadata(script: dict, info: dict, credits: list) -> dict:
+    lines = [script["description"].strip(), "", "Chapters", render.chapter_text(info["chapters"]), "", "Sources"]
+    lines += [f"{s['name']}: {s['url']}" for s in script["sources"]]
+    lines += ["", "Pictures"]
+    seen = set()
+    for c in credits:
+        k = c.get("url")
+        if k in seen:
+            continue
+        seen.add(k)
+        lines.append(f"{c.get('title') or c['credit']}: {c['credit']} ({c.get('url', '')})")
+    lines += ["", "NASA material is used under NASA's media guidelines and does not imply NASA endorsement."]
+    return {"title": script["title"], "description": "\n".join(lines)[:4900], "tags": script.get("tags", [])[:15]}
+
+
+def build(script: dict, out: Path, slug: str, threads: int = 2, final_review: bool = True) -> dict:
+    work = out / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    facts = {}
+    if script.get("checks"):
+        import agents
+        facts = assets.exo_facts(work)
+        bad = agents.check_facts(script, facts)
+        if bad:
+            raise SystemExit("fact check failed:\n" + "\n".join(bad))
+    credits = assets.resolve(script["scenes"], work, 1920, 1080)
+    info = render.render(script["scenes"], out / f"{slug}.mp4", work, seed=zlib.crc32(slug.encode()) % 1000, threads=threads)
+    result = {"long": info, "facts": facts}
+    if script.get("short"):
+        sc = script["short"]["scenes"]
+        credits += assets.resolve(sc, work, 1080, 1920)
+        result["short"] = render.render(sc, out / f"{slug}--short.mp4", work, seed=zlib.crc32(slug.encode()) % 1000 + 7,
+                                        vertical=True, threads=threads)
+    sheet = contact_sheet(out / f"{slug}.mp4", out / f"{slug}--frames.jpg")
+    meta = metadata(script, info, credits)
+    (out / f"{slug}--youtube.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    scene_kinds = {}
+    for s in script["scenes"]:
+        scene_kinds[s["visual"].get("kind")] = scene_kinds.get(s["visual"].get("kind"), 0) + 1
+    stats = {"minutes": round(info["seconds"] / 60, 1), "scenes": len(script["scenes"]), "kinds": scene_kinds,
+             "facts": facts}
+    result["stats"] = stats
+    if final_review and (os.environ.get("GEMINI_API_KEY") or os.environ.get("ANTHROPIC_API_KEY")):
+        import agents
+        result["video_review"] = agents.review_video(script, sheet, stats)
+    (out / f"{slug}--report.json").write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
+    print(json.dumps({"minutes": stats["minutes"], "short_seconds": result.get("short", {}).get("seconds"),
+                      "video_review": result.get("video_review")}, indent=2))
+    return result
+
+
+def upload_private(video: Path, meta: dict) -> str | None:
+    """Private upload to the channel's own YouTube account, only if its sign-in is set up."""
+    tok = os.environ.get("EXPLAINER_YT_TOKEN_FILE")
+    if not tok or not Path(tok).exists():
+        print("no YouTube sign-in for this channel yet: video kept as a file only")
+        return None
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build as gbuild
+    from googleapiclient.http import MediaFileUpload
+    yt = gbuild("youtube", "v3", credentials=Credentials.from_authorized_user_file(tok))
+    body = {"snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
+                        "categoryId": "28"},
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    r = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(video), resumable=True)).execute()
+    return r["id"]
+
+
+def weekly(out: Path, threads: int) -> int:
+    import agents
+    past = agents.history()
+    topic = agents.choose_topic(NICHE, past)
+    facts = assets.exo_facts(out / "work")
+    log: list = []
+    script = agents.write_and_review(topic, NICHE, facts, past, log)
+    (out / "review_log.json").write_text(json.dumps({"topic": topic, "rounds": log}, indent=2), encoding="utf-8")
+    if script is None:
+        print(f"no script passed review in {agents.MAX_ROUNDS} rounds; nothing made this week")
+        return 2
+    n = len(past) + 1
+    slug = f"ep{n:03d}"
+    (ROOT / "channel" / "scripts").mkdir(parents=True, exist_ok=True)
+    (ROOT / "channel" / "scripts" / f"{slug}.json").write_text(json.dumps(script, indent=2), encoding="utf-8")
+    res = build(script, out, slug, threads)
+    vr = res.get("video_review") or {}
+    if not vr.get("pass") or vr.get("score", 0) < 8:
+        print("finished video failed the final check; not uploaded")
+        return 3
+    meta = json.loads((out / f"{slug}--youtube.json").read_text())
+    vid = upload_private(out / f"{slug}.mp4", meta)
+    past.append({"n": n, "title": script["title"], "format": script.get("format"), "date": date.today().isoformat(),
+                 "youtube_id": vid, "scores": log[-1]["scores"]})
+    (ROOT / "channel" / "history.json").write_text(json.dumps(past, indent=2), encoding="utf-8")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("action", choices=["build", "weekly"])
+    ap.add_argument("--script")
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--threads", type=int, default=2)
+    a = ap.parse_args(argv)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    if a.action == "build":
+        script = json.loads(Path(a.script).read_text(encoding="utf-8"))
+        build(script, out, Path(a.script).stem, a.threads)
+        return 0
+    return weekly(out, a.threads)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

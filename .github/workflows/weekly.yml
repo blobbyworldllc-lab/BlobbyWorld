@@ -1,0 +1,52 @@
+name: weekly video (agents write, review, make, upload private)
+
+on:
+  schedule:
+    - cron: "0 13 * * 2,5"      # Tuesday and Friday, 8 AM New York (winter)
+  workflow_dispatch: {}
+
+concurrency: { group: weekly-explainer, cancel-in-progress: false }
+permissions: { contents: write }
+
+jobs:
+  weekly:
+    # stays off until the channel exists and the owner turns it on (repo variable EXPLAINER_ENABLED=true)
+    if: ${{ vars.EXPLAINER_ENABLED == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+          pip install -q kokoro-onnx numpy pillow matplotlib edge-tts google-api-python-client google-auth
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/kokoro, key: kokoro-v1.0 }
+      - name: Channel sign-in (only once the channel exists)
+        env: { YT: "${{ secrets.EXPLAINER_YT_TOKEN_JSON }}" }
+        run: |
+          umask 077
+          if [ -n "$YT" ]; then printf '%s' "$YT" > "$RUNNER_TEMP/yt.json"; echo "EXPLAINER_YT_TOKEN_FILE=$RUNNER_TEMP/yt.json" >> "$GITHUB_ENV"; fi
+      - name: Write, review, make, check, upload private
+        run: python explainer/make_video.py weekly --out out
+      - name: Save the record
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/yt.json"
+          git config user.name "explainer-bot"; git config user.email "explainer-bot@users.noreply.github.com"
+          git add channel || true
+          git commit -m "channel: weekly run [skip ci]" || true
+          git push || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weekly
+          path: |
+            out/*.mp4
+            out/*.jpg
+            out/*.json
+          retention-days: 30

@@ -1,0 +1,36 @@
+name: make video (one script, no upload)
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "script file under channel/scripts"
+        default: "ep001.json"
+  push:
+    branches: ["explainer-sample"]
+    paths: ["channel/scripts/**", "explainer/**", ".github/workflows/make_video.yml"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+          pip install -q kokoro-onnx numpy pillow matplotlib edge-tts
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+      - name: Make the video
+        run: python explainer/make_video.py build --script channel/scripts/${{ inputs.script || 'ep001.json' }} --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            out/*.mp4
+            out/*.jpg
+            out/*.json
+          retention-days: 30
