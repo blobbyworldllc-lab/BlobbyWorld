@@ -42,6 +42,7 @@ RUBRIC = {
                    "different in topic, title and structure from the last 30 videos.",
     "visuals": "Each shot's picture matches its words and shows nothing false: illustrations are labelled, clips "
                "carry their credit, no logos or identifiable people.",
+    "rules": "Follows every rule in VIDEO_RULES.md that touches facts, labels, credits and the owner's workload.",
     "policy": "Meets YouTube rules: no misinformation, no advice, no fake urgency, title and thumbnail text match "
               "the content, AI narration disclosed in the description.",
     "language": "Casual spoken English a 14-year-old follows, never sloppy: jokes and loose wording never bend a "
@@ -61,8 +62,13 @@ DIRECTOR_RUBRIC = {
              "jokes per chapter), never cringe, never lecture-like.",
     "sound": "Music cues fit the beats: calm for explaining, wonder for big reveals, tension before a twist, a "
              "drop to silence for the one line that matters most.",
-    "playbook": "Uses the winning patterns from the research playbook (hooks, structure, titles) without copying "
-                "any channel.",
+    "arc": "Plays like a movie: an emotional arc with natural beats - goosebumps (scale, awe, the music swells), "
+           "whoa reveals, brain-teasers that make you think, and one moment you'd want to show someone. Each beat "
+           "is earned by the story, never announced ('this will blow your mind') or forced.",
+    "signature": "The channel's own signature device is used as the playbook says, so the video could only come "
+                 "from this channel.",
+    "playbook": "Follows every rule in VIDEO_RULES.md and the winning patterns from the research playbook (hooks, "
+                "structure, titles) without copying any channel.",
 }
 DIRECTOR_PASS_EACH, DIRECTOR_PASS_MEAN = 8, 8.5
 
@@ -76,6 +82,7 @@ SCRIPT_SCHEMA = """{
  "scenes": [
    {"narration": "1-4 spoken sentences", "sources": ["s1"], "label": "optional short on-screen heading",
     "music": "calm | wonder | lift | tension | drop", "beat": "what keeps the viewer here (director's note)",
+    "moment": "optional: goosebumps | whoa | brain | share (where an emotional beat lands)",
     "visual": one visual, or {"kind": "shots", "shots": [visual, visual, ...]} to cut between 2-4 shots
               (each shot can carry "w": its share of the scene's time). Visuals:
       {"kind": "anim", "spec": {"type": "globe", "planet": "earth|jupiter|saturn|neptune|uranus|hot_jupiter|sub_neptune|super_earth|mars|venus|mercury", "heading": "...", "zoom": [1.0, 1.2]}}
@@ -97,8 +104,13 @@ SCRIPT_SCHEMA = """{
 }"""
 
 
+RULES = ROOT / "VIDEO_RULES.md"
+
+
 def playbook() -> str:
-    return PLAYBOOK.read_text(encoding="utf-8") if PLAYBOOK.exists() else ""
+    """The owner's global video rules plus the research playbook; every agent reads both on every run."""
+    parts = [p.read_text(encoding="utf-8") for p in (RULES, PLAYBOOK) if p.exists()]
+    return "\n\n".join(parts)
 
 
 # --------------------------------------------------------------------------
@@ -198,7 +210,7 @@ Return ONLY JSON in this shape:\n{SCRIPT_SCHEMA}""", search=True))
         direction = direct_script(script)
         log.append({"round": rnd, "scores": review["scores"], "fixes": review.get("fixes", []),
                     "director": direction["scores"], "director_fixes": direction.get("fixes", []),
-                    "dead_spots": direction.get("dead_spots", [])})
+                    "dead_spots": direction.get("dead_spots", []), "beat_map": direction.get("beat_map", [])})
         s, d = review["scores"], direction["scores"]
         facts_ok = min(s.values()) >= PASS_EACH and sum(s.values()) / len(s) >= PASS_MEAN
         director_ok = min(d.values()) >= DIRECTOR_PASS_EACH and sum(d.values()) / len(d) >= DIRECTOR_PASS_MEAN
@@ -213,7 +225,8 @@ Return ONLY JSON in this shape:\n{SCRIPT_SCHEMA}""", search=True))
 def review_script(script: dict, past: list) -> dict:
     titles = "\n".join(f"- {h['title']}" for h in past[-30:]) or "(none yet)"
     rubric = "\n".join(f"- {k}: {v}" for k, v in RUBRIC.items())
-    return as_json(ask("reviewer", f"""You are an adversarial reviewer for a YouTube channel. Your job is to stop
+    return as_json(ask("reviewer", f"""Owner's rules and playbook:\n{playbook()}\n
+You are an adversarial reviewer for a YouTube channel. Your job is to stop
 weak, wrong or policy-risky videos. Be strict: an 8 means a professional editor would publish it as is.
 Fact-check claims with web search; any false or unsourced claim caps accuracy at 5.
 Rubric (score each 1-10):\n{rubric}\nPast titles:\n{titles}\nScript:\n{json.dumps(script)}
@@ -230,7 +243,8 @@ Be strict: an 8 means you would put your name on it as is.
 Playbook of what top-viewed space videos do:\n{playbook()}
 Rubric (score each 1-10):\n{rubric}\nScreenplay:\n{json.dumps(script)}
 Return JSON: {{"scores": {{{', '.join(f'"{k}": 0' for k in DIRECTOR_RUBRIC)}}}, "fixes": ["specific change", ...],
-"dead_spots": ["scene N: why a viewer would leave here"]}}"""))
+"dead_spots": ["scene N: why a viewer would leave here"],
+"beat_map": [{{"scene": 0, "moment": "goosebumps | whoa | brain | share", "natural": true, "why": "..."}}]}}"""))
 
 
 def check_facts(script: dict, facts: dict) -> list:
@@ -250,11 +264,12 @@ def direct_video(script: dict, sheet: Path, stats: dict) -> dict:
 of frames from the finished video, in order (one frame every few seconds). Stats: {json.dumps(stats)}.
 Title: {script['title']}. Would this hold a viewer? Judge motion and variety between frames, framing, how clean
 the animations and text look, and whether any stretch looks like a slideshow.
+Rules it must meet:\n{playbook()}
 Return JSON: {{"pass": true/false, "score": 1-10, "problems": ["..."]}}""", images=[sheet]))
 
 
 def review_video(script: dict, sheet: Path, stats: dict) -> dict:
-    return as_json(ask("reviewer", f"""Final check before upload. The image is a contact sheet of frames from the
+    return as_json(ask("reviewer", f"""Owner's rules:\n{playbook()}\nFinal check before upload. The image is a contact sheet of frames from the
 finished video, in order. Stats: {json.dumps(stats)}. Title: {script['title']}.
 Check: pictures match the topic, captions readable, nothing broken (black frames, wrong pictures, logos,
 identifiable people), the mix is varied and not a slideshow of the same kind of shot.

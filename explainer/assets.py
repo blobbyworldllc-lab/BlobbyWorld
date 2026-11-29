@@ -123,8 +123,8 @@ def exo_planets(work: Path) -> list:
         return _EXO_CACHE["rows"]
     cache = work / "exoplanets.csv"
     if not cache.exists():
-        q = ("select pl_name,disc_year,discoverymethod,disc_facility,pl_rade,pl_bmasse,pl_orbper,"
-             "sy_dist,pl_eqt from pscomppars")
+        q = ("select pl_name,hostname,disc_year,discoverymethod,disc_facility,pl_rade,pl_bmasse,pl_bmassprov,pl_orbper,"
+             "pl_orbsmax,sy_dist,pl_eqt,st_teff,st_rad,st_spectype,sy_snum from pscomppars")
         cache.write_text(_get(f"{EXO}?" + urllib.parse.urlencode({"query": q, "format": "csv"})), encoding="utf-8")
     rows = list(csv.DictReader(io.StringIO(cache.read_text(encoding="utf-8"))))
     _EXO_CACHE["rows"] = rows
@@ -137,6 +137,65 @@ def _num(v):
         return float(v)
     except (TypeError, ValueError):
         return None
+
+
+# --------------------------------------------------------------------------
+# Earth Score: the channel's fixed, public scoring rule (never tuned per episode)
+# --------------------------------------------------------------------------
+
+EARTH = {"pl_name": "Earth", "pl_rade": 1.0, "pl_bmasse": 1.0, "pl_eqt": 255, "st_teff": 5772, "pl_orbper": 365.25}
+SCORE_RULES = (
+    "Earth Score: four parts, 25 points each, from NASA Exoplanet Archive values. "
+    "Size: full points from 0.5 to 1.6 Earth widths, none at 2.5 or more. "
+    "Ground (rocky or not): full if 1.6 Earth widths or less (or at most 5 Earth masses when the size is unknown), "
+    "none at 2 widths or 10 masses or more. "
+    "Temperature (the planet's equilibrium temperature): full from 180 to 310 K (Earth is 255 K), none below 100 K "
+    "or above 500 K. Star: full for a Sun-like star (4,500 to 6,000 K), 15 for 3,900-4,500 or 6,000-6,500 K, "
+    "5 for cooler or hotter stars. Unknown values score 0 and show as '?'. Our score, not a NASA rating.")
+
+
+def _ramp(x, full_lo, full_hi, zero_lo, zero_hi):
+    if x is None:
+        return None
+    if full_lo <= x <= full_hi:
+        return 25.0
+    if x < full_lo:
+        return 0.0 if x <= zero_lo else 25.0 * (x - zero_lo) / (full_lo - zero_lo)
+    return 0.0 if x >= zero_hi else 25.0 * (zero_hi - x) / (zero_hi - full_hi)
+
+
+def earth_score(row: dict) -> dict:
+    r, m, t, st = (_num(row.get(k)) for k in ("pl_rade", "pl_bmasse", "pl_eqt", "st_teff"))
+    size = _ramp(r, 0.5, 1.6, 0.0, 2.5)
+    if r is not None:
+        ground = 25.0 if r <= 1.6 else (0.0 if r >= 2.0 else 12.0)
+    elif m is not None:
+        ground = 25.0 if m <= 5 else (0.0 if m >= 10 else 12.0)
+    else:
+        ground = None
+    temp = _ramp(t, 180, 310, 100, 500)
+    if st is None:
+        star = None
+    elif 4500 <= st <= 6000:
+        star = 25.0
+    elif 3900 <= st < 4500 or 6000 < st <= 6500:
+        star = 15.0
+    else:
+        star = 5.0
+    parts = {"size": size, "ground": ground, "temperature": temp, "star": star}
+    total = int(round(sum(v or 0 for v in parts.values())))
+    return {"parts": parts, "total": total, "values": {"radius": r, "mass": m, "eqt": t, "st_teff": st,
+                                                       "period": _num(row.get("pl_orbper"))}}
+
+
+def find_planet(work: Path, name: str) -> dict:
+    if name.lower() == "earth":
+        return dict(EARTH)
+    key = re.sub(r"[^a-z0-9]", "", name.lower())
+    for row in exo_planets(work):
+        if re.sub(r"[^a-z0-9]", "", row["pl_name"].lower()) == key:
+            return row
+    raise KeyError(f"planet not in the archive: {name}")
 
 
 def exo_facts(work: Path) -> dict:
@@ -161,6 +220,9 @@ def exo_facts(work: Path) -> dict:
         "share_period_under_10d": sum(1 for p in per if p < 10) / len(per),
         "share_between_earth_and_neptune": sum(1 for r in rad if 1.25 <= r <= 4) / len(rad),
         "first_year": min(int(r["disc_year"]) for r in rows if r["disc_year"]),
+        "share_score_75_plus": sum(1 for r in rows if earth_score(r)["total"] >= 75) / n,
+        "count_score_75_plus": sum(1 for r in rows if earth_score(r)["total"] >= 75),
+        "best_score": max(earth_score(r)["total"] for r in rows),
         "as_of": _EXO_CACHE["date"],
     }
 

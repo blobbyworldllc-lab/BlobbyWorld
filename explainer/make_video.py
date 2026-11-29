@@ -64,6 +64,12 @@ def build(script: dict, out: Path, slug: str, threads: int = 2, final_review: bo
     if script.get("checks"):
         import agents
         facts = assets.exo_facts(work)
+        for c in script["checks"]:           # per-planet facts, e.g. "score:51 Peg b" or "pl_eqt:55 Cnc e"
+            if ":" in c["fact"]:
+                field, name = c["fact"].split(":", 1)
+                row = assets.find_planet(work, name)
+                facts[c["fact"]] = (assets.earth_score(row)["total"] if field == "score"
+                                    else assets._num(row.get(field)))
         bad = agents.check_facts(script, facts)
         if bad:
             raise SystemExit("fact check failed:\n" + "\n".join(bad))

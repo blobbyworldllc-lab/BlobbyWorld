@@ -1,0 +1,25 @@
+# Video rules (global, from the owner, 29 Nov 2026)
+
+Every video this pipeline makes follows these rules. The writer writes to them; the fact reviewer and the
+director score against them on every run, and a video that breaks one does not pass.
+
+1. **No work for the owner.** No creative or review work is handed to him; at most an occasional approve.
+2. **Faceless.** A natural AI voice explains; no presenter, no face.
+3. **Free tools first, high quality.** Free and open tools and public-domain or CC BY footage; nothing paid
+   without the owner's yes. Quality is not traded away for free.
+4. **Clean, modern 2026 motion.** Realistic Earth, sky and space; motion in every shot. No static images held
+   on screen and no plain graphs: charts grow in, planets spin, cameras move, real footage plays.
+5. **Multi-agent debate and review.** Agents debate the plan; a fact reviewer and a director (a top 2026 space
+   documentary director and videographer) must both pass the screenplay and the finished video.
+6. **Research first.** Before writing, study what the top-viewed videos in the category do (see
+   channel/playbook.md) and build the screenplay from what works.
+7. **The screenplay is the key.** Right animation for each line, right timing, a calm background music bed with
+   cues that fit the beats.
+8. **Informal and fun.** Casual, like a smart friend talking to "you"; light humor that earns a smirk or a laugh
+   here and there. Never sloppy with facts, never forced.
+9. **A unique channel hook.** Something only this channel has, that people want to show family, kids and
+   adults alike (the signature device in channel/playbook.md). Not one more in the wave.
+10. **Plays like a movie.** An emotional arc with goosebumps moments, awesome reveals, brain-engaging moments
+    and share-worthy moments, all earned by the story, never announced or forced.
+11. **True and checkable.** Every fact has a source; every number from live data is checked by code before
+    upload; illustrations and imagined scenes are labelled; footage carries its credit on screen.
