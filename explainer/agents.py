@@ -1,12 +1,16 @@
-"""The writer and the reviewer: two AI agents that argue until a script is good enough.
+"""The writer, the fact reviewer and the director: AI agents that argue until a screenplay is good enough.
 
   topic     -> the writer proposes 8 topics; the reviewer rejects any too close to the last
                30 videos and picks the strongest (channel/history.json keeps the record)
   research  -> the writer gathers facts with web search and a source for each one
   draft     -> the writer writes the script as scenes (see SCRIPT_SCHEMA)
-  review    -> a separate reviewer scores it against RUBRIC; below the bar it lists fixes,
-               the writer rewrites, up to MAX_ROUNDS times. A script that never passes is
-               not made into a video (the week is skipped and reported).
+  review    -> two separate reviewers score every draft. The fact reviewer (RUBRIC) checks truth,
+               sources, originality and policy. The director (DIRECTOR_RUBRIC) thinks like a top
+               2026 space documentary director: hook, an interest beat every ~10 seconds, pacing,
+               shot variety, motion, tone and music timing. Below the bar either one lists fixes,
+               the writer rewrites, up to MAX_ROUNDS times. Both must pass, or no video is made.
+  playbook  -> channel/playbook.md holds what the top-viewed space videos do (market research);
+               the writer writes to it and the director scores against it.
   final     -> after rendering, the reviewer checks a sheet of frames plus the numbers
                (length, scene mix, fact checks against live data) before anything uploads.
 
@@ -29,22 +33,38 @@ ROOT = Path(__file__).resolve().parent.parent
 MAX_ROUNDS = 4
 PASS_EACH, PASS_MEAN = 8, 8.5
 
+PLAYBOOK = ROOT / "channel" / "playbook.md"
+
 RUBRIC = {
     "accuracy": "Every factual claim is true, specific and tied to a listed source; numbers match the data checks; "
                 "nothing is overstated; uncertainty is said plainly.",
-    "hook": "The first 15 seconds pose a concrete question or surprise the video then answers. No 'in this video', "
-            "no greeting, no channel plug.",
-    "structure": "Clear chapters that build an argument, open loops paid off, varied pacing, 8 to 14 minutes. "
-                 "The ending lands the answer, then stops.",
     "originality": "One specific angle argued from real data or real findings, not a generic fact list. Clearly "
                    "different in topic, title and structure from the last 30 videos.",
-    "visuals": "Each scene's picture matches its words. At least 40 percent of scenes are charts or diagrams made "
-               "for this video. No logos, no identifiable people, illustrations labelled as illustrations.",
+    "visuals": "Each shot's picture matches its words and shows nothing false: illustrations are labelled, clips "
+               "carry their credit, no logos or identifiable people.",
     "policy": "Meets YouTube rules: no misinformation, no advice, no fake urgency, title and thumbnail text match "
               "the content, AI narration disclosed in the description.",
-    "language": "Natural spoken English a 14-year-old follows: short sentences, concrete images, numbers rounded "
-                "for the ear. No filler and no AI cliches (delve, tapestry, buckle up, mind-blowing, let's dive in).",
+    "language": "Casual spoken English a 14-year-old follows, never sloppy: jokes and loose wording never bend a "
+                "fact. No AI cliches (delve, tapestry, buckle up, mind-blowing, let's dive in).",
 }
+
+DIRECTOR_RUBRIC = {
+    "hook": "The first 15 seconds would stop a scroller: a concrete image, a surprising claim or a question with "
+            "stakes, shown not just said, and a promise the video keeps. No greeting, no 'in this video'.",
+    "interest": "Walk the screenplay in 10-second steps (about 25 spoken words). Every step gives something new: "
+                "a reveal, a twist, a joke, a number that lands, a new picture or a question. Name any dead stretch.",
+    "pacing": "Shots change every 3 to 8 seconds; slow moments are chosen, not accidental. Chapters build, open "
+              "loops pay off, the ending lands the answer and stops.",
+    "visuals": "Motion in every shot (animation, real footage, growing charts, camera moves), varied shot types, "
+               "the key ideas shown as animations rather than told. No long stretch of one kind of shot.",
+    "voice": "Sounds like a smart friend talking to 'you': casual, warm, a little funny where it fits (1-3 light "
+             "jokes per chapter), never cringe, never lecture-like.",
+    "sound": "Music cues fit the beats: calm for explaining, wonder for big reveals, tension before a twist, a "
+             "drop to silence for the one line that matters most.",
+    "playbook": "Uses the winning patterns from the research playbook (hooks, structure, titles) without copying "
+                "any channel.",
+}
+DIRECTOR_PASS_EACH, DIRECTOR_PASS_MEAN = 8, 8.5
 
 SCRIPT_SCHEMA = """{
  "title": "under 70 characters, honest, curiosity-driven",
@@ -55,19 +75,30 @@ SCRIPT_SCHEMA = """{
  "checks": [{"fact": "total", "op": ">=", "value": 6000, "said": "more than 6,000 planets"}],
  "scenes": [
    {"narration": "1-4 spoken sentences", "sources": ["s1"], "label": "optional short on-screen heading",
-    "visual": one of
-      {"kind": "title", "text": "chapter name", "kicker": "optional small line above"}
+    "music": "calm | wonder | lift | tension | drop", "beat": "what keeps the viewer here (director's note)",
+    "visual": one visual, or {"kind": "shots", "shots": [visual, visual, ...]} to cut between 2-4 shots
+              (each shot can carry "w": its share of the scene's time). Visuals:
+      {"kind": "anim", "spec": {"type": "globe", "planet": "earth|jupiter|saturn|neptune|uranus|hot_jupiter|sub_neptune|super_earth|mars|venus|mercury", "heading": "...", "zoom": [1.0, 1.2]}}
+      {"kind": "anim", "spec": {"type": "lineup", "title": "...", "items": [{"name": "Earth", "radius": 1, "planet": "earth", "note": "..."}]}}
+      {"kind": "anim", "spec": {"type": "transit", "title": "...", "planets": [{"name": "Jupiter-size", "ratio": 0.1}]}}   (ratio = planet radius / star radius; the dip is computed)
+      {"kind": "anim", "spec": {"type": "wobble", "title": "...", "planet": "jupiter"}}
+      {"kind": "anim", "spec": {"type": "orbits", "title": "...", "star": "Sun", "items": [{"name": "Mercury", "au": 0.39, "planet": "mercury"}]}}
+      {"kind": "clip", "svs": 5570, "fallback": <visual>}   (NASA Scientific Visualization Studio movie id)
+      {"kind": "clip", "site": "esahubble|esawebb|eso", "id": "heic1603a", "credit": "exact credit line", "page": "https://...", "fallback": <visual>}
       {"kind": "photo", "query": "NASA image library search words", "nasa_id": "optional exact id"}
       {"kind": "video", "query": "NASA video search words", "nasa_id": "optional exact id"}
-      {"kind": "chart", "exo": "discoveries_by_year | radius_histogram | period_histogram | distance_histogram"}
+      {"kind": "chart", "exo": "discoveries_by_year | radius_histogram | period_histogram | distance_histogram"}   (bars grow in)
       {"kind": "chart", "type": "bar", "title": "...", "x": [...], "y": [...], "source_name": "..."}
-      {"kind": "diagram", "type": "scale", "title": "...", "items": [{"name": "Earth", "radius": 1, "note": "..."}]}
-      {"kind": "diagram", "type": "orbits", "title": "...", "star": "Sun", "items": [{"name": "Mercury", "au": 0.39}]}
-      {"kind": "stat", "big": "6,000+", "small": "confirmed planets"}
+      {"kind": "stat", "big": "6,000+", "small": "confirmed planets"}   (the number counts up)
+      {"kind": "title", "text": "chapter name", "kicker": "optional small line above"}
    }
  ],
  "short": {"title": "...", "scenes": [ ...same scene format, 45-55 seconds total, vertical... ]}
 }"""
+
+
+def playbook() -> str:
+    return PLAYBOOK.read_text(encoding="utf-8") if PLAYBOOK.exists() else ""
 
 
 # --------------------------------------------------------------------------
@@ -148,23 +179,34 @@ def write_and_review(topic: dict, niche: str, facts: dict, past: list, log: list
     notes = ""
     script = None
     for rnd in range(1, MAX_ROUNDS + 1):
-        script = as_json(ask("writer", f"""Write a {niche} YouTube script, 9 to 12 minutes spoken (about 1,400 to
+        script = as_json(ask("writer", f"""Write a {niche} YouTube screenplay, 9 to 12 minutes spoken (about 1,400 to
 1,800 words of narration), plus a 45-55 second vertical Short that stands on its own.
+Voice: a smart friend talking to "you" - casual, warm, a little funny where it fits, never sloppy with facts.
+Follow this playbook of what the top-viewed space videos do:
+{playbook()}
 Topic: {json.dumps(topic)}
 Live numbers from the NASA Exoplanet Archive you may use (round them for the ear): {json.dumps(facts)}
 Use web search to confirm every other fact. Every scene lists the source ids it relies on.
-Visual rules: 25-45 scenes; at least 40 percent chart or diagram scenes; NASA photo/video search words that will
-find the right picture; a chapter title card every 3-6 scenes. Any number you state from the live data must
-appear in "checks" so code can test it before upload.
+Visual rules: 35-60 scenes; motion in every shot; no single shot longer than about 8 seconds (split longer
+scenes into "shots"); show each key idea as an animation (transit, wobble, orbits, lineup, globe) or a real
+NASA/ESA/ESO clip; charts only where a number needs proof; a chapter card every 4-8 scenes; a music cue and a
+"beat" note on every scene. Any number you state from the live data must appear in "checks" so code can test
+it before upload.
 {('Fix everything the editor raised last round:' + chr(10) + notes) if notes else ''}
 Return ONLY JSON in this shape:\n{SCRIPT_SCHEMA}""", search=True))
         review = review_script(script, past)
-        log.append({"round": rnd, "scores": review["scores"], "fixes": review.get("fixes", [])})
-        s = review["scores"]
-        if min(s.values()) >= PASS_EACH and sum(s.values()) / len(s) >= PASS_MEAN:
+        direction = direct_script(script)
+        log.append({"round": rnd, "scores": review["scores"], "fixes": review.get("fixes", []),
+                    "director": direction["scores"], "director_fixes": direction.get("fixes", []),
+                    "dead_spots": direction.get("dead_spots", [])})
+        s, d = review["scores"], direction["scores"]
+        facts_ok = min(s.values()) >= PASS_EACH and sum(s.values()) / len(s) >= PASS_MEAN
+        director_ok = min(d.values()) >= DIRECTOR_PASS_EACH and sum(d.values()) / len(d) >= DIRECTOR_PASS_MEAN
+        if facts_ok and director_ok:
             script["review"] = log
             return script
-        notes = "\n".join(f"- {f}" for f in review.get("fixes", []))
+        notes = "\n".join(f"- {f}" for f in review.get("fixes", []) + direction.get("fixes", []) +
+                          [f"dead spot: {x}" for x in direction.get("dead_spots", [])])
     return None
 
 
@@ -179,6 +221,18 @@ Return JSON: {{"scores": {{{', '.join(f'"{k}": 0' for k in RUBRIC)}}}, "fixes": 
 "false_or_unsourced": ["..."]}}""", search=True))
 
 
+def direct_script(script: dict) -> dict:
+    rubric = "\n".join(f"- {k}: {v}" for k, v in DIRECTOR_RUBRIC.items())
+    return as_json(ask("reviewer", f"""You are a top 2026 space documentary director and videographer whose videos
+hold viewers to the end. You do not check facts; another reviewer does. You decide whether this screenplay is
+interesting every 10 seconds and whether its shots, motion, timing, voice and music would captivate a viewer.
+Be strict: an 8 means you would put your name on it as is.
+Playbook of what top-viewed space videos do:\n{playbook()}
+Rubric (score each 1-10):\n{rubric}\nScreenplay:\n{json.dumps(script)}
+Return JSON: {{"scores": {{{', '.join(f'"{k}": 0' for k in DIRECTOR_RUBRIC)}}}, "fixes": ["specific change", ...],
+"dead_spots": ["scene N: why a viewer would leave here"]}}"""))
+
+
 def check_facts(script: dict, facts: dict) -> list:
     """Code-level gate: every number the script states from live data must still be true."""
     ops = {">=": lambda a, b: a >= b, "<=": lambda a, b: a <= b, ">": lambda a, b: a > b, "<": lambda a, b: a < b,
@@ -189,6 +243,14 @@ def check_facts(script: dict, facts: dict) -> list:
         if v is None or not ops[c["op"]](v, c["value"]):
             bad.append(f"{c['said']}: live value {v} fails {c['op']} {c['value']}")
     return bad
+
+
+def direct_video(script: dict, sheet: Path, stats: dict) -> dict:
+    return as_json(ask("reviewer", f"""You are a top 2026 space documentary director. The image is a contact sheet
+of frames from the finished video, in order (one frame every few seconds). Stats: {json.dumps(stats)}.
+Title: {script['title']}. Would this hold a viewer? Judge motion and variety between frames, framing, how clean
+the animations and text look, and whether any stretch looks like a slideshow.
+Return JSON: {{"pass": true/false, "score": 1-10, "problems": ["..."]}}""", images=[sheet]))
 
 
 def review_video(script: dict, sheet: Path, stats: dict) -> dict:

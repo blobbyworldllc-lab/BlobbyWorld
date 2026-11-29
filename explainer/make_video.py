@@ -87,9 +87,11 @@ def build(script: dict, out: Path, slug: str, threads: int = 2, final_review: bo
     if final_review and (os.environ.get("GEMINI_API_KEY") or os.environ.get("ANTHROPIC_API_KEY")):
         import agents
         result["video_review"] = agents.review_video(script, sheet, stats)
+        result["director_review"] = agents.direct_video(script, sheet, stats)
     (out / f"{slug}--report.json").write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
     print(json.dumps({"minutes": stats["minutes"], "short_seconds": result.get("short", {}).get("seconds"),
-                      "video_review": result.get("video_review")}, indent=2))
+                      "video_review": result.get("video_review"),
+                      "director_review": result.get("director_review")}, indent=2))
     return result
 
 
@@ -127,7 +129,8 @@ def weekly(out: Path, threads: int) -> int:
     (ROOT / "channel" / "scripts" / f"{slug}.json").write_text(json.dumps(script, indent=2), encoding="utf-8")
     res = build(script, out, slug, threads)
     vr = res.get("video_review") or {}
-    if not vr.get("pass") or vr.get("score", 0) < 8:
+    dr = res.get("director_review") or {}
+    if not (vr.get("pass") and vr.get("score", 0) >= 8 and dr.get("pass") and dr.get("score", 0) >= 8):
         print("finished video failed the final check; not uploaded")
         return 3
     meta = json.loads((out / f"{slug}--youtube.json").read_text())

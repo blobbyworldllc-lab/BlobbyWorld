@@ -18,7 +18,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+import motion
+
 from tts import SR, say, split_sentences
+
+_SURF = None        # planet surfaces, shared by every animated scene in a render
 
 FPS = 30
 XFADE = 0.45
@@ -125,6 +129,37 @@ def ambient_bed(seconds: float, seed: int) -> np.ndarray:
     return np.convolve(out[:n], ker, mode="same")
 
 
+MUSIC = {"calm": 1.0, "wonder": 1.3, "lift": 1.55, "tension": 0.85, "drop": 0.0}
+
+
+def _whoosh(rng, seconds=0.9) -> np.ndarray:
+    """Soft air sweep for chapter cuts: filtered noise with a rising then falling envelope."""
+    n = int(seconds * SR)
+    x = rng.standard_normal(n).astype(np.float32)
+    ker = np.ones(40, np.float32) / 40
+    x = np.convolve(x, ker, mode="same")
+    t = np.linspace(0, 1, n, dtype=np.float32)
+    return x * (np.sin(np.pi * t) ** 2) * (0.4 + 0.6 * t)
+
+
+def _chime(f0=880.0, seconds=1.6) -> np.ndarray:
+    t = np.arange(int(seconds * SR), dtype=np.float32) / SR
+    return (np.sin(2 * np.pi * f0 * t) + 0.4 * np.sin(2 * np.pi * f0 * 1.5 * t)) * np.exp(-t * 3.2) * 0.5
+
+
+def _layers(n: int, rng) -> tuple:
+    """Extra music colours: a slow low pulse for tension and a high shimmer for wonder."""
+    t = np.arange(n, dtype=np.float32) / SR
+    pulse = (np.sin(2 * np.pi * 55 * t) + 0.5 * np.sin(2 * np.pi * 82.4 * t)) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.5 * t)) ** 3
+    notes = [880.0, 1046.5, 1318.5, 1174.7]
+    shim = np.zeros(n, np.float32)
+    step = int(1.6 * SR)
+    for k, i in enumerate(range(0, n, step)):
+        c = _chime(notes[k % len(notes)], 2.4)
+        shim[i:i + len(c)] += c[:max(0, n - i)] * 0.5
+    return pulse.astype(np.float32), shim
+
+
 def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
     n = int(total * SR) + SR
     voice = np.zeros(n, np.float32)
@@ -140,6 +175,29 @@ def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
     bed = ambient_bed(total + 1, seed)[:n]
     bed = np.pad(bed, (0, n - len(bed)))
     bed = bed / max(1e-6, float(np.max(np.abs(bed)))) * 0.16
+    # music cues from the screenplay: each scene can ask for calm, wonder, lift, tension or a drop to silence
+    rng = np.random.default_rng(seed + 1)
+    gain = np.ones(n, np.float32)
+    tens = np.zeros(n, np.float32)
+    wond = np.zeros(n, np.float32)
+    sfx = np.zeros(n, np.float32)
+    for sc, st in zip(scenes, starts):
+        a, b = int(st * SR), int((st + sc["dur"]) * SR)
+        cue = sc.get("music", "calm")
+        gain[a:b] = MUSIC.get(cue, 1.0)
+        tens[a:b] = cue == "tension"
+        wond[a:b] = cue in ("wonder", "lift")
+        kind = sc["visual"].get("kind")
+        hit = _whoosh(rng) * 0.10 if kind == "title" else (_chime(660.0) * 0.06 if kind == "stat" else None)
+        if sc.get("sfx") == "whoosh":
+            hit = _whoosh(rng) * 0.10
+        if hit is not None:
+            i0 = max(0, a - int(0.25 * SR))
+            sfx[i0:i0 + len(hit)] += hit[:max(0, n - i0)]
+    sm = np.ones(int(0.8 * SR), np.float32) / int(0.8 * SR)
+    gain, tens, wond = (np.convolve(x, sm, mode="same") for x in (gain, tens, wond))
+    pulse, shim = _layers(n, rng)
+    bed = bed * gain + 0.05 * pulse * tens + 0.035 * shim * wond
     ker = np.ones(int(0.4 * SR), np.float32) / int(0.4 * SR)
     duck = np.convolve(talk, ker, mode="same")
     bed *= 1.0 - 0.55 * duck
@@ -149,7 +207,7 @@ def mix(scenes: list, starts: list, total: float, seed: int) -> np.ndarray:
     end = int(total * SR)
     fade[max(0, end - f):end] = np.linspace(1, 0, min(f, end))
     fade[end:] = 0
-    out = voice + bed * fade
+    out = voice + bed * fade + sfx
     a = np.abs(out)                         # soft limiter: no hard clipping on loud peaks
     k = 0.85
     over = a > k
@@ -177,7 +235,18 @@ class Frame:
         v = sc["visual"]
         self.kind = v["kind"]
         self.credit = v.get("credit", "")
-        if self.kind in ("image", "chart", "map"):
+        self.anim = None
+        if self.kind in ("stat", "title") and not v.get("path"):
+            spec = dict(v, type=self.kind)
+            self.anim = motion.make(spec, W, H, sc["dur"], rng.randint(0, 10 ** 6), _SURF)
+        elif self.kind == "anim":
+            self.anim = motion.make(v["spec"], W, H, sc["dur"], rng.randint(0, 10 ** 6), _SURF)
+            self.credit = self.credit or self.anim.note_text
+        elif self.kind == "chart" and v.get("frames"):
+            # bars and histograms grow in, then the camera eases in a little
+            self.frames = [Image.open(f).convert("RGB") for f in v["frames"]]
+            self.move = (1.0, 1.05, 0, 0)
+        elif self.kind in ("image", "chart", "map"):
             self.canvas = self._picture(Path(v["path"]), cover=True)
             z0, z1 = (1.0, 1.12) if rng.random() < 0.6 else (1.12, 1.0)
             if self.kind != "image":
@@ -188,7 +257,8 @@ class Frame:
             from assets import probe_seconds
             length = probe_seconds(v["path"])
             start = float(v.get("start", max(0.0, length * 0.15)))
-            vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=rgb24")
+            speed = float(v.get("speed", 1.0))
+            vf = (f"setpts=PTS/{speed},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=rgb24")
             self.proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-ss", f"{start:.2f}",
                                           "-i", v["path"], "-an", "-vf", vf, "-f", "rawvideo", "-"],
                                          stdout=subprocess.PIPE)
@@ -207,7 +277,8 @@ class Frame:
             self.label = text_block(sc["label"], 40 if W > H else 46, int(W * 0.8), fill=ACCENT, stroke=5)
         self.cred = text_block(self.credit, 22, int(W * 0.6), fill=(220, 220, 225), stroke=3, bold=False,
                                align="right") if self.credit else None
-        self.reveal = self.kind == "chart"
+        self.reveal = self.kind == "chart" and not v.get("frames")
+        self.low = self.kind in ("chart", "map") or bool(self.anim and self.anim.low_caption)
 
     def close(self):
         p = getattr(self, "proc", None)
@@ -268,6 +339,8 @@ class Frame:
 
     def at(self, u: float) -> Image.Image:
         """u = 0..1 through the scene."""
+        if self.anim is not None:
+            return self.anim.frame(u * self.sc["dur"])
         if self.kind == "video":
             if u < 1.0 or self.proc.poll() is None:
                 buf = self.proc.stdout.read(self.W * self.H * 3) if self.proc.poll() is None else b""
@@ -279,6 +352,13 @@ class Frame:
         z0, z1, dx, dy = self.move
         e = u * u * (3 - 2 * u)
         z = z0 + (z1 - z0) * e
+        if getattr(self, "frames", None):
+            t = u * self.sc["dur"]
+            k = min(len(self.frames) - 1, max(0, int((t - 0.25) / 1.4 * len(self.frames))))
+            im = self.frames[k]
+            w, h = self.W / z, self.H / z
+            return im.resize((self.W, self.H), Image.BILINEAR,
+                             box=((self.W - w) / 2, (self.H - h) / 2, (self.W + w) / 2, (self.H + h) / 2))
         cw, ch = self.canvas.size
         w, h = min(cw, cw / (1.15 * z) * 1.1), min(ch, ch / (1.15 * z) * 1.1)
         mx, my = (cw - w) / 2, (ch - h) / 2
@@ -294,6 +374,53 @@ class Frame:
             part = frame.crop((x, y0, self.W, y1))
             frame.paste(Image.blend(part, Image.new("RGB", part.size, BG), 0.92), (x, y0))
         return frame
+
+
+class Shots:
+    """A scene told in several quick shots (each its own Frame), with short dissolves between them."""
+    FADE = 0.35
+
+    def __init__(self, sc: dict, W: int, H: int, rng: random.Random):
+        self.sc, self.W, self.H, self.rng = sc, W, H, rng
+        shots = sc["visual"]["shots"]
+        wts = [float(x.get("w", 1.0)) for x in shots]
+        tot = sum(wts)
+        self.bounds, t = [], 0.0
+        for w in wts:
+            self.bounds.append((t, t + sc["dur"] * w / tot))
+            t += sc["dur"] * w / tot
+        self.shots = shots
+        self.i, self.fr, self.prev_last = -1, None, None
+        self.kind, self.label, self.cred, self.low = "shots", None, None, False
+
+    def _open(self, i):
+        if self.fr is not None:
+            self.prev_last = self.fr.at(1.0)
+            self.fr.close()
+        a, b = self.bounds[i]
+        sub = {"visual": self.shots[i], "dur": b - a, "label": self.shots[i].get("label")}
+        self.fr = Frame(sub, self.W, self.H, self.rng)
+        self.i = i
+        self.kind, self.label, self.cred, self.low = self.fr.kind, self.fr.label, self.fr.cred, self.fr.low
+
+    def at(self, u: float) -> Image.Image:
+        t = u * self.sc["dur"]
+        i = next((k for k, (a, b) in enumerate(self.bounds) if t < b), len(self.bounds) - 1)
+        if i != self.i:
+            self._open(i)
+        a, b = self.bounds[i]
+        im = self.fr.at(min(1.0, (t - a) / max(1e-6, b - a)))
+        if i > 0 and self.prev_last is not None and t - a < self.FADE:
+            im = Image.blend(self.prev_last, im, (t - a) / self.FADE)
+        return im
+
+    def close(self):
+        if self.fr is not None:
+            self.fr.close()
+
+
+def make_frame(sc: dict, W: int, H: int, rng: random.Random):
+    return Shots(sc, W, H, rng) if sc["visual"]["kind"] == "shots" else Frame(sc, W, H, rng)
 
 
 def caption_chunks(sentences: list, max_words: int = 7) -> list:
@@ -333,6 +460,8 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
     wav = work / ("mix_v.wav" if vertical else "mix.wav")
     write_wav(wav, mix(scenes, starts, total, seed)[:int(total * SR)])
 
+    global _SURF
+    _SURF = motion.Surfaces(work)
     rng = random.Random(seed)
     cap_size = 52 if not vertical else 64
     cap_w = int(W * (0.78 if not vertical else 0.86))
@@ -345,7 +474,7 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
     prev_last = None
     try:
         for sc, st in zip(scenes, starts):
-            fr = Frame(sc, W, H, rng)
+            fr = make_frame(sc, W, H, rng)
             caps = [(text_block(c, cap_size, cap_w, stroke=5), a, b) for c, a, b in caption_chunks(sc["sentences"])]
             if sc["visual"]["kind"] == "title":
                 caps = []           # the card already shows the words
@@ -361,7 +490,7 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                     im.paste(fr.label, ((W - fr.label.width) // 2, int(H * (0.06 if not vertical else 0.12))), fr.label)
                 for img, a, b in caps:
                     if a - 0.05 <= lt < b + 0.05:
-                        low = fr.kind in ("chart", "map")
+                        low = fr.low
                         y = int(H * ((0.925 if low else 0.80) if not vertical else (0.86 if low else 0.70))) - img.height // 2
                         im.paste(img, ((W - img.width) // 2, y), img)
                         break
@@ -369,7 +498,7 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                     im.paste(fr.cred, (W - fr.cred.width - 18, H - fr.cred.height - 10), fr.cred)
                 ff.stdin.write(im.tobytes())
                 last = im
-            prev_last = last if fr.kind == "video" else fr.at(1.0)
+            prev_last = fr.at(1.0)
             fr.close()
         # one second of the last picture to end on
         for _ in range(FPS):
