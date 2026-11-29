@@ -444,7 +444,11 @@ class Lineup(Anim):
         self.base_y = self.H * (0.62 if not self.vertical else 0.55)
         for it, w in zip(items, widths):
             R = max(5, int(it["radius"] * scale))
-            g = Globe(self.surf.get(it.get("planet", "earth")), R, spin=0.04 + 0.02 * (len(self.items) % 2))
+            if it.get("star"):
+                spr = star_sprite(R, tuple(it["star"]), glow=0.5, seed=self.seed + len(self.items))
+                g = type("StarItem", (), {"render": lambda self_, t, s=spr: s})()
+            else:
+                g = Globe(self.surf.get(it.get("planet", "earth")), R, spin=0.04 + 0.02 * (len(self.items) % 2))
             self.items.append((it, x + w / 2, R, g))
             x += w + gap
 
@@ -519,7 +523,7 @@ class Transit(Anim):
                 f = _transit_flux(1.0, rp, b, xs, I, grid)
             self.flux[seg] = f
         self.depth = 1 - self.flux.min()
-        self.ymin = 1 - max(self.depth * 1.3, 1e-4)
+        self.ymin = 1 - max(float(sp.get("axis_depth", 0)) * 1.3, self.depth * 1.3, 1e-4)
         y0 = 0.62 if not self.vertical else 0.56
         self.panel = (self.W * 0.12, self.H * y0, self.W * 0.88, self.H * (y0 + 0.2 if not self.vertical else y0 + 0.14))
 
@@ -539,8 +543,10 @@ class Transit(Anim):
                 rp = max(2.2, p["ratio"] * self.Rs)
                 d.ellipse([px - rp - 1.5, py - rp - 1.5, px + rp + 1.5, py + rp + 1.5], fill=(120, 160, 255, 90))
                 d.ellipse([px - rp, py - rp, px + rp, py + rp], fill=(6, 6, 12, 255))
-                tb = _text(p["name"], 30 if not self.vertical else 36, int(self.W * 0.3), stroke=4)
-                im.alpha_composite(tb, (int(px - tb.width / 2), int(py - max(rp, 10) - tb.height - 14)))
+                tb = _text(p["name"], 30 if not self.vertical else 36, int(self.W * 0.3), stroke=0)
+                lx, ly = int(px - tb.width / 2), int(py - max(rp, 10) - tb.height - 14)
+                d.rounded_rectangle([lx - 12, ly - 4, lx + tb.width + 12, ly + tb.height + 4], 12, fill=(8, 10, 22, 200))
+                im.alpha_composite(tb, (lx, ly))
         # light curve
         x0, y0, x1, y1 = self.panel
         d.rounded_rectangle([x0 - 20, y0 - 10, x1 + 20, y1 + 10], 16, fill=(10, 14, 30, 190), outline=(70, 80, 110, 255))
@@ -560,6 +566,8 @@ class Transit(Anim):
                 seg = (self.samples >= s0) & (self.samples <= s1)
                 dip = 1 - self.flux[seg].min()
                 txt = p.get("dip_label") or (f"dip {dip * 100:.2g}%" if dip >= 0.001 else f"dip {dip * 1e6:.0f} ppm")
+                if len(self.planets) > 1 and not p.get("dip_label"):
+                    txt = f"{p['name']}: {txt}"
                 tb = _text(txt, 28 if not self.vertical else 32, int(self.W * 0.3), fill=ACCENT, stroke=3)
                 sx, _ = self._pt((s0 + s1) / 2, 1)
                 im.alpha_composite(tb, (int(sx - tb.width / 2), int(y1 - tb.height + 2)))
@@ -854,7 +862,7 @@ def _score_value(key, v, pts):
             return "?", "Earth: rock"
         return ("likely rocky" if pts >= 25 else ("maybe" if pts > 0 else "unlikely")), "Earth: rock"
     if key == "temperature":
-        return ("?" if v.get("eqt") is None else f"{v['eqt'] - 273:,.0f} °C"), "Earth -18 °C"
+        return ("?" if v.get("eqt") is None else f"{v['eqt'] - 273:,.0f} °C"), "Earth -19 °C"
     t = v.get("st_teff")
     if t is None:
         return "?", "Sun 5,772 K"
@@ -884,6 +892,18 @@ class ScoreCard(Anim):
         span = 0.62 if self.total else 0.85
         self.t_row = {k: 0.4 + i * (self.dur * span - 0.4) / n for i, k in enumerate(self.rows)}
         self.t_total = self.dur * 0.7 if self.total else None
+        # render QC: the renderer passes when each row's word and the score's number word are spoken
+        cues = sp.get("cue_rows") or {}
+        for k in self.rows:
+            if k in cues:
+                self.t_row[k] = max(0.3, cues[k] - 0.15)
+        self.count = 1.3
+        if self.total and sp.get("cue_total") is not None:
+            self.count = 0.6
+            self.t_total = max(0.4, sp["cue_total"] - 0.5)
+            for k in self.rows:
+                self.t_row[k] = min(self.t_row[k], self.t_total - 0.6)
+        self.fill = 0.6 if cues or sp.get("cue_total") is not None else 1.0
         self.px = (self.W * 0.08, self.H * 0.4, self.W * 0.92, self.H * 0.85) if v else \
                   (self.W * 0.45, self.H * 0.17, self.W * 0.95, self.H * 0.8)
         fs = 34 if not v else 40
@@ -923,7 +943,7 @@ class ScoreCard(Anim):
             if not show:
                 d.text((x0 + 26, y + lab.height - 4), "...", fill=(120, 125, 150), font=__import__("render").font(self.fs))
                 continue
-            k = 1.0 if key in self.done else ease_out((t - self.t_row[key]) / 1.0)
+            k = 1.0 if key in self.done else ease_out((t - self.t_row[key]) / self.fill)
             pts = self.sc["parts"].get(key)
             im.alpha_composite(val, (int(x0 + 22), int(y + lab.height - 8)))
             im.alpha_composite(ref, (int(x0 + 26 + val.getbbox()[2] + 14 if val.getbbox() else x0 + 30),
@@ -937,9 +957,9 @@ class ScoreCard(Anim):
             num = "?" if pts is None else f"{(pts or 0) * k:.0f}"
             d.text((bx1 + 16, by - self.fs * 0.6), num, fill=WHITE, font=__import__("render").font(self.fs))
         if self.t_total is not None and t >= self.t_total:
-            k = ease_out((t - self.t_total) / 1.3)
+            k = ease_out((t - self.t_total) / self.count)
             val = self.sc["total"] * k
-            cx, cy = (gx + self.globe.R * 0.78, gy + self.globe.R * 0.78) if not self.vertical else (self.W * 0.5, y1 + 150)
+            cx, cy = gx + self.globe.R * 0.78, gy + self.globe.R * 0.78   # on the planet, clear of the footnote
             rr = 88 * (0.6 + 0.4 * ease_out((t - self.t_total) / 0.4))
             col = badge_color(val)
             d.ellipse([cx - rr - 8, cy - rr - 8, cx + rr + 8, cy + rr + 8], fill=col + (70,))

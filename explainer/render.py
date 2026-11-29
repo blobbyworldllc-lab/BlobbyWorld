@@ -377,7 +377,7 @@ class Frame:
         self.cred = text_block(self.credit, 22, int(W * 0.6), fill=(220, 220, 225), stroke=3, bold=False,
                                align="right") if self.credit else None
         self.reveal = self.kind == "chart" and not v.get("frames")
-        self.low = self.kind in ("chart", "map") or bool(self.anim and self.anim.low_caption)
+        self.low = self.kind in ("chart", "map") or bool(self.anim and self.anim.low_caption) or bool(v.get("caption_low"))
 
     def close(self):
         p = getattr(self, "proc", None)
@@ -555,6 +555,56 @@ def bright_in(path, start: float, need: float, length: float) -> float:
     return None
 
 
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
+        "seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def number_words(n: int) -> str:
+    n = int(round(n))
+    if n == 100:
+        return "hundred"
+    if n < 20:
+        return _ONES[n]
+    t, o = divmod(n, 10)
+    return _TENS[t] + ("-" + _ONES[o] if o else "")
+
+
+ROW_WORDS = {"size": ("size", "earth-sized", "width"), "ground": ("ground",), "temperature": ("temperature",),
+             "star": ("star",)}
+
+
+def _word_time(sentences, words, last=False):
+    """When a word is spoken in a scene, estimated from its place in its sentence (speech runs at an even pace)."""
+    hits = []
+    for text, a, b in sentences:
+        low = text.lower()
+        for w in words:
+            for mm in re.finditer(r"\b" + re.escape(w) + r"\b", low):
+                hits.append(a + (b - a) * mm.start() / max(1, len(low)))
+    if not hits:
+        return None
+    return max(hits) if last else min(hits)
+
+
+def cue_scorecard(sc: dict):
+    """Render QC: a score card's rows fill as each one is named and its total lands on the spoken number."""
+    v = sc["visual"]
+    if v.get("kind") != "anim" or v["spec"].get("type") != "scorecard" or not sc.get("sentences"):
+        return
+    sp = v["spec"]
+    cues = {}
+    for k in sp.get("rows", list(ROW_WORDS)):
+        t = _word_time(sc["sentences"], ROW_WORDS.get(k, ()))
+        if t is not None:
+            cues[k] = t
+    sp["cue_rows"] = cues
+    if sp.get("total", True) and sp.get("score"):
+        t = _word_time(sc["sentences"], [number_words(sp["score"]["total"])], last=True)
+        if t is not None:
+            sp["cue_total"] = t
+
+
 def make_frame(sc: dict, W: int, H: int, rng: random.Random):
     return Shots(sc, W, H, rng) if sc["visual"]["kind"] == "shots" else Frame(sc, W, H, rng)
 
@@ -641,7 +691,7 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
     cap_w = int(W * (0.78 if not vertical else 0.86))
     global CAP_FITS
     _cf, _cd = font(cap_size), ImageDraw.Draw(Image.new("RGB", (1, 1)))
-    CAP_FITS = lambda t: _cd.textlength(t, font=_cf) <= cap_w - 12      # one line only
+    CAP_FITS = lambda t: _cd.textlength(t, font=_cf) <= cap_w - 12 and len(t) <= 42      # one line only
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast",
            "-crf", "20", "-pix_fmt", "yuv420p", "-threads", str(threads),
@@ -657,10 +707,16 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                          "music": sc.get("music", "calm"), "moment": sc.get("moment"), "break": bool(sc.get("lines")),
                          "sentences": [[t, round(st + a, 3), round(st + b, 3)] for t, a, b in sc["sentences"]],
                          "captions": [[t, round(st + a, 3), round(st + b, 3)] for t, a, b in caps0]})
-    prev_last = None
+    prev_last, prev_kind = None, None
+    bg_img = Image.new("RGB", (W, H), BG)
     try:
         for sc, st in zip(scenes, starts):
+            cue_scorecard(sc)
             fr = make_frame(sc, W, H, rng)
+            kind_now = sc["visual"]["kind"]
+            drawn = ("anim", "shots", "title", "stat")
+            dip_cut = "title" in (kind_now, prev_kind) or (kind_now in drawn and prev_kind in drawn)
+            prev_kind = kind_now
             caps = [(text_block(c, cap_size, cap_w, stroke=5), a, b) for c, a, b in caption_chunks(sc["sentences"])]
             if sc["visual"]["kind"] == "title":
                 caps = []           # the card already shows the words
@@ -671,7 +727,11 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                 lt = i / FPS
                 im = fr.at(i / max(1, n - 1))
                 if prev_last is not None and lt < XFADE:
-                    im = Image.blend(prev_last, im, lt / XFADE)
+                    if dip_cut:                 # render QC: both sides carry text, so go through the background
+                        h = XFADE / 2
+                        im = Image.blend(prev_last, bg_img, lt / h) if lt < h else Image.blend(bg_img, im, (lt - h) / h)
+                    else:
+                        im = Image.blend(prev_last, im, lt / XFADE)
                 if fr.label and lt > 0.3:
                     im.paste(fr.label, ((W - fr.label.width) // 2, int(H * (0.06 if not vertical else 0.12))), fr.label)
                 for img, a, b in caps:

@@ -1097,7 +1097,8 @@
       ]
      }
     },
-    "credit": "Animation · NASA/JPL, NASA SVS"
+    "credit": "Animation · NASA/JPL, NASA SVS",
+    "caption_low": true
    },
    "music": "tension",
    "beat": "Payoff begins.",
@@ -1178,7 +1179,9 @@
          "name": "Earth-size",
          "ratio": 0.009
         }
-       ]
+       ],
+       "axis_depth": 0.0125,
+       "note": "Illustration; same brightness scale as the Jupiter-size dip"
       }
      }
     ]
@@ -1656,13 +1659,58 @@
     "s1"
    ],
    "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "flyby",
-     "planet": "super_earth",
-     "heading": "Neighbours can look bigger than our Moon",
-     "note": "Illustration"
-    }
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "lineup",
+       "title": "Your sun, then theirs",
+       "items": [
+        {
+         "name": "The Sun from Earth",
+         "radius": 1.0,
+         "star": [
+          255,
+          236,
+          200
+         ]
+        },
+        {
+         "name": "TRAPPIST-1 from e",
+         "radius": 4.1,
+         "star": [
+          255,
+          140,
+          100
+         ],
+         "note": "about 4× wider"
+        }
+       ],
+       "note": "Apparent sizes in the sky, to scale"
+      }
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "lineup",
+       "title": "Neighbours can look bigger than our Moon",
+       "items": [
+        {
+         "name": "Our Moon from Earth",
+         "radius": 1.0,
+         "planet": "moon"
+        },
+        {
+         "name": "A neighbour at its closest",
+         "radius": 1.08,
+         "planet": "mars"
+        }
+       ],
+       "note": "Apparent sizes in the sky, roughly to scale"
+      }
+     }
+    ]
    },
    "music": "wonder",
    "beat": "New shot, not a held postcard.",
