@@ -901,10 +901,19 @@ class ScoreCard(Anim):
         if self.total and sp.get("cue_total") is not None:
             self.count = 0.6
             self.t_total = max(0.4, sp["cue_total"] - 0.5)
+            if not cues:                    # nothing named row by row: fill them evenly up to the total
+                n = max(1, len(self.rows))
+                for i, k in enumerate(self.rows):
+                    self.t_row[k] = 0.4 + i * max(0.0, self.t_total - 1.0) / n
             for k in self.rows:
                 self.t_row[k] = min(self.t_row[k], self.t_total - 0.6)
+        self.sub = sp.get("sub_value")
+        self.t_sub = max(0.4, sp["cue_sub"] - 0.5) if self.sub is not None and sp.get("cue_sub") is not None else None
+        if self.t_sub is not None:
+            for k in self.rows:
+                self.t_row[k] = min(self.t_row[k], self.t_sub - 0.6)
         self.fill = 0.6 if cues or sp.get("cue_total") is not None else 1.0
-        self.px = (self.W * 0.08, self.H * 0.4, self.W * 0.92, self.H * 0.85) if v else \
+        self.px = (self.W * 0.08, self.H * 0.37, self.W * 0.92, self.H * 0.70) if v else \
                   (self.W * 0.45, self.H * 0.17, self.W * 0.95, self.H * 0.8)
         fs = 34 if not v else 40
         self.fs = fs
@@ -974,6 +983,15 @@ class ScoreCard(Anim):
                 db = _text(f"DEAL-BREAKER: {why}. Capped at 39", 26, int((x1 - x0) * 0.6), fill=(255, 140, 140),
                            stroke=0, align="left")
                 im.alpha_composite(db, (int(x0 + 22), int(y1 - db.height - 18)))
+        if self.t_sub is not None and t >= self.t_sub and self.t_total is None:
+            k = ease_out((t - self.t_sub) / 0.6)                 # running total, grey: not a final score
+            cx, cy = gx + self.globe.R * 0.78, gy + self.globe.R * 0.78
+            rr = 72 * (0.6 + 0.4 * ease_out((t - self.t_sub) / 0.4))
+            d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=(70, 76, 100, 240), outline=(200, 205, 220, 255), width=3)
+            tb = _text(f"{self.sub * k:.0f}", 64, 200, fill=WHITE, stroke=0)
+            im.alpha_composite(tb, (int(cx - tb.width / 2), int(cy - tb.height / 2)))
+            lt = _text("SO FAR", 24, 220, fill=(220, 225, 240), stroke=0)
+            im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 6)))
         pr = probe_sprite(46, t)
         im.alpha_composite(pr, (int(x1 - pr.width + 10), int(y0 - pr.height + 40)))
         return im.convert("RGB")
@@ -1009,6 +1027,8 @@ class League(Anim):
         for i, it in enumerate(self.items):
             r = order.index(i)
             delay = 0.3 + 0.22 * r + (2.0 if it["name"] == self.late else 0)
+            if it["name"] == self.late and self.spec.get("late_t") is not None:
+                delay = max(0.3 + 0.22 * r, float(self.spec["late_t"]) - 0.2)   # appears as it is introduced
             k = ease_out((t - delay) / 0.8)
             y = top + i * rh
             if it["name"] == self.late and k < 1:      # hold its place so the ranks never jump 1 -> 3

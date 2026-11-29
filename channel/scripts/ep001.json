@@ -393,7 +393,7 @@
    "fact": "pl_eqt:51 Peg b",
    "op": ">",
    "value": 1273,
-   "said": "over a thousand degrees"
+   "said": "over a thousand degrees Celsius"
   }
  ],
  "beat_map": {
@@ -597,7 +597,7 @@
    "moment": "brain"
   },
   {
-   "narration": "From here it never crosses its star, so its size was never measured: question mark. Solid ground: unlikely. Temperature: over a thousand degrees. Star: a near twin of the Sun. Twenty-five.",
+   "narration": "From here it never crosses its star, so its size was never measured: question mark. Solid ground: unlikely. Temperature: over a thousand degrees Celsius. Star: a near twin of the Sun. Twenty-five.",
    "sources": [
     "s5",
     "s10",
@@ -636,7 +636,7 @@
     },
     {
      "who": "Earth",
-     "text": "Even I look cold on our card. We score everyone bare, no greenhouse blanket.",
+     "text": "We score everyone bare, no greenhouse blanket. Even me.",
      "fact": "Earth's no-greenhouse temperature: 254 K · NASA"
     }
    ],
@@ -730,7 +730,7 @@
    "beat": "Scout flies past the glow."
   },
   {
-   "narration": "Size: close enough. Solid ground: maybe. Star: Sun-like, full marks. That's fifty-four. Looking good.",
+   "narration": "Size: a bit big. Solid ground: maybe. Star: Sun-like, full marks. That's fifty-four. Looking good.",
    "sources": [
     "s1"
    ],
@@ -746,7 +746,8 @@
       "ground",
       "star"
      ],
-     "total": false
+     "total": false,
+     "subtotal": true
     }
    },
    "music": "lift",
@@ -952,7 +953,7 @@
    "beat": "Real result, plainly. No 'signs of life'."
   },
   {
-   "narration": "The catch: it's more than twice Earth's width, too big for our rocky rule, and its star is a cool red dwarf. Thirty-four. Too big again.",
+   "narration": "The catch: it's more than twice Earth's width, too big for our rocky rule, and its star is a cool red dwarf. Thirty-four. Too big.",
    "sources": [
     "s1",
     "s8"
@@ -984,7 +985,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "Big keeps beating us. One more big one, but look at its sky. Two suns. This is a real planet.",
+   "narration": "Big keeps beating us. Is that just bad luck? One more test: a big one with two suns. This is a real planet.",
    "sources": [
     "s9"
    ],
@@ -1738,6 +1739,7 @@
       "Kepler-62 f"
      ],
      "late": "Kepler-62 f",
+     "late_on": "one more world to show you",
      "chips": {
       "Kepler-62 f": "? air, life unknown"
      },
@@ -1760,7 +1762,8 @@
      "type": "scorecard",
      "world": "Kepler-62 f",
      "name": "Kepler-62 f",
-     "planet": "super_earth"
+     "planet": "super_earth",
+     "land_on": "maxes out the card"
     }
    },
    "music": "calm",

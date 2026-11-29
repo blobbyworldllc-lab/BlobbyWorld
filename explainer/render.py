@@ -178,7 +178,7 @@ def ambient_bed(seconds: float, seed: int) -> np.ndarray:
     return np.convolve(out[:n], ker, mode="same")
 
 
-MUSIC = {"calm": 1.0, "wonder": 1.2, "lift": 1.4, "tension": 0.85, "drop": 0.0, "breakroom": 0.45}
+MUSIC = {"calm": 1.0, "wonder": 1.2, "lift": 1.15, "tension": 0.85, "drop": 0.0, "breakroom": 0.45}
 
 
 def _whoosh(rng, seconds=0.9) -> np.ndarray:
@@ -510,7 +510,13 @@ class Shots:
         a, b = self.bounds[i]
         im = self.fr.at(min(1.0, (t - a) / max(1e-6, b - a)))
         if i > 0 and self.prev_last is not None and t - a < self.FADE:
-            im = Image.blend(self.prev_last, im, (t - a) / self.FADE)
+            drawn = ("anim", "title", "stat")
+            if self.shots[i - 1].get("kind") in drawn and self.shots[i].get("kind") in drawn:
+                h = self.FADE / 2          # render QC: two drawn shots both carry text, so dip through the background
+                bg = Image.new("RGB", im.size, BG)
+                im = Image.blend(self.prev_last, bg, (t - a) / h) if t - a < h else Image.blend(bg, im, (t - a - h) / h)
+            else:
+                im = Image.blend(self.prev_last, im, (t - a) / self.FADE)
         return im
 
     def close(self):
@@ -574,14 +580,15 @@ ROW_WORDS = {"size": ("size", "earth-sized", "width"), "ground": ("ground",), "t
              "star": ("star",)}
 
 
-def _word_time(sentences, words, last=False):
-    """When a word is spoken in a scene, estimated from its place in its sentence (speech runs at an even pace)."""
+def _word_time(sentences, words, last=False, end=False):
+    """When a word is spoken in a scene, estimated from its place in its sentence (speech runs at an even pace).
+    end=True gives the time the word or phrase finishes."""
     hits = []
     for text, a, b in sentences:
         low = text.lower()
         for w in words:
-            for mm in re.finditer(r"\b" + re.escape(w) + r"\b", low):
-                hits.append(a + (b - a) * mm.start() / max(1, len(low)))
+            for mm in re.finditer(r"\b" + re.escape(w.lower()) + r"\b", low):
+                hits.append(a + (b - a) * (mm.end() if end else mm.start()) / max(1, len(low)))
     if not hits:
         return None
     return max(hits) if last else min(hits)
@@ -590,9 +597,16 @@ def _word_time(sentences, words, last=False):
 def cue_scorecard(sc: dict):
     """Render QC: a score card's rows fill as each one is named and its total lands on the spoken number."""
     v = sc["visual"]
-    if v.get("kind") != "anim" or v["spec"].get("type") != "scorecard" or not sc.get("sentences"):
+    if v.get("kind") != "anim" or not sc.get("sentences"):
         return
     sp = v["spec"]
+    if sp.get("type") == "league" and sp.get("late_on"):      # the late row appears as it is introduced
+        t = _word_time(sc["sentences"], [sp["late_on"]], end=True)
+        if t is not None:
+            sp["late_t"] = t
+        return
+    if sp.get("type") != "scorecard":
+        return
     cues = {}
     for k in sp.get("rows", list(ROW_WORDS)):
         t = _word_time(sc["sentences"], ROW_WORDS.get(k, ()))
@@ -601,8 +615,16 @@ def cue_scorecard(sc: dict):
     sp["cue_rows"] = cues
     if sp.get("total", True) and sp.get("score"):
         t = _word_time(sc["sentences"], [number_words(sp["score"]["total"])], last=True)
+        if sp.get("land_on"):           # no number spoken: the total lands as this phrase ends
+            t = _word_time(sc["sentences"], [sp["land_on"]], end=True)
         if t is not None:
             sp["cue_total"] = t
+    if sp.get("subtotal") and sp.get("score"):      # a spoken running total gets a grey "so far" chip
+        sub = int(round(sum(sp["score"]["parts"].get(k) or 0 for k in sp.get("rows", list(ROW_WORDS)))))
+        sp["sub_value"] = sub
+        t = _word_time(sc["sentences"], [number_words(sub)], last=True)
+        if t is not None:
+            sp["cue_sub"] = t
 
 
 def make_frame(sc: dict, W: int, H: int, rng: random.Random):
@@ -707,7 +729,7 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                          "music": sc.get("music", "calm"), "moment": sc.get("moment"), "break": bool(sc.get("lines")),
                          "sentences": [[t, round(st + a, 3), round(st + b, 3)] for t, a, b in sc["sentences"]],
                          "captions": [[t, round(st + a, 3), round(st + b, 3)] for t, a, b in caps0]})
-    prev_last, prev_kind = None, None
+    prev_last, prev_kind, prev_spec = None, None, None
     bg_img = Image.new("RGB", (W, H), BG)
     try:
         for sc, st in zip(scenes, starts):
@@ -716,7 +738,11 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
             kind_now = sc["visual"]["kind"]
             drawn = ("anim", "shots", "title", "stat")
             dip_cut = "title" in (kind_now, prev_kind) or (kind_now in drawn and prev_kind in drawn)
-            prev_kind = kind_now
+            spec_now = sc["visual"].get("spec") or {}
+            if prev_spec and spec_now.get("type") == "scorecard" and prev_spec.get("type") == "scorecard" \
+                    and spec_now.get("world") == prev_spec.get("world"):
+                dip_cut = False             # the same card carrying on: no blink
+            prev_kind, prev_spec = kind_now, spec_now
             caps = [(text_block(c, cap_size, cap_w, stroke=5), a, b) for c, a, b in caption_chunks(sc["sentences"])]
             if sc["visual"]["kind"] == "title":
                 caps = []           # the card already shows the words
@@ -735,9 +761,9 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                 if fr.label and lt > 0.3:
                     im.paste(fr.label, ((W - fr.label.width) // 2, int(H * (0.06 if not vertical else 0.12))), fr.label)
                 for img, a, b in caps:
-                    if a - 0.05 <= lt < b + 0.05:
+                    if a - 0.05 <= lt < b + 0.05 and not (dip_cut and prev_last is not None and lt < XFADE / 2):
                         low = fr.low
-                        y = int(H * ((0.925 if low else 0.80) if not vertical else (0.86 if low else 0.70))) - img.height // 2
+                        y = int(H * ((0.925 if low else 0.80) if not vertical else (0.76 if low else 0.70))) - img.height // 2
                         if fr.kind == "video":       # footage can have its own graphics: give the words a backing band
                             band = Image.new("RGBA", (img.width + 36, img.height + 4), (0, 0, 0, 150))
                             im.paste(band, ((W - band.width) // 2, y - 2), band)

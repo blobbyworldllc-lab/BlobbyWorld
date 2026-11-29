@@ -1,5 +1,5 @@
 name: copy a finished video onto the explainer-output branch
-# Copies one make_video run's outputs (plus a 720p preview) onto branch explainer-output,
+# Copies one make_video run's outputs (a 720p preview plus the full file in parts when it is large) onto branch explainer-output,
 # so they can be fetched with git. Change channel/publish_run.txt to pick another run.
 on:
   push:
@@ -31,7 +31,10 @@ jobs:
           for f in got/*.mp4; do
             b=$(basename "$f" .mp4)
             if [ "$(stat -c%s "$f")" -lt 90000000 ]; then cp "$f" "pub/$b.mp4"; else
-              ffmpeg -loglevel error -y -i "$f" -vf scale=-2:720 -c:v libx264 -crf 25 -preset medium -c:a aac -b:a 128k "pub/$b.mp4"; fi
+              ffmpeg -loglevel error -y -i "$f" -vf scale=-2:720 -c:v libx264 -crf 25 -preset medium -c:a aac -b:a 128k "pub/$b.mp4"
+              # the full-quality file too, in parts under git's size limit: cat "$b--full.mp4.part-"* > "$b--full.mp4"
+              split -b 80m -d "$f" "pub/$b--full.mp4.part-"
+              sha256sum "$f" | cut -d' ' -f1 > "pub/$b--full.mp4.sha256"; fi
           done
           ls -la pub
           cd pub
