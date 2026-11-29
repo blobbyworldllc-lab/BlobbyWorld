@@ -72,6 +72,10 @@ DIRECTOR_RUBRIC = {
                 "right amount, never forced, and state no false science as fact.",
     "signature": "The channel's own signature device is used as the playbook says, so the video could only come "
                  "from this channel.",
+    "story_flow": "One story, not a pile of facts (rule 15): one central question set up in the opening; every "
+                  "section answers a piece of it; a spoken bridge into each new world that follows from the last; "
+                  "the ending answers the opening question in words and closes every open loop; nothing a viewer "
+                  "could skip without losing the thread.",
     "playbook": "Follows every rule in VIDEO_RULES.md and the winning patterns from the research playbook (hooks, "
                 "structure, titles) without copying any channel.",
 }

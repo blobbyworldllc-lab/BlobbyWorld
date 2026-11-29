@@ -40,3 +40,9 @@ that breaks one does not pass.
     unreadable text, nothing off-screen, cuts land, break and blooper timing works, captions match the voice.
     It scores pictures, text, sound, sync, cuts, breaks and bloopers, and captions; any score under 8 fails the
     video, the fixes are made, and it is rendered again until it passes. Nothing goes to the owner before then.
+15. **One story, not a pile of facts.** The whole video makes sense as one story with a clean, cohesive flow.
+    One central question is set up in the opening; every section answers a piece of it, so the viewer always
+    knows why we are at this stop; a spoken bridge leads into each new world and follows from what we just
+    learned (a chapter card alone is not a bridge); the ending answers the opening question in words and
+    closes every open loop; nothing could be skipped without losing the thread, and breaks and outtakes echo
+    the story. The director scores this as "story flow"; under 8 fails the screenplay.

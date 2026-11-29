@@ -404,8 +404,8 @@
   "9": "1:35",
   "12": "1:55",
   "15": "2:13",
-  "20": "2:42",
-  "21": "2:51",
+  "21": "2:42",
+  "19": "2:51",
   "23": "3:02",
   "27": "3:28",
   "31": "4:09",
@@ -481,7 +481,7 @@
    "moment": "whoa"
   },
   {
-   "narration": "I'm Scout. I score real planets against Earth. Ever notice the galaxy seems to hide other Earths from us? Spoiler: it's our fault.",
+   "narration": "I'm Scout. I score real planets against Earth. Is there another Earth out there? And why does the galaxy seem to hide it? Stick around. The answer's a little embarrassing.",
    "sources": [
     "s10"
    ],
@@ -521,7 +521,7 @@
    "moment": "brain"
   },
   {
-   "narration": "We've found more than six thousand planets. No true Earth twin yet. So, a card. Earth-sized? Solid ground? Right temperature for liquid water? A star about as hot as the Sun? Earth gets a hundred. Fail ground or temperature: capped at thirty-nine.",
+   "narration": "We've found more than six thousand planets. No true Earth twin yet. So, a card. Earth-sized? Solid ground? Right temperature for liquid water? A star about as hot as the Sun? Earth gets a hundred. Fail ground or temperature: capped at thirty-nine. Let's start with the find that kicked off the hunt, and see what it caught.",
    "sources": [
     "s1",
     "s3",
@@ -546,7 +546,7 @@
    "visual": {
     "kind": "title",
     "text": "Stop 1: 51 Pegasi b",
-    "kicker": "The one that started it"
+    "kicker": "The one that started the boom"
    },
    "music": "lift",
    "beat": "Chapter card, whoosh.",
@@ -636,7 +636,7 @@
     },
     {
      "who": "Earth",
-     "text": "That cold number on my card? No greenhouse blanket. We score everyone bare.",
+     "text": "Even I look cold on our card. We score everyone bare, no greenhouse blanket.",
      "fact": "Earth's no-greenhouse temperature: 254 K · NASA"
     }
    ],
@@ -688,7 +688,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "55 Cancri e. Under twice Earth's width, and its year lasts less than eighteen hours.",
+   "narration": "51 Peg b was a giant. What about a smaller world, even closer in? 55 Cancri e. Under twice Earth's width, and its year lasts less than eighteen hours.",
    "sources": [
     "s6",
     "s1"
@@ -794,7 +794,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "WASP-76 b. One side always faces its star, and there it's above two thousand four hundred degrees Celsius. Hot enough to turn iron into vapour.",
+   "narration": "Seventeen hundred degrees sank it. WASP-76 b laughs at that. One side always faces its star, and there it's above two thousand four hundred degrees Celsius. Hot enough to turn iron into vapour.",
    "sources": [
     "s7"
    ],
@@ -894,7 +894,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "Now the famous one. K2-18 b, about a hundred and twenty light-years away, in its star's habitable zone.",
+   "narration": "Every hot world fails on temperature. So let's cool down. Now the famous one. K2-18 b, about a hundred and twenty light-years away, in its star's habitable zone.",
    "sources": [
     "s8",
     "s1"
@@ -916,46 +916,6 @@
    },
    "music": "wonder",
    "beat": "Real ESA/Hubble footage; the phrase everyone knows."
-  },
-  {
-   "narration": "In 2023, the Webb telescope found methane and carbon dioxide in its air. Headlines everywhere.",
-   "sources": [
-    "s8"
-   ],
-   "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "globe",
-     "planet": "sub_neptune",
-     "heading": "Webb: methane and carbon dioxide",
-     "zoom": [
-      1.0,
-      1.15
-     ],
-     "note": "Illustration"
-    }
-   },
-   "music": "lift",
-   "beat": "Real result, plainly. No 'signs of life'."
-  },
-  {
-   "narration": "The catch: it's more than twice Earth's width, too big for our rocky rule, and its star is a cool red dwarf. Thirty-four.",
-   "sources": [
-    "s1",
-    "s8"
-   ],
-   "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "scorecard",
-     "world": "K2-18 b",
-     "name": "K2-18 b",
-     "planet": "sub_neptune"
-    }
-   },
-   "music": "calm",
-   "beat": "Hype meets the card.",
-   "moment": "brain"
   },
   {
    "narration": "Habitable zone just means the right distance for liquid water, if everything else works out. It doesn't mean anything lives there.",
@@ -983,6 +943,46 @@
    "moment": "share"
   },
   {
+   "narration": "In 2023, the Webb telescope found methane and carbon dioxide in its air. Headlines everywhere.",
+   "sources": [
+    "s8"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "globe",
+     "planet": "sub_neptune",
+     "heading": "Webb: methane and carbon dioxide",
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "note": "Illustration"
+    }
+   },
+   "music": "lift",
+   "beat": "Real result, plainly. No 'signs of life'."
+  },
+  {
+   "narration": "The catch: it's more than twice Earth's width, too big for our rocky rule, and its star is a cool red dwarf. Thirty-four. Too big again.",
+   "sources": [
+    "s1",
+    "s8"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "scorecard",
+     "world": "K2-18 b",
+     "name": "K2-18 b",
+     "planet": "sub_neptune"
+    }
+   },
+   "music": "calm",
+   "beat": "Hype meets the card.",
+   "moment": "brain"
+  },
+  {
    "narration": "",
    "min_seconds": 2.2,
    "sources": [],
@@ -996,7 +996,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "Two suns. One sky. This is a real planet.",
+   "narration": "Big keeps beating us. One more big one, but look at its sky. Two suns. This is a real planet.",
    "sources": [
     "s9"
    ],
@@ -1088,7 +1088,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "So why are the weird ones everywhere? Because of how we look. About three in four planets were found by watching a star dim as a planet crosses it.",
+   "narration": "Five worlds. Every one too hot or too big. That's not bad luck. Remember our question? Why is another Earth so hard to find? It's how we look. About three in four planets were found by watching a star dim as a planet crosses it.",
    "sources": [
     "s1",
     "s10"
@@ -1199,7 +1199,7 @@
    "beat": "Two moving shots: the wobble too small to measure, then the transit that rarely lines up."
   },
   {
-   "narration": "So aliens with our tools would probably miss Earth too. The galaxy isn't hiding Earths. Our tools just find the loud planets first.",
+   "narration": "So aliens with our tools would probably miss Earth too. That's the embarrassing part. The galaxy isn't hiding Earths. Our tools just find the loud planets first.",
    "sources": [
     "s11",
     "s12",
@@ -1299,7 +1299,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "So let's hunt for quieter worlds. LHS 1140 b, about forty-nine light-years away. A year of about twenty-five days, around a small red dwarf.",
+   "narration": "So let's skip the loud ones and go find quieter worlds. LHS 1140 b, about forty-nine light-years away. A year of about twenty-five days, around a small red dwarf.",
    "sources": [
     "s22",
     "s1"
@@ -1358,7 +1358,7 @@
    "moment": "brain"
   },
   {
-   "narration": "Size: a bit big. Ground: maybe. Temperature: right for water. Star: a red dwarf. Sixty-three. Our first final score above fifty. Finally, a passing grade.",
+   "narration": "Size: a bit big. Ground: maybe. Temperature: right for water. Star: a red dwarf. Sixty-three. Our first final score above fifty. Finally, a passing grade. But it's a bit big. Can we find one Earth's size?",
    "sources": [
     "s1"
    ],
@@ -1448,7 +1448,7 @@
    "moment": "goosebumps"
   },
   {
-   "narration": "Size: close to Earth's. Ground: likely rocky. Temperature: in the zone. Star: a red dwarf. Seventy-nine. Best on the tour. For now.",
+   "narration": "Size: close to Earth's. Ground: likely rocky. Temperature: in the zone. Star: a red dwarf. Seventy-nine. Best on the tour. For now. But it's more than five hundred light-years away. Anything closer?",
    "sources": [
     "s1",
     "s24"
@@ -1479,7 +1479,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "Forty light-years away, a tiny red star has seven planets. TRAPPIST-1 e is about Earth's size, in the habitable zone.",
+   "narration": "Much closer. Forty light-years away, a tiny red star has seven planets. TRAPPIST-1 e is about Earth's size, in the habitable zone.",
    "sources": [
     "s14",
     "s15",
@@ -1609,7 +1609,7 @@
    "beat": "Honest open question."
   },
   {
-   "narration": "Postcard from our top scorer so far. On TRAPPIST-1 e, you'd weigh about eighty percent of what you weigh at home. And a year lasts six days.",
+   "narration": "Say it does. Here's your postcard from our best scorer so far. On TRAPPIST-1 e, you'd weigh about eighty percent of what you weigh at home. And a year lasts six days.",
    "sources": [
     "s1",
     "s15",
@@ -1662,7 +1662,7 @@
    "moment": "whoa"
   },
   {
-   "narration": "Here's the league table. Kepler-186 f has asked for a recount. And one more world, which we haven't visited yet.",
+   "narration": "Here's the league table. Kepler-186 f has asked for a recount. So, back to our question. Is there another Earth out there? On paper, there's one more world to show you.",
    "sources": [
     "s1"
    ],
@@ -1713,7 +1713,7 @@
    "moment": "brain"
   },
   {
-   "narration": "Kepler-62 f ties Earth on paper. But Earth is the only one we know has life.",
+   "narration": "Kepler-62 f ties Earth on paper. But Earth is the only one we know has life. So other Earths might be out there. Our tools find the loud planets first, and our card can't see life.",
    "sources": [
     "s2",
     "s16"
@@ -1734,7 +1734,7 @@
    "beat": "Music thins under this line."
   },
   {
-   "narration": "So Earth still wins.",
+   "narration": "Until we can, Earth still wins.",
    "sources": [
     "s2"
    ],
