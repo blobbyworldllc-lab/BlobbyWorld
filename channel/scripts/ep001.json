@@ -1171,7 +1171,8 @@
       },
       "credit": "Animation · NASA/JPL, NASA SVS",
       "w": 0.8,
-      "caption_low": true
+      "caption_low": true,
+      "fit": 0.84
      }
     ]
    },
@@ -1455,7 +1456,8 @@
        }
       },
       "credit": "Animation · NASA/Ames, NASA Goddard SVS",
-      "w": 1.7
+      "w": 1.7,
+      "min_luma": 30
      },
      {
       "kind": "anim",

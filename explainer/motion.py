@@ -495,6 +495,7 @@ def _transit_flux(Rs: float, Rp: float, b: float, xs: np.ndarray, I: np.ndarray,
 
 
 class Transit(Anim):
+    push = True                     # render QC: a slow camera push, never a frozen hold
     """A planet crosses its star; underneath, the star's brightness is plotted live.
     planets: [{name, ratio (planet radius / star radius)}] crossing one after another."""
     note_default = "Illustration; brightness dip computed for these sizes"
@@ -678,7 +679,7 @@ def _wobble_walk(self, im, d, t):
         d.line([(x0, y), (x1, y)], fill=(90, 100, 130, 255), width=3)
         lab = _text(label, 30 if not self.vertical else 34, int(W * 0.6), fill=(205, 210, 225), stroke=0, bold=False)
         lab = lab.crop(lab.getbbox())
-        im.alpha_composite(lab, (int(x0), int(y - lab.height - 96 if rel >= 1 else y - lab.height - 46)))
+        im.alpha_composite(lab, (int(x0), int(y - lab.height - 96 if rel >= 1 else y - lab.height - 60)))
         f = ((t * rel / cross) % 1.0) if rel >= 1 else min(1.0, t * rel / cross)
         x = x0 + (x1 - x0) * f
         if rel >= 1:
@@ -1018,6 +1019,7 @@ def _score_value(key, v, pts):
 
 
 class ScoreCard(Anim):
+    push = True                     # render QC: a slow camera push, never a frozen hold
     """The Earth Score card. spec: name, planet (surface), score (filled by assets from the archive),
     rows (which parts to reveal in this shot, in order), done (parts already shown), total (reveal the total)."""
     low_caption = True
@@ -1072,7 +1074,8 @@ class ScoreCard(Anim):
         R = self.globe.R
         if self.vertical:                        # beside the planet, inside the frame
             return min(self.W - 110, gx + R + 110), gy + R * 0.35
-        return gx - R * 0.9, gy - R * 1.25       # up and left of the planet: clear of its limb, the rows and captions
+        # render QC: up and left, with 'TOTAL /100' under it at least 16 px clear of the planet's glow
+        return max(110, gx - R * 0.9 - 48), max(110, gy - R * 1.25 - 48)
 
     def _row_imgs(self, key, label):
         if key not in self.cache:
@@ -1465,7 +1468,7 @@ class BreakRoom(Anim):
                 d.rectangle([x0 + 8, y0, x0 + 8 + w, y0 + m["name"].height + m["tag"].height + 12], fill=(10, 10, 14, int(200 * k)))
                 im.alpha_composite(m["name"], (int(x0 + 24), int(y0 + 4)))
                 im.alpha_composite(m["tag"], (int(x0 + 24), int(y0 + m["name"].height + 4)))
-            if cur.get("fact"):
+            if cur.get("fact") and self.spec.get("fact_chips"):   # render QC: off by default, the pill is the only note
                 fb = self._fact(cur["fact"])
                 k = ease_out((t - cur["start"] - 0.3) / 0.3)
                 if k > 0:
@@ -1629,7 +1632,10 @@ class Brand(Anim):
         if p >= 0.999 or not opener:
             a = ease_out((t - 1.4) / 0.35) if opener else 1.0
             br = int(self.R * 0.36 * (0.6 + 0.4 * a))
-            bx, by = self.c[0] + self.R * 1.25, self.c[1] - self.R * 0.95
+            if self.vertical:                  # render QC: clear of the planet, Scout and the title text
+                bx, by = min(self.W - br - 24, self.c[0] + self.R * 1.45), max(br + 24, self.c[1] - self.R * 1.15)
+            else:                              # landscape: the title sits to the right, so the badge goes up-left
+                bx, by = max(br + 24, self.c[0] - self.R * 1.2), max(br + 24, self.c[1] - self.R * 1.1)
             dd = ImageDraw.Draw(im, "RGBA")
             dd.ellipse([bx - br, by - br, bx + br, by + br], fill=(70, 200, 120, int(235 * a)),
                        outline=(255, 255, 255, int(220 * a)), width=4)

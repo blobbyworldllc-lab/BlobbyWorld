@@ -396,7 +396,7 @@ class Frame:
             from assets import probe_seconds
             length = probe_seconds(v["path"])
             start = float(v.get("start", max(0.0, length * 0.15)))
-            start = bright_in(v["path"], start, sc["dur"] * float(v.get("speed", 1.0)), length)
+            start = bright_in(v["path"], start, sc["dur"] * float(v.get("speed", 1.0)), length, v.get("min_luma"))
             if start is None:
                 fb = v.get("fallback") or {}
                 if fb.get("kind") == "anim":       # render QC: never sit on black footage
@@ -408,6 +408,10 @@ class Frame:
                 start = float(v.get("start", max(0.0, length * 0.15)))
             speed = float(v.get("speed", 1.0))
             vf = (f"setpts=PTS/{speed},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=rgb24")
+            if v.get("fit"):                   # render QC: shrink and lift footage whose own labels sit where captions go
+                fw, fh = int(W * float(v["fit"])) // 2 * 2, int(H * float(v["fit"])) // 2 * 2
+                vf = (f"setpts=PTS/{speed},scale={fw}:{fh}:force_original_aspect_ratio=increase,crop={fw}:{fh},"
+                      f"pad={W}:{H}:{(W - fw) // 2}:{max(0, (H - fh) // 2 - int(H * 0.05))}:color=0x0a0e1e,fps={FPS},format=rgb24")
             self.proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-ss", f"{start:.2f}",
                                           "-i", v["path"], "-an", "-vf", vf, "-f", "rawvideo", "-"],
                                          stdout=subprocess.PIPE)
@@ -500,7 +504,13 @@ class Frame:
     def at(self, u: float) -> Image.Image:
         """u = 0..1 through the scene."""
         if self.anim is not None:
-            return self.anim.frame(u * self.sc["dur"])
+            im = self.anim.frame(u * self.sc["dur"])
+            if getattr(self.anim, "push", False):          # render QC: no frozen holds on cards and charts
+                z = 1.0 + 0.04 * (u * u * (3 - 2 * u))
+                w, h = int(im.width / z), int(im.height / z)
+                x, y = (im.width - w) // 2, (im.height - h) // 2
+                im = im.crop((x, y, x + w, y + h)).resize((self.W, self.H), Image.BILINEAR)
+            return im
         if self.kind == "video":
             if u < 1.0 or self.proc.poll() is None:
                 buf = self.proc.stdout.read(self.W * self.H * 3) if self.proc.poll() is None else b""
@@ -588,7 +598,7 @@ class Shots:
 _LUMA = {}
 
 
-def bright_in(path, start: float, need: float, length: float) -> float:
+def bright_in(path, start: float, need: float, length: float, min_luma=None) -> float:
     """Render QC: pick a clip in-point near the screenplay's that never sits on a near-black stretch
     (98% of pixels under 6% brightness for more than a quarter second) and doesn't run off the clip's end.
     Returns None when the clip has no such window, so the scene falls back to its drawn stand-in."""
@@ -598,6 +608,15 @@ def bright_in(path, start: float, need: float, length: float) -> float:
         fr = np.frombuffer(raw, np.uint8).reshape(-1, 36 * 64) if raw else np.zeros((0, 2304), np.uint8)
         _LUMA[path] = (np.mean(fr < 15, axis=1) >= 0.98) if len(fr) else np.zeros(0, bool)
     dark = _LUMA[path]
+    if min_luma:                       # render QC: a mostly black opening counts as dark for this clip
+        key = (path, "mean")
+        if key not in _LUMA:
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-an", "-vf", "fps=4,scale=64:36,format=gray",
+                                  "-f", "rawvideo", "-"], capture_output=True).stdout
+            _LUMA[key] = np.frombuffer(raw, np.uint8).reshape(-1, 2304).mean(axis=1) if raw else np.zeros(0)
+        m = _LUMA[key][:len(dark)]
+        dark = dark.copy()
+        dark[:len(m)] |= m < float(min_luma)
     if not len(dark):
         return start
     n = int(round(need * 4))
