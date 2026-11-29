@@ -1,0 +1,41 @@
+name: copy a finished video onto the explainer-output branch
+# Copies one make_video run's outputs (plus a 720p preview) onto branch explainer-output,
+# so they can be fetched with git. Change channel/publish_run.txt to pick another run.
+on:
+  push:
+    branches: [explainer-sample]
+    paths: [channel/publish_run.txt, .github/workflows/publish_output.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read run id
+        id: r
+        run: echo "id=$(tr -dc 0-9 < channel/publish_run.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: video
+          path: got
+          run-id: ${{ steps.r.outputs.id }}
+          github-token: ${{ github.token }}
+      - name: Preview and push
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          mkdir pub
+          cp got/*.jpg got/*.json pub/
+          for f in got/*.mp4; do
+            b=$(basename "$f" .mp4)
+            if [ "$(stat -c%s "$f")" -lt 90000000 ]; then cp "$f" "pub/$b.mp4"; else
+              ffmpeg -loglevel error -y -i "$f" -vf scale=-2:720 -c:v libx264 -crf 25 -preset medium -c:a aac -b:a 128k "pub/$b.mp4"; fi
+          done
+          ls -la pub
+          cd pub
+          git init -q -b explainer-output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "outputs of run ${{ steps.r.outputs.id }} [skip ci]"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" explainer-output
