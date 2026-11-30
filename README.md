@@ -1,4 +1,4 @@
-# Shorts pipeline ("Why Though?" pilot)
+# Shorts pipeline (Gus Asks Why)
 
 Faceless animated Shorts made entirely in code at $0: original mascot (Gus), vector animation drawn with cairo,
 narration by the open Kokoro-82M voice (Apache-2.0), music and sound effects synthesised in numpy, captions, QC.

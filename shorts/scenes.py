@@ -232,7 +232,7 @@ def opener(c, st):
         c.save()
         c.translate(W / 2, H * 0.58)
         c.scale(k2, k2)
-        text(c, "WHY THOUGH?", 0, 0, 118, fill=(1, 1, 1), sw=18)
+        text(c, "GUS ASKS WHY", 0, 0, 108, fill=(1, 1, 1), sw=18)
         c.restore()
     k3 = ease_out((st.t - 0.8) / 0.4)
     if k3 > 0:

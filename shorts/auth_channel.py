@@ -1,7 +1,7 @@
-"""One-time YouTube upload access for a named channel (Google device sign-in).
+"""One-time YouTube upload access for a named channel (Google consent link).
 
-Step "start": asks Google for a device code and prints only the short code and the
-page to open. Step "finish": waits for the owner to approve on Google's own page,
+Step "start": prints a Google consent link (PKCE). Step "finish": takes the address
+Google sends the browser back to after the owner approves on Google's own page,
 checks that the approved channel is the one requested, and saves the token
 encrypted (key derived from the OAuth client secret held in repo secrets), so no
 secret ever appears in a log or in plain text in the repo.
@@ -56,46 +56,47 @@ def lookup_handle(handle):
               f"videos={it.get('statistics', {}).get('videoCount')}")
 
 
+REDIRECT = "http://localhost:8095/"
+AUTH_SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
+               "https://www.googleapis.com/auth/youtube",
+               "https://www.googleapis.com/auth/yt-analytics.readonly"]
+
+
 def start(handle, out):
+    """Make the Google consent link (PKCE + state). Only the link is printed; the
+    verifier and state are saved encrypted for the finish step."""
+    import secrets as pysecrets
     kind, cid, _ = client()
     print(f"CLIENT_KIND {kind}")
     lookup_handle(handle)
-    r = post("https://oauth2.googleapis.com/device/code", {"client_id": cid, "scope": SCOPES})
-    if "user_code" not in r:
-        print(f"DEVICE_ERROR {r.get('error')} {r.get('error_description', '')}")
-        return 3
-    print(f"OPEN {r.get('verification_url')}")
-    print(f"CODE {r['user_code']}")
-    print(f"EXPIRES_IN {r.get('expires_in')}")
-    Path(out).write_bytes(fernet().encrypt(json.dumps(r).encode()))
+    verifier = pysecrets.token_urlsafe(64)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    state = pysecrets.token_urlsafe(16)
+    q = {"client_id": cid, "redirect_uri": REDIRECT, "response_type": "code", "scope": " ".join(AUTH_SCOPES),
+         "access_type": "offline", "prompt": "consent select_account", "state": state,
+         "code_challenge": challenge, "code_challenge_method": "S256"}
+    print("AUTH_URL https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode(q))
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    Path(out).write_bytes(fernet().encrypt(json.dumps({"verifier": verifier, "state": state}).encode()))
     return 0
 
 
-def finish(want_title, state, token_out):
+def finish(want_title, state_path, callback, token_out):
     _, cid, secret = client()
-    d = json.loads(fernet().decrypt(Path(state).read_bytes()))
-    interval = int(d.get("interval", 5))
-    deadline = time.time() + min(int(d.get("expires_in", 1800)), 1750)
-    tok = None
-    while time.time() < deadline:
-        time.sleep(interval)
-        r = post("https://oauth2.googleapis.com/token", {
-            "client_id": cid, "client_secret": secret, "device_code": d["device_code"],
-            "grant_type": "urn:ietf:params:oauth:grant-type:device_code"})
-        if "access_token" in r:
-            tok = r; break
-        err = r.get("error")
-        if err == "slow_down":
-            interval += 5
-        elif err != "authorization_pending":
-            print(f"TOKEN_ERROR {err}"); return 4
-    if not tok:
-        print("TOKEN_ERROR expired_without_approval"); return 5
+    st = json.loads(fernet().decrypt(Path(state_path).read_bytes()))
+    qs = urllib.parse.parse_qs(urllib.parse.urlparse(callback).query)
+    if qs.get("state", [""])[0] != st["state"]:
+        print("REFUSED: state does not match"); return 8
+    if "code" not in qs:
+        print(f"TOKEN_ERROR {qs.get('error', ['no_code'])[0]}"); return 4
+    tok = post("https://oauth2.googleapis.com/token", {
+        "client_id": cid, "client_secret": secret, "code": qs["code"][0], "code_verifier": st["verifier"],
+        "redirect_uri": REDIRECT, "grant_type": "authorization_code"})
     if "refresh_token" not in tok:
-        print("TOKEN_ERROR no_refresh_token"); return 6
+        print(f"TOKEN_ERROR {tok.get('error', 'no_refresh_token')}"); return 6
     info = {"token": tok["access_token"], "refresh_token": tok["refresh_token"],
             "token_uri": "https://oauth2.googleapis.com/token", "client_id": cid,
-            "client_secret": secret, "scopes": [SCOPES]}
+            "client_secret": secret, "scopes": AUTH_SCOPES}
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
     yt = build("youtube", "v3", credentials=Credentials.from_authorized_user_info(info), cache_discovery=False)
@@ -115,5 +116,5 @@ if __name__ == "__main__":
     if cmd == "start":
         sys.exit(start(sys.argv[2], sys.argv[3]))
     if cmd == "finish":
-        sys.exit(finish(sys.argv[2], sys.argv[3], sys.argv[4]))
+        sys.exit(finish(sys.argv[2], sys.argv[3], os.environ["CALLBACK"], sys.argv[4]))
     sys.exit(f"unknown {cmd}")

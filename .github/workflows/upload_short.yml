@@ -1,7 +1,7 @@
-name: upload a Short to Blobby World (private only)
+name: upload a Short to its channel (private only)
 
 # Runs when an upload request lands in channel/uploads/. Uploads the rendered
-# Short from branch shorts-output as PRIVATE and made for kids, then records
+# Short from branch shorts-output as PRIVATE to the channel the request names, then records
 # the video id on shorts-output so it is never uploaded twice. Nothing here
 # can make a video public.
 on:
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -q google-api-python-client google-auth google-auth-httplib2
+      - run: pip install -q google-api-python-client google-auth google-auth-httplib2 cryptography
       - name: Get renders
         run: |
           git fetch --depth 1 origin shorts-output
@@ -33,8 +33,8 @@ jobs:
       - name: Upload each request
         env:
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON || secrets.YOUTUBE_TOKEN_JSON }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
         run: |
-          [ -n "$YT_TOKEN_JSON" ] || { echo "::error::no YouTube sign-in secret"; exit 1; }
           for r in channel/uploads/*.json; do
             python shorts/upload_short.py "$r" ../out ../out
           done
