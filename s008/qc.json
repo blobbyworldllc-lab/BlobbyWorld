@@ -1,6 +1,6 @@
 {
  "lufs": -15.0,
- "true_peak_db": -1.4,
+ "true_peak_db": -1.3,
  "black_segments": 0,
  "probe": {
   "programs": [],
@@ -16,10 +16,10 @@
    }
   ],
   "format": {
-   "duration": "53.966667"
+   "duration": "53.933333"
   }
  },
- "duration_s": 53.95,
+ "duration_s": 53.93,
  "under_60s": true,
- "render_seconds": 180
+ "render_seconds": 187
 }
