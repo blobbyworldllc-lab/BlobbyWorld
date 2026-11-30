@@ -160,7 +160,7 @@ PALETTES = {
 }
 
 ATMOS = {
-    "earth": (110, 170, 255), "red_star": (255, 100, 60), "jupiter": (230, 200, 160), "saturn": (230, 210, 170), "neptune": (90, 140, 255),
+    "earth": (110, 170, 255), "red_star": (255, 100, 60), "ice_shell": (200, 225, 255), "warm_rock": (255, 180, 110), "jupiter": (230, 200, 160), "saturn": (230, 210, 170), "neptune": (90, 140, 255),
     "uranus": (150, 220, 235), "hot_jupiter": (255, 120, 60), "sub_neptune": (170, 215, 255),
     "super_earth": (140, 180, 255), "lava": (255, 120, 50), "ultra_hot": (255, 170, 90), "water_world": (120, 190, 255),
     "cold_rock": (225, 160, 130), "ocean_earth": (120, 185, 255), "mercury": (0, 0, 0), "venus": (240, 220, 170), "mars": (230, 150, 110),
@@ -224,6 +224,11 @@ class Surfaces:
             s["tex"] = rocky_texture(17, ocean=(40, 50, 80), land=((130, 75, 55), (175, 115, 80)), sea_level=0.32)
         elif kind == "ocean_earth":          # Kepler-62 f: wide oceans, green-grey land
             s["tex"] = rocky_texture(19, ocean=(18, 118, 142), land=((110, 140, 90), (168, 160, 118)), sea_level=0.76)  # teal, mostly sea
+        elif kind == "ice_shell":            # frozen over: white and pale blue
+            s["tex"] = rocky_texture(23, ocean=(160, 195, 225), land=((215, 228, 240), (245, 248, 252)), sea_level=0.35)
+        elif kind == "warm_rock":            # a sun-baked desert world, tan to orange
+            s["tex"] = rocky_texture(25, ocean=(150, 90, 50), land=((205, 140, 80), (235, 180, 110)), sea_level=0.3)
+            s["glow"] = (255, 170, 90)
         elif kind == "red_star":             # a red dwarf star, for chips that stand for a star, not a planet
             s["tex"] = band_texture([(255, 120, 70), (240, 90, 50), (255, 150, 90), (225, 75, 40)], 21, bands=6, turbulence=2.4)
             s["glow"] = (255, 90, 50)
@@ -947,7 +952,7 @@ class StatCard(Anim):
 
     def _big(self, k: float) -> Image.Image:
         big = self.spec["big"]
-        if self.target and k < 1:
+        if self.target and k < 1 and self.spec.get("count", True):   # years and small signed numbers don't count up
             m, val = self.target
             dec = len(m.group().split(".")[1]) if "." in m.group() else 0
             v = val * ease_out(k)
@@ -968,7 +973,7 @@ class StatCard(Anim):
         y = (self.H - b.height - hs - 20) // 2 - int(self.H * 0.06)
         im.alpha_composite(b, ((self.W - b.width) // 2, max(0, y)))
         if self.small:
-            a = ease((t - 0.5) / 0.6)
+            a = ease((t - (0.5 if self.spec.get("count", True) else 0.0)) / 0.6)
             if a > 0:
                 sm = self.small.copy()
                 sm.putalpha(sm.getchannel("A").point(lambda v: int(v * a)))
@@ -1262,12 +1267,13 @@ class ScoreCard(Anim):
             d.rounded_rectangle([bx0, by - 12, bx1, by + 12], 12, fill=(40, 46, 70, 255))
             frac = (pts or 0) / 25 * k
             if frac > 0.01:
-                d.rounded_rectangle([bx0, by - 12, bx0 + (bx1 - bx0) * frac, by + 12], 12, fill=badge_color(frac * 100) + (255,))
+                d.rounded_rectangle([bx0, by - 12, bx0 + (bx1 - bx0) * frac, by + 12], 12, fill=badge_color((pts or 0) * 4) + (255,))   # final colour from the start
             num = "?" if pts is None else f"{(pts or 0) * k:.0f}"
             d.text((bx1 + 16, by - self.fs * 0.6), num, fill=WHITE, font=__import__("render").font(self.fs))
         self._foil(im, t)
         first_new = min((self.t_row[k] for k in self.rows if k in self.t_row), default=1e9) if self.spec.get("carry_hide") else 1e9
-        if self.carry is not None and self.t_total is not None and t < min(self.t_total, first_new + 0.2):
+        if self.carry is not None and self.t_total is not None and t < min(self.t_total, first_new + 0.2) \
+                and not (self.spec.get("carry_hide") and first_new < 1.0):     # no sub-second flash
             cx, cy = self._badge_xy(gx, gy)          # interest meter: the running total stays up until the verdict
             rr = 72
             d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=(70, 76, 100, 240), outline=(200, 205, 220, 255), width=3)
@@ -1690,7 +1696,8 @@ class BreakRoom(Anim):
                     im.alpha_composite(fb, (int(x1 - fb.width - 15), int(y1 + 8)))
         if t >= 0.6:                                               # rule 17: always clear this is a made-up scene
             if not hasattr(self, "bts"):
-                self.bts = _text("BEHIND THE SCENES  ·  just for fun", 34 if not self.vertical else 38, int(W * 0.7),
+                lbl = "OUTTAKES  ·  just for fun" if self.spec.get("mode") == "outtake" else "BEHIND THE SCENES  ·  just for fun"
+                self.bts = _text(lbl, 34 if not self.vertical else 38, int(W * 0.7),
                                  fill=(20, 20, 24), stroke=0)
                 self.bts = self.bts.crop(self.bts.getbbox())     # pill hugs the words, clear of the top-right note
             k2 = ease_out((t - 0.6) / 0.4)

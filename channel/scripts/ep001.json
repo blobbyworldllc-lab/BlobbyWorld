@@ -549,12 +549,15 @@
      {
       "kind": "stat",
       "big": "6,000+",
-      "small": "planets found around other stars"
+      "small": "planets found around other stars",
+      "w": 1.2
      },
      {
       "kind": "stat",
       "big": "0",
-      "small": "true Earth twins, so far"
+      "small": "true Earth twins, so far",
+      "count": false,
+      "w": 0.8
      }
     ]
    },
@@ -634,6 +637,7 @@
       "kind": "stat",
       "big": "-19 °C",
       "small": "Earth, scored as bare rock",
+      "count": false,
       "w": 0.8
      },
      {
@@ -643,9 +647,9 @@
        "title": "Right for water on the card",
        "items": [
         {
-         "name": "about -90 °C",
+         "name": "Cold edge: about -90 °C",
          "radius": 1.0,
-         "planet": "cold_rock",
+         "planet": "ice_shell",
          "on": "ninety"
         },
         {
@@ -654,9 +658,9 @@
          "planet": "earth"
         },
         {
-         "name": "about +35 °C",
+         "name": "Hot edge: about +35 °C",
          "radius": 1.0,
-         "planet": "mercury",
+         "planet": "warm_rock",
          "on": "thirty-five"
         }
        ],
@@ -1492,15 +1496,49 @@
     "s1"
    ],
    "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "flyby",
-     "planet": "water_world",
-     "heading": "LHS 1140 b"
-    }
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "flyby",
+       "planet": "water_world",
+       "heading": "LHS 1140 b"
+      },
+      "w": 0.9
+     },
+     {
+      "kind": "stat",
+      "big": "49",
+      "small": "light-years away",
+      "w": 0.8
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "orbits",
+       "title": "A year: about 25 days",
+       "star": "Red dwarf",
+       "star_color": [
+        255,
+        150,
+        105
+       ],
+       "items": [
+        {
+         "name": "LHS 1140 b",
+         "au": 0.09,
+         "planet": "water_world",
+         "px": 26
+        }
+       ]
+      },
+      "w": 1.1
+     }
+    ]
    },
    "music": "wonder",
-   "beat": "Quieter world, hope rises."
+   "beat": "Quieter world, hope rises; distance, year and star each get a picture."
   },
   {
    "narration": "It's about 1.7 times Earth's width, but lighter than a rocky planet that big should be. So it might hold lots of water, maybe as ice, maybe with an ocean.",
@@ -1548,15 +1586,25 @@
      {
       "kind": "anim",
       "spec": {
-       "type": "globe",
-       "planet": "water_world",
-       "heading": "Maybe ice, maybe an ocean",
-       "zoom": [
-        1.0,
-        1.3
-       ]
+       "type": "lineup",
+       "title": "Maybe ice, maybe an ocean",
+       "items": [
+        {
+         "name": "An ice shell?",
+         "radius": 1.0,
+         "planet": "ice_shell",
+         "on": "ice"
+        },
+        {
+         "name": "A deep ocean?",
+         "radius": 1.0,
+         "planet": "water_world",
+         "on": "ocean"
+        }
+       ],
+       "note": "Imagined looks, water not confirmed"
       },
-      "w": 0.8
+      "w": 0.9
      }
     ]
    },
@@ -1608,6 +1656,7 @@
       "kind": "stat",
       "big": "2014",
       "small": "NASA: first Earth-size planet in a habitable zone",
+      "count": false,
       "w": 1.0
      },
      {
