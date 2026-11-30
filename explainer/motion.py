@@ -858,7 +858,7 @@ class Orbits(Anim):
         """Habitable-zone bands: zones [{frac: [inner, outer] x the outermost orbit, label, color, at}] fade in as said."""
         out = []
         far_r = max((r for _, r, _, _, _ in self.items), default=self.W * 0.3)
-        for zn in self.spec.get("zones", []) or []:
+        for zi, zn in enumerate(self.spec.get("zones", []) or []):
             a = ease((t - float(zn.get("at", 0.3))) / 0.6)
             if a <= 0:
                 continue
@@ -878,8 +878,107 @@ class Orbits(Anim):
             y = self.cy - r1 * self.tilt - tb.height - 14                         # above the band's far edge
             if self.spec.get("title"):                                         # render QC: never under the title or the star line
                 y = max(y, self.heading_bottom(self.spec["title"], 0.05) + 56)
-            out.append((tb, self.cx, y))
+            out.append((tb, self.cx, y, zi, r1, a))
         return out
+
+    def _label_slots(self):
+        """render QC r16: every name gets ONE spot for the whole shot, worked out once from the shot's widest geometry:
+        clear of every ring and zone edge (planets ride on those, so they are clear too), the star, the star's name,
+        the title, the corner notes and the captions, as close as possible to what it names. A thin pointer joins
+        the name to its planet and is drawn under the planets."""
+        if hasattr(self, "_slots"):
+            return self._slots
+        W, H, vert = self.W, self.H, self.vertical
+        m = Image.new("L", (W, H), 0)
+        md = ImageDraw.Draw(m)
+        far_r = max((r for _, r, _, _, _ in self.items), default=W * 0.3)
+        zones = self.spec.get("zones", []) or []
+        for u in np.linspace(0, 1, 9):
+            z = 1.0 + 0.08 * ease(u)
+            tl = (0.24 + 0.2 * ease(u)) * (1.0 if not vert else 1.6)
+            for it, r, w, p0, g in self.items:
+                rr, pad = r * z, g.R * 1.28 + 10
+                md.ellipse([self.cx - rr, self.cy - rr * tl, self.cx + rr, self.cy + rr * tl], outline=255, width=int(2 * pad))
+                md.ellipse([self.cx - rr - pad, self.cy - rr * tl - pad, self.cx + rr + pad, self.cy + rr * tl + pad],
+                           outline=255, width=int(2 * pad))
+            for zn in zones:
+                for f in zn["frac"]:
+                    rr = f * far_r * z
+                    md.ellipse([self.cx - rr - 10, self.cy - rr * tl - 10, self.cx + rr + 10, self.cy + rr * tl + 10],
+                               outline=255, width=20)
+        sb = self.star.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+        sr = (max(sb[2] - sb[0], sb[3] - sb[1]) / 2 if sb else self.star.width / 2) + 10
+        if self.binary:
+            sr += self.bsep
+        md.ellipse([self.cx - sr, self.cy - sr, self.cx + sr, self.cy + sr], fill=255)
+        star_lab = _text(self.spec.get("star", "Star") if self.binary else "Star: " + self.spec.get("star", "Star"),
+                         26, int(W * 0.4), fill=ACCENT, stroke=0)
+        star_lab = star_lab.crop(star_lab.getbbox() or (0, 0, 1, 1))
+        if self.spec.get("title"):
+            star_xy = (self.cx, self.heading_bottom(self.spec["title"], 0.05) + 10)
+        else:
+            star_xy = (self.cx, self.cy + self._star_lab_dy())
+        top = max(H * 0.12, self.heading_bottom(self.spec.get("title", ""), 0.05) + 8)
+        floor = H * (0.80 if not vert else 0.74)          # never down in the captions
+        md.rectangle([0, 0, W, top], fill=255)
+        md.rectangle([0, floor, W, H], fill=255)
+        md.rectangle([0, 0, 54, H], fill=255)
+        md.rectangle([W - 54, 0, W, H], fill=255)
+        md.rectangle([star_xy[0] - star_lab.width / 2 - 22, star_xy[1] - 12, star_xy[0] + star_lab.width / 2 + 22,
+                      star_xy[1] + star_lab.height + 14], fill=255)
+        z1, tl1 = 1.08, 0.44 * (1.0 if not vert else 1.6)
+        u_look = 0.6
+        reqs = []
+        for k, (it, r, w, p0, g) in enumerate(self.items):
+            if it.get("nolabel"):
+                continue
+            ph = p0 + w * self.dur * u_look + 0.35 * ease(u_look)
+            ax, ay = self.cx + r * z1 * math.cos(ph), self.cy + r * z1 * tl1 * math.sin(ph)
+            tb = _text(it["name"], 28 if not vert else 32, int(W * 0.25), stroke=0)
+            reqs.append((("p", k), tb.crop(tb.getbbox() or (0, 0, 1, 1)), ax, ay, r * z1))
+        for zi, zn in enumerate(zones):
+            col = tuple(zn.get("color", (90, 220, 140)))
+            tb = _text(zn["label"], 26, int(W * 0.3), fill=col, stroke=0)
+            rr = zn["frac"][1] * far_r * z1
+            reqs.append((("z", zi), tb.crop(tb.getbbox() or (0, 0, 1, 1)), self.cx, self.cy - rr * tl1, rr))
+        slots = {}
+        step = 6
+        for key, tb, ax, ay, rr in reqs:
+            hw, hh = tb.width / 2 + 12 + 8, tb.height / 2 + 4 + 8      # pill plus 8 px clear all round
+            a = (np.asarray(m) > 0).astype(np.int32)
+            ii = np.pad(a.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+            xs = np.arange(int(hw) + 1, W - int(hw) - 1, step)
+            ys = np.arange(int(hh) + 1, H - int(hh) - 1, step)
+            X, Y = np.meshgrid(xs, ys)
+            x0, x1, y0, y1 = (X - hw).astype(int), (X + hw).astype(int), (Y - hh).astype(int), (Y + hh).astype(int)
+            busy = ii[y1, x1] - ii[y0, x1] - ii[y1, x0] + ii[y0, x0]
+            free = busy == 0
+            if not free.any():
+                continue
+            if key[0] == "z":       # a zone's name sits just outside the zone's far edge, as near the top as it can
+                cost = np.hypot(X - ax, (Y - ay) * 1.5)
+            else:                    # a planet's name: near its own ring (outside it), then near where the planet is
+                q = np.sqrt(((X - self.cx) / max(rr, 1)) ** 2 + ((Y - self.cy) / max(rr * tl1, 1)) ** 2)
+                cost = np.abs(q - 1) * rr + 0.5 * np.hypot(X - ax, Y - ay)
+            cost = np.where(free, cost, np.inf)
+            j = np.unravel_index(np.argmin(cost), cost.shape)
+            lx, ly = float(X[j]), float(Y[j])
+            slots[key] = (tb, lx, ly)
+            md.rectangle([lx - hw - 6, ly - hh - 6, lx + hw + 6, ly + hh + 6], fill=255)
+        self._slots = slots
+        return slots
+
+    def _pointer(self, im, lx, ly, tb, x, y, R, a=1.0):
+        """A thin line from the name's pill edge to the planet's rim."""
+        hw, hh = tb.width / 2 + 12, tb.height / 2 + 4
+        vx, vy = x - lx, y - ly
+        vl = math.hypot(vx, vy) or 1.0
+        k = min(hw / abs(vx) if vx else 1e9, hh / abs(vy) if vy else 1e9)     # leave the box
+        ex, ey = lx + vx * k, ly + vy * k
+        if vl - k * vl < R + 14:
+            return
+        ImageDraw.Draw(im, "RGBA").line([(ex, ey), (x - vx / vl * (R + 4), y - vy / vl * (R + 4))],
+                                        fill=(235, 240, 255, int(150 * a)), width=2)
 
     def _star_lab_dy(self) -> float:
         """render QC: the star label sits below the lowest point star B reaches, glow included, plus 24 px."""
@@ -926,13 +1025,6 @@ class Orbits(Anim):
         yaw = 0.35 * ease(u)                             # and swings a little round the star
         im = self.sky.draw(t).convert("RGBA")
         zone_labs = self._zones(im, t, z)
-        d = ImageDraw.Draw(im, "RGBA")
-        for it, r, w, p0, g in self.items:
-            rz = r * z
-            pts = [(self.cx + rz * math.cos(a_), self.cy + rz * self.tilt * math.sin(a_)) for a_ in np.linspace(0, 2 * np.pi, 97)]
-            for k in range(96):
-                front = math.sin(2 * np.pi * (k + 0.5) / 96) > 0
-                d.line([pts[k], pts[k + 1]], fill=(130, 140, 185, 170 if front else 70), width=3 if front else 2)
         planets = []
         for it, r, w, p0, g in self.items:
             rz = r * z
@@ -942,6 +1034,24 @@ class Orbits(Anim):
             trail = [(self.cx + rz * math.cos(ph - k * 0.04), self.cy + rz * self.tilt * math.sin(ph - k * 0.04))
                      for k in range(0, 26)]
             planets.append((depth, it, g, trail, sc, ph, rz))
+        slots = self._label_slots()
+        kof = {id(it): k for k, (it, *_r) in enumerate(self.items)}
+        for depth, it, g, trail, sc, ph, rz in planets:  # render QC r16: pointers first, so planets sit on top of them
+            sl = slots.get(("p", kof[id(it)]))
+            if sl and not it.get("nolabel"):
+                self._pointer(im, sl[1], sl[2], sl[0], trail[0][0], trail[0][1], g.R * sc)
+        for tb, zx, zy, zi, r1, za in zone_labs:
+            sl = slots.get(("z", zi))
+            if sl:                                       # to the nearest point of the zone's outer edge
+                th = math.atan2((sl[2] - self.cy) / max(self.tilt, 1e-3), sl[1] - self.cx)
+                self._pointer(im, sl[1], sl[2], sl[0], self.cx + r1 * math.cos(th), self.cy + r1 * self.tilt * math.sin(th), 0, za)
+        d = ImageDraw.Draw(im, "RGBA")
+        for it, r, w, p0, g in self.items:
+            rz = r * z
+            pts = [(self.cx + rz * math.cos(a_), self.cy + rz * self.tilt * math.sin(a_)) for a_ in np.linspace(0, 2 * np.pi, 97)]
+            for k in range(96):
+                front = math.sin(2 * np.pi * (k + 0.5) / 96) > 0
+                d.line([pts[k], pts[k + 1]], fill=(130, 140, 185, 170 if front else 70), width=3 if front else 2)
         labels = []
         for back in (True, False):                       # far-side planets go behind the star
             if not back:
@@ -962,46 +1072,18 @@ class Orbits(Anim):
             star_xy = (self.cx, self.heading_bottom(self.spec["title"], 0.05) + 10)
         else:
             star_xy = (self.cx, self.cy + self._star_lab_dy())
-        # boxes (cx, cy, half-w, half-h) a planet's name must stay off
-        busy = [(star_xy[0], star_xy[1] + star_lab.height / 2, star_lab.width / 2 + 12, star_lab.height / 2 + 4)]
-        busy += [(zx, zy + ztb.height / 2, ztb.width / 2 + 12, ztb.height / 2 + 4) for ztb, zx, zy in zone_labs]
-        R_out = max((r for it, r, w, p0, g in self.items), default=0) * z
-        for name, x, y, R, ph, rad in labels:                 # render QC r15: label pushed out along the orbit's normal,
-            tb = _text(name, 28 if not self.vertical else 32, int(self.W * 0.25), stroke=0)   # off its own line
-            tb = tb.crop(tb.getbbox() or (0, 0, 1, 1))
-            nx, ny = math.cos(ph) * self.tilt, math.sin(ph)
-            nn = math.hypot(nx, ny) or 1.0
-            nx, ny = nx / nn, ny / nn
-            hw, hh = tb.width / 2 + 12, tb.height / 2 + 4
-            dist = R + 10 + abs(nx) * hw + abs(ny) * hh
-            lx, ly = x + nx * dist, y + ny * dist
-            lead = False
-            if R_out - rad > 4 or not (54 + hw <= lx <= self.W - 54 - hw):
-                # render QC r15: an inner planet's name would sit on the rings outside it, so it goes clear of every
-                # ring (above the system for a far-side planet, below for a near-side one) with a thin pointer line
-                up = -1 if math.sin(ph) < 0 else 1
-                lx = min(max(x, 54 + hw), self.W - 54 - hw)
-                q = max(0.0, 1 - ((lx - self.cx) / (R_out + 1)) ** 2) ** 0.5
-                ly = self.cy + up * (R_out * self.tilt * q + 16 + hh)
-                lead = True
-            for _ in range(3):                           # never on the star's name or a zone's name
-                for bx, by, bw, bh in busy:
-                    if abs(lx - bx) < hw + bw + 8 and abs(ly - by) < hh + bh + 6:
-                        side = 1 if lx >= bx else -1
-                        lx = bx + side * (bw + hw + 12)
-                        if not (54 + hw <= lx <= self.W - 54 - hw):
-                            lx = bx - side * (bw + hw + 12)
-                        lead = True
-            if lead:
-                ex, ey = lx, ly + (hh if ly < y else -hh)       # from the pill's near edge to the planet's rim
-                vx, vy = x - ex, y - ey
-                vl = math.hypot(vx, vy) or 1.0
-                if vl > R + 6:
-                    ImageDraw.Draw(im, "RGBA").line([(ex, ey), (x - vx / vl * (R + 4), y - vy / vl * (R + 4))],
-                                                    fill=(235, 240, 255, 200), width=2)
-            _pill(im, tb, lx, ly - tb.height / 2)
-        for tb, x, y in zone_labs:                       # first-time viewer: the zone is drawn, and named
-            _pill(im, tb, x, y)
+        for name, x, y, R, ph, rad in labels:            # render QC r16: one fixed spot per name for the whole shot
+            k = next(i for i, q in enumerate(self.items) if q[0]["name"] == name)
+            sl = slots.get(("p", k))
+            if sl:
+                _pill(im, sl[0], sl[1], sl[2] - sl[0].height / 2)
+            else:
+                tb = _text(name, 28 if not self.vertical else 32, int(self.W * 0.25), stroke=0)
+                tb = tb.crop(tb.getbbox() or (0, 0, 1, 1))
+                _pill(im, tb, x, y - R - 14 - tb.height)
+        for tb, zx, zy, zi, r1, za in zone_labs:             # first-time viewer: the zone is drawn, and named
+            sl = slots.get(("z", zi))
+            _pill(im, tb, sl[1], sl[2] - tb.height / 2) if sl else _pill(im, tb, zx, zy)
         _pill(im, star_lab, star_xy[0], star_xy[1])
         self.heading(im, self.spec.get("title", ""), t, y=0.05)
         return im.convert("RGB")
@@ -1398,6 +1480,7 @@ class ScoreCard(Anim):
                 db.putalpha(db.getchannel("A").point(lambda v: int(v * min(1.0, kb * 1.5))))
                 im.alpha_composite(db, (int(x0 + 22), int(y1 - db.height - 18)))
                 st = t - self.t_breaker                          # interest meter: a big red stamp as the word lands
+                kd = 0.0
                 if st < 2.45:
                     # render QC: never a half-faded stamp over lit rows. Rows dim first, stamp in after them;
                     # on exit the stamp is gone before the rows light back up.
@@ -1406,7 +1489,7 @@ class ScoreCard(Anim):
                     fade = 1.0 if st < 1.7 else max(0.0, 1 - (st - 1.7) / 0.3)
                     dim = Image.new("RGBA", im.size, (0, 0, 0, 0))    # render QC: rows dim under the stamp, no text under text
                     ImageDraw.Draw(dim).rounded_rectangle([x0 + 6, y0 + 80, x1 - 6, y1 - 62], 14,
-                                                          fill=(8, 10, 22, int(225 * kd)))
+                                                          fill=(8, 10, 22, int(255 * kd)))   # render QC r16: rows fully hidden
                     im.alpha_composite(dim)
                     if ks > 0 and fade > 0:
                         stamp = _text("DEAL-BREAKER", 96, int((x1 - x0) * 1.2), fill=(255, 70, 70), stroke=0)
@@ -1423,10 +1506,10 @@ class ScoreCard(Anim):
                         im.alpha_composite(box, (int((x0 + x1) / 2 - box.width / 2), int((y0 + y1) / 2 - box.height / 2)))
                 for i, (key, _) in enumerate(SCORE_ROWS):       # ring the failing rows in red as the rule bites
                     shown = key in self.done or (key in self.t_row and t >= self.t_row[key])
-                    if key in br and shown:
+                    if key in br and shown and kd < 0.02:        # render QC r16: not over the stamp
                         yy = y0 + 100 + i * rh
                         d.rounded_rectangle([x0 + 12, yy - 6, x1 - 12, yy + rh - 10], 14,
-                                            outline=(255, 110, 110, int(230 * kb)), width=3)
+                                            outline=(255, 110, 110, int(230 * kb * (1 - kd))), width=3)
         if self.t_sub is not None and t >= self.t_sub and self.t_total is None:
             k = ease_out((t - self.t_sub) / 0.6)                 # running total, grey: not a final score
             cx, cy = self._badge_xy(gx, gy)

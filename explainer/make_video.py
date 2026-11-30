@@ -72,13 +72,16 @@ def add_brand(script: dict) -> dict:
         sub = {"narration": script.get("subscribe_narration") or b["subscribe_line"], "sources": script.get("subscribe_sources", []),
                "music": "lift", "beat": "Subscribe beat and next episode (rule 18)", "min_seconds": 5.0,
                "visual": {"kind": "anim", "spec": {"type": "brand", "mode": "subscribe", "next": script.get("next", "")}}}
+        if script.get("subscribe_shots"):    # interest meter r16: show what the tease names, then the subscribe card
+            sub["visual"] = {"kind": "shots", "shots": list(script["subscribe_shots"]) + [dict(sub["visual"], w=1.0, start_on="subscribe")]}
+            sub["min_seconds"] = 12.0
         scenes.append(sub)                  # interest meter: outtakes keep the energy, subscribe closes over the end
         scenes.insert(1, opener)
         if script.get("beat_map"):          # scene numbers after the opener insert
             script["beat_map"] = {str(int(k) + (int(k) >= 1)): v for k, v in script["beat_map"].items()}
     sh = (script.get("short") or {}).get("scenes")
     if sh and not any(is_brand(sc) for sc in sh):
-        sh.insert(1, {"narration": f"{b['name'].title()}.", "lead_in": 0.9, "min_seconds": 2.8,   # rule 18: Shorts too, kept short
+        sh.insert(1, {"narration": f"{b['name'].title()}.", "lead_in": 0.9, "min_seconds": 4.0,   # rule 18: Shorts too (4-6 s)
                       "sources": [], "music": "sting", "beat": "Channel opener, Short (rule 18)",
                       "visual": {"kind": "anim", "spec": {"type": "brand", "mode": "opener"}}})
         sh.append({"narration": b.get("short_line", "Subscribe for a new world every week."), "sources": [], "music": "lift",

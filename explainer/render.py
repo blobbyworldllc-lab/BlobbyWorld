@@ -136,17 +136,31 @@ def narrate(scenes: list) -> None:
             sents.append((s, t, t + len(a) / SR))
             parts += [a, np.zeros(int(GAP * SR), np.float32)]
             t += len(a) / SR + GAP
-        bs = (sc.get("visual") or {}).get("spec") or {}
-        if bs.get("type") == "brand" and bs.get("mode") == "subscribe" and "press_at" not in bs:
-            for text, s0, s1 in sents:          # press the button as the voice says "subscribe"
-                i = text.lower().find("subscribe")
-                if i >= 0:
-                    bs["press_at"] = round(s0 + (s1 - s0) * i / max(1, len(text)) + 0.2, 2)
-                    break
         parts.append(np.zeros(int(TAIL * SR), np.float32))
         sc["audio"] = np.concatenate(parts)
         sc["sentences"] = sents
         sc["dur"] = max(len(sc["audio"]) / SR, float(sc.get("min_seconds", 2.5)))
+        v = sc.get("visual") or {}
+        offs = [(v.get("spec") or {}, 0.0)]
+        if v.get("kind") == "shots":
+            shs = v["shots"]
+            if any(x.get("start_on") for x in shs):   # interest meter r16: a shot can start as the voice says a word
+                starts = [0.0] + [_word_time(sents, [x["start_on"]]) if x.get("start_on") else None for x in shs[1:]]
+                if all(st is not None for st in starts):
+                    starts = [max(0.0, st - 0.15) for st in starts] + [sc["dur"]]
+                    for k, x in enumerate(shs):
+                        x["w"] = max(0.05, starts[k + 1] - starts[k])
+            tot, t0, offs = sum(float(x.get("w", 1.0)) for x in shs), 0.0, []
+            for x in shs:
+                offs.append((x.get("spec") or {}, t0))
+                t0 += sc["dur"] * float(x.get("w", 1.0)) / tot
+        for bs, off in offs:
+            if bs.get("type") == "brand" and bs.get("mode") == "subscribe" and "press_at" not in bs:
+                for text, s0, s1 in sents:          # press the button as the voice says "subscribe"
+                    i = text.lower().find("subscribe")
+                    if i >= 0:
+                        bs["press_at"] = round(max(0.3, s0 + (s1 - s0) * i / max(1, len(text)) + 0.2 - off), 2)
+                        break
 
 
 def _visual_specs(v: dict) -> list:

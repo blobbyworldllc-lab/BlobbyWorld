@@ -449,6 +449,43 @@
  "subscribe_sources": [
   "s17"
  ],
+ "subscribe_shots": [
+  {
+   "kind": "anim",
+   "spec": {
+    "type": "lineup",
+    "title": "Kepler-452 b",
+    "items": [
+     {
+      "name": "Earth",
+      "radius": 1.0,
+      "planet": "earth"
+     },
+     {
+      "name": "Kepler-452 b",
+      "radius": 1.6,
+      "planet": "k452"
+     }
+    ],
+    "note": "Imagined look; sizes to scale"
+   },
+   "w": 1.2
+  },
+  {
+   "kind": "anim",
+   "spec": {
+    "type": "globe",
+    "planet": "k452",
+    "heading": "Kepler-452 b: guess its score",
+    "zoom": [
+     1.2,
+     1.0
+    ]
+   },
+   "w": 0.7,
+   "start_on": "Guess"
+  }
+ ],
  "scenes": [
   {
    "narration": "Somewhere out there, it may rain iron. Somewhere else, a year is shorter than one of our days. And you live on the only planet known to have life.",
@@ -1083,7 +1120,7 @@
     "spec": {
      "type": "orbits",
      "title": "The habitable zone is a distance, not a promise",
-     "star": "Red dwarf",
+     "star": "K2-18 (red dwarf)",
      "star_color": [
       255,
       150,
@@ -1543,7 +1580,7 @@
       "spec": {
        "type": "orbits",
        "title": "A year: about 25 days",
-       "star": "Red dwarf",
+       "star": "LHS 1140 (red dwarf)",
        "star_color": [
         255,
         150,
