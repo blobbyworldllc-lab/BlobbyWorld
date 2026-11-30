@@ -1,186 +1,186 @@
 {
- "id": "s009",
- "module": "s009_racetrack",
- "title": "How do Death Valley's rocks move by themselves?",
- "description": "On Racetrack Playa in Death Valley National Park, California, winter rain makes a shallow pond that freezes into thin ice; when the sun breaks it up, a light breeze pushes the floating ice panels, and they shove the rocks across the slick mud. Scientists saw and recorded it for the first time in December 2013.\n\nSources: National Park Service (Death Valley: Racetrack Playa and the sailing stones news release), Norris et al. 2014 in PLOS ONE, and Scripps Institution of Oceanography.\n\nAnimated with code. Narration is an AI voice.",
- "tags": [
-  "death valley",
-  "racetrack playa",
-  "sailing stones",
-  "science",
-  "why",
-  "california",
-  "national parks",
-  "shorts"
- ],
- "sources": [
-  "https://nps.gov/deva/learn/news/racetrack.htm",
-  "https://home.nps.gov/deva/planyourvisit/the-racetrack.htm",
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4146553",
-  "https://scripps.ucsd.edu/news/mystery-solved-sailing-stones-death-valley-seen-action-first-time"
- ],
- "place": {
-  "name": "Death Valley",
-  "spoken": "Death Valley"
- },
- "scenes": [
-  {
-   "painter": "s009_hook",
-   "cap_y": 0.15,
-   "hi": [
-    "legs",
-    "death",
-    "valley"
-   ],
-   "lines": [
-    "Rocks don't have legs.",
-    "So how did this one in Death Valley drag itself across the desert?"
-   ]
+  "id": "s009",
+  "module": "s009_racetrack",
+  "title": "How do Death Valley's rocks move by themselves?",
+  "description": "On Racetrack Playa in Death Valley National Park, California, rain in some rare winters makes a shallow pond that freezes into thin ice; when the sun breaks it up, a light breeze pushes the floating ice panels, and they shove the rocks across the slick mud. Scientists saw and recorded it for the first time in December 2013.\n\nSources: National Park Service (Death Valley: Racetrack Playa and the sailing stones news release), Norris et al. 2014 in PLOS ONE, and Scripps Institution of Oceanography.\n\nAnimated with code. Narration is an AI voice.",
+  "tags": [
+    "death valley",
+    "racetrack playa",
+    "sailing stones",
+    "science",
+    "why",
+    "california",
+    "national parks",
+    "shorts"
+  ],
+  "sources": [
+    "https://nps.gov/deva/learn/news/racetrack.htm",
+    "https://home.nps.gov/deva/planyourvisit/the-racetrack.htm",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4146553",
+    "https://scripps.ucsd.edu/news/mystery-solved-sailing-stones-death-valley-seen-action-first-time"
+  ],
+  "place": {
+    "name": "Death Valley",
+    "spoken": "Death Valley"
   },
-  {
-   "painter": "opener",
-   "nocap": true,
-   "min_dur": 4.0,
-   "lead": 0.35,
-   "lines": [
-    "Gus Asks Why.",
-    "Tiny questions, true answers."
-   ]
-  },
-  {
-   "painter": "locator",
-   "locator": true,
-   "cap_y": 0.74,
-   "hi": [
-    "racetrack",
-    "playa",
-    "california"
-   ],
-   "min_dur": 4.2,
-   "lines": [
-    "It's a dry lakebed called Racetrack Playa, in California."
-   ],
-   "map": {
-    "views": [
-     [
-      38.5,
-      -104.0,
-      42
-     ],
-     [
-      37.0,
-      -119.6,
-      11
-     ]
-    ],
-    "states": [
-     "California"
-    ],
-    "pin": [
-     36.68,
-     -117.55
-    ],
-    "label": "RACETRACK PLAYA",
-    "sub": "DEATH VALLEY, CALIFORNIA",
-    "pin_at": 0.6,
-    "cy": 0.38,
-    "marks": [
-     [
-      "PACIFIC",
-      34.6,
-      -121.6
-     ]
-    ]
-   }
-  },
-  {
-   "painter": "s009_mystery",
-   "cap_y": 0.15,
-   "hi": [
-    "seven",
-    "hundred",
-    "pounds",
-    "1940s"
-   ],
-   "lines": [
-    "Some of these rocks weigh up to seven hundred pounds.",
-    "People have wondered how they move since the 1940s."
-   ]
-  },
-  {
-   "painter": "s009_pond",
-   "cap_y": 0.15,
-   "hi": [
-    "winter",
-    "pond",
-    "inches",
-    "freezes",
-    "window"
-   ],
-   "lines": [
-    "Here's the trick. In winter, rain makes a pond just a few inches deep.",
-    "At night it freezes into ice thinner than a window pane."
-   ]
-  },
-  {
-   "painter": "s009_push",
-   "cap_y": 0.15,
-   "hi": [
-    "sun",
-    "cracks",
-    "breeze",
-    "bulldoze",
-    "mud"
-   ],
-   "lines": [
-    "In the morning, the sun cracks the ice into big floating sheets.",
-    "A gentle breeze pushes them,",
-    "and they bulldoze the rocks across the slick mud."
-   ]
-  },
-  {
-   "painter": "s009_gps",
-   "cap_y": 0.15,
-   "hi": [
-    "gps",
-    "waited",
-    "sixty",
-    "2013"
-   ],
-   "lines": [
-    "So scientists brought their own rocks, with GPS inside, and waited.",
-    "And waited...",
-    "Then in December 2013, more than sixty rocks moved at once.",
-    "Seen and recorded for the first time."
-   ]
-  },
-  {
-   "painter": "s009_wrap",
-   "cap_y": 0.15,
-   "hi": [
-    "ice",
-    "breeze",
-    "patience",
-    "move"
-   ],
-   "lines": [
-    "Not monster winds. Thin ice, a light breeze, and patience.",
-    "Just please don't move the rocks."
-   ]
-  },
-  {
-   "painter": "end",
-   "cap_y": 0.72,
-   "hi": [
-    "follow",
-    "crater",
-    "lake",
-    "blue"
-   ],
-   "lines": [
-    "Follow. Next up: why Crater Lake is so blue."
-   ],
-   "next": "CRATER LAKE:\nWHY SO BLUE?"
-  }
- ]
+  "scenes": [
+    {
+      "painter": "s009_hook",
+      "cap_y": 0.15,
+      "hi": [
+        "legs",
+        "death",
+        "valley"
+      ],
+      "lines": [
+        "Rocks don't have legs.",
+        "So how did this one in Death Valley slide across the desert?"
+      ]
+    },
+    {
+      "painter": "opener",
+      "nocap": true,
+      "min_dur": 4.0,
+      "lead": 0.35,
+      "lines": [
+        "Gus Asks Why.",
+        "Tiny questions, true answers."
+      ]
+    },
+    {
+      "painter": "locator",
+      "locator": true,
+      "cap_y": 0.74,
+      "hi": [
+        "racetrack",
+        "playa",
+        "california"
+      ],
+      "min_dur": 4.2,
+      "lines": [
+        "It's a dry lakebed called Racetrack Playa, in California."
+      ],
+      "map": {
+        "views": [
+          [
+            38.5,
+            -104.0,
+            42
+          ],
+          [
+            37.0,
+            -119.6,
+            11
+          ]
+        ],
+        "states": [
+          "California"
+        ],
+        "pin": [
+          36.68,
+          -117.55
+        ],
+        "label": "RACETRACK PLAYA",
+        "sub": "DEATH VALLEY, CALIFORNIA",
+        "pin_at": 0.6,
+        "cy": 0.38,
+        "marks": [
+          [
+            "PACIFIC",
+            34.6,
+            -121.6
+          ]
+        ]
+      }
+    },
+    {
+      "painter": "s009_mystery",
+      "cap_y": 0.15,
+      "hi": [
+        "seven",
+        "hundred",
+        "pounds",
+        "1940s"
+      ],
+      "lines": [
+        "Some of these rocks weigh up to seven hundred pounds.",
+        "How they move has been a mystery since the 1940s."
+      ]
+    },
+    {
+      "painter": "s009_pond",
+      "cap_y": 0.15,
+      "hi": [
+        "winter",
+        "pond",
+        "inches",
+        "freezes",
+        "window"
+      ],
+      "lines": [
+        "Here's the trick. On rare winters, rain makes a pond just a few inches deep.",
+        "At night it freezes into ice thinner than a window pane."
+      ]
+    },
+    {
+      "painter": "s009_push",
+      "cap_y": 0.15,
+      "hi": [
+        "sun",
+        "cracks",
+        "breeze",
+        "bulldoze",
+        "mud"
+      ],
+      "lines": [
+        "When the sun comes out, it cracks the ice into big floating sheets.",
+        "A gentle breeze pushes them,",
+        "and they bulldoze the rocks across the slick mud."
+      ]
+    },
+    {
+      "painter": "s009_gps",
+      "cap_y": 0.15,
+      "hi": [
+        "gps",
+        "waited",
+        "sixty",
+        "2013"
+      ],
+      "lines": [
+        "How do we know? Scientists brought their own rocks, with GPS inside, and waited.",
+        "And waited...",
+        "Then in December 2013, more than sixty rocks moved at once.",
+        "Seen and recorded for the first time."
+      ]
+    },
+    {
+      "painter": "s009_wrap",
+      "cap_y": 0.15,
+      "hi": [
+        "ice",
+        "breeze",
+        "patience",
+        "move"
+      ],
+      "lines": [
+        "Not monster winds. Thin ice, a light breeze, and patience.",
+        "Just please don't move the rocks."
+      ]
+    },
+    {
+      "painter": "end",
+      "cap_y": 0.72,
+      "hi": [
+        "follow",
+        "crater",
+        "lake",
+        "blue"
+      ],
+      "lines": [
+        "Follow. Next up: why Crater Lake is so blue."
+      ],
+      "next": "CRATER LAKE:\nWHY SO BLUE?"
+    }
+  ]
 }

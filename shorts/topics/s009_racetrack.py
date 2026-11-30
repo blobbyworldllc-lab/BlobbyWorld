@@ -10,7 +10,7 @@ MUD = (0.86, 0.78, 0.64)
 MUD_DARK = (0.70, 0.60, 0.46)
 CRACK = (0.58, 0.48, 0.36)
 ROCK = (0.36, 0.33, 0.31)
-TRAIL = (0.93, 0.88, 0.78)
+TRAIL = (0.76, 0.67, 0.53)
 ICE = (0.80, 0.93, 1.0)
 RED = (0.86, 0.17, 0.15)
 GREEN = (0.30, 0.85, 0.40)
@@ -91,11 +91,11 @@ def rock(c, x, y, s, seed=1, col=ROCK):
         pts.append((x + math.cos(a) * rx * rr, y - 8 * s + math.sin(a) * ry * 2 * rr * (0.85 if i in (0, n - 1) else 1)))
     c.save()
     c.translate(0, 0)
-    c.set_source_rgba(0, 0, 0, 0.22)
+    c.set_source_rgba(0, 0, 0, 0.16)
     c.save()
-    c.translate(x + 18 * s, y)
-    c.scale(1, 0.22)
-    c.arc(0, 0, rx * 1.15, 0, 2 * math.pi)
+    c.translate(x + 40 * s, y - 4 * s)
+    c.scale(1, 0.07)
+    c.arc(0, 0, rx * 1.05, 0, 2 * math.pi)
     c.restore()
     c.fill()
     poly(c, pts + [(x + rx * 0.95, y), (x - rx * 0.95, y)], col, stroke=INK, lw=max(2, 6 * s))
@@ -123,27 +123,38 @@ def ground_rock(c, X, D, yh, size=0.55, seed=1, gps=False, t=0.0):
 
 
 def trail(c, pts, yh, width=0.42, col=TRAIL, k=1.0):
-    """A groove dragged across the mud along ground points [(X, D), ...]; k = how much of it is drawn (from the
-    first point)."""
+    """A flat groove lying on the mud along ground points [(X, D), ...], from far to near; width is in ground units,
+    so it narrows toward the horizon. k = how much of it is drawn (from the first point)."""
     if k <= 0 or len(pts) < 2:
         return
     n = len(pts) - 1
     upto = k * n
-    seg = []
+    gp = [pts[0]]
     for i in range(n):
         if i >= upto:
             break
         f = min(1.0, upto - i)
         (X0, D0), (X1, D1) = pts[i], pts[i + 1]
-        seg.append(((X0, D0), (X0 + (X1 - X0) * f, D0 + (D1 - D0) * f)))
-    c.set_line_cap(cairo.LINE_CAP_ROUND)
-    for colr, wmul in ((shade(CRACK, 0.85), 1.35), (col, 1.0)):
-        for (X0, D0), (X1, D1) in seg:
-            p, q = proj(X0, D0, yh), proj(X1, D1, yh)
-            c.set_source_rgba(*colr, 0.95)
-            c.set_line_width(width * W * 0.5 / ((D0 + D1) / 2) * wmul * 0.5)
-            c.move_to(*p)
-            c.line_to(*q)
+        gp.append((X0 + (X1 - X0) * f, D0 + (D1 - D0) * f))
+    if len(gp) < 2:
+        return
+    left, right = [], []
+    for i, (X, D) in enumerate(gp):
+        a, b = gp[max(0, i - 1)], gp[min(len(gp) - 1, i + 1)]
+        tx, td = b[0] - a[0], b[1] - a[1]
+        ln = math.hypot(tx, td) or 1.0
+        nx, nd = -td / ln * width / 2, tx / ln * width / 2
+        left.append(proj(X + nx, D + nd, yh))
+        right.append(proj(X - nx, D - nd, yh))
+    poly(c, left + right[::-1], col, alpha=0.95)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    for edge in (left, right):              # low berms of pushed-up mud on both sides
+        for i in range(len(edge) - 1):
+            D = (gp[i][1] + gp[i + 1][1]) / 2
+            c.set_source_rgba(0.96, 0.91, 0.80, 0.95)
+            c.set_line_width(max(1.2, 9.0 / D))
+            c.move_to(*edge[i])
+            c.line_to(*edge[i + 1])
             c.stroke()
 
 
@@ -192,7 +203,7 @@ YH = H * 0.52
 
 # ------------------------------------------------------------------ 1. hook: a rock with a trail behind it
 
-HOOK_TRAIL = curve((-1.6, 12.0), (0.55, 2.1), 1.1)
+HOOK_TRAIL = curve((2.5, 3.5), (0.35, 2.1), 0.25)
 
 
 def hook(c, st):
@@ -200,8 +211,8 @@ def hook(c, st):
     camera(c, st, push=0.10, cy=H * 0.55)
     desert_bg(c, st, YH)
     playa(c, YH, seed=3)
-    trail(c, HOOK_TRAIL, YH, k=ease((st.since(1) - 0.2) / 1.6) if st.sent >= 1 else 0.0)
-    x, y, s = ground_rock(c, 0.55, 2.1, YH, size=1.0, seed=4)
+    trail(c, HOOK_TRAIL, YH, width=0.6, k=ease((st.since(1) - 0.2) / 1.6) if st.sent >= 1 else 0.0)
+    x, y, s = ground_rock(c, 0.35, 2.1, YH, size=1.0, seed=4)
     if st.sent == 0:
         legs(c, x, y, s, ease_out((st.t - 0.5) / 0.3), st.T)
         big_x(c, x, y - 40, 150, back_out((st.since(0) - 1.0) / 0.3))
@@ -218,8 +229,8 @@ def hook(c, st):
 
 # ------------------------------------------------------------------ 4. mystery: 700 lb, puzzling since the 1940s
 
-MYS_TRAIL = curve((1.9, 10.0), (0.35, 2.0), -0.9)
-FAR_ROCKS = [(-3.0, 5.0, 7, (-4.6, 12.0)), (2.4, 3.6, 8, (3.8, 10.5)), (-1.2, 3.2, 9, (-2.6, 8.5))]
+MYS_TRAIL = curve((2.3, 3.4), (0.35, 2.0), -0.2)
+FAR_ROCKS = [(-3.0, 5.0, 7, (-4.6, 6.2)), (2.4, 3.6, 8, (3.4, 4.6)), (-1.2, 3.2, 9, (-2.8, 4.4))]
 
 
 def mystery(c, st):
@@ -228,9 +239,9 @@ def mystery(c, st):
     desert_bg(c, st, YH)
     playa(c, YH, seed=5)
     for X, D, sd, (X0, D0) in FAR_ROCKS:
-        trail(c, curve((X0, D0), (X, D), 0.5 * (sd % 2 - 0.5)), YH, width=0.30)
+        trail(c, curve((X0, D0), (X, D), 0.5 * (sd % 2 - 0.5)), YH, width=0.42)
         ground_rock(c, X, D, YH, size=0.6, seed=sd)
-    trail(c, MYS_TRAIL, YH)
+    trail(c, MYS_TRAIL, YH, width=0.6)
     x, y, s = ground_rock(c, 0.35, 2.0, YH, size=1.0, seed=11)
     c.restore()
     gus(c, GUSX - 40, GUSY + 70, 0.9, talk=st.talk, t=st.T, look=0.7, arm="shrug" if st.sent == 1 else "point",
@@ -252,6 +263,22 @@ def mystery(c, st):
 POND_Y = H * 0.70           # mud surface in this side view
 
 
+def mud_section(c, mud):
+    sky(c, mud, shade(mud, 0.7), POND_Y, H)
+    for k_ in range(1, 5):                 # layers of old lake mud
+        c.set_source_rgba(*shade(mud, 0.82), 0.6)
+        c.set_line_width(5)
+        yy = POND_Y + k_ * 95
+        c.move_to(0, yy)
+        for xx in range(0, W + 40, 40):
+            c.line_to(xx, yy + 8 * math.sin(xx / 120 + k_))
+        c.stroke()
+    rng = random.Random(2)
+    for i in range(40):
+        circle(c, rng.random() * W, POND_Y + 30 + rng.random() * (H - POND_Y), 4 + rng.random() * 6, shade(mud, 0.8),
+               0.6)
+
+
 def pond(c, st):
     night = ease((st.since(1) + 0.1) / 0.9) if len(st.sstart) > 1 and st.sent >= 1 else 0.0
     rain = 1 - ease(night * 1.4)
@@ -268,19 +295,7 @@ def pond(c, st):
           amp=120, wl=380, phase=0.6, y_bottom=POND_Y)
     # mud cross-section
     mud = tuple(lerp(a, b, night * 0.6) for a, b in zip(MUD_DARK, (0.30, 0.28, 0.32)))
-    sky(c, mud, shade(mud, 0.7), POND_Y, H)
-    for k_ in range(1, 5):                 # layers of old lake mud
-        c.set_source_rgba(*shade(mud, 0.82), 0.6)
-        c.set_line_width(5)
-        yy = POND_Y + k_ * 95
-        c.move_to(0, yy)
-        for xx in range(0, W + 40, 40):
-            c.line_to(xx, yy + 8 * math.sin(xx / 120 + k_))
-        c.stroke()
-    rng = random.Random(2)
-    for i in range(40):
-        circle(c, rng.random() * W, POND_Y + 30 + rng.random() * (H - POND_Y), 4 + rng.random() * 6, shade(mud, 0.8),
-               0.6)
+    mud_section(c, mud)
     rx = W * 0.62
     rock(c, rx, POND_Y, 1.0, seed=4)
     # water rises while it rains
@@ -323,122 +338,111 @@ def pond(c, st):
     gus(c, gx + shiver, gy, gs, talk=st.talk, t=st.T, look=0.6, arm="shrug" if night > 0.5 else "point",
         brow=0.7 if night < 0.5 else -0.6, mood="flat" if night > 0.5 else "neutral")
     # labels
-    k = pop_in(st, st.sstart[0] + 2.4)
+    k = pop_in(st, st.sstart[0] + 3.4)
     if st.sent == 0 and k > 0:
         label_tag(c, rx, POND_Y - 250, "A FEW INCHES DEEP", k, size=44)
         arrow(c, rx + 150, POND_Y - 220, rx + 150, POND_Y - 72, k)
-        cue(st, st.sstart[0] + 2.4, "bubble")
+        cue(st, st.sstart[0] + 3.4, "bubble")
     if night > 0.3:
         k2 = pop_in(st, st.sstart[1] + 1.6)
         stat_card(c, W * 0.55, H * 0.43, "THIN ICE", "THINNER THAN A WINDOW", k2, big_size=110)
         cue(st, st.sstart[1] + 1.6, "pop")
 
 
-# ------------------------------------------------------------------ 6. push: top-down; ice cracks, drifts, shoves rocks
+# ------------------------------------------------------------------ 6. push: side view; ice cracks, drifts, shoves the rock
 
-GX, GY = 5, 9
-_GRID = None
-TOP_MUD = (0.80, 0.72, 0.58)
-
-
-def _grid():
-    global _GRID
-    if _GRID is None:
-        rng = random.Random(21)
-        x0, y0, cw, ch = -160, -160, (W + 320) / GX, (H + 320) / GY
-        pts = {}
-        for i in range(GX + 1):
-            for j in range(GY + 1):
-                pts[(i, j)] = (x0 + i * cw + rng.uniform(-0.25, 0.25) * cw, y0 + j * ch + rng.uniform(-0.25, 0.25) * ch)
-        drift = {(i, j): 0.92 + 0.16 * rng.random() for i in range(GX) for j in range(GY)}
-        _GRID = (pts, drift)
-    return _GRID
+DEPTH = 64                                  # a few inches of water over the mud
+ROCK_X = W * 0.47
+CRACKS = [W * 0.20, W * 0.72, W * 0.92]      # where the sheet splits (besides around the rock)
+GAP = 26
 
 
-TOP_ROCKS = [(263, 1064, 1), (527, 1244, 2), (527, 875, 3), (791, 1064, 5)]
-WIND = (0.876, -0.482)
+def ice_panel(c, x0, x1, y, bob):
+    """A floating ice panel seen from the side: a thin front face plus a sliver of its top."""
+    y = y + bob
+    top = [(x0, y - 8), (x1, y - 8), (x1 + 22, y - 24), (x0 + 22, y - 24)]
+    poly(c, top, (0.93, 0.98, 1.0), alpha=0.92, stroke=INK, lw=3)
+    front = [(x0, y - 8), (x1, y - 8), (x1, y + 12), (x0, y + 12)]
+    poly(c, front, ICE, alpha=0.88, stroke=INK, lw=3)
+    c.set_source_rgba(1, 1, 1, 0.9)
+    c.set_line_width(3)
+    c.move_to(x0 + 10, y - 2)
+    c.line_to(x1 - 10, y - 2)
+    c.stroke()
 
 
 def push(c, st):
-    pts, drift = _grid()
-    s1 = st.since(1) if len(st.sstart) > 1 else -1
-    move = 260 * ease(max(0.0, s1) / max(0.1, st.dur - st.sstart[1])) if s1 > 0 else 0.0
-    crack_k = ease((st.since(0) - 0.9) / 1.6)
+    n = len(st.sstart)
+    s0 = st.since(0)
+    s1 = st.since(1) if n > 1 else -1
+    s2 = st.since(2) if n > 2 else -1
+    crack_k = ease((s0 - 0.9) / 1.2)
+    drift = 110 * ease(s1 / 2.0) if s1 > 0 else 0.0                 # the breeze moves the loose sheets
+    shove = 190 * ease(s2 / max(0.5, st.dur - st.sstart[2] - 0.4)) if s2 > 0 else 0.0
+    rx = ROCK_X + shove
+    ws = POND_Y - DEPTH
     c.save()
-    camera(c, st, push=0.05, cy=H * 0.5)
-    sky(c, TOP_MUD, shade(TOP_MUD, 0.92), 0, H)
-    rng = random.Random(8)
-    c.set_source_rgba(*CRACK, 0.35)
-    c.set_line_width(3)
-    for i in range(70):
-        x, y = rng.random() * W, rng.random() * H
-        c.move_to(x, y)
-        c.line_to(x + rng.uniform(-90, 90), y + rng.uniform(-90, 90))
-    c.stroke()
-    c.set_source_rgba(0.45, 0.62, 0.78, 0.22)            # a few inches of water over the mud
-    c.rectangle(0, 0, W, H)
+    camera(c, st, push=0.05, cy=H * 0.6)
+    sky(c, DESERT_TOP, DESERT_BOT, 0, POND_Y)
+    sun_y = lerp(POND_Y - 160, H * 0.25, ease(s0 / 1.4))
+    sun(c, W * 0.80, sun_y, r=72, t=st.T)
+    hills(c, POND_Y - 120, (0.62, 0.48, 0.42), amp=120, wl=380, phase=0.6, y_bottom=POND_Y)
+    rock(c, rx, POND_Y + 14, 1.0, seed=4)                             # base sunk a little into the mud
+    mud = MUD_DARK
+    mud_section(c, mud)
+    if shove > 2:                                                      # the groove it leaves behind
+        poly(c, [(ROCK_X - 95, POND_Y), (rx - 95, POND_Y), (rx - 105, POND_Y + 14), (ROCK_X - 85, POND_Y + 14)],
+             shade(mud, 0.62))
+    # water
+    wave = lambda x: ws + 4 * math.sin(x / 60 + st.T * 2.5)
+    c.move_to(0, POND_Y)
+    for xx in range(0, W + 20, 20):
+        c.line_to(xx, wave(xx))
+    c.line_to(W, POND_Y)
+    c.close_path()
+    c.set_source_rgba(0.45, 0.62, 0.80, 0.6)
     c.fill()
-    dx, dy = move * WIND[0], move * WIND[1]
-    for x0, y0, sd in TOP_ROCKS:
-        if move > 1:
-            c.set_line_cap(cairo.LINE_CAP_ROUND)
-            for col, w in (((0.52, 0.44, 0.34), 104), ((0.93, 0.88, 0.78), 76)):
-                c.set_source_rgb(*col)
-                c.set_line_width(w)
-                c.move_to(x0, y0)
-                c.line_to(x0 + dx, y0 + dy)
-                c.stroke()
-        rng2 = random.Random(sd)
-        cx_, cy_ = x0 + dx, y0 + dy
-        pts_r = [(cx_ + math.cos(a) * 62 * (1 + rng2.uniform(-0.18, 0.18)),
-                  cy_ + math.sin(a) * 54 * (1 + rng2.uniform(-0.18, 0.18))) for a in [k * math.pi / 5 for k in range(10)]]
-        circle(c, cx_ + 10, cy_ + 12, 62, (0, 0, 0), alpha=0.25)
-        poly(c, pts_r, ROCK, stroke=INK, lw=6)
-        circle(c, cx_ - 16, cy_ - 18, 22, shade(ROCK, 1.5), alpha=0.7)
-    # ice panels
-    for i in range(GX):
-        for j in range(GY):
-            k = drift[(i, j)] if crack_k >= 1 else 1.0
-            ox, oy = dx * k, dy * k
-            q = [(x + ox, y + oy) for x, y in (pts[(i, j)], pts[(i + 1, j)], pts[(i + 1, j + 1)], pts[(i, j + 1)])]
-            poly(c, q, ICE, alpha=0.50)
-            if crack_k >= 1:
-                for col, w, a in ((INK, 10, 0.25), ((1, 1, 1), 5, 0.95)):
-                    poly(c, q, None, alpha=a, stroke=col, lw=w)
-    if 0 < crack_k < 1:                                  # cracks race across the sheet
-        c.set_line_cap(cairo.LINE_CAP_ROUND)
-        for col, w, a in ((INK, 10, 0.25), ((1, 1, 1), 5, 0.95)):
-            c.set_source_rgba(*col, a)
-            c.set_line_width(w)
-            for i in range(GX + 1):
-                for j in range(GY + 1):
-                    for (i2, j2) in ((i + 1, j), (i, j + 1)):
-                        if (i2, j2) not in pts:
-                            continue
-                        a_, b_ = pts[(i, j)], pts[(i2, j2)]
-                        f = min(1, max(0, crack_k * 2.2 - 0.12 * (i + j)))
-                        c.move_to(*a_)
-                        c.line_to(a_[0] + (b_[0] - a_[0]) * f, a_[1] + (b_[1] - a_[1]) * f)
-            c.stroke()
+    # ice: one sheet hugging the rock until it cracks, then panels
+    left_edge = rx - 98                                                # where the rock meets the waterline
+    right_edge = rx + 98
+    bob = lambda i: 3 * math.sin(st.T * 2.2 + i) * crack_k
+    if crack_k <= 0:
+        ice_panel(c, -60, left_edge, ws, 0)
+        ice_panel(c, right_edge, W + 60, ws, 0)
+    else:
+        g = GAP * crack_k
+        # left of the rock: the far-left panel and the pushing panel (they move with the rock)
+        lp = [(-60, CRACKS[0] - g), (CRACKS[0] + g, ROCK_X - 98)]
+        for i, (x0, x1) in enumerate(lp):
+            ice_panel(c, x0 + shove, x1 + shove, ws, bob(i))
+        # right of the rock: the breeze carries them off ahead of it
+        rp = [(ROCK_X + 98, CRACKS[1] - g), (CRACKS[1] + g, CRACKS[2] - g), (CRACKS[2] + g, W + 80)]
+        for i, (x0, x1) in enumerate(rp):
+            off = drift * (1 + 0.15 * i) + shove * 1.15
+            ice_panel(c, x0 + off, x1 + off, ws, bob(i + 3))
+        if crack_k < 1:                                                # the cracks flash white
+            for cx in CRACKS[:2]:
+                glow(c, cx + (shove if cx < ROCK_X else 0), ws, 70, (1, 1, 1), 0.9 * (1 - crack_k))
     cue(st, st.sstart[0] + 0.9, "slap")
-    sun(c, W * 0.12, H * 0.07, r=80, t=st.T)
+    if s2 > 0 and shove > 2:                                           # mud squishes ahead of the rock
+        glow(c, rx + 100, POND_Y - 6, 50, (0.95, 0.88, 0.70), 0.5)
     c.restore()
-    label_tag(c, W * 0.46, H * 0.245, "SUN CRACKS THE ICE", pop_in(st, st.sstart[0] + 1.2), size=46)
+    gs = 0.8
+    gus(c, W * 0.14, POND_Y - 345 * gs + 6, gs, talk=st.talk, t=st.T, look=0.6, arm="point", brow=0.5, mood="smile")
+    label_tag(c, W * 0.50, H * 0.37, "SUN CRACKS THE ICE", pop_in(st, st.sstart[0] + 1.2), size=56)
     if s1 > 0:
         ka = ease_out(s1 / 0.5)
-        for k_, (ax, ay) in enumerate(((W * 0.10, H * 0.47), (W * 0.42, H * 0.62))):
+        for k_, (ax, ay) in enumerate(((W * 0.30, ws - 150), (W * 0.62, ws - 230))):
             ph = (st.T * 0.8 + k_ * 0.5) % 1.0
-            x0, y0 = ax + ph * 110, ay - ph * 60
-            arrow(c, x0, y0, x0 + 190 * WIND[0], y0 + 190 * WIND[1], ka * min(1, 4 * (1 - ph)), col=(1, 1, 1), lw=12,
-                  head=32)
-        label_tag(c, W * 0.46, H * 0.245 + 90, "GENTLE BREEZE", pop_in(st, st.sstart[1] + 0.2), size=46,
+            x0 = ax + ph * 120
+            arrow(c, x0, ay, x0 + 170, ay, ka * min(1, 4 * (1 - ph)), col=(1, 1, 1), lw=12, head=32)
+        label_tag(c, W * 0.50, H * 0.37 + 105, "GENTLE BREEZE", pop_in(st, st.sstart[1] + 0.2), size=56,
                   bg=(0.12, 0.35, 0.60))
         cue(st, st.sstart[1] + 0.1, "whoosh")
-    if len(st.sstart) > 2 and st.since(2) > 0:
-        label_tag(c, W * 0.46, H * 0.245 + 180, "ICE SHOVES THE ROCKS", pop_in(st, st.sstart[2] + 0.5), size=46,
+    if s2 > 0:
+        label_tag(c, W * 0.50, H * 0.37 + 210, "ICE SHOVES THE ROCK", pop_in(st, st.sstart[2] + 0.5), size=56,
                   bg=(0.75, 0.15, 0.13))
         cue(st, st.sstart[2] + 0.5, "pop")
-    gus(c, W * 0.15, H * 0.645, 0.7, talk=st.talk, t=st.T, look=0.6, arm="point", brow=0.5, mood="smile")
 
 
 # ------------------------------------------------------------------ 7. gps: scientists' rocks, a long wait, 60+ rocks move
@@ -470,13 +474,13 @@ def gps(c, st):
     if s2 > 0:
         for X, D, sd in MANY:
             dx = 0.9 * slide
-            trail(c, [(X - 0.0, D), (X + dx, D - 0.15 * slide)], YH, width=0.26)
+            trail(c, [(X - 0.0, D), (X + dx, D - 0.15 * slide)], YH, width=0.3)
             ground_rock(c, X + dx, D - 0.15 * slide, YH, size=0.42, seed=sd)
         cue(st, st.sstart[2] + 0.2, "whoosh")
     for X, D, sd in sorted(GPS_ROCKS, key=lambda r: -r[1]):
         dx = 0.5 * slide
         if slide > 0:
-            trail(c, [(X, D), (X + dx, D - 0.1 * slide)], YH, width=0.36)
+            trail(c, [(X, D), (X + dx, D - 0.1 * slide)], YH, width=0.5)
         x, y, s = ground_rock(c, X + dx, D - 0.1 * slide, YH, size=0.8, seed=sd, gps=True, t=st.T)
         if st.sent == 0:
             label_tag(c, x, y - 230 * s, "GPS", pop_in(st, st.sstart[0] + 1.5 + 0.25 * (sd - 31)), size=34,
@@ -538,7 +542,7 @@ def wrap(c, st):
     camera(c, st, push=0.06, cy=H * 0.55)
     desert_bg(c, st, YH, top=SKY_DUSK[0], bot=SKY_DUSK[1], sun_xy=(W * 0.70, YH - 30))
     playa(c, YH, seed=9)
-    trail(c, curve((2.2, 9.0), (1.2, 3.0), 0.6), YH)
+    trail(c, curve((-0.7, 4.2), (1.2, 3.0), 0.2), YH, width=0.5)
     ground_rock(c, 1.2, 3.0, YH, size=0.7, seed=12)
     c.restore()
     if s1 <= 0:

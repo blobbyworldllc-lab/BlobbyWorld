@@ -150,31 +150,51 @@ def volcano(c, st):
     collapse = ease((s1 - 2.6) / 0.9) if s1 > 0 else 0.0
     fade = 1 - ease((s1 - 3.6) / 1.2) if s1 > 0 else 1.0
     c.save()
-    camera(c, st, push=0.06, cy=H * 0.45)
-    if 0 < s1 and 0.9 < s1 < 3.8:                       # the ground shakes
-        c.translate(9 * math.sin(st.T * 53), 6 * math.sin(st.T * 41))
+    camera(c, st, push=0.14, cy=H * 0.42)
+    amp = 3 + 4 * ease(st.t / 2.0) if s1 < 0.9 else (11 if s1 < 3.8 else 0)   # a rumble from the start
+    c.translate(amp * math.sin(st.T * 53), 0.7 * amp * math.sin(st.T * 41))
     top = tuple(lerp(a, b, erupt * fade * 0.6) for a, b in zip(DAY_TOP, (0.35, 0.25, 0.25)))
     sky(c, top, DAY_BOT, 0, BASE_Y)
     clouds(c, st.T, H * 0.20, n=3, alpha=0.6, speed=10, seed=6, scale=0.7)
-    ly, ry = H * 0.40, H * 0.40
-    rim_y = lerp(H * 0.40, H * 0.455, collapse)
-    mid_y = lerp(PEAK[1], H * 0.50, collapse)
-    pts = [(-100, BASE_Y), (_slope(-1, H * 0.48), H * 0.48), (_slope(-1, ly), rim_y),
-           (PEAK[0], mid_y), (_slope(1, ry), rim_y), (_slope(1, H * 0.48), H * 0.48), (W + 100, BASE_Y)]
-    if collapse > 0:                                     # the floor of the new bowl
-        pts = pts[:3] + [(PEAK[0] - 70, mid_y), (PEAK[0] + 70, mid_y)] + pts[4:]
+    rim_y = PEAK[1] + 0.40 * (BASE_Y - PEAK[1])          # the top 40% of the cone goes
+    lx, rx = _slope(-1, rim_y), _slope(1, rim_y)
+    floor_y = H * 0.545
+    mid_h = PEAK[1] + 0.20 * (BASE_Y - PEAK[1])
+    il = (lerp(_slope(-1, mid_h), lx + 110, collapse), lerp(mid_h, floor_y, collapse))
+    ir = (lerp(_slope(1, mid_h), rx - 110, collapse), lerp(mid_h, floor_y, collapse))
+    mid = (PEAK[0], lerp(PEAK[1], floor_y + 12, collapse))
+    pts = [(-100, BASE_Y), (lx, rim_y), il, mid, ir, (rx, rim_y), (W + 100, BASE_Y)]
     poly(c, pts, (0.46, 0.40, 0.42), stroke=INK, lw=6)
     if collapse < 1:                                     # snow cap
-        sy = H * 0.37
-        cap = [(_slope(-1, sy), sy + 10 * (1 - collapse)), (PEAK[0], mid_y), (_slope(1, sy), sy + 10)]
+        sy = PEAK[1] + 0.16 * (BASE_Y - PEAK[1])
+        cap = [(_slope(-1, sy), sy + 10), il if collapse > 0 else (PEAK[0], PEAK[1]), mid, ir if collapse > 0 else mid,
+               (_slope(1, sy), sy + 10)]
         poly(c, cap, SNOW, alpha=1 - collapse)
-    else:
-        for side in (-1, 1):
-            x = _slope(side, H * 0.40)
-            poly(c, [(x - 60, rim_y + 20), (x, rim_y), (x + 60, rim_y + 20)], SNOW)
-    if collapse > 0.05:
-        poly(c, [(_slope(-1, ly) + 20, rim_y + 6), (PEAK[0] - 60, mid_y - 4), (PEAK[0] + 60, mid_y - 4),
-                 (_slope(1, ry) - 20, rim_y + 6)], (0.30, 0.25, 0.27), alpha=collapse)
+    if collapse > 0.02:                                  # the far wall of the new bowl, seen over the near rim
+        far = [(lx, rim_y), (lx + 50, rim_y - 34 * collapse), (rx - 50, rim_y - 34 * collapse), (rx, rim_y), ir, mid, il]
+        poly(c, far, (0.30, 0.25, 0.27), alpha=collapse, stroke=INK, lw=5)
+        poly(c, [il, mid, ir, (ir[0] - 40, ir[1] + 4), (il[0] + 40, il[1] + 4)], (0.22, 0.18, 0.20), alpha=collapse)
+        for side, x in ((-1, lx), (1, rx)):
+            poly(c, [(x - 60, rim_y + 22), (x, rim_y - 2), (x + 60, rim_y + 22)], SNOW, alpha=collapse)
+        if collapse < 1:                                 # chunks of the old summit tumble in
+            rng = random.Random(9)
+            for i in range(10):
+                x0 = PEAK[0] + rng.uniform(-150, 150)
+                y0 = lerp(PEAK[1] + 40, floor_y - 20, ease(collapse * (1 + rng.random() * 0.5)))
+                r = 18 + 22 * rng.random()
+                poly(c, [(x0 - r, y0), (x0, y0 - r), (x0 + r, y0 + 4), (x0 + 4, y0 + r)], CLIFF_DARK, stroke=INK, lw=3)
+        if collapse < 1 or s1 < 4.6:                     # dust from the collapse
+            for i in range(7):
+                circle(c, lerp(lx + 60, rx - 60, i / 6), floor_y - 40 - 30 * math.sin(i * 1.7 + st.T), 70,
+                       (0.62, 0.56, 0.52), alpha=0.5 * min(collapse * 2, 1) * (1 - ease((s1 - 3.6) / 1.0)))
+    if s1 < 1.0:                                         # steam puffs from the summit from the very start
+        rng = random.Random(4)
+        for i in range(8):
+            ph = (st.T * 0.35 + i / 8) % 1.0
+            x = PEAK[0] + 30 * math.sin(i * 2.1) + ph * 160
+            y = PEAK[1] - 20 - ph * 300
+            circle(c, x, y, 26 + 60 * ph, (0.92, 0.92, 0.94), alpha=0.7 * (1 - ph) * min(1, st.t / 0.4))
+    mid_y = mid[1]
     # eruption: ash column and glow
     if erupt > 0 and fade > 0:
         a = erupt * fade
@@ -230,7 +250,7 @@ def fill(c, st):
     s1 = st.since(1) if n > 1 else -1
     s2 = st.since(2) if n > 2 else -1
     s3 = st.since(3) if n > 3 else -1
-    level = lerp(BBOT, H * 0.48, ease(s1 / 4.5)) if s1 > 0 else BBOT
+    level = lerp(BBOT, H * 0.50, ease(s1 / 4.5)) if s1 > 0 else BBOT
     precip = ease_out(s1 / 0.6) * (1 - ease(s2 / 1.0) if s2 > 0 else 1.0) if s1 > 0 else 0.0
     c.save()
     camera(c, st, push=0.05, cy=H * 0.5)
@@ -267,9 +287,9 @@ def fill(c, st):
     c.restore()
     # Wizard Island: a cone rising from the bowl floor
     ix = BX - 150
-    top_y = H * 0.455
-    cone = [(ix - 260, BBOT + 30), (ix - 70, top_y + 120), (ix - 40, top_y), (ix - 12, top_y + 16),
-            (ix + 12, top_y + 16), (ix + 40, top_y), (ix + 80, top_y + 120), (ix + 260, BBOT + 30)]
+    top_y = H * 0.452
+    cone = [(ix - 260, BBOT + 30), (ix - 120, top_y + 150), (ix - 45, top_y), (ix - 14, top_y + 18),
+            (ix + 14, top_y + 18), (ix + 45, top_y), (ix + 130, top_y + 150), (ix + 260, BBOT + 30)]
     c.save()
     c.move_to(BX - BRX, BTOP - 400)
     c.line_to(BX - BRX, BTOP)
@@ -337,8 +357,8 @@ def fill(c, st):
         cue(st, st.sstart[1], "slap")
     if s2 > 0 and s3 < 0:
         k = pop_in(st, st.sstart[2] + 0.5)
-        label_tag(c, ix + 140, H * 0.36, "A LITTLE VOLCANO", k, size=44, bg=(0.75, 0.15, 0.13))
-        arrow(c, ix + 60, H * 0.38, ix + 10, H * 0.44, k)
+        label_tag(c, ix + 140, H * 0.345, "A LITTLE VOLCANO", k, size=44, bg=(0.75, 0.15, 0.13))
+        arrow(c, ix + 90, H * 0.37, ix + 30, H * 0.44, k)
         cue(st, st.sstart[2] + 0.5, "pop")
     if s3 > 0:
         lx = W * 0.70
