@@ -1,0 +1,100 @@
+[
+ {
+  "painter": "hook",
+  "start": 0.0,
+  "dur": 5.67,
+  "lines": [
+   "Every lighthouse on this coast is quietly saying its own name.",
+   "You just have to know how to listen."
+  ]
+ },
+ {
+  "painter": "map",
+  "start": 5.67,
+  "dur": 4.56,
+  "lines": [
+   "North Carolina's Outer Banks have a nickname.",
+   "The Graveyard of the Atlantic."
+  ]
+ },
+ {
+  "painter": "deck",
+  "start": 10.24,
+  "dur": 7.56,
+  "lines": [
+   "Picture it.",
+   "You're the captain, it's pitch black, and the whole coast looks the same.",
+   "You spot a lighthouse.",
+   "But... which one?"
+  ]
+ },
+ {
+  "painter": "codes",
+  "start": 17.79,
+  "dur": 13.43,
+  "lines": [
+   "The trick?",
+   "Each one got its own blink.",
+   "Cape Hatteras flashes once every seven and a half seconds.",
+   "Cape Lookout, once every fifteen.",
+   "And Bodie Island? On, off, on... then dark for twenty-two and a half seconds."
+  ]
+ },
+ {
+  "painter": "chart",
+  "start": 31.22,
+  "dur": 4.23,
+  "lines": [
+   "Time the gap.",
+   "Check your chart.",
+   "Now you know exactly where you are."
+  ]
+ },
+ {
+  "painter": "day",
+  "start": 35.46,
+  "dur": 4.59,
+  "lines": [
+   "But in daytime, the lights were usually off.",
+   "So how do you tell them apart?"
+  ]
+ },
+ {
+  "painter": "paint",
+  "start": 40.04,
+  "dur": 10.49,
+  "lines": [
+   "Paint.",
+   "Cape Hatteras got spirals.",
+   "Cape Lookout, a checkerboard of diamonds.",
+   "Bodie Island, horizontal bands.",
+   "And Currituck Beach?",
+   "Plain red brick."
+  ]
+ },
+ {
+  "painter": "gag",
+  "start": 50.53,
+  "dur": 2.4,
+  "lines": [
+   "Which, to be fair, is also a look."
+  ]
+ },
+ {
+  "painter": "wrap",
+  "start": 52.93,
+  "dur": 5.26,
+  "lines": [
+   "Paint for the day, a blink for the night.",
+   "Every lighthouse is basically wearing a name tag."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 58.19,
+  "dur": 2.06,
+  "lines": [
+   "Follow for more tiny whys."
+  ]
+ }
+]
