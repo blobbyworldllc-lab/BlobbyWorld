@@ -535,7 +535,7 @@ class Lineup(Anim):
                     pill = pill.resize((max(1, int(pill.width * sc_)), max(1, int(pill.height * sc_)))).rotate(-5, expand=True,
                                                                                                     resample=Image.BICUBIC)
                     pill.putalpha(pill.getchannel("A").point(lambda v: int(v * min(1.0, kt * 1.5))))
-                    im.alpha_composite(pill, (int(cx - pill.width / 2), int(self.base_y - 2 * R - pill.height - 10)))
+                    im.alpha_composite(pill, (int(cx - pill.width / 2), int(self.base_y - 2 * R - pill.height - 26)))   # render QC r13: clear of the planet glow
         self.heading(im, self.spec.get("title", ""), t)
         return im.convert("RGB")
 
@@ -1216,7 +1216,8 @@ class ScoreCard(Anim):
         # render QC: badge (radius 96 with glow) stays 54 px inside the frame even after the 4% card push
         zx = self.W / 2 - (self.W / 2 - 54) / 1.045
         zy = self.H / 2 - (self.H / 2 - 54) / 1.045
-        return max(zx + 100, gx - R * 0.9 - 48), max(zy + 100, gy - R * 1.25 - 48)
+        # render QC r13: smaller badge (72 + 8 glow) sits 18 px further up-left, so 'TOTAL /100' clears the planet's glow
+        return max(zx + 82, gx - R * 0.9 - 66), max(zy + 82, gy - R * 1.25 - 66)
 
     def _row_imgs(self, key, label):
         if key not in self.cache:
@@ -1318,7 +1319,7 @@ class ScoreCard(Anim):
             tb = _text(f"{self.carry}", 64, 200, fill=WHITE, stroke=0)
             im.alpha_composite(tb, (int(cx - tb.width / 2), int(cy - tb.height / 2)))
             lt = _text("SO FAR", 24, 220, fill=(220, 225, 240), stroke=0)
-            im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 6)))
+            im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 14)))
         if self.t_total is not None and t >= self.t_total:
             k = ease_out((t - self.t_total) / self.count)
             raw, tot = self.sc.get("raw", 0), self.sc["total"]
@@ -1336,14 +1337,14 @@ class ScoreCard(Anim):
                 val = tot * k
             cx, cy = self._badge_xy(gx, gy)          # render QC: clear of the planet's limb
             cx += shake
-            rr = 88 * (0.6 + 0.4 * ease_out((t - self.t_total) / 0.4))
+            rr = 72 * (0.6 + 0.4 * ease_out((t - self.t_total) / 0.4))
             col = badge_color(tot)   # render QC: one colour while it counts, no amber flash
             d.ellipse([cx - rr - 8, cy - rr - 8, cx + rr + 8, cy + rr + 8], fill=col + (70,))
             d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=col + (255,), outline=WHITE + (255,), width=4)
-            tb = _text(f"{val:.0f}", 84 if val < 99.5 else 66, 220, fill=WHITE, stroke=0)
+            tb = _text(f"{val:.0f}", 72 if val < 99.5 else 56, 220, fill=WHITE, stroke=0)
             im.alpha_composite(tb, (int(cx - tb.width / 2), int(cy - tb.height / 2)))
             lt = _text("TOTAL /100", 26, 260, fill=(220, 225, 240), stroke=0)
-            im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 6)))
+            im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 14)))
         if self.sc.get("dealbreakers"):                          # first-time viewer: the rule lands as it is said
             br = self.sc.get("dealbreakers") or []
             if br and self.t_breaker is not None and t >= self.t_breaker and self.spec.get("breaker_note", True):
@@ -1394,7 +1395,7 @@ class ScoreCard(Anim):
             tb = _text(f"{self.sub * k:.0f}", 64, 200, fill=WHITE, stroke=0)
             im.alpha_composite(tb, (int(cx - tb.width / 2), int(cy - tb.height / 2)))
             lt = _text("SO FAR", 24, 220, fill=(220, 225, 240), stroke=0)
-            im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 6)))
+            im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 14)))
         pr = probe_sprite(46, t)
         im.alpha_composite(pr, (int(x1 - pr.width + 10), int(y0 - pr.height + 40)))
         return im.convert("RGB")
@@ -1744,7 +1745,7 @@ class BreakRoom(Anim):
                 self.bts = self.bts.crop(self.bts.getbbox())     # pill hugs the words, clear of the top-right note
             k2 = ease_out((t - 0.6) / 0.4)
             dd = ImageDraw.Draw(im, "RGBA")
-            bx, by = 24, (14 if not self.vertical else int(H * 0.085))
+            bx, by = W - 54 - self.bts.width - 28, (34 if not self.vertical else int(H * 0.085))   # render QC r13: top-right, inside the margin
             dd.rounded_rectangle([bx, by, bx + self.bts.width + 28, by + self.bts.height + 14], 14,
                                  fill=(255, 196, 70, int(235 * k2)) if self.mode == "break" else (235, 235, 235, int(235 * k2)))
             if k2 > 0.5:
@@ -1941,7 +1942,7 @@ class Brand(Anim):
                 a = ease((t - 0.8) / 0.5)
                 x = self.next.copy()
                 x.putalpha(x.getchannel("A").point(lambda v, a=a: int(v * a)))
-                im.alpha_composite(x, (int(nx - x.width / 2), int(by + bh + 50)))
+                im.alpha_composite(x, (int(nx - x.width / 2), int(by + bh + (50 if not self.vertical else 30))))   # render QC r13: 40 px over the Short's caption
         return im.convert("RGB")
 
 

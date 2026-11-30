@@ -1563,7 +1563,8 @@
          "planet": "water_world",
          "px": 26
         }
-       ]
+       ],
+       "max_revs": 1.0
       },
       "w": 1.1
      }
@@ -1625,7 +1626,7 @@
          "name": "An ice shell?",
          "radius": 1.0,
          "planet": "ice_shell",
-         "on": "hold"
+         "on": "might"
         },
         {
          "name": "A deep ocean?",

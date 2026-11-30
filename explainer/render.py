@@ -442,7 +442,7 @@ class Frame:
                     break
             self.cred = cb.crop(bb) if bb else cb
         self.reveal = self.kind == "chart" and not v.get("frames")
-        self.low = self.kind in ("chart", "map") or bool(self.anim and self.anim.low_caption) or bool(v.get("caption_low"))
+        self.low = self.kind in ("chart", "map", "stat") or bool(self.anim and self.anim.low_caption) or bool(v.get("caption_low"))
 
     def close(self):
         p = getattr(self, "proc", None)
@@ -976,7 +976,7 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                         im.paste(img, ((W - img.width) // 2, y), img)
                         break
                 if fr.cred:                       # rule 19: one small fixed top corner, clear of captions and cards
-                    im.paste(fr.cred, (W - fr.cred.width - 16, 10 if not vertical else int(H * 0.085)), fr.cred)
+                    im.paste(fr.cred, (W - fr.cred.width - 54, 34 if not vertical else int(H * 0.085)), fr.cred)
                 ff.stdin.write(im.tobytes())
                 last = im
             prev_last = fr.at(1.0)
