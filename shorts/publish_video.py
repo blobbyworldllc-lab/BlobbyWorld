@@ -4,7 +4,7 @@ Usage: python shorts/publish_video.py REQUEST_JSON RECORD_DIR
   REQUEST_JSON  channel/publish/<name>.json
                 {"video_id": "...", "channel": "Gus Asks Why", "title": "...", "approved": "<who/when>"}
 Refuses unless the signed-in channel matches, the video is on it and the title matches exactly.
-Changes only privacyStatus; title, description and tags stay as uploaded.
+Changes only privacyStatus (request "privacy": "public" by default, or "private"); title, description and tags stay as uploaded.
 """
 import json, sys, time
 from pathlib import Path
@@ -35,7 +35,10 @@ def main(req_path, record_dir):
     if v["snippet"]["title"] != req["title"]:
         print("refusing: title differs:", v["snippet"]["title"]); return 4
     st = dict(v["status"])
-    st["privacyStatus"] = "public"
+    want = req.get("privacy", "public")
+    if want not in ("public", "private"):
+        print("refusing: privacy must be public or private"); return 6
+    st["privacyStatus"] = want
     keep = {k: st[k] for k in ("privacyStatus", "selfDeclaredMadeForKids", "embeddable", "license",
                                "publicStatsViewable", "containsSyntheticMedia") if k in st}
     yt.videos().update(part="status", body={"id": req["video_id"], "status": keep}).execute()
@@ -46,7 +49,7 @@ def main(req_path, record_dir):
     print(json.dumps(out, indent=1))
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(out, indent=1))
-    return 0 if out["privacy"] == "public" else 5
+    return 0 if out["privacy"] == want else 5
 
 
 if __name__ == "__main__":
