@@ -10,5 +10,6 @@
   "s009_racetrack.json",
   "s010_crater_lake.json",
   "s011_flamingos.json"
- ]
+ ],
+ "retry": 1
 }

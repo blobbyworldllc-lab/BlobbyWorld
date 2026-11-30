@@ -123,8 +123,10 @@ def caption_chunks(scenes: list) -> list:
 _G = {}
 
 
-def _init(scenes, chunks, env):
+def _init(scenes, chunks, env, script=None):
     _G.update(scenes=scenes, chunks=chunks, env=env)
+    if script is not None:        # worker processes may start fresh (forkserver/spawn), so load the topic here too
+        load_topic(script)
 
 
 def render_frame(i: int):
@@ -403,7 +405,7 @@ def main():
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                             "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
     cues = []
-    with Pool(a.workers, initializer=_init, initargs=(scenes, chunks, env)) as pool:
+    with Pool(a.workers, initializer=_init, initargs=(scenes, chunks, env, script)) as pool:
         for i, (data, cc) in enumerate(pool.imap(render_frame, range(n_frames), chunksize=6)):
             enc.stdin.write(data)
             cues.extend(cc)
