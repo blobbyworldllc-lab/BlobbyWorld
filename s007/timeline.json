@@ -72,17 +72,17 @@
   ]
  },
  {
-  "painter": "s007_plate",
+  "painter": "s007_chain",
   "start": 46.31,
-  "dur": 5.37,
+  "dur": 7.22,
   "lines": [
-   "One hot spot, one moving sea floor.",
-   "And a line of islands, oldest to youngest."
+   "And the line keeps going.",
+   "More than 125 volcanoes, over 3,700 miles long."
   ]
  },
  {
   "painter": "end",
-  "start": 51.69,
+  "start": 53.54,
   "dur": 3.76,
   "lines": [
    "Follow. Next up: how rangers predict Old Faithful."
