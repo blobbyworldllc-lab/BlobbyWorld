@@ -1,0 +1,202 @@
+{
+ "id": "s007",
+ "module": "s007_hawaii_line",
+ "title": "Why are Hawaii's islands in a straight line?",
+ "description": "Hawaii's islands sit over a hot spot deep under the Pacific. The ocean floor slides northwest a few inches a year, carrying each volcano away while a new one grows over the hot spot, so the islands line up oldest to youngest.\n\nSources: U.S. Geological Survey, Hawaiian Volcano Observatory (Evolution of Hawaiian volcanoes; Volcano Watch: Island of Hawai'i sits at the end of a long, old chain of 125 volcanoes; Volcano Watch: Kamaʻehuakanaloa, formerly Lōʻihi).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "hawaii",
+  "volcanoes",
+  "geology",
+  "hot spot",
+  "science",
+  "why",
+  "how it works",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.usgs.gov/observatories/hvo/evolution-hawaiian-volcanoes",
+  "https://www.usgs.gov/news/volcano-watch-island-hawaii-sits-end-a-long-old-chain-125-volcanoes",
+  "https://www.usgs.gov/observatories/hvo/news/volcano-watch-kamaehuakanaloa-volcano-formerly-known-loihi-seamount",
+  "https://www.usgs.gov/news/volcano-watch-big-island-japan-only-63-million-years"
+ ],
+ "place": {
+  "name": "Hawaii",
+  "spoken": "Hawaii"
+ },
+ "scenes": [
+  {
+   "painter": "s007_hook",
+   "cap_y": 0.17,
+   "hi": [
+    "line",
+    "ducklings",
+    "nobody"
+   ],
+   "lines": [
+    "Why are Hawaii's islands lined up like ducklings?",
+    "Nobody put them there. The sea floor did."
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "s007_locator",
+   "locator": true,
+   "cap_y": 0.74,
+   "hi": [
+    "middle",
+    "pacific"
+   ],
+   "min_dur": 4.4,
+   "lines": [
+    "They sit way out in the middle of the Pacific."
+   ],
+   "map": {
+    "views": [
+     [
+      30.0,
+      -138.0,
+      74
+     ],
+     [
+      20.5,
+      -157.4,
+      6.2
+     ]
+    ],
+    "states": [
+     "Hawaii"
+    ],
+    "pin": [
+     19.6,
+     -155.5
+    ],
+    "label": "HAWAII",
+    "sub": "MIDDLE OF THE PACIFIC",
+    "pin_at": 0.6,
+    "cy": 0.4,
+    "us_lines": false,
+    "marks": [
+     [
+      "PACIFIC OCEAN",
+      12.0,
+      -140.0
+     ],
+     [
+      "CALIFORNIA",
+      37.5,
+      -114.5
+     ]
+    ]
+   }
+  },
+  {
+   "painter": "s007_plate",
+   "cap_y": 0.15,
+   "hi": [
+    "hot",
+    "spot",
+    "melts",
+    "volcano"
+   ],
+   "mode": "grow",
+   "lines": [
+    "Deep underneath sits a hot spot, where rock melts.",
+    "Magma pushes up and builds a volcano."
+   ]
+  },
+  {
+   "painter": "s007_plate",
+   "cap_y": 0.15,
+   "hi": [
+    "moving",
+    "inches",
+    "away",
+    "new"
+   ],
+   "mode": "slide",
+   "lines": [
+    "But the sea floor is moving northwest, a few inches a year.",
+    "So each volcano rides away, and a new one starts."
+   ]
+  },
+  {
+   "painter": "s007_candle",
+   "cap_y": 0.15,
+   "hi": [
+    "candle",
+    "paper",
+    "home"
+   ],
+   "lines": [
+    "It's like holding a candle under a sliding sheet of paper.",
+    "Please don't try this at home."
+   ]
+  },
+  {
+   "painter": "s007_ages",
+   "cap_y": 0.15,
+   "hi": [
+    "age",
+    "five",
+    "million",
+    "baby",
+    "active"
+   ],
+   "lines": [
+    "So the islands are in age order.",
+    "Kauai, about five million years old.",
+    "The Big Island? The baby. Its volcanoes are still active."
+   ]
+  },
+  {
+   "painter": "s007_plate",
+   "cap_y": 0.15,
+   "hi": [
+    "underwater",
+    "thousands"
+   ],
+   "lines": [
+    "And a new one is already growing underwater.",
+    "It won't reach the surface for thousands of years."
+   ],
+   "mode": "baby"
+  },
+  {
+   "painter": "s007_plate",
+   "cap_y": 0.15,
+   "hi": [
+    "hot",
+    "spot",
+    "moving",
+    "line"
+   ],
+   "lines": [
+    "One hot spot, one moving sea floor.",
+    "And a line of islands, oldest to youngest."
+   ],
+   "mode": "wrap"
+  },
+  {
+   "painter": "end",
+   "cap_y": 0.66,
+   "hi": [
+    "follow",
+    "old",
+    "faithful"
+   ],
+   "lines": [
+    "Follow. Next up: how rangers predict Old Faithful."
+   ],
+   "next": "OLD FAITHFUL:\nHOW DO THEY KNOW?"
+  }
+ ]
+}

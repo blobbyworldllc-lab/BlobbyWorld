@@ -1,0 +1,175 @@
+{
+ "id": "s010",
+ "module": "s010_crater_lake",
+ "title": "Why is Oregon's Crater Lake so blue?",
+ "description": "Crater Lake in Oregon is the deepest lake in the United States, filled only by rain and snow, with hardly anything else in the water. Water soaks up the reds and yellows in sunlight, and the blue gets scattered back up from the deep.\n\nSources: National Park Service (Crater Lake National Park FAQ, Introduction to Crater Lake, and Crater Lake nature pages).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "crater lake",
+  "oregon",
+  "national parks",
+  "science",
+  "why",
+  "volcano",
+  "geography",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.nps.gov/crla/faqs.htm",
+  "https://www.nps.gov/crla/planyourvisit/upload/Introduction-to-Crater-Lake-508.pdf",
+  "https://home.nps.gov/crla/learn/nature/crater-lake.htm"
+ ],
+ "place": {
+  "name": "Oregon",
+  "spoken": "Oregon"
+ },
+ "scenes": [
+  {
+   "painter": "s010_hook",
+   "cap_y": 0.15,
+   "hi": [
+    "oregon",
+    "blue",
+    "crayon"
+   ],
+   "lines": [
+    "Why is Crater Lake, in Oregon, this blue?",
+    "It's bluer than my crayon!"
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "locator",
+   "locator": true,
+   "cap_y": 0.74,
+   "hi": [
+    "deepest",
+    "lake"
+   ],
+   "min_dur": 4.2,
+   "lines": [
+    "It's the deepest lake in the United States."
+   ],
+   "map": {
+    "views": [
+     [
+      39.5,
+      -104.0,
+      42
+     ],
+     [
+      43.6,
+      -120.6,
+      7.5
+     ]
+    ],
+    "states": [
+     "Oregon"
+    ],
+    "pin": [
+     42.94,
+     -122.11
+    ],
+    "label": "CRATER LAKE",
+    "sub": "OREGON",
+    "pin_at": 0.6,
+    "cy": 0.38
+   }
+  },
+  {
+   "painter": "s010_volcano",
+   "cap_y": 0.15,
+   "hi": [
+    "volcano",
+    "mazama",
+    "collapsed",
+    "bowl"
+   ],
+   "lines": [
+    "It used to be a volcano, Mount Mazama.",
+    "About seventy-seven hundred years ago it erupted, and its top collapsed into a giant bowl."
+   ]
+  },
+  {
+   "painter": "s010_fill",
+   "cap_y": 0.15,
+   "hi": [
+    "river",
+    "rain",
+    "snow",
+    "island",
+    "volcano",
+    "deepest"
+   ],
+   "lines": [
+    "So which river fills it?",
+    "None! Just rain and snow.",
+    "Even that island is a little volcano.",
+    "Its deepest point is nineteen hundred and forty-three feet down."
+   ]
+  },
+  {
+   "painter": "s010_light",
+   "cap_y": 0.15,
+   "hi": [
+    "sunlight",
+    "color",
+    "reds",
+    "yellows",
+    "blue"
+   ],
+   "lines": [
+    "Here's the blue part. Sunlight carries every color.",
+    "Deep water soaks up the reds and yellows,",
+    "and the blue gets bounced back up to you."
+   ]
+  },
+  {
+   "painter": "s010_clear",
+   "cap_y": 0.15,
+   "hi": [
+    "hardly",
+    "disk",
+    "142"
+   ],
+   "lines": [
+    "And there's hardly anything else in the water to muddy it.",
+    "In 1997, a white disk was still visible 142 feet down."
+   ]
+  },
+  {
+   "painter": "s010_wrap",
+   "cap_y": 0.15,
+   "hi": [
+    "deep",
+    "clean",
+    "blue"
+   ],
+   "lines": [
+    "Super deep, super clean water.",
+    "That's the blue!"
+   ]
+  },
+  {
+   "painter": "end",
+   "cap_y": 0.72,
+   "hi": [
+    "follow",
+    "flamingos",
+    "pink"
+   ],
+   "lines": [
+    "Follow. Next up: why flamingos are pink."
+   ],
+   "next": "FLAMINGOS:\nWHY PINK?"
+  }
+ ]
+}

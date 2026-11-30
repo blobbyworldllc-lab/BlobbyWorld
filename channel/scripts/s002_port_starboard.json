@@ -1,0 +1,31 @@
+{
+ "id": "s002",
+ "module": "s002_port_starboard",
+ "title": "Why do sailors say port and starboard, not left and right?",
+ "description": "Left and right flip when you turn around, but port and starboard never change: facing the bow, port is left and starboard is right. Starboard comes from the steering oar early sailors hung on the right side, and port replaced larboard, the loading side, because larboard sounded too much like starboard.\n\nSources: NOAA National Ocean Service (\"What are port and starboard?\") and the U.S. Navigation Rules, Rule 21 (33 CFR 83.21).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": ["port and starboard", "sailing", "boats", "words", "history", "why", "how it works", "shorts"],
+ "sources": [
+  "https://oceanservice.noaa.gov/facts/port-starboard.html",
+  "https://www.law.cornell.edu/cfr/text/33/83.21",
+  "https://www.navcen.uscg.gov/sites/default/files/pdf/navRules/Rules20-31.pdf"
+ ],
+ "place": null,
+ "scenes": [
+  {"painter": "s002_hook", "cap_y": 0.15, "hi": ["port", "starboard", "left", "right", "oar"],
+   "lines": ["Why do sailors say port and starboard instead of left and right?", "Blame a giant oar."]},
+  {"painter": "opener", "nocap": true, "min_dur": 4.0, "lead": 0.35,
+   "lines": ["Gus Asks Why.", "Tiny questions, true answers."]},
+  {"painter": "s002_turn", "cap_y": 0.15, "hi": ["left", "around", "never", "port", "starboard"],
+   "lines": ["Here's the problem with left.", "Turn around, and it's on the other side.", "Port and starboard never change.", "Face the front: port is left, starboard is right."]},
+  {"painter": "s002_oar", "cap_y": 0.15, "hi": ["oar", "right-handed", "right", "steering", "starboard"],
+   "lines": ["Long ago, boats steered with a big oar.", "Most sailors were right-handed, so the oar went on the right.", "The steering side.", "In Old English, that became starboard."]},
+  {"painter": "s002_dock", "cap_y": 0.15, "hi": ["bigger", "oar", "other", "loading", "larboard"],
+   "lines": ["Then boats got bigger, and so did the oar.", "Good luck docking with that.", "So they tied up on the other side, the loading side.", "Larboard."]},
+  {"painter": "s002_gag", "cap_y": 0.15, "hi": ["storm", "larboard", "starboard", "close", "port"],
+   "lines": ["Now shout that in a storm.", "Larboard! Starboard!", "Yeah. Way too close.", "So larboard became port, the side that faced the port."]},
+  {"painter": "s002_lights", "cap_y": 0.15, "hi": ["red", "port", "green", "starboard", "never"],
+   "lines": ["Today, ships at night show a red light on port", "and a green light on starboard.", "Your left moves. Port never does."]},
+  {"painter": "end", "cap_y": 0.72, "hi": ["follow", "golden", "gate", "orange"],
+   "lines": ["Follow. Next up: why the Golden Gate Bridge is orange."], "next": "GOLDEN GATE:\nWHY ORANGE?"}
+ ]
+}

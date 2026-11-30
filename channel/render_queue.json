@@ -1,1 +1,14 @@
-{"scripts": ["s001b_lighthouses_nc.json"], "note": "fixes"}
+{
+ "scripts": [
+  "s002_port_starboard.json",
+  "s003_golden_gate.json",
+  "s004_liberty_green.json",
+  "s005_eiffel.json",
+  "s006_pentagon.json",
+  "s007_hawaii_line.json",
+  "s008_old_faithful.json",
+  "s009_racetrack.json",
+  "s010_crater_lake.json",
+  "s011_flamingos.json"
+ ]
+}

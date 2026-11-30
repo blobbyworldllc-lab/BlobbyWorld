@@ -1,0 +1,190 @@
+{
+ "id": "s008",
+ "module": "s008_old_faithful",
+ "title": "How do rangers predict Old Faithful in Yellowstone?",
+ "description": "Rangers at Yellowstone time each eruption of Old Faithful: a short eruption uses less water and heat, so the next one comes sooner, and a long one means a longer wait. About 90 percent of their predictions land within 10 minutes.\n\nSources: National Park Service (Yellowstone: Predicting Old Faithful; Explore Old Faithful; Old Faithful Geyser; Hydrothermal Features; Predict Old Faithful classroom activity).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "old faithful",
+  "yellowstone",
+  "geysers",
+  "national parks",
+  "science",
+  "why",
+  "how it works",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.nps.gov/features/yell/ofvec/exhibits/eruption/prediction/predict8.htm",
+  "https://www.nps.gov/features/yell/ofvec/exhibits/eruption/prediction/predict7.htm",
+  "https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+  "https://home.nps.gov/articles/old-faithful-geyser.htm",
+  "https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
+  "https://www.nps.gov/yell/learn/photosmultimedia/indepth-predictingoldfaithful.htm"
+ ],
+ "place": {
+  "name": "Yellowstone",
+  "spoken": "Yellowstone"
+ },
+ "scenes": [
+  {
+   "painter": "s008_hook",
+   "cap_y": 0.17,
+   "hi": [
+    "know",
+    "blow",
+    "hour"
+   ],
+   "lines": [
+    "How do rangers in Yellowstone know when Old Faithful will blow?",
+    "And no, it's not every hour."
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "locator",
+   "locator": true,
+   "cap_y": 0.74,
+   "hi": [
+    "wyoming",
+    "geysers",
+    "earth"
+   ],
+   "min_dur": 4.4,
+   "lines": [
+    "It's in Wyoming, home to more geysers than anywhere else on Earth."
+   ],
+   "map": {
+    "views": [
+     [
+      39.0,
+      -98.0,
+      40
+     ],
+     [
+      43.4,
+      -107.6,
+      11
+     ]
+    ],
+    "states": [
+     "Wyoming"
+    ],
+    "pin": [
+     44.4605,
+     -110.8281
+    ],
+    "label": "OLD FAITHFUL",
+    "sub": "YELLOWSTONE, WYOMING",
+    "pin_at": 0.6,
+    "cy": 0.38
+   }
+  },
+  {
+   "painter": "s008_pipe",
+   "cap_y": 0.15,
+   "hi": [
+    "hotter",
+    "boiling",
+    "weight",
+    "narrows"
+   ],
+   "mode": "build",
+   "lines": [
+    "Underground, water gets hotter than boiling.",
+    "But the weight above keeps it from boiling.",
+    "Near the top, the pipe narrows."
+   ]
+  },
+  {
+   "painter": "s008_pipe",
+   "cap_y": 0.15,
+   "hi": [
+    "steam",
+    "pressure",
+    "whoosh",
+    "180"
+   ],
+   "mode": "blow",
+   "lead": 0.1,
+   "lines": [
+    "Steam forms, pressure builds, and... whoosh!",
+    "Sometimes more than 180 feet high."
+   ]
+  },
+  {
+   "painter": "s008_myth",
+   "cap_y": 0.15,
+   "hi": [
+    "every",
+    "hour",
+    "never"
+   ],
+   "lines": [
+    "People think it goes off every hour.",
+    "It never did."
+   ]
+  },
+  {
+   "painter": "s008_trick",
+   "cap_y": 0.15,
+   "hi": [
+    "stopwatch",
+    "short",
+    "sooner",
+    "long",
+    "snack"
+   ],
+   "lines": [
+    "So rangers time the eruption itself.",
+    "A short one uses less water and heat, so the next comes sooner.",
+    "A long one? Go get a snack."
+   ]
+  },
+  {
+   "painter": "s008_score",
+   "cap_y": 0.15,
+   "hi": [
+    "nine",
+    "ten",
+    "minutes"
+   ],
+   "lines": [
+    "Nine times out of ten, they're right within ten minutes."
+   ]
+  },
+  {
+   "painter": "s008_wrap",
+   "cap_y": 0.15,
+   "hi": [
+    "hourly",
+    "faithful",
+    "1870"
+   ],
+   "lines": [
+    "Not hourly, but steady enough that an 1870 expedition named it Old Faithful."
+   ]
+  },
+  {
+   "painter": "end",
+   "cap_y": 0.66,
+   "hi": [
+    "follow",
+    "death",
+    "valley"
+   ],
+   "lines": [
+    "Follow. Next up: the rocks that move by themselves in Death Valley."
+   ],
+   "next": "DEATH VALLEY:\nROCKS THAT MOVE?"
+  }
+ ]
+}

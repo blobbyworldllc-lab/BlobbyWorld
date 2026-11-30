@@ -1,0 +1,34 @@
+{
+ "id": "s011",
+ "module": "s011_flamingos",
+ "title": "Why are flamingos pink? They aren't born that way",
+ "description": "Flamingos get their pink from carotenoids, the same pigments that color carrots and tomatoes, in the algae and tiny brine shrimp they eat. Chicks hatch grey and take a couple of years or more to turn pink, and parents can fade nearly white while feeding their chicks crop milk.\n\nSources: Smithsonian's National Zoo (\"Why are flamingos pink? And other flamingo facts\"), San Diego Zoo Wildlife Alliance (flamingo fact sheet), Los Angeles Zoo (flamingos) and Smithsonian Magazine (flamingos and make-up, from a study in Behavioral Ecology and Sociobiology).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": ["flamingos", "flamingo", "animals", "birds", "nature", "science", "why", "shorts"],
+ "sources": [
+  "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts",
+  "https://animals.sandiegozoo.org/node/68",
+  "https://lazoo.org/explore-your-zoo/our-animals/birds/flamingos",
+  "https://www.smithsonianmag.com/science-nature/pink-flamingoes-attract-mates-with-make-up-37749985/"
+ ],
+ "place": null,
+ "scenes": [
+  {"painter": "s011_hook", "cap_y": 0.15, "hi": ["pink", "born"],
+   "lines": ["Why are flamingos so pink?", "Weird part: they aren't born that way."]},
+  {"painter": "opener", "nocap": true, "min_dur": 4.0, "lead": 0.35,
+   "lines": ["Gus Asks Why.", "Tiny questions, true answers."]},
+  {"painter": "s011_chick", "cap_y": 0.15, "hi": ["grey", "fluffy", "straight", "pink"],
+   "lines": ["Flamingo chicks hatch grey and fluffy, with straight bills.", "So where does the pink come from?"]},
+  {"painter": "s011_eat", "cap_y": 0.15, "hi": ["upside", "down", "algae", "shrimp", "carotenoids", "carrots", "tomatoes"],
+   "lines": ["Lunch. Eaten upside down.", "They strain algae and tiny brine shrimp out of the water.", "Both are full of carotenoids,", "the same pigments that make carrots orange and tomatoes red."]},
+  {"painter": "s011_turn", "cap_y": 0.15, "hi": ["pink", "feathers", "couple", "years"],
+   "lines": ["Their bodies turn those pigments into pink feathers.", "Going fully pink takes a couple of years or more."]},
+  {"painter": "s011_gag", "cap_y": 0.15, "hi": ["carrots", "nope", "flamingo"],
+   "lines": ["So if Gus eats a mountain of carrots...", "Nope. Still not a flamingo."]},
+  {"painter": "s011_parents", "cap_y": 0.15, "hi": ["crop", "milk", "white", "back"],
+   "lines": ["Plot twist: parents feed their chicks crop milk,", "and fade until they're nearly white.", "The pink comes back once the chicks feed themselves."]},
+  {"painter": "s011_wrap", "cap_y": 0.15, "hi": ["brighter", "makeup", "eat"],
+   "lines": ["And brighter birds tend to have better luck finding a mate.", "Some even rub pigment onto their feathers, like makeup.", "Flamingos really are what they eat."]},
+  {"painter": "end", "cap_y": 0.72, "hi": ["follow", "school", "buses", "yellow"],
+   "lines": ["Follow. Next up: why school buses are yellow."], "next": "SCHOOL BUSES:\nWHY YELLOW?"}
+ ]
+}

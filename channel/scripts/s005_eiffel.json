@@ -1,0 +1,230 @@
+{
+ "id": "s005",
+ "module": "s005_eiffel",
+ "title": "Why does Paris keep repainting the Eiffel Tower?",
+ "description": "The Eiffel Tower in Paris is made of iron, and only its paint keeps the rust out, so it gets a fresh coat about every seven years: 20 times so far, about 60 tonnes of paint each time, mostly by hand. From 1968 to 2019 it was painted in three shades, darkest at the bottom, so it looked like one even colour; in 2019 it went back to the yellow-brown Gustave Eiffel chose.\n\nSources: Eiffel Tower official site, toureiffel.paris (Painting the Eiffel Tower; What colours has the Tower sported over the years; Major work to maintain the Tower) and the City of Paris, paris.fr (Les sept couleurs de la tour Eiffel).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "eiffel tower",
+  "paris",
+  "france",
+  "history",
+  "why",
+  "engineering",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.toureiffel.paris/en/the-monument/painting-eiffel-tower",
+  "https://www.toureiffel.paris/en/news/130-years/what-colors-has-tower-sported-over-years",
+  "https://www.toureiffel.paris/en/news/works/major-work-maintain-tower-future",
+  "https://www.paris.fr/pages/les-sept-couleurs-de-la-tour-eiffel-16827"
+ ],
+ "place": {
+  "name": "Paris",
+  "spoken": "Paris"
+ },
+ "scenes": [
+  {
+   "painter": "s005_hook",
+   "cap_y": 0.15,
+   "hi": [
+    "paris",
+    "repainting",
+    "darker",
+    "bottom"
+   ],
+   "lines": [
+    "Why does Paris keep repainting the Eiffel Tower?",
+    "And why was it once darker at the bottom?"
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "locator",
+   "locator": true,
+   "cap_y": 0.74,
+   "hi": [
+    "paris",
+    "france"
+   ],
+   "min_dur": 3.8,
+   "lines": [
+    "Here it is: Paris, France."
+   ],
+   "map": {
+    "views": [
+     [
+      49.5,
+      9.0,
+      42
+     ],
+     [
+      48.86,
+      2.3,
+      8
+     ]
+    ],
+    "countries": [
+     "France"
+    ],
+    "us_lines": false,
+    "pin": [
+     48.8584,
+     2.2945
+    ],
+    "label": "EIFFEL TOWER",
+    "sub": "PARIS, FRANCE",
+    "pin_at": 0.6,
+    "cy": 0.4,
+    "marks": [
+     [
+      "ATLANTIC",
+      46.5,
+      -9.5
+     ],
+     [
+      "EUROPE",
+      53.5,
+      20.0
+     ]
+    ]
+   }
+  },
+  {
+   "painter": "s005_iron",
+   "cap_y": 0.15,
+   "hi": [
+    "iron",
+    "rusts",
+    "paint",
+    "armor"
+   ],
+   "lines": [
+    "It's made of iron.",
+    "And iron rusts.",
+    "Paint is its armor."
+   ]
+  },
+  {
+   "painter": "s005_quote",
+   "cap_y": 0.72,
+   "hi": [
+    "eiffel",
+    "paint",
+    "longer"
+   ],
+   "lines": [
+    "Eiffel himself said it: the better the paint job, the longer it lasts."
+   ]
+  },
+  {
+   "painter": "s005_stats",
+   "cap_y": 0.72,
+   "hi": [
+    "seven",
+    "twenty",
+    "sixty",
+    "tonnes"
+   ],
+   "lines": [
+    "About every seven years, a fresh coat.",
+    "Twenty times so far.",
+    "Around sixty tonnes of paint, each time."
+   ]
+  },
+  {
+   "painter": "s005_crew",
+   "cap_y": 0.15,
+   "hi": [
+    "fifty",
+    "painters",
+    "hand",
+    "brushes"
+   ],
+   "lines": [
+    "About fifty painters, way up high.",
+    "Mostly by hand. With brushes!"
+   ]
+  },
+  {
+   "painter": "s005_gag",
+   "cap_y": 0.15,
+   "hi": [
+    "one",
+    "brush",
+    "first",
+    "leg"
+   ],
+   "lead": 0.2,
+   "lines": [
+    "Gus with one tiny brush?",
+    "Still on the first leg."
+   ]
+  },
+  {
+   "painter": "s005_shades",
+   "cap_y": 0.15,
+   "hi": [
+    "three",
+    "shades",
+    "darkest",
+    "lightest",
+    "one",
+    "color"
+   ],
+   "lines": [
+    "For about fifty years, it wore three shades of brown.",
+    "Darkest at the bottom, lightest at the top.",
+    "So the whole thing looked like one even color."
+   ]
+  },
+  {
+   "painter": "s005_payoff",
+   "cap_y": 0.15,
+   "hi": [
+    "2019",
+    "yellow-brown",
+    "eiffel's",
+    "olympics"
+   ],
+   "lines": [
+    "In 2019, it went back to Eiffel's own yellow-brown.",
+    "Just in time for the Paris Olympics."
+   ]
+  },
+  {
+   "painter": "s005_wrap",
+   "cap_y": 0.15,
+   "hi": [
+    "paint",
+    "rust",
+    "raincoat"
+   ],
+   "lines": [
+    "No paint? Rusty tower.",
+    "It's a raincoat it rebuys every seven years."
+   ]
+  },
+  {
+   "painter": "end",
+   "cap_y": 0.66,
+   "hi": [
+    "follow",
+    "pentagon",
+    "five"
+   ],
+   "lines": [
+    "Follow. Next up: why the Pentagon has five sides."
+   ],
+   "next": "PENTAGON:\nWHY 5 SIDES?"
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "id": "s006",
+ "module": "s006_pentagon",
+ "title": "Why does the Pentagon in Virginia have five sides?",
+ "description": "The Pentagon in Arlington, Virginia, has five sides because its first site, Arlington Farms, was boxed in by five roads, and the plan was drawn up over one weekend in July 1941. President Roosevelt then moved it about three-quarters of a mile south so it wouldn't block the view between Arlington Cemetery and Washington, and kept the five sides anyway.\n\nSources: National Park Service (The Pentagon, National Historic Landmark nomination), Pentagon Tours (History; Construction) and war.gov (10 things you probably didn't know about the Pentagon).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "pentagon",
+  "virginia",
+  "washington dc",
+  "history",
+  "architecture",
+  "why",
+  "shorts"
+ ],
+ "sources": [
+  "https://npgallery.nps.gov/GetAsset/78b603e7-43ac-4bc9-b86d-7de4f2f487a8",
+  "https://pentagontours.osd.mil/Tours/history.html",
+  "https://pentagontours.osd.mil/Tours/construction.jsp",
+  "https://www.war.gov/News/Feature-Stories/story/Article/1650913/10-things-you-probably-didnt-know-about-the-pentagon/"
+ ],
+ "place": {
+  "name": "Virginia",
+  "spoken": "Virginia"
+ },
+ "scenes": [
+  {
+   "painter": "s006_hook",
+   "cap_y": 0.15,
+   "hi": [
+    "five",
+    "sides",
+    "virginia",
+    "square"
+   ],
+   "lines": [
+    "Why does the Pentagon in Virginia have five sides?",
+    "Why not a nice, normal square?"
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "s006_locator",
+   "locator": true,
+   "cap_y": 0.74,
+   "hi": [
+    "arlington",
+    "virginia",
+    "washington"
+   ],
+   "min_dur": 4.6,
+   "lines": [
+    "It's in Arlington, Virginia, right next to Washington, D.C."
+   ],
+   "map": {
+    "views": [
+     [
+      38.0,
+      -96.0,
+      42
+     ],
+     [
+      38.87,
+      -77.06,
+      1.6
+     ]
+    ],
+    "states": [
+     "Virginia"
+    ],
+    "pin": [
+     38.8719,
+     -77.0563
+    ],
+    "label": "THE PENTAGON",
+    "sub": "ARLINGTON, VIRGINIA",
+    "pin_at": 0.6,
+    "cy": 0.42,
+    "label_side": -1,
+    "marks": [
+     [
+      "ATLANTIC",
+      33.5,
+      -72.5
+     ]
+    ]
+   }
+  },
+  {
+   "painter": "s006_rush",
+   "cap_y": 0.15,
+   "hi": [
+    "1941",
+    "giant",
+    "forty",
+    "thousand",
+    "monday"
+   ],
+   "lines": [
+    "July 1941. The military needs one giant office.",
+    "Room for forty thousand workers.",
+    "And the plan is due Monday!"
+   ]
+  },
+  {
+   "painter": "s006_land",
+   "cap_y": 0.15,
+   "hi": [
+    "five",
+    "roads",
+    "square",
+    "corner",
+    "sides"
+   ],
+   "lines": [
+    "The land they picked was boxed in by five roads.",
+    "So: a square, with one corner snipped off.",
+    "Five sides. Done in a weekend."
+   ]
+  },
+  {
+   "painter": "s006_move",
+   "cap_y": 0.12,
+   "hi": [
+    "view",
+    "roosevelt",
+    "south",
+    "five",
+    "sides"
+   ],
+   "lines": [
+    "Then, a problem: it would block the view from Arlington Cemetery to Washington.",
+    "So President Roosevelt moved it about three quarters of a mile south.",
+    "And kept the five sides anyway!"
+   ]
+  },
+  {
+   "painter": "s006_stats",
+   "cap_y": 0.15,
+   "hi": [
+    "sixteen",
+    "months",
+    "miles",
+    "seven",
+    "minutes"
+   ],
+   "lines": [
+    "It went up in just sixteen months.",
+    "Seventeen and a half miles of corridors.",
+    "Yet the farthest walk inside takes about seven minutes."
+   ]
+  },
+  {
+   "painter": "s006_wrap",
+   "cap_y": 0.15,
+   "hi": [
+    "roads",
+    "weekend",
+    "sides",
+    "forever"
+   ],
+   "lines": [
+    "Five roads, one wild weekend, five sides forever."
+   ]
+  },
+  {
+   "painter": "end",
+   "cap_y": 0.66,
+   "hi": [
+    "follow",
+    "hawaii's",
+    "line"
+   ],
+   "lines": [
+    "Follow. Next up: why Hawaii's islands sit in a line."
+   ],
+   "next": "HAWAII:\nWHY IN A LINE?"
+  }
+ ]
+}
