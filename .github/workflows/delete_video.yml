@@ -34,6 +34,7 @@ jobs:
           ALL_SECRETS: ${{ toJSON(secrets) }}
         run: |
           for r in channel/deletes/*.json; do
+            [ -e "$r" ] || continue
             python shorts/delete_video.py "$r" ../out
           done
       - name: Record on shorts-output

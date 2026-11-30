@@ -41,7 +41,13 @@ def main(req_path, record_dir):
     if v["status"].get("privacyStatus") != "private":
         print("refusing: video is not private"); return 6
     yt.videos().delete(id=req["video_id"]).execute()
-    gone = not yt.videos().list(part="id", id=req["video_id"]).execute().get("items", [])
+    import time
+    gone = False
+    for _ in range(12):  # YouTube can list a deleted video for a short while
+        time.sleep(10)
+        gone = not yt.videos().list(part="id", id=req["video_id"]).execute().get("items", [])
+        if gone:
+            break
     out = {"video_id": req["video_id"], "channel": [c["snippet"]["title"] for c in me],
            "title": req["title"], "deleted": gone}
     print(json.dumps(out, indent=1))
