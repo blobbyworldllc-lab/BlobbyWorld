@@ -1,0 +1,24 @@
+{
+ "id": "s002",
+ "title": "Why do sailors say port and starboard, not left and right?",
+ "description": "Left and right flip when you turn around, but port and starboard never change: facing the bow, port is left and starboard is right. Starboard comes from the steering oar early sailors hung on the right side, and port replaced larboard, the loading side, because larboard sounded too much like starboard.\n\nSources: NOAA National Ocean Service (\"What are port and starboard?\") and the U.S. Navigation Rules, Rule 21 (33 CFR 83.21).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "port and starboard",
+  "sailing",
+  "boats",
+  "words",
+  "history",
+  "why",
+  "how it works",
+  "shorts"
+ ],
+ "sources": [
+  "https://oceanservice.noaa.gov/facts/port-starboard.html",
+  "https://www.law.cornell.edu/cfr/text/33/83.21",
+  "https://www.navcen.uscg.gov/sites/default/files/pdf/navRules/Rules20-31.pdf"
+ ],
+ "made_for_kids": false,
+ "privacy": "private",
+ "altered_or_synthetic": true,
+ "place": null
+}

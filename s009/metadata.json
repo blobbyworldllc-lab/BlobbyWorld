@@ -1,0 +1,28 @@
+{
+ "id": "s009",
+ "title": "How do Death Valley's rocks move by themselves?",
+ "description": "On Racetrack Playa in Death Valley National Park, California, winter rain makes a shallow pond that freezes into thin ice; when the sun breaks it up, a light breeze pushes the floating ice panels, and they shove the rocks across the slick mud. Scientists saw and recorded it for the first time in December 2013.\n\nSources: National Park Service (Death Valley: Racetrack Playa and the sailing stones news release), Norris et al. 2014 in PLOS ONE, and Scripps Institution of Oceanography.\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "death valley",
+  "racetrack playa",
+  "sailing stones",
+  "science",
+  "why",
+  "california",
+  "national parks",
+  "shorts"
+ ],
+ "sources": [
+  "https://nps.gov/deva/learn/news/racetrack.htm",
+  "https://home.nps.gov/deva/planyourvisit/the-racetrack.htm",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4146553",
+  "https://scripps.ucsd.edu/news/mystery-solved-sailing-stones-death-valley-seen-action-first-time"
+ ],
+ "made_for_kids": false,
+ "privacy": "private",
+ "altered_or_synthetic": true,
+ "place": {
+  "name": "Death Valley",
+  "spoken": "Death Valley"
+ }
+}

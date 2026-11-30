@@ -1,0 +1,82 @@
+[
+ {
+  "painter": "s002_hook",
+  "start": 0.0,
+  "dur": 5.32,
+  "lines": [
+   "Why do sailors say port and starboard instead of left and right?",
+   "Blame a giant oar."
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.32,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "s002_turn",
+  "start": 9.32,
+  "dur": 8.59,
+  "lines": [
+   "Here's the problem with left.",
+   "Turn around, and it's on the other side.",
+   "Port and starboard never change.",
+   "Face the front: port is left, starboard is right."
+  ]
+ },
+ {
+  "painter": "s002_oar",
+  "start": 17.92,
+  "dur": 9.17,
+  "lines": [
+   "Long ago, boats steered with a big oar.",
+   "Most sailors were right-handed, so the oar went on the right.",
+   "The steering side.",
+   "In Old English, that became starboard."
+  ]
+ },
+ {
+  "painter": "s002_dock",
+  "start": 27.09,
+  "dur": 8.3,
+  "lines": [
+   "Then boats got bigger, and so did the oar.",
+   "Good luck docking with that.",
+   "So they tied up on the other side, the loading side.",
+   "Larboard."
+  ]
+ },
+ {
+  "painter": "s002_gag",
+  "start": 35.4,
+  "dur": 7.88,
+  "lines": [
+   "Now shout that in a storm.",
+   "Larboard! Starboard!",
+   "Yeah. Way too close.",
+   "So larboard became port, the side that faced the port."
+  ]
+ },
+ {
+  "painter": "s002_lights",
+  "start": 43.28,
+  "dur": 6.46,
+  "lines": [
+   "Today, ships at night show a red light on port",
+   "and a green light on starboard.",
+   "Your left moves. Port never does."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 49.73,
+  "dur": 3.88,
+  "lines": [
+   "Follow. Next up: why the Golden Gate Bridge is orange."
+  ]
+ }
+]

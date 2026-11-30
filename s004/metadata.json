@@ -1,0 +1,29 @@
+{
+ "id": "s004",
+ "title": "Why is New York's Statue of Liberty green?",
+ "description": "The Statue of Liberty in New York Harbor is made of copper, the same metal as a penny, and was brown when it was dedicated in 1886. Air and water slowly turned the copper into a green patina over about 30 years, and that patina protects the copper underneath.\n\nSources: National Park Service, Statue of Liberty National Monument (Statue of Liberty Facts; Statue Statistics; Frequently Asked Questions; The French Connection).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "statue of liberty",
+  "new york",
+  "copper",
+  "patina",
+  "history",
+  "science",
+  "why",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm",
+  "https://home.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+  "https://www.nps.gov/stli/faqs.htm",
+  "https://home.nps.gov/stli/planyourvisit/frequently-asked-questions-statue-of-liberty.htm",
+  "https://www.nps.gov/stli/learn/historyculture/the-french-connection.htm"
+ ],
+ "made_for_kids": false,
+ "privacy": "private",
+ "altered_or_synthetic": true,
+ "place": {
+  "name": "New York",
+  "spoken": "New York"
+ }
+}

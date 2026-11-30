@@ -1,0 +1,86 @@
+[
+ {
+  "painter": "s011_hook",
+  "start": 0.0,
+  "dur": 4.3,
+  "lines": [
+   "Why are flamingos so pink?",
+   "Weird part: they aren't born that way."
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 4.3,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "s011_chick",
+  "start": 8.3,
+  "dur": 5.51,
+  "lines": [
+   "Flamingo chicks hatch grey and fluffy, with straight bills.",
+   "So where does the pink come from?"
+  ]
+ },
+ {
+  "painter": "s011_eat",
+  "start": 13.81,
+  "dur": 10.46,
+  "lines": [
+   "Lunch. Eaten upside down.",
+   "They strain algae and tiny brine shrimp out of the water.",
+   "Both are full of carotenoids,",
+   "the same pigments that make carrots orange and tomatoes red."
+  ]
+ },
+ {
+  "painter": "s011_turn",
+  "start": 24.26,
+  "dur": 5.79,
+  "lines": [
+   "Their bodies turn those pigments into pink feathers.",
+   "Going fully pink takes a couple of years or more."
+  ]
+ },
+ {
+  "painter": "s011_gag",
+  "start": 30.06,
+  "dur": 4.57,
+  "lines": [
+   "So if Gus eats a mountain of carrots...",
+   "Nope. Still not a flamingo."
+  ]
+ },
+ {
+  "painter": "s011_parents",
+  "start": 34.63,
+  "dur": 7.94,
+  "lines": [
+   "Plot twist: parents feed their chicks crop milk,",
+   "and fade until they're nearly white.",
+   "The pink comes back once the chicks feed themselves."
+  ]
+ },
+ {
+  "painter": "s011_wrap",
+  "start": 42.57,
+  "dur": 8.38,
+  "lines": [
+   "And brighter birds tend to have better luck finding a mate.",
+   "Some even rub pigment onto their feathers, like makeup.",
+   "Flamingos really are what they eat."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 50.95,
+  "dur": 3.13,
+  "lines": [
+   "Follow. Next up: why school buses are yellow."
+  ]
+ }
+]

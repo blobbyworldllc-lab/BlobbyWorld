@@ -1,0 +1,28 @@
+{
+ "id": "s007",
+ "title": "Why are Hawaii's islands in a straight line?",
+ "description": "Hawaii's islands sit over a hot spot deep under the Pacific. The ocean floor slides northwest a few inches a year, carrying each volcano away while a new one grows over the hot spot, so the islands line up oldest to youngest.\n\nSources: U.S. Geological Survey, Hawaiian Volcano Observatory (Evolution of Hawaiian volcanoes; Volcano Watch: Island of Hawai'i sits at the end of a long, old chain of 125 volcanoes; Volcano Watch: Kama\u02bbehuakanaloa, formerly L\u014d\u02bbihi).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "hawaii",
+  "volcanoes",
+  "geology",
+  "hot spot",
+  "science",
+  "why",
+  "how it works",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.usgs.gov/observatories/hvo/evolution-hawaiian-volcanoes",
+  "https://www.usgs.gov/news/volcano-watch-island-hawaii-sits-end-a-long-old-chain-125-volcanoes",
+  "https://www.usgs.gov/observatories/hvo/news/volcano-watch-kamaehuakanaloa-volcano-formerly-known-loihi-seamount",
+  "https://www.usgs.gov/news/volcano-watch-big-island-japan-only-63-million-years"
+ ],
+ "made_for_kids": false,
+ "privacy": "private",
+ "altered_or_synthetic": true,
+ "place": {
+  "name": "Hawaii",
+  "spoken": "Hawaii"
+ }
+}

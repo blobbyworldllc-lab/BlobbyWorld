@@ -1,0 +1,30 @@
+{
+ "id": "s008",
+ "title": "How do rangers predict Old Faithful in Yellowstone?",
+ "description": "Rangers at Yellowstone time each eruption of Old Faithful: a short eruption uses less water and heat, so the next one comes sooner, and a long one means a longer wait. About 90 percent of their predictions land within 10 minutes.\n\nSources: National Park Service (Yellowstone: Predicting Old Faithful; Explore Old Faithful; Old Faithful Geyser; Hydrothermal Features; Predict Old Faithful classroom activity).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "old faithful",
+  "yellowstone",
+  "geysers",
+  "national parks",
+  "science",
+  "why",
+  "how it works",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.nps.gov/features/yell/ofvec/exhibits/eruption/prediction/predict8.htm",
+  "https://www.nps.gov/features/yell/ofvec/exhibits/eruption/prediction/predict7.htm",
+  "https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+  "https://home.nps.gov/articles/old-faithful-geyser.htm",
+  "https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
+  "https://www.nps.gov/yell/learn/photosmultimedia/indepth-predictingoldfaithful.htm"
+ ],
+ "made_for_kids": false,
+ "privacy": "private",
+ "altered_or_synthetic": true,
+ "place": {
+  "name": "Yellowstone",
+  "spoken": "Yellowstone"
+ }
+}
