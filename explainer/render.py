@@ -159,7 +159,7 @@ def narrate(scenes: list) -> None:
                 for text, s0, s1 in sents:          # press the button as the voice says "subscribe"
                     i = text.lower().find("subscribe")
                     if i >= 0:
-                        bs["press_at"] = round(max(0.3, s0 + (s1 - s0) * i / max(1, len(text)) + 0.2 - off), 2)
+                        bs["press_at"] = round(max(0.9, s0 + (s1 - s0) * i / max(1, len(text)) + 0.2 - off), 2)
                         break
 
 

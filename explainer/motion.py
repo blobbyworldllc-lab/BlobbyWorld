@@ -846,6 +846,13 @@ class Orbits(Anim):
             w = 2 * np.pi * revs * s / fastest / self.dur
             g = Globe(self.surf.get(it.get("planet", "mercury")), int(it.get("px", 18)), spin=0.2)
             self.items.append((it, r, w, rng.uniform(0, 6.28), g))
+        # render QC r17: at full zoom the outer orbit and its planet stay inside the safe area (a Short keeps
+        # clear of the app's side buttons too)
+        lim = self.W / 2 - (120 if self.vertical else 60)
+        ext = max((r * 1.08 + g.R * 1.28 for it, r, w, p0, g in self.items), default=0)
+        if ext > lim:
+            f = lim / ext
+            self.items = [(it, r * f, w, p0, g) for it, r, w, p0, g in self.items]
         self.star = star_sprite(self.H * 0.035, tuple(sp.get("star_color", (255, 225, 170))), glow=1.6, seed=self.seed)
         self.binary = sp.get("binary")          # {"ratio": star B size, "sep": share of the planet orbit, "rate": x planet speed}
         if self.binary:
@@ -968,6 +975,58 @@ class Orbits(Anim):
         self._slots = slots
         return slots
 
+    def _bodies(self, t):
+        """Where every planet and star is at time t: (x, y, radius) on screen."""
+        u = t / self.dur
+        z = 1.0 + 0.08 * ease(u)
+        tl = (0.24 + 0.2 * ease(u)) * (1.0 if not self.vertical else 1.6)
+        yaw = 0.35 * ease(u)
+        out = []
+        for it, r, w, p0, g in self.items:
+            ph = p0 + w * t + yaw
+            out.append((self.cx + r * z * math.cos(ph), self.cy + r * z * tl * math.sin(ph), g.R * (1.0 + 0.28 * math.sin(ph))))
+        def rad(spr):
+            c = self.__dict__.setdefault("_srad", {})
+            if id(spr) not in c:
+                bb = spr.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox()
+                c[id(spr)] = (max(bb[2] - bb[0], bb[3] - bb[1]) / 2) if bb else spr.width / 4
+            return c[id(spr)]
+        if not self.binary:
+            stars = [(self.cx, self.cy, rad(self.star))]
+        else:
+            m = self.binary.get("mass_ratio", 0.29)
+            ph = self.bw * t
+            ra, rb = self.bsep * m / (1 + m), self.bsep / (1 + m)
+            stars = [(self.cx - ra * math.cos(ph), self.cy - ra * tl * math.sin(ph), rad(self.star)),
+                     (self.cx + rb * math.cos(ph), self.cy + rb * tl * math.sin(ph), rad(self.star_b))]
+        return out, stars
+
+    def _pointer_clear(self, k, t):
+        """first-time viewer r17: a name's pointer never runs through a star or another planet. 1 = clear path,
+        fading to 0 over 0.3 s around any moment the straight line would cross one."""
+        sl = self._label_slots().get(("p", k))
+        if not sl:
+            return 0.0
+        tb, lx, ly = sl
+        a = 1.0
+        for s_ in (-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3):
+            ts = min(max(t + s_, 0.0), self.dur)
+            pl, stars = self._bodies(ts)
+            x, y, R = pl[k]
+            vx, vy = x - lx, y - ly
+            L2 = vx * vx + vy * vy or 1.0
+            hit = False
+            for j, (bx, by, br) in enumerate(pl + stars):
+                if j == k:
+                    continue
+                q = max(0.0, min(1.0, ((bx - lx) * vx + (by - ly) * vy) / L2))
+                if math.hypot(lx + q * vx - bx, ly + q * vy - by) < br + 8:
+                    hit = True
+                    break
+            if hit:
+                a = min(a, abs(s_) / 0.3)
+        return a
+
     def _pointer(self, im, lx, ly, tb, x, y, R, a=1.0):
         """A thin line from the name's pill edge to the planet's rim."""
         hw, hh = tb.width / 2 + 12, tb.height / 2 + 4
@@ -1039,7 +1098,9 @@ class Orbits(Anim):
         for depth, it, g, trail, sc, ph, rz in planets:  # render QC r16: pointers first, so planets sit on top of them
             sl = slots.get(("p", kof[id(it)]))
             if sl and not it.get("nolabel"):
-                self._pointer(im, sl[1], sl[2], sl[0], trail[0][0], trail[0][1], g.R * sc)
+                pa = self._pointer_clear(kof[id(it)], t)
+                if pa > 0:
+                    self._pointer(im, sl[1], sl[2], sl[0], trail[0][0], trail[0][1], g.R * sc, pa)
         for tb, zx, zy, zi, r1, za in zone_labs:
             sl = slots.get(("z", zi))
             if sl:                                       # to the nearest point of the zone's outer edge
@@ -1063,6 +1124,9 @@ class Orbits(Anim):
                     d.line([trail[k], trail[k + 1]], fill=(255, 220, 150, int((160 if depth > 0 else 90) * (1 - k / 25))), width=3)
                 x, y = trail[0]
                 paste_center(im, g.render(t), x, y, sc)
+                if not it.get("nolabel") and len(self.items) > 1:   # first-time viewer r17: the named planet is ringed
+                    rr_ = g.R * sc + 7
+                    ImageDraw.Draw(im, "RGBA").ellipse([x - rr_, y - rr_, x + rr_, y + rr_], outline=(235, 240, 255, 210), width=2)
                 if not it.get("nolabel"):                # render QC: a crowded Short labels only the planet it is about
                     labels.append((it["name"], x, y, g.R * sc, ph, rz))
         star_lab = _text(self.spec.get("star", "Star") if self.binary else "Star: " + self.spec.get("star", "Star"),

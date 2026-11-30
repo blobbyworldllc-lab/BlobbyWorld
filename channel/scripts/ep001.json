@@ -480,7 +480,8 @@
     "zoom": [
      1.2,
      1.0
-    ]
+    ],
+    "note": "Imagined look"
    },
    "w": 0.7,
    "start_on": "Guess"
@@ -771,7 +772,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "1995. Two astronomers from Geneva find a planet around a star like our Sun. A giant, about half as heavy as Jupiter or a bit more, with a year of about four days.",
+   "narration": "Let's start where the hunt began. 1995. Two astronomers from Geneva find a planet around a star like our Sun. A giant, about half as heavy as Jupiter or a bit more, with a year of about four days.",
    "sources": [
     "s4",
     "s5",
@@ -1149,7 +1150,7 @@
         1.6,
         1.95
        ],
-       "label": "Our Sun's habitable zone",
+       "label": "Where our Sun's zone would be",
        "color": [
         120,
         170,
@@ -2541,7 +2542,8 @@
         "zoom": [
          1.2,
          1.0
-        ]
+        ],
+        "note": "Imagined look"
        },
        "w": 0.6
       }
