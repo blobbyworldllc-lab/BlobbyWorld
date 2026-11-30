@@ -51,6 +51,19 @@ def ease_out(x):
     return 1 - (1 - x) ** 3
 
 
+def _soft(im, draw_fn):
+    """render QC r21: on an RGBA frame ImageDraw replaces pixels and ignores the fill's alpha, so a fading line
+    showed at full strength until it vanished. Draw on a clear layer and composite it, so alpha really fades."""
+    if im.mode != "RGBA":
+        draw_fn(ImageDraw.Draw(im, "RGBA"))
+        return
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    draw_fn(ImageDraw.Draw(lay))
+    bb = lay.getbbox()
+    if bb:
+        im.alpha_composite(lay.crop(bb), (bb[0], bb[1]))
+
+
 def _pill(im, tb, cx, top, pad=(12, 4)):
     """A label on a dark rounded pill, centred on cx, its top at `top`."""
     tb = tb.crop(tb.getbbox() or (0, 0, 1, 1))
@@ -1172,8 +1185,8 @@ class Orbits(Anim):
         ex, ey = lx + vx * k, ly + vy * k
         if vl - k * vl < R + 14:
             return
-        ImageDraw.Draw(im, "RGBA").line([(ex, ey), (x - vx / vl * (R + 4), y - vy / vl * (R + 4))],
-                                        fill=(235, 240, 255, int(150 * a)), width=2)
+        _soft(im, lambda d: d.line([(ex, ey), (x - vx / vl * (R + 4), y - vy / vl * (R + 4))],
+                                   fill=(235, 240, 255, int(150 * a)), width=2))
 
     def _star_lab_dy(self) -> float:
         """render QC: the star label sits below the lowest point star B reaches, glow included, plus 24 px."""
@@ -1268,7 +1281,7 @@ class Orbits(Anim):
                                for q in planets if q[1] is not it), default=1e9)
                     ra_ = max(0.0, min(1.0, (gap - 4) / 14))   # render QC r18: the ring fades as a neighbour comes near
                     if ra_ > 0:
-                        ImageDraw.Draw(im, "RGBA").ellipse([x - rr_, y - rr_, x + rr_, y + rr_], outline=(235, 240, 255, int(210 * ra_)), width=2)
+                        _soft(im, lambda d: d.ellipse([x - rr_, y - rr_, x + rr_, y + rr_], outline=(235, 240, 255, int(210 * ra_)), width=2))
                 if not it.get("nolabel"):                # render QC: a crowded Short labels only the planet it is about
                     labels.append((it["name"], x, y, g.R * sc, ph, rz))
         star_lab = _text(self.spec.get("star", "Star") if self.binary else "Star: " + self.spec.get("star", "Star"),
