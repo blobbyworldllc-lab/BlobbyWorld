@@ -51,6 +51,15 @@ def ease_out(x):
     return 1 - (1 - x) ** 3
 
 
+def _pill(im, tb, cx, top, pad=(12, 4)):
+    """A label on a dark rounded pill, centred on cx, its top at `top`."""
+    tb = tb.crop(tb.getbbox() or (0, 0, 1, 1))
+    x, y = int(cx - tb.width / 2), int(top)
+    ImageDraw.Draw(im, "RGBA").rounded_rectangle([x - pad[0], y - pad[1], x + tb.width + pad[0], y + tb.height + pad[1]],
+                                                 12, fill=(8, 10, 22, 205))
+    im.alpha_composite(tb, (x, y))
+
+
 def _text(*a, **k):
     from render import text_block          # render is loaded first; imported late to avoid a cycle
     return text_block(*a, **k)
@@ -151,7 +160,7 @@ PALETTES = {
 }
 
 ATMOS = {
-    "earth": (110, 170, 255), "jupiter": (230, 200, 160), "saturn": (230, 210, 170), "neptune": (90, 140, 255),
+    "earth": (110, 170, 255), "red_star": (255, 100, 60), "jupiter": (230, 200, 160), "saturn": (230, 210, 170), "neptune": (90, 140, 255),
     "uranus": (150, 220, 235), "hot_jupiter": (255, 120, 60), "sub_neptune": (170, 215, 255),
     "super_earth": (140, 180, 255), "lava": (255, 120, 50), "ultra_hot": (255, 170, 90), "water_world": (120, 190, 255),
     "cold_rock": (225, 160, 130), "ocean_earth": (120, 185, 255), "mercury": (0, 0, 0), "venus": (240, 220, 170), "mars": (230, 150, 110),
@@ -215,6 +224,9 @@ class Surfaces:
             s["tex"] = rocky_texture(17, ocean=(40, 50, 80), land=((130, 75, 55), (175, 115, 80)), sea_level=0.32)
         elif kind == "ocean_earth":          # Kepler-62 f: wide oceans, green-grey land
             s["tex"] = rocky_texture(19, ocean=(18, 118, 142), land=((110, 140, 90), (168, 160, 118)), sea_level=0.76)  # teal, mostly sea
+        elif kind == "red_star":             # a red dwarf star, for chips that stand for a star, not a planet
+            s["tex"] = band_texture([(255, 120, 70), (240, 90, 50), (255, 150, 90), (225, 75, 40)], 21, bands=6, turbulence=2.4)
+            s["glow"] = (255, 90, 50)
         elif kind == "venus":
             s["tex"] = band_texture([(220, 190, 140), (240, 215, 170), (210, 175, 120)], 10, bands=3, turbulence=1.5)
         else:
@@ -491,7 +503,7 @@ class Lineup(Anim):
         d = ImageDraw.Draw(im)
         d.line([(self.W * 0.05, self.base_y), (self.W * 0.95, self.base_y)], fill=(90, 96, 120), width=2)
         for k, (it, cx, R, g) in enumerate(self.items):
-            a = ease_out((t - 0.15 * k) / 0.6)
+            a = ease_out((t - it.get("at", 0.15 * k)) / 0.6)
             if a <= 0:
                 continue
             paste_center(im, g.render(t), cx, self.base_y - R, 0.6 + 0.4 * a if a < 1 else 1.0)
@@ -501,6 +513,21 @@ class Lineup(Anim):
                 nt = _text(it["note"], 22 if not self.vertical else 26, int(self.W * 0.2), fill=(190, 195, 210),
                            stroke=3, bold=False)
                 im.alpha_composite(nt, (int(cx - nt.width / 2), int(self.base_y + 14 + name.height)))
+            if it.get("tag"):                     # interest meter: a verdict tag pops onto the planet as it is said
+                ta = it.get("tag_at", it.get("at", 0.15 * k) + 0.8)
+                kt = ease_out((t - ta) / 0.3)
+                if kt > 0:
+                    col = tuple(it.get("tag_color", (230, 70, 70)))
+                    tg = _text(it["tag"], 28 if not self.vertical else 32, int(self.W * 0.3), fill=WHITE, stroke=0)
+                    tg = tg.crop(tg.getbbox() or (0, 0, 1, 1))          # text_block pads to its max width
+                    pill = Image.new("RGBA", (tg.width + 28, tg.height + 14), (0, 0, 0, 0))
+                    ImageDraw.Draw(pill).rounded_rectangle([0, 0, pill.width - 1, pill.height - 1], 12, fill=col + (235,))
+                    pill.alpha_composite(tg, (14, 7))
+                    sc_ = 1.3 - 0.3 * kt
+                    pill = pill.resize((max(1, int(pill.width * sc_)), max(1, int(pill.height * sc_)))).rotate(-5, expand=True,
+                                                                                                    resample=Image.BICUBIC)
+                    pill.putalpha(pill.getchannel("A").point(lambda v: int(v * min(1.0, kt * 1.5))))
+                    im.alpha_composite(pill, (int(cx - pill.width / 2), int(self.base_y - 2 * R - pill.height - 10)))
         self.heading(im, self.spec.get("title", ""), t)
         return im.convert("RGB")
 
@@ -593,7 +620,7 @@ class Transit(Anim):
         d.line([(bx0, by), (x1, by)], fill=(90, 100, 130, 255), width=2)
         lab = _text("star's brightness", 24 if not self.vertical else 30, int(self.W * 0.3), fill=(190, 195, 210),
                     stroke=0, bold=False)
-        im.alpha_composite(lab, (int(x0), int(y0 - 4)))
+        im.alpha_composite(lab, (int(x0), int(y0 - 16 - lab.height)))   # render QC: above the panel, clear of the trace
         n = int(np.searchsorted(self.samples, u))
         if n > 1:
             pts = [self._pt(s, f) for s, f in zip(self.samples[:n], self.flux[:n])]
@@ -877,6 +904,7 @@ class Orbits(Anim):
             trail = [(self.cx + rz * math.cos(ph - k * 0.04), self.cy + rz * self.tilt * math.sin(ph - k * 0.04))
                      for k in range(0, 26)]
             planets.append((depth, it, g, trail, sc))
+        labels = []
         for back in (True, False):                       # far-side planets go behind the star
             if not back:
                 self._draw_stars(im, t)
@@ -887,13 +915,15 @@ class Orbits(Anim):
                     d.line([trail[k], trail[k + 1]], fill=(255, 220, 150, int((160 if depth > 0 else 90) * (1 - k / 25))), width=3)
                 x, y = trail[0]
                 paste_center(im, g.render(t), x, y, sc)
-                tb = _text(it["name"], 28 if not self.vertical else 32, int(self.W * 0.25), stroke=3)
-                im.alpha_composite(tb, (int(x - tb.width / 2), int(y + g.R * sc + 6)))
-        star_lab = _text(self.spec.get("star", "Star"), 26, int(self.W * 0.25), fill=ACCENT, stroke=3)
+                labels.append((it["name"], x, y + g.R * sc + 8))
+        for name, x, y in labels:                        # render QC: labels last, on dark pills, so no line runs through them
+            tb = _text(name, 28 if not self.vertical else 32, int(self.W * 0.25), stroke=0)
+            _pill(im, tb, x, y)
+        star_lab = _text(self.spec.get("star", "Star"), 26, int(self.W * 0.25), fill=ACCENT, stroke=0)
         if self.binary and self.spec.get("title"):   # render QC: a subtitle under the title, clear of both stars' paths and the orbit
-            im.alpha_composite(star_lab, (int(self.cx - star_lab.width / 2), int(self.heading_bottom(self.spec["title"], 0.05) + 10)))
+            _pill(im, star_lab, self.cx, self.heading_bottom(self.spec["title"], 0.05) + 10)
         else:
-            im.alpha_composite(star_lab, (int(self.cx - star_lab.width / 2), int(self.cy + self._star_lab_dy())))
+            _pill(im, star_lab, self.cx, self.cy + self._star_lab_dy())
         self.heading(im, self.spec.get("title", ""), t, y=0.05)
         return im.convert("RGB")
 
@@ -1144,12 +1174,14 @@ class ScoreCard(Anim):
         if self.vertical:                        # beside the planet, inside the frame
             return min(self.W - 110, gx + R + 110), gy + R * 0.35
         # render QC: up and left, with 'TOTAL /100' under it at least 16 px clear of the planet's glow
-        return max(110, gx - R * 0.9 - 48), max(110, gy - R * 1.25 - 48)
+        return max(110, gx - R * 0.9 - 48), max(150, gy - R * 1.25 - 48)   # render QC: 5% safe area at the top
 
     def _row_imgs(self, key, label):
         if key not in self.cache:
             pts = self.sc["parts"].get(key)
             val, ref = _score_value(key, self.sc["values"], pts)
+            if key == "temperature" and self.spec.get("plain_temp"):
+                ref, label = "", "Temperature"     # first-time viewer: no bare-rock number before it is explained
             if str(self.spec.get("world", "")).lower() == "earth" and key != "temperature":
                 ref = ""                       # first-time viewer: Earth compared with Earth reads as a stutter
             w = int((self.px[2] - self.px[0]) * 0.55)
@@ -1234,7 +1266,8 @@ class ScoreCard(Anim):
             num = "?" if pts is None else f"{(pts or 0) * k:.0f}"
             d.text((bx1 + 16, by - self.fs * 0.6), num, fill=WHITE, font=__import__("render").font(self.fs))
         self._foil(im, t)
-        if self.carry is not None and self.t_total is not None and t < self.t_total:
+        first_new = min((self.t_row[k] for k in self.rows if k in self.t_row), default=1e9) if self.spec.get("carry_hide") else 1e9
+        if self.carry is not None and self.t_total is not None and t < min(self.t_total, first_new + 0.2):
             cx, cy = self._badge_xy(gx, gy)          # interest meter: the running total stays up until the verdict
             rr = 72
             d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=(70, 76, 100, 240), outline=(200, 205, 220, 255), width=3)
@@ -1260,7 +1293,7 @@ class ScoreCard(Anim):
             cx, cy = self._badge_xy(gx, gy)          # render QC: clear of the planet's limb
             cx += shake
             rr = 88 * (0.6 + 0.4 * ease_out((t - self.t_total) / 0.4))
-            col = badge_color(val)
+            col = badge_color(tot)   # render QC: one colour while it counts, no amber flash
             d.ellipse([cx - rr - 8, cy - rr - 8, cx + rr + 8, cy + rr + 8], fill=col + (70,))
             d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=col + (255,), outline=WHITE + (255,), width=4)
             tb = _text(f"{val:.0f}", 84 if val < 99.5 else 66, 220, fill=WHITE, stroke=0)
@@ -1284,16 +1317,20 @@ class ScoreCard(Anim):
                     ks = ease_out(st / 0.25)
                     fade = 1.0 if st < 1.7 else max(0.0, 1 - (st - 1.7) / 0.5)
                     stamp = _text("DEAL-BREAKER", 96, int((x1 - x0) * 1.2), fill=(255, 70, 70), stroke=0)
-                    pad = 18
+                    pad = 22
                     box = Image.new("RGBA", (stamp.width + pad * 2, stamp.height + pad * 2), (0, 0, 0, 0))
                     bd = ImageDraw.Draw(box)
-                    bd.rounded_rectangle([3, 3, box.width - 4, box.height - 4], 16, fill=(30, 6, 10, 200),
-                                         outline=(255, 70, 70, 255), width=7)
+                    bd.rounded_rectangle([3, 3, box.width - 4, box.height - 4], 16, fill=(30, 6, 10, 255),
+                                         outline=(255, 70, 70, 255), width=7)   # render QC: opaque, rows never show through
                     box.alpha_composite(stamp, (pad, pad))
                     sc_ = (1.25 - 0.25 * ks) * min(1.0, (x1 - x0) * 0.8 / box.width)
                     box = box.resize((max(1, int(box.width * sc_)), max(1, int(box.height * sc_)))).rotate(-6, expand=True,
                                                                                                     resample=Image.BICUBIC)
                     box.putalpha(box.getchannel("A").point(lambda v: int(v * min(1.0, ks * 1.4) * fade)))
+                    dim = Image.new("RGBA", im.size, (0, 0, 0, 0))    # render QC: rows dim under the stamp, no text under text
+                    ImageDraw.Draw(dim).rounded_rectangle([x0 + 6, y0 + 80, x1 - 6, y1 - 62], 14,
+                                                          fill=(8, 10, 22, int(215 * min(1.0, ks * 1.4) * fade)))
+                    im.alpha_composite(dim)
                     im.alpha_composite(box, (int((x0 + x1) / 2 - box.width / 2), int((y0 + y1) / 2 - box.height / 2)))
                 for i, (key, _) in enumerate(SCORE_ROWS):       # ring the failing rows in red as the rule bites
                     shown = key in self.done or (key in self.t_row and t >= self.t_row[key])
@@ -1484,11 +1521,16 @@ class Postcard(Anim):
             tx, ty = 40, 30 + self.ph + 20
         card.alpha_composite(self.head, (int(tx), int(ty)))
         y = ty + self.head.height + 10
-        for i, ln in enumerate(self.lines):
-            if t > 0.8 + i * 0.9:
-                card.alpha_composite(ln, (int(tx), int(y)))
+        lat = self.spec.get("line_at") or []
+        when = [lat[i] if i < len(lat) and lat[i] is not None else 0.8 + i * 0.9 for i in range(len(self.lines))]
+        for i, ln in enumerate(self.lines):           # interest meter: each line is written as it is said
+            if t > when[i]:
+                kl = min(1.0, (t - when[i]) / 0.4)
+                ln2 = ln.copy()
+                ln2.putalpha(ln2.getchannel("A").point(lambda v: int(v * kl)))
+                card.alpha_composite(ln2, (int(tx + 12 * (1 - kl)), int(y)))
             y += ln.height + 6
-        if t > 0.8 + len(self.lines) * 0.9:
+        if t > (max(when) if when else 0) + 0.9:
             card.alpha_composite(self.sign, (int(tx), int(y + 10)))
         pr = probe_sprite(34, t)
         card.alpha_composite(pr, (self.cw - pr.width - 10, self.ch - pr.height - 6))

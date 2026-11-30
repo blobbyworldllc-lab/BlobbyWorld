@@ -735,6 +735,36 @@ def cap_band(img):
     return _BANDS[key]
 
 
+def cue_items(sc: dict):
+    """Interest meter: lineup planets, their tags and postcard lines appear as the voice names them.
+    An item's "on" (and "tag_on") lists words; a postcard's "line_on" lists one word per line."""
+    if not sc.get("sentences"):
+        return
+    v = sc["visual"]
+    if v.get("kind") == "shots":
+        wts = [float(x.get("w", 1.0)) for x in v["shots"]]
+        tot, t0, parts = sum(wts), 0.0, []
+        for x, w in zip(v["shots"], wts):
+            parts.append((x, t0))
+            t0 += sc["dur"] * w / tot
+    else:
+        parts = [(v, 0.0)]
+    for x, off in parts:
+        sp = x.get("spec") or (x.get("fallback") or {}).get("spec") or {}
+        seen = {}
+        for it in sp.get("items", []) or []:
+            for key, out in (("on", "at"), ("tag_on", "tag_at")):
+                if it.get(key):
+                    t = _word_time(sc["sentences"], it[key] if isinstance(it[key], list) else [it[key]])
+                    if t is not None:
+                        n = seen.get((key, round(t, 2)), 0)       # same cue word: stagger the pops 0.25 s apart
+                        seen[(key, round(t, 2))] = n + 1
+                        it[out] = max(0.0, t - off - 0.1) + 0.25 * n
+        if sp.get("line_on"):
+            ts = [_word_time(sc["sentences"], [w]) for w in sp["line_on"]]
+            sp["line_at"] = [None if t is None else max(0.3, t - off - 0.1) for t in ts]
+
+
 def make_frame(sc: dict, W: int, H: int, rng: random.Random):
     return Shots(sc, W, H, rng) if sc["visual"]["kind"] == "shots" else Frame(sc, W, H, rng)
 
@@ -901,6 +931,7 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
     try:
         for sc, st in zip(scenes, starts):
             cue_scorecard(sc)
+            cue_items(sc)
             fr = make_frame(sc, W, H, rng)
             kind_now = sc["visual"]["kind"]
             drawn = ("anim", "shots", "title", "stat")
