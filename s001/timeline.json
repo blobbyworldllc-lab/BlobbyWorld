@@ -2,71 +2,78 @@
  {
   "painter": "hook",
   "start": 0.0,
-  "dur": 5.67,
+  "dur": 5.43,
   "lines": [
-   "Every lighthouse on this coast is quietly saying its own name.",
-   "You just have to know how to listen."
+   "Why is every lighthouse on this coast dressed differently?",
+   "Sailors' lives depended on it."
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.43,
+  "dur": 4.0,
+  "lines": [
+   "Why Though.",
+   "Tiny questions, true answers."
   ]
  },
  {
   "painter": "map",
-  "start": 5.67,
-  "dur": 4.56,
+  "start": 9.43,
+  "dur": 3.8,
   "lines": [
-   "North Carolina's Outer Banks have a nickname.",
+   "Because this coast has a nickname.",
    "The Graveyard of the Atlantic."
   ]
  },
  {
   "painter": "deck",
-  "start": 10.24,
-  "dur": 7.56,
+  "start": 13.22,
+  "dur": 5.18,
   "lines": [
-   "Picture it.",
-   "You're the captain, it's pitch black, and the whole coast looks the same.",
-   "You spot a lighthouse.",
-   "But... which one?"
+   "You're the captain. It's pitch black, and every tower looks the same.",
+   "Which one is it?"
   ]
  },
  {
   "painter": "codes",
-  "start": 17.79,
-  "dur": 13.43,
+  "start": 18.4,
+  "dur": 11.25,
   "lines": [
    "The trick?",
    "Each one got its own blink.",
-   "Cape Hatteras flashes once every seven and a half seconds.",
-   "Cape Lookout, once every fifteen.",
-   "And Bodie Island? On, off, on... then dark for twenty-two and a half seconds."
+   "Hatteras: one flash every seven and a half seconds.",
+   "Lookout: one every fifteen.",
+   "Bodie Island? Blink, blink... then a long dark pause."
   ]
  },
  {
   "painter": "chart",
-  "start": 31.22,
-  "dur": 4.23,
+  "start": 29.65,
+  "dur": 5.36,
   "lines": [
    "Time the gap.",
    "Check your chart.",
-   "Now you know exactly where you are."
+   "Now you know which light it is, and roughly where you are."
   ]
  },
  {
   "painter": "day",
-  "start": 35.46,
-  "dur": 4.59,
+  "start": 35.01,
+  "dur": 3.5,
   "lines": [
-   "But in daytime, the lights were usually off.",
-   "So how do you tell them apart?"
+   "But by day, the lights were off.",
+   "So... which one is it?"
   ]
  },
  {
   "painter": "paint",
-  "start": 40.04,
-  "dur": 10.49,
+  "start": 38.51,
+  "dur": 9.84,
   "lines": [
    "Paint.",
-   "Cape Hatteras got spirals.",
-   "Cape Lookout, a checkerboard of diamonds.",
+   "Hatteras got spirals.",
+   "Lookout, a checkerboard of diamonds.",
    "Bodie Island, horizontal bands.",
    "And Currituck Beach?",
    "Plain red brick."
@@ -74,15 +81,16 @@
  },
  {
   "painter": "gag",
-  "start": 50.53,
-  "dur": 2.4,
+  "start": 48.34,
+  "dur": 2.77,
   "lines": [
-   "Which, to be fair, is also a look."
+   "They just... didn't paint it.",
+   "Bold."
   ]
  },
  {
   "painter": "wrap",
-  "start": 52.93,
+  "start": 51.12,
   "dur": 5.26,
   "lines": [
    "Paint for the day, a blink for the night.",
@@ -91,10 +99,10 @@
  },
  {
   "painter": "end",
-  "start": 58.19,
-  "dur": 2.06,
+  "start": 56.38,
+  "dur": 3.35,
   "lines": [
-   "Follow for more tiny whys."
+   "Follow. Next up: why ships say port and starboard."
   ]
  }
 ]
