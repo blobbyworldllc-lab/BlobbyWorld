@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 
 import cairo
 
-from draw import (H, INK, W, YELLOW, back_out, coast, ease, ease_out, glow, gus, lerp, lighthouse, moon, pill,
+from draw import (text_size, H, INK, W, YELLOW, back_out, coast, ease, ease_out, glow, gus, lerp, lighthouse, moon, pill,
                   rrect, sea, sky, stars, text)
 
 NIGHT_TOP, NIGHT_BOT = (0.02, 0.03, 0.10), (0.10, 0.16, 0.34)
@@ -71,9 +71,13 @@ class SceneTime:
 def camera(c, st, push=0.05, cx=W / 2, cy=H / 2, pan=0.0):
     """Slow push-in (and optional sideways pan) over the scene plus a small zoom punch on the cut."""
     k = 1 + push * ease(st.t / max(st.dur, 0.1)) + 0.035 * (1 - ease_out(st.t / 0.35))
+    pe = pan * ease(st.t / max(st.dur, 0.1))
+    room = min(cx, W - cx)
+    if pe and room > abs(pe):              # zoom in just enough that a pan never shows the canvas edge
+        k = max(k, 1.005 / (1 - abs(pe) / room))
     c.translate(cx, cy)
     c.scale(k, k)
-    c.translate(-cx - pan * ease(st.t / max(st.dur, 0.1)), -cy)
+    c.translate(-cx - pe, -cy)
 
 
 def beam(c, x, y, ang, length, alpha):
@@ -623,14 +627,15 @@ def wrap(c, st):
 
 def endcard(c, st):
     _rays(c, st, H * 0.26)
-    gus(c, W / 2, H * 0.22, 1.2, talk=st.talk, t=st.T, mood="smile", arm="up", wave=st.t, brow=0.6)
+    gus(c, W / 2, H * 0.19, 1.2, talk=st.talk, t=st.T, mood="smile", arm="up", wave=st.t, brow=0.6)
     k = back_out(st.t / 0.4)
     c.save()
-    c.translate(W / 2, H * 0.48)
+    c.translate(W / 2, H * 0.45)               # whole block above 55% height, clear of the Shorts buttons
     c.scale(k, k)
     text(c, "NEXT WHY:", 0, 0, 64, fill=INK, stroke=None, sw=0)
     for j, line in enumerate(st.sc.get("next", "PORT vs STARBOARD").split("\n")):
-        text(c, line, 0, 100 + j * 92, 84, fill=(1, 1, 1), sw=16)
+        size = min(84, 84 * W * 0.84 / max(1, text_size(c, line, 84).x_advance))
+        text(c, line, 0, 100 + j * 92, size, fill=(1, 1, 1), sw=16)
     c.restore()
 
 
