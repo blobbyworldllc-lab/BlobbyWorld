@@ -1,23 +1,30 @@
 name: make several Shorts (render only, never uploads)
 # Renders each listed script in parallel on free runners, then copies all results onto branch shorts-output
-# in one commit. Dispatch with input scripts = JSON list of file names under channel/scripts.
+# in one commit. Runs when channel/render_queue.json ({"scripts": [file names under channel/scripts]}) is pushed.
 on:
-  workflow_dispatch:
-    inputs:
-      scripts:
-        description: 'JSON list, e.g. ["s002_port_starboard.json"]'
-        required: true
+  push:
+    branches: [shorts-hunt]
+    paths: ["channel/render_queue.json"]
 permissions:
   contents: write
 jobs:
+  queue:
+    runs-on: ubuntu-latest
+    outputs:
+      scripts: ${{ steps.q.outputs.scripts }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: q
+        run: echo "scripts=$(python3 -c 'import json;print(json.dumps(json.load(open("channel/render_queue.json"))["scripts"]))')" >> "$GITHUB_OUTPUT"
   render:
+    needs: queue
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        script: ${{ fromJSON(inputs.scripts) }}
+        script: ${{ fromJSON(needs.queue.outputs.scripts) }}
     steps:
       - uses: actions/checkout@v4
       - name: Tools
