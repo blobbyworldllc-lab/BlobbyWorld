@@ -1,0 +1,46 @@
+name: publish one approved video
+
+# Runs only when a delete request lands in channel/publish/. Each request names one
+# video the owner approved making public; the script refuses on any mismatch.
+on:
+  push:
+    branches: [shorts-hunt]
+    paths: ["channel/publish/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upload-short
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q google-api-python-client google-auth google-auth-httplib2
+      - name: Get records
+        run: |
+          git fetch --depth 1 origin shorts-output
+          git worktree add ../out FETCH_HEAD
+      - name: Publish each approved video
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON || secrets.YOUTUBE_TOKEN_JSON }}
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          for r in channel/publish/*.json; do
+            [ -e "$r" ] || continue
+            python shorts/publish_video.py "$r" ../out
+          done
+      - name: Record on shorts-output
+        run: |
+          cd ../out
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -q -m "publish record [skip ci]"; git push origin HEAD:shorts-output; }
