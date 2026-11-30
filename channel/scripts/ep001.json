@@ -399,7 +399,7 @@
    "fact": "score:Kepler-62 f",
    "op": ">=",
    "value": 99,
-   "said": "Kepler-62 f: inside our rocky rule, a star close enough to the Sun's to count as Sun-like; it maxes out the card"
+   "said": "Kepler-62 f: still under one and a half Earths, likely rocky, a star close enough to the Sun's to count as Sun-like; it maxes out the card"
   },
   {
    "fact": "sy_dist:Kepler-62 f",
@@ -434,8 +434,8 @@
   {
    "fact": "pl_rade:Kepler-62 f",
    "op": "<=",
-   "value": 1.6,
-   "said": "inside our rocky rule"
+   "value": 1.5,
+   "said": "still under one and a half Earths"
   },
   {
    "fact": "pl_eqt:Kepler-62 f",
@@ -539,7 +539,7 @@
    "moment": "brain"
   },
   {
-   "narration": "We've found more than six thousand planets around other stars, and no true Earth twin yet. So I built a scorecard, and one world on this tour ties Earth on it. Four things, twenty-five points each. Is it about Earth's size? Close to Earth's size gets full marks; the further off, the fewer points. Does it have solid ground? Up to about one and a half Earths wide, a planet is likely rocky. Is it the right temperature for liquid water? And is its star like our Sun? Stars close to the Sun's temperature get full marks, others fewer. Earth gets all one hundred.",
+   "narration": "We've found more than six thousand planets around other stars, and no true Earth twin yet. So I built a scorecard, and one world on this tour ties Earth on it. Four things, twenty-five points each. Is it about Earth's size? Up to about one and a half Earths wide gets full marks; the bigger past that, the fewer points. Does it have solid ground? That same line, one and a half Earths, is about where planets stop being likely rocky. Is it the right temperature for liquid water? And is its star like our Sun? Stars close to the Sun's temperature get full marks, others fewer. Earth gets all one hundred.",
    "sources": [
     "s1",
     "s26"
@@ -561,22 +561,22 @@
       {
        "row": "size",
        "planet": "saturn",
-       "label": "Kepler-16 b: too big"
+       "label": "A gas giant: too big"
       },
       {
        "row": "ground",
        "planet": "ultra_hot",
-       "label": "WASP-76 b: no ground"
+       "label": "An iron-rain world: no ground"
       },
       {
        "row": "temperature",
        "planet": "lava",
-       "label": "55 Cancri e: too hot"
+       "label": "A lava world: too hot"
       },
       {
        "row": "star",
        "planet": "super_earth",
-       "label": "TRAPPIST-1 e: red dwarf star"
+       "label": "A red dwarf star"
       }
      ]
     }
@@ -726,19 +726,54 @@
     "s27"
    ],
    "visual": {
-    "kind": "anim",
-    "spec": {
-     "type": "wobble",
-     "title": "Found by the star's wobble",
-     "planet": "hot_jupiter"
-    }
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "wobble",
+       "title": "Found by the star's wobble",
+       "planet": "hot_jupiter",
+       "period_s": 8.0
+      },
+      "w": 2.2
+     },
+     {
+      "kind": "stat",
+      "big": "Nobel Prize",
+      "small": "Physics, 2019: shared for this find"
+     }
+    ]
    },
    "music": "lift",
-   "beat": "The wobble is explained as it is shown.",
+   "beat": "The wobble is explained as it is shown, then the Nobel lands as its own beat.",
    "moment": "brain"
   },
   {
-   "narration": "Its size? We measure that when a planet passes in front of its star and blocks some light. This one never does from here, so it's a question mark, and earns nothing. A giant like this has no solid ground, and it's far too hot. Its star is a near twin of the Sun. Twenty-five.",
+   "narration": "Its size? We measure size when a planet crosses its star and dims it. 51 Pegasi b never crosses from where we sit.",
+   "sources": [
+    "s10",
+    "s1"
+   ],
+   "visual": {
+    "kind": "anim",
+    "spec": {
+     "type": "transit",
+     "title": "Size comes from the dip",
+     "planets": [
+      {
+       "name": "A planet crossing",
+       "ratio": 0.1
+      }
+     ]
+    }
+   },
+   "music": "calm",
+   "beat": "Shows the transit the card depends on, so the '?' makes sense at a glance.",
+   "moment": "brain"
+  },
+  {
+   "narration": "So its size is a question mark, and earns nothing. A giant like this has no solid ground, and it's far too hot. Its star is a near twin of the Sun. Twenty-five.",
    "sources": [
     "s5",
     "s10",
@@ -779,7 +814,7 @@
    "sfx": "whoosh"
   },
   {
-   "narration": "51 Peg b was a giant. What about a smaller world, even closer to its star? 55 Cancri e. Under twice Earth's width, and its year lasts less than eighteen hours. Its day side may be an ocean of lava.",
+   "narration": "51 Pegasi b was a giant. What about a smaller world, even closer to its star? 55 Cancri e. Under twice Earth's width, and its year lasts less than eighteen hours. Its day side may be an ocean of lava.",
    "sources": [
     "s6",
     "s1"
@@ -817,7 +852,7 @@
    "moment": "whoa"
   },
   {
-   "narration": "Size: a bit big. Solid ground: maybe, it's just past our rocky rule. Star: Sun-like, full marks. That's fifty-four so far. Looking good.",
+   "narration": "Size: a bit big. Solid ground: maybe, it's just past one and a half Earths. Star: Sun-like, full marks. That's fifty-four so far. Looking good.",
    "sources": [
     "s1"
    ],
@@ -861,7 +896,12 @@
       "ground",
       "star"
      ],
-     "total": true
+     "total": true,
+     "row_words": {
+      "temperature": [
+       "seventeen hundred"
+      ]
+     }
     }
    },
    "music": "drop",
@@ -1769,7 +1809,7 @@
    "min_seconds": 8
   },
   {
-   "narration": "Kepler-62 f, about a thousand light-years away. A bit wider than Earth, but inside our rocky rule, right for water, with a star close enough to the Sun's to count as Sun-like. It maxes out the card. One hundred, tied with Earth.",
+   "narration": "Kepler-62 f, about a thousand light-years away. A bit wider than Earth, but still under one and a half Earths, so full marks for size, and likely rocky. Right for water, with a star close enough to the Sun's to count as Sun-like. It maxes out the card. One hundred, tied with Earth.",
    "sources": [
     "s16",
     "s1"

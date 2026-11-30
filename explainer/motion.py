@@ -672,7 +672,7 @@ class Wobble(Anim):
             d.line([(xr, y0 - 12), (xr, y0 - 2)], fill=(200, 200, 210, 200), width=2)
             xs = xr + shift
             d.rectangle([xs - 3, y0, xs + 3, y1], fill=(5, 5, 10, 235))
-        lab = _text("toward us: lines shift blue" if v > 0.15 else ("away from us: lines shift red" if v < -0.15 else " "),
+        lab = _text("toward us: light shifts bluer" if v > 0.15 else ("away from us: light shifts redder" if v < -0.15 else " "),
                     30 if not self.vertical else 34, int(self.W * 0.6), fill=tint, stroke=3)
         im.alpha_composite(lab, (int(self.W / 2 - lab.width / 2), int(y1 + 12)))
         self.heading(im, self.spec.get("title", ""), t, y=0.04)
@@ -1110,6 +1110,23 @@ class ScoreCard(Anim):
                 self.t_row[k] = min(self.t_row[k], self.t_total - 0.6)
         self.sub = sp.get("sub_value")
         self.t_sub = max(0.4, sp["cue_sub"] - 0.5) if self.sub is not None and sp.get("cue_sub") is not None else None
+        # interest meter + first-time viewer: a capped score counts up to its raw points, then visibly drops to 39
+        self.capped = self.total and self.sc.get("raw", 0) > self.sc["total"]
+        self.t_drop = None
+        if self.capped and self.t_total is not None:
+            if sp.get("cue_raw") is not None:
+                self.t_total = max(0.4, min(self.t_total, sp["cue_raw"] - 0.5))
+                for k in self.rows:
+                    self.t_row[k] = min(self.t_row[k], max(0.3, self.t_total - 0.6))
+            self.t_drop = max(self.t_total + self.count + 0.2, sp["cue_drop"] - 0.1) if sp.get("cue_drop") is not None \
+                else self.t_total + self.count + 0.8
+        self.t_breaker = (max(0.4, sp["cue_breaker"] - 0.1) if sp.get("cue_breaker") is not None
+                          else (self.t_total + 1.0 if self.t_total is not None else None))
+        if self.t_breaker is not None and self.t_total is not None and sp.get("cue_breaker") is None:
+            self.t_breaker = max(self.t_breaker, self.t_total + 1.0)
+        if self.t_total is not None and self.t_breaker is not None and not self.capped:
+            self.t_breaker = max(self.t_breaker, self.t_total)        # an uncapped card: footer once the total shows
+        self.carry = sp.get("carry_sub")
         if self.t_sub is not None:
             for k in self.rows:
                 self.t_row[k] = min(self.t_row[k], self.t_sub - 0.6)
@@ -1169,6 +1186,14 @@ class ScoreCard(Anim):
             spr = dark
         spr.putalpha(spr.getchannel("A").point(lambda v: int(v * a)))
         paste_center(im, spr, cx, cy, 1.0)
+        if f.get("mystery"):                 # interest meter: a glowing, pulsing "?" so the open loop reads
+            pulse = 0.5 + 0.5 * math.sin(t * 4.0)
+            d = ImageDraw.Draw(im, "RGBA")
+            rr = R + 4 + 4 * pulse
+            d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=(150, 220, 255, int((150 + 100 * pulse) * a)), width=3)
+            q = _text("?", int(R * 1.3), R * 2, fill=(190, 230, 255), stroke=0)
+            q.putalpha(q.getchannel("A").point(lambda v: int(v * a)))
+            im.alpha_composite(q, (int(cx - q.width / 2), int(cy - q.height / 2)))
         tb = _text(f["label"], int(self.fs * 0.8), int((x1 - x0) * 0.75), fill=(255, 150, 150) if not f.get("mystery")
                    else (190, 230, 255), stroke=0, align="left")
         tb.putalpha(tb.getchannel("A").point(lambda v: int(v * a)))
@@ -1209,11 +1234,31 @@ class ScoreCard(Anim):
             num = "?" if pts is None else f"{(pts or 0) * k:.0f}"
             d.text((bx1 + 16, by - self.fs * 0.6), num, fill=WHITE, font=__import__("render").font(self.fs))
         self._foil(im, t)
+        if self.carry is not None and self.t_total is not None and t < self.t_total:
+            cx, cy = self._badge_xy(gx, gy)          # interest meter: the running total stays up until the verdict
+            rr = 72
+            d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=(70, 76, 100, 240), outline=(200, 205, 220, 255), width=3)
+            tb = _text(f"{self.carry}", 64, 200, fill=WHITE, stroke=0)
+            im.alpha_composite(tb, (int(cx - tb.width / 2), int(cy - tb.height / 2)))
+            lt = _text("SO FAR", 24, 220, fill=(220, 225, 240), stroke=0)
+            im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 6)))
         if self.t_total is not None and t >= self.t_total:
             k = ease_out((t - self.t_total) / self.count)
-            start = self.sc.get("raw", 0) if self.done and self.sc.get("raw", 0) > self.sc["total"] else 0
-            val = start + (self.sc["total"] - start) * k     # first-time viewer: "fifty-four drops to thirty-nine"
+            raw, tot = self.sc.get("raw", 0), self.sc["total"]
+            shake = 0.0
+            if self.capped:
+                start = self.carry if self.carry is not None else 0
+                val = start + (raw - start) * k
+                if self.t_drop is not None and t >= self.t_drop:
+                    kd = ease((t - self.t_drop) / 1.5)        # the drop reads: about 1.5 s, amber to red
+                    val = raw + (tot - raw) * kd
+                    since = t - self.t_drop - 1.5
+                    if 0 <= since < 0.35:
+                        shake = 9 * math.sin(since * 60) * (1 - since / 0.35)
+            else:
+                val = tot * k
             cx, cy = self._badge_xy(gx, gy)          # render QC: clear of the planet's limb
+            cx += shake
             rr = 88 * (0.6 + 0.4 * ease_out((t - self.t_total) / 0.4))
             col = badge_color(val)
             d.ellipse([cx - rr - 8, cy - rr - 8, cx + rr + 8, cy + rr + 8], fill=col + (70,))
@@ -1222,15 +1267,40 @@ class ScoreCard(Anim):
             im.alpha_composite(tb, (int(cx - tb.width / 2), int(cy - tb.height / 2)))
             lt = _text("TOTAL /100", 26, 260, fill=(220, 225, 240), stroke=0)
             im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 6)))
+        if self.sc.get("dealbreakers"):                          # first-time viewer: the rule lands as it is said
             br = self.sc.get("dealbreakers") or []
-            if br and t >= self.t_total + 1.0 and self.spec.get("breaker_note", True):   # shown once the rule is taught
+            if br and self.t_breaker is not None and t >= self.t_breaker and self.spec.get("breaker_note", True):
                 eqt = self.sc["values"].get("eqt") or 0
                 hot = "too hot" if eqt >= 310 else "too cold"
                 why = " and ".join({"temperature": hot, "ground": "no solid ground"}[b] for b in br)
                 tail = "Capped at 39" if self.sc.get("raw", 0) > self.sc["total"] else "Already under 39"
-                db = _text(f"DEAL-BREAKER: {why}. {tail}", 26, int((x1 - x0) * 0.6), fill=(255, 140, 140),
-                           stroke=0, align="left")
+                kb = ease_out((t - self.t_breaker) / 0.35)
+                db = _text(f"DEAL-BREAKER: {why}. {tail}", int(26 + 6 * (1 - kb)) if kb < 1 else 30,
+                           int((x1 - x0) * 0.9), fill=(255, 140, 140), stroke=0, align="left")
+                db.putalpha(db.getchannel("A").point(lambda v: int(v * min(1.0, kb * 1.5))))
                 im.alpha_composite(db, (int(x0 + 22), int(y1 - db.height - 18)))
+                st = t - self.t_breaker                          # interest meter: a big red stamp as the word lands
+                if st < 2.2:
+                    ks = ease_out(st / 0.25)
+                    fade = 1.0 if st < 1.7 else max(0.0, 1 - (st - 1.7) / 0.5)
+                    stamp = _text("DEAL-BREAKER", 96, int((x1 - x0) * 1.2), fill=(255, 70, 70), stroke=0)
+                    pad = 18
+                    box = Image.new("RGBA", (stamp.width + pad * 2, stamp.height + pad * 2), (0, 0, 0, 0))
+                    bd = ImageDraw.Draw(box)
+                    bd.rounded_rectangle([3, 3, box.width - 4, box.height - 4], 16, fill=(30, 6, 10, 200),
+                                         outline=(255, 70, 70, 255), width=7)
+                    box.alpha_composite(stamp, (pad, pad))
+                    sc_ = (1.25 - 0.25 * ks) * min(1.0, (x1 - x0) * 0.8 / box.width)
+                    box = box.resize((max(1, int(box.width * sc_)), max(1, int(box.height * sc_)))).rotate(-6, expand=True,
+                                                                                                    resample=Image.BICUBIC)
+                    box.putalpha(box.getchannel("A").point(lambda v: int(v * min(1.0, ks * 1.4) * fade)))
+                    im.alpha_composite(box, (int((x0 + x1) / 2 - box.width / 2), int((y0 + y1) / 2 - box.height / 2)))
+                for i, (key, _) in enumerate(SCORE_ROWS):       # ring the failing rows in red as the rule bites
+                    shown = key in self.done or (key in self.t_row and t >= self.t_row[key])
+                    if key in br and shown:
+                        yy = y0 + 100 + i * rh
+                        d.rounded_rectangle([x0 + 12, yy - 6, x1 - 12, yy + rh - 10], 14,
+                                            outline=(255, 110, 110, int(230 * kb)), width=3)
         if self.t_sub is not None and t >= self.t_sub and self.t_total is None:
             k = ease_out((t - self.t_sub) / 0.6)                 # running total, grey: not a final score
             cx, cy = self._badge_xy(gx, gy)
@@ -1492,7 +1562,7 @@ class BreakRoom(Anim):
                       light=(-0.3, 0.5, 0.8))
             tag = _text(m.get("tag", m["who"]), 26 if not self.vertical else 30, int(W * 0.6), fill=WHITE, stroke=0,
                         bold=False, align="left")
-            name = _text(m["who"] if any(c.isdigit() for c in m["who"]) else m["who"].upper(), 34 if not self.vertical else 38, int(W * 0.5), fill=(255, 214, 120),
+            name = _text(m["who"], 34 if not self.vertical else 38, int(W * 0.5), fill=(255, 214, 120),
                          stroke=0, align="left")
             tag, name = (x.crop((0, 0) + x.getbbox()[2:]) if x.getbbox() else x for x in (tag, name))   # box hugs the words
             self.members.append({"who": m["who"].lower(), "g": g, "pos": pos[i], "ph": rng.uniform(0, 6.28),

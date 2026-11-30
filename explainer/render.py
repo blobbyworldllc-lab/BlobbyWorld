@@ -519,7 +519,10 @@ class Frame:
                     self.last = Image.frombytes("RGB", (self.W, self.H), buf)
             if u >= 1.0:
                 self.close()
-            return self.last.copy()
+            z = 1.0 + 0.06 * (u * u * (3 - 2 * u))      # render QC: a slow push so still footage never reads frozen
+            w, h = self.W / z, self.H / z
+            return self.last.resize((self.W, self.H), Image.BILINEAR,
+                                    box=((self.W - w) / 2, (self.H - h) / 2, (self.W + w) / 2, (self.H + h) / 2))
         z0, z1, dx, dy = self.move
         e = u * u * (3 - 2 * u)
         z = z0 + (z1 - z0) * e
@@ -701,12 +704,35 @@ def cue_scorecard(sc: dict):
             t = _word_time(sc["sentences"], [sp["land_on"]], end=True)
         if t is not None:
             sp["cue_total"] = t
+    if sp.get("score") and sp["score"].get("raw", 0) > sp["score"]["total"]:   # a capped score: count to raw, then drop
+        for key, words in (("cue_raw", [number_words(sp["score"]["raw"])]), ("cue_drop", ["drops", "held"])):
+            t = _word_time(sc["sentences"], words)
+            if t is not None:
+                sp[key] = t
+    t = _word_time(sc["sentences"], ["deal-breaker"])
+    if t is not None:
+        sp["cue_breaker"] = t
+    if sp.get("done") and sp.get("score") and sp.get("total", True):   # a card carrying on keeps its running total up
+        sp["carry_sub"] = int(round(sum(sp["score"]["parts"].get(k) or 0 for k in sp["done"])))
     if sp.get("subtotal") and sp.get("score"):      # a spoken running total gets a grey "so far" chip
         sub = int(round(sum(sp["score"]["parts"].get(k) or 0 for k in sp.get("rows", list(ROW_WORDS)))))
         sp["sub_value"] = sub
         t = _word_time(sc["sentences"], [number_words(sub)], last=True)
         if t is not None:
             sp["cue_sub"] = t
+
+
+_BANDS = {}
+
+
+def cap_band(img):
+    """A rounded dark band a little larger than the caption."""
+    key = (img.width, img.height)
+    if key not in _BANDS:
+        b = Image.new("RGBA", (img.width + 40, img.height + 12), (0, 0, 0, 0))
+        ImageDraw.Draw(b).rounded_rectangle([0, 0, b.width - 1, b.height - 1], 14, fill=(6, 8, 18, 150))
+        _BANDS[key] = b
+    return _BANDS[key]
 
 
 def make_frame(sc: dict, W: int, H: int, rng: random.Random):
@@ -814,7 +840,7 @@ def caption_chunks(sentences: list, max_words: int = 7, fits=None, drop_speaker:
             merged = groups[lo][0] + groups[hi][0]
             whole = lambda g: sum(1 for x in groups if x[1] == g[1]) == 1 or isinstance(g[1], tuple)
             same = groups[lo][1] == groups[hi][1] or (whole(groups[lo]) and whole(groups[hi]))   # whole sentences only
-            quick = secs(groups[k][0]) < 0.8 or len(groups[k][0]) / max(0.05, secs(groups[k][0])) > 4.4
+            quick = secs(groups[k][0]) < 0.9 or len(groups[k][0]) / max(0.05, secs(groups[k][0])) > 4.4
             if quick and same and len(merged) <= max_words + 5 and fits2(merged):   # render QC: a 2-line caption beats a flash
                 tag = groups[lo][1] if groups[lo][1] == groups[hi][1] else ("joined", groups[lo][1], groups[hi][1])
                 groups[lo:hi + 1] = [(merged, tag)]
@@ -911,10 +937,11 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                     if a - 0.05 <= lt < b + 0.05 and not (dip_cut and prev_last is not None and lt < XFADE / 2):
                         low = fr.low
                         y = int(H * ((0.925 if low else 0.80) if not vertical else (0.76 if low else 0.70))) - img.height // 2
+                        if vertical and spec_now.get("type") == "brand" and spec_now.get("mode") != "opener":
+                            y = int(H * 0.835) - img.height // 2   # render QC: under the end card's "Next" line
                         y = min(y, H - img.height - 8)
-                        if fr.kind == "video":       # footage can have its own graphics: give the words a backing band
-                            band = Image.new("RGBA", (img.width + 36, img.height + 4), (0, 0, 0, 150))
-                            im.paste(band, ((W - band.width) // 2, y - 2), band)
+                        band = cap_band(img)  # render QC: every caption gets a soft backing band, so no planet or glow sits under bare words
+                        im.paste(band, ((W - band.width) // 2, y - 6), band)
                         im.paste(img, ((W - img.width) // 2, y), img)
                         break
                 if fr.cred:                       # rule 19: one small fixed top corner, clear of captions and cards
