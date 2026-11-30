@@ -957,6 +957,16 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
             drawn = ("anim", "shots", "title", "stat")
             dip_cut = "title" in (kind_now, prev_kind) or (kind_now in drawn and prev_kind in drawn)
             spec_now = sc["visual"].get("spec") or {}
+            note_y = 34 if not vertical else int(H * 0.1)
+            if vertical:   # render QC r18: a Short's corner note sits under any heading
+                v_ = sc["visual"]
+                sps = [v_.get("spec") or {}] + [(x.get("spec") or (x.get("fallback") or {}).get("spec") or {})
+                                               for x in v_.get("shots", []) or []]
+                for sp_ in sps:
+                    txt = sp_.get("heading") or sp_.get("title") or ""
+                    if txt:
+                        tb_ = motion._text(txt, 52, int(W * 0.86), fill=(255, 255, 255), stroke=4)
+                        note_y = max(note_y, int(H * 0.07 + tb_.height + 16))
             if prev_spec and spec_now.get("type") == "scorecard" and prev_spec.get("type") == "scorecard" \
                     and spec_now.get("world") == prev_spec.get("world"):
                 dip_cut = False             # the same card carrying on: no blink
@@ -996,7 +1006,7 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                         im.paste(img, ((W - img.width) // 2, y), img)
                         break
                 if fr.cred and not (prev_last is not None and lt < XFADE):   # render QC r15: no note over the outgoing scene
-                    im.paste(fr.cred, (W - fr.cred.width - 54, 34 if not vertical else int(H * 0.1)), fr.cred)
+                    im.paste(fr.cred, (W - fr.cred.width - 54, note_y), fr.cred)
                 ff.stdin.write(im.tobytes())
                 last = im
             prev_last = fr.at(1.0)

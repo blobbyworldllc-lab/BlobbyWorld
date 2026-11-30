@@ -941,7 +941,7 @@ class Orbits(Anim):
                 continue
             ph = p0 + w * self.dur * u_look + 0.35 * ease(u_look)
             ax, ay = self.cx + r * z1 * math.cos(ph), self.cy + r * z1 * tl1 * math.sin(ph)
-            tb = _text(it["name"], 34 if not vert else 38, int(W * 0.25), stroke=0)
+            tb = _text(it["name"], 34 if not vert else 38, int(W * 0.42), stroke=0)
             reqs.append((("p", k), tb.crop(tb.getbbox() or (0, 0, 1, 1)), ax, ay, r * z1))
         for zi, zn in enumerate(zones):
             col = tuple(zn.get("color", (90, 220, 140)))
@@ -1065,12 +1065,13 @@ class Orbits(Anim):
             th = np.arctan2((ly - self.cy) / np.maximum(tl, 1e-3), lx - self.cx)
             ex, ey = self.cx + r1 * np.cos(th), self.cy + r1 * tl * np.sin(th)
             obs = [P[:, j] for j in range(P.shape[1])]
+        npl = len(obs)
         obs += [St[:, j] for j in range(St.shape[1])]
         vx, vy = ex - lx, ey - ly
         L2 = np.maximum(vx * vx + vy * vy, 1.0)
         hit = np.zeros(n, dtype=bool)
-        for b in obs:
-            pad = 8 if b is not None else 0
+        for bi, b in enumerate(obs):
+            pad = 12 if bi < npl else 8          # render QC r18: fade before the line even grazes a disc
             q = np.clip(((b[:, 0] - lx) * vx + (b[:, 1] - ly) * vy) / L2, 0.0, 1.0)
             hit |= np.hypot(lx + q * vx - b[:, 0], ly + q * vy - b[:, 1]) < b[:, 2] + pad
         return hit
@@ -1232,7 +1233,11 @@ class Orbits(Anim):
                 paste_center(im, g.render(t), x, y, sc)
                 if not it.get("nolabel"):           # first-time viewer r17/r18: the named planet is always ringed
                     rr_ = g.R * sc + 7
-                    ImageDraw.Draw(im, "RGBA").ellipse([x - rr_, y - rr_, x + rr_, y + rr_], outline=(235, 240, 255, 210), width=2)
+                    gap = min((math.hypot(x - q[3][0][0], y - q[3][0][1]) - q[2].R * q[4] - rr_
+                               for q in planets if q[1] is not it), default=1e9)
+                    ra_ = max(0.0, min(1.0, (gap - 4) / 14))   # render QC r18: the ring fades as a neighbour comes near
+                    if ra_ > 0:
+                        ImageDraw.Draw(im, "RGBA").ellipse([x - rr_, y - rr_, x + rr_, y + rr_], outline=(235, 240, 255, int(210 * ra_)), width=2)
                 if not it.get("nolabel"):                # render QC: a crowded Short labels only the planet it is about
                     labels.append((it["name"], x, y, g.R * sc, ph, rz))
         star_lab = _text(self.spec.get("star", "Star") if self.binary else "Star: " + self.spec.get("star", "Star"),
@@ -1248,7 +1253,7 @@ class Orbits(Anim):
             if sl:
                 _pill(im, sl[0], sl[1], sl[2] - sl[0].height / 2)
             else:
-                tb = _text(name, 34 if not self.vertical else 38, int(self.W * 0.25), stroke=0)
+                tb = _text(name, 34 if not self.vertical else 38, int(self.W * 0.42), stroke=0)
                 tb = tb.crop(tb.getbbox() or (0, 0, 1, 1))
                 _pill(im, tb, x, y - R - 14 - tb.height)
         for tb, zx, zy, zi, r1, za in zone_labs:             # first-time viewer: the zone is drawn, and named
