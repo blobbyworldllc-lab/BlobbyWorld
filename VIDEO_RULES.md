@@ -56,7 +56,7 @@ that breaks one does not pass.
 17. **Story flow near-perfect, checked by a first-time viewer.** Story flow must score 9 or higher (not 8).
     A first-time-viewer agent who knows nothing about the channel watches the finished video cold and lists
     every point where it got lost: how the score works, why each world gets its score part by part, why we move
-    to the next world, any term used before it is explained, who is talking. Every confusion is fixed in the
+    to the next world, any term used before it is explained, who is talking, and where the place is (rule 21). Every confusion is fixed in the
     script before the next render; the video passes only when the cold viewer lists none.
 18. **Channel opener and subscribe beat in every video.** Right after the cold-open hook (never before it, so
     it can't cost the first 10 seconds), a 4 to 6 second channel opener from the shared template: the channel
@@ -71,3 +71,13 @@ that breaks one does not pass.
 20. **3D first.** Planets, orbits, comparisons and score scenes are drawn as lit 3D objects with depth and a
     moving camera, not flat 2D diagrams. The director picks which shots get upgraded in each episode. Only use
     free tools, rendered on GitHub Actions.
+21. **Say where it is, show where it is (owner, 30 Nov 2026).** Every video about a place, Shorts and full
+    episodes alike, on Earth or in space: (a) the title names the place wherever it fits ("Why is every North
+    Carolina lighthouse dressed differently?"), (b) the narration names it plainly within the first 5 seconds
+    of the story (state or country for Earth, e.g. "the Outer Banks of North Carolina, on the Atlantic"; for
+    space, the star or system and how far from us), and (c) a locator map shows it on screen early: start wide
+    enough to recognise (the country or state, or the sky around the Sun), drop a pin with the place's name,
+    then zoom in. In a long video each new place gets its own spoken name and locator when we arrive. The
+    first-time-viewer agent answers "where is this?" from the video alone, never the title or description;
+    if it can't, or isn't sure, the video fails and is fixed before it goes to the owner.
+
