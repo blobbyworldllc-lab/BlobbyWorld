@@ -20,14 +20,14 @@
  {
   "painter": "locator",
   "start": 9.53,
-  "dur": 3.8,
+  "dur": 3.5,
   "lines": [
    "Here it is: Paris, France."
   ]
  },
  {
   "painter": "s005_iron",
-  "start": 13.33,
+  "start": 13.03,
   "dur": 3.91,
   "lines": [
    "It's made of iron.",
@@ -37,15 +37,15 @@
  },
  {
   "painter": "s005_quote",
-  "start": 17.24,
-  "dur": 4.2,
+  "start": 16.94,
+  "dur": 3.71,
   "lines": [
-   "Eiffel himself said it: the better the paint job, the longer it lasts."
+   "Eiffel said it: the better the paint job, the longer it lasts."
   ]
  },
  {
   "painter": "s005_stats",
-  "start": 21.44,
+  "start": 20.65,
   "dur": 6.32,
   "lines": [
    "About every seven years, a fresh coat.",
@@ -55,7 +55,7 @@
  },
  {
   "painter": "s005_crew",
-  "start": 27.76,
+  "start": 26.97,
   "dur": 4.41,
   "lines": [
    "About fifty painters, way up high.",
@@ -64,7 +64,7 @@
  },
  {
   "painter": "s005_gag",
-  "start": 32.16,
+  "start": 31.38,
   "dur": 3.59,
   "lines": [
    "Gus with one tiny brush?",
@@ -73,35 +73,35 @@
  },
  {
   "painter": "s005_shades",
-  "start": 35.75,
-  "dur": 8.57,
+  "start": 34.97,
+  "dur": 8.14,
   "lines": [
    "For about fifty years, it wore three shades of brown.",
    "Darkest at the bottom, lightest at the top.",
-   "So the whole thing looked like one even color."
+   "So it all looked like one even color."
   ]
  },
  {
   "painter": "s005_payoff",
-  "start": 44.32,
-  "dur": 6.42,
+  "start": 43.11,
+  "dur": 7.17,
   "lines": [
    "In 2019, it went back to Eiffel's own yellow-brown.",
-   "Just in time for the Paris Olympics."
+   "Ready for the Paris 2024 Olympics."
   ]
  },
  {
   "painter": "s005_wrap",
-  "start": 50.74,
-  "dur": 4.61,
+  "start": 50.27,
+  "dur": 4.38,
   "lines": [
    "No paint? Rusty tower.",
-   "It's a raincoat it rebuys every seven years."
+   "A raincoat, rebought every seven years."
   ]
  },
  {
   "painter": "end",
-  "start": 55.35,
+  "start": 54.65,
   "dur": 3.65,
   "lines": [
    "Follow. Next up: why the Pentagon has five sides."
