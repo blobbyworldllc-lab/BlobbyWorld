@@ -246,6 +246,8 @@ class Gemini:
                 if r.status_code < 300:
                     return r
                 last = f"HTTP {r.status_code} ({url.split('/models/')[-1][:60]}): {r.text[:2000]}"
+                if r.status_code == 404 and ":generateContent" in url:
+                    raise QuotaError(last)  # model listed but retired for this key: move on to the next one
                 if r.status_code not in RETRY_STATUS:
                     raise GeminiError(last)
                 delay = self._retry_delay(r)
@@ -276,7 +278,8 @@ class Gemini:
                 except QuotaError as e:
                     last = e
                     tried.append(m + (" grounded" if g else ""))
-                    print(f"gemini quota exhausted on {tried[-1]}; trying the next option", flush=True)
+                    why = "retired" if " 404 " in str(e) else "quota used up"
+                    print(f"gemini {why} on {tried[-1]}; trying the next option", flush=True)
                     if not g:
                         dead.add(m)
         raise GeminiError(f"no Gemini quota left ({', '.join(tried)}): {last}")
