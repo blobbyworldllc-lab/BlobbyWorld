@@ -261,8 +261,44 @@ def s006_locator(c, st):
         st.cues.append((st.t, "pop"))
 
 
+DAYS = [("17", "THURSDAY"), ("18", "FRIDAY"), ("19", "SATURDAY"), ("20", "SUNDAY"), ("21", "MONDAY")]
+
+
+def _cal_page(c, day, name, monday):
+    c.set_source_rgb(*PAPER)
+    rrect(c, -210, -90, 420, 290, 0)
+    c.fill()
+    text(c, day, 0, 75, 170, fill=INK, stroke=None, sw=0)
+    text(c, name, 0, 160, 42, fill=(0.80, 0.18, 0.15) if monday else INK, stroke=None, sw=0,
+         weight="ExtraBold")
+
+
+def _pencil(c, x, y, ang, s=1.0):
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    c.scale(s, s)
+    poly(c, [(0, 0), (26, -14), (26, 14)], (0.95, 0.82, 0.62), stroke=INK, lw=4)
+    poly(c, [(0, 0), (9, -5), (9, 5)], INK)
+    rrect(c, 26, -14, 150, 28, 4)
+    c.set_source_rgb(1.0, 0.78, 0.15)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.set_line_width(4)
+    c.stroke()
+    rrect(c, 172, -14, 26, 28, 6)
+    c.set_source_rgb(0.95, 0.55, 0.60)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.stroke()
+    c.restore()
+
+
+OX, OY, OW, OH = W * 0.60, H * 0.62, 500, 270          # the "one giant office" outline
+
+
 def s006_rush(c, st):
-    """July 1941: one giant office, 40,000 workers, plan due Monday."""
+    """July 1941: one giant office, 40,000 workers, plan due Monday. Days flip Thursday to Monday."""
     c.save()
     camera(c, st, push=0.05, cy=H * 0.45)
     sky(c, *BLUEPRINT)
@@ -276,9 +312,14 @@ def s006_rush(c, st):
         c.line_to(W, y)
     c.stroke()
     c.restore()
-    # calendar page
+    # calendar: pages flip from Thursday the 17th to Monday the 21st over sentences 1 and 2
     k = back_out((st.t - 0.15) / 0.45)
-    monday = st.sent >= 2 and st.since(2) > 0.4
+    f0 = st.sstart[1] + 0.2 if len(st.sstart) > 1 else st.dur
+    f1 = st.sstart[2] + 0.4 if len(st.sstart) > 2 else st.dur
+    prog = max(0.0, min(1.0, (st.t - f0) / max(0.1, f1 - f0))) * 4     # 0..4 flips
+    idx = min(4, int(prog))
+    frac = prog - idx if idx < 4 else 0.0
+    flip = min(1.0, frac / 0.45)                       # each flip takes the first part of its slot
     c.save()
     c.translate(W * 0.66, H * 0.31)
     c.rotate(0.05)
@@ -288,7 +329,23 @@ def s006_rush(c, st):
     c.fill()
     c.set_source_rgb(*PAPER)
     rrect(c, -210, -200, 420, 400, 24)
-    c.fill_preserve()
+    c.fill()
+    if idx < 4 and flip > 0:                            # next day underneath, current page lifting off
+        _cal_page(c, *DAYS[idx + 1], idx + 1 == 4)
+        c.save()
+        c.translate(0, -90)
+        c.scale(1, max(0.0, 1 - ease(flip)))
+        c.translate(0, 90)
+        _cal_page(c, *DAYS[idx], idx == 4)
+        c.restore()
+        if flip < 1:                                    # the lifted page curling up over the top
+            hh = 150 * math.sin(math.pi * ease(flip))
+            c.rectangle(-200, -90 - hh, 400, hh)
+            c.set_source_rgb(*shade(PAPER, 0.85))
+            c.fill()
+    else:
+        _cal_page(c, *DAYS[idx], idx == 4)
+    rrect(c, -210, -200, 420, 400, 24)
     c.set_source_rgb(*INK)
     c.set_line_width(6)
     c.stroke()
@@ -296,16 +353,54 @@ def s006_rush(c, st):
     rrect(c, -210, -200, 420, 110, 24)
     c.fill()
     text(c, "JULY 1941", 0, -125, 60, fill=(1, 1, 1), stroke=None, sw=0)
-    text(c, "21" if monday else "17", 0, 110, 190, fill=INK, stroke=None, sw=0)
-    text(c, "MONDAY" if monday else "THURSDAY", 0, 170, 44, fill=(0.80, 0.18, 0.15), stroke=None, sw=0,
-         weight="ExtraBold")
     c.restore()
     cue(st, 0.15, "pop")
-    if st.sent >= 2 and st.at_sent(2, 0.4):
-        st.cues.append((st.t, "whoosh"))
-    if st.sent >= 1:                                     # 40,000 workers
+    for i in range(4):
+        cue(st, f0 + (f1 - f0) * i / 4, "whoosh")
+    # a pencil sketches the giant office outline
+    per = 2 * (OW + OH)
+    dk = ease((st.t - 0.5) / 1.8)
+    if dk > 0:
+        c.save()
+        c.set_line_width(7)
+        c.set_source_rgb(1, 1, 1)
+        c.set_dash([22, 12])
+        x0, y0 = OX - OW / 2, OY - OH / 2
+        corners = [(x0, y0), (x0 + OW, y0), (x0 + OW, y0 + OH), (x0, y0 + OH), (x0, y0)]
+        left = per * dk
+        c.move_to(*corners[0])
+        tip = corners[0]
+        for (ax, ay), (bx, by) in zip(corners, corners[1:]):
+            seg = math.hypot(bx - ax, by - ay)
+            if left <= 0:
+                break
+            u = min(1.0, left / seg)
+            tip = (ax + (bx - ax) * u, ay + (by - ay) * u)
+            c.line_to(*tip)
+            left -= seg
+        c.stroke()
+        c.restore()
+        if dk < 1:
+            _pencil(c, tip[0], tip[1], -0.9 + 0.1 * math.sin(st.T * 20), 1.1)
+        if dk > 0.6:
+            label_tag(c, OX, OY - OH / 2 - 44, "ONE GIANT OFFICE", ease((dk - 0.6) / 0.4) if st.sent == 0 else
+                      max(0.0, 1 - ease(st.since(1) / 0.3)), size=40)
+    # 40,000 workers: tiny dots fill the outline while a counter runs
+    if st.sent >= 1:
+        fk = ease((st.since(1) - 0.15) / 1.5)
+        rng = random.Random(6)
+        cols, rows = 24, 11
+        cells = [(i, j) for i in range(cols) for j in range(rows)]
+        rng.shuffle(cells)
+        n = int(len(cells) * fk)
+        for i, j in cells[:n]:
+            x = OX - OW / 2 + 18 + i * (OW - 36) / (cols - 1) + rng.uniform(-3, 3)
+            y = OY - OH / 2 + 18 + j * (OH - 36) / (rows - 1) + rng.uniform(-3, 3)
+            hue = (1.0, 0.85, 0.25) if (i * 7 + j * 3) % 5 else (1, 1, 1)
+            circle(c, x, y + 2 * math.sin(st.T * 6 + i + j), 7, hue, 0.95)
+        num = int(round(40000 * fk / 100.0)) * 100
         kk = back_out((st.since(1) - 0.1) / 0.4)
-        stat_card(c, W * 0.62, H * 0.605, "40,000", "WORKERS", kk, big_size=110)
+        label_tag(c, OX, OY, f"{num:,} WORKERS", kk, size=54)
         if st.at_sent(1, 0.1):
             st.cues.append((st.t, "pop"))
     if st.sent >= 2:
@@ -382,11 +477,13 @@ def s006_land(c, st):
             st.cues.append((st.t, "slap"))
     c.restore()
     k = back_out((st.since(0) - 0.2) / 0.4)
+    if st.sent >= 2:                                     # the name steps aside for the stamp
+        k *= max(0.0, 1.0 - ease(st.since(2) / 0.25))
     label_tag(c, LX - 60, LY + SQ * 1.32 + 110, "ARLINGTON FARMS", k, size=46)
     cue(st, st.sstart[0] + 0.2, "pop")
     if st.sent >= 2:
         kk = back_out((st.since(2) - 0.1) / 0.4)
-        stamp(c, W * 0.5, H * 0.12 + 150, "5 SIDES!", kk, col=(0.95, 0.25, 0.15), size=100)
+        stamp(c, W * 0.5, H * 0.725, "5 SIDES!", kk, col=(0.95, 0.25, 0.15), size=100)
         if st.at_sent(2, 0.1):
             st.cues.append((st.t, "slap"))
 
@@ -503,21 +600,110 @@ def s006_stats(c, st):
             mood="smile", brow=0.6)
 
 
+def _hand(c, tipx, tipy, ang=0.75, k=1.0):
+    """A giant cartoon hand, index finger pressing at (tipx, tipy); the arm runs off up-left at angle ang."""
+    if k <= 0:
+        return
+    dx, dy = -math.cos(ang), -math.sin(ang)
+    c.save()
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    ax, ay = tipx + dx * 170, tipy + dy * 170
+    for col, lw in ((INK, 126), ((0.96, 0.80, 0.66), 110)):     # arm
+        c.move_to(ax, ay)
+        c.line_to(ax + dx * 1400, ay + dy * 1400)
+        c.set_source_rgb(*col)
+        c.set_line_width(lw)
+        c.stroke()
+    c.translate(tipx, tipy)
+    c.rotate(ang)
+    # sleeve cuff
+    rrect(c, -250, -78, 70, 156, 18)
+    c.set_source_rgb(0.20, 0.35, 0.70)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.set_line_width(7)
+    c.stroke()
+    # fist, then the pointing finger
+    rrect(c, -190, -72, 130, 144, 50)
+    c.set_source_rgb(0.96, 0.80, 0.66)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.stroke()
+    rrect(c, -80, -26, 92, 44, 22)
+    c.set_source_rgb(0.96, 0.80, 0.66)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.stroke()
+    for yy in (-30, 4, 36):                              # knuckle lines
+        c.move_to(-110, yy)
+        c.line_to(-72, yy)
+        c.stroke()
+    c.restore()
+
+
 def s006_wrap(c, st):
-    sky(c, (1.0, 0.86, 0.18), (1.0, 0.70, 0.12))
-    rays(c, st, H * 0.36)
-    rot = -math.pi / 2 + st.T * 0.25
-    building(c, pent_pts(W * 0.5, H * 0.36, 210, rot), back_out(st.t / 0.4))
-    words = [("5 ROADS", 0.0), ("1 WEEKEND", 0.0), ("5 SIDES", 0.0)]
-    starts = [0.1, 0.9, 1.9]
-    if len(st.sstart):
-        base = st.sstart[0]
-        starts = [base + 0.1, base + 0.9, base + 1.8]
-    for i, (w, _) in enumerate(words):
-        k = back_out((st.t - starts[i]) / 0.35)
-        label_tag(c, W * 0.5, H * (0.56 + i * 0.065), w, k, size=56)
-        cue(st, starts[i], "pop")
-    gus(c, W * 0.18, H * 0.72, 0.8, talk=st.talk, t=st.T, mood="smile", arm="up", wave=st.t, brow=0.6)
+    """Gag: a giant hand slides the building down the map 3/4 mile. Still five sides. Ta-da!"""
+    c.save()
+    camera(c, st, push=0.04, cy=H * 0.45)
+    lawn(c, st)
+    ox, oy, f = W * 0.50, H * 0.31, 0.42                  # first site (roads) and today's site, south of it
+    nx, ny = W * 0.50, H * 0.585
+    roads = [(ox + x * f * 1.32, oy + y * f * 1.32) for x, y in SITE]
+    for i in range(5):
+        a, b = roads[i], roads[(i + 1) % 5]
+        ext = 0.22
+        p0 = (a[0] - (b[0] - a[0]) * ext, a[1] - (b[1] - a[1]) * ext)
+        p1 = (b[0] + (b[0] - a[0]) * ext, b[1] + (b[1] - a[1]) * ext)
+        road(c, [p0, p1], ease((st.t - 0.1 - i * 0.15) / 0.4), w=26)
+    c.restore()
+    skew = [(ox + x * f, oy + y * f) for x, y in SITE]
+    reg = pent_pts(0, 0, 165)
+    t1 = st.since(1) if st.sent >= 1 else -1.0
+    slide = ease((t1 - 0.5) / 1.1)
+    land = t1 - 1.6
+    # building: skewed at the first site; slides south and settles as a pentagon
+    cx, cy = lerp(ox, nx, slide), lerp(oy, ny, slide)
+    pts = []
+    for (sx, sy), (rx, ry) in zip(skew, reg):
+        x0, y0 = sx - ox, sy - oy
+        pts.append((lerp(x0, rx, slide), lerp(y0, ry, slide)))
+    sq = 1.0
+    if land > 0:
+        sq = 1.0 - 0.12 * math.exp(-land * 5) * math.cos(land * 22)
+    pts = [(cx + x * (2 - sq), cy + y * sq) for x, y in pts]
+    if slide > 0.02:                                     # dashed trail and the first site left behind
+        c.save()
+        c.set_source_rgba(1, 1, 1, 0.85)
+        c.set_line_width(6)
+        c.set_dash([18, 14])
+        _poly_path(c, skew)
+        c.stroke()
+        c.move_to(ox, oy + 120)
+        c.line_to(nx, cy - 130 if cy - 130 > oy + 120 else oy + 120)
+        c.stroke()
+        c.restore()
+        kk = back_out((t1 - 0.9) / 0.4)
+        label_tag(c, W * 0.77, H * 0.45, "3/4 MILE", kk, size=44)
+        if st.at_sent(1, 0.9):
+            st.cues.append((st.t, "pop"))
+    building(c, pts, back_out((st.t - 0.6) / 0.4))
+    cue(st, 0.6, "pop")
+    if land > 0 and st.at_sent(1, 1.6):
+        st.cues.append((st.t, "slap"))
+    # the hand: in, press, slide, out
+    hk_in = ease((t1 - 0.0) / 0.45)
+    hk_out = ease((t1 - 1.85) / 0.5)
+    if t1 > 0 and hk_out < 1:
+        top = min(pts, key=lambda p: p[1])
+        off = (1 - hk_in) + hk_out
+        ang = 0.18
+        _hand(c, top[0] - math.cos(ang) * 900 * off - 10, top[1] - math.sin(ang) * 900 * off - 6, ang)
+    if st.sent >= 1:
+        kk = back_out((st.t - (st.dur - 0.85)) / 0.3)
+        stamp(c, W * 0.60, H * 0.765, "TA-DA!", kk, col=(0.95, 0.25, 0.15), size=96)
+        cue(st, st.dur - 0.85, "slap")
+    gus(c, W * 0.18, H * 0.72, 0.8, talk=st.talk, t=st.T, mood="smile",
+        arm="up" if land > 0 else "point", wave=st.t if land > 0 else 0.0, brow=0.6, look=0.5)
 
 
 PAINTERS = {"s006_hook": s006_hook, "s006_locator": s006_locator, "s006_rush": s006_rush, "s006_land": s006_land,

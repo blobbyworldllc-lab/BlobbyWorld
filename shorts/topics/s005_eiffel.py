@@ -308,7 +308,12 @@ def s005_iron(c, st):
         cue(st, st.sstart[0] + 0.8, "pop")
     if st.sent >= 1:
         k = back_out((st.since(1) - 0.3) / 0.4)
-        stamp(c, W * 0.62, H * 0.30, "RUST!", k, col=(0.85, 0.25, 0.08), size=110)
+        fade = max(0.0, 1.0 - paint_k * 3.0)              # fades out as the paint slides on
+        if fade > 0:
+            c.push_group()
+            stamp(c, W * 0.62, H * 0.30, "RUST!", k, col=(0.85, 0.25, 0.08), size=110)
+            c.pop_group_to_source()
+            c.paint_with_alpha(fade)
         if st.at_sent(1, 0.3):
             st.cues.append((st.t, "slap"))
     if st.at_sent(2, 0.1):
@@ -356,11 +361,6 @@ def s005_stats(c, st):
     tower(c, W * 0.27, H * 0.80, 900, lambda u: YB)
     rooftops(c, seed=12)
     c.restore()
-    for big, small, sent, yy in STATS:
-        k = pop_in(st, st.sstart[sent] + 0.25) if sent <= st.sent else 0
-        stat_card(c, W * 0.60, H * yy, big, small, k, big_size=110)
-        if st.at_sent(sent, 0.25):
-            st.cues.append((st.t, "pop"))
     if st.sent >= 2:                                      # paint cans raining onto the pile
         for i in range(9):
             tt = st.since(2) - 0.3 - i * 0.12
@@ -381,6 +381,11 @@ def s005_stats(c, st):
                 c.fill()
                 c.restore()
 
+    for big, small, sent, yy in STATS:
+        k = pop_in(st, st.sstart[sent] + 0.25) if sent <= st.sent else 0
+        stat_card(c, W * 0.60, H * yy, big, small, k, big_size=110)
+        if st.at_sent(sent, 0.25):
+            st.cues.append((st.t, "pop"))
 
 def s005_crew(c, st):
     c.save()
@@ -568,6 +573,24 @@ def s005_wrap(c, st):
     clouds(c, st.T, H * 0.02, n=5, alpha=0.9, speed=10, seed=31, col=(0.62, 0.66, 0.72))
     tx = W * 0.62
     tower(c, tx, H * 0.80, 950, lambda u: YB)
+    # "No paint?" orange rust blotches spread over the tower, then wash off under the raincoat
+    grow = ease((st.since(0) - 0.25) / 1.1) if st.sent >= 0 else 0.0
+    wash = 1.0 - ease(st.since(1) / 0.6) if st.sent >= 1 else 1.0
+    rk = grow * wash
+    if rk > 0:
+        rng2 = random.Random(77)
+        for i in range(26):
+            u = rng2.uniform(0.02, 0.80)
+            side = rng2.uniform(-0.85, 0.85)
+            x, y = tower_point(tx, H * 0.80, 950, u, side)
+            r = rng2.uniform(26, 46) * (1.0 - 0.45 * u)
+            delay = i / 26 * 0.5
+            kk = max(0.0, min(1.0, (grow - delay) / 0.5)) * wash
+            if kk > 0:
+                circle(c, x, y, r * kk, RUST, 0.85)
+                circle(c, x + r * 0.35, y - r * 0.25, r * 0.5 * kk, shade(RUST, 0.7), 0.8)
+    if st.at_sent(0, 0.3):
+        st.cues.append((st.t, "slap"))
     rooftops(c, seed=19)
     # rain, bouncing off the tower
     rng = random.Random(4)
@@ -609,8 +632,9 @@ def s005_wrap(c, st):
             st.cues.append((st.t, "pop"))
         k2 = back_out((st.since(1) - 0.8) / 0.4)
         label_tag(c, W * 0.32, H * 0.30, "PAINT = RAINCOAT", k2, size=50)
-    gus(c, GUSX - 30, GUSY + 60, 0.95, talk=st.talk, t=st.T, look=0.6, mood="smile",
-        arm="shrug" if st.sent == 0 else "point", brow=0.5)
+    gus(c, GUSX - 30, GUSY + 60, 0.95, talk=st.talk, t=st.T, look=0.6,
+        mood="flat" if st.sent == 0 else "smile",
+        arm="shrug" if st.sent == 0 else "point", brow=-0.7 if st.sent == 0 else 0.5)
 
 
 PAINTERS = {"s005_hook": s005_hook, "s005_iron": s005_iron, "s005_quote": s005_quote, "s005_stats": s005_stats,
