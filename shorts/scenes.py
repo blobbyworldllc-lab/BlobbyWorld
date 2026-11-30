@@ -400,7 +400,7 @@ def codes(c, st):
     c.fill()
     for i, (name, label, note) in enumerate(ROW):
         y = top + i * 112
-        dim = 1.0 if focus in (-1, i) else 0.35
+        dim = 1.0 if focus in (-1, i) else 0.6
         e = text(c, label, x0, y - 14, 38, fill=(1, 1, 1), stroke=None, sw=0, weight="ExtraBold", align="left",
                  alpha=dim)
         text(c, note, x0 + e.x_advance + 22, y - 14, 36, fill=YELLOW, stroke=None, sw=0, weight="SemiBold",
@@ -497,14 +497,15 @@ def chart(c, st):
 def daytime(c, st):
     c.save()
     camera(c, st, push=0.09, pan=30)
-    k = ease(st.t / 0.35)                    # night snaps to day on the word day
+    k = ease((st.t + 0.25) / 0.35)           # already day when "By day" is on screen
     sky(c, lerp(NIGHT_TOP, DAY_TOP, k), lerp(NIGHT_BOT, DAY_BOT, k), 0, H * 0.55)
     stars(c, st.T, 1 - k)
     glow(c, W * 0.15, H * 0.10, 260, (1, 0.95, 0.7), 0.5 * k)
     hy = H * 0.50
     coast(c, hy + 4, st.T, night=k < 0.5, seed=2)
-    for x in XS4:
-        lighthouse(c, x, hy + 2, 330, "plain", lamp=(1 - k) * 0.8, night=k < 0.5, glow_r=200)
+    for (name, _, pat), x in zip(TOWERS, XS4):   # Currituck was never painted: always brick
+        lighthouse(c, x, hy + 2, 330, pat if name == "currituck" else "plain", lamp=(1 - k) * 0.8, night=k < 0.5,
+                   glow_r=200)
     sea(c, hy + 10, st.T, night=k < 0.5)
     for i, x in enumerate(XS4):
         q = back_out((st.since(1) - i * 0.1) / 0.3)
