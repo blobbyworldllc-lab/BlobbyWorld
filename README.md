@@ -11,4 +11,7 @@ narration by the open Kokoro-82M voice (Apache-2.0), music and sound effects syn
 Local: `python shorts/make_short.py channel/scripts/s001_lighthouses.json --out out/s001`
 (`--stills 1.5,12` renders single frames; `SHORTS_TTS=silent` skips the voice.)
 
+Rules: `VIDEO_RULES.md` (copy of the global rules on branch explainer-sample) applies to every Short. Rule 21
+(say where it is, show it on a locator map) is enforced by `location_gate` in make_short.py before any render.
+
 Fonts: Inter (SIL Open Font License, see fonts/LICENSE-Inter.txt).

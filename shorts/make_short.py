@@ -338,6 +338,26 @@ def qc(video: Path, out: Path, total: float) -> dict:
 
 # ------------------------------------------------------------------ main
 
+def location_gate(script: dict) -> None:
+    """VIDEO_RULES.md rule 21: a Short about a place names it in the first seconds of the story and shows it
+    on a locator map. Scripts declare it: "place": {"name": "North Carolina", "spoken": "Outer Banks of North
+    Carolina"}. Refuse to render when the spoken name isn't in the hook or the first scene after the opener,
+    or no scene is a locator map. "place": null states the Short isn't about a place."""
+    if "place" not in script:
+        raise SystemExit('rule 21: script needs "place" (or "place": null when no place is involved)')
+    pl = script["place"]
+    if pl is None:
+        return
+    story = [s for s in script["scenes"] if s["painter"] != "opener"]
+    early = " ".join(" ".join(s.get("lines", [])) for s in story[:2]).lower()
+    if pl["spoken"].lower() not in early:
+        raise SystemExit(f'rule 21: say "{pl["spoken"]}" in the hook or the first scene after the opener')
+    if not any(s.get("locator") for s in script["scenes"][:4]):
+        raise SystemExit("rule 21: one of the first scenes must be a locator map (\"locator\": true)")
+    if pl["name"].lower() not in script["title"].lower():
+        print(f'rule 21 note: "{pl["name"]}" is not in the title; put it there wherever it fits', flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
@@ -348,6 +368,7 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     script = json.loads(Path(a.script).read_text())
+    location_gate(script)
     t0 = time.time()
     scenes, total, voice = narrate(script, out / "tts_cache")
     n_frames = int(math.ceil(total * FPS))
