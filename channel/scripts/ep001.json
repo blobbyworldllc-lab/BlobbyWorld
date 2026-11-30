@@ -779,18 +779,37 @@
     "s1"
    ],
    "visual": {
-    "kind": "clip",
-    "site": "eso",
-    "id": "eso1517b",
-    "credit": "Artist's impression · ESO/M. Kornmesser/Nick Risinger (skysurvey.org)",
-    "page": "https://www.eso.org/public/videos/eso1517b/",
-    "fallback": {
-     "kind": "anim",
-     "spec": {
-      "type": "globe",
-      "planet": "hot_jupiter"
+    "kind": "shots",
+    "shots": [
+     {
+      "kind": "clip",
+      "site": "eso",
+      "id": "eso1517b",
+      "credit": "Artist's impression · ESO/M. Kornmesser/Nick Risinger (skysurvey.org)",
+      "page": "https://www.eso.org/public/videos/eso1517b/",
+      "fallback": {
+       "kind": "anim",
+       "spec": {
+        "type": "globe",
+        "planet": "hot_jupiter"
+       }
+      },
+      "w": 0.8
+     },
+     {
+      "kind": "anim",
+      "spec": {
+       "type": "globe",
+       "planet": "hot_jupiter",
+       "heading": "A year: about 4 days",
+       "zoom": [
+        1.0,
+        1.15
+       ]
+      },
+      "w": 0.2
      }
-    }
+    ]
    },
    "music": "wonder",
    "beat": "Real ESO footage. The four-day year lands.",
