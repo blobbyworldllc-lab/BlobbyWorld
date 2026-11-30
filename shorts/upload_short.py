@@ -8,8 +8,8 @@ Usage: python shorts/upload_short.py REQUEST_JSON RENDER_DIR RECORD_DIR
   REQUEST_JSON  channel/uploads/<name>.json  {"id": "s001", "channel": "Gus Asks Why"}
   RENDER_DIR    folder holding <id>/<id>.mp4 and <id>/metadata.json
   RECORD_DIR    folder where uploads/<name>.json records the result (skip if present)
-Env: YT_TOKEN_JSON (Blobby World sign-in); YT_CLIENT_SECRET_JSON decrypts
-channel/tokens/<slug>.enc for every other channel (made by auth_channel.py).
+Env: YT_TOKEN_JSON (Blobby World sign-in); ALL_SECRETS (the repo secrets as JSON,
+holding YT_TOKEN_<CHANNEL> for every other channel, set by shorts/connect_channel.py).
 """
 import json
 import os
@@ -36,16 +36,20 @@ def status_block(made_for_kids: bool = True) -> dict:
             "containsSyntheticMedia": True}
 
 
+def secret_name(channel: str) -> str:
+    return "YT_TOKEN_" + "".join(ch if ch.isalnum() else "_" for ch in channel.upper())
+
+
 def channel_creds(channel: str):
+    """Blobby World uses YT_TOKEN_JSON; every other channel uses the repo secret
+    YT_TOKEN_<CHANNEL> that shorts/connect_channel.py stored."""
     if BLOBBY in norm(channel):
-        return Credentials.from_authorized_user_info(json.loads(os.environ["YT_TOKEN_JSON"]))
-    sys.path.insert(0, str(Path(__file__).parent))
-    from auth_channel import fernet
-    slug = "-".join(channel.lower().split())
-    tok = Path(__file__).resolve().parent.parent / "channel" / "tokens" / f"{slug}.enc"
-    if not tok.exists():
-        raise SystemExit(f"no upload access saved for {channel} ({tok.name})")
-    return Credentials.from_authorized_user_info(json.loads(fernet().decrypt(tok.read_bytes())))
+        raw = os.environ.get("YT_TOKEN_JSON")
+    else:
+        raw = json.loads(os.environ.get("ALL_SECRETS", "{}")).get(secret_name(channel))
+    if not raw:
+        raise SystemExit(f"no upload access saved for {channel} ({secret_name(channel)})")
+    return Credentials.from_authorized_user_info(json.loads(raw))
 
 
 def main(req_path: str, render_dir: str, record_dir: str) -> int:
