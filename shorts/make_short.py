@@ -29,9 +29,12 @@ import geo  # noqa: E402
 import importlib  # noqa: E402
 
 PAINTERS = dict(PAINTERS, locator=geo.locator)
-for _f in sorted((Path(__file__).resolve().parent / "topics").glob("*.py")):   # one module per Short's own scenes
-    if _f.stem != "__init__":
-        PAINTERS.update(importlib.import_module(f"topics.{_f.stem}").PAINTERS)
+
+
+def load_topic(script: dict) -> None:
+    """A Short's own scenes live in shorts/topics/<script["module"]>.py (PAINTERS dict)."""
+    if script.get("module"):
+        PAINTERS.update(importlib.import_module(f"topics.{script['module']}").PAINTERS)
 
 FPS = 30
 SR = tts.SR
@@ -379,6 +382,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     script = json.loads(Path(a.script).read_text())
     location_gate(script)
+    load_topic(script)
     t0 = time.time()
     scenes, total, voice = narrate(script, out / "tts_cache")
     n_frames = int(math.ceil(total * FPS))
