@@ -45,4 +45,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || { git commit -q -m "upload record [skip ci]"; git push origin HEAD:shorts-output; }
+          git diff --cached --quiet && exit 0
+          git commit -q -m "upload record [skip ci]"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:shorts-output && exit 0; sleep $((i*7)); git pull -q --rebase origin shorts-output; done
+          exit 1
