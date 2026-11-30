@@ -261,7 +261,7 @@ def test_gemini_retries_429_then_succeeds_and_keeps_key_out_of_url():
     s = FakeSession([FakeResp(429, {"error": {"details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo",
                                                            "retryDelay": "12s"}]}}),
                      FakeResp(503, {}), _answer('{"a": 3}')])
-    g = Gemini("KEY", session=s, sleep=sleeps.append, clock=lambda: 0.0, min_interval=0)
+    g = Gemini("KEY", model="gemini-test-flash", session=s, sleep=sleeps.append, clock=lambda: 0.0, min_interval=0)
     assert g.generate_json("hi", SIMPLE) == {"a": 3}
     assert any(x >= 12 for x in sleeps)
     assert all("KEY" not in url for _, url, _, _ in s.sent)
@@ -273,24 +273,24 @@ def test_gemini_retries_429_then_succeeds_and_keeps_key_out_of_url():
 
 def test_gemini_gives_up_and_raises():
     s = FakeSession([FakeResp(500, {})] * 3)
-    g = Gemini("KEY", session=s, sleep=lambda x: None, clock=lambda: 0.0, max_retries=2, min_interval=0)
+    g = Gemini("KEY", model="gemini-test-flash", session=s, sleep=lambda x: None, clock=lambda: 0.0, max_retries=2, min_interval=0)
     with pytest.raises(GeminiError):
         g.generate_json("hi", SIMPLE)
     s = FakeSession([FakeResp(400, {"error": "bad"})])
     with pytest.raises(GeminiError):
-        Gemini("KEY", session=s, sleep=lambda x: None, min_interval=0).generate("hi")
+        Gemini("KEY", model="gemini-test-flash", session=s, sleep=lambda x: None, min_interval=0).generate("hi")
 
 
 def test_gemini_offschema_json_raises_after_one_reask():
     s = FakeSession([_answer('{"a": 0}'), _answer('not json at all')])
-    g = Gemini("KEY", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0)
+    g = Gemini("KEY", model="gemini-test-flash", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0)
     with pytest.raises(GeminiError):
         g.generate_json("hi", SIMPLE)
 
 
 def test_gemini_grounded_parses_fenced_json_and_no_key_means_error(monkeypatch):
     s = FakeSession([_answer('Here you go:\n```json\n{"a": 5}\n```')])
-    g = Gemini("KEY", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0)
+    g = Gemini("KEY", model="gemini-test-flash", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0)
     assert g.generate_json("q", SIMPLE, grounded=True) == {"a": 5}
     assert s.sent[0][3]["json"]["tools"] == [{"google_search": {}}]
     assert "responseMimeType" not in s.sent[0][3]["json"]["generationConfig"]
@@ -307,7 +307,7 @@ def test_gemini_rate_limit_spaces_calls():
         sleeps.append(x)
         t[0] += x
     s = FakeSession([_answer('{"a": 1}'), _answer('{"a": 1}')])
-    g = Gemini("KEY", session=s, sleep=sleep, clock=lambda: t[0], min_interval=6.5)
+    g = Gemini("KEY", model="gemini-test-flash", session=s, sleep=sleep, clock=lambda: t[0], min_interval=6.5)
     g.generate_json("a", SIMPLE)
     g.generate_json("b", SIMPLE)
     assert sleeps and abs(sleeps[0] - 6.5) < 1e-6
@@ -930,3 +930,26 @@ def test_report_when_plan_failed(tmp_path):
     rep = run_daily.report(DAY, tmp_path)
     assert rep["error"] == "GeminiError: quota"
     assert "Run failed before any Short was made" in (tmp_path / "daily" / DAY / "report.md").read_text()
+
+
+def test_pick_model_newest_stable_flash():
+    from daily.gemini import Gemini
+
+    class R:
+        status_code = 200
+        text = ""
+
+        def __init__(self, d):
+            self.d = d
+
+        def json(self):
+            return self.d
+
+    class S:
+        def request(self, method, url, **kw):
+            return R({"models": [{"name": f"models/{n}", "supportedGenerationMethods": ["generateContent"]}
+                                 for n in ("gemini-2.5-flash", "gemini-3.8-flash", "gemini-3.8-flash-lite",
+                                           "gemini-4.0-flash-preview", "gemini-3.8-pro", "gemini-3.1-flash-002")]})
+
+    g = Gemini(api_key="k", model="auto", session=S(), sleep=lambda s: None)
+    assert g.model == "gemini-3.8-flash"

@@ -31,7 +31,7 @@ concurrency:
 env:
   PYTHONPATH: shorts
   PYTHONUNBUFFERED: "1"
-  GEMINI_MODEL: gemini-2.5-flash
+  GEMINI_MODEL: auto
 
 jobs:
   plan:

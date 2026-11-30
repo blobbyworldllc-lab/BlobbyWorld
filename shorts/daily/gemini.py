@@ -7,7 +7,7 @@
   polite minimum gap between calls for the free tier. Every final failure raises GeminiError: callers never
   get a half answer, so every stage above fails closed.
 
-Env: GEMINI_API_KEY (required), GEMINI_MODEL (default gemini-2.5-flash), GEMINI_MIN_INTERVAL (seconds between
+Env: GEMINI_API_KEY (required), GEMINI_MODEL (default auto: newest stable Flash model), GEMINI_MIN_INTERVAL (seconds between
 calls, default 6.5 = under 10 requests a minute).
 """
 
@@ -23,7 +23,7 @@ from pathlib import Path
 import requests
 
 API = "https://generativelanguage.googleapis.com"
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "auto"  # newest stable Flash model the key can use, looked up with models.list
 RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
 
@@ -153,7 +153,7 @@ class Gemini:
         self.key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
         if not self.key:
             raise GeminiError("GEMINI_API_KEY is not set")
-        self.model = model or os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
+        self._model = model or os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
         self.min_interval = float(min_interval if min_interval is not None
                                   else os.environ.get("GEMINI_MIN_INTERVAL", "6.5"))
         self.max_retries = max_retries
@@ -162,6 +162,41 @@ class Gemini:
         self._sleep, self._clock = sleep, clock
         self._last = None
         self.calls = 0
+
+    # -------------------------------------------------------------- model choice
+    @property
+    def model(self) -> str:
+        if self._model == "auto":
+            self._model = self.pick_model()
+        return self._model
+
+    @model.setter
+    def model(self, value: str) -> None:
+        self._model = value
+
+    def pick_model(self) -> str:
+        """Newest stable Flash model that supports generateContent (no lite/preview/exp/image/tts/live variants)."""
+        names, token = [], None
+        for _ in range(10):
+            params = {"pageSize": 1000}
+            if token:
+                params["pageToken"] = token
+            data = self._request("GET", f"{API}/v1beta/models", paced=False, params=params).json()
+            for m in data.get("models", []):
+                if "generateContent" in m.get("supportedGenerationMethods", []):
+                    names.append(m.get("name", "").split("/")[-1])
+            token = data.get("nextPageToken")
+            if not token:
+                break
+        bad = ("lite", "preview", "exp", "image", "tts", "live", "audio", "thinking", "latest", "embedding", "8b")
+        ok = []
+        for n in names:
+            mt = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-flash(?:-(\d+))?", n)
+            if mt and not any(b in n for b in bad):
+                ok.append((float(mt.group(1)), int(mt.group(2) or 0), n))
+        if not ok:
+            raise GeminiError(f"no stable Flash model available to this key (saw {len(names)} models)")
+        return max(ok)[2]
 
     # -------------------------------------------------------------- transport
     def _pace(self):
