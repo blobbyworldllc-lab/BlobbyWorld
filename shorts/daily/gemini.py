@@ -31,6 +31,10 @@ class GeminiError(RuntimeError):
     """Any Gemini failure after retries: bad key, quota, blocked answer, malformed or off-schema JSON."""
 
 
+class QuotaError(GeminiError):
+    """429 RESOURCE_EXHAUSTED with no retry delay: this key has no quota left for this model today."""
+
+
 # ------------------------------------------------------------------ schema helpers
 
 _TYPES = {"object": dict, "array": list, "string": str, "integer": int, "number": (int, float), "boolean": bool}
@@ -154,6 +158,7 @@ class Gemini:
         if not self.key:
             raise GeminiError("GEMINI_API_KEY is not set")
         self._model = model or os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
+        self._auto = self._model == "auto"
         self.min_interval = float(min_interval if min_interval is not None
                                   else os.environ.get("GEMINI_MIN_INTERVAL", "6.5"))
         self.max_retries = max_retries
@@ -176,7 +181,13 @@ class Gemini:
         self._model = value
 
     def pick_model(self) -> str:
-        """Newest stable Flash model that supports generateContent (no lite/preview/exp/image/tts/live variants)."""
+        return self.pick_models()[0]
+
+    def pick_models(self) -> list[str]:
+        """Models to try, best first: stable Flash (newest first), then stable Flash-Lite (newest first).
+        No preview/exp/image/tts/live variants."""
+        if getattr(self, "_candidates", None):
+            return self._candidates
         names, token = [], None
         for _ in range(10):
             params = {"pageSize": 1000}
@@ -189,15 +200,17 @@ class Gemini:
             token = data.get("nextPageToken")
             if not token:
                 break
-        bad = ("lite", "preview", "exp", "image", "tts", "live", "audio", "thinking", "latest", "embedding", "8b")
-        ok = []
+        bad = ("preview", "exp", "image", "tts", "live", "audio", "thinking", "latest", "embedding", "8b")
+        flash, lite = [], []
         for n in names:
-            mt = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-flash(?:-(\d+))?", n)
+            mt = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-flash(-lite)?(?:-(\d+))?", n)
             if mt and not any(b in n for b in bad):
-                ok.append((float(mt.group(1)), int(mt.group(2) or 0), n))
+                (lite if mt.group(2) else flash).append((float(mt.group(1)), int(mt.group(3) or 0), n))
+        ok = [n for *_, n in sorted(flash, reverse=True)] + [n for *_, n in sorted(lite, reverse=True)]
         if not ok:
             raise GeminiError(f"no stable Flash model available to this key (saw {len(names)} models)")
-        return max(ok)[2]
+        self._candidates = ok
+        return ok
 
     # -------------------------------------------------------------- transport
     def _pace(self):
@@ -236,6 +249,8 @@ class Gemini:
                 if r.status_code not in RETRY_STATUS:
                     raise GeminiError(last)
                 delay = self._retry_delay(r)
+                if r.status_code == 429 and delay is None and "RESOURCE_EXHAUSTED" in r.text and attempt >= 1:
+                    raise QuotaError(last)
             if attempt == self.max_retries:
                 break
             back = min(90.0, 4.0 * 2 ** attempt) * (0.8 + 0.4 * random.random())
@@ -245,6 +260,29 @@ class Gemini:
     # -------------------------------------------------------------- generation
     def generate(self, parts, *, system: str | None = None, schema: dict | None = None, grounded: bool = False,
                  temperature: float = 0.7, max_output_tokens: int | None = None) -> dict:
+        """generateContent with quota fallback: when this key has no quota left for a model, try the next
+        candidate model; for a grounded call whose grounding quota is gone on every model, fall back to an
+        ungrounded call (sources are still fetched and checked by factcheck, so this stays fail-closed)."""
+        kw = dict(system=system, schema=schema, temperature=temperature, max_output_tokens=max_output_tokens)
+        auto = self._auto or getattr(self, "_candidates", None)
+        dead = self.__dict__.setdefault("_dead", set())
+        tried, last = [], None
+        for g in ([True, False] if grounded else [False]):
+            models = [m for m in self.pick_models() if m not in dead] if auto else [self.model]
+            for m in models:
+                self._model = m
+                try:
+                    return self._generate_once(parts, grounded=g, **kw)
+                except QuotaError as e:
+                    last = e
+                    tried.append(m + (" grounded" if g else ""))
+                    print(f"gemini quota exhausted on {tried[-1]}; trying the next option", flush=True)
+                    if not g:
+                        dead.add(m)
+        raise GeminiError(f"no Gemini quota left ({', '.join(tried)}): {last}")
+
+    def _generate_once(self, parts, *, system: str | None = None, schema: dict | None = None, grounded: bool = False,
+                       temperature: float = 0.7, max_output_tokens: int | None = None) -> dict:
         """Raw generateContent. `parts` is a string or a list of Gemini parts. Returns {"text", "grounding"}."""
         if isinstance(parts, str):
             parts = [{"text": parts}]

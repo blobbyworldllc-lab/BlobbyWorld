@@ -953,3 +953,32 @@ def test_pick_model_newest_stable_flash():
 
     g = Gemini(api_key="k", model="auto", session=S(), sleep=lambda s: None)
     assert g.model == "gemini-3.8-flash"
+
+
+def test_quota_exhausted_falls_back_to_next_model_then_ungrounded():
+    from daily.gemini import Gemini
+    seen = []
+
+    class R:
+        def __init__(self, code, d):
+            self.status_code, self.d, self.text = code, d, json.dumps(d)
+
+        def json(self):
+            return self.d
+
+    class S:
+        def request(self, method, url, **kw):
+            if method == "GET":
+                return R(200, {"models": [{"name": f"models/{n}", "supportedGenerationMethods": ["generateContent"]}
+                                          for n in ("gemini-3.8-flash", "gemini-3.8-flash-lite")]})
+            grounded = "tools" in kw["json"]
+            seen.append((url.split("/models/")[1].split(":")[0], grounded))
+            if grounded or "lite" not in url:
+                return R(429, {"error": {"status": "RESOURCE_EXHAUSTED", "message": "quota"}})
+            return R(200, {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": '{"a": 1}'}]}}]})
+
+    g = Gemini(api_key="k", model="auto", session=S(), sleep=lambda s: None, min_interval=0)
+    out = g.generate("hi", grounded=True)
+    assert out["text"] == '{"a": 1}' and out["grounding"] == []
+    assert seen[-1] == ("gemini-3.8-flash-lite", False)
+    assert ("gemini-3.8-flash", True) in seen and ("gemini-3.8-flash", False) in seen
