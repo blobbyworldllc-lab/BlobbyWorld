@@ -1,0 +1,10 @@
+{
+ "date": "2026-11-30",
+ "day": "2026-11-30d",
+ "status": "failed",
+ "count_wanted": 2,
+ "made": [],
+ "candidates": [],
+ "error": "GeminiError: HTTP 404 (gemini-2.5-flash:generateContent): {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactio",
+ "backlog": 2
+}
