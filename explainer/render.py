@@ -690,7 +690,7 @@ def cue_scorecard(sc: dict):
         return
     cues = {}
     for k in sp.get("rows", list(ROW_WORDS)):
-        t = _word_time(sc["sentences"], ROW_WORDS.get(k, ()))
+        t = _word_time(sc["sentences"], (sp.get("row_words") or {}).get(k) or ROW_WORDS.get(k, ()))
         if t is not None:
             cues[k] = t
     sp["cue_rows"] = cues

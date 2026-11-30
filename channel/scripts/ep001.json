@@ -539,7 +539,7 @@
    "moment": "brain"
   },
   {
-   "narration": "We've found more than six thousand planets around other stars, and no true Earth twin yet. So I built a scorecard, and one world on this tour ties Earth on it. Four things, twenty-five points each. Is it about Earth's size? The further off, the fewer points. Does it have solid ground? Up to about one and a half Earths wide, a planet is likely rocky. Is it the right temperature for liquid water? More on that in a second. And is its star like our Sun? Stars close to the Sun's temperature get full marks, others fewer. Earth gets all one hundred.",
+   "narration": "We've found more than six thousand planets around other stars, and no true Earth twin yet. So I built a scorecard, and one world on this tour ties Earth on it. Four things, twenty-five points each. Is it about Earth's size? Close to Earth's size gets full marks; the further off, the fewer points. Does it have solid ground? Up to about one and a half Earths wide, a planet is likely rocky. Is it the right temperature for liquid water? And is its star like our Sun? Stars close to the Sun's temperature get full marks, others fewer. Earth gets all one hundred.",
    "sources": [
     "s1",
     "s26"
@@ -550,7 +550,35 @@
      "type": "scorecard",
      "world": "Earth",
      "name": "Earth",
-     "planet": "earth"
+     "planet": "earth",
+     "foils": [
+      {
+       "row": null,
+       "planet": "ocean_earth",
+       "label": "One world on this tour ties Earth",
+       "mystery": true
+      },
+      {
+       "row": "size",
+       "planet": "saturn",
+       "label": "Kepler-16 b: too big"
+      },
+      {
+       "row": "ground",
+       "planet": "ultra_hot",
+       "label": "WASP-76 b: no ground"
+      },
+      {
+       "row": "temperature",
+       "planet": "lava",
+       "label": "55 Cancri e: too hot"
+      },
+      {
+       "row": "star",
+       "planet": "super_earth",
+       "label": "TRAPPIST-1 e: red dwarf star"
+      }
+     ]
     }
    },
    "music": "lift",
@@ -725,7 +753,13 @@
      "planet": "hot_jupiter",
      "ignore": [
       "pl_rade"
-     ]
+     ],
+     "breaker_note": false,
+     "row_words": {
+      "star": [
+       "near twin"
+      ]
+     }
     }
    },
    "music": "calm",
@@ -1857,7 +1891,7 @@
       {
        "who": "TRAPPIST-1 e",
        "planet": "super_earth",
-       "tag": "guest star · TRAPPIST-1 e"
+       "tag": "guest star · Earth Score 80"
       },
       {
        "who": "Earth",
@@ -1885,7 +1919,7 @@
     },
     {
      "who": "51 Peg b",
-     "text": "Can we not say the number?"
+     "text": "Don't say the number!"
     }
    ],
    "sources": [

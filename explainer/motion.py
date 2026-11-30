@@ -1081,11 +1081,46 @@ class ScoreCard(Anim):
         if key not in self.cache:
             pts = self.sc["parts"].get(key)
             val, ref = _score_value(key, self.sc["values"], pts)
+            if str(self.spec.get("world", "")).lower() == "earth" and key != "temperature":
+                ref = ""                       # first-time viewer: Earth compared with Earth reads as a stutter
             w = int((self.px[2] - self.px[0]) * 0.55)
             self.cache[key] = (_text(label, self.fs, w, fill=(200, 205, 220), stroke=0, bold=False, align="left"),
                                _text(val, self.fs, w, fill=WHITE, stroke=0, align="left"),
                                _text(ref, int(self.fs * 0.7), w, fill=(150, 155, 175), stroke=0, bold=False, align="left"))
         return self.cache[key]
+
+    def _foil(self, im, t):
+        """Interest meter: on a rules card, the tour planet that will fail each rule slides in as the rule is said."""
+        foils = self.spec.get("foils") or []
+        if not foils:
+            return
+        starts = [0.4 if f.get("row") is None else self.t_row.get(f["row"], 1e9) for f in foils]
+        cur = max((i for i, s in enumerate(starts) if t >= s), default=None, key=lambda i: starts[i])
+        if cur is None or (self.t_total is not None and t >= self.t_total):
+            return
+        f, a = foils[cur], ease_out((t - starts[cur]) / 0.35)
+        x0, y0, x1, y1 = self.px
+        rh = (y1 - y0 - 150) / 4.6
+        top = y0 + 100 + 4 * rh
+        R = int(min(42, (y1 - top) * 0.36))
+        if not hasattr(self, "_fg"):
+            self._fg = {}
+        key = (f.get("planet", "earth"), R)
+        if key not in self._fg:
+            self._fg[key] = Globe(self.surf.get(key[0]), R, spin=0.05)
+        cy = (top + y1) / 2
+        cx = x0 + 40 + R + 30 * (1 - a)
+        spr = self._fg[key].render(t)
+        if f.get("mystery"):                 # a dark silhouette for the world that ties Earth
+            dark = Image.new("RGBA", spr.size, (18, 22, 40, 255))
+            dark.putalpha(spr.getchannel("A"))
+            spr = dark
+        spr.putalpha(spr.getchannel("A").point(lambda v: int(v * a)))
+        paste_center(im, spr, cx, cy, 1.0)
+        tb = _text(f["label"], int(self.fs * 0.8), int((x1 - x0) * 0.75), fill=(255, 150, 150) if not f.get("mystery")
+                   else (190, 230, 255), stroke=0, align="left")
+        tb.putalpha(tb.getchannel("A").point(lambda v: int(v * a)))
+        im.alpha_composite(tb, (int(cx + R + 22), int(cy - tb.height / 2)))
 
     def frame(self, t: float) -> Image.Image:
         im = self.sky.draw(t).convert("RGBA")
@@ -1121,9 +1156,11 @@ class ScoreCard(Anim):
                 d.rounded_rectangle([bx0, by - 12, bx0 + (bx1 - bx0) * frac, by + 12], 12, fill=badge_color(frac * 100) + (255,))
             num = "?" if pts is None else f"{(pts or 0) * k:.0f}"
             d.text((bx1 + 16, by - self.fs * 0.6), num, fill=WHITE, font=__import__("render").font(self.fs))
+        self._foil(im, t)
         if self.t_total is not None and t >= self.t_total:
             k = ease_out((t - self.t_total) / self.count)
-            val = self.sc["total"] * k
+            start = self.sc.get("raw", 0) if self.done and self.sc.get("raw", 0) > self.sc["total"] else 0
+            val = start + (self.sc["total"] - start) * k     # first-time viewer: "fifty-four drops to thirty-nine"
             cx, cy = self._badge_xy(gx, gy)          # render QC: clear of the planet's limb
             rr = 88 * (0.6 + 0.4 * ease_out((t - self.t_total) / 0.4))
             col = badge_color(val)
@@ -1134,8 +1171,10 @@ class ScoreCard(Anim):
             lt = _text("TOTAL /100", 26, 260, fill=(220, 225, 240), stroke=0)
             im.alpha_composite(lt, (int(cx - lt.width / 2), int(cy + rr + 6)))
             br = self.sc.get("dealbreakers") or []
-            if br and t >= self.t_total + 1.0:        # first-time viewer: show the rule every time it applies
-                why = " and ".join({"temperature": "too hot or too cold", "ground": "no solid ground"}[b] for b in br)
+            if br and t >= self.t_total + 1.0 and self.spec.get("breaker_note", True):   # shown once the rule is taught
+                eqt = self.sc["values"].get("eqt") or 0
+                hot = "too hot" if eqt >= 310 else "too cold"
+                why = " and ".join({"temperature": hot, "ground": "no solid ground"}[b] for b in br)
                 tail = "Capped at 39" if self.sc.get("raw", 0) > self.sc["total"] else "Already under 39"
                 db = _text(f"DEAL-BREAKER: {why}. {tail}", 26, int((x1 - x0) * 0.6), fill=(255, 140, 140),
                            stroke=0, align="left")
@@ -1394,7 +1433,7 @@ class BreakRoom(Anim):
                       light=(-0.3, 0.5, 0.8))
             tag = _text(m.get("tag", m["who"]), 26 if not self.vertical else 30, int(W * 0.6), fill=WHITE, stroke=0,
                         bold=False, align="left")
-            name = _text(m["who"].upper(), 34 if not self.vertical else 38, int(W * 0.5), fill=(255, 214, 120),
+            name = _text(m["who"] if any(c.isdigit() for c in m["who"]) else m["who"].upper(), 34 if not self.vertical else 38, int(W * 0.5), fill=(255, 214, 120),
                          stroke=0, align="left")
             self.members.append({"who": m["who"].lower(), "g": g, "pos": pos[i], "ph": rng.uniform(0, 6.28),
                                  "tag": tag, "name": name, "R": g.R})
