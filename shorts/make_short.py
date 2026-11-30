@@ -123,6 +123,15 @@ def caption_chunks(scenes: list) -> list:
 _G = {}
 
 
+class SafeContext(cairo.Context):
+    """A pop-in scale of exactly 0 makes cairo's matrix non-invertible and kills the render; clamp it."""
+
+    def scale(self, sx, sy):
+        sx = sx if abs(sx) > 1e-4 else (1e-4 if sx >= 0 else -1e-4)
+        sy = sy if abs(sy) > 1e-4 else (1e-4 if sy >= 0 else -1e-4)
+        super().scale(sx, sy)
+
+
 def _init(scenes, chunks, env, script=None):
     _G.update(scenes=scenes, chunks=chunks, env=env)
     if script is not None:        # worker processes may start fresh (forkserver/spawn), so load the topic here too
@@ -145,7 +154,7 @@ def render_frame(i: int):
     st = SceneTime(t=t, dur=sc["dur"], sent=sent, sp=min(1, max(0, (t - s0) / max(sd, 0.1))), sstart=sc["sstart"],
                    talk=float(env[min(i, len(env) - 1)]), T=T, sc=sc)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-    c = cairo.Context(surf)
+    c = SafeContext(surf)
     c.set_antialias(cairo.ANTIALIAS_BEST)
     PAINTERS[sc["painter"]](c, st)
     for ch in _G["chunks"]:
