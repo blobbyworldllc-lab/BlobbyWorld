@@ -1,0 +1,205 @@
+{
+  "id": "d_sample_1",
+  "module": "generic",
+  "theme": "desert",
+  "title": "Why is the Dead Sea so salty?",
+  "description": "The Dead Sea sits in the lowest land on Earth, about 430 meters below sea level. The Jordan River and streams flow in, carrying a little salt, but no river flows out. The desert sun evaporates the water and leaves the salt behind, so the lake is almost ten times saltier than the ocean.\n\nSources: Encyclopaedia Britannica (Dead Sea) and NASA Earth Observatory (World of Change: Dead Sea).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+  "tags": [
+    "dead sea",
+    "salt",
+    "middle east",
+    "geography",
+    "science",
+    "why",
+    "shorts"
+  ],
+  "sources": [
+    "https://www.britannica.com/place/Dead-Sea",
+    "https://earthobservatory.nasa.gov/world-of-change/DeadSea"
+  ],
+  "place": {
+    "name": "Dead Sea",
+    "spoken": "Dead Sea"
+  },
+  "scenes": [
+    {
+      "painter": "g_hook",
+      "emoji": "🧂",
+      "question": "WHY SO SALTY?",
+      "hi": [
+        "cork",
+        "dead",
+        "sea",
+        "salty"
+      ],
+      "lines": [
+        "This water is so salty, you float like a cork.",
+        "So why is the Dead Sea this salty?"
+      ]
+    },
+    {
+      "painter": "opener",
+      "nocap": true,
+      "min_dur": 4.0,
+      "lead": 0.35,
+      "lines": [
+        "Gus Asks Why.",
+        "Tiny questions, true answers."
+      ]
+    },
+    {
+      "painter": "locator",
+      "locator": true,
+      "cap_y": 0.74,
+      "min_dur": 4.4,
+      "hi": [
+        "middle",
+        "east",
+        "jordan",
+        "israel"
+      ],
+      "lines": [
+        "It's a salt lake in the Middle East, between Jordan and Israel."
+      ],
+      "map": {
+        "views": [
+          [
+            31.0,
+            36.0,
+            34
+          ],
+          [
+            31.5,
+            35.5,
+            5
+          ]
+        ],
+        "pin": [
+          31.5,
+          35.48
+        ],
+        "label": "DEAD SEA",
+        "sub": "JORDAN AND ISRAEL",
+        "pin_at": 0.6,
+        "cy": 0.4,
+        "us_lines": false,
+        "marks": [
+          [
+            "RED SEA",
+            26.5,
+            35.4
+          ]
+        ]
+      }
+    },
+    {
+      "painter": "g_stat",
+      "emoji": "🏜️",
+      "value": 430,
+      "suffix": " M",
+      "label": "BELOW SEA LEVEL",
+      "hi": [
+        "lowest",
+        "430",
+        "downhill"
+      ],
+      "lines": [
+        "Its shore is the lowest land on Earth, about 430 meters below sea level.",
+        "So water runs downhill into it."
+      ]
+    },
+    {
+      "painter": "g_chain",
+      "steps": [
+        {
+          "emoji": "🏞️",
+          "label": "RIVERS FLOW IN"
+        },
+        {
+          "emoji": "🚫",
+          "label": "NO WAY OUT"
+        },
+        {
+          "emoji": "☀️",
+          "label": "SUN DRIES IT"
+        },
+        {
+          "emoji": "🧂",
+          "label": "SALT STAYS"
+        }
+      ],
+      "hi": [
+        "jordan",
+        "river",
+        "salt",
+        "exit",
+        "sun"
+      ],
+      "lines": [
+        "The Jordan River flows in, carrying a little salt.",
+        "But there's no exit. No river flows out.",
+        "The desert sun dries the water up, and the salt stays behind."
+      ]
+    },
+    {
+      "painter": "g_compare",
+      "left": {
+        "emoji": "🌊",
+        "label": "OCEAN"
+      },
+      "right": {
+        "emoji": "🧂",
+        "label": "DEAD SEA"
+      },
+      "verdict": "ALMOST 10X SALTIER",
+      "hi": [
+        "ocean",
+        "ten",
+        "fish"
+      ],
+      "lines": [
+        "Now compare it to the ocean.",
+        "The Dead Sea is almost ten times saltier. No fish can live in it."
+      ]
+    },
+    {
+      "painter": "g_gag",
+      "emoji": "🛟",
+      "stamp": "OUCH!",
+      "hi": [
+        "float",
+        "eyes"
+      ],
+      "lines": [
+        "Good news: you float like a pool toy.",
+        "Bad news: never get it in your eyes."
+      ]
+    },
+    {
+      "painter": "g_payoff",
+      "emoji": "🧂",
+      "answer": "WATER LEAVES, SALT STAYS",
+      "hi": [
+        "sun",
+        "salt",
+        "stays"
+      ],
+      "lines": [
+        "So, rivers bring salt in, the sun takes water out, and the salt stays."
+      ]
+    },
+    {
+      "painter": "end",
+      "cap_y": 0.72,
+      "hi": [
+        "follow",
+        "onions",
+        "cry"
+      ],
+      "lines": [
+        "Follow. Next up: why onions make you cry."
+      ],
+      "next": "WHY DO ONIONS\nMAKE YOU CRY?"
+    }
+  ]
+}

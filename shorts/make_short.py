@@ -34,7 +34,10 @@ PAINTERS = dict(PAINTERS, locator=geo.locator)
 def load_topic(script: dict) -> None:
     """A Short's own scenes live in shorts/topics/<script["module"]>.py (PAINTERS dict)."""
     if script.get("module"):
-        PAINTERS.update(importlib.import_module(f"topics.{script['module']}").PAINTERS)
+        mod = importlib.import_module(f"topics.{script['module']}")
+        PAINTERS.update(mod.PAINTERS)
+        if hasattr(mod, "prepare"):        # optional: validate the script, fill scene defaults, fetch assets
+            mod.prepare(script)
 
 FPS = 30
 SR = tts.SR

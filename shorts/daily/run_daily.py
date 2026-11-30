@@ -1,0 +1,680 @@
+"""Daily Gus Asks Why Shorts: plan -> (render on Actions) -> review -> upload -> schedule public -> report.
+
+Subcommands (the workflow splits them across jobs and steps; each one fails closed):
+  config    resolve count / auto_public / force from the trigger (inputs, or channel/daily_trigger.json on push)
+  plan      topics -> factcheck -> write -> lint; writes the day's passing scripts and plan.json
+  review ID code QC + Gemini review of the rendered mp4 -> review.json next to the render
+  upload    uploads PRIVATE, at most --cap per run: first the backlog (old requests in channel/uploads with no
+            upload record, then daily/pending.json), then today's Shorts that passed EVERY check. Failed Shorts
+            are never uploaded. On YouTube's upload limit (uploadLimitExceeded / quotaExceeded) it stops and
+            queues the rest in daily/pending.json for the next run.
+  schedule  for each daily Short uploaded this run that passed every check (re-verified here), sets
+            status.publishAt (10:00-19:30 US Eastern); anything else stays private
+  report    report.json + report.md in daily/<day>/ and the topics appended to channel/topics_done.json
+  publish   upload + schedule + report in one go
+
+Layout on branch shorts-output (worktree passed as --out):
+  daily/<day>/plan.json, state.json, report.json, report.md
+  daily/<day>/<id>/{<id>.mp4, qc.json, metadata.json, timeline.json, script.json, facts.json, render_ok.json,
+                    review.json}          (kept for failed Shorts too)
+  daily/pending.json                      passing Shorts waiting for upload (YouTube's daily limit)
+  uploads/<id>_gus.json                   upload records (same as shorts/upload_short.py)
+<day> is the US Eastern date (YYYY-MM-DD), or YYYY-MM-DDb, c... for a forced second batch the same day.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import sys
+import tempfile
+import traceback
+from pathlib import Path
+
+if __package__ in (None, ""):                       # python shorts/daily/run_daily.py ...
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "daily"
+
+from . import factcheck, lint, review, topics, write  # noqa: E402
+from .common import CHANNEL, ROOT, load_done, save_done  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "shorts"))
+import schedule_publish as sp  # noqa: E402
+
+ET = sp.ET
+CAP = 10
+LIMIT_REASONS = {"uploadLimitExceeded", "quotaExceeded", "dailyLimitExceeded"}
+
+
+def today_et() -> dt.date:
+    return dt.datetime.now(ET).date()
+
+
+def jdump(path: Path, obj) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
+    tmp.replace(path)
+
+
+def jload(path: Path, default=None):
+    try:
+        return json.loads(Path(path).read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def gh_out(path: str | None, **kv) -> None:
+    if not path:
+        return
+    with open(path, "a") as f:
+        for k, v in kv.items():
+            f.write(f"{k}={v if isinstance(v, str) else json.dumps(v)}\n")
+
+
+# ------------------------------------------------------------------ queue / backlog
+
+def legacy_backlog(uploads_dir: Path, out: Path) -> list[dict]:
+    """Old upload requests (channel/uploads/<name>.json) with no upload record on shorts-output yet."""
+    items = []
+    for req in sorted(Path(uploads_dir).glob("*.json")) if Path(uploads_dir).exists() else []:
+        if (out / "uploads" / req.name).exists():
+            continue
+        r = jload(req, {})
+        if not r.get("id"):
+            continue
+        items.append({"kind": "legacy", "id": r["id"], "stem": req.stem, "request": r, "render_dir": str(out)})
+    return items
+
+
+def pending(out: Path) -> list[dict]:
+    return jload(out / "daily" / "pending.json", {"items": []}).get("items", [])
+
+
+def backlog_size(uploads_dir: Path, out: Path) -> int:
+    return len(legacy_backlog(uploads_dir, out)) + len(pending(out))
+
+
+def day_key(out: Path, date: dt.date, force: bool) -> str | None:
+    """None when today's batch already ran (and not forced); else the folder key for this batch."""
+    base = date.isoformat()
+    if not (out / "daily" / base / "plan.json").exists():
+        return base
+    if not force:
+        return None
+    for suffix in "bcdefghij":
+        if not (out / "daily" / (base + suffix) / "plan.json").exists():
+            return base + suffix
+    raise SystemExit("too many batches today")
+
+
+def sid_for(day: str, n: int) -> str:
+    return f"d{day.replace('-', '')}_{n:02d}"
+
+
+# ------------------------------------------------------------------ plan
+
+def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, done: list[dict] | None = None,
+         log=print) -> dict:
+    """Make up to `count` lint-clean scripts. Any Gemini failure on a topic drops that topic."""
+    done = load_done() if done is None else done
+    scripts_dir.mkdir(parents=True, exist_ok=True)
+    record = {"date": date.isoformat(), "day": day, "count_wanted": count, "model": getattr(gem, "model", None),
+              "candidates": [], "made": [], "status": "planned"}
+    prop = topics.propose(gem, done, date, n=max(16, count + 6))
+    for r in prop["rejected"]:
+        record["candidates"].append({**r, "stage": "dedupe", "outcome": "dropped"})
+    checked = []
+    for t in prop["candidates"]:
+        if len(checked) >= count + 3:
+            record["candidates"].append({"subject": t["subject"], "question": t["question"], "stage": "factcheck",
+                                         "outcome": "not needed"})
+            continue
+        try:
+            res = factcheck.check_topic(gem, t, fetcher, prop["search_urls"])
+        except Exception as e:
+            res = {"ok": False, "reason": f"error: {type(e).__name__}: {str(e)[:200]}", "facts": [], "dropped": []}
+        entry = {"subject": t["subject"], "question": t["question"], "category": t["category"], "stage": "factcheck",
+                 "supported": len(res["facts"]), "dropped_claims": res.get("dropped", [])}
+        if res["ok"]:
+            checked.append((t, res["facts"]))
+            entry["outcome"] = "passed"
+        else:
+            entry["outcome"] = "dropped"
+            entry["reason"] = res["reason"]
+        record["candidates"].append(entry)
+        log(f"factcheck {t['subject']}: {entry['outcome']} {entry.get('reason', '')}")
+
+    last_cat = done[-1].get("category") if done else None
+    ordered = topics.order([t for t, _ in checked], last_cat)
+    facts_of = {id(t): f for t, f in checked}
+    written = []                                     # (topic, facts, script)
+    for i, t in enumerate(ordered):
+        if len(written) >= count:
+            break
+        nt = ordered[i + 1] if i + 1 < len(ordered) else None
+        try:
+            script, probs, _ = write.write(gem, t, facts_of[id(t)], sid_for(day, len(written) + 1), nt, lint.lint,
+                                           facts_of[id(nt)] if nt else None)
+        except Exception as e:
+            probs, script = [f"error: {type(e).__name__}: {str(e)[:200]}"], None
+        entry = {"subject": t["subject"], "question": t["question"], "category": t["category"], "stage": "write+lint"}
+        if probs:
+            entry.update(outcome="dropped", reason="; ".join(probs[:6]))
+        else:
+            entry["outcome"] = "passed"
+            written.append((t, facts_of[id(t)], script))
+        record["candidates"].append(entry)
+        log(f"write {t['subject']}: {entry['outcome']} {entry.get('reason', '')}")
+
+    # final order (no same category back to back), ids by position, end cards tease the real next Short
+    final_topics = topics.order([t for t, _, _ in written], last_cat)
+    by_topic = {id(t): (f, s) for t, f, s in written}
+    for t, _, _ in written:
+        if t not in final_topics:
+            record["candidates"].append({"subject": t["subject"], "question": t["question"], "stage": "order",
+                                         "outcome": "dropped", "reason": "same category back to back"})
+    made = []
+    for i, t in enumerate(final_topics):
+        facts, s = by_topic[id(t)]
+        nt = final_topics[i + 1] if i + 1 < len(final_topics) else None
+        s = write.relink_end(s, nt)
+        s["id"] = sid_for(day, i + 1)
+        probs = lint.lint(s, facts, by_topic[id(nt)][0] if nt else None)
+        if probs and nt:                              # teaser problem: fall back to the generic end card
+            s = write.relink_end(s, None)
+            probs = lint.lint(s, facts, None)
+        if probs:
+            record["candidates"].append({"subject": t["subject"], "question": t["question"], "stage": "final lint",
+                                         "outcome": "dropped", "reason": "; ".join(probs[:6])})
+            continue
+        made.append((t, facts, s))
+    # renumber after any final drop so ids stay 01..N
+    for i, (t, facts, s) in enumerate(made):
+        s["id"] = sid_for(day, i + 1)
+        jdump(scripts_dir / f"{s['id']}.json", s)
+        jdump(scripts_dir / f"{s['id']}.facts.json", facts)
+        record["made"].append({"id": s["id"], "title": s["title"], "subject": t["subject"], "question": t["question"],
+                               "category": t["category"], "place": s["place"], "lint": "passed", "lint_problems": [],
+                               "est_seconds": lint.estimate_seconds(s), "sources": s["sources"]})
+    record["gemini_calls"] = getattr(gem, "calls", None)
+    jdump(scripts_dir / "plan.json", record)
+    return record
+
+
+# ------------------------------------------------------------------ gate (re-checked before upload and schedule)
+
+def gate(day_dir: Path, sid: str) -> list[str]:
+    """Every reason this Short may NOT be uploaded/published. Empty list = passed lint, render and review."""
+    why: list[str] = []
+    pl = jload(day_dir / "plan.json")
+    made = {m["id"]: m for m in (pl or {}).get("made", [])}
+    m = made.get(sid)
+    if not m or m.get("lint") != "passed" or m.get("lint_problems"):
+        why.append("not a lint-passed script in plan.json")
+    d = day_dir / sid
+    ok = jload(d / "render_ok.json", {})
+    if not ok.get("ok"):
+        why.append("render failed or missing")
+    for f in (f"{sid}.mp4", "metadata.json", "script.json", "facts.json"):
+        if not (d / f).exists():
+            why.append(f"missing {f}")
+    if why:
+        return why
+    script, facts = jload(d / "script.json"), jload(d / "facts.json")
+    meta = jload(d / "metadata.json", {})
+    probs = lint.lint(script, facts, None) if script else ["script unreadable"]
+    probs = [p for p in probs if not p.startswith("end card: the number")]   # end card is checked at plan time
+    if probs:
+        why.append("lint on the rendered script: " + "; ".join(probs[:3]))
+    if meta.get("title") != script.get("title") or meta.get("title") != (m or {}).get("title"):
+        why.append("rendered title differs from the planned script")
+    if meta.get("made_for_kids") is not False or meta.get("altered_or_synthetic") is not True:
+        why.append("metadata must be not-made-for-kids with the AI disclosure on")
+    rv = jload(d / "review.json")
+    if not rv:
+        why.append("no review")
+        return why
+    if rv.get("id") != sid or rv.get("passed") is not True:
+        why.append("review: " + ("; ".join(rv.get("problems") or []) or "did not pass")[:300])
+        return why
+    qc = rv.get("code_qc") or {}
+    if qc.get("passed") is not True:
+        why.append("code QC did not pass")
+        return why
+    ev = review.evaluate(rv.get("gemini"), script, float(qc.get("duration_s") or 0))
+    if not ev["passed"]:
+        why.append("review re-check: " + "; ".join(ev["problems"])[:300])
+    return why
+
+
+# ------------------------------------------------------------------ upload
+
+def upload_limit_reason(exc: BaseException) -> str | None:
+    """The YouTube error reason when `exc` is the channel's daily upload limit or the API quota."""
+    status = getattr(getattr(exc, "resp", None), "status", None)
+    text = ""
+    content = getattr(exc, "content", None)
+    if isinstance(content, (bytes, bytearray)):
+        text = content.decode("utf-8", "replace")
+    elif isinstance(content, str):
+        text = content
+    text += " " + str(exc)
+    reasons = set()
+    try:
+        err = json.loads(text[:text.rfind("}") + 1] or "{}").get("error", {})
+        reasons |= {e.get("reason") for e in err.get("errors", []) if isinstance(e, dict)}
+        reasons |= {d.get("reason") for d in err.get("details", []) if isinstance(d, dict)}
+    except Exception:
+        pass
+    for r in LIMIT_REASONS:
+        if r in text:
+            reasons.add(r)
+    hit = reasons & LIMIT_REASONS
+    if not hit:
+        return None
+    if "quotaExceeded" in hit and status not in (None, 403):
+        return None
+    return sorted(hit)[0]
+
+
+class UploadFailed(RuntimeError):
+    pass
+
+
+def default_uploader(request: dict, stem: str, render_dir: Path, record_dir: Path) -> dict:
+    """The existing path: shorts/upload_short.py (PRIVATE, AI disclosure on, made-for-kids from metadata)."""
+    import upload_short
+    with tempfile.TemporaryDirectory() as td:
+        req = Path(td) / f"{stem}.json"
+        req.write_text(json.dumps(request))
+        rc = upload_short.main(str(req), str(render_dir), str(record_dir))
+    rec = jload(Path(record_dir) / "uploads" / f"{stem}.json")
+    if rc != 0 or not rec or not rec.get("video_id"):
+        raise UploadFailed(f"upload_short exit {rc}")
+    if rec.get("privacy") != "private":
+        raise UploadFailed(f"uploaded as {rec.get('privacy')}, expected private")
+    return rec
+
+
+def upload(day: str, out: Path, uploads_dir: Path, cap: int = CAP, uploader=default_uploader,
+           now: dt.datetime | None = None) -> dict:
+    """Upload at most `cap` Shorts: backlog first, then today's fully-passing Shorts. Never uploads a failed one."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    day_dir = out / "daily" / day
+    state = jload(day_dir / "state.json", {}) or {}
+    state.update(day=day, uploaded=[], queued=[], not_uploaded=[], errors=[], stopped=None)
+    pend = pending(out)
+    pend_ids = {p["id"] for p in pend}
+    queue: list[dict] = list(legacy_backlog(uploads_dir, out))
+    for p in pend:
+        queue.append({"kind": "daily", "id": p["id"], "day": p["day"], "title": p.get("title"),
+                      "from_pending": True, "attempts": p.get("attempts", 0)})
+    pl = jload(day_dir / "plan.json", {}) or {}
+    for m in pl.get("made", []):
+        if m["id"] in pend_ids:
+            continue
+        why = gate(day_dir, m["id"])
+        if why:
+            state["not_uploaded"].append({"id": m["id"], "title": m["title"], "reason": "; ".join(why)})
+        else:
+            queue.append({"kind": "daily", "id": m["id"], "day": day, "title": m["title"], "from_pending": False,
+                          "attempts": 0})
+
+    new_pending, n = [], 0
+    for i, it in enumerate(queue):
+        rest_reason = None
+        if state["stopped"]:
+            rest_reason = state["stopped"]
+        elif n >= cap:
+            rest_reason = f"run cap of {cap} uploads"
+        if rest_reason:
+            if it["kind"] == "daily":
+                new_pending.append(_pend(it, now, rest_reason))
+                state["queued"].append({"id": it["id"], "day": it["day"], "title": it.get("title"), "reason": rest_reason})
+            else:
+                state["queued"].append({"id": it["id"], "legacy": it["stem"], "reason": rest_reason})
+            continue
+        if it["kind"] == "daily":
+            ddir = out / "daily" / it["day"]
+            why = gate(ddir, it["id"])
+            if why:                                     # a pending Short no longer passes: never upload it
+                state["not_uploaded"].append({"id": it["id"], "title": it.get("title"), "reason": "; ".join(why)})
+                continue
+            stem, request, rdir = f"{it['id']}_gus", {"id": it["id"], "channel": CHANNEL}, ddir
+        else:
+            stem, request, rdir = it["stem"], it["request"], Path(it["render_dir"])
+        try:
+            rec = uploader(request, stem, rdir, out)
+        except BaseException as e:                       # noqa: BLE001 - SystemExit from sign-in included
+            if isinstance(e, KeyboardInterrupt):
+                raise
+            lim = upload_limit_reason(e)
+            if lim:
+                state["stopped"] = "YouTube daily upload limit"
+                state["limit_reason"] = lim
+            elif isinstance(e, SystemExit) or "token is not for" in str(e) or "no upload access" in str(e):
+                state["stopped"] = f"upload sign-in failed: {str(e)[:120]}"
+            if state["stopped"]:
+                if it["kind"] == "daily":
+                    new_pending.append(_pend(it, now, state["stopped"]))
+                    state["queued"].append({"id": it["id"], "day": it["day"], "title": it.get("title"),
+                                            "reason": state["stopped"]})
+                else:
+                    state["queued"].append({"id": it["id"], "legacy": it["stem"], "reason": state["stopped"]})
+                continue
+            msg = f"{type(e).__name__}: {str(e)[:200]}"
+            state["errors"].append({"id": it["id"], "error": msg})
+            if it["kind"] == "daily" and it.get("attempts", 0) + 1 < 3:
+                new_pending.append(_pend(it, now, f"upload error: {msg}", it.get("attempts", 0) + 1))
+                state["queued"].append({"id": it["id"], "day": it["day"], "title": it.get("title"),
+                                        "reason": f"upload error, will retry: {msg}"})
+            elif it["kind"] == "daily":
+                state["not_uploaded"].append({"id": it["id"], "title": it.get("title"),
+                                              "reason": f"upload failed 3 times: {msg}"})
+            continue
+        n += 1
+        state["uploaded"].append({"id": it["id"], "kind": it["kind"], "day": it.get("day"),
+                                  "title": it.get("title") or rec.get("title"), "video_id": rec["video_id"],
+                                  "from_pending": it.get("from_pending", False), "legacy": it.get("stem")})
+    jdump(out / "daily" / "pending.json", {"items": new_pending})
+    jdump(day_dir / "state.json", state)
+    return state
+
+
+def _pend(it: dict, now: dt.datetime, reason: str, attempts: int | None = None) -> dict:
+    return {"id": it["id"], "day": it["day"], "title": it.get("title"), "reason": reason,
+            "queued_at": now.isoformat(timespec="seconds"),
+            "attempts": it.get("attempts", 0) if attempts is None else attempts}
+
+
+# ------------------------------------------------------------------ schedule
+
+def schedule(day: str, out: Path, auto_public: bool = True, connect=None, now: dt.datetime | None = None,
+             date: dt.date | None = None) -> dict:
+    """publishAt for daily Shorts uploaded this run that pass the gate again; everything else stays private."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    day_dir = out / "daily" / day
+    state = jload(day_dir / "state.json")
+    if not state:
+        raise SystemExit("no state.json: nothing was uploaded this run")
+    state["scheduled"], state["kept_private"] = [], []
+    cands = []
+    for u in state.get("uploaded", []):
+        if u["kind"] != "daily":
+            state["kept_private"].append({"id": u["id"], "video_id": u["video_id"],
+                                          "reason": "earlier upload request; private as requested"})
+            continue
+        why = gate(out / "daily" / u["day"], u["id"])
+        if not auto_public:
+            why = why + ["auto_public is off for this run"]
+        if why:
+            state["kept_private"].append({"id": u["id"], "video_id": u["video_id"], "reason": "; ".join(why)})
+        else:
+            cands.append(u)
+    if cands:
+        times = sp.publish_times(date or dt.date.fromisoformat(day[:10]), len(cands), now)
+        try:
+            yt, ids = (connect or sp.connect)(CHANNEL)
+        except Exception as e:
+            yt, err = None, f"{type(e).__name__}: {str(e)[:150]}"
+        for u, when in zip(cands, times):
+            if yt is None:
+                state["kept_private"].append({"id": u["id"], "video_id": u["video_id"], "reason": f"sign-in: {err}"})
+                continue
+            try:
+                res = sp.schedule(yt, ids, u["video_id"], when, u["title"])
+                state["scheduled"].append({"id": u["id"], "video_id": u["video_id"], "publish_at": res["publish_at"]})
+            except Exception as e:
+                state["kept_private"].append({"id": u["id"], "video_id": u["video_id"],
+                                              "reason": f"scheduling failed: {type(e).__name__}: {str(e)[:150]}"})
+    jdump(day_dir / "state.json", state)
+    return state
+
+
+# ------------------------------------------------------------------ report
+
+def _scores_line(rv: dict | None) -> str:
+    if not rv:
+        return "no review"
+    sc = (rv.get("evaluation") or {}).get("scores") or {}
+    if not sc:
+        qc = rv.get("code_qc") or {}
+        return f"code QC {'passed' if qc.get('passed') else 'failed'}"
+    win = "/".join(str(x) for x in sc.get("interest") or []) or "-"
+    return (f"facts {sc.get('facts', '-')} · interest {win} · viewer {sc.get('first_time_viewer', '-')} · "
+            f"render {sc.get('render_qc', '-')} · tone {sc.get('tone', '-')}")
+
+
+def _et(iso_s: str) -> str:
+    t = sp.parse_iso(iso_s).astimezone(ET)
+    return t.strftime("%-I:%M %p ET, %b %-d")
+
+
+def report(day: str, out: Path, done_path: Path | None = None, error: str | None = None) -> dict:
+    day_dir = out / "daily" / day
+    pl = jload(day_dir / "plan.json") or {}
+    error = error or pl.get("error")
+    st = jload(day_dir / "state.json") or {}
+    up = {u["id"]: u for u in st.get("uploaded", [])}
+    sched = {s["id"]: s for s in st.get("scheduled", [])}
+    priv = {s["id"]: s for s in st.get("kept_private", [])}
+    queued = {q["id"]: q for q in st.get("queued", [])}
+    notup = {q["id"]: q for q in st.get("not_uploaded", [])}
+    rows = []
+    for m in pl.get("made", []):
+        sid = m["id"]
+        rv = jload(day_dir / sid / "review.json")
+        row = {"id": sid, "title": m["title"], "category": m.get("category"), "scores": _scores_line(rv),
+               "review": (rv or {}).get("evaluation"), "video_id": None, "url": None}
+        if sid in up:
+            row["video_id"] = up[sid]["video_id"]
+            row["url"] = f"https://youtube.com/shorts/{up[sid]['video_id']}"
+        if sid in sched:
+            row["status"] = "public"
+            row["publish_at"] = sched[sid]["publish_at"]
+            row["line"] = f"public at {_et(sched[sid]['publish_at'])}"
+        elif sid in priv:
+            row["status"] = "private"
+            row["line"] = f"kept private: {priv[sid]['reason']}"
+        elif sid in up:
+            row["status"] = "private"
+            row["line"] = "kept private: not scheduled (schedule step did not run)"
+        elif sid in queued:
+            row["status"] = "queued"
+            row["line"] = "queued: " + ("YouTube daily upload limit" if "limit" in queued[sid]["reason"]
+                                        else queued[sid]["reason"])
+        elif sid in notup:
+            row["status"] = "failed"
+            row["line"] = f"failed, not uploaded: {notup[sid]['reason']}"
+        else:
+            why = gate(day_dir, sid)
+            row["status"] = "failed"
+            row["line"] = "failed, not uploaded: " + ("; ".join(why) or "upload step did not run")
+        rows.append(row)
+    backlog = [u for u in st.get("uploaded", []) if u["id"] not in {r["id"] for r in rows}]
+    for b in backlog:
+        b["url"] = f"https://youtube.com/shorts/{b['video_id']}"
+        b["line"] = (f"public at {_et(sched[b['id']]['publish_at'])}" if b["id"] in sched
+                     else "uploaded private" + (f": {priv[b['id']]['reason']}" if b["id"] in priv else ""))
+    still_queued = [q for q in st.get("queued", []) if q["id"] not in {r["id"] for r in rows}]
+    counts = {k: sum(1 for r in rows if r["status"] == k) for k in ("public", "private", "queued", "failed")}
+    rep = {"day": day, "date": pl.get("date") or day[:10], "status": pl.get("status") or ("plan failed" if error else "no plan"),
+           "error": error, "counts": counts, "shorts": rows, "backlog_uploaded": backlog,
+           "backlog_queued": still_queued, "upload_stopped": st.get("stopped"), "upload_errors": st.get("errors", []),
+           "dropped_topics": [c for c in pl.get("candidates", []) if c.get("outcome") == "dropped"]}
+
+    md = [f"# Gus Asks Why: daily Shorts, {rep['date']}" + (f" (batch {day[10:]})" if len(day) > 10 else ""), ""]
+    if error:
+        md += [f"**Run failed before any Short was made:** {error}", ""]
+    md.append(f"{len(rows)} made · {counts['public']} scheduled public · {counts['private']} uploaded private · "
+              f"{counts['queued']} queued · {counts['failed']} failed (not uploaded)")
+    if st.get("stopped"):
+        md.append(f"Uploads stopped this run: {st['stopped']}.")
+    md.append("")
+    for i, r in enumerate(rows, 1):
+        link = f" — {r['url']}" if r["url"] else ""
+        md.append(f"{i}. **{r['title']}**{link} — {r['line']} — {r['scores']}")
+    if backlog or still_queued:
+        md += ["", "Backlog from earlier runs:"]
+        for b in backlog:
+            md.append(f"- {b.get('title') or b['id']} ({b['id']}) — {b['url']} — {b['line']}")
+        for q in still_queued:
+            md.append(f"- {q.get('title') or q['id']} ({q['id']}) — queued: "
+                      + ("YouTube daily upload limit" if "limit" in q["reason"] else q["reason"]))
+    if rep["dropped_topics"]:
+        md += ["", "Topics dropped before rendering:"]
+        for c in rep["dropped_topics"]:
+            md.append(f"- {c.get('question') or c.get('subject')} ({c.get('stage')}): {c.get('reason', '')}"[:300])
+    jdump(day_dir / "report.json", rep)
+    (day_dir / "report.md").write_text("\n".join(md) + "\n")
+
+    if done_path is not None and pl.get("made"):
+        done = load_done(done_path)
+        have = {d.get("id") for d in done}
+        for r, m in zip(rows, pl["made"]):
+            if m["id"] in have:
+                continue
+            done.append({"subject": m["subject"], "question": m["question"], "category": m.get("category"),
+                         "date": rep["date"], "id": m["id"], "status": r["status"], "video_id": r["video_id"]})
+        save_done(done, done_path)
+    return rep
+
+
+# ------------------------------------------------------------------ CLI
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("config")
+    c.add_argument("--event", default="")
+    c.add_argument("--count", default="")
+    c.add_argument("--auto-public", default="")
+    c.add_argument("--force", default="")
+    c.add_argument("--github-output")
+    p = sub.add_parser("plan")
+    p.add_argument("--date")
+    p.add_argument("--count", type=int, default=CAP)
+    p.add_argument("--cap", type=int, default=CAP)
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--out", default="pub")
+    p.add_argument("--uploads-dir", default=str(ROOT / "channel" / "uploads"))
+    p.add_argument("--scripts-root", default=str(ROOT / "channel" / "scripts" / "daily"))
+    p.add_argument("--github-output")
+    n = sub.add_parser("need-paths", help="sparse-checkout patterns the upload step needs on shorts-output")
+    n.add_argument("--day", required=True)
+    n.add_argument("--out", default="pub")
+    n.add_argument("--uploads-dir", default=str(ROOT / "channel" / "uploads"))
+    r = sub.add_parser("review")
+    r.add_argument("id")
+    r.add_argument("--day", required=True)
+    r.add_argument("--out", default="pub")
+    for name in ("upload", "schedule", "report", "publish"):
+        x = sub.add_parser(name)
+        x.add_argument("--day", required=True)
+        x.add_argument("--out", default="pub")
+        x.add_argument("--cap", type=int, default=CAP)
+        x.add_argument("--uploads-dir", default=str(ROOT / "channel" / "uploads"))
+        x.add_argument("--auto-public", default="true")
+        x.add_argument("--done", default=str(ROOT / "channel" / "topics_done.json"))
+        x.add_argument("--error", default=None)
+    a = ap.parse_args(argv)
+
+    if a.cmd == "config":
+        trig = jload(ROOT / "channel" / "daily_trigger.json", {}) if a.event == "push" else {}
+        count = int(trig.get("count", a.count or CAP))
+        auto = str(trig.get("auto_public", a.auto_public or "true")).lower() == "true"
+        force = str(trig.get("force", a.force or "false")).lower() == "true"
+        count = max(0, min(CAP, count))
+        gh_out(a.github_output, count=str(count), auto_public=str(auto).lower(), force=str(force).lower(),
+               date=today_et().isoformat())
+        print(json.dumps({"count": count, "auto_public": auto, "force": force}))
+        return 0
+
+    out = Path(a.out)
+    if a.cmd == "need-paths":
+        pats = ["/uploads/", "/daily/pending.json", f"/daily/{a.day}/"]
+        pats += sorted({f"/daily/{p['day']}/" for p in pending(out)})
+        pats += [f"/{it['id']}/" for it in legacy_backlog(Path(a.uploads_dir), out)]
+        print("\n".join(dict.fromkeys(pats)))
+        return 0
+    if a.cmd == "plan":
+        date = dt.date.fromisoformat(a.date) if a.date else today_et()
+        day = day_key(out, date, a.force)
+        if day is None:
+            print(f"{date}: today's batch already ran; nothing to plan")
+            gh_out(a.github_output, status="skipped", day=date.isoformat(), count="0", ids="[]")
+            return 0
+        backlog = backlog_size(Path(a.uploads_dir), out)
+        n = min(a.count, max(0, a.cap - backlog))
+        sdir = Path(a.scripts_root) / day
+        if n == 0:
+            rec = {"date": date.isoformat(), "day": day, "status": "backlog only", "backlog": backlog,
+                   "count_wanted": 0, "made": [], "candidates": []}
+            jdump(sdir / "plan.json", rec)
+            print(f"backlog of {backlog} fills this run's {a.cap} uploads; no new Shorts today")
+            gh_out(a.github_output, status="backlog", day=day, count="0", ids="[]", backlog=str(backlog))
+            return 0
+        try:
+            from .gemini import Gemini
+            rec = plan(date, day, n, Gemini(), factcheck.Fetcher(), sdir)
+        except Exception as e:                      # fail closed: no scripts; the report says why
+            traceback.print_exc()
+            rec = {"date": date.isoformat(), "day": day, "status": "failed", "count_wanted": n, "made": [],
+                   "candidates": [], "error": f"{type(e).__name__}: {str(e)[:300]}"}
+            for f in sdir.glob("d*.json"):
+                f.unlink()
+        rec["backlog"] = backlog
+        jdump(sdir / "plan.json", rec)
+        if rec["status"] == "failed":
+            gh_out(a.github_output, status="failed", day=day, count="0", ids="[]", backlog=str(backlog))
+            return 0
+        ids = [m["id"] for m in rec["made"]]
+        print(json.dumps({"day": day, "made": ids, "backlog": backlog}))
+        gh_out(a.github_output, status="planned", day=day, count=str(len(ids)), ids=json.dumps(ids),
+               backlog=str(backlog))
+        return 0
+
+    if a.cmd == "review":
+        d = out / "daily" / a.day / a.id
+        script, facts = jload(d / "script.json"), jload(d / "facts.json")
+        if not d.exists() or not script or facts is None:
+            if d.exists():
+                jdump(d / "review.json", {"id": a.id, "passed": False, "problems": ["script or facts missing"]})
+            print(f"{a.id}: nothing to review")
+            return 0
+        try:
+            from .gemini import Gemini
+            gem = Gemini()
+        except Exception as e:
+            jdump(d / "review.json", {"id": a.id, "passed": False, "problems": [f"Gemini unavailable: {e}"]})
+            return 0
+        res = review.review(d, script, facts, gem)
+        print(f"{a.id}: {'PASSED' if res['passed'] else 'failed'} {res['problems'][:3]}")
+        return 0
+
+    auto = str(a.auto_public).lower() == "true"
+    if a.cmd in ("upload", "publish"):
+        st = upload(a.day, out, Path(a.uploads_dir), a.cap)
+        print(json.dumps({k: st[k] for k in ("uploaded", "queued", "stopped")}, indent=1))
+    if a.cmd in ("schedule", "publish"):
+        st = schedule(a.day, out, auto)
+        print(json.dumps({k: st[k] for k in ("scheduled", "kept_private")}, indent=1))
+    if a.cmd in ("report", "publish"):
+        report(a.day, out, Path(a.done) if a.done else None, a.error)
+        print((out / "daily" / a.day / "report.md").read_text())
+        st = jload(out / "daily" / a.day / "state.json") or {}
+        if a.error or st.get("errors"):
+            return 1                                    # visible red run; everything is already recorded
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except Exception:
+        traceback.print_exc()
+        sys.exit(1)

@@ -1,0 +1,294 @@
+"""Minimal Gemini REST client (requests only, no SDK) for the daily Shorts pipeline.
+
+- generate_json(): JSON answers validated against a schema (JSON mode, or text + local parse when the
+  google_search grounding tool is on, since the API doesn't combine the two on every model).
+- upload_file(): File API resumable upload (for reviewing the finished mp4), waits until ACTIVE.
+- Retries with exponential backoff on 429 / 5xx / network errors, honours the API's retryDelay, and keeps a
+  polite minimum gap between calls for the free tier. Every final failure raises GeminiError: callers never
+  get a half answer, so every stage above fails closed.
+
+Env: GEMINI_API_KEY (required), GEMINI_MODEL (default gemini-2.5-flash), GEMINI_MIN_INTERVAL (seconds between
+calls, default 6.5 = under 10 requests a minute).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+import time
+from pathlib import Path
+
+import requests
+
+API = "https://generativelanguage.googleapis.com"
+DEFAULT_MODEL = "gemini-2.5-flash"
+RETRY_STATUS = {408, 429, 500, 502, 503, 504}
+
+
+class GeminiError(RuntimeError):
+    """Any Gemini failure after retries: bad key, quota, blocked answer, malformed or off-schema JSON."""
+
+
+# ------------------------------------------------------------------ schema helpers
+
+_TYPES = {"object": dict, "array": list, "string": str, "integer": int, "number": (int, float), "boolean": bool}
+
+
+def validate(obj, schema: dict, path: str = "$") -> list[str]:
+    """Small JSON-schema subset validator: type, nullable, enum, properties, required, items, min/maxItems,
+    min/maxLength, minimum/maximum. Returns a list of problems (empty = valid)."""
+    errs: list[str] = []
+    if obj is None:
+        if schema.get("nullable"):
+            return errs
+        return [f"{path}: missing (null)"]
+    t = schema.get("type")
+    if t:
+        py = _TYPES[t]
+        if isinstance(obj, bool) and t in ("integer", "number"):
+            return [f"{path}: expected {t}, got boolean"]
+        if not isinstance(obj, py):
+            return [f"{path}: expected {t}, got {type(obj).__name__}"]
+    if "enum" in schema and obj not in schema["enum"]:
+        errs.append(f"{path}: {obj!r} not one of {schema['enum']}")
+    if isinstance(obj, str):
+        if len(obj) < schema.get("minLength", 0):
+            errs.append(f"{path}: too short")
+        if "maxLength" in schema and len(obj) > schema["maxLength"]:
+            errs.append(f"{path}: longer than {schema['maxLength']}")
+    if isinstance(obj, (int, float)) and not isinstance(obj, bool):
+        if "minimum" in schema and obj < schema["minimum"]:
+            errs.append(f"{path}: below {schema['minimum']}")
+        if "maximum" in schema and obj > schema["maximum"]:
+            errs.append(f"{path}: above {schema['maximum']}")
+    if isinstance(obj, dict):
+        for k in schema.get("required", []):
+            if k not in obj:
+                errs.append(f"{path}.{k}: required")
+        for k, sub in schema.get("properties", {}).items():
+            if k in obj:
+                errs.extend(validate(obj[k], sub, f"{path}.{k}"))
+    if isinstance(obj, list):
+        if len(obj) < schema.get("minItems", 0):
+            errs.append(f"{path}: fewer than {schema['minItems']} items")
+        if "maxItems" in schema and len(obj) > schema["maxItems"]:
+            errs.append(f"{path}: more than {schema['maxItems']} items")
+        if "items" in schema:
+            for i, it in enumerate(obj):
+                errs.extend(validate(it, schema["items"], f"{path}[{i}]"))
+    return errs
+
+
+_GEMINI_KEYS = {"type", "description", "nullable", "enum", "properties", "required", "items", "minItems",
+                "maxItems", "minimum", "maximum", "propertyOrdering"}
+
+
+def to_gemini_schema(schema: dict) -> dict:
+    """Our schema dialect -> the OpenAPI subset Gemini's responseSchema takes (upper-case types)."""
+    out = {}
+    for k, v in schema.items():
+        if k not in _GEMINI_KEYS:
+            continue
+        if k == "type":
+            out[k] = v.upper()
+        elif k == "properties":
+            out[k] = {pk: to_gemini_schema(pv) for pk, pv in v.items()}
+            out["propertyOrdering"] = list(v)
+        elif k == "items":
+            out[k] = to_gemini_schema(v)
+        elif k in ("minItems", "maxItems"):
+            out[k] = str(v)
+        else:
+            out[k] = v
+    return out
+
+
+def extract_json(text: str):
+    """Parse the JSON value in a model answer: bare, or inside ``` fences, or the first {...} / [...] block."""
+    t = text.strip()
+    m = re.search(r"```(?:json)?\s*(.*?)```", t, re.S)
+    if m:
+        t = m.group(1).strip()
+    try:
+        return json.loads(t)
+    except json.JSONDecodeError:
+        pass
+    for open_, close in (("{", "}"), ("[", "]")):
+        i = t.find(open_)
+        if i < 0:
+            continue
+        depth, in_str, esc = 0, False, False
+        for j in range(i, len(t)):
+            ch = t[j]
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch == open_:
+                depth += 1
+            elif ch == close:
+                depth -= 1
+                if depth == 0:
+                    try:
+                        return json.loads(t[i:j + 1])
+                    except json.JSONDecodeError:
+                        break
+    raise GeminiError("answer is not valid JSON")
+
+
+# ------------------------------------------------------------------ client
+
+class Gemini:
+    def __init__(self, api_key: str | None = None, model: str | None = None, *, min_interval: float | None = None,
+                 max_retries: int = 6, timeout: float = 180, session: requests.Session | None = None,
+                 sleep=time.sleep, clock=time.monotonic):
+        self.key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
+        if not self.key:
+            raise GeminiError("GEMINI_API_KEY is not set")
+        self.model = model or os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
+        self.min_interval = float(min_interval if min_interval is not None
+                                  else os.environ.get("GEMINI_MIN_INTERVAL", "6.5"))
+        self.max_retries = max_retries
+        self.timeout = timeout
+        self.s = session or requests.Session()
+        self._sleep, self._clock = sleep, clock
+        self._last = None
+        self.calls = 0
+
+    # -------------------------------------------------------------- transport
+    def _pace(self):
+        if self._last is not None:
+            wait = self.min_interval - (self._clock() - self._last)
+            if wait > 0:
+                self._sleep(wait)
+        self._last = self._clock()
+
+    @staticmethod
+    def _retry_delay(resp) -> float | None:
+        try:
+            for d in resp.json().get("error", {}).get("details", []):
+                if d.get("@type", "").endswith("RetryInfo") and d.get("retryDelay"):
+                    return float(str(d["retryDelay"]).rstrip("s"))
+        except Exception:
+            return None
+        return None
+
+    def _request(self, method: str, url: str, *, paced: bool = True, **kw) -> requests.Response:
+        headers = dict(kw.pop("headers", {}) or {})
+        headers["x-goog-api-key"] = self.key
+        last = "no attempt"
+        for attempt in range(self.max_retries + 1):
+            if paced:
+                self._pace()
+            try:
+                r = self.s.request(method, url, headers=headers, timeout=self.timeout, **kw)
+            except requests.RequestException as e:
+                last = f"network error: {type(e).__name__}"
+                delay = None
+            else:
+                if r.status_code < 300:
+                    return r
+                last = f"HTTP {r.status_code}: {r.text[:300]}"
+                if r.status_code not in RETRY_STATUS:
+                    raise GeminiError(last)
+                delay = self._retry_delay(r)
+            if attempt == self.max_retries:
+                break
+            back = min(90.0, 4.0 * 2 ** attempt) * (0.8 + 0.4 * random.random())
+            self._sleep(max(back, delay or 0.0))
+        raise GeminiError(f"gave up after {self.max_retries + 1} tries: {last}")
+
+    # -------------------------------------------------------------- generation
+    def generate(self, parts, *, system: str | None = None, schema: dict | None = None, grounded: bool = False,
+                 temperature: float = 0.7, max_output_tokens: int | None = None) -> dict:
+        """Raw generateContent. `parts` is a string or a list of Gemini parts. Returns {"text", "grounding"}."""
+        if isinstance(parts, str):
+            parts = [{"text": parts}]
+        body: dict = {"contents": [{"role": "user", "parts": parts}],
+                      "generationConfig": {"temperature": temperature}}
+        if max_output_tokens:
+            body["generationConfig"]["maxOutputTokens"] = max_output_tokens
+        if system:
+            body["systemInstruction"] = {"parts": [{"text": system}]}
+        if grounded:
+            body["tools"] = [{"google_search": {}}]
+        elif schema is not None:
+            body["generationConfig"]["responseMimeType"] = "application/json"
+            body["generationConfig"]["responseSchema"] = to_gemini_schema(schema)
+        r = self._request("POST", f"{API}/v1beta/models/{self.model}:generateContent", json=body)
+        self.calls += 1
+        try:
+            data = r.json()
+        except ValueError:
+            raise GeminiError("non-JSON response from the API")
+        if data.get("promptFeedback", {}).get("blockReason"):
+            raise GeminiError(f"prompt blocked: {data['promptFeedback']['blockReason']}")
+        cands = data.get("candidates") or []
+        if not cands:
+            raise GeminiError("no candidates in the answer")
+        c = cands[0]
+        if c.get("finishReason") not in (None, "STOP"):
+            raise GeminiError(f"answer ended early: {c.get('finishReason')}")
+        text = "".join(p.get("text", "") for p in c.get("content", {}).get("parts", []) if not p.get("thought"))
+        if not text.strip():
+            raise GeminiError("empty answer")
+        chunks = c.get("groundingMetadata", {}).get("groundingChunks", []) or []
+        grounding = [{"uri": ch["web"].get("uri"), "title": ch["web"].get("title")} for ch in chunks if ch.get("web")]
+        return {"text": text, "grounding": grounding}
+
+    def generate_json(self, parts, schema: dict, *, system: str | None = None, grounded: bool = False,
+                      temperature: float = 0.7, json_retries: int = 1, with_meta: bool = False):
+        """Generate, parse and validate. One fresh re-ask on malformed/off-schema JSON, then GeminiError."""
+        problems: list[str] = []
+        for _ in range(json_retries + 1):
+            out = self.generate(parts, system=system, schema=schema, grounded=grounded, temperature=temperature)
+            try:
+                obj = extract_json(out["text"])
+            except GeminiError as e:
+                problems = [str(e)]
+                continue
+            problems = validate(obj, schema)
+            if not problems:
+                return (obj, out["grounding"]) if with_meta else obj
+        raise GeminiError("answer failed the schema: " + "; ".join(problems[:8]))
+
+    # -------------------------------------------------------------- File API
+    def upload_file(self, path: str | Path, mime: str = "video/mp4", *, wait_s: float = 300) -> dict:
+        path = Path(path)
+        data = path.read_bytes()
+        start = self._request("POST", f"{API}/upload/v1beta/files", paced=False, headers={
+            "X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start",
+            "X-Goog-Upload-Header-Content-Length": str(len(data)), "X-Goog-Upload-Header-Content-Type": mime,
+            "Content-Type": "application/json"}, json={"file": {"display_name": path.name}})
+        up_url = start.headers.get("x-goog-upload-url") or start.headers.get("X-Goog-Upload-URL")
+        if not up_url:
+            raise GeminiError("File API gave no upload URL")
+        r = self._request("POST", up_url, paced=False, headers={
+            "Content-Length": str(len(data)), "X-Goog-Upload-Offset": "0",
+            "X-Goog-Upload-Command": "upload, finalize"}, data=data)
+        f = r.json().get("file") or {}
+        if not f.get("name"):
+            raise GeminiError("File API upload returned no file name")
+        t0 = self._clock()
+        while f.get("state") != "ACTIVE":
+            if f.get("state") == "FAILED":
+                raise GeminiError("File API could not process the video")
+            if self._clock() - t0 > wait_s:
+                raise GeminiError("File API processing timed out")
+            self._sleep(5)
+            f = self._request("GET", f"{API}/v1beta/{f['name']}", paced=False).json()
+        return f
+
+    def delete_file(self, name: str) -> None:
+        try:
+            self._request("DELETE", f"{API}/v1beta/{name}", paced=False)
+        except GeminiError:
+            pass

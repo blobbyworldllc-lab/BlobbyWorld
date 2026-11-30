@@ -1,0 +1,932 @@
+"""Unit tests for the daily Shorts pipeline (shorts/daily). No network: Gemini, web pages and YouTube are fakes.
+
+Run: python -m pytest tests/test_daily.py -q
+"""
+
+from __future__ import annotations
+
+import copy
+import datetime as dt
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "shorts"))
+
+from daily import common, factcheck, lint, review, run_daily, topics, write  # noqa: E402
+from daily.gemini import Gemini, GeminiError, extract_json, validate  # noqa: E402
+import schedule_publish as sp  # noqa: E402
+
+UTC = dt.timezone.utc
+
+# ------------------------------------------------------------------ fixtures
+
+PAGE_URL = "https://www.nps.gov/deva/learn/news/racetrack-test.htm"
+PAGE_TEXT = """Racetrack Playa is a dry lakebed in Death Valley National Park, California.
+Some of the rocks on the playa weigh up to 700 pounds.
+In winter, rain can form a shallow pond only a few inches deep, which freezes into thin sheets of ice at night.
+When the ice breaks up in the sun, light winds push the floating ice panels, and the ice pushes the rocks across the mud.
+Thin sheets of ice pushed by light wind move the rocks across Racetrack Playa.
+Scientists first saw the rocks move in December 2013, when more than 60 rocks moved in a single event.
+Visitors are asked never to move or take the rocks."""
+PAGE2_URL = "https://www.usda.gov/onions-test"
+PAGE2_TEXT = """Cutting an onion breaks its cells and releases enzymes that make a gas called syn-propanethial-S-oxide.
+The gas reaches your eyes and irritates them, so your eyes make tears to wash it away.
+Chilling an onion for 30 minutes before cutting slows the reaction.
+A sharp knife crushes fewer cells than a dull one, so it releases less of the gas.
+Onions store sulfur compounds they take up from the soil.
+The tear gas from onions is made within about 30 seconds of cutting."""
+
+STONES = {"category": "nature", "subject": "Racetrack sailing rocks", "question": "How do Death Valley's rocks move?",
+          "answer": "Thin sheets of ice pushed by light wind move the rocks across Racetrack Playa.",
+          "why_surprising": "rocks sliding alone", "search_appeal": "popular",
+          "place": {"name": "Death Valley", "spoken": "Death Valley"},
+          "teaser_spoken": "how Death Valley's rocks move by themselves", "teaser_card": "DEATH VALLEY:\nMOVING ROCKS?",
+          "facts": [{"claim": "Racetrack Playa is a dry lakebed in Death Valley National Park, California.", "url": PAGE_URL},
+                    {"claim": "Some rocks weigh up to 700 pounds.", "url": PAGE_URL},
+                    {"claim": "Rain can form a pond only a few inches deep that freezes into thin ice.", "url": PAGE_URL},
+                    {"claim": "Scientists first saw the rocks move in December 2013.", "url": PAGE_URL},
+                    {"claim": "More than 60 rocks moved in a single event.", "url": PAGE_URL}]}
+ONIONS = {"category": "food", "subject": "onion tears", "question": "Why do onions make you cry?",
+          "answer": "Cutting an onion releases a gas that irritates your eyes, so they make tears.",
+          "why_surprising": "chemistry", "search_appeal": "everyone cuts onions", "place": None,
+          "teaser_spoken": "why onions make you cry", "teaser_card": "ONIONS:\nWHY TEARS?",
+          "facts": [{"claim": "Cutting an onion breaks its cells and releases enzymes that make a gas.", "url": PAGE2_URL},
+                    {"claim": "The gas irritates your eyes, so they make tears to wash it away.", "url": PAGE2_URL},
+                    {"claim": "Chilling an onion for 30 minutes before cutting slows the reaction.", "url": PAGE2_URL},
+                    {"claim": "A sharp knife crushes fewer cells than a dull one.", "url": PAGE2_URL},
+                    {"claim": "The gas is made within about 30 seconds of cutting.", "url": PAGE2_URL}]}
+
+QUOTES = {  # claim -> exact supporting sentence in the page text
+    STONES["answer"]: "Thin sheets of ice pushed by light wind move the rocks across Racetrack Playa.",
+    STONES["facts"][0]["claim"]: "Racetrack Playa is a dry lakebed in Death Valley National Park, California.",
+    STONES["facts"][1]["claim"]: "Some of the rocks on the playa weigh up to 700 pounds.",
+    STONES["facts"][2]["claim"]: "In winter, rain can form a shallow pond only a few inches deep, which freezes into thin sheets of ice at night.",
+    STONES["facts"][3]["claim"]: "Scientists first saw the rocks move in December 2013, when more than 60 rocks moved in a single event.",
+    STONES["facts"][4]["claim"]: "Scientists first saw the rocks move in December 2013, when more than 60 rocks moved in a single event.",
+    ONIONS["answer"]: "The gas reaches your eyes and irritates them, so your eyes make tears to wash it away.",
+    ONIONS["facts"][0]["claim"]: "Cutting an onion breaks its cells and releases enzymes that make a gas called syn-propanethial-S-oxide.",
+    ONIONS["facts"][1]["claim"]: "The gas reaches your eyes and irritates them, so your eyes make tears to wash it away.",
+    ONIONS["facts"][2]["claim"]: "Chilling an onion for 30 minutes before cutting slows the reaction.",
+    ONIONS["facts"][3]["claim"]: "A sharp knife crushes fewer cells than a dull one, so it releases less of the gas.",
+    ONIONS["facts"][4]["claim"]: "The tear gas from onions is made within about 30 seconds of cutting.",
+}
+
+
+def facts_for(topic):
+    claims = [(topic["answer"], True)] + [(f["claim"], False) for f in topic["facts"]]
+    url = topic["facts"][0]["url"]
+    return [{"claim": c, "quote": QUOTES[c], "url": url, "core": core} for c, core in claims]
+
+
+def stones_draft():
+    return {
+        "title": "How do Death Valley's rocks move by themselves?", "theme": "desert",
+        "answer_paragraph": "On Racetrack Playa in Death Valley National Park, California, rare winter rain makes a "
+                            "shallow pond that freezes into thin ice; light wind pushes the ice, and the ice pushes the rocks.",
+        "source_names": "National Park Service (Death Valley: Racetrack Playa)",
+        "tags": ["death valley", "sailing stones", "science", "California"],
+        "hook": {"emoji": "🪨", "question": "how do rocks move?", "hi": ["legs", "slide"],
+                 "lines": ["Rocks don't have legs.", "So how do these rocks in Death Valley slide across the desert?"]},
+        "locator": {"lines": ["It's a dry lakebed called Racetrack Playa, in California."], "hi": ["racetrack", "california"],
+                    "map": {"views": [{"lat": 38.5, "lon": -104.0, "span": 42}, {"lat": 37.0, "lon": -119.6, "span": 11}],
+                            "states": ["California"], "pin": {"lat": 36.68, "lon": -117.55},
+                            "label": "Racetrack Playa", "sub": "DEATH VALLEY, CALIFORNIA",
+                            "marks": [{"text": "PACIFIC", "lat": 34.6, "lon": -121.6}]}},
+        "scenes": [
+            {"painter": "g_stat", "emoji": "🪨", "value": 700.0, "suffix": " LB", "label": "HEAVIEST ROCKS",
+             "lines": ["Some of these rocks weigh up to 700 pounds.", "And they leave long trails behind them."],
+             "hi": ["700", "pounds", "zebra"]},
+            {"painter": "g_chain", "steps": [{"emoji": "🌧️", "label": "RAIN"}, {"emoji": "🧊", "label": "THIN ICE"},
+                                             {"emoji": "💨", "label": "LIGHT WIND"}],
+             "lines": ["Here's the trick. Rare winter rain makes a pond just a few inches deep.",
+                       "It freezes into thin ice, and a light breeze pushes it."], "hi": ["pond", "ice"]},
+            {"painter": "g_gag", "emoji": "🦶", "stamp": "NO LEGS",
+             "lines": ["So no, the rocks are not sneaking out at night.", "I asked."], "hi": ["sneaking"]},
+            {"painter": "g_compare", "left": {"emoji": "🌪️", "label": "MONSTER WINDS"},
+             "right": {"emoji": "🧊", "label": "THIN ICE"}, "verdict": "ICE WINS",
+             "lines": ["In December 2013, scientists finally watched more than 60 rocks move at once.",
+                       "Not monster winds. Thin ice and a light breeze."], "hi": ["2013", "60"]},
+            {"painter": "g_payoff", "emoji": "🧊", "answer": "WIND-PUSHED ICE MOVES THE ROCKS",
+             "lines": ["So the rocks ride on ice pushed by the wind.", "Just please don't move them yourself."],
+             "hi": ["ice", "wind"]},
+        ]}
+
+
+def onions_draft():
+    return {
+        "title": "Why do onions make you cry?", "theme": "lab",
+        "answer_paragraph": "Cutting an onion breaks its cells and releases enzymes that make a gas. The gas irritates "
+                            "your eyes, so they make tears to wash it away.",
+        "source_names": "U.S. Department of Agriculture (onions)",
+        "tags": ["onions", "cooking", "science"],
+        "hook": {"emoji": "🧅", "question": "WHY THE TEARS?", "hi": ["cry"],
+                 "lines": ["You're not sad. It's just an onion.", "So why does cutting one make you cry?"]},
+        "locator": None,
+        "scenes": [
+            {"painter": "g_chain", "steps": [{"emoji": "🔪", "label": "CUT"}, {"emoji": "💨", "label": "GAS"},
+                                             {"emoji": "😢", "label": "TEARS"}],
+             "lines": ["Cutting an onion breaks its cells and releases enzymes that make a gas.",
+                       "That gas drifts up to your eyes."], "hi": ["gas", "enzymes"]},
+            {"painter": "g_labels", "emoji": "👁️", "labels": ["IRRITATED", "TEARS ON"],
+             "lines": ["It irritates your eyes, so they make tears to wash it away.",
+                       "Your eyes are basically doing the dishes."], "hi": ["tears"]},
+            {"painter": "g_gag", "emoji": "🥽", "stamp": "SAFETY FIRST",
+             "lines": ["Yes, you could wear swim goggles in the kitchen.", "Nobody will judge. Much."], "hi": ["goggles"]},
+            {"painter": "g_stat", "emoji": "❄️", "value": 30, "suffix": " MIN", "label": "CHILL IT FIRST",
+             "lines": ["Chilling the onion for 30 minutes slows the reaction down.",
+                       "And a sharp knife crushes fewer cells than a dull one."], "hi": ["30", "sharp"]},
+            {"painter": "g_payoff", "emoji": "🧅", "answer": "A GAS MAKES YOUR EYES WATER",
+             "lines": ["So the tears are your eyes washing away a gas.", "Not feelings. Chemistry."],
+             "hi": ["gas", "chemistry"]},
+        ]}
+
+
+REVIEW_OK = {"facts": {"score": 10, "wrong_or_unsupported": []},
+             "interest_windows": [{"start_s": a, "end_s": min(a + 10, 52), "score": 9, "reason": "new beat"}
+                                  for a in range(0, 52, 10)],
+             "first_time_viewer": {"score": 9, "knows_where": True, "where_is_this": "Death Valley, California, USA",
+                                   "confusions": []},
+             "render_qc": {"score": 9, "issues": []}, "tone": {"score": 9, "notes": "fun"}, "must_fix": []}
+
+
+class FakeGem:
+    """Stands in for daily.gemini.Gemini: answers by schema; any handler may raise."""
+    model = "fake"
+
+    def __init__(self, topics_list=None, drafts=None, review_answer=None, fail_on=None, verdict_override=None):
+        self.topics_list = topics_list or []
+        self.drafts = drafts or {}
+        self.review_answer = review_answer
+        self.fail_on = fail_on or set()
+        self.verdict_override = verdict_override or {}
+        self.calls = 0
+        self.prompts = []
+
+    def generate_json(self, parts, schema, system=None, grounded=False, temperature=0.7, json_retries=1,
+                      with_meta=False):
+        self.calls += 1
+        text = parts if isinstance(parts, str) else " ".join(p.get("text", "") for p in parts)
+        self.prompts.append(text)
+        if schema is topics.TOPIC_SCHEMA:
+            if "topics" in self.fail_on:
+                raise GeminiError("HTTP 500 after retries")
+            obj = {"topics": copy.deepcopy(self.topics_list)}
+            return (obj, []) if with_meta else obj
+        if schema is factcheck.VERDICT_SCHEMA:
+            if "factcheck" in self.fail_on:
+                raise GeminiError("quota")
+            out = []
+            for ln in text.split("\n"):
+                if ln.startswith("[C"):
+                    cid, claim = ln[1:].split("] ", 1)
+                    q = self.verdict_override.get(claim, QUOTES.get(claim, ""))
+                    out.append({"id": cid, "supported": bool(q), "page": "P1" if q else "", "quote": q})
+            return {"verdicts": out}
+        if schema is write.DRAFT_SCHEMA:
+            if "write" in self.fail_on:
+                raise GeminiError("blocked")
+            for q, d in self.drafts.items():
+                if q in text:
+                    return copy.deepcopy(d)
+            raise GeminiError("no draft")
+        if schema is review.REVIEW_SCHEMA:
+            if "review" in self.fail_on:
+                raise GeminiError("HTTP 503")
+            return copy.deepcopy(self.review_answer)
+        raise AssertionError("unexpected schema")
+
+    def upload_file(self, path, mime="video/mp4"):
+        return {"name": "files/x", "uri": "https://files/x", "mimeType": mime, "state": "ACTIVE"}
+
+    def delete_file(self, name):
+        pass
+
+
+class FakeFetcher:
+    def __init__(self, pages=None):
+        self.pages = pages if pages is not None else {
+            PAGE_URL: factcheck.Page(PAGE_URL, PAGE_URL, "Racetrack", PAGE_TEXT),
+            PAGE2_URL: factcheck.Page(PAGE2_URL, PAGE2_URL, "Onions", PAGE2_TEXT)}
+
+    def get(self, url):
+        if url not in self.pages:
+            raise factcheck.FetchError("HTTP 404")
+        return self.pages[url]
+
+
+def stones_script(next_topic=ONIONS):
+    return write.assemble(stones_draft(), STONES, facts_for(STONES), "d20261201_01", next_topic)
+
+
+# ------------------------------------------------------------------ Gemini client
+
+class FakeResp:
+    def __init__(self, status, body, headers=None):
+        self.status_code, self._body, self.headers = status, body, headers or {}
+        self.text = json.dumps(body)
+
+    def json(self):
+        return self._body
+
+
+class FakeSession:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.sent = []
+
+    def request(self, method, url, headers=None, timeout=None, **kw):
+        self.sent.append((method, url, headers, kw))
+        r = self.responses.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+
+def _answer(text):
+    return FakeResp(200, {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": text}]}}]})
+
+
+SIMPLE = {"type": "object", "required": ["a"], "properties": {"a": {"type": "integer", "minimum": 1}}}
+
+
+def test_gemini_retries_429_then_succeeds_and_keeps_key_out_of_url():
+    sleeps = []
+    s = FakeSession([FakeResp(429, {"error": {"details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo",
+                                                           "retryDelay": "12s"}]}}),
+                     FakeResp(503, {}), _answer('{"a": 3}')])
+    g = Gemini("KEY", session=s, sleep=sleeps.append, clock=lambda: 0.0, min_interval=0)
+    assert g.generate_json("hi", SIMPLE) == {"a": 3}
+    assert any(x >= 12 for x in sleeps)
+    assert all("KEY" not in url for _, url, _, _ in s.sent)
+    assert s.sent[-1][2]["x-goog-api-key"] == "KEY"
+    body = s.sent[-1][3]["json"]
+    assert body["generationConfig"]["responseMimeType"] == "application/json"
+    assert body["generationConfig"]["responseSchema"]["type"] == "OBJECT"
+
+
+def test_gemini_gives_up_and_raises():
+    s = FakeSession([FakeResp(500, {})] * 3)
+    g = Gemini("KEY", session=s, sleep=lambda x: None, clock=lambda: 0.0, max_retries=2, min_interval=0)
+    with pytest.raises(GeminiError):
+        g.generate_json("hi", SIMPLE)
+    s = FakeSession([FakeResp(400, {"error": "bad"})])
+    with pytest.raises(GeminiError):
+        Gemini("KEY", session=s, sleep=lambda x: None, min_interval=0).generate("hi")
+
+
+def test_gemini_offschema_json_raises_after_one_reask():
+    s = FakeSession([_answer('{"a": 0}'), _answer('not json at all')])
+    g = Gemini("KEY", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0)
+    with pytest.raises(GeminiError):
+        g.generate_json("hi", SIMPLE)
+
+
+def test_gemini_grounded_parses_fenced_json_and_no_key_means_error(monkeypatch):
+    s = FakeSession([_answer('Here you go:\n```json\n{"a": 5}\n```')])
+    g = Gemini("KEY", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0)
+    assert g.generate_json("q", SIMPLE, grounded=True) == {"a": 5}
+    assert s.sent[0][3]["json"]["tools"] == [{"google_search": {}}]
+    assert "responseMimeType" not in s.sent[0][3]["json"]["generationConfig"]
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    with pytest.raises(GeminiError):
+        Gemini()
+
+
+def test_gemini_rate_limit_spaces_calls():
+    t = [0.0]
+    sleeps = []
+
+    def sleep(x):
+        sleeps.append(x)
+        t[0] += x
+    s = FakeSession([_answer('{"a": 1}'), _answer('{"a": 1}')])
+    g = Gemini("KEY", session=s, sleep=sleep, clock=lambda: t[0], min_interval=6.5)
+    g.generate_json("a", SIMPLE)
+    g.generate_json("b", SIMPLE)
+    assert sleeps and abs(sleeps[0] - 6.5) < 1e-6
+
+
+def test_validate_and_extract():
+    assert validate({"a": 2}, SIMPLE) == []
+    assert validate({"a": True}, SIMPLE)
+    assert validate({}, SIMPLE)
+    assert extract_json('noise {"x": "}"} tail') == {"x": "}"}
+
+
+# ------------------------------------------------------------------ common helpers
+
+def test_numbers_in():
+    assert common.numbers_in("weigh up to seven hundred pounds") == {700.0}
+    assert common.numbers_in("since the 1940s, 1,200 feet and 2.5 miles") == {1940.0, 1200.0, 2.5}
+    assert common.numbers_in("this one in Death Valley") == set()
+    assert common.numbers_in("one hundred and twenty-five volcanoes") == {125.0}
+    assert common.numbers_in("two years before") == {2.0}
+
+
+def test_sources_and_duplicates():
+    assert common.source_allowed("https://www.nps.gov/x")
+    assert common.source_allowed("https://sandiegozoo.org/animals/flamingo")
+    assert not common.source_allowed("https://en.wikipedia.org/wiki/Flamingo")
+    assert not common.source_allowed("https://www.youtube.com/watch?v=1")
+    assert not common.source_allowed("https://someblog.example.com/post")
+    assert not common.source_allowed("http://www.nps.gov/x")
+    done = common.load_done(Path("/nonexistent"))
+    assert len(done) == 11
+    assert any(common.is_near_duplicate({"subject": "flamingo legs", "question": "Why do flamingos stand on one leg?"}, d)
+               for d in done)
+    assert not any(common.is_near_duplicate({"subject": "onion tears", "question": "Why do onions make you cry?"}, d)
+                   for d in done)
+
+
+def test_topics_done_seeded():
+    data = json.loads((ROOT / "channel" / "topics_done.json").read_text())["topics"]
+    assert len(data) == 11 and {d["category"] for d in data} <= set(common.CATEGORIES)
+
+
+# ------------------------------------------------------------------ topics
+
+def test_propose_filters_duplicates_and_bad_sources():
+    dup = dict(copy.deepcopy(STONES), subject="Death Valley sailing stones", question="How do Death Valley's rocks move?")
+    wiki = copy.deepcopy(ONIONS)
+    for f in wiki["facts"]:
+        f["url"] = "https://en.wikipedia.org/wiki/Onion"
+    good = copy.deepcopy(ONIONS)
+    gem = FakeGem(topics_list=[dup, wiki, good, copy.deepcopy(good)])
+    res = topics.propose(gem, common.load_done(Path("/nonexistent")), dt.date(2026, 12, 1))
+    assert [t["subject"] for t in res["candidates"]] == ["onion tears"]
+    reasons = " ".join(r["reason"] for r in res["rejected"])
+    assert "repeat" in reasons and "authoritative" in reasons
+
+
+def test_order_never_repeats_category_back_to_back():
+    ts = [{"category": c, "subject": str(i)} for i, c in enumerate(["food", "food", "nature", "food", "space"])]
+    out = topics.order(ts, last_category="food")
+    cats = [t["category"] for t in out]
+    assert cats[0] != "food" and all(a != b for a, b in zip(cats, cats[1:]))
+
+
+# ------------------------------------------------------------------ factcheck
+
+def test_html_to_text():
+    html = ("<html><head><title>T</title><style>p{}</style></head><body><nav>Menu</nav><p>First &amp; fine.</p>"
+            "<script>x=1</script><div>Second  line</div><footer>foot</footer></body></html>")
+    text, title = factcheck.html_to_text(html)
+    assert title == "T" and text == "First & fine.\nSecond line"
+
+
+def test_factcheck_keeps_supported_facts():
+    res = factcheck.check_topic(FakeGem(), copy.deepcopy(STONES), FakeFetcher())
+    assert res["ok"] and len(res["facts"]) == 6 and res["facts"][0]["core"]
+
+
+def test_quote_not_found_in_page_drops_the_fact():
+    bad = STONES["facts"][1]["claim"]
+    gem = FakeGem(verdict_override={bad: "Some of the rocks on the playa weigh up to 900 pounds, scientists say."})
+    res = factcheck.check_topic(gem, copy.deepcopy(STONES), FakeFetcher())
+    assert bad not in [f["claim"] for f in res["facts"]]
+    assert any(d["claim"] == bad and "quote not found" in d["reason"] for d in res["dropped"])
+    assert res["ok"]                                   # 4 facts + core still stand
+
+
+def test_number_in_claim_missing_from_quote_drops_the_fact():
+    t = copy.deepcopy(STONES)
+    t["facts"][1]["claim"] = "Some rocks weigh up to 750 pounds."
+    gem = FakeGem(verdict_override={t["facts"][1]["claim"]: QUOTES[STONES["facts"][1]["claim"]]})
+    res = factcheck.check_topic(gem, t, FakeFetcher())
+    assert any("number" in d["reason"] for d in res["dropped"])
+
+
+def test_topic_dropped_when_core_unsupported_or_too_few_facts():
+    gem = FakeGem(verdict_override={STONES["answer"]: ""})
+    res = factcheck.check_topic(gem, copy.deepcopy(STONES), FakeFetcher())
+    assert not res["ok"] and "core" in res["reason"]
+    gem = FakeGem(verdict_override={STONES["facts"][i]["claim"]: "" for i in range(2)})
+    res = factcheck.check_topic(gem, copy.deepcopy(STONES), FakeFetcher())
+    assert not res["ok"] and "only 3" in res["reason"]
+    res = factcheck.check_topic(FakeGem(), copy.deepcopy(STONES), FakeFetcher(pages={}))
+    assert not res["ok"] and "fetched" in res["reason"]
+
+
+def test_factcheck_gemini_error_propagates():
+    with pytest.raises(GeminiError):
+        factcheck.check_topic(FakeGem(fail_on={"factcheck"}), copy.deepcopy(STONES), FakeFetcher())
+
+
+# ------------------------------------------------------------------ write + lint
+
+def test_assembled_script_passes_lint_and_has_fixed_parts():
+    s = stones_script()
+    assert lint.lint(s, facts_for(STONES), facts_for(ONIONS)) == []
+    assert s["scenes"][1] == common.OPENER
+    assert s["scenes"][2]["painter"] == "locator" and s["scenes"][2]["map"]["label"] == "RACETRACK PLAYA"
+    assert s["scenes"][0]["question"] == "HOW DO ROCKS MOVE?"
+    assert s["scenes"][-1]["next"] == "ONIONS:\nWHY TEARS?"
+    assert "zebra" not in s["scenes"][3]["hi"] and s["scenes"][3]["value"] == 700
+    assert s["description"].endswith("\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.")
+    assert s["description"].split("\n\n")[1].startswith("Sources: National Park Service")
+    assert s["sources"] == [PAGE_URL] and s["module"] == "generic"
+    assert 30 <= common.estimate_seconds(s) <= 58
+
+
+def test_lint_number_check():
+    s = stones_script()
+    s["scenes"][3]["lines"][0] = "Some of these rocks weigh up to eight hundred pounds."
+    probs = lint.lint(s, facts_for(STONES), facts_for(ONIONS))
+    assert any("800" in p for p in probs)
+    s = stones_script()
+    s["scenes"][3]["value"] = 750
+    assert any("750" in p for p in lint.lint(s, facts_for(STONES), facts_for(ONIONS)))
+    s = stones_script()
+    s["title"] = "How did 40 rocks move in Death Valley?"
+    assert any("title" in p and "40" in p for p in lint.lint(s, facts_for(STONES), facts_for(ONIONS)))
+
+
+def test_lint_structure_rule21_and_length():
+    f, nf = facts_for(STONES), facts_for(ONIONS)
+    s = stones_script()
+    s["scenes"][1], s["scenes"][2] = s["scenes"][2], s["scenes"][1]
+    assert any("opener" in p for p in lint.lint(s, f, nf))
+    s = stones_script()
+    s["scenes"][2]["map"]["pin"] = [40.0, -100.0]           # Kansas, not California
+    assert any("pin" in p for p in lint.lint(s, f, nf))
+    s = stones_script()
+    s["title"] = "How do these rocks move by themselves?"
+    assert any("rule 21" in p for p in lint.lint(s, f, nf))
+    s = stones_script()
+    del s["scenes"][2]
+    assert any("locator" in p for p in lint.lint(s, f, nf))
+    s = stones_script()
+    s["scenes"][4]["lines"] = s["scenes"][4]["lines"] * 4
+    assert any("narration" in p for p in lint.lint(s, f, nf))
+    s = stones_script()
+    s["description"] = s["description"].replace("Emoji graphics: Twemoji, CC BY 4.0.", "")
+    assert any("description" in p for p in lint.lint(s, f, nf))
+    s = stones_script()
+    s["scenes"][0]["lines"] = ["Rocks don't have legs. How do they slide?"]
+    assert any("hook" in p for p in lint.lint(s, f, nf))
+    s = stones_script()
+    s["scenes"][5]["emoji"] = "XX"
+    assert any("emoji" in p for p in lint.lint(s, f, nf))
+
+
+def test_write_repair_round_fixes_problems():
+    bad = stones_draft()
+    bad["scenes"][0]["lines"][0] = "Some of these rocks weigh up to 900 pounds."
+    calls = []
+
+    class Gem(FakeGem):
+        def generate_json(self, parts, schema, **kw):
+            calls.append(parts)
+            return copy.deepcopy(bad if len(calls) == 1 else stones_draft())
+    s, probs, _ = write.write(Gem(), STONES, facts_for(STONES), "d20261201_01", ONIONS, lint.lint, facts_for(ONIONS))
+    assert probs == [] and len(calls) == 2 and "900 is not in any supported fact" in calls[1]
+
+
+# ------------------------------------------------------------------ plan (end to end with fakes)
+
+def test_plan_end_to_end(tmp_path):
+    gem = FakeGem(topics_list=[copy.deepcopy(STONES), copy.deepcopy(ONIONS)],
+                  drafts={STONES["question"]: stones_draft(), ONIONS["question"]: onions_draft()})
+    done = [{"subject": "flamingos color", "question": "Why are flamingos pink?", "category": "animals"}]
+    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=done, log=lambda *a: None)
+    assert [m["id"] for m in rec["made"]] == ["d20261201_01", "d20261201_02"]
+    s1 = json.loads((tmp_path / "d20261201_01.json").read_text())
+    s2 = json.loads((tmp_path / "d20261201_02.json").read_text())
+    assert "Next up" in s1["scenes"][-1]["lines"][0]                 # first teases the second
+    assert s2["scenes"][-1]["next"] == "A NEW WHY:\nEVERY DAY"       # last has the generic end card
+    assert (tmp_path / "d20261201_01.facts.json").exists() and (tmp_path / "plan.json").exists()
+
+
+def test_plan_lint_problem_drops_topic(tmp_path):
+    bad = onions_draft()
+    bad["scenes"][3]["lines"][0] = "Chilling the onion for 45 minutes slows the reaction down."
+    gem = FakeGem(topics_list=[copy.deepcopy(STONES), copy.deepcopy(ONIONS)],
+                  drafts={STONES["question"]: stones_draft(), ONIONS["question"]: bad})
+    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=[], log=lambda *a: None)
+    assert [m["title"] for m in rec["made"]] == [stones_draft()["title"]]
+    assert any(c["stage"] == "write+lint" and c["outcome"] == "dropped" and "45" in c["reason"] for c in rec["candidates"])
+
+
+def test_plan_gemini_error_means_no_scripts(tmp_path, monkeypatch):
+    gem = FakeGem(fail_on={"topics"})
+    with pytest.raises(GeminiError):
+        run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=[], log=lambda *a: None)
+    gem = FakeGem(topics_list=[copy.deepcopy(STONES)], fail_on={"write"}, drafts={})
+    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path / "b", done=[], log=lambda *a: None)
+    assert rec["made"] == []
+
+
+def test_plan_cli_failure_and_backlog(tmp_path, monkeypatch):
+    out, ups, gho = tmp_path / "pub", tmp_path / "uploads", tmp_path / "gho"
+    ups.mkdir()
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    rc = run_daily.main(["plan", "--date", "2026-12-01", "--out", str(out), "--uploads-dir", str(ups),
+                         "--scripts-root", str(tmp_path / "s"), "--github-output", str(gho)])
+    assert rc == 0 and "status=failed" in gho.read_text() and "count=0" in gho.read_text()
+    plan = json.loads((tmp_path / "s" / "2026-12-01" / "plan.json").read_text())
+    assert plan["status"] == "failed" and "GEMINI_API_KEY" in plan["error"]
+    # a backlog of 10 means no new Shorts (and no Gemini call)
+    for i in range(10):
+        (ups / f"s9{i:02d}_gus.json").write_text(json.dumps({"id": f"s9{i:02d}", "channel": "Gus Asks Why"}))
+    gho.write_text("")
+    run_daily.main(["plan", "--date", "2026-12-02", "--out", str(out), "--uploads-dir", str(ups),
+                    "--scripts-root", str(tmp_path / "s"), "--github-output", str(gho)])
+    assert "status=backlog" in gho.read_text() and "backlog=10" in gho.read_text()
+
+
+# ------------------------------------------------------------------ review
+
+def test_evaluate_passes_good_review():
+    ev = review.evaluate(REVIEW_OK, stones_script(), 52.0)
+    assert ev["passed"], ev["problems"]
+
+
+@pytest.mark.parametrize("mutate, expect", [
+    (lambda r: r["tone"].pop("score"), "tone"),
+    (lambda r: r.pop("render_qc"), "render_qc"),
+    (lambda r: r["facts"].__setitem__("score", "10"), "facts"),
+    (lambda r: r["interest_windows"][2].__setitem__("score", 7), "interest below 8"),
+    (lambda r: r.__setitem__("interest_windows", r["interest_windows"][:2]), "cover"),
+    (lambda r: r["first_time_viewer"].__setitem__("score", 8), "first_time_viewer"),
+    (lambda r: r["first_time_viewer"].__setitem__("where_is_this", "somewhere in a desert"), "where"),
+    (lambda r: r["first_time_viewer"].__setitem__("knows_where", False), "where"),
+    (lambda r: r["facts"]["wrong_or_unsupported"].append("700 pounds"), "wrong"),
+    (lambda r: r["must_fix"].append("label under the like button"), "must fix"),
+    (lambda r: r["render_qc"].__setitem__("score", 11), "render_qc"),
+])
+def test_evaluate_missing_or_low_score_fails(mutate, expect):
+    r = copy.deepcopy(REVIEW_OK)
+    mutate(r)
+    ev = review.evaluate(r, stones_script(), 52.0)
+    assert not ev["passed"] and any(expect in p for p in ev["problems"]), ev["problems"]
+    assert not review.evaluate(None, stones_script(), 52.0)["passed"]
+
+
+def _fake_run(dur=52.0, lufs=-15.0, peak=-1.4, silence="", black="", freeze=""):
+    def run(cmd):
+        if cmd[0] == "ffprobe":
+            return SimpleNamespace(returncode=0, stdout=json.dumps({"format": {"duration": str(dur)}, "streams": [
+                {"codec_type": "video", "width": 1080, "height": 1920},
+                {"codec_type": "audio", "duration": str(dur)}]}), stderr="")
+        if "-vn" in cmd:
+            return SimpleNamespace(returncode=0, stdout="", stderr=silence + f"""
+Summary:
+  Integrated loudness:
+    I:         {lufs} LUFS
+  True peak:
+    Peak:      {peak} dBFS""")
+        return SimpleNamespace(returncode=0, stdout="", stderr=black + freeze)
+    return run
+
+
+def test_code_qc(tmp_path):
+    mp4 = tmp_path / "a.mp4"
+    mp4.write_bytes(b"x")
+    assert review.code_qc(mp4, run=_fake_run())["passed"]
+    assert not review.code_qc(mp4, run=_fake_run(dur=61.0))["passed"]
+    assert not review.code_qc(mp4, run=_fake_run(lufs=-24.0))["passed"]
+    assert not review.code_qc(mp4, run=_fake_run(silence="[silencedetect] silence_start: 20.5\n"))["passed"]
+    assert review.code_qc(mp4, run=_fake_run(silence="[silencedetect] silence_start: 51.2\n"))["passed"]
+    assert not review.code_qc(mp4, run=_fake_run(black="black_start:3 black_end:4"))["passed"]
+    assert not review.code_qc(mp4, run=_fake_run(freeze="freeze_start: 10"))["passed"]
+    assert not review.code_qc(tmp_path / "missing.mp4", run=_fake_run())["passed"]
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
+def test_code_qc_real_ffmpeg(tmp_path):
+    mp4 = tmp_path / "t.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=1080x1920:rate=10",
+                    "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000", "-t", "21",
+                    "-af", "volume=0.25", "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac", "-shortest",
+                    str(mp4)], check=True)
+    r = review.code_qc(mp4)
+    assert r["duration_s"] > 20 and r["black_segments"] == 0 and r["frozen_segments"] == 0
+    assert r["lufs"] is not None and r["true_peak_db"] is not None
+
+
+def test_review_gemini_error_is_a_recorded_fail(tmp_path):
+    s = stones_script()
+    (tmp_path / f"{s['id']}.mp4").write_bytes(b"x")
+    res = review.review(tmp_path, s, facts_for(STONES), FakeGem(fail_on={"review"}), run=_fake_run())
+    assert res["passed"] is False and "review error" in res["problems"][0]
+    assert json.loads((tmp_path / "review.json").read_text())["passed"] is False
+    res = review.review(tmp_path, s, facts_for(STONES), FakeGem(review_answer=REVIEW_OK), run=_fake_run())
+    assert res["passed"] is True
+
+
+# ------------------------------------------------------------------ gate / upload / schedule / report
+
+DAY = "2026-12-01"
+
+
+def make_day(out: Path, n: int, failing=(), day=DAY):
+    """A day folder on 'shorts-output' with n rendered, reviewed Shorts; ids in `failing` fail review."""
+    dd = out / "daily" / day
+    made = []
+    for i in range(1, n + 1):
+        s = stones_script()
+        s["id"] = run_daily.sid_for(day, i)
+        s["title"] = f"How do Death Valley's rocks move? Part {chr(64 + i)}"
+        d = dd / s["id"]
+        d.mkdir(parents=True)
+        (d / f"{s['id']}.mp4").write_bytes(b"mp4")
+        (d / "script.json").write_text(json.dumps(s))
+        (d / "facts.json").write_text(json.dumps(facts_for(STONES)))
+        meta = {k: s[k] for k in ("id", "title", "description", "tags", "sources")}      # as make_short writes it
+        meta.update(made_for_kids=False, privacy="private", altered_or_synthetic=True, place=s["place"])
+        (d / "metadata.json").write_text(json.dumps(meta))
+        (d / "render_ok.json").write_text(json.dumps({"ok": True}))
+        rv = copy.deepcopy(REVIEW_OK)
+        if s["id"] in failing:
+            rv["tone"]["score"] = 6
+        ev = review.evaluate(rv, s, 52.0)
+        (d / "review.json").write_text(json.dumps({"id": s["id"], "passed": ev["passed"], "problems": ev["problems"],
+                                                   "code_qc": {"passed": True, "duration_s": 52.0}, "gemini": rv,
+                                                   "evaluation": ev}))
+        made.append({"id": s["id"], "title": s["title"], "subject": f"rocks {i}", "question": f"q{i}",
+                     "category": "nature", "place": s["place"], "lint": "passed", "lint_problems": []})
+    (dd / "plan.json").write_text(json.dumps({"date": day[:10], "day": day, "status": "planned", "made": made,
+                                              "candidates": []}))
+    return [m["id"] for m in made]
+
+
+class LimitError(Exception):
+    """Shaped like googleapiclient.errors.HttpError."""
+
+    def __init__(self, reason="uploadLimitExceeded", status=400):
+        self.resp = SimpleNamespace(status=status)
+        self.content = json.dumps({"error": {"code": status, "errors": [{"reason": reason}],
+                                             "message": "The user has exceeded the number of videos they may upload."}}).encode()
+        super().__init__(f"<HttpError {status}>")
+
+
+class FakeUploader:
+    def __init__(self, fail_at=None, exc=None):
+        self.done, self.fail_at, self.exc = [], fail_at, exc
+
+    def __call__(self, request, stem, render_dir, record_dir):
+        if self.fail_at is not None and len(self.done) == self.fail_at:
+            raise self.exc or LimitError()
+        assert (Path(render_dir) / request["id"] / f"{request['id']}.mp4").exists()
+        vid = f"VID{request['id']}"
+        rec = {"id": request["id"], "video_id": vid, "privacy": "private", "title": request["id"]}
+        (Path(record_dir) / "uploads").mkdir(parents=True, exist_ok=True)
+        (Path(record_dir) / "uploads" / f"{stem}.json").write_text(json.dumps(rec))
+        self.done.append(request["id"])
+        return rec
+
+
+def test_gate_blocks_failed_and_missing(tmp_path):
+    ids = make_day(tmp_path, 3, failing={"d20261201_02"})
+    dd = tmp_path / "daily" / DAY
+    assert run_daily.gate(dd, ids[0]) == []
+    assert any("review" in w for w in run_daily.gate(dd, ids[1]))
+    (dd / ids[2] / "review.json").unlink()
+    assert run_daily.gate(dd, ids[2]) == ["no review"]
+    (dd / ids[0] / "render_ok.json").unlink()
+    assert "render failed or missing" in run_daily.gate(dd, ids[0])
+    # a tampered review that says passed but whose scores don't pass is caught by the re-check
+    rv = json.loads((dd / ids[1] / "review.json").read_text())
+    rv["passed"] = True
+    (dd / ids[1] / "review.json").write_text(json.dumps(rv))
+    assert any("re-check" in w for w in run_daily.gate(dd, ids[1]))
+
+
+def test_failed_shorts_are_never_uploaded(tmp_path):
+    ids = make_day(tmp_path, 3, failing={"d20261201_02"})
+    up = FakeUploader()
+    st = run_daily.upload(DAY, tmp_path, tmp_path / "none", uploader=up)
+    assert up.done == [ids[0], ids[2]]
+    assert [x["id"] for x in st["not_uploaded"]] == [ids[1]]
+
+
+def test_upload_limit_stops_and_queues_rest(tmp_path):
+    ids = make_day(tmp_path, 5)
+    up = FakeUploader(fail_at=2)
+    st = run_daily.upload(DAY, tmp_path, tmp_path / "none", uploader=up)
+    assert up.done == ids[:2]
+    assert st["stopped"] == "YouTube daily upload limit" and st["limit_reason"] == "uploadLimitExceeded"
+    pend = json.loads((tmp_path / "daily" / "pending.json").read_text())["items"]
+    assert [p["id"] for p in pend] == ids[2:]
+    rep = run_daily.report(DAY, tmp_path)
+    assert [r["status"] for r in rep["shorts"]] == ["private", "private", "queued", "queued", "queued"]
+    md = (tmp_path / "daily" / DAY / "report.md").read_text()
+    assert md.count("queued: YouTube daily upload limit") == 3
+
+
+def test_quota_exceeded_403_also_stops(tmp_path):
+    make_day(tmp_path, 2)
+    up = FakeUploader(fail_at=0, exc=LimitError("quotaExceeded", 403))
+    st = run_daily.upload(DAY, tmp_path, tmp_path / "none", uploader=up)
+    assert up.done == [] and st["stopped"] and len(st["queued"]) == 2
+    assert run_daily.upload_limit_reason(LimitError("quotaExceeded", 403)) == "quotaExceeded"
+    assert run_daily.upload_limit_reason(LimitError("forbidden", 403)) is None
+    assert run_daily.upload_limit_reason(ValueError("boom")) is None
+
+
+def test_next_run_uploads_backlog_first_and_caps_at_10(tmp_path):
+    uploads_dir = tmp_path / "requests"
+    uploads_dir.mkdir()
+    for sid in ("s007", "s010"):                                   # old requests with no upload record
+        (uploads_dir / f"{sid}_gus.json").write_text(json.dumps({"id": sid, "channel": "Gus Asks Why"}))
+        (tmp_path / sid).mkdir()
+        (tmp_path / sid / f"{sid}.mp4").write_bytes(b"x")
+    (uploads_dir / "s003_gus.json").write_text(json.dumps({"id": "s003", "channel": "Gus Asks Why"}))
+    (tmp_path / "uploads").mkdir()
+    (tmp_path / "uploads" / "s003_gus.json").write_text("{}")      # already uploaded: not backlog
+    old = make_day(tmp_path, 4, day="2026-11-30")
+    run_daily.upload("2026-11-30", tmp_path, uploads_dir, uploader=FakeUploader(fail_at=2))   # s007, s010, then limit
+    assert run_daily.backlog_size(uploads_dir, tmp_path) == 4      # 4 daily Shorts pending
+    new = make_day(tmp_path, 8)
+    up = FakeUploader()
+    st = run_daily.upload(DAY, tmp_path, uploads_dir, uploader=up)
+    assert up.done[:4] == old and up.done[4:] == new[:6] and len(up.done) == 10
+    assert [q["id"] for q in st["queued"]] == new[6:]
+    assert all("cap" in q["reason"] for q in st["queued"])
+
+
+def test_upload_with_mocked_youtube_client(tmp_path, monkeypatch):
+    """The real upload path (shorts/upload_short.py) with the YouTube client mocked: insert hits the limit."""
+    pytest.importorskip("googleapiclient")
+    import upload_short
+    from googleapiclient.errors import HttpError
+
+    ids = make_day(tmp_path, 3)
+    inserted = []
+
+    class Req:
+        def __init__(self, n):
+            self.n = n
+
+        def next_chunk(self):
+            if self.n >= 1:
+                raise HttpError(SimpleNamespace(status=400, reason="Bad Request"),
+                                json.dumps({"error": {"errors": [{"reason": "uploadLimitExceeded"}]}}).encode())
+            inserted.append(self.n)
+            return None, {"id": f"YT{self.n}"}
+
+    class Videos:
+        def insert(self, part, body, media_body):
+            assert body["status"]["privacyStatus"] == "private"
+            assert body["status"]["selfDeclaredMadeForKids"] is False
+            assert body["status"]["containsSyntheticMedia"] is True
+            return Req(len(inserted))
+
+        def list(self, part, id):
+            return SimpleNamespace(execute=lambda: {"items": [{"status": {"privacyStatus": "private",
+                                                                          "uploadStatus": "uploaded"},
+                                                               "snippet": {"title": "t"}}]})
+
+    class YT:
+        def channels(self):
+            return SimpleNamespace(list=lambda **k: SimpleNamespace(
+                execute=lambda: {"items": [{"id": "UC1", "snippet": {"title": "Gus Asks Why"}}]}))
+
+        def videos(self):
+            return Videos()
+
+    monkeypatch.setattr(upload_short, "channel_creds", lambda ch: SimpleNamespace(valid=True))
+    monkeypatch.setattr(upload_short, "build", lambda *a, **k: YT())
+    monkeypatch.setattr(upload_short, "MediaFileUpload", lambda *a, **k: None)
+    st = run_daily.upload(DAY, tmp_path, tmp_path / "none")
+    assert not st["errors"], st["errors"]
+    assert [u["video_id"] for u in st["uploaded"]] == ["YT0"]
+    assert st["stopped"] == "YouTube daily upload limit"
+    assert [p["id"] for p in json.loads((tmp_path / "daily" / "pending.json").read_text())["items"]] == ids[1:]
+
+
+def test_publish_times_spread_through_the_day():
+    day = dt.date(2026, 12, 1)
+    ts = sp.publish_times(day, 10, dt.datetime(2026, 12, 1, 11, 0, tzinfo=UTC))
+    et = [t.astimezone(sp.ET) for t in ts]
+    assert et[0].strftime("%H:%M") == "10:00" and et[-1].strftime("%H:%M") == "19:30"
+    assert ts[0] == dt.datetime(2026, 12, 1, 15, 0, tzinfo=UTC)          # 10 AM EST
+    gaps = [(b - a).total_seconds() / 60 for a, b in zip(ts, ts[1:])]
+    assert all(62 <= g <= 65 for g in gaps)
+    late = sp.publish_times(day, 3, dt.datetime(2026, 12, 1, 20, 0, tzinfo=UTC))   # 3 PM ET run
+    assert late[0] >= dt.datetime(2026, 12, 1, 20, 20, tzinfo=UTC)
+    assert all((b - a) >= dt.timedelta(minutes=30) for a, b in zip(late, late[1:]))
+    assert sp.publish_times(dt.date(2026, 7, 1), 1, dt.datetime(2026, 7, 1, 9, tzinfo=UTC))[0].hour == 14  # EDT
+    with pytest.raises(ValueError):
+        sp.publish_times(day, 2, dt.datetime(2026, 12, 1, 11, 0))
+
+
+class FakeYT:
+    def __init__(self, privacy="private", title="T", channel="UC1", stick=True):
+        self.v = {"snippet": {"title": title, "channelId": channel},
+                  "status": {"privacyStatus": privacy, "license": "youtube", "embeddable": True,
+                             "selfDeclaredMadeForKids": False}}
+        self.stick, self.updates = stick, []
+
+    def videos(self):
+        yt = self
+
+        class V:
+            def list(self, part, id):
+                return SimpleNamespace(execute=lambda: {"items": [copy.deepcopy(yt.v)]})
+
+            def update(self, part, body):
+                def ex():
+                    yt.updates.append(body)
+                    if yt.stick:
+                        yt.v["status"] = dict(body["status"])
+                    return body
+                return SimpleNamespace(execute=ex)
+        return V()
+
+
+def test_schedule_publish_sets_publish_at_and_refuses_unsafe():
+    when = dt.datetime(2026, 12, 1, 15, 0, tzinfo=UTC)
+    yt = FakeYT()
+    res = sp.schedule(yt, {"UC1"}, "v1", when, "T")
+    st = yt.updates[0]["status"]
+    assert st["privacyStatus"] == "private" and st["publishAt"] == "2026-12-01T15:00:00Z"
+    assert st["selfDeclaredMadeForKids"] is False and st["containsSyntheticMedia"] is True
+    assert res["publish_at"] == "2026-12-01T15:00:00Z"
+    for yt, err in ((FakeYT(privacy="public"), "not private"), (FakeYT(title="X"), "title"),
+                    (FakeYT(channel="UC2"), "channel"), (FakeYT(stick=False), "did not stick")):
+        with pytest.raises(sp.ScheduleError, match=err):
+            sp.schedule(yt, {"UC1"}, "v1", when, "T")
+
+
+def _uploaded_day(tmp_path, n=3, failing=()):
+    ids = make_day(tmp_path, n, failing=failing)
+    st = run_daily.upload(DAY, tmp_path, tmp_path / "none", uploader=FakeUploader())
+    return ids, st
+
+
+def test_schedule_only_gated_shorts_and_report(tmp_path):
+    ids, _ = _uploaded_day(tmp_path, 3)
+    dd = tmp_path / "daily" / DAY
+    # after upload, one Short's review goes missing: it must not be scheduled
+    (dd / ids[1] / "review.json").unlink()
+    calls = []
+
+    def connect(ch):
+        yt = FakeYT()
+        orig = yt.videos
+
+        def videos():
+            v = orig()
+            lst = v.list
+
+            def list_(part, id):
+                yt.v["snippet"]["title"] = {f"VID{i}": t for i, t in zip(ids, titles)}[id]
+                calls.append(id)
+                return lst(part, id)
+            v.list = list_
+            return v
+        yt.videos = videos
+        return yt, {"UC1"}
+    titles = [json.loads((dd / i / "script.json").read_text())["title"] for i in ids]
+    st = run_daily.schedule(DAY, tmp_path, True, connect=connect, now=dt.datetime(2026, 12, 1, 11, tzinfo=UTC))
+    assert [s["id"] for s in st["scheduled"]] == [ids[0], ids[2]]
+    assert [k["id"] for k in st["kept_private"]] == [ids[1]]
+    run_daily.report(DAY, tmp_path, done_path=tmp_path / "done.json")
+    md = (dd / "report.md").read_text()
+    lines = [ln for ln in md.splitlines() if ln[:2] in ("1.", "2.", "3.")]
+    assert len(lines) == 3
+    assert "https://youtube.com/shorts/VID" + ids[0] in lines[0] and "public at 10:00 AM ET, Dec 1" in lines[0]
+    assert "kept private: no review" in lines[1]
+    assert "facts 10 · interest 9/9/9/9/9/9 · viewer 9 · render 9 · tone 9" in lines[0]
+    done = json.loads((tmp_path / "done.json").read_text())["topics"]
+    assert [d["id"] for d in done[-3:]] == ids and done[-1]["status"] == "public"
+    run_daily.report(DAY, tmp_path, done_path=tmp_path / "done.json")          # idempotent
+    assert len(json.loads((tmp_path / "done.json").read_text())["topics"]) == len(done)
+
+
+def test_auto_public_off_or_signin_failure_keeps_everything_private(tmp_path):
+    _uploaded_day(tmp_path, 2)
+    st = run_daily.schedule(DAY, tmp_path, False, connect=lambda ch: (FakeYT(), {"UC1"}))
+    assert st["scheduled"] == [] and len(st["kept_private"]) == 2
+
+    def boom(ch):
+        raise RuntimeError("token expired")
+    st = run_daily.schedule(DAY, tmp_path, True, connect=boom, now=dt.datetime(2026, 12, 1, 11, tzinfo=UTC))
+    assert st["scheduled"] == [] and all("sign-in" in k["reason"] for k in st["kept_private"])
+
+
+def test_report_marks_failed_not_uploaded(tmp_path):
+    make_day(tmp_path, 2, failing={"d20261201_02"})
+    run_daily.upload(DAY, tmp_path, tmp_path / "none", uploader=FakeUploader())
+    rep = run_daily.report(DAY, tmp_path)
+    assert rep["shorts"][1]["status"] == "failed"
+    md = (tmp_path / "daily" / DAY / "report.md").read_text()
+    assert "failed, not uploaded: review: tone 6 < 8" in md
+    assert rep["shorts"][0]["status"] == "private"     # uploaded; schedule step not run yet -> stays private
+
+
+def test_report_when_plan_failed(tmp_path):
+    (tmp_path / "daily" / DAY).mkdir(parents=True)
+    (tmp_path / "daily" / DAY / "plan.json").write_text(json.dumps({"date": DAY, "day": DAY, "status": "failed",
+                                                                    "made": [], "error": "GeminiError: quota"}))
+    rep = run_daily.report(DAY, tmp_path)
+    assert rep["error"] == "GeminiError: quota"
+    assert "Run failed before any Short was made" in (tmp_path / "daily" / DAY / "report.md").read_text()

@@ -1,0 +1,225 @@
+name: daily Gus Asks Why Shorts (plan, render, review, upload, schedule public)
+# Ten Shorts a day on free runners (never the owner's VM). Fail closed: only a Short whose lint, render, code QC
+# and Gemini review ALL passed is uploaded (private) and given a publishAt time; everything else is kept on
+# shorts-output under daily/<day>/ and listed in daily/<day>/report.md. Design: channel/DAILY_PIPELINE.md.
+#
+# Triggers: a push to shorts-hunt that changes channel/daily_trigger.json (testing; the file may hold
+# {"count": 10, "auto_public": true, "force": false}), workflow_dispatch, and workflow_call (the daily cron
+# wrapper on the default branch, channel/main_daily_cron.yml, calls this file at @shorts-hunt).
+on:
+  push:
+    branches: [shorts-hunt]
+    paths: ["channel/daily_trigger.json"]
+  workflow_dispatch:
+    inputs:
+      count: {description: "new Shorts to make (max 10, fewer when a backlog is waiting)", type: number, default: 10}
+      auto_public: {description: "schedule passing Shorts public", type: boolean, default: true}
+      force: {description: "run again even if today's batch already ran", type: boolean, default: false}
+  workflow_call:
+    inputs:
+      count: {type: number, default: 10}
+      auto_public: {type: boolean, default: true}
+      force: {type: boolean, default: false}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gus-daily-shorts
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: shorts
+  PYTHONUNBUFFERED: "1"
+  GEMINI_MODEL: gemini-2.5-flash
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+      status: ${{ steps.plan.outputs.status }}
+      day: ${{ steps.plan.outputs.day }}
+      count: ${{ steps.plan.outputs.count }}
+      ids: ${{ steps.plan.outputs.ids }}
+      auto_public: ${{ steps.cfg.outputs.auto_public }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: shorts-hunt}
+      - id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests tzdata
+      - name: Settings for this run
+        id: cfg
+        run: >
+          python -m daily.run_daily config --event "${{ github.event_name }}" --count "${{ inputs.count }}"
+          --auto-public "${{ inputs.auto_public }}" --force "${{ inputs.force }}" --github-output "$GITHUB_OUTPUT"
+      - name: Read upload records and earlier plans (shorts-output, no videos)
+        run: |
+          git fetch -q --depth 1 --filter=blob:none origin shorts-output
+          git worktree add -q --no-checkout pub FETCH_HEAD
+          cd pub
+          git sparse-checkout set --no-cone '/uploads/' '/daily/pending.json' '/daily/*/plan.json'
+          git checkout -q
+      - name: Plan (topics, fact check, write, lint)
+        id: plan
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          force=""
+          [ "${{ steps.cfg.outputs.force }}" = "true" ] && force="--force"
+          python -m daily.run_daily plan --date "${{ steps.cfg.outputs.date }}" --count "${{ steps.cfg.outputs.count }}" \
+            --out pub $force --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.status != 'skipped'
+        with:
+          name: daily-plan
+          path: channel/scripts/daily/
+          retention-days: 30
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.status == 'planned' && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ needs.plan.outputs.sha }}"}
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fontconfig
+          pip install -q pycairo kokoro-onnx numpy edge-tts cairosvg pillow
+          [ -f shorts/requirements-render.txt ] && pip install -q -r shorts/requirements-render.txt || true
+          mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/kokoro, key: kokoro-v1.0}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/twemoji, key: twemoji-v1}
+      - uses: actions/download-artifact@v4
+        with: {name: daily-plan, path: channel/scripts/daily}
+      - name: Render
+        run: |
+          day="${{ needs.plan.outputs.day }}"; id="${{ matrix.id }}"
+          mkdir -p "out/$id"
+          cp "channel/scripts/daily/$day/$id.json" "out/$id/script.json"
+          cp "channel/scripts/daily/$day/$id.facts.json" "out/$id/facts.json"
+          set -o pipefail
+          python shorts/make_short.py "channel/scripts/daily/$day/$id.json" --out "out/$id" 2>&1 | tee "out/$id/render.log"
+          rm -rf "out/$id/tts_cache" "out/$id/mix.wav" out/"$id"/*.png
+          test -s "out/$id/$id.mp4" && test -s "out/$id/metadata.json" && test -s "out/$id/qc.json"
+          echo "{\"ok\": true, \"sha\": \"${GITHUB_SHA::7}\", \"run\": \"${{ github.run_id }}\"}" > "out/$id/render_ok.json"
+      - uses: actions/upload-artifact@v4
+        if: always()                       # a failed render keeps its log and script, but has no render_ok.json
+        with:
+          name: out-${{ matrix.id }}
+          path: out/
+          retention-days: 30
+
+  publish:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.status != 'skipped' && needs.plan.outputs.day != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency:                           # never upload at the same time as upload_short.yml
+      group: upload-short
+      cancel-in-progress: false
+    env:
+      DAY: ${{ needs.plan.outputs.day }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ needs.plan.outputs.sha }}", fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q requests tzdata google-api-python-client google-auth google-auth-httplib2
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: daily-plan, path: channel/scripts/daily}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: out-*, path: dl, merge-multiple: true}
+      - name: Check out what this run needs from shorts-output (today, backlog renders, upload records)
+        run: |
+          git fetch -q --depth 1 --filter=blob:none origin shorts-output
+          git worktree add -q --no-checkout pub FETCH_HEAD
+          cd pub
+          git sparse-checkout set --no-cone '/uploads/' '/daily/pending.json'
+          git checkout -q
+          cd ..
+          python -m daily.run_daily need-paths --day "$DAY" --out pub > paths.txt
+          cat paths.txt
+          (cd pub && git sparse-checkout set --no-cone $(cat ../paths.txt) && git checkout -q)
+          mkdir -p "pub/daily/$DAY"
+          [ -d dl ] && cp -r dl/. "pub/daily/$DAY/" || true
+          cp "channel/scripts/daily/$DAY/plan.json" "pub/daily/$DAY/plan.json"
+      - name: Review each render (code QC + Gemini watching the video)
+        if: needs.plan.outputs.status == 'planned' && needs.plan.outputs.count != '0'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for id in $(python -c 'import json,sys;print(" ".join(json.loads(sys.argv[1])))' '${{ needs.plan.outputs.ids }}'); do
+            python -m daily.run_daily review "$id" --day "$DAY" --out pub || echo "::warning::review crashed for $id (it stays unpublished)"
+          done
+      - name: Upload (private) the backlog, then only Shorts that passed every check; stop at YouTube's limit
+        id: upload
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON || secrets.YOUTUBE_TOKEN_JSON }}
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python -m daily.run_daily upload --day "$DAY" --out pub --cap 10
+      - name: Schedule public (publishAt) for Shorts that passed every check
+        # unreachable when any earlier step failed or auto_public is off; run_daily re-checks every gate itself
+        if: success() && needs.plan.outputs.auto_public == 'true'
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON || secrets.YOUTUBE_TOKEN_JSON }}
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python -m daily.run_daily schedule --day "$DAY" --out pub --auto-public true
+      - name: Report
+        id: report
+        if: always()
+        continue-on-error: true            # the push steps below still run; the job is marked red at the end
+        run: python -m daily.run_daily report --day "$DAY" --out pub --done channel/topics_done.json
+      - name: Save renders, reviews, report and queue on shorts-output
+        if: always()
+        run: |
+          cd pub
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "daily Shorts $DAY: renders, reviews, uploads, report [skip ci]"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:shorts-output && exit 0
+            sleep $((i*7))
+            git fetch -q --depth 1 origin shorts-output && git rebase -q --onto FETCH_HEAD HEAD~1 || exit 1
+          done
+          exit 1
+      - name: Save the day's scripts and topics_done.json on shorts-hunt
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channel/topics_done.json
+          [ -d "channel/scripts/daily/$DAY" ] && git add "channel/scripts/daily/$DAY"
+          git diff --cached --quiet && exit 0
+          git commit -qm "daily Shorts $DAY: scripts and topics done [skip ci]"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:shorts-hunt && exit 0
+            sleep $((i*7))
+            git fetch -q origin shorts-hunt && git rebase -q FETCH_HEAD || exit 1
+          done
+          exit 1
+      - name: Mark the run red when the report found errors
+        if: always() && steps.report.outcome == 'failure'
+        run: |
+          cat "pub/daily/$DAY/report.md" || true
+          exit 1

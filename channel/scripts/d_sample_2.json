@@ -1,0 +1,108 @@
+{
+  "id": "d_sample_2",
+  "module": "generic",
+  "theme": "lab",
+  "title": "Why do onions make you cry?",
+  "description": "Onion cells keep sulfur compounds and an enzyme apart. Cutting breaks the cells, the two mix, and quick chemistry makes an invisible gas. It drifts up, sensitive nerves in your eyes feel it sting, and your eyes make tears to wash it away. Scientists identified the tear-making enzyme in 2002.\n\nSources: Library of Congress (Everyday Mysteries: Why does chopping an onion make you cry?), Imai et al. 2002 in Nature, and Eady et al. 2008 in Plant Physiology.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+  "tags": ["onions", "cooking", "chemistry", "science", "why", "kitchen", "shorts"],
+  "sources": [
+    "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+    "https://www.nature.com/articles/419685a",
+    "https://doi.org/10.1104/pp.108.123273"
+  ],
+  "place": null,
+  "scenes": [
+    {
+      "painter": "g_hook",
+      "emoji": "🧅",
+      "question": "WHY THE TEARS?",
+      "hi": ["dinner", "onion", "cry"],
+      "lines": [
+        "You're just making dinner.",
+        "So why does chopping an onion make you cry?"
+      ]
+    },
+    {
+      "painter": "opener",
+      "nocap": true,
+      "min_dur": 4.0,
+      "lead": 0.35,
+      "lines": ["Gus Asks Why.", "Tiny questions, true answers."]
+    },
+    {
+      "painter": "g_labels",
+      "emoji": "🧅",
+      "labels": ["SULFUR COMPOUNDS", "A HIDDEN ENZYME"],
+      "hi": ["sulfur", "enzyme", "apart"],
+      "lines": [
+        "Inside its cells, an onion stores sulfur compounds.",
+        "And an enzyme, kept safely apart from them."
+      ]
+    },
+    {
+      "painter": "g_chain",
+      "steps": [
+        {"emoji": "🔪", "label": "YOU CUT"},
+        {"emoji": "💥", "label": "CELLS BURST"},
+        {"emoji": "💨", "label": "A GAS FORMS"}
+      ],
+      "hi": ["cut", "burst", "gas"],
+      "lines": [
+        "Then you cut. The cells burst, and the two mix.",
+        "Quick chemistry turns them into a gas."
+      ]
+    },
+    {
+      "painter": "g_myth",
+      "myth": "ONION JUICE SPLASHES YOUR EYES",
+      "fact": "AN INVISIBLE GAS DOES IT",
+      "emoji": "💨",
+      "hi": ["juice", "invisible", "gas"],
+      "lines": [
+        "So no, it's not juice squirting into your eyes.",
+        "It's an invisible gas, floating up."
+      ]
+    },
+    {
+      "painter": "g_scale",
+      "small": {"emoji": "💨", "label": "A TINY WHIFF"},
+      "big": {"emoji": "👁️", "label": "YOUR EYE"},
+      "note": "TEARS WASH IT OUT",
+      "hi": ["tiny", "nerves", "sting", "tears"],
+      "lines": [
+        "It's only a tiny whiff.",
+        "But the nerves in your eyes are super sensitive, and they feel it sting.",
+        "So your eyes make tears to wash it out."
+      ]
+    },
+    {
+      "painter": "g_timeline",
+      "events": [
+        {"year": "2002", "emoji": "🔬", "label": "TEAR ENZYME FOUND"},
+        {"year": "2008", "emoji": "🧅", "label": "LAB ONIONS WITHOUT IT"}
+      ],
+      "hi": ["2002", "2008", "zealand"],
+      "lines": [
+        "Fun fact: scientists only found the tear-making enzyme in 2002.",
+        "By 2008, a lab in New Zealand grew onions that barely make it."
+      ]
+    },
+    {
+      "painter": "g_payoff",
+      "emoji": "😭",
+      "answer": "CUT CELLS MAKE A GAS THAT STINGS",
+      "hi": ["gas", "stings", "cold", "sharp"],
+      "lines": [
+        "So, cutting an onion makes a gas that stings your eyes.",
+        "Tip: a cold onion and a sharp knife mean fewer tears."
+      ]
+    },
+    {
+      "painter": "end",
+      "cap_y": 0.72,
+      "hi": ["follow", "sky", "blue"],
+      "lines": ["Follow. Next up: why the sky is blue."],
+      "next": "WHY IS THE\nSKY BLUE?"
+    }
+  ]
+}

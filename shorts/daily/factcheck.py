@@ -1,0 +1,294 @@
+"""Step 2: check every claim against the source page itself.
+
+The code fetches each source URL (realistic browser UA, timeout, redirects followed, authoritative domain
+re-checked after redirects), turns the HTML into readable text, then asks Gemini, claim by claim, whether the
+fetched text supports it and to quote the supporting sentence. Code then confirms the quote really is in the
+page text (normalised whitespace/case) and that every number in the claim is in the quote. Anything that
+doesn't hold up is dropped. A topic is dropped when its core answer isn't supported or fewer than 4 facts
+remain. Any Gemini error drops the topic (fail closed).
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from html import unescape
+from html.parser import HTMLParser
+
+import requests
+
+from .common import norm_text, numbers_in, source_allowed, tokens
+
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/131.0.0.0 Safari/537.36")
+MAX_BYTES = 4_000_000
+PAGE_BUDGET = 24_000           # characters of each page shown to Gemini
+MIN_FACTS = 4
+
+
+class FetchError(RuntimeError):
+    pass
+
+
+# ------------------------------------------------------------------ HTML -> text
+
+_SKIP = {"script", "style", "noscript", "svg", "head", "nav", "footer", "header", "aside", "form", "iframe",
+         "button", "select", "template", "canvas", "figure_svg"}
+_BLOCK = {"p", "div", "section", "article", "main", "br", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6",
+          "tr", "td", "th", "table", "blockquote", "dd", "dt", "dl", "figcaption", "caption", "pre", "hr"}
+
+
+class _Text(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out: list[str] = []
+        self.skip = 0
+        self.title = ""
+        self._in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "title":
+            self._in_title = True
+        if tag in _SKIP:
+            self.skip += 1
+        elif tag in _BLOCK:
+            self.out.append("\n")
+
+    def handle_startendtag(self, tag, attrs):
+        if tag in _BLOCK:
+            self.out.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+        if tag in _SKIP:
+            self.skip = max(0, self.skip - 1)
+        elif tag in _BLOCK:
+            self.out.append("\n")
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+        if not self.skip:
+            self.out.append(data)
+
+
+def html_to_text(html: str) -> tuple[str, str]:
+    """Light HTML -> text: drops scripts, styles, nav, header, footer; one paragraph per line."""
+    p = _Text()
+    try:
+        p.feed(html)
+        p.close()
+    except Exception:
+        pass
+    raw = unescape("".join(p.out))
+    lines = [re.sub(r"[ \t\r\f\v ]+", " ", ln).strip() for ln in raw.split("\n")]
+    text = "\n".join(ln for ln in lines if ln)
+    return text, re.sub(r"\s+", " ", p.title).strip()
+
+
+# ------------------------------------------------------------------ fetching
+
+@dataclass
+class Page:
+    url: str
+    final_url: str
+    title: str
+    text: str
+    norm: str = field(repr=False, default="")
+
+    def __post_init__(self):
+        self.norm = norm_text(self.text)
+
+
+class Fetcher:
+    def __init__(self, session: requests.Session | None = None, timeout: float = 20):
+        self.s = session or requests.Session()
+        self.s.headers.update({"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9",
+                               "Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5"})
+        self.timeout = timeout
+        self.cache: dict[str, Page | FetchError] = {}
+
+    def get(self, url: str) -> Page:
+        if url in self.cache:
+            hit = self.cache[url]
+            if isinstance(hit, FetchError):
+                raise hit
+            return hit
+        try:
+            page = self._get(url)
+        except FetchError as e:
+            self.cache[url] = e
+            raise
+        self.cache[url] = page
+        return page
+
+    def _get(self, url: str) -> Page:
+        if not source_allowed(url):
+            raise FetchError("not an authoritative source")
+        try:
+            r = self.s.get(url, timeout=self.timeout, allow_redirects=True, stream=True)
+            body = r.raw.read(MAX_BYTES + 1, decode_content=True) if hasattr(r, "raw") and r.raw else r.content
+        except requests.RequestException as e:
+            raise FetchError(f"fetch failed: {type(e).__name__}")
+        if r.status_code != 200:
+            raise FetchError(f"HTTP {r.status_code}")
+        if not source_allowed(r.url):
+            raise FetchError(f"redirected off an authoritative site ({r.url})")
+        if len(body) > MAX_BYTES:
+            raise FetchError("page too large")
+        ctype = r.headers.get("content-type", "").lower()
+        if not any(x in ctype for x in ("text/html", "application/xhtml", "text/plain")):
+            raise FetchError(f"unsupported content type {ctype or '?'}")
+        enc = r.encoding if r.encoding and r.encoding.lower() != "iso-8859-1" else None
+        try:
+            html = body.decode(enc or "utf-8", errors="replace")
+        except LookupError:
+            html = body.decode("utf-8", errors="replace")
+        if "text/plain" in ctype:
+            text, title = html, ""
+        else:
+            text, title = html_to_text(html)
+        if len(text) < 300:
+            raise FetchError("page has too little readable text")
+        return Page(url=url, final_url=r.url, title=title, text=text)
+
+
+# ------------------------------------------------------------------ claim checking
+
+VERDICT_SCHEMA = {
+    "type": "object", "required": ["verdicts"],
+    "properties": {"verdicts": {"type": "array", "items": {
+        "type": "object", "required": ["id", "supported", "page", "quote"],
+        "properties": {"id": {"type": "string"}, "supported": {"type": "boolean"},
+                       "page": {"type": "string"}, "quote": {"type": "string"},
+                       "note": {"type": "string"}}}}},
+}
+
+CHECK_SYSTEM = """You are a strict fact checker. You judge ONLY from the page texts given to you, never from your
+own knowledge. A claim is supported only when a page states it plainly, including every number, date and name in
+the claim. Close is not enough: different numbers, a hedged source ("may", "some scientists think") for a claim
+stated as certain, or a claim about a different thing all mean NOT supported."""
+
+CHECK_PROMPT = """Topic question: {question}
+
+PAGES
+{pages}
+
+CLAIMS
+{claims}
+
+For every claim id give: "supported" (true/false); "page" (the page id that supports it, e.g. "P1", or "" if
+none); "quote": the single sentence from that page that supports it, copied EXACTLY character for character
+from the page text above (no paraphrase, no ellipsis, no added words), or "" if not supported.
+Answer with JSON: {{"verdicts": [{{"id", "supported", "page", "quote", "note"}}]}}."""
+
+
+def excerpt(text: str, claims: list[str], budget: int = PAGE_BUDGET) -> str:
+    """Whole page when it fits, else the paragraphs that share most words with the claims, in page order."""
+    if len(text) <= budget:
+        return text
+    want = set().union(*(tokens(c) for c in claims)) if claims else set()
+    paras = text.split("\n")
+    scored = sorted(range(len(paras)), key=lambda i: -len(tokens(paras[i]) & want))
+    keep, used = set(), 0
+    for i in scored:
+        if used + len(paras[i]) + 1 > budget:
+            continue
+        keep.add(i)
+        used += len(paras[i]) + 1
+    return "\n".join(paras[i] for i in sorted(keep))
+
+
+def quote_in_page(quote: str, page: Page) -> bool:
+    """The quote (or each part of it around an ellipsis) really appears in the page text, in order."""
+    q = norm_text(quote).strip(' "\'')
+    if len(q) < 20 or len(q.split()) < 4:
+        return False
+    parts = [x.strip(' "\'') for x in re.split(r"\.\.\.|…", q) if x.strip(' "\'')]
+    pos = 0
+    for part in parts:
+        if len(part) < 12:
+            return False
+        i = page.norm.find(part, pos)
+        if i < 0:
+            return False
+        pos = i + len(part)
+    return True
+
+
+def check_topic(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) -> dict:
+    """Returns {"ok", "reason", "facts": [supported], "dropped": [...], "pages": [...]}. Never raises for a
+    single bad page; Gemini errors propagate (the caller drops the topic)."""
+    dropped: list[dict] = []
+    pages: dict[str, Page] = {}
+    page_err: dict[str, str] = {}
+    urls = []
+    for f in topic["facts"]:
+        if f["url"] not in urls:
+            urls.append(f["url"])
+    for u in urls:
+        try:
+            pages[u] = fetcher.get(u)
+        except FetchError as e:
+            page_err[u] = str(e)
+    # extra pages Google Search showed the topic writer, when they are about this subject
+    subj = tokens(topic.get("subject", ""))
+    for u in extra_urls:
+        if len(pages) >= len(urls) + 3 or u in pages:
+            continue
+        try:
+            p = fetcher.get(u)
+        except FetchError:
+            continue
+        if subj and len(subj & tokens(p.title + " " + p.text[:6000])) >= max(1, int(0.6 * len(subj) + 0.5)):
+            pages[u] = p
+    if not pages:
+        return {"ok": False, "reason": "no source page could be fetched", "facts": [],
+                "dropped": [{"claim": f["claim"], "reason": page_err.get(f["url"], "not fetched")}
+                            for f in topic["facts"]], "pages": [], "page_errors": page_err}
+
+    claims = [("C0", topic["answer"], True)] + [(f"C{i + 1}", f["claim"], False) for i, f in enumerate(topic["facts"])]
+    pid = {f"P{i + 1}": u for i, u in enumerate(pages)}
+    claim_texts = [c[1] for c in claims]
+    page_block = "\n\n".join(f"[{k}] {u}\nTITLE: {pages[u].title}\nTEXT:\n{excerpt(pages[u].text, claim_texts)}"
+                             for k, u in pid.items())
+    claim_block = "\n".join(f"[{cid}] {txt}" for cid, txt, _ in claims)
+    res = gem.generate_json(CHECK_PROMPT.format(question=topic["question"], pages=page_block, claims=claim_block),
+                            VERDICT_SCHEMA, system=CHECK_SYSTEM, temperature=0.0)
+    verdicts = {}
+    for v in res["verdicts"]:
+        verdicts.setdefault(v["id"], v)
+
+    facts, core_ok = [], False
+    for cid, text, core in claims:
+        v = verdicts.get(cid)
+        reason = None
+        if v is None:
+            reason = "no verdict"
+        elif not v["supported"]:
+            reason = "not supported by the fetched pages"
+        elif v["page"] not in pid:
+            reason = "verdict names no fetched page"
+        else:
+            page = pages[pid[v["page"]]]
+            if not quote_in_page(v["quote"], page):
+                reason = "quote not found in the page text"
+            elif not numbers_in(text) <= numbers_in(v["quote"]):
+                reason = "a number in the claim is not in the quote"
+        if reason:
+            dropped.append({"claim": text, "core": core, "reason": reason})
+            continue
+        if core:
+            core_ok = True
+        facts.append({"claim": text, "quote": v["quote"].strip(), "url": pid[v["page"]], "core": core})
+
+    n_facts = sum(1 for f in facts if not f["core"])
+    if not core_ok:
+        reason = "core answer not supported"
+    elif n_facts < MIN_FACTS:
+        reason = f"only {n_facts} supported facts (need {MIN_FACTS})"
+    else:
+        reason = None
+    return {"ok": reason is None, "reason": reason, "facts": facts, "dropped": dropped,
+            "pages": list(pages), "page_errors": page_err}
