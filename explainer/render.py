@@ -752,7 +752,7 @@ def cue_items(sc: dict):
     for x, off in parts:
         sp = x.get("spec") or (x.get("fallback") or {}).get("spec") or {}
         seen = {}
-        for it in sp.get("items", []) or []:
+        for it in (sp.get("items", []) or []) + (sp.get("zones", []) or []):
             for key, out in (("on", "at"), ("tag_on", "tag_at")):
                 if it.get(key):
                     t = _word_time(sc["sentences"], it[key] if isinstance(it[key], list) else [it[key]])

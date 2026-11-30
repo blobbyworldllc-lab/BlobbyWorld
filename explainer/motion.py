@@ -163,7 +163,7 @@ ATMOS = {
     "earth": (110, 170, 255), "red_star": (255, 100, 60), "ice_shell": (200, 225, 255), "warm_rock": (255, 180, 110), "jupiter": (230, 200, 160), "saturn": (230, 210, 170), "neptune": (90, 140, 255),
     "uranus": (150, 220, 235), "hot_jupiter": (255, 120, 60), "sub_neptune": (170, 215, 255),
     "super_earth": (140, 180, 255), "lava": (255, 120, 50), "ultra_hot": (255, 170, 90), "water_world": (120, 190, 255),
-    "cold_rock": (225, 160, 130), "ocean_earth": (120, 185, 255), "mercury": (0, 0, 0), "venus": (240, 220, 170), "mars": (230, 150, 110),
+    "cold_rock": (190, 205, 235), "k452": (205, 215, 185), "ocean_earth": (120, 185, 255), "mercury": (0, 0, 0), "venus": (240, 220, 170), "mars": (230, 150, 110),
 }
 
 
@@ -221,14 +221,17 @@ class Surfaces:
         elif kind == "water_world":          # LHS 1140 b: mostly ocean and ice, a possible water world
             s["tex"] = rocky_texture(15, ocean=(18, 60, 120), land=((200, 215, 230), (235, 240, 248)), sea_level=0.78)
         elif kind == "cold_rock":            # Kepler-186 f under a dim red sun: rust-coloured, little sea
-            s["tex"] = rocky_texture(17, ocean=(40, 50, 80), land=((130, 75, 55), (175, 115, 80)), sea_level=0.32)
+            # first-time viewer: reads cold (frost over dark rock), never like the warm "hot edge" ball
+            s["tex"] = rocky_texture(17, ocean=(205, 215, 230), land=((92, 70, 72), (122, 96, 92)), sea_level=0.42)
         elif kind == "ocean_earth":          # Kepler-62 f: wide oceans, green-grey land
             s["tex"] = rocky_texture(19, ocean=(18, 118, 142), land=((110, 140, 90), (168, 160, 118)), sea_level=0.76)  # teal, mostly sea
         elif kind == "ice_shell":            # frozen over: white and pale blue
             s["tex"] = rocky_texture(23, ocean=(160, 195, 225), land=((215, 228, 240), (245, 248, 252)), sea_level=0.35)
         elif kind == "warm_rock":            # a sun-baked desert world, tan to orange
-            s["tex"] = rocky_texture(25, ocean=(150, 90, 50), land=((205, 140, 80), (235, 180, 110)), sea_level=0.3)
-            s["glow"] = (255, 170, 90)
+            s["tex"] = rocky_texture(25, ocean=(140, 100, 62), land=((196, 160, 108), (226, 196, 142)), sea_level=0.3)
+            s["glow"] = (255, 190, 120)
+        elif kind == "k452":                 # Kepler-452 b teaser: a bigger, older, olive-and-cloud world of its own
+            s["tex"] = rocky_texture(27, ocean=(36, 58, 92), land=((150, 140, 88), (192, 172, 118)), sea_level=0.46)
         elif kind == "red_star":             # a red dwarf star, for chips that stand for a star, not a planet
             s["tex"] = band_texture([(255, 120, 70), (240, 90, 50), (255, 150, 90), (225, 75, 40)], 21, bands=6, turbulence=2.4)
             s["glow"] = (255, 90, 50)
@@ -849,6 +852,33 @@ class Orbits(Anim):
             self.bw = w_p * self.binary.get("rate", 5.6)
             self.bsep = self.items[0][1] * self.binary.get("sep", 0.3) if self.items else self.H * 0.05
 
+    def _zones(self, im, t, z):
+        """Habitable-zone bands: zones [{frac: [inner, outer] x the outermost orbit, label, color, at}] fade in as said."""
+        out = []
+        far_r = max((r for _, r, _, _, _ in self.items), default=self.W * 0.3)
+        for zn in self.spec.get("zones", []) or []:
+            a = ease((t - float(zn.get("at", 0.3))) / 0.6)
+            if a <= 0:
+                continue
+            r0, r1 = (f * far_r * z for f in zn["frac"])
+            col = tuple(zn.get("color", (90, 220, 140)))
+            band = Image.new("L", im.size, 0)
+            bd = ImageDraw.Draw(band)
+            bd.ellipse([self.cx - r1, self.cy - r1 * self.tilt, self.cx + r1, self.cy + r1 * self.tilt], fill=int(70 * a))
+            bd.ellipse([self.cx - r0, self.cy - r0 * self.tilt, self.cx + r0, self.cy + r0 * self.tilt], fill=0)
+            layer = Image.new("RGBA", im.size, col + (0,))
+            layer.putalpha(band)
+            im.alpha_composite(layer)
+            ImageDraw.Draw(im, "RGBA").ellipse([self.cx - r1, self.cy - r1 * self.tilt, self.cx + r1, self.cy + r1 * self.tilt],
+                                               outline=col + (int(200 * a),), width=2)
+            tb = _text(zn["label"], 26, int(self.W * 0.3), fill=col, stroke=0)
+            tb.putalpha(tb.getchannel("A").point(lambda v: int(v * a)))
+            y = self.cy - r1 * self.tilt - tb.height - 14                         # above the band's far edge
+            if self.spec.get("title"):                                         # render QC: never under the title
+                y = max(y, self.heading_bottom(self.spec["title"], 0.05) + 12)
+            out.append((tb, self.cx, y))
+        return out
+
     def _star_lab_dy(self) -> float:
         """render QC: the star label sits below the lowest point star B reaches, glow included, plus 24 px."""
         if hasattr(self, "_sl_dy"):
@@ -893,6 +923,7 @@ class Orbits(Anim):
         self.tilt = 0.24 + 0.2 * ease(u)                 # camera rises from a low, edge-on angle
         yaw = 0.35 * ease(u)                             # and swings a little round the star
         im = self.sky.draw(t).convert("RGBA")
+        zone_labs = self._zones(im, t, z)
         d = ImageDraw.Draw(im, "RGBA")
         for it, r, w, p0, g in self.items:
             rz = r * z
@@ -920,9 +951,12 @@ class Orbits(Anim):
                     d.line([trail[k], trail[k + 1]], fill=(255, 220, 150, int((160 if depth > 0 else 90) * (1 - k / 25))), width=3)
                 x, y = trail[0]
                 paste_center(im, g.render(t), x, y, sc)
-                labels.append((it["name"], x, y + g.R * sc + 8))
+                if not it.get("nolabel"):                # render QC: a crowded Short labels only the planet it is about
+                    labels.append((it["name"], x, y + g.R * sc + 8))
         for name, x, y in labels:                        # render QC: labels last, on dark pills, so no line runs through them
             tb = _text(name, 28 if not self.vertical else 32, int(self.W * 0.25), stroke=0)
+            _pill(im, tb, x, y)
+        for tb, x, y in zone_labs:                       # first-time viewer: the zone is drawn, and named
             _pill(im, tb, x, y)
         star_lab = _text(self.spec.get("star", "Star"), 26, int(self.W * 0.25), fill=ACCENT, stroke=0)
         if self.binary and self.spec.get("title"):   # render QC: a subtitle under the title, clear of both stars' paths and the orbit

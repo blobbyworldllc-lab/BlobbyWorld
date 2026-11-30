@@ -801,8 +801,14 @@
      "title": "Size comes from the dip",
      "planets": [
       {
-       "name": "A planet crossing",
+       "name": "A planet that crosses",
        "ratio": 0.1
+      },
+      {
+       "name": "51 Pegasi b: passes by",
+       "ratio": 0.1,
+       "impact": 1.2,
+       "dip_label": "51 Pegasi b: no dip from here"
       }
      ]
     }
@@ -1083,6 +1089,7 @@
       150,
       105
      ],
+     "size": 0.5,
      "items": [
       {
        "name": "K2-18 b",
@@ -1090,7 +1097,31 @@
        "planet": "sub_neptune",
        "px": 24
       }
-     ]
+     ],
+     "zones": [
+      {
+       "frac": [
+        0.78,
+        1.22
+       ],
+       "label": "Red dwarf's habitable zone",
+       "on": "habitable"
+      },
+      {
+       "frac": [
+        1.6,
+        1.95
+       ],
+       "label": "Our Sun's habitable zone",
+       "color": [
+        120,
+        170,
+        255
+       ],
+       "on": "closer"
+      }
+     ],
+     "note": "Distances compressed"
     }
    },
    "music": "calm",
@@ -1594,13 +1625,13 @@
          "name": "An ice shell?",
          "radius": 1.0,
          "planet": "ice_shell",
-         "on": "ice"
+         "on": "hold"
         },
         {
          "name": "A deep ocean?",
          "radius": 1.0,
          "planet": "water_world",
-         "on": "ocean"
+         "on": "with"
         }
        ],
        "note": "Imagined looks, water not confirmed"
@@ -1822,6 +1853,16 @@
        "name": "h",
        "au": 0.0619,
        "planet": "moon"
+      }
+     ],
+     "zones": [
+      {
+       "frac": [
+        0.64,
+        0.92
+       ],
+       "label": "Habitable zone",
+       "on": "habitable"
       }
      ],
      "note": "All seven are about Earth-size; sizes not to scale"
@@ -2239,19 +2280,100 @@
      "s1"
     ],
     "visual": {
-     "kind": "anim",
-     "spec": {
-      "type": "globe",
-      "planet": "super_earth",
-      "heading": "TRAPPIST-1 e",
-      "zoom": [
-       1.0,
-       1.2
-      ]
-     }
+     "kind": "shots",
+     "shots": [
+      {
+       "kind": "anim",
+       "spec": {
+        "type": "globe",
+        "planet": "super_earth",
+        "heading": "TRAPPIST-1 e",
+        "zoom": [
+         1.0,
+         1.2
+        ]
+       },
+       "w": 0.6
+      },
+      {
+       "kind": "stat",
+       "big": "40",
+       "small": "light-years away",
+       "w": 0.7
+      },
+      {
+       "kind": "anim",
+       "spec": {
+        "type": "orbits",
+        "title": "Its star has seven planets",
+        "star": "TRAPPIST-1",
+        "star_color": [
+         255,
+         140,
+         100
+        ],
+        "items": [
+         {
+          "name": "b",
+          "nolabel": true,
+          "au": 0.0115,
+          "planet": "mercury"
+         },
+         {
+          "name": "c",
+          "nolabel": true,
+          "au": 0.0158,
+          "planet": "mars"
+         },
+         {
+          "name": "d",
+          "nolabel": true,
+          "au": 0.0223,
+          "planet": "moon"
+         },
+         {
+          "name": "TRAPPIST-1 e",
+          "au": 0.0293,
+          "planet": "super_earth",
+          "px": 26
+         },
+         {
+          "name": "f",
+          "nolabel": true,
+          "au": 0.0385,
+          "planet": "mercury"
+         },
+         {
+          "name": "g",
+          "nolabel": true,
+          "au": 0.0469,
+          "planet": "mars"
+         },
+         {
+          "name": "h",
+          "nolabel": true,
+          "au": 0.0619,
+          "planet": "moon"
+         }
+        ],
+        "zones": [
+         {
+          "frac": [
+           0.64,
+           0.92
+          ],
+          "label": "Habitable zone",
+          "on": "habitable"
+         }
+        ],
+        "note": "Sizes not to scale"
+       },
+       "w": 1.3
+      }
+     ]
     },
     "music": "wonder",
-    "beat": "Hook in 3 s."
+    "beat": "Hook in 3 s, then a new picture every few seconds."
    },
    {
     "narration": "Size: full marks. Ground: likely rocky. Temperature: in the zone where liquid water could exist.",
@@ -2278,7 +2400,7 @@
     "beat": "Bars fill."
    },
    {
-    "narration": "Star: a cool red dwarf. That costs it. Final score: eighty out of a hundred.",
+    "narration": "Star: a cool red dwarf, not like our Sun. That costs it. Final score: eighty out of a hundred.",
     "sources": [
      "s1"
     ],
@@ -2350,16 +2472,44 @@
      "s17"
     ],
     "visual": {
-     "kind": "anim",
-     "spec": {
-      "type": "globe",
-      "planet": "ocean_earth",
-      "heading": "Guess its score",
-      "zoom": [
-       1.2,
-       1.0
-      ]
-     }
+     "kind": "shots",
+     "shots": [
+      {
+       "kind": "anim",
+       "spec": {
+        "type": "lineup",
+        "title": "Kepler-452 b",
+        "items": [
+         {
+          "name": "Earth",
+          "radius": 1.0,
+          "planet": "earth"
+         },
+         {
+          "name": "Kepler-452 b",
+          "radius": 1.6,
+          "planet": "k452",
+          "on": "bigger"
+         }
+        ],
+        "note": "Imagined look; sizes to scale"
+       },
+       "w": 1.0
+      },
+      {
+       "kind": "anim",
+       "spec": {
+        "type": "globe",
+        "planet": "k452",
+        "heading": "Guess its score",
+        "zoom": [
+         1.2,
+         1.0
+        ]
+       },
+       "w": 1.0
+      }
+     ]
     },
     "music": "calm",
     "beat": "Comment hook."
