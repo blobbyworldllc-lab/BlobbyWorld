@@ -1,0 +1,50 @@
+name: make a Short (render only, never uploads)
+# Renders one Short from channel/scripts/<id>.json on a free runner and copies the finished files onto
+# branch shorts-output (mp4, contact sheet, QC and upload metadata), so they can be fetched with git.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "script file under channel/scripts (default: the newest one)"
+        default: ""
+  push:
+    branches: [shorts-hunt]
+    paths: ["channel/scripts/**", "shorts/**", ".github/workflows/make_short.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fontconfig
+          pip install -q pycairo kokoro-onnx numpy edge-tts
+          mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+      - name: Render
+        run: |
+          s="${{ inputs.script }}"
+          [ -z "$s" ] && s=$(ls channel/scripts/*.json | sort | tail -1 | xargs basename)
+          id=$(python -c "import json,sys;print(json.load(open('channel/scripts/$s'))['id'])")
+          python shorts/make_short.py "channel/scripts/$s" --out "out/$id"
+          rm -rf "out/$id/tts_cache" out/*/*.png
+          ls -la "out/$id"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short
+          path: out/
+          retention-days: 30
+      - name: Copy onto branch shorts-output
+        run: |
+          git fetch -q origin shorts-output && git worktree add -q pub origin/shorts-output || { git worktree add -q --detach pub && (cd pub && git checkout -q --orphan shorts-output && git rm -rqf . || true); }
+          cp -r out/* pub/
+          cd pub
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "render of ${GITHUB_SHA::7} [skip ci]" && git push -q origin HEAD:shorts-output
