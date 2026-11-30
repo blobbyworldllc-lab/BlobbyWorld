@@ -1,7 +1,7 @@
 """s007: why are Hawaii's islands in a straight line? (USGS Hawaiian Volcano Observatory facts)
 
 Scenes: hook (a line of islands, like ducklings), plate (cross-section: hot spot, moving plate, new volcanoes;
-modes grow / slide / baby / wrap), candle (candle under sliding paper), ages (the real island chain by age).
+modes grow / slide / baby), candle (candle under sliding paper), ages (the real island chain by age).
 """
 
 from __future__ import annotations
@@ -177,16 +177,22 @@ def crust(c, st, offset):
     """Pacific Plate (sea floor + front face) over the glowing mantle, with the hot spot plume at PX."""
     # mantle
     g = cairo.LinearGradient(0, PLATE_B, 0, H)
-    g.add_color_stop_rgb(0, 0.86, 0.36, 0.10)
-    g.add_color_stop_rgb(1, 0.42, 0.07, 0.05)
+    g.add_color_stop_rgb(0, 0.36, 0.19, 0.14)
+    g.add_color_stop_rgb(1, 0.20, 0.10, 0.08)
     c.set_source(g)
     c.rectangle(0, PLATE_B, W, H - PLATE_B)
     c.fill()
     rng = random.Random(4)
-    for j in range(14):                           # slow convection blobs
-        bx = (rng.random() * W + st.T * (8 + 6 * rng.random())) % (W + 200) - 100
-        by = PLATE_B + 60 + rng.random() * (H - PLATE_B - 60)
-        glow(c, bx, by, 80 + rng.random() * 90, (1.0, 0.55, 0.18), 0.25)
+    for j in range(22):                           # solid rock: darker and lighter patches, no glow
+        bx = rng.random() * W
+        by = PLATE_B + 40 + rng.random() * (H - PLATE_B - 40)
+        c.save()
+        c.translate(bx, by)
+        c.scale(1, 0.55)
+        c.arc(0, 0, 40 + rng.random() * 70, 0, 2 * math.pi)
+        c.restore()
+        c.set_source_rgba(*((0, 0, 0) if j % 2 else (1, 0.85, 0.7)), 0.10)
+        c.fill()
     # plume: a glowing column with blobs rising up it
     g = cairo.LinearGradient(PX - 120, 0, PX + 120, 0)
     g.add_color_stop_rgba(0, 1, 0.7, 0.2, 0)
@@ -225,13 +231,7 @@ def crust(c, st, offset):
         c.move_to(x, FLOOR_Y + 8)
         c.line_to(x + 12, PLATE_B - 4)
         c.stroke()
-    # glowing underside where the plate sits on the hot mantle
-    g = cairo.LinearGradient(0, PLATE_B - 30, 0, PLATE_B)
-    g.add_color_stop_rgba(0, 1, 0.5, 0.15, 0)
-    g.add_color_stop_rgba(1, 1, 0.5, 0.15, 0.5)
-    c.set_source(g)
-    c.rectangle(0, PLATE_B - 30, W, 30)
-    c.fill()
+    glow(c, PX, PLATE_B, 200, (1, 0.6, 0.2), 0.5)     # the plate's underside glows only over the plume
     # top face of the sea floor (the plate seen slightly from above)
     c.set_source_rgb(0.47, 0.42, 0.37)
     c.rectangle(0, FLOOR_Y - 26, W, 26)
@@ -367,15 +367,6 @@ def plate(c, st):
         g = ease_out(st.t / 1.6)
         vols.append((W * 0.70, 400, 250 * g, 0.0))
         conduit_k, conduit_x = 1.0, W * 0.70
-    else:   # wrap: a long line of volcanoes, oldest on the left
-        xs = [W * 0.08, W * 0.27, W * 0.46, W * 0.66]
-        for i, x in enumerate(xs):
-            k = pop_in(st, 0.2 + i * 0.25, 0.4)
-            vols.append((x, 380, (440 + 12 * i) * max(0, min(1, k)) if i < 3 else HMAX * min(1, max(0, k)),
-                         1.0 if i == 3 else 0.0))
-            if st.at(0.2 + i * 0.25):
-                st.cues.append((st.t, "pop"))
-        conduit_k, conduit_x = 1.0, xs[-1]
     crust(c, st, offset)
     conduit(c, conduit_x, conduit_k, st.T)
     for (x, w, h, act) in vols:
@@ -414,16 +405,8 @@ def plate(c, st):
         s = st.since(1)
         if s > 0:
             _eta(c, st, s)
-    else:
-        label_tag(c, W * 0.12, H * 0.225 + 170, "OLDEST", pop_in(st, 1.4), size=40)
-        label_tag(c, W * 0.66, H * 0.225 + 170, "YOUNGEST", pop_in(st, 1.6), size=40, bg=(0.85, 0.15, 0.15))
-        arrow(c, W * 0.75, PLATE_B - 50, W * 0.12, PLATE_B - 50, ease_out((st.t - 0.6) / 0.8), lw=12, head=32)
-        label_tag(c, W * 0.42, FLOOR_Y + 62, "SEA FLOOR MOVES", pop_in(st, 0.6), size=38)
-        label_tag(c, W * 0.66, H * 0.745, "1 HOT SPOT", pop_in(st, 0.9), size=40, bg=(0.75, 0.25, 0.08))
-        if st.at(1.4) or st.at(1.6):
-            st.cues.append((st.t, "bell1"))
-    # Gus in his boat (not in the wide wrap shot)
-    if mode in ("grow", "slide", "baby"):
+    # Gus in his boat
+    if True:
         gx = W * 0.86 if mode != "baby" else W * 0.78
         boat(c, gx, SEA_Y + 6, st.T, 0.62)
         surprised = (mode == "slide" and st.since(1) > 1.2) or (mode == "grow" and st.since(1) > 1.8)
@@ -431,11 +414,6 @@ def plate(c, st):
             brow=0.9 if surprised else 0.2, mood="smile" if not surprised else "neutral",
             arm="glass" if mode == "baby" else ("up" if surprised else "down"),
             prop="spyglass" if mode == "baby" else None, wave=st.t)
-    if mode == "wrap" and st.since(1) > 0:
-        stat_card(c, W * 0.42, H * 0.445, "A LINE", "OLDEST TO YOUNGEST", pop_in(st, st.sstart[1] + 0.8),
-                  big_size=110)
-        if st.at_sent(1, 0.8):
-            st.cues.append((st.t, "bell2"))
 
 
 def _construction(c, st, x, top):
@@ -514,48 +492,67 @@ def candle(c, st):
         c.set_source_rgba(1, 1, 1, 0.12)
         c.rectangle(j * 170, 0, 70, H * 0.62)
         c.fill()
-    ty = H * 0.62                                               # table
+    ty = H * 0.62                                               # table top
     c.set_source_rgb(0.55, 0.34, 0.18)
     c.rectangle(0, ty, W, H - ty)
     c.fill()
     c.set_source_rgb(0.66, 0.43, 0.24)
     c.rectangle(0, ty, W, 26)
     c.fill()
-    cx = W * 0.60
-    # candle
-    c.set_source_rgb(0.95, 0.94, 0.90)
-    rrect(c, cx - 34, ty - 150, 68, 160, 10)
+    py0, py1 = H * 0.40, H * 0.455          # paper: back edge, front edge (seen slightly from above)
+    cx = W * 0.52
+    ctop = ty - 200                         # top of the candle's wax
+    # candle: saucer, wax body with a drip, wick
+    c.save()
+    c.translate(cx, ty + 4)
+    c.scale(1, 0.25)
+    c.arc(0, 0, 90, 0, 2 * math.pi)
+    c.restore()
+    c.set_source_rgb(0.85, 0.82, 0.76)
     c.fill_preserve()
     c.set_source_rgb(*INK)
     c.set_line_width(5)
     c.stroke()
+    g = cairo.LinearGradient(cx - 40, 0, cx + 40, 0)
+    g.add_color_stop_rgb(0, 0.98, 0.42, 0.36)
+    g.add_color_stop_rgb(1, 0.70, 0.18, 0.18)
+    c.set_source(g)
+    rrect(c, cx - 40, ctop, 80, ty - ctop, 12)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.set_line_width(5)
+    c.stroke()
+    c.set_source_rgb(1, 0.6, 0.55)
+    rrect(c, cx - 26, ctop + 6, 14, 70, 7)
+    c.fill()
     c.set_source_rgb(*INK)
     c.set_line_width(4)
-    c.move_to(cx, ty - 150)
-    c.line_to(cx, ty - 168)
+    c.move_to(cx, ctop)
+    c.line_to(cx, ctop - 16)
     c.stroke()
-    fl = 1 + 0.08 * math.sin(st.T * 13) + 0.05 * math.sin(st.T * 7)
-    glow(c, cx, ty - 200, 150, (1, 0.8, 0.4), 0.55)
+    # flickering flame, tip just under the paper
+    fl = 1 + 0.10 * math.sin(st.T * 13) + 0.06 * math.sin(st.T * 7.3)
+    sway = 0.10 * math.sin(st.T * 5.1)
+    glow(c, cx, ctop - 50, 170, (1, 0.8, 0.4), 0.6 + 0.08 * math.sin(st.T * 11))
     c.save()
-    c.translate(cx, ty - 168)
+    c.translate(cx, ctop - 14)
+    c.rotate(sway)
     c.scale(1, fl)
     c.move_to(0, 0)
-    c.curve_to(-26, -10, -16, -50, 0, -78)
-    c.curve_to(16, -50, 26, -10, 0, 0)
-    c.set_source_rgb(1, 0.62, 0.12)
+    c.curve_to(-30, -12, -20, -62, 0, -96)
+    c.curve_to(20, -62, 30, -12, 0, 0)
+    c.set_source_rgb(1, 0.58, 0.10)
     c.fill()
     c.move_to(0, -4)
-    c.curve_to(-12, -10, -8, -34, 0, -50)
-    c.curve_to(8, -34, 12, -10, 0, -4)
-    c.set_source_rgb(1, 0.95, 0.6)
+    c.curve_to(-14, -12, -10, -42, 0, -62)
+    c.curve_to(10, -42, 14, -12, 0, -4)
+    c.set_source_rgb(1, 0.96, 0.62)
     c.fill()
     c.restore()
-    # paper: a long sheet seen slightly from above, sliding left
-    py0, py1 = H * 0.475, H * 0.545         # back edge, front edge
-    v = 150.0                               # px per second
-    off = v * max(0, st.t - 0.3)
-    c.set_source_rgba(0, 0, 0, 0.12)
-    c.rectangle(-20, py1 + 4, W + 40, 16)
+    # the sliding sheet of paper
+    v = 150.0                               # px per second, sliding left
+    c.set_source_rgba(0, 0, 0, 0.10)
+    c.rectangle(-20, py1 + 14, W + 40, 18)
     c.fill()
     c.move_to(-40, py1)
     c.line_to(W + 40, py1)
@@ -570,8 +567,8 @@ def candle(c, st):
     c.set_source_rgb(0.85, 0.84, 0.80)
     c.rectangle(-40, py1, W + 80, 10)
     c.fill()
-    glow(c, cx, py1 + 6, 90, (1, 0.7, 0.3), 0.35)
-    # scorch dots: one burned every 0.55 s at the candle, carried left by the paper
+    glow(c, cx, py1 + 8, 90, (1, 0.7, 0.3), 0.45)
+    # scorch dots: one burned every 0.55 s right over the flame, carried left by the paper
     my = (py0 + py1) / 2
     period = 0.55
     n = int(max(0, st.t - 0.3) / period) + 1
@@ -579,34 +576,35 @@ def candle(c, st):
         born = 0.3 + i * period
         age = st.t - born
         x = cx - v * age
-        if x < -40:
+        if x < -60:
             continue
         r = 40 * min(1, age / 0.25 + 0.3)
+        fresh = max(0, 1 - age / 1.2)
         c.save()
         c.translate(x, my)
         c.scale(1, 0.42)
-        fresh = max(0, 1 - age / 1.2)
         c.arc(0, 0, r, 0, 2 * math.pi)
+        c.restore()
         c.set_source_rgba(0.30 + 0.6 * fresh, 0.16 + 0.25 * fresh, 0.06, 0.85)
         c.fill()
-        c.restore()
         if fresh > 0:
             glow(c, x, my, 50, (1, 0.6, 0.2), 0.6 * fresh)
         if st.at(born):
             st.cues.append((st.t, "paint"))
-    _ = off
     c.restore()
-    # Gus behind the table on the left, pulling the paper
+    # Gus behind the paper on the left, pulling it
     worried = st.sent == 1
-    gus(c, W * 0.22, H * 0.36, 0.95, talk=st.talk, t=st.T, look=0.8, brow=-0.8 if worried else 0.5,
+    gus(c, W * 0.16, H * 0.30, 0.95, talk=st.talk, t=st.T, look=0.8, brow=-0.8 if worried else 0.5,
         arm="point", mood="neutral")
-    label_tag(c, W * 0.66, H * 0.43, "PAPER = SEA FLOOR", pop_in(st, 0.6), size=36)
-    label_tag(c, W * 0.60, H * 0.68, "CANDLE = HOT SPOT", pop_in(st, 1.1), size=36, bg=(0.75, 0.25, 0.08))
+    label_tag(c, W * 0.66, H * 0.36, "PAPER = SEA FLOOR", pop_in(st, 0.6), size=36)
+    k = pop_in(st, 1.1)
+    label_tag(c, W * 0.80, H * 0.53, "CANDLE = HOT SPOT", k, size=36, bg=(0.75, 0.25, 0.08))
+    arrow(c, W * 0.80 - 205, H * 0.53, cx + 58, H * 0.53, ease_out((st.t - 1.3) / 0.3), lw=8, head=24)
     for w in (0.6, 1.1):
         if st.at(w):
             st.cues.append((st.t, "pop"))
     if st.since(1) > 0.2:
-        stamp(c, W * 0.56, H * 0.26, "DON'T TRY THIS AT HOME", pop_in(st, st.sstart[1] + 0.2, 0.3), size=48)
+        stamp(c, W * 0.60, H * 0.245, "DON'T TRY THIS AT HOME", pop_in(st, st.sstart[1] + 0.2, 0.3), size=46)
         if st.at_sent(1, 0.2):
             st.cues.append((st.t, "slap"))
 
@@ -669,12 +667,91 @@ def ages(c, st):
         brow=0.6 if st.sent == 2 else 0.2, mood="smile")
 
 
+# ------------------------------------------------------------------ 5. chain (payoff)
+# The Hawaiian-Emperor chain, young end first: main islands, the northwest atolls to Kure, the bend, then the
+# Emperor seamounts north toward Kamchatka. Longitudes past -180 keep going negative so the line stays continuous.
+CHAIN = [(19.4, -155.3), (20.8, -156.4), (21.4, -158.0), (22.0, -159.5), (23.1, -161.9), (23.6, -164.7),
+         (23.8, -166.3), (25.0, -168.0), (25.8, -171.7), (26.0, -174.0), (27.8, -175.8), (28.2, -177.4),
+         (28.4, -178.3), (30.0, -181.5), (32.0, -187.0), (34.5, -188.5), (38.0, -189.5), (42.0, -191.0),
+         (46.0, -192.5), (50.0, -195.0), (51.5, -196.0)]
+CHAIN_N = 46
+CHAIN_START, CHAIN_END = (20.55, -157.2, 6.4), (36.0, -173.5, 50.0)
+
+
+def _chain_points():
+    seg = [math.hypot(CHAIN[i + 1][0] - CHAIN[i][0], CHAIN[i + 1][1] - CHAIN[i][1]) for i in range(len(CHAIN) - 1)]
+    total = sum(seg)
+    pts = []
+    for j in range(CHAIN_N):
+        d = total * j / (CHAIN_N - 1)
+        i = 0
+        while i < len(seg) - 1 and d > seg[i]:
+            d -= seg[i]
+            i += 1
+        u = min(1, d / seg[i])
+        pts.append((CHAIN[i][0] + (CHAIN[i + 1][0] - CHAIN[i][0]) * u, CHAIN[i][1] + (CHAIN[i + 1][1] - CHAIN[i][1]) * u))
+    return pts
+
+
+def chain(c, st):
+    cy = H * 0.42
+    z = min(1, max(0, (st.t - 0.3) / 2.2))
+    v = geo.View(*geo.lerp_view(CHAIN_START, CHAIN_END, z), cy=cy)
+    geo.draw_map(c, v, states=False, t=st.T)
+    rings = geo.data()["us_states"]["Hawaii"]
+    for i, (ring, _bb) in enumerate(rings):
+        geo._ring_path(c, v, ring)
+        rank = AGE_RANK.get(ISLES[i] if i < len(ISLES) else "?", 2)
+        c.set_source_rgba(*lerp(OLD_COL, YOUNG_COL, 0.5 + rank / 8), 1)
+        c.fill_preserve()
+        c.set_source_rgba(1, 1, 1, 0.9)
+        c.set_line_width(3)
+        c.stroke()
+    bx, by = v.xy(19.55, -155.5)
+    glow(c, bx, by, 90 + 20 * math.sin(st.T * 4), (1, 0.5, 0.15), 0.55)
+    # the underwater volcanoes pop in one by one along the chain, colour fading from young to old
+    pts = _chain_points()
+    for j, (lat, lon) in enumerate(pts):
+        if j < 4:
+            continue                           # the main islands are already drawn as land
+        born = 0.9 + 2.6 * j / CHAIN_N
+        k = back_out((st.t - born) / 0.3)
+        if k <= 0:
+            continue
+        x, y = v.xy(lat, lon)
+        col = lerp(YOUNG_COL, OLD_COL, j / CHAIN_N)
+        circle(c, x, y, 13 * k, col, 0.95, stroke=(1, 1, 1), lw=3)
+        if j % 6 == 0 and st.at(born):
+            st.cues.append((st.t, "pop"))
+    if st.at(0.3):
+        st.cues.append((st.t, "whoosh"))
+    # the bend
+    kx, ky = v.xy(32.0, -187.0)
+    kb = pop_in(st, 3.0)
+    if kb > 0:
+        label_tag(c, kx + 150, ky + 10, "THE BEND", kb, size=32, bg=(0.25, 0.22, 0.18), fg=YELLOW)
+    # the payoff numbers
+    t1 = st.sstart[1] + 0.2 if len(st.sstart) > 1 else 3.6
+    stat_card(c, W * 0.25, H * 0.72, "125+", "VOLCANOES", pop_in(st, t1), w=380, big_size=96)
+    stat_card(c, W * 0.63, H * 0.72, "3,700+", "MILES LONG", pop_in(st, t1 + 0.5), w=380, big_size=96)
+    if st.at(t1):
+        st.cues.append((st.t, "bell1"))
+    if st.at(t1 + 0.5):
+        st.cues.append((st.t, "bell2"))
+    gus(c, W * 0.78, H * 0.37, 0.75, talk=st.talk, t=st.T, look=-0.7, arm="glass", prop="spyglass",
+        brow=0.7, mood="smile")
+
+
 def locator(c, st):
     """The standard locator map, with the pin's name drawn below the pin so it never covers the other islands."""
     orig = geo.pin
+    m = st.sc["map"]
+    zoom0 = m.get("pin_at", 0.7) + 0.9
+    where = {}
 
     def pin_below(c_, x, y, k, label=None, sub=None, t=0.0, label_side=None):
         orig(c_, x, y, k, None, None, t=t)
+        where["xy"] = (x, y)
         a = ease_out((k - 0.55) / 0.35)
         if a > 0 and label:
             lx = max(260, min(W * 0.84 - 230, x - 120))
@@ -694,6 +771,13 @@ def locator(c, st):
         geo.locator(c, st)
     finally:
         geo.pin = orig
+    # "PACIFIC OCEAN" sits well below the pin's name box and fades out as the zoom starts
+    a = ease_out((st.t - 0.3) / 0.4) * (1 - ease(min(1, max(0, (st.t - zoom0) / 0.4))))
+    if a > 0 and "xy" in where:
+        x, y = where["xy"]
+        lx = max(260, min(W * 0.84 - 230, x - 120))
+        text(c, "PACIFIC OCEAN", lx, y + 256, 38, fill=(0.85, 0.92, 1.0), stroke=INK, sw=6, weight="ExtraBold",
+             alpha=a * 0.9)
 
 
-PAINTERS = {"s007_hook": hook, "s007_locator": locator, "s007_plate": plate, "s007_candle": candle, "s007_ages": ages}
+PAINTERS = {"s007_hook": hook, "s007_locator": locator, "s007_plate": plate, "s007_candle": candle, "s007_ages": ages, "s007_chain": chain}

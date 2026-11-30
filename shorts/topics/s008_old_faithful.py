@@ -251,8 +251,7 @@ def hook(c, st):
     s = st.since(1)
     if s > 0:
         clock(c, W * 0.62, H * 0.32, 150, st.T, pop_in(st, st.sstart[1]))
-        text(c, "EVERY HOUR?", W * 0.62, H * 0.32 + 235, 54, fill=(1, 1, 1), sw=12,
-             alpha=min(1, s / 0.3))
+        label_tag(c, W * 0.62, H * 0.32 + 235, "EVERY HOUR?", pop_in(st, st.sstart[1] + 0.1), size=52)
         big_x(c, W * 0.62, H * 0.32, 135, pop_in(st, st.sstart[1] + 0.9, 0.3))
         if st.at_sent(1):
             st.cues.append((st.t, "pop"))
@@ -387,17 +386,28 @@ def pipe(c, st):
             c.line_to(46, 150 - 230)
             c.stroke()
             c.restore()
-            label_tag(c, W * 0.23, H * 0.56 - 250, "BOILING POINT", ease_out((st.t - 1.4) / 0.3), size=30)
+            kb = ease_out((st.t - 1.4) / 0.3)
+            if kb > 0:
+                tx, ty_ = W * 0.16 + 46 * k, H * 0.56 + (150 - 230) * k       # right end of the boiling tick
+                lx, ly = W * 0.30, H * 0.44
+                c.set_source_rgba(*INK, kb)
+                c.set_line_width(5)
+                c.move_to(tx, ty_)
+                c.line_to(lx - 60, ty_)
+                c.line_to(lx - 60, ly + 22)
+                c.stroke()
+                circle(c, tx, ty_, 8, INK, kb)
+                label_tag(c, lx, ly, "BOILING POINT", kb, size=30)
             label_tag(c, W * 0.21, H * 0.56 + 290, "HOTTER THAN BOILING", ease_out((st.t - 2.0) / 0.3), size=32,
                       bg=RED)
         if st.at(0.4):
             st.cues.append((st.t, "pop"))
         if st.since(1) > 0:                        # the weight of water and rock pressing down
-            for i, dx in enumerate((-170, 0, 170)):
+            for i, dx in enumerate((70, 210)):
                 kk = ease_out((st.since(1) - 0.2 - i * 0.12) / 0.35)
                 bob = 10 * math.sin(st.T * 4 + i)
                 arrow(c, x + dx, H * 0.40 + bob, x + dx, H * 0.48 + bob, kk, col=(1, 1, 1), lw=16, head=40)
-            label_tag(c, x + 260, H * 0.44, "WEIGHT", pop_in(st, st.sstart[1] + 0.6), size=40)
+            label_tag(c, x + 350, H * 0.44, "WEIGHT", pop_in(st, st.sstart[1] + 0.6), size=40)
             if st.at_sent(1, 0.6):
                 st.cues.append((st.t, "slap"))
         if st.since(2) > 0:
@@ -467,26 +477,73 @@ def pipe(c, st):
 
 # ------------------------------------------------------------------ 3. myth: every hour? never.
 
-def myth(c, st):
+def gaps(c, st):
+    """The real wait between eruptions: a dial from 0 to 3 hours, the band from 1 to 2 hours lit, the needle
+    swinging back and forth inside it."""
     c.save()
     camera(c, st, push=0.06, cy=H * 0.4)
     hz = H * 0.56
     landscape(c, st, hz, mound_x=W * 0.70, mound_w=300)
     steam(c, W * 0.70, hz - 4, st.T, 0.7)
-    c.set_source_rgba(0.1, 0.12, 0.2, 0.35)
+    c.set_source_rgba(0.1, 0.12, 0.2, 0.45)
     c.paint()
     c.restore()
-    clock(c, W * 0.5, H * 0.36, 210, st.T, pop_in(st, 0.15), spin=2.0)
-    label_tag(c, W * 0.5, H * 0.36 + 300, "EVERY HOUR ON THE HOUR?", pop_in(st, 0.5), size=40)
+    k = pop_in(st, 0.15)
+    cx, cy, r = W * 0.5, H * 0.40, 290
+    a0, span = 0.75 * math.pi, 1.5 * math.pi            # 0 h at lower left, 3 h at lower right
+
+    def ang(h):
+        return a0 + span * h / 3.0
+
+    if k > 0:
+        c.save()
+        c.translate(cx, cy)
+        c.scale(k, k)
+        circle(c, 0, 0, r + 16, INK)
+        circle(c, 0, 0, r, (1, 1, 1))
+        # the 1-to-2-hour band
+        kb = ease_out((st.t - 0.8) / 0.5)
+        if kb > 0:
+            c.set_line_width(70)
+            c.set_source_rgba(0.30, 0.80, 0.40, kb)
+            c.arc(0, 0, r - 50, ang(1.0), ang(1.0 + 1.0 * kb))
+            c.stroke()
+        for i in range(13):                             # a tick every 15 minutes
+            h = i * 0.25
+            a = ang(h)
+            big = i % 4 == 0
+            c.set_source_rgb(*INK)
+            c.set_line_width(7 if big else 3)
+            c.move_to(math.cos(a) * r * (0.80 if big else 0.86), math.sin(a) * r * (0.80 if big else 0.86))
+            c.line_to(math.cos(a) * r * 0.94, math.sin(a) * r * 0.94)
+            c.stroke()
+        # needle: settles into the band, then swings between 1 and 2 hours
+        sw_ = ease_out((st.t - 0.5) / 0.8)
+        h = 0.2 + (1.5 + 0.45 * math.sin((st.t - 0.5) * 2.2) - 0.2) * sw_
+        a = ang(h)
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.set_source_rgb(*RED)
+        c.set_line_width(16)
+        c.move_to(0, 0)
+        c.line_to(math.cos(a) * r * 0.78, math.sin(a) * r * 0.78)
+        c.stroke()
+        circle(c, 0, 0, 22, INK)
+        for h, lab in ((0, "0"), (1, "1 HR"), (2, "2 HR"), (3, "3 HR")):
+            a = ang(h)
+            text(c, lab, math.cos(a) * r * 0.58, math.sin(a) * r * 0.58 + 14, 40, fill=INK, stroke=(1, 1, 1), sw=8)
+        c.restore()
     if st.at(0.15):
         st.cues.append((st.t, "pop"))
-    if st.since(1) > 0:
-        big_x(c, W * 0.5, H * 0.36, 190, pop_in(st, st.sstart[1] + 0.05, 0.3))
-        stamp(c, W * 0.55, H * 0.60, "MYTH", pop_in(st, st.sstart[1] + 0.35, 0.3), size=110, rot=-0.08)
-        if st.at_sent(1, 0.05):
-            st.cues.append((st.t, "slap"))
-    gus(c, W * 0.22, H * 0.66, 0.9, talk=st.talk, t=st.T, look=0.5, arm="shrug" if st.sent == 1 else "down",
-        brow=-0.6 if st.sent == 1 else 0.6, mood="flat")
+    if st.at(0.8):
+        st.cues.append((st.t, "paint"))
+    label_tag(c, cx, cy + r + 90, "ABOUT 1 TO 2 HOURS", pop_in(st, 1.2), size=44, bg=(0.18, 0.55, 0.28))
+    if st.at(1.2):
+        st.cues.append((st.t, "bell1"))
+    q = st.sent == 1
+    gus(c, W * 0.22, H * 0.70, 0.9, talk=st.talk, t=st.T, look=0.5, arm="shrug" if q else "point",
+        brow=0.7 if q else 0.3, mood="neutral")
+    if q:
+        qmarks(c, st, [(W * 0.37, H * 0.655)], st.sstart[1] + 0.2, size=90)
 
 
 # ------------------------------------------------------------------ 4. trick: time the eruption itself
@@ -670,5 +727,5 @@ def wrap(c, st):
         mood="smile")
 
 
-PAINTERS = {"s008_hook": hook, "s008_pipe": pipe, "s008_myth": myth, "s008_trick": trick, "s008_score": score,
+PAINTERS = {"s008_hook": hook, "s008_pipe": pipe, "s008_gaps": gaps, "s008_trick": trick, "s008_score": score,
             "s008_wrap": wrap}

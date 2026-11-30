@@ -54,13 +54,14 @@
    "locator": true,
    "cap_y": 0.74,
    "hi": [
+    "yellowstone",
     "wyoming",
-    "geysers",
-    "earth"
+    "geysers"
    ],
    "min_dur": 4.4,
    "lines": [
-    "It's in Wyoming, home to more geysers than anywhere else on Earth."
+    "It's in Yellowstone, in Wyoming.",
+    "No place on Earth has more geysers."
    ],
    "map": {
     "views": [
@@ -121,16 +122,17 @@
    ]
   },
   {
-   "painter": "s008_myth",
+   "painter": "s008_gaps",
    "cap_y": 0.15,
    "hi": [
-    "every",
+    "real",
     "hour",
-    "never"
+    "two",
+    "which"
    ],
    "lines": [
-    "People think it goes off every hour.",
-    "It never did."
+    "The real gap? Usually about an hour to two hours.",
+    "So which will it be?"
    ]
   },
   {
@@ -144,7 +146,7 @@
     "snack"
    ],
    "lines": [
-    "So rangers time the eruption itself.",
+    "Rangers time the eruption itself.",
     "A short one uses less water and heat, so the next comes sooner.",
     "A long one? Go get a snack."
    ]

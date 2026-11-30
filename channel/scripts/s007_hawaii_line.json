@@ -2,7 +2,7 @@
  "id": "s007",
  "module": "s007_hawaii_line",
  "title": "Why are Hawaii's islands in a straight line?",
- "description": "Hawaii's islands sit over a hot spot deep under the Pacific. The ocean floor slides northwest a few inches a year, carrying each volcano away while a new one grows over the hot spot, so the islands line up oldest to youngest.\n\nSources: U.S. Geological Survey, Hawaiian Volcano Observatory (Evolution of Hawaiian volcanoes; Volcano Watch: Island of Hawai'i sits at the end of a long, old chain of 125 volcanoes; Volcano Watch: Kamaʻehuakanaloa, formerly Lōʻihi).\n\nAnimated with code. Narration is an AI voice.",
+ "description": "Hawaii's islands sit over a hot spot deep under the Pacific. The ocean floor slides northwest a few inches a year, carrying each volcano away while a new one grows over the hot spot, so the islands line up oldest to youngest. And the line keeps going: more than 125 volcanoes stretching over 3,700 miles across the north Pacific.\n\nSources: U.S. Geological Survey, Hawaiian Volcano Observatory (Evolution of Hawaiian volcanoes; Volcano Watch: Island of Hawai'i sits at the end of a long, old chain of 125 volcanoes; Volcano Watch: Kamaʻehuakanaloa, formerly Lōʻihi).\n\nAnimated with code. Narration is an AI voice.",
  "tags": [
   "hawaii",
   "volcanoes",
@@ -86,11 +86,6 @@
     "us_lines": false,
     "marks": [
      [
-      "PACIFIC OCEAN",
-      12.0,
-      -140.0
-     ],
-     [
       "CALIFORNIA",
       37.5,
       -114.5
@@ -171,19 +166,17 @@
    "mode": "baby"
   },
   {
-   "painter": "s007_plate",
+   "painter": "s007_chain",
    "cap_y": 0.15,
    "hi": [
-    "hot",
-    "spot",
-    "moving",
-    "line"
+    "keeps",
+    "125",
+    "3,700"
    ],
    "lines": [
-    "One hot spot, one moving sea floor.",
-    "And a line of islands, oldest to youngest."
-   ],
-   "mode": "wrap"
+    "And the line keeps going.",
+    "More than 125 volcanoes, over 3,700 miles long."
+   ]
   },
   {
    "painter": "end",
