@@ -49,15 +49,15 @@
  {
   "painter": "s011_gag",
   "start": 30.06,
-  "dur": 4.57,
+  "dur": 5.86,
   "lines": [
-   "So if Gus eats a mountain of carrots...",
+   "So if Gus eats a mountain of carrots and stands on one leg...",
    "Nope. Still not a flamingo."
   ]
  },
  {
   "painter": "s011_parents",
-  "start": 34.63,
+  "start": 35.92,
   "dur": 7.94,
   "lines": [
    "Plot twist: parents feed their chicks crop milk,",
@@ -67,7 +67,7 @@
  },
  {
   "painter": "s011_wrap",
-  "start": 42.57,
+  "start": 43.86,
   "dur": 8.38,
   "lines": [
    "And brighter birds tend to have better luck finding a mate.",
@@ -77,7 +77,7 @@
  },
  {
   "painter": "end",
-  "start": 50.95,
+  "start": 52.24,
   "dur": 3.13,
   "lines": [
    "Follow. Next up: why school buses are yellow."

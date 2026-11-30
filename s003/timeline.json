@@ -48,15 +48,15 @@
  {
   "painter": "s003_primer",
   "start": 28.84,
-  "dur": 6.67,
+  "dur": 6.87,
   "lines": [
-   "The orange started as primer, the rust-proof first coat on the steel.",
+   "The orange started as primer, the rust-fighting first coat on the steel.",
    "Architect Irving Morrow saw it and loved it."
   ]
  },
  {
   "painter": "s003_tests",
-  "start": 35.51,
+  "start": 35.71,
   "dur": 4.59,
   "lines": [
    "Other colors?",
@@ -66,7 +66,7 @@
  },
  {
   "painter": "s003_why",
-  "start": 40.11,
+  "start": 40.31,
   "dur": 5.48,
   "lines": [
    "So he went with International Orange.",
@@ -75,7 +75,7 @@
  },
  {
   "painter": "s003_paint",
-  "start": 45.59,
+  "start": 45.79,
   "dur": 7.84,
   "lines": [
    "And it never stops.",
@@ -85,7 +85,7 @@
  },
  {
   "painter": "end",
-  "start": 53.43,
+  "start": 53.63,
   "dur": 3.56,
   "lines": [
    "Follow. Next up: why the Statue of Liberty is green."
