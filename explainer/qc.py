@@ -150,11 +150,11 @@ def run(video: Path, timeline: list, out: Path, step: float = 3.0, beat_plan: di
             head = text.split(":", 1)[0]
             if s["break"] and ":" in text and len(head.split()) <= 3:
                 words -= len(head.split())          # the speaker's name is read, not spoken
-            if len(text.split()) > 7:
-                issues.append(f"caption over 7 words at {mmss(a)}: '{text}'")
-            if b - a < 0.7:
+            if len(text.split()) > 12:
+                issues.append(f"caption over 12 words at {mmss(a)}: '{text}'")
+            if b - a < 0.8:
                 issues.append(f"caption too short to read at {mmss(a)}: '{text}' ({b - a:.2f} s)")
-            elif words / (b - a) > 4.5:
+            if words / (b - a) > 4.5:
                 issues.append(f"caption too fast at {mmss(a)}: '{text}' ({words / (b - a):.1f} words/s)")
             c = rms_db(seg(a, b))
             sync.append(c)

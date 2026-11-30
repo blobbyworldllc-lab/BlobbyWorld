@@ -396,6 +396,25 @@ class Anim:
             tb.putalpha(tb.getchannel("A").point(lambda v: int(v * a)))
         im.alpha_composite(tb, ((self.W - tb.width) // 2, int(self.H * y)))
 
+    def heading_bottom(self, text: str, y: float = 0.07) -> float:
+        if not text:
+            return -1e9
+        key = ("_hb", text, y)
+        if key not in self.__dict__:
+            tb = _text(text, 46 if not self.vertical else 52, int(self.W * 0.86), fill=WHITE, stroke=4)
+            self.__dict__[key] = self.H * y + tb.height
+        return self.__dict__[key]
+
+    def clear_of_heading(self, sprite: Image.Image, cy: float, scale: float, text: str, y: float = 0.07, gap: int = 24) -> float:
+        """render QC: a planet (glow included) never touches the heading, even at the end of a push."""
+        hb = self.heading_bottom(text, y)
+        if hb < 0:
+            return cy
+        bb = sprite.getchannel("A").point(lambda v: 255 if v > 10 else 0).getbbox()
+        top_margin = (bb[1] if bb else 0) * scale
+        top = cy - sprite.height * scale / 2 + top_margin
+        return cy + max(0.0, hb + gap - top)
+
     note_default = ""
 
     @property
@@ -425,7 +444,10 @@ class GlobeScene(Anim):
         z = (z0 + (z1 - z0) * ease(u)) / max(self.zoom)
         cx = self.W * self.spec.get("x", 0.5) + (self.spec.get("drift", 0.02) * self.W) * (u - 0.5)
         cy = self.H * self.spec.get("y", 0.5)
-        paste_center(im, self.globe.render(t), cx, cy, z)
+        gl = self.globe.render(t)
+        if not hasattr(self, "_cy_fix"):     # one shift for the whole scene, measured at full zoom
+            self._cy_fix = self.clear_of_heading(gl, cy, max(z0, z1) / max(self.zoom), self.spec.get("heading", "")) - cy
+        paste_center(im, gl, cx, cy + self._cy_fix, z)
         self.heading(im, self.spec.get("heading", ""), t)
         return im.convert("RGB")
 
@@ -795,6 +817,30 @@ class Orbits(Anim):
             self.bw = w_p * self.binary.get("rate", 5.6)
             self.bsep = self.items[0][1] * self.binary.get("sep", 0.3) if self.items else self.H * 0.05
 
+    def _star_lab_dy(self) -> float:
+        """render QC: the star label sits below the lowest point star B reaches, glow included, plus 24 px."""
+        if hasattr(self, "_sl_dy"):
+            return self._sl_dy
+        dy = self.H * 0.06
+        if self.binary:
+            def half(spr):
+                bb = spr.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+                return (bb[3] - spr.height / 2) if bb else spr.height / 2
+            m = self.binary.get("mass_ratio", 0.29)
+            ra, rb = self.bsep * m / (1 + m), self.bsep / (1 + m)
+            low = max(ra * 0.44 + half(self.star), rb * 0.44 + half(self.star_b))
+            dy = max(dy, low + 24)
+        self._sl_dy = dy
+        return dy
+
+    def _star_lab_dx(self) -> float:
+        def half(spr):
+            bb = spr.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+            return (bb[2] - spr.width / 2) if bb else spr.width / 2
+        m = self.binary.get("mass_ratio", 0.29)
+        ra, rb = self.bsep * m / (1 + m), self.bsep / (1 + m)
+        return max(ra + half(self.star), rb + half(self.star_b)) * 1.08 + 24
+
     def _draw_stars(self, im, t):
         if not self.binary:
             paste_center(im, self.star, self.cx, self.cy)
@@ -844,7 +890,10 @@ class Orbits(Anim):
                 tb = _text(it["name"], 28 if not self.vertical else 32, int(self.W * 0.25), stroke=3)
                 im.alpha_composite(tb, (int(x - tb.width / 2), int(y + g.R * sc + 6)))
         star_lab = _text(self.spec.get("star", "Star"), 26, int(self.W * 0.25), fill=ACCENT, stroke=3)
-        im.alpha_composite(star_lab, (int(self.cx - star_lab.width / 2), int(self.cy + self.H * 0.06)))
+        if self.binary and self.spec.get("title"):   # render QC: a subtitle under the title, clear of both stars' paths and the orbit
+            im.alpha_composite(star_lab, (int(self.cx - star_lab.width / 2), int(self.heading_bottom(self.spec["title"], 0.05) + 10)))
+        else:
+            im.alpha_composite(star_lab, (int(self.cx - star_lab.width / 2), int(self.cy + self._star_lab_dy())))
         self.heading(im, self.spec.get("title", ""), t, y=0.05)
         return im.convert("RGB")
 
@@ -982,7 +1031,10 @@ class Flyby(Anim):
         u = t / self.dur
         im = self.sky.draw(t).convert("RGBA")
         gx = self.W * (0.66 if self.dir > 0 else 0.34) - self.dir * self.W * 0.05 * ease(u)
-        paste_center(im, self.globe.render(t), gx, self.H * 0.55, 0.92 + 0.12 * ease(u))
+        gl = self.globe.render(t)
+        if not hasattr(self, "_cy_fix"):
+            self._cy_fix = self.clear_of_heading(gl, self.H * 0.55, 1.04, self.spec.get("heading", "")) - self.H * 0.55
+        paste_center(im, gl, gx, self.H * 0.55 + self._cy_fix, 0.92 + 0.12 * ease(u))
         px = self.W * (-0.1 + 1.0 * ease(u * 0.9)) if self.dir > 0 else self.W * (1.1 - 1.0 * ease(u * 0.9))
         py = self.H * (0.34 + 0.03 * math.sin(t * 1.7))
         pr = probe_sprite(int(min(self.W, self.H) * 0.07), t)
@@ -1381,6 +1433,13 @@ class Postcard(Anim):
         shadow = self._shadow
         cx = self.W / 2
         cy = self.H * 0.46 + self.H * 0.25 * (1 - a) - self.H * 0.025 * ease(t / self.dur)
+        if not self.vertical:            # render QC: the card's tilted edge never reaches the caption, even on entry
+            cy = min(cy, self.H * 0.85 - card.height / 2)
+        fa = ease(t / 0.35)
+        if fa < 1:
+            card, shadow = card.copy(), shadow.copy()
+            card.putalpha(card.getchannel("A").point(lambda v: int(v * fa)))
+            shadow.putalpha(shadow.getchannel("A").point(lambda v: int(v * fa)))
         im.alpha_composite(shadow, (int(cx - card.width / 2 + 12), int(cy - card.height / 2 + 16)))
         im.alpha_composite(card, (int(cx - card.width / 2), int(cy - card.height / 2)))
         return im.convert("RGB")
@@ -1435,6 +1494,7 @@ class BreakRoom(Anim):
                         bold=False, align="left")
             name = _text(m["who"] if any(c.isdigit() for c in m["who"]) else m["who"].upper(), 34 if not self.vertical else 38, int(W * 0.5), fill=(255, 214, 120),
                          stroke=0, align="left")
+            tag, name = (x.crop((0, 0) + x.getbbox()[2:]) if x.getbbox() else x for x in (tag, name))   # box hugs the words
             self.members.append({"who": m["who"].lower(), "g": g, "pos": pos[i], "ph": rng.uniform(0, 6.28),
                                  "tag": tag, "name": name, "R": g.R})
         warm = (60, 38, 30) if self.mode == "break" else (34, 30, 28)
@@ -1500,9 +1560,9 @@ class BreakRoom(Anim):
             m = next((x for x in self.members if x["who"] == who), None)
             if m:
                 k = ease_out((t - cur["start"]) / 0.35)
-                x0, y0 = W * 0.05 - 40 * (1 - k), H * (0.74 if not self.vertical else 0.6)
+                x0, y0 = W * 0.05 - 40 * (1 - k), H * (0.77 if not self.vertical else 0.6)   # render QC: below the floor shadows
                 d = ImageDraw.Draw(im, "RGBA")
-                w = max(m["name"].width, m["tag"].width) + 40
+                w = max(m["name"].width, m["tag"].width) + 32
                 d.rectangle([x0, y0, x0 + 8, y0 + m["name"].height + m["tag"].height + 12], fill=(255, 190, 70, int(255 * k)))
                 d.rectangle([x0 + 8, y0, x0 + 8 + w, y0 + m["name"].height + m["tag"].height + 12], fill=(10, 10, 14, int(200 * k)))
                 im.alpha_composite(m["name"], (int(x0 + 24), int(y0 + 4)))
@@ -1678,9 +1738,13 @@ class Brand(Anim):
             dd = ImageDraw.Draw(im, "RGBA")
             dd.ellipse([bx - br, by - br, bx + br, by + br], fill=(70, 200, 120, int(235 * a)),
                        outline=(255, 255, 255, int(220 * a)), width=4)
-            f = __import__("render").font(int(br * 0.9))
-            tw = dd.textlength("100", font=f)
-            dd.text((bx - tw / 2, by - br * 0.58), "100", fill=(255, 255, 255, int(255 * a)), font=f)
+            fs = int(br * 0.9)
+            f = __import__("render").font(fs)
+            while fs > 10 and dd.textlength("100", font=f) > br * 2 * 0.62:   # render QC: digits clear of the ring
+                fs -= 2
+                f = __import__("render").font(fs)
+            x0, y0, x1, y1 = dd.textbbox((0, 0), "100", font=f)
+            dd.text((bx - (x0 + x1) / 2, by - (y0 + y1) / 2), "100", fill=(255, 255, 255, int(255 * a)), font=f)
         if opener:
             for k, (tb, y, t0) in enumerate(((self.name, self.H * (0.7 if not self.vertical else 0.6), 1.4),
                                              (self.tag, self.H * (0.82 if not self.vertical else 0.68), 1.9))):

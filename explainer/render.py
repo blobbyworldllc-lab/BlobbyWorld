@@ -506,7 +506,8 @@ class Frame:
         if self.anim is not None:
             im = self.anim.frame(u * self.sc["dur"])
             if getattr(self.anim, "push", False):          # render QC: no frozen holds on cards and charts
-                z = 1.0 + 0.04 * (u * u * (3 - 2 * u))
+                z0, z1 = getattr(self, "push_range", (1.0, 1.04))   # a card carrying on starts where the last one ended
+                z = z0 + (z1 - z0) * (u * u * (3 - 2 * u))
                 w, h = int(im.width / z), int(im.height / z)
                 x, y = (im.width - w) // 2, (im.height - h) // 2
                 im = im.crop((x, y, x + w, y + h)).resize((self.W, self.H), Image.BILINEAR)
@@ -763,13 +764,24 @@ def _split_balanced(ph: list, max_words: int, fits) -> list:
     return [ph]
 
 
-def caption_chunks(sentences: list, max_words: int = 7, fits=None) -> list:
+def caption_chunks(sentences: list, max_words: int = 7, fits=None, drop_speaker: bool = False) -> list:
     """Split each spoken line into short one-line caption chunks, timed in proportion to their letters.
     Render QC rules: at most 7 words (a speaker's name counts), one line only, never across a sentence end,
     a speaker's name stays with their first words, and no chunk is up for under 0.8 s if it can be merged."""
     fits = fits or CAP_FITS or (lambda t: len(t) <= 46)
+
+    def fits2(words):                                 # fits on at most two lines
+        line, n = [], 1
+        for w in words:
+            if line and not fits(" ".join(line + [w])):
+                n, line = n + 1, [w]
+            else:
+                line.append(w)
+        return n <= 2 and all(fits(w) for w in words)
     out = []
     for text, s0, s1 in sentences:
+        if drop_speaker:          # render QC: the lower third already names who is talking
+            text = re.sub(r"^\s*[^:]{1,24}:\s+", "", text)
         parts = re.split(r"(?<=[.!?])\s+(?=\S)", text.strip())
         groups = []                                   # list of (words, sentence index)
         for si, part in enumerate(parts):
@@ -802,7 +814,8 @@ def caption_chunks(sentences: list, max_words: int = 7, fits=None) -> list:
             merged = groups[lo][0] + groups[hi][0]
             whole = lambda g: sum(1 for x in groups if x[1] == g[1]) == 1 or isinstance(g[1], tuple)
             same = groups[lo][1] == groups[hi][1] or (whole(groups[lo]) and whole(groups[hi]))   # whole sentences only
-            if secs(groups[k][0]) < 0.8 and same and len(merged) <= max_words and fits(" ".join(merged)):
+            quick = secs(groups[k][0]) < 0.8 or len(groups[k][0]) / max(0.05, secs(groups[k][0])) > 4.4
+            if quick and same and len(merged) <= max_words + 5 and fits2(merged):   # render QC: a 2-line caption beats a flash
                 tag = groups[lo][1] if groups[lo][1] == groups[hi][1] else ("joined", groups[lo][1], groups[hi][1])
                 groups[lo:hi + 1] = [(merged, tag)]
                 k = max(0, lo - 1)
@@ -851,12 +864,13 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
     for i, (sc, st) in enumerate(zip(scenes, starts)):
         _sp = sc["visual"].get("spec") or {}
         caps0 = [] if sc["visual"]["kind"] == "title" or (_sp.get("type"), _sp.get("mode")) == ("brand", "opener") \
-            or (vertical and _sp.get("type") == "brand") else caption_chunks(sc["sentences"])
+            or (vertical and _sp.get("type") == "brand" and _sp.get("mode") == "opener") \
+            else caption_chunks(sc["sentences"], drop_speaker=bool(sc.get("lines")))
         timeline.append({"scene": i, "start": round(st, 3), "dur": round(sc["dur"], 3), "kind": sc["visual"]["kind"],
                          "music": sc.get("music", "calm"), "moment": sc.get("moment"), "break": bool(sc.get("lines")),
                          "sentences": [[t, round(st + a, 3), round(st + b, 3)] for t, a, b in sc["sentences"]],
                          "captions": [[t, round(st + a, 3), round(st + b, 3)] for t, a, b in caps0]})
-    prev_last, prev_kind, prev_spec = None, None, None
+    prev_last, prev_kind, prev_spec, prev_push_end = None, None, None, 1.04
     bg_img = Image.new("RGB", (W, H), BG)
     try:
         for sc, st in zip(scenes, starts):
@@ -869,10 +883,13 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
             if prev_spec and spec_now.get("type") == "scorecard" and prev_spec.get("type") == "scorecard" \
                     and spec_now.get("world") == prev_spec.get("world"):
                 dip_cut = False             # the same card carrying on: no blink
+                if getattr(fr, "anim", None) is not None and getattr(fr.anim, "push", False):
+                    fr.push_range = (prev_push_end, 1.0 if prev_push_end > 1.02 else 1.04)   # render QC: no doubled text
+            prev_push_end = getattr(fr, "push_range", (1.0, 1.04))[1]
             prev_kind, prev_spec = kind_now, spec_now
-            caps = [(text_block(c, cap_size, cap_w, stroke=5), a, b) for c, a, b in caption_chunks(sc["sentences"])]
-            if (spec_now.get("type"), spec_now.get("mode")) == ("brand", "opener") or \
-                    (vertical and spec_now.get("type") == "brand"):
+            caps = [(text_block(c, cap_size, cap_w, stroke=5), a, b)
+                    for c, a, b in caption_chunks(sc["sentences"], drop_speaker=bool(sc.get("lines")))]
+            if (spec_now.get("type"), spec_now.get("mode")) == ("brand", "opener"):
                 caps = []           # the opener already shows the name and tagline (rule 19: no doubled text)
             if sc["visual"]["kind"] == "title":
                 caps = []           # the card already shows the words
@@ -894,6 +911,7 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                     if a - 0.05 <= lt < b + 0.05 and not (dip_cut and prev_last is not None and lt < XFADE / 2):
                         low = fr.low
                         y = int(H * ((0.925 if low else 0.80) if not vertical else (0.76 if low else 0.70))) - img.height // 2
+                        y = min(y, H - img.height - 8)
                         if fr.kind == "video":       # footage can have its own graphics: give the words a backing band
                             band = Image.new("RGBA", (img.width + 36, img.height + 4), (0, 0, 0, 150))
                             im.paste(band, ((W - band.width) // 2, y - 2), band)
