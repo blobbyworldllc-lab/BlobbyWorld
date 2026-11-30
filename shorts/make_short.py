@@ -25,6 +25,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from draw import H, W, caption  # noqa: E402
 from scenes import PAINTERS, SceneTime  # noqa: E402
 import tts  # noqa: E402
+import geo  # noqa: E402
+import importlib  # noqa: E402
+
+PAINTERS = dict(PAINTERS, locator=geo.locator)
+for _f in sorted((Path(__file__).resolve().parent / "topics").glob("*.py")):   # one module per Short's own scenes
+    if _f.stem != "__init__":
+        PAINTERS.update(importlib.import_module(f"topics.{_f.stem}").PAINTERS)
 
 FPS = 30
 SR = tts.SR
@@ -131,7 +138,7 @@ def render_frame(i: int):
     s0, sd = sc["sstart"][sent], sc["sdur"][sent]
     env = _G["env"]
     st = SceneTime(t=t, dur=sc["dur"], sent=sent, sp=min(1, max(0, (t - s0) / max(sd, 0.1))), sstart=sc["sstart"],
-                   talk=float(env[min(i, len(env) - 1)]), T=T)
+                   talk=float(env[min(i, len(env) - 1)]), T=T, sc=sc)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     c = cairo.Context(surf)
     c.set_antialias(cairo.ANTIALIAS_BEST)
@@ -263,6 +270,9 @@ def write_wav(path: Path, a: np.ndarray, sr=SR):
         w.writeframes((a * 32767).astype(np.int16).tobytes())
 
 
+SEA_SCENES = ("hook", "deck", "codes", "chart", "day", "paint", "gag", "wrap")   # s001's outdoor scenes
+
+
 def mix(voice, total, scenes, cues, out: Path) -> Path:
     rng = np.random.default_rng(7)
     n = len(voice)
@@ -271,7 +281,7 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
     # sea is loud only in outdoor scenes
     seag = np.zeros(n, np.float32)
     for sc in scenes:
-        g = 0.0 if sc["painter"] in ("opener", "end", "map") else 1.0
+        g = sc.get("sea", 1.0 if sc["painter"] in SEA_SCENES else 0.0)
         seag[int(sc["start"] * SR):int((sc["start"] + sc["dur"]) * SR)] = g
     seag = np.convolve(seag, np.ones(SR // 4) / (SR // 4), mode="same")
     # duck the music under the voice
@@ -405,7 +415,7 @@ def main():
     report["render_seconds"] = round(time.time() - t0)
     (out / "qc.json").write_text(json.dumps(report, indent=1))
     meta = {k: script[k] for k in ("id", "title", "description", "tags", "sources")}
-    meta.update(made_for_kids=False, privacy="private", altered_or_synthetic=False)
+    meta.update(made_for_kids=False, privacy="private", altered_or_synthetic=True, place=script.get("place"))
     (out / "metadata.json").write_text(json.dumps(meta, indent=1))
     for f in ("mix_raw.wav", "video_only.mp4"):
         (out / f).unlink(missing_ok=True)

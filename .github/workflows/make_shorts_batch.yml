@@ -1,0 +1,67 @@
+name: make several Shorts (render only, never uploads)
+# Renders each listed script in parallel on free runners, then copies all results onto branch shorts-output
+# in one commit. Dispatch with input scripts = JSON list of file names under channel/scripts.
+on:
+  workflow_dispatch:
+    inputs:
+      scripts:
+        description: 'JSON list, e.g. ["s002_port_starboard.json"]'
+        required: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        script: ${{ fromJSON(inputs.scripts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fontconfig
+          pip install -q pycairo kokoro-onnx numpy edge-tts
+          mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+      - name: Render
+        id: r
+        run: |
+          s="${{ matrix.script }}"
+          id=$(python -c "import json;print(json.load(open('channel/scripts/$s'))['id'])")
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          python shorts/make_short.py "channel/scripts/$s" --out "out/$id"
+          rm -rf "out/$id/tts_cache" "out/$id/mix.wav" out/*/*.png
+          echo "${GITHUB_SHA::7}" > "out/$id/RENDER.txt"
+          ls -la "out/$id"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ steps.r.outputs.id }}
+          path: out/
+          retention-days: 30
+  publish:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: out-*
+          path: dl
+          merge-multiple: true
+      - name: Copy onto branch shorts-output
+        run: |
+          ls dl
+          git fetch -q origin shorts-output && git worktree add -q pub origin/shorts-output
+          cp -r dl/* pub/
+          cd pub
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "batch render of ${GITHUB_SHA::7} [skip ci]"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:shorts-output && break; sleep $((i*7)); git pull -q --rebase origin shorts-output; done

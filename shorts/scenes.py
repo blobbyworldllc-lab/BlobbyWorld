@@ -54,6 +54,7 @@ class SceneTime:
     talk: float
     T: float
     cues: list = field(default_factory=list)
+    sc: dict = field(default_factory=dict)
 
     def since(self, i: int) -> float:
         """Seconds since sentence i started (negative before it, -1 if there is no sentence i)."""
@@ -201,28 +202,18 @@ def _rays(c, st, cy):
 
 
 def opener(c, st):
+    """Channel opener, the same in every Short (rule 18): sun rays, Gus waving, floating question marks."""
     _rays(c, st, H * 0.32)
-    bx, by = W * 0.10, H * 0.80                   # a little lighthouse sweeps its beam across the card
-    beam(c, bx, by - 150, -0.9 + 0.7 * math.sin(st.t * 1.6), 1400, 0.6)
-    lighthouse(c, bx, by, 170, "spiral", lamp=1.0, night=False, glow_r=120)
-    sx = -200 + (W + 400) * (st.t / max(st.dur, 0.1))   # a ship silhouette sails past, looking for its light
-    c.save()
-    c.translate(sx, H * 0.79 + 6 * math.sin(st.T * 2))
-    c.set_source_rgba(*INK, 0.85)
-    c.move_to(-90, 0)
-    c.line_to(90, 0)
-    c.line_to(60, 34)
-    c.line_to(-60, 34)
-    c.close_path()
-    c.fill()
-    c.rectangle(-4, -120, 8, 120)
-    c.fill()
-    c.move_to(6, -116)
-    c.line_to(70, -20)
-    c.line_to(6, -20)
-    c.close_path()
-    c.fill()
-    c.restore()
+    for i in range(7):                             # question marks drift up around the title, every episode
+        ph = i * 0.9
+        x = W * (0.10 + 0.13 * i)
+        y = H * 0.92 - ((st.t * 120 + i * 170) % 700)
+        a = 0.55 * min(1, st.t / 0.4)
+        c.save()
+        c.translate(x, y)
+        c.rotate(0.25 * math.sin(st.T * 1.5 + ph))
+        text(c, "?", 0, 0, 90 + 20 * (i % 3), fill=(1, 1, 1), stroke=INK, sw=10, alpha=a)
+        c.restore()
     k = back_out(st.t / 0.45)
     gus(c, W / 2, H * 0.27 + (1 - k) * 300, 1.25, talk=st.talk, t=st.T, mood="smile", arm="up", wave=st.t, brow=0.6)
     if st.at(0.0):
@@ -377,7 +368,7 @@ SPEED = 4.0          # the timeline below the towers runs 4x real time (labelled
 
 
 def codes(c, st):
-    focus = {2: 0, 3: 1, 4: 2}.get(st.sent, -1)
+    focus = {k: i for i, k in enumerate(st.sc.get("code_lines", (2, 3, 4)))}.get(st.sent, -1)
     # each tower's code restarts when its line starts, so its first flash lands on its name
     tt = (st.since(st.sent) if focus >= 0 else st.t) * SPEED
     c.save()
@@ -635,7 +626,8 @@ def endcard(c, st):
     c.translate(W / 2, H * 0.48)
     c.scale(k, k)
     text(c, "NEXT WHY:", 0, 0, 64, fill=INK, stroke=None, sw=0)
-    text(c, "PORT vs STARBOARD", 0, 100, 84, fill=(1, 1, 1), sw=16)
+    for j, line in enumerate(st.sc.get("next", "PORT vs STARBOARD").split("\n")):
+        text(c, line, 0, 100 + j * 92, 84, fill=(1, 1, 1), sw=16)
     c.restore()
 
 
