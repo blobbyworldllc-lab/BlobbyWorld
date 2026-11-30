@@ -1,6 +1,6 @@
 name: publish one approved video
 
-# Runs only when a delete request lands in channel/publish/. Each request names one
+# Runs only when a publish request lands in channel/publish/. Each request names one
 # video the owner approved making public; the script refuses on any mismatch.
 on:
   push:
