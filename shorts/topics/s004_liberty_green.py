@@ -233,12 +233,12 @@ def hook(c, st):
     k = back_out((st.t - 0.2) / 0.45)
     if k > 0:
         gx, gy = GUSX, GUSY + (1 - k) * 400
-        gus(c, gx, gy, 1.0, talk=st.talk, t=st.T, look=0.7, arm="point" if st.sent == 1 else "glass",
-            prop=None if st.sent == 1 else "spyglass", brow=0.7 if st.sent == 0 else 0.2)
+        gus(c, gx, gy, 1.0, talk=st.talk, t=st.T, look=0.7, arm="up", wave=0.0, brow=0.7 if st.sent == 0 else 0.2)
         s1 = st.since(1)
+        bump = 1 + 0.25 * math.sin(math.pi * min(1, max(0, s1 / 0.4))) if s1 >= 0 else 1
+        hb = math.sin(st.T * 2.2) * 3
+        penny(c, gx + 135, gy + 30 + hb - 70, 62 * bump, g=0.0, t=st.T, shine=1.0)
         if s1 >= 0:
-            pk = back_out(s1 / 0.35)
-            penny(c, gx + 205, gy + 20 - 60 * pk, 62 * pk, g=0.0, t=st.T, shine=1.0)
             cue(st, st.sstart[1], "pop")
     cue(st, 0.2, "whoosh")
     k2 = pop_in(st, 1.4)
@@ -269,57 +269,123 @@ def copper(c, st):
         statue(c, W * 0.30, H * 0.58, 820, g=1.0, t=st.T)
         penny(c, W * 0.74, H * 0.36, 150 * k0, g=0.0, t=st.T, shine=1.0)
         text(c, "=", W * 0.53, H * 0.38, 150, fill=(1, 1, 1), sw=14)
-        label_tag(c, W * 0.52, H * 0.50, "BOTH COPPER", k=pop_in(st, st.sstart[0] + 0.8), size=48, bg=(0.55, 0.30, 0.14))
+        label_tag(c, W * 0.52, H * 0.50, "COPPER", k=pop_in(st, st.sstart[0] + 0.8), size=48, bg=(0.55, 0.30, 0.14))
         c.pop_group_to_source()
         c.paint_with_alpha(a0)
         c.restore()
     cue(st, 0.2, "pop")
     cue(st, st.sstart[0] + 0.8, "pop")
+    if s2 >= 0:                                   # pennies rain down behind the panel while the count runs
+        rng = random.Random(5)
+        for i in range(22):
+            x = W * (0.04 + 0.92 * rng.random())
+            t0 = st.sstart[2] + rng.random() * 1.2
+            y = -80 + (st.t - t0) * (700 + 300 * rng.random())
+            if st.t > t0 and y < H * 0.64:
+                c.save()
+                c.translate(x, y)
+                c.scale(max(0.15, abs(math.cos(st.T * 5 + i))), 1)
+                penny(c, 0, 0, 34, g=0.0)
+                c.restore()
     if s1 >= 0:
-        # side-on slice of her skin next to two stacked pennies
+        # side-on slice of her skin; two pennies slide in and stack against it: same thickness
         a1 = ease_out((s1 - 0.2) / 0.4)
+        span = max(1.0, st.dur - st.sstart[1])
+        kz = 1 + 0.10 * ease(s1 / span)           # slow push on the panel
         c.save()
-        c.translate(0, (1 - a1) * 80)
-        bx, by = W * 0.50, H * 0.33
-        c.set_source_rgba(*INK, 0.85 * a1)
+        c.translate(W / 2, H * 0.36 + (1 - a1) * 80)
+        c.scale(kz, kz)
+        c.translate(-W / 2, -H * 0.36)
+        by = H * 0.33
+        c.set_source_rgba(*INK, a1)
         rrect(c, W * 0.08, H * 0.16, W * 0.84, H * 0.40, 40)
         c.fill()
-        text(c, "HER SKIN", W * 0.30, H * 0.22, 54, fill=YELLOW, stroke=None, sw=0, alpha=a1)
-        text(c, "2 PENNIES", W * 0.71, H * 0.22, 54, fill=YELLOW, stroke=None, sw=0, alpha=a1)
-        # skin slice: a thin green-over-copper strip seen edge-on
+        text(c, "HER SKIN", W * 0.30, H * 0.235, 54, fill=YELLOW, stroke=None, sw=0, alpha=a1)
         sk = ease_out((s1 - 0.4) / 0.5)
         c.set_source_rgba(*PATINA, a1)
-        c.rectangle(W * 0.14, by - 8, W * 0.32 * sk, 16)
+        c.rectangle(W * 0.14, by - 38, W * 0.32 * sk, 30)
         c.fill()
         c.set_source_rgba(*COPPER, a1)
-        c.rectangle(W * 0.14, by + 8, W * 0.32 * sk, 22)
+        c.rectangle(W * 0.14, by - 8, W * 0.32 * sk, 46)
         c.fill()
-        # two pennies edge-on
-        for j in range(2):
-            pk = pop_in(st, st.sstart[1] + 0.6 + 0.25 * j)
-            if pk > 0:
+        c.set_source_rgba(*INK, a1)
+        c.set_line_width(3)
+        c.rectangle(W * 0.14, by - 38, W * 0.32 * sk, 76)
+        c.stroke()
+        for j in range(2):                        # pennies edge-on, sliding in from the right
+            t0 = st.sstart[1] + 0.5 + 0.3 * j
+            m = ease_out((st.t - t0) / 0.6)
+            if st.t > t0:
+                x = W * (0.96 - 0.50 * m)
                 c.set_source_rgba(*COPPER, a1)
-                rrect(c, W * 0.58, by + 30 - j * 19 - 19 * pk + 19, W * 0.26, 17, 6)
+                rrect(c, x, by - 38 + j * 38 + 1, W * 0.26, 36, 8)
                 c.fill_preserve()
                 c.set_source_rgba(*INK, a1)
                 c.set_line_width(3)
                 c.stroke()
-            cue(st, st.sstart[1] + 0.6 + 0.25 * j, "pop")
-        text(c, "=", W * 0.52, by + 30, 90, fill=(1, 1, 1), stroke=None, sw=0, alpha=a1)
-        text(c, "3/32 INCH", W * 0.50, H * 0.48, 96, fill=(1, 1, 1), stroke=None, sw=0,
-             alpha=ease_out((s1 - 1.2) / 0.4))
+            cue(st, t0, "whoosh")
+        text(c, "2 PENNIES", W * 0.60, H * 0.235, 54, fill=YELLOW, stroke=None, sw=0,
+             alpha=a1 * ease_out((s1 - 0.6) / 0.3))
+        mk = pop_in(st, st.sstart[1] + 1.5)
+        if mk > 0:
+            text(c, "SAME!", W * 0.50, by + 110, 70 * mk, fill=(0.55, 1.0, 0.65), stroke=None, sw=0, alpha=a1)
+        cue(st, st.sstart[1] + 1.5, "bell2")
+        text(c, "3/32 INCH", W * 0.50, H * 0.50, 96, fill=(1, 1, 1), stroke=None, sw=0,
+             alpha=a1 * ease_out((s1 - 1.8) / 0.4))
         c.restore()
     if s2 >= 0:
-        v = count_up(st, st.sstart[2] + 0.2, 1.2, 176000)
-        stat_card(c, W * 0.5, H * 0.635, f"{int(v):,}", "POUNDS OF COPPER", pop_in(st, st.sstart[2]), big_size=120)
+        v = count_up(st, st.sstart[2] + 0.1, 0.9, 176000)
+        pulse = 1 + 0.03 * math.sin(st.T * 6) * ease((s2 - 1.0) / 0.3)
+        stat_card(c, W * 0.5, H * 0.635, f"{int(v):,}", "POUNDS OF COPPER", pop_in(st, st.sstart[2]) * pulse,
+                  big_size=120)
         cue(st, st.sstart[2], "bell1")
+        cue(st, st.sstart[2] + 1.0, "pop")
 
 
 # ------------------------------------------------------------------ 3. 1886: shiny brown
 
+def sunglasses(c, gx, gy, s, t, k):
+    """Shades that drop onto Gus's eyes (k 0..1), following his head bob."""
+    if k <= 0:
+        return
+    c.save()
+    c.translate(gx, gy + math.sin(t * 2.2) * 3 * s - (1 - k) * 160 * s)
+    c.scale(s, s)
+    c.set_source_rgb(*INK)
+    for sx in (-36, 36):
+        rrect(c, sx - 30, -34, 60, 40, 14)
+        c.fill()
+    c.set_line_width(7)
+    c.move_to(-8, -20)
+    c.line_to(8, -20)
+    c.move_to(-66, -22)
+    c.line_to(-104, -30)
+    c.move_to(66, -22)
+    c.line_to(104, -30)
+    c.stroke()
+    c.set_source_rgba(1, 1, 1, 0.55)
+    for sx in (-50, 22):
+        rrect(c, sx, -30, 14, 8, 4)
+        c.fill()
+    c.restore()
+
+
+def dock(c, gx, gy, s):
+    c.set_source_rgb(0.48, 0.30, 0.15)
+    rrect(c, -40, gy + s * 300, W * 0.36, 40, 8)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.set_line_width(5)
+    c.stroke()
+    for px in (20, W * 0.16, W * 0.30):
+        c.set_source_rgb(0.40, 0.24, 0.12)
+        c.rectangle(px - 12, gy + s * 300 + 40, 24, 70)
+        c.fill()
+
+
 def brown(c, st):
     c.save()
-    camera(c, st, push=0.07, cy=H * 0.35)
+    camera(c, st, push=0.16, cy=H * 0.30)
     wy = H * 0.60
     harbor(c, st, wy)
     top = wy - 240
@@ -333,6 +399,23 @@ def brown(c, st):
         penny(c, W * 0.79, H * 0.38, 90 * k, g=0.0, t=st.T, shine=1.0)
         label_tag(c, W * 0.76, H * 0.30, "LIKE A NEW PENNY", k=k, size=34)
     cue(st, st.sstart[0] + 1.6, "bell2")
+    # Gus on a dock, squinting at the shine; shades drop on at "Very not green"
+    gx, gy, gs = W * 0.16, H * 0.555, 0.7
+    dock(c, gx, gy, gs)
+    s1 = st.since(1) if len(st.sstart) > 1 else -1
+    gus(c, gx, gy, gs, talk=st.talk, t=st.T, look=0.8, arm="point", brow=-0.6 if s1 < 0 else 0.6,
+        mood="smile" if s1 >= 0 else "flat")
+    if s1 >= 0:
+        sunglasses(c, gx, gy, gs, st.T, back_out((s1 - 0.1) / 0.3))
+        cue(st, st.sstart[1] + 0.1, "slap")
+        for i in range(8):                         # glare lines off the shiny statue
+            a_ = i * math.pi / 4 + st.T * 0.6
+            r0, r1 = 70, 120 + 20 * math.sin(st.T * 8 + i)
+            c.set_source_rgba(1, 0.95, 0.6, 0.8)
+            c.set_line_width(8)
+            c.move_to(W * 0.5 + r0 * math.cos(a_), H * 0.36 + r0 * math.sin(a_))
+            c.line_to(W * 0.5 + r1 * math.cos(a_), H * 0.36 + r1 * math.sin(a_))
+            c.stroke()
 
 
 # ------------------------------------------------------------------ 4. thirty years of weather
@@ -388,9 +471,6 @@ def years(c, st):
     gus(c, gx, gy, 0.7, talk=st.talk, t=st.T, look=0.8, arm="point", brow=0.7 if s2 >= 0 else 0.0,
         mood="smile")
     penny(c, gx + 140, gy - 10, 44, g=g, t=st.T)
-    if s2 >= 0:
-        label_tag(c, W * 0.60, H * 0.66, "SAME METAL, SAME MAGIC", k=pop_in(st, st.sstart[2]), size=40, bg=(0.18, 0.45, 0.38))
-        cue(st, st.sstart[2], "slap")
 
 
 # ------------------------------------------------------------------ 5. the patina is a shield
@@ -475,15 +555,16 @@ def wrap(c, st):
     wy = H * 0.60
     harbor(c, st, wy)
     top = wy - 230
-    pedestal(c, W * 0.42, top, 300, 230)
+    sx = W * 0.62
+    pedestal(c, sx, top, 300, 230)
     xr = 0.0
     if s1 >= 0:
         xr = ease_out((s1 - 0.1) / 0.4) * (1 - ease((s2 - 0.1) / 0.4) if s2 >= 0 else 1)
-    statue(c, W * 0.42, top, 720, g=1.0, t=st.T, xray=xr)
+    statue(c, sx, top, 720, g=1.0, t=st.T, xray=xr)
     if s2 >= 0:                                   # rain bounces off her
         for i in range(16):
             ph = (st.T * 1.4 + i * 0.29) % 1.2
-            x = W * 0.42 + (i - 8) * 22
+            x = sx + (i - 8) * 22
             ysurf = top - 720 * (0.62 if abs(i - 8) < 4 else 0.3)
             if ph < 0.85:
                 y = H * 0.0 + (ysurf - 0) * ph / 0.85
@@ -492,20 +573,21 @@ def wrap(c, st):
                 b = (ph - 0.85) / 0.35
                 circle(c, x + (30 if i % 2 else -30) * b, ysurf - 40 * math.sin(math.pi * b), 5, (0.75, 0.88, 1.0))
     c.restore()
-    label_tag(c, W * 0.70, H * 0.13, "A GIFT FROM FRANCE", k=pop_in(st, 0.3), size=44, bg=(0.15, 0.25, 0.55))
+    label_tag(c, W * 0.27, H * 0.20, "A GIFT FROM FRANCE", k=pop_in(st, 0.3), size=40, bg=(0.15, 0.25, 0.55))
     cue(st, 0.3, "pop")
     if s1 >= 0:
-        label_tag(c, W * 0.74, H * 0.30, "ENGINEERED BY", k=pop_in(st, st.sstart[1] + 0.3), size=34)
-        label_tag(c, W * 0.74, H * 0.35, "EIFFEL & CO.", k=pop_in(st, st.sstart[1] + 0.3), size=48, bg=(0.55, 0.30, 0.14))
+        label_tag(c, W * 0.27, H * 0.285, "ENGINEERED BY", k=pop_in(st, st.sstart[1] + 0.3), size=34)
+        label_tag(c, W * 0.27, H * 0.335, "EIFFEL & CO.", k=pop_in(st, st.sstart[1] + 0.3), size=48, bg=(0.55, 0.30, 0.14))
         cue(st, st.sstart[1] + 0.3, "whoosh")
     if s2 >= 0:
         k = pop_in(st, st.sstart[2] + 0.6)
         if k > 0:
             c.save()
-            c.translate(W * 0.50, H * 0.64)
-            c.rotate(-0.04)
+            c.translate(W * 0.25, H * 0.42)
+            c.rotate(-0.05)
             c.scale(k, k)
-            text(c, "SELF-GROWN RAINCOAT", 0, 0, 78, fill=PATINA, sw=14)
+            text(c, "SELF-GROWN", 0, 0, 64, fill=PATINA, sw=14)
+            text(c, "RAINCOAT", 0, 72, 64, fill=(1, 1, 1), sw=14)
             c.restore()
         cue(st, st.sstart[2] + 0.6, "slap")
 

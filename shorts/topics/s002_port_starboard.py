@@ -105,7 +105,7 @@ def ship_top(c, x, y, w=330, h=900, old=False, lights=(0.0, 0.0), night=False):
     c.restore()
 
 
-def sailor_top(c, x, y, ang, s=1.0, arm=None):
+def sailor_top(c, x, y, ang, s=1.0, arm=None, facing=False):
     """Gus seen from above: shoulders and his captain's hat; ang is the way he faces (0 = up the screen).
     arm = (side, length): one arm reaching out sideways (side -1 left, 1 right of the way he faces)."""
     c.save()
@@ -132,6 +132,9 @@ def sailor_top(c, x, y, ang, s=1.0, arm=None):
     c.fill()
     circle(c, 0, -6, 56, NAVY, stroke=INK, lw=6)
     circle(c, 0, -6, 15, GOLD)
+    if facing:                                       # a big white arrow out in front: the way he faces
+        poly(c, [(-26, -112), (26, -112), (26, -150), (52, -150), (0, -205), (-52, -150), (-26, -150)],
+             (1, 1, 1), stroke=INK, lw=6)
     c.restore()
 
 
@@ -262,7 +265,7 @@ def s002_turn(c, st):
     if s3 > 0:
         ang = 3 * math.pi + math.pi * ease(s3 / 0.6)
     gy = CY + 60
-    sailor_top(c, CX, gy, ang, 1.0)
+    sailor_top(c, CX, gy, ang, 1.0, facing=True)
     if s2 < 0 or s3 > 0:                             # his own LEFT, which travels with him
         lx = CX + math.cos(ang + math.pi) * 130
         ly = gy + math.sin(ang + math.pi) * 130
@@ -273,6 +276,11 @@ def s002_turn(c, st):
     cue(st, st.sstart[1], "whoosh")
     cue(st, st.sstart[2] + 0.4, "pop")
     cue(st, st.sstart[2] + 0.8, "pop")
+    if s1 > 0.5 and s2 < 0:                          # say which way he faces, so the LEFT tag's move makes sense
+        tag(c, CX, gy + 230, "FACING BACK", INK, pop_in(st, st.sstart[1] + 0.5), size=40)
+    if s3 > 0.4:
+        tag(c, CX, gy + 230, "FACING FRONT", INK, pop_in(st, st.sstart[3] + 0.4), size=40)
+    cue(st, st.sstart[1] + 0.5, "pop")
     if s3 > 0.3:                                     # it all depends on facing the front
         tag(c, CX, H * 0.255, "FRONT (THE BOW)", YELLOW, pop_in(st, st.sstart[3] + 0.3), size=38)
     cue(st, st.sstart[3] + 0.3, "bell1")
@@ -324,20 +332,19 @@ def s002_dock(c, st):
     water_top(c, st, speed=20)
     grow = ease(st.since(0) / 1.6)
     bw, bh = 260 + 80 * grow, 640 + 200 * grow
-    olen = 200 + 260 * grow
-    bx = CX
+    olen = 200 + 140 * grow
+    bx0 = W * 0.31
+    bx = bx0
     jolt = 0.0
-    if s1 > 0 and s2 < 0:                            # drift right toward a dock: the oar hits it
-        bx = CX + 60 * ease(s1 / 0.7)
-        if s1 > 0.7:
-            jolt = 14 * math.sin(s1 * 40) * max(0, 1 - (s1 - 0.7) / 0.5)
+    if s1 > 0.7 and s2 < 0:                          # a dock slides in on the right: the oar hits it
+        jolt = 14 * math.sin(s1 * 40) * max(0, 1 - (s1 - 0.7) / 0.5)
     if s2 > 0:                                       # tie up on the left instead
-        bx = CX + 60 - 150 * ease(s2 / 1.0)
+        bx = bx0 - 40 * ease(s2 / 1.0)
     by = H * 0.45
     dr = 0.0
     if s1 > 0:
         dr = ease_out(s1 / 0.6) * (1 - ease(s2 / 0.5) if s2 > 0 else 1)
-    dock_top(c, W - 160 * dr, by - 260, 200, 440)
+    dock_top(c, W - 300 * dr, by - 340, 200, 420)
     dl = ease_out(s2 / 0.7) if s2 > 0 else 0
     dock_top(c, -240 + 240 * dl, by - 300, 200, 560)
     if dl > 0.9:
@@ -350,7 +357,7 @@ def s002_dock(c, st):
             cue(st, st.sstart[2] + 1.0 + j * 0.35, "pop")
     ship_top(c, bx + jolt, by, bw, bh, old=True)
     hx, hy = bx + jolt + bw * 0.22, by + bh * 0.36
-    oar(c, hx, hy, -0.34 if s1 > 0 else 0.10, olen, blade=1 + 0.6 * grow)
+    oar(c, hx, hy, -0.80 + 0.04 * math.sin(st.T * 1.5), olen, blade=1 + 0.45 * grow)
     sailor_top(c, bx + jolt + 10, hy, 0.0, 0.9, arm=(1, 40))
     c.restore()
     cue(st, 0.3, "whoosh")
@@ -450,7 +457,7 @@ def s002_lights(c, st):
     ship_top(c, CX, CY, lights=(r, g), night=True)
     ang = 2 * math.pi * ease(s2 / 1.2) if s2 > 0 else 0.0
     gy = CY + 60
-    sailor_top(c, CX, gy, ang, 1.0)
+    sailor_top(c, CX, gy, ang, 1.0, facing=True)
     if s2 > 0:                                       # callback: his LEFT spins round, PORT stays put
         lx = CX + math.cos(ang + math.pi) * 130
         ly = gy + math.sin(ang + math.pi) * 130

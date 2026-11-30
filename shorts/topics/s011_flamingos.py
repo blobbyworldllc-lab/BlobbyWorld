@@ -452,42 +452,80 @@ def s011_turn(c, st):
 
 # ------------------------------------------------------------------ 6. gag: Gus and the carrot mountain
 
+def wing(c, x, y, s, flap, side):
+    """A pale pink paper wing Gus holds out (no colour change on Gus himself)."""
+    c.save()
+    c.translate(x, y)
+    c.scale(side * s, s * (0.75 + 0.35 * flap))
+    for k, col in ((0, PALE), (1, PINK)):
+        poly(c, [(0, 0), (90 - k * 20, -40 + k * 10), (110 - k * 30, 10), (70 - k * 20, 40)], col, stroke=INK, lw=5)
+    c.restore()
+
+
 def s011_gag(c, st):
     s1 = st.since(1)
+    pose_at = st.sstart[1] - 1.5                          # "...and stands on one leg"
+    posing = st.t > pose_at and s1 < 0.7
     sky(c, (1.0, 0.90, 0.70), (1.0, 0.78, 0.52))
     c.save()
     camera(c, st, push=0.07, cy=H * 0.5)
-    k = ease_out((s1 - 0.6) / 0.5) if s1 > 0 else 0.0     # a smug flamingo rises from behind the table
+    k = ease_out((s1 - 0.7) / 0.5) if s1 > 0 else 0.0     # a smug flamingo rises from behind the table
     if k > 0:
-        flamingo(c, W * 0.80, H * 0.80 + (1 - k) * 600, 0.8, PINK, st.T, face=-1)
+        flamingo(c, W * 0.64, H * 0.80 + (1 - k) * 600, 0.8, PINK, st.T, face=-1)
     c.set_source_rgb(0.80, 0.55, 0.34)                    # a table
     rrect(c, -40, H * 0.70, W + 80, 60, 10)
     c.fill()
     c.set_source_rgb(0.62, 0.40, 0.22)
     c.rectangle(-40, H * 0.73, W + 80, H)
     c.fill()
-    eaten = ease(st.since(0) / max(0.5, (st.sstart[1] if len(st.sstart) > 1 else 2.4) - 0.2))
+    eaten = ease(st.since(0) / max(0.5, pose_at - 0.3))
     left = 9 - int(eaten * 8)
-    bx, by = W * 0.62, H * 0.66
+    bx, by = W * 0.52, H * 0.66
     for i in range(left):                                 # the mountain shrinks as Gus eats
         row = [0, 0, 0, 0, 1, 1, 1, 2, 2][i]
         col_ = [0, 1, 2, 3, 0, 1, 2, 0, 1][i]
         n = [4, 3, 2][row]
-        x = bx + (col_ - (n - 1) / 2) * 70
-        y = by - row * 90
-        carrot(c, x, y - 30, 0.75, -0.2 + 0.13 * col_)
-    _ellipse(c, bx, by + 40, 240, 50, 0, (0.92, 0.92, 0.95), lw=7)
+        x = bx + (col_ - (n - 1) / 2) * 62
+        y = by - row * 86
+        carrot(c, x, y - 30, 0.70, -0.2 + 0.13 * col_)
+    _ellipse(c, bx, by + 40, 200, 44, 0, (0.92, 0.92, 0.95), lw=7)
     c.restore()
-    if st.sent == 0:
-        for j in range(6):
-            cue(st, 0.4 + j * 0.42, "pop")
-    chomp = 0.5 + 0.5 * math.sin(st.T * 14) if st.sent == 0 and st.t > 0.3 else 0.0
-    gus(c, W * 0.28, H * 0.53, 1.05, talk=max(st.talk, chomp), t=st.T, look=0.7 if s1 < 0 else -0.2,
-        arm="point" if s1 < 0 else "shrug", mood="flat" if s1 > 0 else "smile", brow=-0.5 if s1 > 0 else 0.6)
-    if s1 > 0:
-        stamp(c, W * 0.40, H * 0.33, "NOPE", min(1, s1 / 0.25), col=(0.85, 0.15, 0.15), size=120)
-    cue(st, st.sstart[1], "slap")
-    cue(st, st.sstart[1] + 0.6, "whoosh")
+    for j in range(5):
+        cue(st, 0.4 + j * (pose_at - 0.6) / 5, "pop")
+    chomp = 0.5 + 0.5 * math.sin(st.T * 14) if 0.3 < st.t < pose_at - 0.2 else 0.0
+    gx, gy, gs = W * 0.29, H * 0.50, 1.05
+    if posing:                                            # hopeful flamingo pose: one leg, arms out as wings
+        p = ease_out((st.t - pose_at) / 0.3)
+        wob = 0.07 * math.sin(st.T * 5) * p
+        fx, fy = gx + gs * 34, gy + gs * 362              # pivot on the standing foot
+        c.save()
+        c.translate(fx, fy)
+        c.rotate(wob)
+        c.translate(-fx, -fy)
+        c.save()
+        c.rectangle(-W, -H, 3 * W, 3 * H)                 # hide one leg, then draw it tucked up
+        c.rectangle(gx - gs * 70, gy + gs * 266, gs * 66, gs * 110)
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+        c.clip()
+        gus(c, gx, gy, gs, talk=st.talk, t=st.T, look=0.4, arm="shrug", mood="smile", brow=0.9)
+        c.restore()
+        _line(c, [(gx - gs * 34, gy + gs * 272), (gx - gs * 92, gy + gs * 300), (gx - gs * 40, gy + gs * 316)],
+              10 * gs, INK, ink=False)
+        flap = math.sin(st.T * 14)
+        for side in (-1, 1):
+            wing(c, gx + side * gs * 183, gy + gs * 90, gs * 0.9 * p, flap, side)
+        c.restore()
+        for i in range(3):
+            sparkle(c, gx + gs * (140 * math.cos(i * 2.1 + st.T)), gy - gs * 170 + 30 * math.sin(i + st.T * 3), 26,
+                    p * (0.5 + 0.5 * math.sin(st.T * 6 + i)), col=YELLOW)
+    else:
+        gus(c, gx, gy, gs, talk=max(st.talk, chomp), t=st.T, look=0.7 if s1 < 0 else 0.5,
+            arm="point" if s1 < 0 else "down", mood="flat" if s1 > 0 else "smile", brow=-0.5 if s1 > 0 else 0.6)
+    cue(st, pose_at, "whoosh")
+    if s1 > 0.15:
+        stamp(c, W * 0.40, H * 0.30, "NOPE", min(1, (s1 - 0.15) / 0.25), col=(0.85, 0.15, 0.15), size=120)
+    cue(st, st.sstart[1] + 0.15, "slap")
+    cue(st, st.sstart[1] + 0.7, "whoosh")
 
 
 # ------------------------------------------------------------------ 7. parents fade feeding crop milk

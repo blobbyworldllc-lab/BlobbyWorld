@@ -1,190 +1,190 @@
 {
- "id": "s004",
- "module": "s004_liberty_green",
- "title": "Why is New York's Statue of Liberty green?",
- "description": "The Statue of Liberty in New York Harbor is made of copper, the same metal as a penny, and was brown when it was dedicated in 1886. Air and water slowly turned the copper into a green patina over about 30 years, and that patina protects the copper underneath.\n\nSources: National Park Service, Statue of Liberty National Monument (Statue of Liberty Facts; Statue Statistics; Frequently Asked Questions; The French Connection).\n\nAnimated with code. Narration is an AI voice.",
- "tags": [
-  "statue of liberty",
-  "new york",
-  "copper",
-  "patina",
-  "history",
-  "science",
-  "why",
-  "shorts"
- ],
- "sources": [
-  "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm",
-  "https://home.nps.gov/stli/learn/historyculture/statue-statistics.htm",
-  "https://www.nps.gov/stli/faqs.htm",
-  "https://home.nps.gov/stli/planyourvisit/frequently-asked-questions-statue-of-liberty.htm",
-  "https://www.nps.gov/stli/learn/historyculture/the-french-connection.htm"
- ],
- "place": {
-  "name": "New York",
-  "spoken": "New York"
- },
- "scenes": [
-  {
-   "painter": "s004_hook",
-   "cap_y": 0.24,
-   "sea": 1.0,
-   "hi": [
-    "green",
-    "penny",
-    "clue"
-   ],
-   "lines": [
-    "Why is New York's Statue of Liberty green?",
-    "Here's a clue: this penny."
-   ]
-  },
-  {
-   "painter": "opener",
-   "nocap": true,
-   "min_dur": 4.0,
-   "lead": 0.35,
-   "lines": [
-    "Gus Asks Why.",
-    "Tiny questions, true answers."
-   ]
-  },
-  {
-   "painter": "locator",
-   "locator": true,
-   "cap_y": 0.74,
-   "min_dur": 4.2,
-   "hi": [
-    "harbor",
-    "east",
-    "coast"
-   ],
-   "lines": [
-    "She stands in New York Harbor, on America's east coast."
-   ],
-   "map": {
-    "views": [
-     [
-      38.0,
-      -88.0,
-      42
-     ],
-     [
-      40.6,
-      -74.1,
-      5.0
-     ]
-    ],
-    "states": [
-     "New York"
-    ],
-    "pin": [
-     40.6892,
-     -74.0445
-    ],
-    "label": "STATUE OF LIBERTY",
-    "sub": "NEW YORK HARBOR",
-    "pin_at": 0.6,
-    "cy": 0.4,
-    "marks": [
-     [
-      "ATLANTIC",
-      39.3,
-      -71.8
-     ]
-    ]
-   }
-  },
-  {
-   "painter": "s004_copper",
-   "cap_y": 0.76,
-   "hi": [
+  "id": "s004",
+  "module": "s004_liberty_green",
+  "title": "Why is New York's Statue of Liberty green?",
+  "description": "The Statue of Liberty in New York Harbor is made of copper, the same metal as a penny, and was brown when it was dedicated in 1886. Air and water slowly turned the copper into a green patina over about 30 years, and that patina protects the copper underneath.\n\nSources: National Park Service, Statue of Liberty National Monument (Statue of Liberty Facts; Statue Statistics; Frequently Asked Questions; The French Connection).\n\nAnimated with code. Narration is an AI voice.",
+  "tags": [
+    "statue of liberty",
+    "new york",
     "copper",
-    "penny",
-    "two",
-    "pennies",
-    "176,000"
-   ],
-   "lines": [
-    "Her skin is copper, same as a penny.",
-    "And it's only as thick as two pennies stacked.",
-    "That's 176,000 pounds of copper!"
-   ]
-  },
-  {
-   "painter": "s004_brown",
-   "cap_y": 0.74,
-   "sea": 1.0,
-   "hi": [
-    "1886",
-    "brown",
-    "penny",
-    "not",
-    "green"
-   ],
-   "lines": [
-    "In 1886, she was shiny brown, like a brand new penny.",
-    "Fresh. Shiny. Very not green."
-   ]
-  },
-  {
-   "painter": "s004_years",
-   "cap_y": 0.76,
-   "sea": 1.0,
-   "hi": [
-    "air",
-    "water",
-    "thirty",
-    "green",
-    "magic"
-   ],
-   "lines": [
-    "Then air and water slowly went to work.",
-    "It took about thirty years to turn her fully green.",
-    "Same metal, same magic."
-   ]
-  },
-  {
-   "painter": "s004_shield",
-   "cap_y": 0.74,
-   "hi": [
-    "damage",
     "patina",
-    "protects"
-   ],
-   "lines": [
-    "And that green isn't damage.",
-    "It's a patina, a coat that protects the copper underneath."
-   ]
+    "history",
+    "science",
+    "why",
+    "shorts"
+  ],
+  "sources": [
+    "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm",
+    "https://home.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+    "https://www.nps.gov/stli/faqs.htm",
+    "https://home.nps.gov/stli/planyourvisit/frequently-asked-questions-statue-of-liberty.htm",
+    "https://www.nps.gov/stli/learn/historyculture/the-french-connection.htm"
+  ],
+  "place": {
+    "name": "New York",
+    "spoken": "New York"
   },
-  {
-   "painter": "s004_wrap",
-   "cap_y": 0.76,
-   "sea": 1.0,
-   "hi": [
-    "france",
-    "eiffel's",
-    "eiffel",
-    "raincoat"
-   ],
-   "lines": [
-    "A gift from the people of France...",
-    "engineered by Eiffel's company. Yes, that Eiffel.",
-    "And she grew her own raincoat."
-   ]
-  },
-  {
-   "painter": "end",
-   "cap_y": 0.66,
-   "hi": [
-    "follow",
-    "paris",
-    "eiffel"
-   ],
-   "lines": [
-    "Follow. Next up: why Paris keeps repainting the Eiffel Tower."
-   ],
-   "next": "EIFFEL TOWER:\nWHY REPAINT?"
-  }
- ]
+  "scenes": [
+    {
+      "painter": "s004_hook",
+      "cap_y": 0.24,
+      "sea": 1.0,
+      "hi": [
+        "green",
+        "penny",
+        "clue"
+      ],
+      "lines": [
+        "Why is New York's Statue of Liberty green?",
+        "Here's a clue: this penny."
+      ]
+    },
+    {
+      "painter": "opener",
+      "nocap": true,
+      "min_dur": 4.0,
+      "lead": 0.35,
+      "lines": [
+        "Gus Asks Why.",
+        "Tiny questions, true answers."
+      ]
+    },
+    {
+      "painter": "locator",
+      "locator": true,
+      "cap_y": 0.74,
+      "min_dur": 4.2,
+      "hi": [
+        "harbor",
+        "east",
+        "coast"
+      ],
+      "lines": [
+        "She stands in New York Harbor, on America's east coast."
+      ],
+      "map": {
+        "views": [
+          [
+            38.0,
+            -88.0,
+            42
+          ],
+          [
+            40.6,
+            -74.1,
+            5.0
+          ]
+        ],
+        "states": [
+          "New York"
+        ],
+        "pin": [
+          40.6892,
+          -74.0445
+        ],
+        "label": "STATUE OF LIBERTY",
+        "sub": "NEW YORK HARBOR",
+        "pin_at": 0.6,
+        "cy": 0.4,
+        "marks": [
+          [
+            "ATLANTIC",
+            39.3,
+            -71.8
+          ]
+        ]
+      }
+    },
+    {
+      "painter": "s004_copper",
+      "cap_y": 0.76,
+      "hi": [
+        "copper",
+        "penny",
+        "two",
+        "pennies",
+        "176,000"
+      ],
+      "lines": [
+        "Her skin is copper, the metal that makes a penny shine.",
+        "And it's only as thick as two pennies stacked.",
+        "That's 176,000 pounds of copper!"
+      ]
+    },
+    {
+      "painter": "s004_brown",
+      "cap_y": 0.74,
+      "sea": 1.0,
+      "hi": [
+        "1886",
+        "brown",
+        "penny",
+        "not",
+        "green"
+      ],
+      "lines": [
+        "In 1886, she was shiny brown, like a brand new penny.",
+        "Fresh. Shiny. Very not green."
+      ]
+    },
+    {
+      "painter": "s004_years",
+      "cap_y": 0.76,
+      "sea": 1.0,
+      "hi": [
+        "air",
+        "water",
+        "thirty",
+        "green",
+        "magic"
+      ],
+      "lines": [
+        "Then air and water slowly went to work.",
+        "It took about thirty years to turn her fully green.",
+        "Same metal, same magic."
+      ]
+    },
+    {
+      "painter": "s004_shield",
+      "cap_y": 0.74,
+      "hi": [
+        "damage",
+        "patina",
+        "protects"
+      ],
+      "lines": [
+        "And that green isn't damage.",
+        "It's a patina, a coat that protects the copper underneath."
+      ]
+    },
+    {
+      "painter": "s004_wrap",
+      "cap_y": 0.76,
+      "sea": 1.0,
+      "hi": [
+        "france",
+        "eiffel's",
+        "eiffel",
+        "raincoat"
+      ],
+      "lines": [
+        "A gift from the people of France...",
+        "engineered by Eiffel's company. Yes, that Eiffel.",
+        "And she grew her own raincoat."
+      ]
+    },
+    {
+      "painter": "end",
+      "cap_y": 0.66,
+      "hi": [
+        "follow",
+        "paris",
+        "eiffel"
+      ],
+      "lines": [
+        "Follow. Next up: why Paris keeps repainting the Eiffel Tower."
+      ],
+      "next": "EIFFEL TOWER:\nWHY REPAINT?"
+    }
+  ]
 }

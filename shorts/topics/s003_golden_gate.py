@@ -257,22 +257,22 @@ def hook(c, st):
     scenery(c, st, H * 0.40, 600, 680, cx=W * 0.55)
     # a gold "GOLDEN" sparkle that turns into a big orange "?"
     s1 = st.since(1)
-    a_gold = ease_out((st.t - 0.6) / 0.4) * (1 - ease(s1 / 0.4) if s1 >= 0 else 1)
+    a_gold = ease_out((st.t - 0.6) / 0.4) * (1 - ease(s1 / 0.25) if s1 >= 0 else 1)   # gone before ORANGE?! comes
     if a_gold > 0:
         text(c, "GOLDEN?", W * 0.55, H * 0.12, 120, fill=GOLDC, sw=16, alpha=a_gold)
         for i in range(5):
             sparkle(c, W * (0.2 + 0.15 * i), H * (0.08 + 0.05 * ((i * 7) % 3)), 30 + 10 * math.sin(st.T * 5 + i),
                     a_gold * (0.6 + 0.4 * math.sin(st.T * 6 + i * 2)))
     c.restore()
-    if s1 >= 0:
-        k = back_out(s1 / 0.35)
+    if s1 >= 0.25:
+        k = back_out((s1 - 0.25) / 0.35)
         c.save()
         c.translate(W * 0.55, H * 0.13)
         c.rotate(-0.06)
         c.scale(k, k)
         text(c, "ORANGE?!", 0, 0, 132, fill=IO, sw=18)
         c.restore()
-        cue(st, st.sstart[1], "slap")
+        cue(st, st.sstart[1] + 0.25, "slap")
     # Gus on the viewpoint hill, lower left
     viewpoint(c)
     k = back_out((st.t - 0.2) / 0.45)
@@ -404,7 +404,7 @@ def gag(c, st):
         c.restore()
     cue(st, 0.4, "pop")
     if len(st.sstart) > 1:
-        stamp(c, W * 0.70, H * 0.47, "CHECKED", pop_in(st, st.sstart[1] + 0.2, 0.25), size=70)
+        stamp(c, W * 0.30, H * 0.765, "CHECKED", pop_in(st, st.sstart[1] + 0.2, 0.25), size=70, rot=-0.06)
         cue(st, st.sstart[1] + 0.2, "slap")
 
 
@@ -442,7 +442,7 @@ def primer(c, st):
     cue(st, st.sstart[0] + 0.6, "pop")
     s0 = st.since(0)
     if s0 > 0.9:
-        label_tag(c, bx, by - 210, "keeps rust away", k=pop_in(st, st.sstart[0] + 1.2), size=34)
+        label_tag(c, bx, by - 210, "fights rust", k=pop_in(st, st.sstart[0] + 1.2), size=34)
     c.restore()
     # Irving Morrow on the left, falls in love with the colour
     s1 = st.since(1)
