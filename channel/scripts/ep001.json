@@ -802,7 +802,7 @@
       "spec": {
        "type": "globe",
        "planet": "hot_jupiter",
-       "heading": "A year: about 4 days",
+       "heading": "51 Pegasi b: a year of about 4 days",
        "zoom": [
         1.0,
         1.15
@@ -1147,7 +1147,7 @@
       150,
       105
      ],
-     "size": 0.5,
+     "size": 0.4,
      "items": [
       {
        "name": "K2-18 b",
@@ -1461,7 +1461,7 @@
       "spec": {
        "type": "globe",
        "planet": "earth",
-       "heading": "Best instruments: about 10 cm/s, at best",
+       "heading": "Today's instruments: about 10 cm/s at best",
        "zoom": [
         1.0,
         1.15

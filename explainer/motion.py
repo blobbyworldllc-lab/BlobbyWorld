@@ -918,6 +918,9 @@ class Orbits(Anim):
         if self.binary:
             sr += self.bsep
         md.ellipse([self.cx - sr, self.cy - sr, self.cx + sr, self.cy + sr], fill=255)
+        hard = Image.new("L", (W, H), 0)        # first-time viewer r21: what a name may never cover, even when no ring-free spot is left
+        hd = ImageDraw.Draw(hard)
+        hd.ellipse([self.cx - sr, self.cy - sr, self.cx + sr, self.cy + sr], fill=255)
         star_lab = _text(self.spec.get("star", "Star") if self.binary else "Star: " + self.spec.get("star", "Star"),
                          32, int(W * 0.4), fill=ACCENT, stroke=0)
         star_lab = star_lab.crop(star_lab.getbbox() or (0, 0, 1, 1))
@@ -931,8 +934,13 @@ class Orbits(Anim):
         md.rectangle([0, floor, W, H], fill=255)
         md.rectangle([0, 0, 54, H], fill=255)
         md.rectangle([W - 54, 0, W, H], fill=255)
-        md.rectangle([star_xy[0] - star_lab.width / 2 - 22, star_xy[1] - 12, star_xy[0] + star_lab.width / 2 + 22,
-                      star_xy[1] + star_lab.height + 14], fill=255)
+        for dd in (md, hd):
+            dd.rectangle([0, 0, W, top], fill=255)
+            dd.rectangle([0, floor, W, H], fill=255)
+            dd.rectangle([0, 0, 54, H], fill=255)
+            dd.rectangle([W - 54, 0, W, H], fill=255)
+            dd.rectangle([star_xy[0] - star_lab.width / 2 - 22, star_xy[1] - 12, star_xy[0] + star_lab.width / 2 + 22,
+                          star_xy[1] + star_lab.height + 14], fill=255)
         z1, tl1 = 1.08, 0.44 * (1.0 if not vert else 1.6)
         u_look = 0.6
         reqs = []
@@ -952,14 +960,17 @@ class Orbits(Anim):
         step = 6
         for key, tb, ax, ay, rr in reqs:
             hw, hh = tb.width / 2 + 12 + 8, tb.height / 2 + 4 + 8      # pill plus 8 px clear all round
-            a = (np.asarray(m) > 0).astype(np.int32)
-            ii = np.pad(a.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
             xs = np.arange(int(hw) + 1, W - int(hw) - 1, step)
             ys = np.arange(int(hh) + 1, H - int(hh) - 1, step)
             X, Y = np.meshgrid(xs, ys)
             x0, x1, y0, y1 = (X - hw).astype(int), (X + hw).astype(int), (Y - hh).astype(int), (Y + hh).astype(int)
-            busy = ii[y1, x1] - ii[y0, x1] - ii[y1, x0] + ii[y0, x0]
-            free = busy == 0
+            for mask in (m, hard):                # no ring-free spot left: then at least clear of every other name
+                a = (np.asarray(mask) > 0).astype(np.int32)
+                ii = np.pad(a.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+                busy = ii[y1, x1] - ii[y0, x1] - ii[y1, x0] + ii[y0, x0]
+                free = busy == 0
+                if free.any():
+                    break
             if not free.any():
                 continue
             if key[0] == "z":       # a zone's name sits just outside the zone's far edge, as near the top as it can
@@ -984,7 +995,8 @@ class Orbits(Anim):
                 if len(picks) >= 60:
                     break
             if picks:
-                say = self.items[key[1]][0].get("say_at") if key[0] == "p" else None
+                say = (self.items[key[1]][0].get("say_at") if key[0] == "p"
+                       else ((self.spec.get("zones") or [])[key[1]].get("at")))
                 f = self._PFPS
                 def pen(q):
                     h = self._blocked(key, q[1], q[2])
@@ -998,6 +1010,15 @@ class Orbits(Anim):
                 lx, ly = best[1], best[2]
             slots[key] = (tb, lx, ly)
             md.rectangle([lx - hw - 6, ly - hh - 6, lx + hw + 6, ly + hh + 6], fill=255)
+            hd.rectangle([lx - hw - 6, ly - hh - 6, lx + hw + 6, ly + hh + 6], fill=255)
+            if key[0] == "p":                     # first-time viewer r21: later names keep off this name's pointer
+                self.__dict__.setdefault("_pslot_tmp", {})[key[1]] = (lx, ly)
+                ts_, P_, _st = self._track()
+                h_ = self._blocked(key, lx, ly)
+                for fi in range(0, len(ts_), 3):
+                    if not h_[fi]:
+                        for dd in (md, hd):
+                            dd.line([(lx, ly), (float(P_[fi, key[1], 0]), float(P_[fi, key[1], 1]))], fill=255, width=16)
         self._slots = slots
         return slots
 
@@ -1074,6 +1095,16 @@ class Orbits(Anim):
             pad = 12 if bi < npl else 8          # render QC r18: fade before the line even grazes a disc
             q = np.clip(((b[:, 0] - lx) * vx + (b[:, 1] - ly) * vy) / L2, 0.0, 1.0)
             hit |= np.hypot(lx + q * vx - b[:, 0], ly + q * vy - b[:, 1]) < b[:, 2] + pad
+        if key[0] == "z":                         # first-time viewer r21: a zone's pointer never crosses a planet's
+            def side(ax, ay, bx, by, cx, cy):
+                return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+            for k, (plx, ply) in self.__dict__.get("_pslot_tmp", {}).items():
+                px, py = P[:, k, 0], P[:, k, 1]
+                d1, d2 = side(lx, ly, ex, ey, plx, ply), side(lx, ly, ex, ey, px, py)
+                d3, d4 = side(plx, ply, px, py, lx, ly), side(plx, ply, px, py, ex, ey)
+                cross = (d1 * d2 < 0) & (d3 * d4 < 0)
+                near = np.hypot(ex - px, ey - py) < 40
+                hit |= cross | near
         return hit
 
     def _vis(self, key):
