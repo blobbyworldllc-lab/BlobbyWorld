@@ -221,5 +221,6 @@ def locator(c, st):
     for i, (lab, lat, lon) in enumerate(m.get("marks", [])):     # small context labels (other cities, oceans)
         a = ease_out((st.t - 0.3 - 0.1 * i) / 0.4)
         x, y = v.xy(lat, lon)
+        a *= min(1.0, max(0.0, (math.hypot(x - px, y - py) - 170) / 60))   # never sit on the pin or its label
         if a > 0 and -50 < x < W + 50 and 0 < y < H:
             text(c, lab, x, y, 34, fill=(0.85, 0.92, 1.0), stroke=INK, sw=6, weight="ExtraBold", alpha=a * 0.9)

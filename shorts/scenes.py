@@ -207,8 +207,8 @@ def opener(c, st):
     for i in range(7):                             # question marks drift up around the title, every episode
         ph = i * 0.9
         x = W * (0.10 + 0.13 * i)
-        y = H * 0.92 - ((st.t * 120 + i * 170) % 700)
-        a = 0.55 * min(1, st.t / 0.4)
+        y = H * 0.97 - ((st.t * 90 + i * 130) % 480)   # below the title and pill only, never across them
+        a = 0.55 * min(1, st.t / 0.4) * max(0, min(1, (y - H * 0.72) / 60))
         c.save()
         c.translate(x, y)
         c.rotate(0.25 * math.sin(st.T * 1.5 + ph))
@@ -373,18 +373,18 @@ def codes(c, st):
     tt = (st.since(st.sent) if focus >= 0 else st.t) * SPEED
     c.save()
     camera(c, st, push=0.03)
-    sky(c, NIGHT_TOP, NIGHT_BOT, 0, H * 0.46)
+    sky(c, NIGHT_TOP, NIGHT_BOT, 0, H * 0.52)
     stars(c, st.T, 0.7)
-    hy = H * 0.44
+    hy = H * 0.50
     coast(c, hy + 4, st.T, seed=5)
-    xs = [W * 0.18, W * 0.47, W * 0.76]
+    xs = [W * 0.17, W * 0.46, W * 0.75]
     glints = []
     for i, (name, label, _) in enumerate(ROW):
         lit = focus == i
         on = light_on(name, tt) if lit else (0.3 if focus == -1 else 0.0)   # before the codes: all glow evenly
-        top = lighthouse(c, xs[i], hy + 2, 330 if focus == i else 290, "plain", lamp=on, glow_r=260)
-        beam(c, xs[i], top, math.pi, 380, on * 0.8)
-        beam(c, xs[i], top, 0, 380, on * 0.8)
+        top = lighthouse(c, xs[i], hy + 2, 420 if focus == i else 370, "plain", lamp=on, glow_r=260)
+        beam(c, xs[i], top, math.pi, 520, on * 0.9)
+        beam(c, xs[i], top, 0, 520, on * 0.9)
         glints.append((xs[i], on))
         prev = light_on(name, tt - SPEED / 30) if lit else 1.0
         if lit and on > 0.5 >= prev:
@@ -394,12 +394,12 @@ def codes(c, st):
         plate(c, xs[i], hy + 58, label, alpha=1.0 if focus in (-1, i) else 0.45, size=32)
     # code strips: 30 s of each light with a moving playhead; text on the left, right 15% kept clear
     x0, sw_, sh = 70, 800, 50
-    top = H * 0.555
+    top = H * 0.635
     c.set_source_rgba(0, 0, 0, 0.55)
-    rrect(c, x0 - 30, top - 74, sw_ + 60, 3 * 140 + 50, 28)
+    rrect(c, x0 - 30, top - 74, sw_ + 60, 3 * 112 + 50, 28)
     c.fill()
     for i, (name, label, note) in enumerate(ROW):
-        y = top + i * 140
+        y = top + i * 112
         dim = 1.0 if focus in (-1, i) else 0.35
         e = text(c, label, x0, y - 14, 38, fill=(1, 1, 1), stroke=None, sw=0, weight="ExtraBold", align="left",
                  alpha=dim)
@@ -437,9 +437,9 @@ def chart(c, st):
     coast(c, H * 0.62 + 4, st.T, seed=7)
     rate = 7.5 / 1.6                         # the stopwatch runs fast: 7.5 s of light-time in 1.6 s on screen
     gap_on = light_on("hatteras", st.t * rate) if st.t < 2.0 else 0.25   # the two flashes being timed
-    top = lighthouse(c, W * 0.925, H * 0.62 + 2, 150, "plain", lamp=gap_on, glow_r=200)
-    beam(c, W * 0.925, top, math.pi, 500, gap_on * 0.8)
-    sea(c, H * 0.62 + 10, st.T, night=True, glints=[(W * 0.925, gap_on)])
+    top = lighthouse(c, W * 0.78, H * 0.62 + 2, 150, "plain", lamp=gap_on, glow_r=200)
+    beam(c, W * 0.78, top, math.pi, 500, gap_on * 0.8)
+    sea(c, H * 0.62 + 10, st.T, night=True, glints=[(W * 0.78, gap_on)])
     c.restore()
     ship_deck(c, st, night=True)
     cx, cy, cw, ch = W * 0.47, H * 0.25, 840, 520
@@ -469,7 +469,7 @@ def chart(c, st):
     s2 = st.since(2) if len(st.sstart) > 2 else -1
     gus(c, GUS_X, GUS_Y, GUS_S, talk=st.talk, t=st.T, look=0.8, arm="up" if s2 > 0 else "down", prop="stopwatch",
         mood="smile" if s2 > 0 else "neutral", brow=0.6 if s2 > 0 else 0)
-    rx, ry = W * 0.64, H * 0.555               # the stopwatch count, then "it's Hatteras!", in one open spot
+    rx, ry = W * 0.58, H * 0.555               # the stopwatch count, then "it's Hatteras!", in one open spot
     if s2 <= 0:
         val = min(7.5, st.t * rate)
         k = 1 + 0.15 * math.sin(min(1, max(0, (st.t - 1.6) / 0.3)) * math.pi)
@@ -497,7 +497,7 @@ def chart(c, st):
 def daytime(c, st):
     c.save()
     camera(c, st, push=0.09, pan=30)
-    k = ease(st.t / 1.2)                     # night fades into day
+    k = ease(st.t / 0.35)                    # night snaps to day on the word day
     sky(c, lerp(NIGHT_TOP, DAY_TOP, k), lerp(NIGHT_BOT, DAY_BOT, k), 0, H * 0.55)
     stars(c, st.T, 1 - k)
     glow(c, W * 0.15, H * 0.10, 260, (1, 0.95, 0.7), 0.5 * k)
@@ -537,7 +537,9 @@ def paint(c, st):
         c.translate(x, hy)
         c.scale(bounce, bounce)
         c.translate(-x, -hy)
-        lighthouse(c, x, hy + 2, 380, pat if rv > 0 else "plain", lamp=0, night=False, reveal=rv)
+        unpainted = name == "currituck"            # never painted: red brick from the first frame
+        lighthouse(c, x, hy + 2, 380, pat if (rv > 0 or unpainted) else "plain", lamp=0, night=False,
+                   reveal=1.0 if unpainted else rv)
         c.restore()
         if st.at_sent(PAINT_SENT[name]):
             st.cues.append((st.t, "paint"))

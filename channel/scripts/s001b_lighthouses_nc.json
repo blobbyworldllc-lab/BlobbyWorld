@@ -82,8 +82,8 @@
         "marks": [
           [
             "ATLANTIC",
-            33.6,
-            -74.6
+            33.4,
+            -76.6
           ]
         ]
       }
@@ -217,7 +217,7 @@
         "starboard"
       ],
       "lines": [
-        "Follow. Next up: why ships say port and starboard."
+        "Follow. Next up: port versus starboard."
       ],
       "next": "PORT vs STARBOARD"
     }
