@@ -1,0 +1,292 @@
+[
+ {
+  "scene": 0,
+  "start": 0.0,
+  "dur": 9.805,
+  "kind": "shots",
+  "music": "wonder",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "This planet is Earth-sized, forty light-years away, in its star's habitable zone.",
+    0.15,
+    5.538
+   ],
+   [
+    "Let's score it against Earth.",
+    5.818,
+    7.427
+   ],
+   [
+    "Our score, not NASA's.",
+    7.707,
+    9.125
+   ]
+  ],
+  "captions": [
+   [
+    "This planet is Earth-sized,",
+    0.15,
+    2.039
+   ],
+   [
+    "forty light-years away,",
+    2.039,
+    3.649
+   ],
+   [
+    "in its star's",
+    3.649,
+    4.559
+   ],
+   [
+    "habitable zone.",
+    4.559,
+    5.768
+   ],
+   [
+    "Let's score it against Earth.",
+    5.818,
+    7.657
+   ],
+   [
+    "Our score, not NASA's.",
+    7.707,
+    9.575
+   ]
+  ]
+ },
+ {
+  "scene": 1,
+  "start": 9.805,
+  "dur": 4.0,
+  "kind": "anim",
+  "music": "sting",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Earth Score.",
+    10.855,
+    11.74
+   ]
+  ],
+  "captions": []
+ },
+ {
+  "scene": 2,
+  "start": 13.805,
+  "dur": 7.54,
+  "kind": "anim",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Size: full marks.",
+    13.955,
+    15.282
+   ],
+   [
+    "Ground: likely rocky.",
+    15.562,
+    17.039
+   ],
+   [
+    "Temperature: in the zone where liquid water could exist.",
+    17.319,
+    20.665
+   ]
+  ],
+  "captions": [
+   [
+    "Size: full marks.",
+    13.955,
+    15.512
+   ],
+   [
+    "Ground: likely rocky.",
+    15.562,
+    17.269
+   ],
+   [
+    "Temperature: in the zone",
+    17.319,
+    18.806
+   ],
+   [
+    "where liquid water could exist.",
+    18.806,
+    21.177
+   ]
+  ]
+ },
+ {
+  "scene": 3,
+  "start": 21.345,
+  "dur": 7.636,
+  "kind": "anim",
+  "music": "wonder",
+  "moment": "goosebumps",
+  "break": false,
+  "sentences": [
+   [
+    "Star: a cool red dwarf, not like our Sun.",
+    21.495,
+    24.365
+   ],
+   [
+    "That costs it.",
+    24.645,
+    25.648
+   ],
+   [
+    "Final score: eighty out of a hundred.",
+    25.928,
+    28.301
+   ]
+  ],
+  "captions": [
+   [
+    "Star: a cool red dwarf,",
+    21.495,
+    23.145
+   ],
+   [
+    "not like our Sun.",
+    23.145,
+    24.595
+   ],
+   [
+    "That costs it.",
+    24.645,
+    25.878
+   ],
+   [
+    "Final score: eighty",
+    25.928,
+    27.18
+   ],
+   [
+    "out of a hundred.",
+    27.18,
+    28.751
+   ]
+  ]
+ },
+ {
+  "scene": 4,
+  "start": 28.981,
+  "dur": 6.719,
+  "kind": "anim",
+  "music": "breakroom",
+  "moment": "share",
+  "break": true,
+  "sentences": [
+   [
+    "TRAPPIST-1 e: Eighty! I'm framing this.",
+    30.131,
+    31.65
+   ],
+   [
+    "Earth: Eighty is lovely. One hundred is also a number.",
+    32.0,
+    34.95
+   ]
+  ],
+  "captions": [
+   [
+    "Eighty! I'm framing this.",
+    30.131,
+    31.95
+   ],
+   [
+    "Eighty is lovely.",
+    32.0,
+    33.114
+   ],
+   [
+    "One hundred is also a number.",
+    33.114,
+    35.466
+   ]
+  ]
+ },
+ {
+  "scene": 5,
+  "start": 35.7,
+  "dur": 8.28,
+  "kind": "shots",
+  "music": "calm",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Next: Kepler-452 b, the one NASA called Earth's bigger, older cousin.",
+    35.85,
+    41.887
+   ],
+   [
+    "Guess its score.",
+    42.167,
+    43.3
+   ]
+  ],
+  "captions": [
+   [
+    "Next: Kepler-452 b,",
+    35.85,
+    37.588
+   ],
+   [
+    "the one NASA called",
+    37.588,
+    39.326
+   ],
+   [
+    "Earth's bigger,",
+    39.326,
+    40.698
+   ],
+   [
+    "older cousin.",
+    40.698,
+    42.117
+   ],
+   [
+    "Guess its score.",
+    42.167,
+    43.75
+   ]
+  ]
+ },
+ {
+  "scene": 6,
+  "start": 43.98,
+  "dur": 3.23,
+  "kind": "anim",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Subscribe to see the next world scored.",
+    44.13,
+    46.53
+   ]
+  ],
+  "captions": [
+   [
+    "Subscribe to see",
+    44.13,
+    45.14
+   ],
+   [
+    "the next world scored.",
+    45.14,
+    46.98
+   ]
+  ]
+ }
+]

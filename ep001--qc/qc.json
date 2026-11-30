@@ -1,0 +1,628 @@
+{
+  "video": "ep001.mp4",
+  "probe": {
+    "seconds": 651.47,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "audio": true
+  },
+  "issues": [],
+  "pictures": {
+    "black": [],
+    "frozen": []
+  },
+  "sound": {
+    "lufs": -15.9,
+    "true_peak_dbfs": -4.0,
+    "lra": 3.0,
+    "clipped_samples": 0,
+    "voice_db": -15.6,
+    "pause_db": -29.4,
+    "voice_over_music_db": 13.8,
+    "silences": [],
+    "scenes": [
+      {
+        "scene": 0,
+        "voice_db": -15.5,
+        "pause_db": -26.3,
+        "margin_db": 10.8
+      },
+      {
+        "scene": 1,
+        "voice_db": -14.8,
+        "pause_db": -41.4,
+        "margin_db": 26.6
+      },
+      {
+        "scene": 2,
+        "voice_db": -15.5,
+        "pause_db": -27.2,
+        "margin_db": 11.7
+      },
+      {
+        "scene": 3,
+        "voice_db": -15.9,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 4,
+        "voice_db": -15.7,
+        "pause_db": -27.8,
+        "margin_db": 12.1
+      },
+      {
+        "scene": 5,
+        "voice_db": -16.0,
+        "pause_db": -28.8,
+        "margin_db": 12.8
+      },
+      {
+        "scene": 6,
+        "voice_db": -13.5,
+        "pause_db": -30.9,
+        "margin_db": 17.4
+      },
+      {
+        "scene": 7,
+        "voice_db": null,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 8,
+        "voice_db": -16.5,
+        "pause_db": -27.9,
+        "margin_db": 11.4
+      },
+      {
+        "scene": 9,
+        "voice_db": -16.2,
+        "pause_db": -29.0,
+        "margin_db": 12.8
+      },
+      {
+        "scene": 10,
+        "voice_db": -16.2,
+        "pause_db": -30.2,
+        "margin_db": 14.0
+      },
+      {
+        "scene": 11,
+        "voice_db": -16.3,
+        "pause_db": -31.9,
+        "margin_db": 15.6
+      },
+      {
+        "scene": 12,
+        "voice_db": null,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 13,
+        "voice_db": -15.9,
+        "pause_db": -28.6,
+        "margin_db": 12.7
+      },
+      {
+        "scene": 14,
+        "voice_db": -15.6,
+        "pause_db": -28.6,
+        "margin_db": 13.0
+      },
+      {
+        "scene": 15,
+        "voice_db": -16.1,
+        "pause_db": -180.0,
+        "margin_db": 163.9
+      },
+      {
+        "scene": 16,
+        "voice_db": null,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 17,
+        "voice_db": -16.1,
+        "pause_db": -29.1,
+        "margin_db": 13.0
+      },
+      {
+        "scene": 18,
+        "voice_db": -15.8,
+        "pause_db": -29.0,
+        "margin_db": 13.2
+      },
+      {
+        "scene": 19,
+        "voice_db": -16.2,
+        "pause_db": -29.5,
+        "margin_db": 13.3
+      },
+      {
+        "scene": 20,
+        "voice_db": null,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 21,
+        "voice_db": -15.9,
+        "pause_db": -28.4,
+        "margin_db": 12.5
+      },
+      {
+        "scene": 22,
+        "voice_db": -16.0,
+        "pause_db": -29.0,
+        "margin_db": 13.0
+      },
+      {
+        "scene": 23,
+        "voice_db": -15.9,
+        "pause_db": -29.5,
+        "margin_db": 13.6
+      },
+      {
+        "scene": 24,
+        "voice_db": null,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 25,
+        "voice_db": -15.8,
+        "pause_db": -30.7,
+        "margin_db": 14.9
+      },
+      {
+        "scene": 26,
+        "voice_db": -16.3,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 27,
+        "voice_db": -15.7,
+        "pause_db": -30.6,
+        "margin_db": 14.9
+      },
+      {
+        "scene": 28,
+        "voice_db": null,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 29,
+        "voice_db": -15.5,
+        "pause_db": -28.3,
+        "margin_db": 12.8
+      },
+      {
+        "scene": 30,
+        "voice_db": -15.4,
+        "pause_db": -31.2,
+        "margin_db": 15.8
+      },
+      {
+        "scene": 31,
+        "voice_db": -15.6,
+        "pause_db": -31.9,
+        "margin_db": 16.3
+      },
+      {
+        "scene": 32,
+        "voice_db": -16.3,
+        "pause_db": -30.7,
+        "margin_db": 14.4
+      },
+      {
+        "scene": 33,
+        "voice_db": -15.8,
+        "pause_db": -180.0,
+        "margin_db": 164.2
+      },
+      {
+        "scene": 34,
+        "voice_db": -13.5,
+        "pause_db": -31.0,
+        "margin_db": 17.5
+      },
+      {
+        "scene": 35,
+        "voice_db": null,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 36,
+        "voice_db": -16.1,
+        "pause_db": -29.4,
+        "margin_db": 13.3
+      },
+      {
+        "scene": 37,
+        "voice_db": -16.1,
+        "pause_db": -29.6,
+        "margin_db": 13.5
+      },
+      {
+        "scene": 38,
+        "voice_db": -15.6,
+        "pause_db": -27.6,
+        "margin_db": 12.0
+      },
+      {
+        "scene": 39,
+        "voice_db": null,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 40,
+        "voice_db": -16.3,
+        "pause_db": -29.3,
+        "margin_db": 13.0
+      },
+      {
+        "scene": 41,
+        "voice_db": -16.3,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 42,
+        "voice_db": -15.9,
+        "pause_db": -28.9,
+        "margin_db": 13.0
+      },
+      {
+        "scene": 43,
+        "voice_db": null,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 44,
+        "voice_db": -15.7,
+        "pause_db": -27.5,
+        "margin_db": 11.8
+      },
+      {
+        "scene": 45,
+        "voice_db": -15.6,
+        "pause_db": -28.9,
+        "margin_db": 13.3
+      },
+      {
+        "scene": 46,
+        "voice_db": -15.2,
+        "pause_db": -28.9,
+        "margin_db": 13.7
+      },
+      {
+        "scene": 47,
+        "voice_db": -15.8,
+        "pause_db": -28.4,
+        "margin_db": 12.6
+      },
+      {
+        "scene": 48,
+        "voice_db": -15.6,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 49,
+        "voice_db": -15.2,
+        "pause_db": -30.7,
+        "margin_db": 15.5
+      },
+      {
+        "scene": 50,
+        "voice_db": -15.9,
+        "pause_db": -27.9,
+        "margin_db": 12.0
+      },
+      {
+        "scene": 51,
+        "voice_db": -15.4,
+        "pause_db": -29.0,
+        "margin_db": 13.6
+      },
+      {
+        "scene": 52,
+        "voice_db": -15.3,
+        "pause_db": -29.5,
+        "margin_db": 14.2
+      },
+      {
+        "scene": 53,
+        "voice_db": -15.1,
+        "pause_db": null,
+        "margin_db": null
+      },
+      {
+        "scene": 54,
+        "voice_db": -12.3,
+        "pause_db": -30.5,
+        "margin_db": 18.2
+      },
+      {
+        "scene": 55,
+        "voice_db": -14.4,
+        "pause_db": -30.5,
+        "margin_db": 16.1
+      },
+      {
+        "scene": 56,
+        "voice_db": -12.8,
+        "pause_db": -30.2,
+        "margin_db": 17.4
+      },
+      {
+        "scene": 57,
+        "voice_db": -13.7,
+        "pause_db": -32.4,
+        "margin_db": 18.7
+      },
+      {
+        "scene": 58,
+        "voice_db": -15.9,
+        "pause_db": -29.4,
+        "margin_db": 13.5
+      }
+    ]
+  },
+  "cuts": {
+    "scenes": 59,
+    "beats": [
+      {
+        "scene": 0,
+        "moment": "whoa",
+        "at": "0:00.0",
+        "plan": null
+      },
+      {
+        "scene": 2,
+        "moment": "brain",
+        "at": "0:15.8",
+        "plan": null
+      },
+      {
+        "scene": 3,
+        "moment": "brain",
+        "at": "0:27.4",
+        "plan": null
+      },
+      {
+        "scene": 4,
+        "moment": "brain",
+        "at": "0:33.9",
+        "plan": null
+      },
+      {
+        "scene": 5,
+        "moment": "brain",
+        "at": "1:07.8",
+        "plan": null
+      },
+      {
+        "scene": 6,
+        "moment": "laugh",
+        "at": "1:25.9",
+        "plan": null
+      },
+      {
+        "scene": 8,
+        "moment": "whoa",
+        "at": "1:42.6",
+        "plan": null
+      },
+      {
+        "scene": 9,
+        "moment": "brain",
+        "at": "1:58.5",
+        "plan": null
+      },
+      {
+        "scene": 10,
+        "moment": "brain",
+        "at": "2:16.7",
+        "plan": null
+      },
+      {
+        "scene": 13,
+        "moment": "whoa",
+        "at": "2:40.2",
+        "plan": null
+      },
+      {
+        "scene": 15,
+        "moment": "whoa",
+        "at": "3:07.9",
+        "plan": null
+      },
+      {
+        "scene": 18,
+        "moment": "laugh",
+        "at": "3:41.9",
+        "plan": null
+      },
+      {
+        "scene": 21,
+        "moment": "whoa",
+        "at": "4:09.0",
+        "plan": null
+      },
+      {
+        "scene": 22,
+        "moment": "share",
+        "at": "4:24.0",
+        "plan": null
+      },
+      {
+        "scene": 23,
+        "moment": "brain",
+        "at": "4:43.5",
+        "plan": null
+      },
+      {
+        "scene": 26,
+        "moment": "goosebumps",
+        "at": "5:20.8",
+        "plan": null
+      },
+      {
+        "scene": 29,
+        "moment": "brain",
+        "at": "5:43.4",
+        "plan": null
+      },
+      {
+        "scene": 30,
+        "moment": "whoa",
+        "at": "6:02.1",
+        "plan": null
+      },
+      {
+        "scene": 31,
+        "moment": "laugh",
+        "at": "6:12.8",
+        "plan": null
+      },
+      {
+        "scene": 33,
+        "moment": "share",
+        "at": "6:36.0",
+        "plan": null
+      },
+      {
+        "scene": 34,
+        "moment": "laugh",
+        "at": "6:47.2",
+        "plan": null
+      },
+      {
+        "scene": 37,
+        "moment": "brain",
+        "at": "7:16.3",
+        "plan": null
+      },
+      {
+        "scene": 40,
+        "moment": "whoa",
+        "at": "7:44.4",
+        "plan": null
+      },
+      {
+        "scene": 41,
+        "moment": "goosebumps",
+        "at": "8:00.4",
+        "plan": null
+      },
+      {
+        "scene": 44,
+        "moment": "whoa",
+        "at": "8:29.7",
+        "plan": null
+      },
+      {
+        "scene": 45,
+        "moment": "goosebumps",
+        "at": "8:40.4",
+        "plan": null
+      },
+      {
+        "scene": 47,
+        "moment": "share",
+        "at": "8:58.2",
+        "plan": null
+      },
+      {
+        "scene": 48,
+        "moment": "whoa",
+        "at": "9:10.6",
+        "plan": null
+      },
+      {
+        "scene": 50,
+        "moment": "goosebumps",
+        "at": "9:23.2",
+        "plan": null
+      },
+      {
+        "scene": 51,
+        "moment": "brain",
+        "at": "9:43.7",
+        "plan": null
+      },
+      {
+        "scene": 53,
+        "moment": "goosebumps",
+        "at": "10:00.4",
+        "plan": null
+      },
+      {
+        "scene": 54,
+        "moment": "laugh",
+        "at": "10:03.6",
+        "plan": null
+      },
+      {
+        "scene": 55,
+        "moment": "laugh",
+        "at": "10:12.9",
+        "plan": null
+      },
+      {
+        "scene": 56,
+        "moment": "laugh",
+        "at": "10:22.2",
+        "plan": null
+      },
+      {
+        "scene": 57,
+        "moment": "laugh",
+        "at": "10:30.1",
+        "plan": null
+      }
+    ],
+    "first_break": "1:25.9",
+    "outtakes_s": 34.9,
+    "length": "10:51.5"
+  },
+  "sheets": [
+    "every3s_01.jpg",
+    "every3s_02.jpg",
+    "every3s_03.jpg",
+    "every3s_04.jpg",
+    "every3s_05.jpg",
+    "every3s_06.jpg",
+    "every3s_07.jpg",
+    "every3s_08.jpg",
+    "every3s_09.jpg",
+    "every3s_10.jpg",
+    "every3s_11.jpg",
+    "every3s_12.jpg",
+    "every3s_13.jpg",
+    "every3s_14.jpg",
+    "cuts_01.jpg",
+    "cuts_02.jpg",
+    "cuts_03.jpg",
+    "cuts_04.jpg",
+    "cuts_05.jpg",
+    "cuts_06.jpg",
+    "cuts_07.jpg",
+    "cuts_08.jpg",
+    "breaks_01.jpg",
+    "breaks_02.jpg",
+    "breaks_03.jpg",
+    "breaks_04.jpg",
+    "breaks_05.jpg"
+  ]
+}

@@ -1,0 +1,3175 @@
+[
+ {
+  "scene": 0,
+  "start": 0.0,
+  "dur": 9.988,
+  "kind": "shots",
+  "music": "wonder",
+  "moment": "whoa",
+  "break": false,
+  "sentences": [
+   [
+    "Somewhere out there, it may rain iron.",
+    0.15,
+    2.454
+   ],
+   [
+    "Somewhere else, a year is shorter than one of our days.",
+    2.734,
+    5.982
+   ],
+   [
+    "And you live on the only planet known to have life.",
+    6.262,
+    9.308
+   ]
+  ],
+  "captions": [
+   [
+    "Somewhere out there,",
+    0.15,
+    1.395
+   ],
+   [
+    "it may rain iron.",
+    1.395,
+    2.684
+   ],
+   [
+    "Somewhere else, a year",
+    2.734,
+    4.057
+   ],
+   [
+    "is shorter than one of our days.",
+    4.057,
+    6.212
+   ],
+   [
+    "And you live on the only",
+    6.262,
+    7.724
+   ],
+   [
+    "planet known to have life.",
+    7.724,
+    9.758
+   ]
+  ]
+ },
+ {
+  "scene": 1,
+  "start": 9.988,
+  "dur": 5.853,
+  "kind": "anim",
+  "music": "sting",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Earth Score.",
+    11.838,
+    12.723
+   ],
+   [
+    "Real planets, scored against home.",
+    13.003,
+    15.162
+   ]
+  ],
+  "captions": []
+ },
+ {
+  "scene": 2,
+  "start": 15.842,
+  "dur": 11.518,
+  "kind": "shots",
+  "music": "tension",
+  "moment": "brain",
+  "break": false,
+  "sentences": [
+   [
+    "I'm Scout, a small probe a long way from home.",
+    15.992,
+    18.859
+   ],
+   [
+    "My question: is there another Earth out there, and why is it so hard to find?",
+    19.139,
+    24.253
+   ],
+   [
+    "The answer is a little embarrassing.",
+    24.533,
+    26.68
+   ]
+  ],
+  "captions": [
+   [
+    "I'm Scout, a small probe",
+    15.992,
+    17.521
+   ],
+   [
+    "a long way from home.",
+    17.521,
+    19.089
+   ],
+   [
+    "My question: is there",
+    19.139,
+    20.59
+   ],
+   [
+    "another Earth out there,",
+    20.59,
+    22.249
+   ],
+   [
+    "and why is it so hard to find?",
+    22.249,
+    24.483
+   ],
+   [
+    "The answer is a little embarrassing.",
+    24.533,
+    27.13
+   ]
+  ]
+ },
+ {
+  "scene": 3,
+  "start": 27.36,
+  "dur": 6.531,
+  "kind": "shots",
+  "music": "tension",
+  "moment": "brain",
+  "break": false,
+  "sentences": [
+   [
+    "We've found more than six thousand planets around other stars, and no true Earth twin yet.",
+    27.509,
+    33.21
+   ]
+  ],
+  "captions": [
+   [
+    "We've found more than six thousand",
+    27.509,
+    29.712
+   ],
+   [
+    "planets around other stars,",
+    29.712,
+    31.461
+   ],
+   [
+    "and no true Earth twin yet.",
+    31.461,
+    33.66
+   ]
+  ]
+ },
+ {
+  "scene": 4,
+  "start": 33.89,
+  "dur": 33.909,
+  "kind": "anim",
+  "music": "lift",
+  "moment": "brain",
+  "break": false,
+  "sentences": [
+   [
+    "So I built a scorecard, and one world on this tour ties Earth on it.",
+    34.04,
+    38.211
+   ],
+   [
+    "Four things, twenty-five points each.",
+    38.491,
+    40.72
+   ],
+   [
+    "Is it about Earth's size?",
+    41.0,
+    42.491
+   ],
+   [
+    "Up to about one and a half Earths wide gets full marks; the bigger past that, the fewer points.",
+    42.771,
+    48.629
+   ],
+   [
+    "Does it have solid ground?",
+    48.909,
+    50.408
+   ],
+   [
+    "That same line, one and a half Earths, is about where planets stop being likely rocky.",
+    50.688,
+    56.19
+   ],
+   [
+    "Is it the right temperature for liquid water?",
+    56.47,
+    58.946
+   ],
+   [
+    "And is its star like our Sun?",
+    59.225,
+    60.874
+   ],
+   [
+    "Stars close to the Sun's temperature get full marks, others fewer.",
+    61.154,
+    65.217
+   ],
+   [
+    "Earth gets all one hundred.",
+    65.497,
+    67.119
+   ]
+  ],
+  "captions": [
+   [
+    "So I built a scorecard,",
+    34.04,
+    35.494
+   ],
+   [
+    "and one world on this",
+    35.494,
+    36.821
+   ],
+   [
+    "tour ties Earth on it.",
+    36.821,
+    38.441
+   ],
+   [
+    "Four things, twenty-five points each.",
+    38.491,
+    40.95
+   ],
+   [
+    "Is it about Earth's size?",
+    41.0,
+    42.721
+   ],
+   [
+    "Up to about one and a half",
+    42.771,
+    44.426
+   ],
+   [
+    "Earths wide gets full marks;",
+    44.426,
+    46.209
+   ],
+   [
+    "the bigger past that,",
+    46.209,
+    47.546
+   ],
+   [
+    "the fewer points.",
+    47.546,
+    48.859
+   ],
+   [
+    "Does it have solid ground?",
+    48.909,
+    50.638
+   ],
+   [
+    "That same line,",
+    50.688,
+    51.683
+   ],
+   [
+    "one and a half Earths,",
+    51.683,
+    53.141
+   ],
+   [
+    "is about where planets",
+    53.141,
+    54.599
+   ],
+   [
+    "stop being likely rocky.",
+    54.599,
+    56.42
+   ],
+   [
+    "Is it the right temperature",
+    56.47,
+    57.989
+   ],
+   [
+    "for liquid water?",
+    57.989,
+    59.175
+   ],
+   [
+    "And is its star like our Sun?",
+    59.225,
+    61.104
+   ],
+   [
+    "Stars close to the Sun's",
+    61.154,
+    62.678
+   ],
+   [
+    "temperature get full marks, others fewer.",
+    62.678,
+    65.447
+   ],
+   [
+    "Earth gets all one hundred.",
+    65.497,
+    67.569
+   ]
+  ]
+ },
+ {
+  "scene": 5,
+  "start": 67.799,
+  "dur": 18.093,
+  "kind": "shots",
+  "music": "calm",
+  "moment": "brain",
+  "break": false,
+  "sentences": [
+   [
+    "Here's the trick: I score temperature as bare rock, with no air.",
+    67.949,
+    71.983
+   ],
+   [
+    "Scored that way, even Earth reads minus nineteen, because air warms a planet a lot.",
+    72.263,
+    78.154
+   ],
+   [
+    "So on my card, anything from about minus ninety to plus thirty-five counts as right for water.",
+    78.434,
+    85.212
+   ]
+  ],
+  "captions": [
+   [
+    "Here's the trick: I score",
+    67.949,
+    69.576
+   ],
+   [
+    "temperature as bare rock, with no air.",
+    69.576,
+    72.213
+   ],
+   [
+    "Scored that way,",
+    72.263,
+    73.427
+   ],
+   [
+    "even Earth reads minus nineteen,",
+    73.427,
+    75.754
+   ],
+   [
+    "because air warms a planet a lot.",
+    75.754,
+    78.384
+   ],
+   [
+    "So on my card,",
+    78.434,
+    79.465
+   ],
+   [
+    "anything from about minus ninety to plus",
+    79.465,
+    82.412
+   ],
+   [
+    "thirty-five counts as right for water.",
+    82.412,
+    85.662
+   ]
+  ]
+ },
+ {
+  "scene": 6,
+  "start": 85.892,
+  "dur": 14.532,
+  "kind": "anim",
+  "music": "breakroom",
+  "moment": "laugh",
+  "break": true,
+  "sentences": [
+   [
+    "DIRECTOR: Cut. Ten minutes, everyone.",
+    87.042,
+    89.061
+   ],
+   [
+    "Earth: Minus nineteen. On camera. Thanks, Scout.",
+    89.411,
+    92.12
+   ],
+   [
+    "Venus: Nearly Earth's size, darling. Scored as bare rock, I'd look fine for water. My real surface melts lead. Don't score me.",
+    92.47,
+    99.674
+   ]
+  ],
+  "captions": [
+   [
+    "Cut. Ten minutes, everyone.",
+    87.042,
+    89.361
+   ],
+   [
+    "Minus nineteen.",
+    89.411,
+    90.453
+   ],
+   [
+    "On camera. Thanks, Scout.",
+    90.453,
+    92.42
+   ],
+   [
+    "Nearly Earth's size, darling.",
+    92.47,
+    94.286
+   ],
+   [
+    "Scored as bare rock,",
+    94.286,
+    95.539
+   ],
+   [
+    "I'd look fine for water.",
+    95.539,
+    97.043
+   ],
+   [
+    "My real surface melts lead.",
+    97.043,
+    98.734
+   ],
+   [
+    "Don't score me.",
+    98.734,
+    100.124
+   ]
+  ]
+ },
+ {
+  "scene": 7,
+  "start": 100.424,
+  "dur": 2.2,
+  "kind": "title",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [],
+  "captions": []
+ },
+ {
+  "scene": 8,
+  "start": 102.624,
+  "dur": 15.91,
+  "kind": "shots",
+  "music": "wonder",
+  "moment": "whoa",
+  "break": false,
+  "sentences": [
+   [
+    "Let's start where the hunt began.",
+    102.774,
+    104.624
+   ],
+   [
+    "1995.",
+    104.904,
+    106.759
+   ],
+   [
+    "Two astronomers from Geneva find a planet around a star like our Sun.",
+    107.039,
+    111.739
+   ],
+   [
+    "A giant, about half as heavy as Jupiter or a bit more, with a year of about four days.",
+    112.019,
+    117.853
+   ]
+  ],
+  "captions": [
+   [
+    "Let's start where the hunt began.",
+    102.774,
+    104.854
+   ],
+   [
+    "1995.",
+    104.904,
+    106.989
+   ],
+   [
+    "Two astronomers from Geneva find a planet",
+    107.039,
+    109.873
+   ],
+   [
+    "around a star like our Sun.",
+    109.873,
+    111.969
+   ],
+   [
+    "A giant, about half as heavy",
+    112.019,
+    113.964
+   ],
+   [
+    "as Jupiter or a bit more,",
+    113.964,
+    115.7
+   ],
+   [
+    "with a year of about four days.",
+    115.7,
+    118.303
+   ]
+  ]
+ },
+ {
+  "scene": 9,
+  "start": 118.533,
+  "dur": 18.173,
+  "kind": "shots",
+  "music": "lift",
+  "moment": "brain",
+  "break": false,
+  "sentences": [
+   [
+    "Back then, nobody thought a giant could sit that close to its star.",
+    118.683,
+    122.61
+   ],
+   [
+    "They caught it by the star's wobble: the planet's pull tugs its star toward us and away, so its light shifts a little bluer, then redder.",
+    122.89,
+    131.406
+   ],
+   [
+    "It won a share of the 2019 Nobel Prize in Physics.",
+    131.686,
+    136.026
+   ]
+  ],
+  "captions": [
+   [
+    "Back then, nobody thought a giant",
+    118.683,
+    120.647
+   ],
+   [
+    "could sit that close to its star.",
+    120.647,
+    122.84
+   ],
+   [
+    "They caught it by the star's wobble:",
+    122.89,
+    125.195
+   ],
+   [
+    "the planet's pull tugs",
+    125.195,
+    126.604
+   ],
+   [
+    "its star toward us and away,",
+    126.604,
+    128.397
+   ],
+   [
+    "so its light shifts a little bluer, then redder.",
+    128.397,
+    131.636
+   ],
+   [
+    "It won a share of the 2019",
+    131.686,
+    133.989
+   ],
+   [
+    "Nobel Prize in Physics.",
+    133.989,
+    136.476
+   ]
+  ]
+ },
+ {
+  "scene": 10,
+  "start": 136.706,
+  "dur": 9.418,
+  "kind": "anim",
+  "music": "calm",
+  "moment": "brain",
+  "break": false,
+  "sentences": [
+   [
+    "Its size?",
+    136.856,
+    137.782
+   ],
+   [
+    "We measure size when a planet crosses its star and dims it.",
+    138.062,
+    141.647
+   ],
+   [
+    "51 Pegasi b never crosses from where we sit.",
+    141.927,
+    145.444
+   ]
+  ],
+  "captions": [
+   [
+    "Its size?",
+    136.856,
+    138.012
+   ],
+   [
+    "We measure size when a planet",
+    138.062,
+    139.855
+   ],
+   [
+    "crosses its star and dims it.",
+    139.855,
+    141.877
+   ],
+   [
+    "51 Pegasi b never crosses",
+    141.927,
+    143.972
+   ],
+   [
+    "from where we sit.",
+    143.972,
+    145.894
+   ]
+  ]
+ },
+ {
+  "scene": 11,
+  "start": 146.124,
+  "dur": 11.897,
+  "kind": "anim",
+  "music": "calm",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "So its size is a question mark, and earns nothing.",
+    146.274,
+    149.376
+   ],
+   [
+    "A giant like this has no solid ground, and it's far too hot.",
+    149.656,
+    153.637
+   ],
+   [
+    "Its star is a near twin of the Sun.",
+    153.917,
+    156.058
+   ],
+   [
+    "Twenty-five.",
+    156.338,
+    157.342
+   ]
+  ],
+  "captions": [
+   [
+    "So its size is a question mark,",
+    146.274,
+    148.236
+   ],
+   [
+    "and earns nothing.",
+    148.236,
+    149.606
+   ],
+   [
+    "A giant like this",
+    149.656,
+    150.823
+   ],
+   [
+    "has no solid ground,",
+    150.823,
+    152.195
+   ],
+   [
+    "and it's far too hot.",
+    152.195,
+    153.867
+   ],
+   [
+    "Its star is a near twin of the Sun.",
+    153.917,
+    156.288
+   ],
+   [
+    "Twenty-five.",
+    156.338,
+    157.792
+   ]
+  ]
+ },
+ {
+  "scene": 12,
+  "start": 158.022,
+  "dur": 2.2,
+  "kind": "title",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [],
+  "captions": []
+ },
+ {
+  "scene": 13,
+  "start": 160.222,
+  "dur": 16.159,
+  "kind": "shots",
+  "music": "wonder",
+  "moment": "whoa",
+  "break": false,
+  "sentences": [
+   [
+    "51 Pegasi b was a giant.",
+    160.372,
+    162.849
+   ],
+   [
+    "What about a smaller world, even closer to its star?",
+    163.129,
+    166.383
+   ],
+   [
+    "55 Cancri e.",
+    166.663,
+    168.224
+   ],
+   [
+    "Under twice Earth's width, and its year lasts less than eighteen hours.",
+    168.504,
+    172.806
+   ],
+   [
+    "Its day side may be an ocean of lava.",
+    173.086,
+    175.701
+   ]
+  ],
+  "captions": [
+   [
+    "51 Pegasi b was a giant.",
+    160.372,
+    163.079
+   ],
+   [
+    "What about a smaller world,",
+    163.129,
+    164.852
+   ],
+   [
+    "even closer to its star?",
+    164.852,
+    166.613
+   ],
+   [
+    "55 Cancri e.",
+    166.663,
+    168.454
+   ],
+   [
+    "Under twice Earth's width,",
+    168.504,
+    170.125
+   ],
+   [
+    "and its year lasts less",
+    170.125,
+    171.559
+   ],
+   [
+    "than eighteen hours.",
+    171.559,
+    173.036
+   ],
+   [
+    "Its day side may be",
+    173.086,
+    174.466
+   ],
+   [
+    "an ocean of lava.",
+    174.466,
+    176.151
+   ]
+  ]
+ },
+ {
+  "scene": 14,
+  "start": 176.381,
+  "dur": 11.484,
+  "kind": "anim",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Size: a bit big.",
+    176.531,
+    177.843
+   ],
+   [
+    "Solid ground: maybe, it's past one and a half Earths.",
+    178.123,
+    181.773
+   ],
+   [
+    "Star: Sun-like, full marks.",
+    182.053,
+    183.948
+   ],
+   [
+    "That's fifty-four so far.",
+    184.228,
+    185.951
+   ],
+   [
+    "Looking good.",
+    186.231,
+    187.185
+   ]
+  ],
+  "captions": [
+   [
+    "Size: a bit big.",
+    176.531,
+    178.073
+   ],
+   [
+    "Solid ground: maybe,",
+    178.123,
+    179.527
+   ],
+   [
+    "it's past one and a half Earths.",
+    179.527,
+    182.003
+   ],
+   [
+    "Star: Sun-like, full marks.",
+    182.053,
+    184.178
+   ],
+   [
+    "That's fifty-four so far.",
+    184.228,
+    186.181
+   ],
+   [
+    "Looking good.",
+    186.231,
+    187.635
+   ]
+  ]
+ },
+ {
+  "scene": 15,
+  "start": 187.865,
+  "dur": 17.754,
+  "kind": "anim",
+  "music": "drop",
+  "moment": "whoa",
+  "break": false,
+  "sentences": [
+   [
+    "Then temperature.",
+    188.015,
+    189.146
+   ],
+   [
+    "As bare rock, about seventeen hundred degrees Celsius.",
+    189.426,
+    193.052
+   ],
+   [
+    "Far too hot.",
+    193.332,
+    194.458
+   ],
+   [
+    "And that's a deal-breaker: fail ground or temperature, and a planet can't score above thirty-nine.",
+    194.738,
+    200.916
+   ],
+   [
+    "Fifty-four drops to thirty-nine.",
+    201.196,
+    203.296
+   ],
+   [
+    "Sorry, lava friend.",
+    203.576,
+    204.939
+   ]
+  ],
+  "captions": [
+   [
+    "Then temperature.",
+    188.015,
+    189.376
+   ],
+   [
+    "As bare rock, about seventeen hundred degrees Celsius.",
+    189.426,
+    193.282
+   ],
+   [
+    "Far too hot.",
+    193.332,
+    194.688
+   ],
+   [
+    "And that's a deal-breaker:",
+    194.738,
+    196.429
+   ],
+   [
+    "fail ground or temperature,",
+    196.429,
+    198.185
+   ],
+   [
+    "and a planet can't",
+    198.185,
+    199.355
+   ],
+   [
+    "score above thirty-nine.",
+    199.355,
+    201.146
+   ],
+   [
+    "Fifty-four drops to thirty-nine.",
+    201.196,
+    203.526
+   ],
+   [
+    "Sorry, lava friend.",
+    203.576,
+    205.389
+   ]
+  ]
+ },
+ {
+  "scene": 16,
+  "start": 205.619,
+  "dur": 2.2,
+  "kind": "title",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [],
+  "captions": []
+ },
+ {
+  "scene": 17,
+  "start": 207.819,
+  "dur": 14.05,
+  "kind": "shots",
+  "music": "tension",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Seventeen hundred degrees sank it.",
+    207.969,
+    209.966
+   ],
+   [
+    "WASP-76 b laughs at that.",
+    210.246,
+    212.458
+   ],
+   [
+    "One side always faces its star, and there it's above two thousand four hundred degrees Celsius.",
+    212.738,
+    218.796
+   ],
+   [
+    "Hot enough to turn iron into vapour.",
+    219.076,
+    221.188
+   ]
+  ],
+  "captions": [
+   [
+    "Seventeen hundred degrees sank it.",
+    207.969,
+    210.196
+   ],
+   [
+    "WASP-76 b laughs at that.",
+    210.246,
+    212.688
+   ],
+   [
+    "One side always faces its star,",
+    212.738,
+    214.758
+   ],
+   [
+    "and there it's above",
+    214.758,
+    216.06
+   ],
+   [
+    "two thousand four hundred degrees Celsius.",
+    216.06,
+    219.026
+   ],
+   [
+    "Hot enough to turn iron into vapour.",
+    219.076,
+    221.638
+   ]
+  ]
+ },
+ {
+  "scene": 18,
+  "start": 221.868,
+  "dur": 10.501,
+  "kind": "anim",
+  "music": "wonder",
+  "moment": "laugh",
+  "break": false,
+  "sentences": [
+   [
+    "Winds carry that iron to the cooler night side, where it condenses into drops.",
+    222.018,
+    227.113
+   ],
+   [
+    "Tonight's forecast: probably iron.",
+    227.393,
+    229.749
+   ],
+   [
+    "No umbrella survives it.",
+    230.029,
+    231.69
+   ]
+  ],
+  "captions": [
+   [
+    "Winds carry that iron",
+    222.018,
+    223.426
+   ],
+   [
+    "to the cooler night side,",
+    223.426,
+    225.102
+   ],
+   [
+    "where it condenses into drops.",
+    225.102,
+    227.343
+   ],
+   [
+    "Tonight's forecast: probably iron.",
+    227.393,
+    229.979
+   ],
+   [
+    "No umbrella survives it.",
+    230.029,
+    232.14
+   ]
+  ]
+ },
+ {
+  "scene": 19,
+  "start": 232.37,
+  "dur": 14.4,
+  "kind": "anim",
+  "music": "calm",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "No ground, and scored as bare rock, with no air, it's still nearly two thousand degrees: far too hot.",
+    232.52,
+    239.472
+   ],
+   [
+    "Fifteen, all for its star, and even that isn't full marks: its star is a bit hotter than the Sun.",
+    239.752,
+    246.089
+   ]
+  ],
+  "captions": [
+   [
+    "No ground, and scored as bare rock,",
+    232.52,
+    235.003
+   ],
+   [
+    "with no air, it's still nearly two thousand degrees: far too hot.",
+    235.003,
+    239.702
+   ],
+   [
+    "Fifteen, all for its star,",
+    239.752,
+    241.505
+   ],
+   [
+    "and even that isn't full marks:",
+    241.505,
+    243.595
+   ],
+   [
+    "its star is a bit",
+    243.595,
+    244.741
+   ],
+   [
+    "hotter than the Sun.",
+    244.741,
+    246.539
+   ]
+  ]
+ },
+ {
+  "scene": 20,
+  "start": 246.769,
+  "dur": 2.2,
+  "kind": "title",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [],
+  "captions": []
+ },
+ {
+  "scene": 21,
+  "start": 248.969,
+  "dur": 15.077,
+  "kind": "video",
+  "music": "wonder",
+  "moment": "whoa",
+  "break": false,
+  "sentences": [
+   [
+    "Cooler now, and famous.",
+    249.119,
+    250.552
+   ],
+   [
+    "K2-18 b, about a hundred and twenty light-years away.",
+    250.832,
+    255.394
+   ],
+   [
+    "In 2023, the Webb telescope found methane and carbon dioxide in its air.",
+    255.674,
+    261.783
+   ],
+   [
+    "Headlines everywhere.",
+    262.063,
+    263.367
+   ]
+  ],
+  "captions": [
+   [
+    "Cooler now, and famous.",
+    249.119,
+    250.782
+   ],
+   [
+    "K2-18 b, about a hundred and twenty",
+    250.832,
+    253.903
+   ],
+   [
+    "light-years away.",
+    253.903,
+    255.624
+   ],
+   [
+    "In 2023, the Webb telescope found",
+    255.674,
+    258.514
+   ],
+   [
+    "methane and carbon dioxide in its air.",
+    258.514,
+    262.013
+   ],
+   [
+    "Headlines everywhere.",
+    262.063,
+    263.817
+   ]
+  ]
+ },
+ {
+  "scene": 22,
+  "start": 264.047,
+  "dur": 19.433,
+  "kind": "anim",
+  "music": "calm",
+  "moment": "share",
+  "break": false,
+  "sentences": [
+   [
+    "Why the fuss?",
+    264.197,
+    265.188
+   ],
+   [
+    "It sits in its star's habitable zone.",
+    265.468,
+    267.757
+   ],
+   [
+    "That just means the right distance from a star for liquid water, if everything else works out.",
+    268.037,
+    273.633
+   ],
+   [
+    "It doesn't mean anything lives there.",
+    273.913,
+    276.02
+   ],
+   [
+    "Its star is a red dwarf, smaller and cooler than our Sun, so that zone sits much closer in.",
+    276.3,
+    282.8
+   ]
+  ],
+  "captions": [
+   [
+    "Why the fuss?",
+    264.197,
+    265.418
+   ],
+   [
+    "It sits in its star's habitable zone.",
+    265.468,
+    267.987
+   ],
+   [
+    "That just means the right distance",
+    268.037,
+    270.105
+   ],
+   [
+    "from a star for liquid water,",
+    270.105,
+    271.869
+   ],
+   [
+    "if everything else works out.",
+    271.869,
+    273.863
+   ],
+   [
+    "It doesn't mean anything lives there.",
+    273.913,
+    276.25
+   ],
+   [
+    "Its star is a red dwarf,",
+    276.3,
+    278.052
+   ],
+   [
+    "smaller and cooler than our Sun,",
+    278.052,
+    280.389
+   ],
+   [
+    "so that zone sits much closer in.",
+    280.389,
+    283.25
+   ]
+  ]
+ },
+ {
+  "scene": 23,
+  "start": 283.48,
+  "dur": 17.421,
+  "kind": "anim",
+  "music": "calm",
+  "moment": "brain",
+  "break": false,
+  "sentences": [
+   [
+    "Temperature: right for water, full marks.",
+    283.63,
+    286.226
+   ],
+   [
+    "The catch: it's more than twice Earth's width, so size earns almost nothing.",
+    286.506,
+    291.131
+   ],
+   [
+    "Too big to be rocky, so no solid ground: a deal-breaker.",
+    291.411,
+    295.345
+   ],
+   [
+    "And a red dwarf earns only five.",
+    295.625,
+    297.813
+   ],
+   [
+    "Thirty-four, already under the cap.",
+    298.093,
+    300.221
+   ]
+  ],
+  "captions": [
+   [
+    "Temperature: right for water, full marks.",
+    283.63,
+    286.456
+   ],
+   [
+    "The catch: it's more",
+    286.506,
+    287.756
+   ],
+   [
+    "than twice Earth's width,",
+    287.756,
+    289.319
+   ],
+   [
+    "so size earns almost nothing.",
+    289.319,
+    291.361
+   ],
+   [
+    "Too big to be rocky,",
+    291.411,
+    292.842
+   ],
+   [
+    "so no solid ground: a deal-breaker.",
+    292.842,
+    295.575
+   ],
+   [
+    "And a red dwarf earns only five.",
+    295.625,
+    298.043
+   ],
+   [
+    "Thirty-four, already under the cap.",
+    298.093,
+    300.671
+   ]
+  ]
+ },
+ {
+  "scene": 24,
+  "start": 300.901,
+  "dur": 2.2,
+  "kind": "title",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [],
+  "captions": []
+ },
+ {
+  "scene": 25,
+  "start": 303.101,
+  "dur": 17.704,
+  "kind": "anim",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Too big again.",
+    303.251,
+    304.285
+   ],
+   [
+    "Next, a giant with a twist.",
+    304.565,
+    306.374
+   ],
+   [
+    "Kepler-16 b circles two stars at once.",
+    306.654,
+    309.663
+   ],
+   [
+    "Sounds like science fiction, but in 2011 it became the first clear case of a real planet like that.",
+    309.943,
+    317.262
+   ],
+   [
+    "Its year is two hundred twenty-nine days.",
+    317.542,
+    320.124
+   ]
+  ],
+  "captions": [
+   [
+    "Too big again.",
+    303.251,
+    304.515
+   ],
+   [
+    "Next, a giant with a twist.",
+    304.565,
+    306.604
+   ],
+   [
+    "Kepler-16 b circles two stars at once.",
+    306.654,
+    309.893
+   ],
+   [
+    "Sounds like science fiction,",
+    309.943,
+    312.078
+   ],
+   [
+    "but in 2011 it became",
+    312.078,
+    313.679
+   ],
+   [
+    "the first clear case",
+    313.679,
+    315.204
+   ],
+   [
+    "of a real planet like that.",
+    315.204,
+    317.492
+   ],
+   [
+    "Its year is two hundred twenty-nine days.",
+    317.542,
+    320.574
+   ]
+  ]
+ },
+ {
+  "scene": 26,
+  "start": 320.804,
+  "dur": 6.0,
+  "kind": "anim",
+  "music": "wonder",
+  "moment": "goosebumps",
+  "break": false,
+  "sentences": [
+   [
+    "From its cloud tops, you'd watch two suns cross the sky.",
+    320.954,
+    324.717
+   ]
+  ],
+  "captions": [
+   [
+    "From its cloud tops,",
+    320.954,
+    322.323
+   ],
+   [
+    "you'd watch two suns cross the sky.",
+    322.323,
+    325.167
+   ]
+  ]
+ },
+ {
+  "scene": 27,
+  "start": 326.804,
+  "dur": 14.378,
+  "kind": "anim",
+  "music": "calm",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "It's even the right temperature for water, and its main star earns fifteen.",
+    326.954,
+    331.595
+   ],
+   [
+    "But it's a gas giant about Saturn's size.",
+    331.875,
+    334.356
+   ],
+   [
+    "Its points add up to forty, but no ground is a deal-breaker, so it's held at thirty-nine.",
+    334.636,
+    340.503
+   ]
+  ],
+  "captions": [
+   [
+    "It's even the right temperature for water,",
+    326.954,
+    329.588
+   ],
+   [
+    "and its main star earns fifteen.",
+    329.588,
+    331.825
+   ],
+   [
+    "But it's a gas giant",
+    331.875,
+    333.115
+   ],
+   [
+    "about Saturn's size.",
+    333.115,
+    334.586
+   ],
+   [
+    "Its points add up to forty,",
+    334.636,
+    336.457
+   ],
+   [
+    "but no ground is a deal-breaker,",
+    336.457,
+    338.615
+   ],
+   [
+    "so it's held at thirty-nine.",
+    338.615,
+    340.953
+   ]
+  ]
+ },
+ {
+  "scene": 28,
+  "start": 341.183,
+  "dur": 2.2,
+  "kind": "title",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [],
+  "captions": []
+ },
+ {
+  "scene": 29,
+  "start": 343.383,
+  "dur": 18.755,
+  "kind": "shots",
+  "music": "tension",
+  "moment": "brain",
+  "break": false,
+  "sentences": [
+   [
+    "Five worlds.",
+    343.533,
+    344.583
+   ],
+   [
+    "Every one too hot or too big.",
+    344.863,
+    346.851
+   ],
+   [
+    "That's not bad luck.",
+    347.131,
+    348.439
+   ],
+   [
+    "Remember our question?",
+    348.719,
+    350.05
+   ],
+   [
+    "Why is another Earth so hard to find?",
+    350.33,
+    352.653
+   ],
+   [
+    "It's how we look.",
+    352.933,
+    354.036
+   ],
+   [
+    "About three in four planets were found by watching a star dim a tiny bit as a planet passes in front of it.",
+    354.316,
+    361.458
+   ]
+  ],
+  "captions": [
+   [
+    "Five worlds.",
+    343.533,
+    344.813
+   ],
+   [
+    "Every one too hot or too big.",
+    344.863,
+    347.081
+   ],
+   [
+    "That's not bad luck.",
+    347.131,
+    348.669
+   ],
+   [
+    "Remember our question?",
+    348.719,
+    350.28
+   ],
+   [
+    "Why is another Earth",
+    350.33,
+    351.621
+   ],
+   [
+    "so hard to find?",
+    351.621,
+    352.883
+   ],
+   [
+    "It's how we look.",
+    352.933,
+    354.266
+   ],
+   [
+    "About three in four planets",
+    354.316,
+    356.17
+   ],
+   [
+    "were found by watching a star",
+    356.17,
+    358.162
+   ],
+   [
+    "dim a tiny bit as a planet",
+    358.162,
+    359.947
+   ],
+   [
+    "passes in front of it.",
+    359.947,
+    361.908
+   ]
+  ]
+ },
+ {
+  "scene": 30,
+  "start": 362.138,
+  "dur": 10.648,
+  "kind": "anim",
+  "music": "calm",
+  "moment": "whoa",
+  "break": false,
+  "sentences": [
+   [
+    "Big planets block more light.",
+    362.288,
+    364.083
+   ],
+   [
+    "Close planets pass in front more often.",
+    364.363,
+    366.656
+   ],
+   [
+    "So the hunt catches big, close, hot worlds first.",
+    366.936,
+    370.156
+   ],
+   [
+    "Call them the loud planets.",
+    370.436,
+    372.107
+   ]
+  ],
+  "captions": [
+   [
+    "Big planets block more light.",
+    362.288,
+    364.313
+   ],
+   [
+    "Close planets pass in front more often.",
+    364.363,
+    366.886
+   ],
+   [
+    "So the hunt catches big,",
+    366.936,
+    368.546
+   ],
+   [
+    "close, hot worlds first.",
+    368.546,
+    370.386
+   ],
+   [
+    "Call them the loud planets.",
+    370.436,
+    372.557
+   ]
+  ]
+ },
+ {
+  "scene": 31,
+  "start": 372.787,
+  "dur": 10.566,
+  "kind": "anim",
+  "music": "calm",
+  "moment": "laugh",
+  "break": false,
+  "sentences": [
+   [
+    "Nearly one in five came from the wobble a planet puts on its star.",
+    372.937,
+    377.305
+   ],
+   [
+    "Earth tugs the Sun by about nine centimetres a second.",
+    377.585,
+    380.921
+   ],
+   [
+    "You walk faster than that.",
+    381.201,
+    382.672
+   ]
+  ],
+  "captions": [
+   [
+    "Nearly one in five came from the",
+    372.937,
+    375.087
+   ],
+   [
+    "wobble a planet puts on its star.",
+    375.087,
+    377.535
+   ],
+   [
+    "Earth tugs the Sun by about nine",
+    377.585,
+    379.599
+   ],
+   [
+    "centimetres a second.",
+    379.599,
+    381.151
+   ],
+   [
+    "You walk faster than that.",
+    381.201,
+    383.122
+   ]
+  ]
+ },
+ {
+  "scene": 32,
+  "start": 383.352,
+  "dur": 12.693,
+  "kind": "shots",
+  "music": "tension",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Our best instruments are only just reaching that, not reliably yet.",
+    383.502,
+    387.818
+   ],
+   [
+    "And from far away, an Earth-like orbit lines up to pass in front of its star about one time in two hundred.",
+    388.098,
+    395.365
+   ]
+  ],
+  "captions": [
+   [
+    "Our best instruments are",
+    383.502,
+    385.096
+   ],
+   [
+    "only just reaching that,",
+    385.096,
+    386.689
+   ],
+   [
+    "not reliably yet.",
+    386.689,
+    388.048
+   ],
+   [
+    "And from far away,",
+    388.098,
+    389.356
+   ],
+   [
+    "an Earth-like orbit lines up",
+    389.356,
+    391.312
+   ],
+   [
+    "to pass in front of its star",
+    391.312,
+    393.269
+   ],
+   [
+    "about one time in two hundred.",
+    393.269,
+    395.815
+   ]
+  ]
+ },
+ {
+  "scene": 33,
+  "start": 396.045,
+  "dur": 11.129,
+  "kind": "anim",
+  "music": "drop",
+  "moment": "share",
+  "break": false,
+  "sentences": [
+   [
+    "So aliens with our tools would probably miss Earth too.",
+    396.195,
+    399.711
+   ],
+   [
+    "That's the embarrassing part.",
+    399.991,
+    401.52
+   ],
+   [
+    "The galaxy isn't hiding Earths.",
+    401.8,
+    403.659
+   ],
+   [
+    "Our tools just find the loud planets first.",
+    403.939,
+    406.494
+   ]
+  ],
+  "captions": [
+   [
+    "So aliens with our tools",
+    396.195,
+    397.758
+   ],
+   [
+    "would probably miss Earth too.",
+    397.758,
+    399.941
+   ],
+   [
+    "That's the embarrassing part.",
+    399.991,
+    401.75
+   ],
+   [
+    "The galaxy isn't hiding Earths.",
+    401.8,
+    403.889
+   ],
+   [
+    "Our tools just find",
+    403.939,
+    405.095
+   ],
+   [
+    "the loud planets first.",
+    405.095,
+    406.944
+   ]
+  ]
+ },
+ {
+  "scene": 34,
+  "start": 407.174,
+  "dur": 13.433,
+  "kind": "anim",
+  "music": "breakroom",
+  "moment": "laugh",
+  "break": true,
+  "sentences": [
+   [
+    "DIRECTOR: Cut. Take five.",
+    408.324,
+    409.788
+   ],
+   [
+    "Jupiter: Obviously, aliens with our tools would spot me first.",
+    410.138,
+    413.49
+   ],
+   [
+    "Neptune: Has anyone seen my script? It's very windy where I live.",
+    413.84,
+    416.967
+   ],
+   [
+    "DIRECTOR: Neptune, you're not in this episode.",
+    417.317,
+    419.857
+   ]
+  ],
+  "captions": [
+   [
+    "Cut. Take five.",
+    408.324,
+    410.088
+   ],
+   [
+    "Obviously, aliens with our tools",
+    410.138,
+    412.201
+   ],
+   [
+    "would spot me first.",
+    412.201,
+    413.79
+   ],
+   [
+    "Has anyone seen my script?",
+    413.84,
+    415.318
+   ],
+   [
+    "It's very windy where I live.",
+    415.318,
+    417.267
+   ],
+   [
+    "Neptune, you're not in this episode.",
+    417.317,
+    420.307
+   ]
+  ]
+ },
+ {
+  "scene": 35,
+  "start": 420.607,
+  "dur": 2.2,
+  "kind": "title",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [],
+  "captions": []
+ },
+ {
+  "scene": 36,
+  "start": 422.807,
+  "dur": 13.531,
+  "kind": "shots",
+  "music": "wonder",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "So let's skip the loud ones and find quieter worlds.",
+    422.957,
+    426.189
+   ],
+   [
+    "LHS 1140 b, about forty-nine light-years away.",
+    426.469,
+    431.854
+   ],
+   [
+    "A year of about twenty-five days, around a red dwarf.",
+    432.134,
+    435.658
+   ]
+  ],
+  "captions": [
+   [
+    "So let's skip the loud ones",
+    422.957,
+    424.668
+   ],
+   [
+    "and find quieter worlds.",
+    424.668,
+    426.419
+   ],
+   [
+    "LHS 1140 b,",
+    426.469,
+    427.785
+   ],
+   [
+    "about forty-nine light-years away.",
+    427.785,
+    432.084
+   ],
+   [
+    "A year of about twenty-five days,",
+    432.134,
+    434.371
+   ],
+   [
+    "around a red dwarf.",
+    434.371,
+    436.108
+   ]
+  ]
+ },
+ {
+  "scene": 37,
+  "start": 436.338,
+  "dur": 11.777,
+  "kind": "shots",
+  "music": "calm",
+  "moment": "brain",
+  "break": false,
+  "sentences": [
+   [
+    "It's about 1.7 times Earth's width, but lighter than a rocky planet that big should be.",
+    436.488,
+    442.713
+   ],
+   [
+    "So it might hold lots of water, maybe as ice, maybe with an ocean.",
+    442.993,
+    447.435
+   ]
+  ],
+  "captions": [
+   [
+    "It's about 1.7 times Earth's width,",
+    436.488,
+    439.052
+   ],
+   [
+    "but lighter than a rocky",
+    439.052,
+    440.809
+   ],
+   [
+    "planet that big should be.",
+    440.809,
+    442.943
+   ],
+   [
+    "So it might hold lots of water,",
+    442.993,
+    445.145
+   ],
+   [
+    "maybe as ice,",
+    445.145,
+    446.047
+   ],
+   [
+    "maybe with an ocean.",
+    446.047,
+    447.885
+   ]
+  ]
+ },
+ {
+  "scene": 38,
+  "start": 448.115,
+  "dur": 14.045,
+  "kind": "anim",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Right for water, and no deal-breakers.",
+    448.265,
+    450.744
+   ],
+   [
+    "But it's a bit big, ground is only a maybe, and its star is a red dwarf.",
+    451.024,
+    455.872
+   ],
+   [
+    "Sixty-three, our first final score above fifty.",
+    456.152,
+    459.403
+   ],
+   [
+    "Can we find one Earth's size?",
+    459.683,
+    461.48
+   ]
+  ],
+  "captions": [
+   [
+    "Right for water,",
+    448.265,
+    449.337
+   ],
+   [
+    "and no deal-breakers.",
+    449.337,
+    450.974
+   ],
+   [
+    "But it's a bit big,",
+    451.024,
+    452.34
+   ],
+   [
+    "ground is only a maybe,",
+    452.34,
+    453.933
+   ],
+   [
+    "and its star is a red dwarf.",
+    453.933,
+    456.102
+   ],
+   [
+    "Sixty-three, our first",
+    456.152,
+    457.707
+   ],
+   [
+    "final score above fifty.",
+    457.707,
+    459.633
+   ],
+   [
+    "Can we find one Earth's size?",
+    459.683,
+    461.93
+   ]
+  ]
+ },
+ {
+  "scene": 39,
+  "start": 462.16,
+  "dur": 2.2,
+  "kind": "title",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [],
+  "captions": []
+ },
+ {
+  "scene": 40,
+  "start": 464.36,
+  "dur": 16.081,
+  "kind": "shots",
+  "music": "wonder",
+  "moment": "whoa",
+  "break": false,
+  "sentences": [
+   [
+    "In 2014, NASA announced Kepler-186 f, the first Earth-size planet found in a star's habitable zone.",
+    464.51,
+    473.831
+   ],
+   [
+    "It's more than five hundred light-years away, and its year is about a hundred and thirty days.",
+    474.111,
+    479.762
+   ]
+  ],
+  "captions": [
+   [
+    "In 2014, NASA announced Kepler-186 f,",
+    464.51,
+    468.066
+   ],
+   [
+    "the first Earth-size planet",
+    468.066,
+    470.66
+   ],
+   [
+    "found in a star's habitable zone.",
+    470.66,
+    474.061
+   ],
+   [
+    "It's more than five hundred",
+    474.111,
+    475.788
+   ],
+   [
+    "light-years away,",
+    475.788,
+    476.843
+   ],
+   [
+    "and its year is about a hundred and thirty days.",
+    476.843,
+    480.274
+   ]
+  ]
+ },
+ {
+  "scene": 41,
+  "start": 480.442,
+  "dur": 7.421,
+  "kind": "anim",
+  "music": "wonder",
+  "moment": "goosebumps",
+  "break": false,
+  "sentences": [
+   [
+    "Stand there at noon, and NASA says its star would look only as bright as our Sun an hour before sunset.",
+    480.592,
+    487.183
+   ]
+  ],
+  "captions": [
+   [
+    "Stand there at noon,",
+    480.592,
+    481.91
+   ],
+   [
+    "and NASA says its star would",
+    481.91,
+    483.756
+   ],
+   [
+    "look only as bright as our Sun",
+    483.756,
+    485.733
+   ],
+   [
+    "an hour before sunset.",
+    485.733,
+    487.633
+   ]
+  ]
+ },
+ {
+  "scene": 42,
+  "start": 487.863,
+  "dur": 19.67,
+  "kind": "anim",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Earth-size, likely rocky.",
+    488.013,
+    489.698
+   ],
+   [
+    "As bare rock it's about minus ninety-six, just past the cold edge of our water range, so it loses one point.",
+    489.978,
+    497.582
+   ],
+   [
+    "And its star is a red dwarf.",
+    497.862,
+    499.7
+   ],
+   [
+    "Seventy-nine.",
+    499.98,
+    501.089
+   ],
+   [
+    "Best on the tour, but it's more than five hundred light-years away.",
+    501.369,
+    505.411
+   ],
+   [
+    "Anything closer?",
+    505.691,
+    506.853
+   ]
+  ],
+  "captions": [
+   [
+    "Earth-size, likely rocky.",
+    488.013,
+    489.928
+   ],
+   [
+    "As bare rock it's about minus ninety-six,",
+    489.978,
+    492.947
+   ],
+   [
+    "just past the cold edge",
+    492.947,
+    494.613
+   ],
+   [
+    "of our water range,",
+    494.613,
+    495.989
+   ],
+   [
+    "so it loses one point.",
+    495.989,
+    497.812
+   ],
+   [
+    "And its star is a red dwarf.",
+    497.862,
+    499.93
+   ],
+   [
+    "Seventy-nine.",
+    499.98,
+    501.319
+   ],
+   [
+    "Best on the tour,",
+    501.369,
+    502.426
+   ],
+   [
+    "but it's more than five hundred",
+    502.426,
+    504.354
+   ],
+   [
+    "light-years away.",
+    504.354,
+    505.641
+   ],
+   [
+    "Anything closer?",
+    505.691,
+    507.303
+   ]
+  ]
+ },
+ {
+  "scene": 43,
+  "start": 507.533,
+  "dur": 2.2,
+  "kind": "title",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [],
+  "captions": []
+ },
+ {
+  "scene": 44,
+  "start": 509.733,
+  "dur": 10.663,
+  "kind": "anim",
+  "music": "lift",
+  "moment": "whoa",
+  "break": false,
+  "sentences": [
+   [
+    "Much closer.",
+    509.883,
+    510.886
+   ],
+   [
+    "Forty light-years away, a tiny red star has seven planets.",
+    511.166,
+    515.372
+   ],
+   [
+    "TRAPPIST-1 e is about Earth's size, in the habitable zone.",
+    515.652,
+    519.716
+   ]
+  ],
+  "captions": [
+   [
+    "Much closer.",
+    509.883,
+    511.116
+   ],
+   [
+    "Forty light-years away,",
+    511.166,
+    512.863
+   ],
+   [
+    "a tiny red star has seven planets.",
+    512.863,
+    515.602
+   ],
+   [
+    "TRAPPIST-1 e is about Earth's size,",
+    515.652,
+    518.148
+   ],
+   [
+    "in the habitable zone.",
+    518.148,
+    520.166
+   ]
+  ]
+ },
+ {
+  "scene": 45,
+  "start": 520.396,
+  "dur": 10.983,
+  "kind": "anim",
+  "music": "wonder",
+  "moment": "goosebumps",
+  "break": false,
+  "sentences": [
+   [
+    "Earth-size, likely rocky, right for water.",
+    520.546,
+    523.429
+   ],
+   [
+    "Three full bars.",
+    523.709,
+    524.951
+   ],
+   [
+    "Only the red dwarf costs it.",
+    525.231,
+    526.881
+   ],
+   [
+    "Eighty, one point ahead of Kepler-186 f.",
+    527.161,
+    530.699
+   ]
+  ],
+  "captions": [
+   [
+    "Earth-size, likely rocky,",
+    520.546,
+    522.304
+   ],
+   [
+    "right for water.",
+    522.304,
+    523.659
+   ],
+   [
+    "Three full bars.",
+    523.709,
+    525.181
+   ],
+   [
+    "Only the red dwarf costs it.",
+    525.231,
+    527.111
+   ],
+   [
+    "Eighty, one point ahead of Kepler-186 f.",
+    527.161,
+    531.149
+   ]
+  ]
+ },
+ {
+  "scene": 46,
+  "start": 531.379,
+  "dur": 6.792,
+  "kind": "anim",
+  "music": "calm",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "We still don't know if it has air.",
+    531.529,
+    533.36
+   ],
+   [
+    "Webb is looking.",
+    533.64,
+    534.755
+   ],
+   [
+    "That's the question that would change everything.",
+    535.035,
+    537.491
+   ]
+  ],
+  "captions": [
+   [
+    "We still don't know if it has air.",
+    531.529,
+    533.59
+   ],
+   [
+    "Webb is looking.",
+    533.64,
+    534.985
+   ],
+   [
+    "That's the question",
+    535.035,
+    536.007
+   ],
+   [
+    "that would change everything.",
+    536.007,
+    537.941
+   ]
+  ]
+ },
+ {
+  "scene": 47,
+  "start": 538.171,
+  "dur": 12.436,
+  "kind": "anim",
+  "music": "wonder",
+  "moment": "share",
+  "break": false,
+  "sentences": [
+   [
+    "Say it does.",
+    538.321,
+    539.244
+   ],
+   [
+    "Here's your postcard.",
+    539.524,
+    540.866
+   ],
+   [
+    "You'd weigh about eighty percent of what you weigh at home, a year lasts six days, and the star would look about four times wider than our Sun.",
+    541.146,
+    549.927
+   ]
+  ],
+  "captions": [
+   [
+    "Say it does.",
+    538.321,
+    539.474
+   ],
+   [
+    "Here's your postcard.",
+    539.524,
+    541.096
+   ],
+   [
+    "You'd weigh about eighty percent",
+    541.146,
+    543.167
+   ],
+   [
+    "of what you weigh at home,",
+    543.167,
+    544.81
+   ],
+   [
+    "a year lasts six days,",
+    544.81,
+    546.199
+   ],
+   [
+    "and the star would look about four",
+    546.199,
+    548.347
+   ],
+   [
+    "times wider than our Sun.",
+    548.347,
+    550.377
+   ]
+  ]
+ },
+ {
+  "scene": 48,
+  "start": 550.607,
+  "dur": 4.147,
+  "kind": "anim",
+  "music": "wonder",
+  "moment": "whoa",
+  "break": false,
+  "sentences": [
+   [
+    "And its neighbour planets can look bigger than our Moon does to us.",
+    550.757,
+    554.074
+   ]
+  ],
+  "captions": [
+   [
+    "And its neighbour planets can look",
+    550.757,
+    552.465
+   ],
+   [
+    "bigger than our Moon does to us.",
+    552.465,
+    554.524
+   ]
+  ]
+ },
+ {
+  "scene": 49,
+  "start": 554.754,
+  "dur": 8.424,
+  "kind": "anim",
+  "music": "calm",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Here's the league table so far.",
+    554.904,
+    556.784
+   ],
+   [
+    "Kepler-186 f has asked for a recount.",
+    557.064,
+    560.455
+   ],
+   [
+    "But one slot is still empty.",
+    560.735,
+    562.497
+   ]
+  ],
+  "captions": [
+   [
+    "Here's the league table so far.",
+    554.904,
+    557.014
+   ],
+   [
+    "Kepler-186 f has asked for a recount.",
+    557.064,
+    560.685
+   ],
+   [
+    "But one slot is still empty.",
+    560.735,
+    562.947
+   ]
+  ]
+ },
+ {
+  "scene": 50,
+  "start": 563.177,
+  "dur": 20.485,
+  "kind": "anim",
+  "music": "wonder",
+  "moment": "goosebumps",
+  "break": false,
+  "sentences": [
+   [
+    "Kepler-62 f, about a thousand light-years away.",
+    563.327,
+    567.039
+   ],
+   [
+    "A bit wider than Earth, but still under one and a half Earths, so full marks for size, and likely rocky.",
+    567.319,
+    573.975
+   ],
+   [
+    "Right for water, with a star close enough to the Sun's to count as Sun-like.",
+    574.255,
+    578.982
+   ],
+   [
+    "It maxes out the card.",
+    579.262,
+    580.825
+   ],
+   [
+    "One hundred, tied with Earth.",
+    581.105,
+    582.983
+   ]
+  ],
+  "captions": [
+   [
+    "Kepler-62 f, about a thousand",
+    563.327,
+    565.668
+   ],
+   [
+    "light-years away.",
+    565.668,
+    567.269
+   ],
+   [
+    "A bit wider than Earth,",
+    567.319,
+    568.85
+   ],
+   [
+    "but still under",
+    568.85,
+    569.848
+   ],
+   [
+    "one and a half Earths,",
+    569.848,
+    571.313
+   ],
+   [
+    "so full marks for size,",
+    571.313,
+    572.843
+   ],
+   [
+    "and likely rocky.",
+    572.843,
+    574.205
+   ],
+   [
+    "Right for water,",
+    574.255,
+    575.277
+   ],
+   [
+    "with a star close enough",
+    575.277,
+    576.81
+   ],
+   [
+    "to the Sun's to count as Sun-like.",
+    576.81,
+    579.212
+   ],
+   [
+    "It maxes out the card.",
+    579.262,
+    581.055
+   ],
+   [
+    "One hundred, tied with Earth.",
+    581.105,
+    583.433
+   ]
+  ]
+ },
+ {
+  "scene": 51,
+  "start": 583.663,
+  "dur": 7.905,
+  "kind": "anim",
+  "music": "calm",
+  "moment": "brain",
+  "break": false,
+  "sentences": [
+   [
+    "But a perfect card still isn't a twin.",
+    583.813,
+    585.953
+   ],
+   [
+    "Our card sees four things.",
+    586.233,
+    587.908
+   ],
+   [
+    "It can't see air, water, or anything living.",
+    588.188,
+    590.888
+   ]
+  ],
+  "captions": [
+   [
+    "But a perfect card",
+    583.813,
+    584.854
+   ],
+   [
+    "still isn't a twin.",
+    584.854,
+    586.183
+   ],
+   [
+    "Our card sees four things.",
+    586.233,
+    588.138
+   ],
+   [
+    "It can't see air,",
+    588.188,
+    589.255
+   ],
+   [
+    "water, or anything living.",
+    589.255,
+    591.338
+   ]
+  ]
+ },
+ {
+  "scene": 52,
+  "start": 591.568,
+  "dur": 8.81,
+  "kind": "anim",
+  "music": "calm",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "So, is there another Earth?",
+    591.718,
+    593.316
+   ],
+   [
+    "Probably, yes.",
+    593.596,
+    594.711
+   ],
+   [
+    "We just can't prove it yet.",
+    594.991,
+    596.468
+   ],
+   [
+    "Earth is still the only world we know has life.",
+    596.748,
+    599.699
+   ]
+  ],
+  "captions": [
+   [
+    "So, is there another Earth?",
+    591.718,
+    593.546
+   ],
+   [
+    "Probably, yes.",
+    593.596,
+    594.941
+   ],
+   [
+    "We just can't prove it yet.",
+    594.991,
+    596.698
+   ],
+   [
+    "Earth is still the only",
+    596.748,
+    598.223
+   ],
+   [
+    "world we know has life.",
+    598.223,
+    600.149
+   ]
+  ]
+ },
+ {
+  "scene": 53,
+  "start": 600.379,
+  "dur": 3.2,
+  "kind": "anim",
+  "music": "lift",
+  "moment": "goosebumps",
+  "break": false,
+  "sentences": [
+   [
+    "Until we can, Earth still wins.",
+    600.529,
+    602.546
+   ]
+  ],
+  "captions": [
+   [
+    "Until we can, Earth still wins.",
+    600.529,
+    603.063
+   ]
+  ]
+ },
+ {
+  "scene": 54,
+  "start": 603.579,
+  "dur": 9.367,
+  "kind": "anim",
+  "music": "breakroom",
+  "moment": "laugh",
+  "break": true,
+  "sentences": [
+   [
+    "DIRECTOR: You're up, e. Hit your mark.",
+    604.529,
+    606.568
+   ],
+   [
+    "TRAPPIST-1 e: Which one? There are seven of us.",
+    606.918,
+    608.577
+   ],
+   [
+    "DIRECTOR: The habitable-zone one.",
+    608.927,
+    610.709
+   ],
+   [
+    "TRAPPIST-1 e: That's three of us.",
+    611.059,
+    612.195
+   ]
+  ],
+  "captions": [
+   [
+    "You're up, e.",
+    604.529,
+    605.511
+   ],
+   [
+    "Hit your mark.",
+    605.511,
+    606.868
+   ],
+   [
+    "Which one? There are seven of us.",
+    606.918,
+    608.877
+   ],
+   [
+    "The habitable-zone one.",
+    608.927,
+    611.009
+   ],
+   [
+    "That's three of us.",
+    611.059,
+    612.645
+   ]
+  ]
+ },
+ {
+  "scene": 55,
+  "start": 612.945,
+  "dur": 9.262,
+  "kind": "anim",
+  "music": "breakroom",
+  "moment": "laugh",
+  "break": true,
+  "sentences": [
+   [
+    "51 Pegasi b: I got two astronomers half a Nobel Prize.",
+    614.095,
+    617.801
+   ],
+   [
+    "DIRECTOR: And twenty-five points.",
+    618.151,
+    619.821
+   ],
+   [
+    "51 Pegasi b: Don't say the number!",
+    620.171,
+    621.457
+   ]
+  ],
+  "captions": [
+   [
+    "I got two astronomers",
+    614.095,
+    616.041
+   ],
+   [
+    "half a Nobel Prize.",
+    616.041,
+    618.101
+   ],
+   [
+    "And twenty-five points.",
+    618.151,
+    620.121
+   ],
+   [
+    "Don't say the number!",
+    620.171,
+    621.907
+   ]
+  ]
+ },
+ {
+  "scene": 56,
+  "start": 622.207,
+  "dur": 7.904,
+  "kind": "anim",
+  "music": "breakroom",
+  "moment": "laugh",
+  "break": true,
+  "sentences": [
+   [
+    "Neptune: Okay. Got my lines right here.",
+    623.357,
+    624.92
+   ],
+   [
+    "Neptune: And they're gone.",
+    625.27,
+    626.103
+   ],
+   [
+    "DIRECTOR: Neptune. Again. Not in this episode.",
+    626.453,
+    629.361
+   ]
+  ],
+  "captions": [
+   [
+    "Okay. Got my lines right here.",
+    623.357,
+    625.22
+   ],
+   [
+    "And they're gone.",
+    625.27,
+    626.403
+   ],
+   [
+    "Neptune. Again.",
+    626.453,
+    627.736
+   ],
+   [
+    "Not in this episode.",
+    627.736,
+    629.897
+   ]
+  ]
+ },
+ {
+  "scene": 57,
+  "start": 630.111,
+  "dur": 8.349,
+  "kind": "anim",
+  "music": "breakroom",
+  "moment": "laugh",
+  "break": true,
+  "sentences": [
+   [
+    "Pluto: Hi! Is this the planet episode?",
+    631.261,
+    633.415
+   ],
+   [
+    "DIRECTOR: It's the exoplanet episode.",
+    633.765,
+    636.083
+   ],
+   [
+    "Pluto: So, still no.",
+    636.433,
+    637.71
+   ]
+  ],
+  "captions": [
+   [
+    "Hi! Is this the planet episode?",
+    631.261,
+    633.715
+   ],
+   [
+    "It's the exoplanet episode.",
+    633.765,
+    636.383
+   ],
+   [
+    "So, still no.",
+    636.433,
+    638.16
+   ]
+  ]
+ },
+ {
+  "scene": 58,
+  "start": 638.46,
+  "dur": 12.0,
+  "kind": "shots",
+  "music": "lift",
+  "moment": null,
+  "break": false,
+  "sentences": [
+   [
+    "Next time: Kepler-452 b, the planet NASA once called Earth's bigger, older cousin.",
+    638.61,
+    645.646
+   ],
+   [
+    "Guess its score in the comments, and subscribe so you don't miss it.",
+    645.926,
+    649.64
+   ]
+  ],
+  "captions": [
+   [
+    "Next time: Kepler-452 b,",
+    638.61,
+    640.748
+   ],
+   [
+    "the planet NASA once",
+    640.748,
+    642.529
+   ],
+   [
+    "called Earth's bigger,",
+    642.529,
+    644.489
+   ],
+   [
+    "older cousin.",
+    644.489,
+    645.876
+   ],
+   [
+    "Guess its score in the comments,",
+    645.926,
+    647.7
+   ],
+   [
+    "and subscribe so you don't miss it.",
+    647.7,
+    650.09
+   ]
+  ]
+ }
+]

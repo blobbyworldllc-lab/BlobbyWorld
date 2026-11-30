@@ -1,0 +1,167 @@
+{
+  "long": {
+    "file": "out/ep001.mp4",
+    "seconds": 651.5,
+    "chapters": [
+      [
+        100.42366666666666,
+        "Stop 1: 51 Pegasi b"
+      ],
+      [
+        158.021625,
+        "Stop 2: 55 Cancri e"
+      ],
+      [
+        205.61854166666666,
+        "Stop 3: WASP-76 b"
+      ],
+      [
+        246.76941666666664,
+        "Stop 4: K2-18 b"
+      ],
+      [
+        300.90054166666664,
+        "Stop 5: Kepler-16 b"
+      ],
+      [
+        341.18291666666664,
+        "Why so hard to find?"
+      ],
+      [
+        420.60704166666665,
+        "Stop 6: LHS 1140 b"
+      ],
+      [
+        462.1604583333333,
+        "Stop 7: Kepler-186 f"
+      ],
+      [
+        507.5331666666666,
+        "Stop 8: TRAPPIST-1 e"
+      ]
+    ],
+    "qc_issues": []
+  },
+  "facts": {
+    "total": 6473,
+    "transit_share": 0.7415417889695659,
+    "rv_share": 0.18600339873319943,
+    "imaging": 99,
+    "microlensing": 296,
+    "kepler": 2787,
+    "tess": 1027,
+    "share_period_under_10d": 0.4819296811120196,
+    "share_between_earth_and_neptune": 0.5201619181068037,
+    "first_year": 1992,
+    "share_score_75_plus": 0.02131932643287502,
+    "count_score_75_plus": 138,
+    "count_score_90_plus": 10,
+    "count_score_100": 2,
+    "best_score": 100,
+    "as_of": "2026-11-30",
+    "score:Earth": 100,
+    "score:51 Peg b": 25,
+    "pl_bmasse:51 Peg b": 193.87532827,
+    "pl_orbper:51 Peg b": 4.2307966,
+    "score:55 Cnc e": 39,
+    "pl_orbper:55 Cnc e": 0.7365474,
+    "pl_rade:55 Cnc e": 1.875,
+    "pl_eqt:55 Cnc e": 1958.0,
+    "score:WASP-76 b": 15,
+    "score:K2-18 b": 34,
+    "pl_eqt:WASP-76 b": 2228.0,
+    "pl_eqt:K2-18 b": 284.0,
+    "pl_rade:K2-18 b": 2.37,
+    "sy_dist:K2-18 b": 38.0266,
+    "score:Kepler-16 b": 39,
+    "pl_orbper:Kepler-16 b": 228.776,
+    "score:LHS 1140 b": 63,
+    "sy_dist:LHS 1140 b": 14.9861,
+    "pl_orbper:LHS 1140 b": 24.73723,
+    "pl_rade:LHS 1140 b": 1.73,
+    "score:Kepler-186 f": 79,
+    "sy_dist:Kepler-186 f": 177.594,
+    "pl_orbper:Kepler-186 f": 129.9441,
+    "pl_rade:Kepler-16 b": 8.4493,
+    "score:TRAPPIST-1 e": 80,
+    "gravity:TRAPPIST-1 e": 0.8175803402646502,
+    "star_width:TRAPPIST-1 e": 4.075213675213675,
+    "sy_dist:TRAPPIST-1 e": 12.42988881,
+    "pl_orbper:TRAPPIST-1 e": 6.101013,
+    "score:Kepler-62 f": 100,
+    "sy_dist:Kepler-62 f": 300.874,
+    "pl_eqt:51 Peg b": 1328.93,
+    "pl_eqt:Kepler-186 f": 177.0,
+    "pl_rade:Kepler-62 f": 1.41,
+    "pl_eqt:Kepler-62 f": 208.0
+  },
+  "short": {
+    "file": "out/ep001--short.mp4",
+    "seconds": 48.2,
+    "chapters": [],
+    "qc_issues": []
+  },
+  "stats": {
+    "minutes": 10.9,
+    "scenes": 59,
+    "kinds": {
+      "shots": 14,
+      "anim": 35,
+      "title": 9,
+      "video": 1
+    },
+    "facts": {
+      "total": 6473,
+      "transit_share": 0.7415417889695659,
+      "rv_share": 0.18600339873319943,
+      "imaging": 99,
+      "microlensing": 296,
+      "kepler": 2787,
+      "tess": 1027,
+      "share_period_under_10d": 0.4819296811120196,
+      "share_between_earth_and_neptune": 0.5201619181068037,
+      "first_year": 1992,
+      "share_score_75_plus": 0.02131932643287502,
+      "count_score_75_plus": 138,
+      "count_score_90_plus": 10,
+      "count_score_100": 2,
+      "best_score": 100,
+      "as_of": "2026-11-30",
+      "score:Earth": 100,
+      "score:51 Peg b": 25,
+      "pl_bmasse:51 Peg b": 193.87532827,
+      "pl_orbper:51 Peg b": 4.2307966,
+      "score:55 Cnc e": 39,
+      "pl_orbper:55 Cnc e": 0.7365474,
+      "pl_rade:55 Cnc e": 1.875,
+      "pl_eqt:55 Cnc e": 1958.0,
+      "score:WASP-76 b": 15,
+      "score:K2-18 b": 34,
+      "pl_eqt:WASP-76 b": 2228.0,
+      "pl_eqt:K2-18 b": 284.0,
+      "pl_rade:K2-18 b": 2.37,
+      "sy_dist:K2-18 b": 38.0266,
+      "score:Kepler-16 b": 39,
+      "pl_orbper:Kepler-16 b": 228.776,
+      "score:LHS 1140 b": 63,
+      "sy_dist:LHS 1140 b": 14.9861,
+      "pl_orbper:LHS 1140 b": 24.73723,
+      "pl_rade:LHS 1140 b": 1.73,
+      "score:Kepler-186 f": 79,
+      "sy_dist:Kepler-186 f": 177.594,
+      "pl_orbper:Kepler-186 f": 129.9441,
+      "pl_rade:Kepler-16 b": 8.4493,
+      "score:TRAPPIST-1 e": 80,
+      "gravity:TRAPPIST-1 e": 0.8175803402646502,
+      "star_width:TRAPPIST-1 e": 4.075213675213675,
+      "sy_dist:TRAPPIST-1 e": 12.42988881,
+      "pl_orbper:TRAPPIST-1 e": 6.101013,
+      "score:Kepler-62 f": 100,
+      "sy_dist:Kepler-62 f": 300.874,
+      "pl_eqt:51 Peg b": 1328.93,
+      "pl_eqt:Kepler-186 f": 177.0,
+      "pl_rade:Kepler-62 f": 1.41,
+      "pl_eqt:Kepler-62 f": 208.0
+    }
+  }
+}
