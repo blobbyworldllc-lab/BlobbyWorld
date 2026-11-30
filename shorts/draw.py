@@ -521,16 +521,16 @@ def text(c, s, x, y, size, fill=(1, 1, 1), stroke=INK, sw=10, weight="Black", al
     return e
 
 
-def caption(c, words, y, pop=1.0, size=96, hi=()):
+def caption(c, words, y, pop=1.0, size=96, hi=(), maxw=860, cx=W * 0.47):
     """Big Shorts captions: 1-3 words, white with a heavy outline; highlighted words in yellow."""
     s = " ".join(words)
     e = text_size(c, s, size)
-    while e.x_advance > W - 120 and size > 50:
+    while e.x_advance > maxw and size > 50:
         size -= 6
         e = text_size(c, s, size)
     c.save()
     k = 0.82 + 0.18 * back_out(pop)
-    c.translate(W / 2, y)
+    c.translate(cx, y)
     c.scale(k, k)
     x = -e.x_advance / 2
     for i, w in enumerate(words):
@@ -557,29 +557,3 @@ def pill(c, x, y, s, size=40, bg=(0.07, 0.07, 0.09), fg=(1, 1, 1), alpha=1.0, we
     c.fill()
     text(c, s, x, y + size * 0.36, size, fill=fg, stroke=None, sw=0, weight=weight, alpha=alpha)
     return pw, ph
-
-
-def badge(c, x, y, k, alpha=1.0):
-    """Channel opener badge: mini Gus head + channel name, inside a yellow pill."""
-    if k <= 0.001 or alpha <= 0.001:
-        return
-    c.save()
-    c.translate(x, y)
-    c.scale(k, k)
-    c.push_group()
-    c.set_source_rgb(1, 0.86, 0.18)
-    rrect(c, -300, -66, 600, 132, 66)
-    c.fill()
-    c.save()
-    rrect(c, -300, -66, 600, 132, 66)
-    c.clip()
-    gus(c, -215, 18, 0.5, mood="smile")
-    c.restore()
-    c.set_source_rgb(*INK)
-    c.set_line_width(8)
-    rrect(c, -300, -66, 600, 132, 66)
-    c.stroke()
-    text(c, "WHY THOUGH?", 55, 20, 56, fill=INK, stroke=None, sw=0)
-    c.pop_group_to_source()
-    c.paint_with_alpha(alpha)
-    c.restore()

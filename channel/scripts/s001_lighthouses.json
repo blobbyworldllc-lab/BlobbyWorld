@@ -1,7 +1,7 @@
 {
  "id": "s001",
- "title": "Every lighthouse is secretly saying its own name",
- "description": "On North Carolina's Outer Banks, the Graveyard of the Atlantic, every lighthouse got its own blink for the night and its own paint job for the day, so a captain could tell exactly which one they were looking at.\n\nSources: National Park Service, Cape Hatteras National Seashore (Aids to Navigation FAQs; Cape Hatteras Light Station), Bodie Island Lighthouse, Cape Lookout National Seashore.\n\nAnimated with code. Narration is an AI voice.",
+ "title": "Why is every lighthouse here dressed differently?",
+ "description": "On North Carolina's Outer Banks, the Graveyard of the Atlantic, every lighthouse got its own blink for the night and its own paint job for the day, so a captain could tell which one they were looking at.\n\nSources: National Park Service (Cape Hatteras National Seashore: aids to navigation FAQ, Cape Hatteras Light Station, Bodie Island Lighthouse; Cape Lookout National Seashore) and the U.S. Coast Guard Light List, Volume II.\n\nAnimated with code. Narration is an AI voice.",
  "tags": [
   "lighthouse",
   "outer banks",
@@ -16,37 +16,49 @@
   "https://www.nps.gov/caha/learn/historyculture/aidtonavigationfaqs.htm",
   "https://www.nps.gov/caha/planyourvisit/chls.htm",
   "https://www.nps.gov/places/000/bodie-island-lighthouse.htm",
-  "https://www.nps.gov/calo/"
+  "https://www.nps.gov/calo/",
+  "https://www.navcen.uscg.gov/light-list"
  ],
  "scenes": [
   {
    "painter": "hook",
-   "cap_y": 0.7,
+   "cap_y": 0.17,
    "hi": [
-    "name",
-    "listen"
+    "dressed",
+    "differently",
+    "lives"
    ],
    "lines": [
-    "Every lighthouse on this coast is quietly saying its own name.",
-    "You just have to know how to listen."
+    "Why is every lighthouse on this coast dressed differently?",
+    "Sailors' lives depended on it."
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Why Though.",
+    "Tiny questions, true answers."
    ]
   },
   {
    "painter": "map",
-   "cap_y": 0.66,
+   "cap_y": 0.75,
    "hi": [
+    "nickname",
     "graveyard",
     "atlantic"
    ],
-   "badge": true,
    "lines": [
-    "North Carolina's Outer Banks have a nickname.",
+    "Because this coast has a nickname.",
     "The Graveyard of the Atlantic."
    ]
   },
   {
    "painter": "deck",
-   "cap_y": 0.26,
+   "cap_y": 0.2,
    "hi": [
     "captain",
     "pitch",
@@ -54,60 +66,59 @@
     "which"
    ],
    "lines": [
-    "Picture it.",
-    "You're the captain, it's pitch black, and the whole coast looks the same.",
-    "You spot a lighthouse.",
-    "But... which one?"
+    "You're the captain. It's pitch black, and every tower looks the same.",
+    "Which one is it?"
    ]
   },
   {
    "painter": "codes",
-   "cap_y": 0.17,
+   "cap_y": 0.2,
    "hi": [
     "trick",
-    "code",
+    "blink",
     "seven",
     "fifteen",
-    "twenty-two"
+    "pause"
    ],
    "lines": [
     "The trick?",
     "Each one got its own blink.",
-    "Cape Hatteras flashes once every seven and a half seconds.",
-    "Cape Lookout, once every fifteen.",
-    "And Bodie Island? On, off, on... then dark for twenty-two and a half seconds."
+    "Hatteras: one flash every seven and a half seconds.",
+    "Lookout: one every fifteen.",
+    "Bodie Island? Blink, blink... then a long dark pause."
    ]
   },
   {
    "painter": "chart",
-   "cap_y": 0.565,
+   "cap_y": 0.44,
    "hi": [
     "gap",
     "chart",
-    "exactly"
+    "which",
+    "where"
    ],
    "lines": [
     "Time the gap.",
     "Check your chart.",
-    "Now you know exactly where you are."
+    "Now you know which light it is, and roughly where you are."
    ]
   },
   {
    "painter": "day",
-   "cap_y": 0.68,
+   "cap_y": 0.17,
    "hi": [
-    "daytime",
+    "day",
     "off",
-    "apart"
+    "which"
    ],
    "lines": [
-    "But in daytime, the lights were usually off.",
-    "So how do you tell them apart?"
+    "But by day, the lights were off.",
+    "So... which one is it?"
    ]
   },
   {
    "painter": "paint",
-   "cap_y": 0.7,
+   "cap_y": 0.68,
    "hi": [
     "paint",
     "spirals",
@@ -118,8 +129,8 @@
    ],
    "lines": [
     "Paint.",
-    "Cape Hatteras got spirals.",
-    "Cape Lookout, a checkerboard of diamonds.",
+    "Hatteras got spirals.",
+    "Lookout, a checkerboard of diamonds.",
     "Bodie Island, horizontal bands.",
     "And Currituck Beach?",
     "Plain red brick."
@@ -127,14 +138,15 @@
   },
   {
    "painter": "gag",
-   "cap_y": 0.2,
+   "cap_y": 0.15,
    "hi": [
-    "look"
+    "bold"
    ],
+   "lead": 0.2,
    "lines": [
-    "Which, to be fair, is also a look."
-   ],
-   "lead": 0.25
+    "They just... didn't paint it.",
+    "Bold."
+   ]
   },
   {
    "painter": "wrap",
@@ -152,13 +164,14 @@
   },
   {
    "painter": "end",
-   "cap_y": 0.82,
+   "cap_y": 0.66,
    "hi": [
     "follow",
-    "whys"
+    "port",
+    "starboard"
    ],
    "lines": [
-    "Follow for more tiny whys."
+    "Follow. Next up: why ships say port and starboard."
    ]
   }
  ]

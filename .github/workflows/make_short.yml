@@ -33,7 +33,7 @@ jobs:
           [ -z "$s" ] && s=$(ls channel/scripts/*.json | sort | tail -1 | xargs basename)
           id=$(python -c "import json,sys;print(json.load(open('channel/scripts/$s'))['id'])")
           python shorts/make_short.py "channel/scripts/$s" --out "out/$id"
-          rm -rf "out/$id/tts_cache" out/*/*.png
+          rm -rf "out/$id/tts_cache" "out/$id/mix.wav" out/*/*.png
           ls -la "out/$id"
       - uses: actions/upload-artifact@v4
         with:

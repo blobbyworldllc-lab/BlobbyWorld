@@ -22,7 +22,7 @@ import cairo
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from draw import H, W, back_out, badge, caption, ease_out  # noqa: E402
+from draw import H, W, caption  # noqa: E402
 from scenes import PAINTERS, SceneTime  # noqa: E402
 import tts  # noqa: E402
 
@@ -50,7 +50,7 @@ def narrate(script: dict, cache: Path):
             durs.append(len(a) / SR)
             pieces.append((start + cur, a))
             cur += len(a) / SR + (0.30 if line.rstrip().endswith(("?", "...")) or len(line.split()) == 1 else 0.12)
-        dur = cur - 0.12 + tail
+        dur = max(cur - 0.12 + tail, sc.get("min_dur", 0.0))
         scenes.append({**sc, "start": start, "dur": dur, "sstart": starts, "sdur": durs})
         t += dur
     total = t
@@ -76,13 +76,18 @@ def caption_chunks(scenes: list) -> list:
     """Split every line into 1-3 word chunks, timed by letters within the line's audio."""
     chunks = []
     for sc in scenes:
+        if sc.get("nocap"):
+            continue
         hi = tuple(w.lower() for w in sc.get("hi", ()))
         for line, s0, d in zip(sc["lines"], sc["sstart"], sc["sdur"]):
             words = line.split()
             groups, g = [], []
             for w in words:
+                if g and len(" ".join(g + [w])) > 18:       # keep chunks short enough for full-size captions
+                    groups.append(g)
+                    g = []
                 g.append(w)
-                if len(g) == 3 or w.endswith((",", ".", "?", "!", ":")) or (len(g) == 2 and len(" ".join(g)) > 14):
+                if len(g) == 3 or w.endswith((",", ".", "?", "!", ":")) or (len(g) >= 2 and len(" ".join(g)) > 14):
                     groups.append(g)
                     g = []
             if g:
@@ -91,12 +96,15 @@ def caption_chunks(scenes: list) -> list:
             t = sc["start"] + s0
             for x in groups:
                 dt = d * (len(" ".join(x)) + 2) / total
-                chunks.append({"t0": t, "t1": t + dt, "words": x, "hi": hi, "y": sc.get("cap_y", 0.66)})
+                chunks.append({"t0": t, "t1": t + dt, "words": x, "hi": hi, "y": sc.get("cap_y", 0.66),
+                               "end": sc["start"] + sc["dur"]})
                 t += dt
     # hold each chunk until the next one starts (no flicker in short gaps)
     for a, b in zip(chunks, chunks[1:]):
         if 0 < b["t0"] - a["t1"] < 0.45:
             a["t1"] = b["t0"]
+    for ch in chunks:                                # a caption never runs over a cut
+        ch["t1"] = min(ch["t1"], ch["end"] - 1 / FPS)
     return chunks
 
 
@@ -128,9 +136,6 @@ def render_frame(i: int):
     c = cairo.Context(surf)
     c.set_antialias(cairo.ANTIALIAS_BEST)
     PAINTERS[sc["painter"]](c, st)
-    if sc.get("badge"):                              # channel opener, right after the hook
-        a = min(1.0, max(0.0, (2.6 - t) / 0.3))
-        badge(c, W / 2, 150, back_out(t / 0.4), alpha=a)
     for ch in _G["chunks"]:
         if ch["t0"] <= T < ch["t1"]:
             caption(c, ch["words"], H * ch["y"], pop=(T - ch["t0"]) / 0.16, hi=ch["hi"])
@@ -174,6 +179,25 @@ def sfx(name: str, rng) -> np.ndarray:
             out[j] = y
         shape = np.sin(np.pi * x) ** (1.5 if name == "whoosh" else 0.6)
         return (0.30 if name == "whoosh" else 0.20) * out * shape
+    if name == "sting":                              # channel sting: quick rising arpeggio + bell
+        out = np.zeros(int(SR * 1.4), np.float32)
+        for j, f in enumerate((523, 659, 784, 1047)):
+            n = int(SR * 0.9)
+            x = np.arange(n) / SR
+            tone = (np.sin(2 * np.pi * f * x) + 0.3 * np.sin(4 * np.pi * f * x)) * _env(n, 0.004, 0.25)
+            i0 = int(j * 0.09 * SR)
+            out[i0:i0 + n] += 0.16 * tone[:len(out) - i0]
+        return out + np.pad(sfx("bell0", rng), (int(0.36 * SR), 0))[:len(out)] * 0.8
+    if name == "bubble":
+        out = np.zeros(int(SR * 0.5), np.float32)
+        for j in range(5):
+            n = int(SR * 0.06)
+            x = np.arange(n) / SR
+            f = 300 + 180 * rng.random()
+            b = np.sin(2 * np.pi * (f * x + 2500 * x * x)) * _env(n, 0.002, 0.02)
+            i0 = int((0.05 + j * 0.08 + 0.03 * rng.random()) * SR)
+            out[i0:i0 + n] += 0.12 * b
+        return out
     if name == "slap":
         n = int(SR * 0.25)
         x = np.arange(n) / SR
@@ -247,7 +271,7 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
     # sea is loud only in outdoor scenes
     seag = np.zeros(n, np.float32)
     for sc in scenes:
-        g = 0.0 if sc["painter"] in ("chart", "end", "map") else 1.0
+        g = 0.0 if sc["painter"] in ("opener", "end", "map") else 1.0
         seag[int(sc["start"] * SR):int((sc["start"] + sc["dur"]) * SR)] = g
     seag = np.convolve(seag, np.ones(SR // 4) / (SR // 4), mode="same")
     # duck the music under the voice
