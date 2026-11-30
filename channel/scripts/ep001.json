@@ -243,13 +243,13 @@
    "fact": "pl_eqt:WASP-76 b",
    "op": ">",
    "value": 2073,
-   "said": "as bare rock nearly two thousand degrees"
+   "said": "nearly two thousand degrees"
   },
   {
    "fact": "pl_eqt:WASP-76 b",
    "op": "<",
    "value": 2273,
-   "said": "as bare rock nearly two thousand degrees"
+   "said": "nearly two thousand degrees"
   },
   {
    "fact": "pl_eqt:K2-18 b",
@@ -617,6 +617,7 @@
      "name": "Earth",
      "planet": "earth",
      "plain_temp": true,
+     "foil_kicker": "Would lose points:",
      "foils": [
       {
        "row": null,
@@ -1076,7 +1077,7 @@
    "moment": "laugh"
   },
   {
-   "narration": "No ground, and even as bare rock it's nearly two thousand degrees: far too hot. Fifteen, all for its star, and even that isn't full marks: its star is a bit hotter than the Sun.",
+   "narration": "No ground, and scored as bare rock, with no air, it's still nearly two thousand degrees: far too hot. Fifteen, all for its star, and even that isn't full marks: its star is a bit hotter than the Sun.",
    "sources": [
     "s1"
    ],

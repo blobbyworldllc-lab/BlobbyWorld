@@ -774,6 +774,12 @@ def cue_items(sc: dict):
                         n = seen.get((key, round(t, 2)), 0)       # same cue word: stagger the pops 0.25 s apart
                         seen[(key, round(t, 2))] = n + 1
                         it[out] = max(0.0, t - off - 0.1) + 0.25 * n
+        if sp.get("type") == "orbits":   # first-time viewer r18: when each planet's name is spoken in this shot
+            for it in sp.get("items", []) or []:
+                if it.get("name") and not it.get("nolabel"):
+                    t = _word_time(sc["sentences"], [it["name"]])
+                    if t is not None and t - off > -1.0:
+                        it["say_at"] = max(0.0, t - off)
         if sp.get("line_on"):
             ts = [_word_time(sc["sentences"], [w]) for w in sp["line_on"]]
             sp["line_at"] = [None if t is None else max(0.3, t - off - 0.1) for t in ts]

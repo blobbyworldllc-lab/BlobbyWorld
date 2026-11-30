@@ -880,7 +880,7 @@ class Orbits(Anim):
             im.alpha_composite(layer)
             ImageDraw.Draw(im, "RGBA").ellipse([self.cx - r1, self.cy - r1 * self.tilt, self.cx + r1, self.cy + r1 * self.tilt],
                                                outline=col + (int(200 * a),), width=2)
-            tb = _text(zn["label"], 26, int(self.W * 0.3), fill=col, stroke=0)
+            tb = _text(zn["label"], 32, int(self.W * 0.3), fill=col, stroke=0)
             tb.putalpha(tb.getchannel("A").point(lambda v: int(v * a)))
             y = self.cy - r1 * self.tilt - tb.height - 14                         # above the band's far edge
             if self.spec.get("title"):                                         # render QC: never under the title or the star line
@@ -919,7 +919,7 @@ class Orbits(Anim):
             sr += self.bsep
         md.ellipse([self.cx - sr, self.cy - sr, self.cx + sr, self.cy + sr], fill=255)
         star_lab = _text(self.spec.get("star", "Star") if self.binary else "Star: " + self.spec.get("star", "Star"),
-                         26, int(W * 0.4), fill=ACCENT, stroke=0)
+                         32, int(W * 0.4), fill=ACCENT, stroke=0)
         star_lab = star_lab.crop(star_lab.getbbox() or (0, 0, 1, 1))
         if self.spec.get("title"):
             star_xy = (self.cx, self.heading_bottom(self.spec["title"], 0.05) + 10)
@@ -941,11 +941,11 @@ class Orbits(Anim):
                 continue
             ph = p0 + w * self.dur * u_look + 0.35 * ease(u_look)
             ax, ay = self.cx + r * z1 * math.cos(ph), self.cy + r * z1 * tl1 * math.sin(ph)
-            tb = _text(it["name"], 28 if not vert else 32, int(W * 0.25), stroke=0)
+            tb = _text(it["name"], 34 if not vert else 38, int(W * 0.25), stroke=0)
             reqs.append((("p", k), tb.crop(tb.getbbox() or (0, 0, 1, 1)), ax, ay, r * z1))
         for zi, zn in enumerate(zones):
             col = tuple(zn.get("color", (90, 220, 140)))
-            tb = _text(zn["label"], 26, int(W * 0.3), fill=col, stroke=0)
+            tb = _text(zn["label"], 32, int(W * 0.3), fill=col, stroke=0)
             rr = zn["frac"][1] * far_r * z1
             reqs.append((("z", zi), tb.crop(tb.getbbox() or (0, 0, 1, 1)), self.cx, self.cy - rr * tl1, rr))
         slots = {}
@@ -970,6 +970,32 @@ class Orbits(Anim):
             cost = np.where(free, cost, np.inf)
             j = np.unravel_index(np.argmin(cost), cost.shape)
             lx, ly = float(X[j]), float(Y[j])
+            # first-time viewer r18: among the good spots, take one whose pointer is hidden least (it hides
+            # whenever its straight line would cross a star or another planet)
+            order = np.argsort(cost, axis=None)[:4000]
+            picks = []
+            for o in order:
+                c = float(cost.flat[o])
+                if not np.isfinite(c):
+                    break
+                x_, y_ = float(X.flat[o]), float(Y.flat[o])
+                if all(math.hypot(x_ - px, y_ - py) > 36 for _, px, py in picks):
+                    picks.append((c, x_, y_))
+                if len(picks) >= 60:
+                    break
+            if picks:
+                say = self.items[key[1]][0].get("say_at") if key[0] == "p" else None
+                f = self._PFPS
+                def pen(q):
+                    h = self._blocked(key, q[1], q[2])
+                    v = 900.0 * float(h.mean())
+                    if say is not None:            # above all, the pointer shows while the name is being said
+                        a_, b_ = int(max(0.0, say - 0.4) * f), int((say + 2.2) * f) + 1
+                        if b_ > a_ and a_ < len(h):
+                            v += 6000.0 * float(h[a_:b_].mean())
+                    return q[0] + v
+                best = min(picks, key=pen)
+                lx, ly = best[1], best[2]
             slots[key] = (tb, lx, ly)
             md.rectangle([lx - hw - 6, ly - hh - 6, lx + hw + 6, ly + hh + 6], fill=255)
         self._slots = slots
@@ -1001,31 +1027,109 @@ class Orbits(Anim):
                      (self.cx + rb * math.cos(ph), self.cy + rb * tl * math.sin(ph), rad(self.star_b))]
         return out, stars
 
-    def _pointer_clear(self, k, t):
-        """first-time viewer r17: a name's pointer never runs through a star or another planet. 1 = clear path,
-        fading to 0 over 0.3 s around any moment the straight line would cross one."""
-        sl = self._label_slots().get(("p", k))
+    _PFPS = 30
+
+    def _track(self):
+        """Every body's path over the shot at 30 fps: (end points per name key, obstacles)."""
+        if hasattr(self, "_trk"):
+            return self._trk
+        n = int(self.dur * self._PFPS) + 1
+        ts = np.minimum(np.arange(n) / self._PFPS, self.dur)
+        pls, sts = [], []
+        for t in ts:
+            pl, stars = self._bodies(float(t))
+            pls.append(pl)
+            sts.append(stars)
+        P = np.array(pls, dtype=float).reshape(n, len(self.items), 3)
+        St = np.array(sts, dtype=float)
+        St[:, :, 2] = St[:, :, 2] * 1.4 + 6          # a star's glow counts as the star
+        self._trk = (ts, P, St)
+        return self._trk
+
+    def _blocked(self, key, lx, ly):
+        """Per frame: would the straight pointer from (lx, ly) to what `key` names cross a star or another planet?"""
+        ts, P, St = self._track()
+        n = len(ts)
+        if key[0] == "p":
+            k = key[1]
+            ex, ey = P[:, k, 0], P[:, k, 1]
+            obs = [P[:, j] for j in range(P.shape[1]) if j != k]
+        else:
+            zn = (self.spec.get("zones") or [])[key[1]]
+            far_r = max((r for _, r, _, _, _ in self.items), default=self.W * 0.3)
+            u = ts / self.dur
+            e = np.array([ease(float(x)) for x in u])
+            z = 1.0 + 0.08 * e
+            tl = (0.24 + 0.2 * e) * (1.0 if not self.vertical else 1.6)
+            r1 = zn["frac"][1] * far_r * z
+            th = np.arctan2((ly - self.cy) / np.maximum(tl, 1e-3), lx - self.cx)
+            ex, ey = self.cx + r1 * np.cos(th), self.cy + r1 * tl * np.sin(th)
+            obs = [P[:, j] for j in range(P.shape[1])]
+        obs += [St[:, j] for j in range(St.shape[1])]
+        vx, vy = ex - lx, ey - ly
+        L2 = np.maximum(vx * vx + vy * vy, 1.0)
+        hit = np.zeros(n, dtype=bool)
+        for b in obs:
+            pad = 8 if b is not None else 0
+            q = np.clip(((b[:, 0] - lx) * vx + (b[:, 1] - ly) * vy) / L2, 0.0, 1.0)
+            hit |= np.hypot(lx + q * vx - b[:, 0], ly + q * vy - b[:, 1]) < b[:, 2] + pad
+        return hit
+
+    def _vis(self, key):
+        """first-time viewer r18: a pointer's alpha per frame, with hysteresis so it never strobes. It is off
+        wherever its line would cross a body (plus 0.1 s), a gap of less than 1 s between two off spells stays off,
+        and it fades over 0.3 s outside the off spells."""
+        c = self.__dict__.setdefault("_visc", {})
+        if key in c:
+            return c[key]
+        sl = self._label_slots().get(key)
         if not sl:
-            return 0.0
-        tb, lx, ly = sl
-        a = 1.0
-        for s_ in (-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3):
-            ts = min(max(t + s_, 0.0), self.dur)
-            pl, stars = self._bodies(ts)
-            x, y, R = pl[k]
-            vx, vy = x - lx, y - ly
-            L2 = vx * vx + vy * vy or 1.0
-            hit = False
-            for j, (bx, by, br) in enumerate(pl + stars):
-                if j == k:
-                    continue
-                q = max(0.0, min(1.0, ((bx - lx) * vx + (by - ly) * vy) / L2))
-                if math.hypot(lx + q * vx - bx, ly + q * vy - by) < br + 8:
-                    hit = True
-                    break
-            if hit:
-                a = min(a, abs(s_) / 0.3)
+            c[key] = None
+            return None
+        hit = self._blocked(key, sl[1], sl[2])
+        n, f = len(hit), self._PFPS
+        off = hit.copy()
+        d = 3
+        for i in np.nonzero(hit)[0]:
+            off[max(0, i - d):i + d + 1] = True
+        def runs(v):
+            out, i = [], 0
+            while i < n:
+                j = i
+                while j < n and v[j] == v[i]:
+                    j += 1
+                out.append((i, j, bool(v[i])))
+                i = j
+            return out
+        for i, j, o in runs(off):        # an off spell lasts at least 0.6 s, so a short crossing is one calm dip
+            if o and j - i < int(0.6 * f):
+                m = (i + j) // 2
+                off[max(0, m - int(0.3 * f)):min(n, m + int(0.3 * f))] = True
+        i = 0
+        while i < n:                     # fill short visible runs between (or before / after) off spells
+            if off[i]:
+                i += 1
+                continue
+            j = i
+            while j < n and not off[j]:
+                j += 1
+            if j - i < f and (i > 0 or j < n):
+                off[i:j] = True
+            i = j
+        a = np.ones(n)
+        if off.any():
+            idx = np.nonzero(off)[0]
+            pos = np.arange(n)
+            nearest = np.min(np.abs(pos[:, None] - idx[None, :]), axis=1) if len(idx) < 4000 else np.zeros(n)
+            a = np.clip(nearest / (0.3 * f), 0.0, 1.0)
+        c[key] = a
         return a
+
+    def _pointer_clear(self, key, t):
+        a = self._vis(key)
+        if a is None:
+            return 0.0
+        return float(a[min(len(a) - 1, max(0, int(round(t * self._PFPS))))])
 
     def _pointer(self, im, lx, ly, tb, x, y, R, a=1.0):
         """A thin line from the name's pill edge to the planet's rim."""
@@ -1098,14 +1202,16 @@ class Orbits(Anim):
         for depth, it, g, trail, sc, ph, rz in planets:  # render QC r16: pointers first, so planets sit on top of them
             sl = slots.get(("p", kof[id(it)]))
             if sl and not it.get("nolabel"):
-                pa = self._pointer_clear(kof[id(it)], t)
+                pa = self._pointer_clear(("p", kof[id(it)]), t)
                 if pa > 0:
                     self._pointer(im, sl[1], sl[2], sl[0], trail[0][0], trail[0][1], g.R * sc, pa)
         for tb, zx, zy, zi, r1, za in zone_labs:
             sl = slots.get(("z", zi))
             if sl:                                       # to the nearest point of the zone's outer edge
                 th = math.atan2((sl[2] - self.cy) / max(self.tilt, 1e-3), sl[1] - self.cx)
-                self._pointer(im, sl[1], sl[2], sl[0], self.cx + r1 * math.cos(th), self.cy + r1 * self.tilt * math.sin(th), 0, za)
+                zpa = za * self._pointer_clear(("z", zi), t)
+                if zpa > 0:
+                    self._pointer(im, sl[1], sl[2], sl[0], self.cx + r1 * math.cos(th), self.cy + r1 * self.tilt * math.sin(th), 0, zpa)
         d = ImageDraw.Draw(im, "RGBA")
         for it, r, w, p0, g in self.items:
             rz = r * z
@@ -1124,13 +1230,13 @@ class Orbits(Anim):
                     d.line([trail[k], trail[k + 1]], fill=(255, 220, 150, int((160 if depth > 0 else 90) * (1 - k / 25))), width=3)
                 x, y = trail[0]
                 paste_center(im, g.render(t), x, y, sc)
-                if not it.get("nolabel") and len(self.items) > 1:   # first-time viewer r17: the named planet is ringed
+                if not it.get("nolabel"):           # first-time viewer r17/r18: the named planet is always ringed
                     rr_ = g.R * sc + 7
                     ImageDraw.Draw(im, "RGBA").ellipse([x - rr_, y - rr_, x + rr_, y + rr_], outline=(235, 240, 255, 210), width=2)
                 if not it.get("nolabel"):                # render QC: a crowded Short labels only the planet it is about
                     labels.append((it["name"], x, y, g.R * sc, ph, rz))
         star_lab = _text(self.spec.get("star", "Star") if self.binary else "Star: " + self.spec.get("star", "Star"),
-                         26, int(self.W * 0.4), fill=ACCENT, stroke=0)
+                         32, int(self.W * 0.4), fill=ACCENT, stroke=0)
         star_lab = star_lab.crop(star_lab.getbbox() or (0, 0, 1, 1))
         if self.spec.get("title"):   # render QC r15: a subtitle under the title, clear of every orbit, planet and star path
             star_xy = (self.cx, self.heading_bottom(self.spec["title"], 0.05) + 10)
@@ -1142,7 +1248,7 @@ class Orbits(Anim):
             if sl:
                 _pill(im, sl[0], sl[1], sl[2] - sl[0].height / 2)
             else:
-                tb = _text(name, 28 if not self.vertical else 32, int(self.W * 0.25), stroke=0)
+                tb = _text(name, 34 if not self.vertical else 38, int(self.W * 0.25), stroke=0)
                 tb = tb.crop(tb.getbbox() or (0, 0, 1, 1))
                 _pill(im, tb, x, y - R - 14 - tb.height)
         for tb, zx, zy, zi, r1, za in zone_labs:             # first-time viewer: the zone is drawn, and named
@@ -1459,7 +1565,16 @@ class ScoreCard(Anim):
         tb = _text(f["label"], int(self.fs * 0.8), int((x1 - x0) * 0.75), fill=(255, 150, 150) if not f.get("mystery")
                    else (190, 230, 255), stroke=0, align="left")
         tb.putalpha(tb.getchannel("A").point(lambda v: int(v * a)))
-        im.alpha_composite(tb, (int(cx + R + 22), int(cy - tb.height / 2)))
+        kick = self.spec.get("foil_kicker") if not f.get("mystery") else None
+        if kick:                             # first-time viewer r18: on Earth's own card the examples read as "loses points"
+            kb = _text(kick, int(self.fs * 0.68), int((x1 - x0) * 0.75), fill=(200, 205, 225), stroke=0, align="left")
+            kb.putalpha(kb.getchannel("A").point(lambda v: int(v * a)))
+            gap = 6
+            ytop = cy - (kb.height + gap + tb.height) / 2
+            im.alpha_composite(kb, (int(cx + R + 22), int(ytop)))
+            im.alpha_composite(tb, (int(cx + R + 22), int(ytop + kb.height + gap)))
+        else:
+            im.alpha_composite(tb, (int(cx + R + 22), int(cy - tb.height / 2)))
 
     def frame(self, t: float) -> Image.Image:
         im = self.sky.draw(t).convert("RGBA")
