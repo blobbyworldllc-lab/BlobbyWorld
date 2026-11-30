@@ -604,6 +604,7 @@
       {
        "row": "star",
        "planet": "red_star",
+       "star": true,
        "label": "A small, cool star"
       }
      ]
@@ -1655,7 +1656,7 @@
      {
       "kind": "stat",
       "big": "2014",
-      "small": "NASA: first Earth-size planet in a habitable zone",
+      "small": "NASA: first Earth-size planet in a habitable zone",
       "count": false,
       "w": 1.0
      },

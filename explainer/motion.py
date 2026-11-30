@@ -1179,7 +1179,10 @@ class ScoreCard(Anim):
         if self.vertical:                        # beside the planet, inside the frame
             return min(self.W - 110, gx + R + 110), gy + R * 0.35
         # render QC: up and left, with 'TOTAL /100' under it at least 16 px clear of the planet's glow
-        return max(110, gx - R * 0.9 - 48), max(150, gy - R * 1.25 - 48)   # render QC: 5% safe area at the top
+        # render QC: badge (radius 96 with glow) stays 54 px inside the frame even after the 4% card push
+        zx = self.W / 2 - (self.W / 2 - 54) / 1.045
+        zy = self.H / 2 - (self.H / 2 - 54) / 1.045
+        return max(zx + 100, gx - R * 0.9 - 48), max(zy + 100, gy - R * 1.25 - 48)
 
     def _row_imgs(self, key, label):
         if key not in self.cache:
@@ -1212,11 +1215,12 @@ class ScoreCard(Anim):
         if not hasattr(self, "_fg"):
             self._fg = {}
         key = (f.get("planet", "earth"), R)
-        if key not in self._fg:
-            self._fg[key] = Globe(self.surf.get(key[0]), R, spin=0.05)
+        if key not in self._fg:                  # render QC: a star chip is a glowing star, not a banded planet
+            self._fg[key] = (star_sprite(R * 0.62, (255, 150, 105), glow=1.0, seed=3) if f.get("star")
+                             else Globe(self.surf.get(key[0]), R, spin=0.05))
         cy = (top + y1) / 2
         cx = x0 + 40 + R + 30 * (1 - a)
-        spr = self._fg[key].render(t)
+        spr = self._fg[key].copy() if f.get("star") else self._fg[key].render(t)
         if f.get("mystery"):                 # a dark silhouette for the world that ties Earth
             dark = Image.new("RGBA", spr.size, (18, 22, 40, 255))
             dark.putalpha(spr.getchannel("A"))
@@ -1319,25 +1323,29 @@ class ScoreCard(Anim):
                 db.putalpha(db.getchannel("A").point(lambda v: int(v * min(1.0, kb * 1.5))))
                 im.alpha_composite(db, (int(x0 + 22), int(y1 - db.height - 18)))
                 st = t - self.t_breaker                          # interest meter: a big red stamp as the word lands
-                if st < 2.2:
-                    ks = ease_out(st / 0.25)
-                    fade = 1.0 if st < 1.7 else max(0.0, 1 - (st - 1.7) / 0.5)
-                    stamp = _text("DEAL-BREAKER", 96, int((x1 - x0) * 1.2), fill=(255, 70, 70), stroke=0)
-                    pad = 22
-                    box = Image.new("RGBA", (stamp.width + pad * 2, stamp.height + pad * 2), (0, 0, 0, 0))
-                    bd = ImageDraw.Draw(box)
-                    bd.rounded_rectangle([3, 3, box.width - 4, box.height - 4], 16, fill=(30, 6, 10, 255),
-                                         outline=(255, 70, 70, 255), width=7)   # render QC: opaque, rows never show through
-                    box.alpha_composite(stamp, (pad, pad))
-                    sc_ = (1.25 - 0.25 * ks) * min(1.0, (x1 - x0) * 0.8 / box.width)
-                    box = box.resize((max(1, int(box.width * sc_)), max(1, int(box.height * sc_)))).rotate(-6, expand=True,
-                                                                                                    resample=Image.BICUBIC)
-                    box.putalpha(box.getchannel("A").point(lambda v: int(v * min(1.0, ks * 1.4) * fade)))
+                if st < 2.45:
+                    # render QC: never a half-faded stamp over lit rows. Rows dim first, stamp in after them;
+                    # on exit the stamp is gone before the rows light back up.
+                    kd = min(1.0, st / 0.1) if st < 2.1 else max(0.0, 1 - (st - 2.1) / 0.3)
+                    ks = ease_out((st - 0.13) / 0.25) if st >= 0.13 else 0.0
+                    fade = 1.0 if st < 1.7 else max(0.0, 1 - (st - 1.7) / 0.3)
                     dim = Image.new("RGBA", im.size, (0, 0, 0, 0))    # render QC: rows dim under the stamp, no text under text
                     ImageDraw.Draw(dim).rounded_rectangle([x0 + 6, y0 + 80, x1 - 6, y1 - 62], 14,
-                                                          fill=(8, 10, 22, int(215 * min(1.0, ks * 1.4) * fade)))
+                                                          fill=(8, 10, 22, int(225 * kd)))
                     im.alpha_composite(dim)
-                    im.alpha_composite(box, (int((x0 + x1) / 2 - box.width / 2), int((y0 + y1) / 2 - box.height / 2)))
+                    if ks > 0 and fade > 0:
+                        stamp = _text("DEAL-BREAKER", 96, int((x1 - x0) * 1.2), fill=(255, 70, 70), stroke=0)
+                        pad = 22
+                        box = Image.new("RGBA", (stamp.width + pad * 2, stamp.height + pad * 2), (0, 0, 0, 0))
+                        bd = ImageDraw.Draw(box)
+                        bd.rounded_rectangle([3, 3, box.width - 4, box.height - 4], 16, fill=(30, 6, 10, 255),
+                                             outline=(255, 70, 70, 255), width=7)   # render QC: opaque
+                        box.alpha_composite(stamp, (pad, pad))
+                        sc_ = (1.25 - 0.25 * ks) * min(1.0, (x1 - x0) * 0.8 / box.width)
+                        box = box.resize((max(1, int(box.width * sc_)), max(1, int(box.height * sc_)))).rotate(
+                            -6, expand=True, resample=Image.BICUBIC)
+                        box.putalpha(box.getchannel("A").point(lambda v: int(v * min(1.0, ks * 1.4) * fade)))
+                        im.alpha_composite(box, (int((x0 + x1) / 2 - box.width / 2), int((y0 + y1) / 2 - box.height / 2)))
                 for i, (key, _) in enumerate(SCORE_ROWS):       # ring the failing rows in red as the rule bites
                     shown = key in self.done or (key in self.t_row and t >= self.t_row[key])
                     if key in br and shown:
