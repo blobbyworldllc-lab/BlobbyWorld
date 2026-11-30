@@ -234,7 +234,7 @@ def volcano(c, st):
 
 # ------------------------------------------------------------------ 5. fill: no rivers, just rain and snow; 1,943 ft
 
-BX, BTOP, BRX = W * 0.56, H * 0.43, W * 0.44
+BX, BTOP, BRX = W * 0.54, H * 0.33, W * 0.40     # rim well above Wizard Island, both rims on screen
 BBOT = H * 0.77
 
 
@@ -339,7 +339,7 @@ def fill(c, st):
                 c.stroke()
     c.restore()
     # Gus on the left rim with a spyglass, collecting snow on his hat
-    gx, gy, gs = W * 0.14, BTOP - 345 * 0.72 + 8, 0.72
+    gx, gy, gs = W * 0.09, BTOP - 345 * 0.72 + 8, 0.72
     gus(c, gx, gy, gs, talk=st.talk, t=st.T, look=0.8, arm="glass" if s1 < 0 else "shrug", prop="spyglass" if s1 < 0 else None,
         brow=0.6 if s1 < 0 else -0.4)
     if precip > 0:
@@ -358,7 +358,7 @@ def fill(c, st):
     if s2 > 0 and s3 < 0:
         k = pop_in(st, st.sstart[2] + 0.5)
         label_tag(c, ix + 140, H * 0.345, "A LITTLE VOLCANO", k, size=44, bg=(0.75, 0.15, 0.13))
-        arrow(c, ix + 90, H * 0.37, ix + 30, H * 0.44, k)
+        arrow(c, ix + 90, H * 0.36, ix + 30, H * 0.40, k)
         cue(st, st.sstart[2] + 0.5, "pop")
     if s3 > 0:
         lx = W * 0.70
@@ -373,8 +373,8 @@ def fill(c, st):
         c.set_dash([])
         if k > 0:
             ft = int(round(count_up(st, st.sstart[3] + 0.4, 1.4, 1943)))
-            text(c, f"{ft:,} FT", W * 0.66, H * 0.37, 104, fill=(1, 1, 1), sw=14)
-            label_tag(c, W * 0.66, H * 0.41, "DEEPEST IN THE U.S.", pop_in(st, st.sstart[3] + 1.9), size=42,
+            text(c, f"{ft:,} FT", W * 0.74, H * 0.37, 100, fill=(1, 1, 1), sw=14)
+            label_tag(c, W * 0.74, H * 0.41, "DEEPEST IN THE U.S.", pop_in(st, st.sstart[3] + 1.9), size=36,
                       bg=(0.75, 0.15, 0.13))
         cue(st, st.sstart[3] + 1.9, "bell1")
 

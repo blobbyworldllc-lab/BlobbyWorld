@@ -598,8 +598,11 @@ def candle(c, st):
         arm="point", mood="neutral")
     label_tag(c, W * 0.66, H * 0.36, "PAPER = SEA FLOOR", pop_in(st, 0.6), size=36)
     k = pop_in(st, 1.1)
-    label_tag(c, W * 0.76, H * 0.53, "CANDLE = HOT SPOT", k, size=36, bg=(0.75, 0.25, 0.08))
-    arrow(c, W * 0.80 - 205, H * 0.53, cx + 58, H * 0.53, ease_out((st.t - 1.3) / 0.3), lw=8, head=24)
+    from draw import text_size
+    pw = text_size(c, "CANDLE = HOT SPOT", 32, "ExtraBold").x_advance + 32 * 1.1
+    lx = min(1030 - pw / 2, cx + 140 + pw / 2)          # pill clear of the candle and the right edge
+    label_tag(c, lx, H * 0.53, "CANDLE = HOT SPOT", k, size=32, bg=(0.75, 0.25, 0.08))
+    arrow(c, lx - pw / 2 - 12, H * 0.53, cx + 58, H * 0.53, ease_out((st.t - 1.3) / 0.3), lw=8, head=24)
     for w in (0.6, 1.1):
         if st.at(w):
             st.cues.append((st.t, "pop"))

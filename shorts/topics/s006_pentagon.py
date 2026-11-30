@@ -477,12 +477,12 @@ def s006_land(c, st):
             st.cues.append((st.t, "slap"))
     c.restore()
     k = back_out((st.since(0) - 0.2) / 0.4)
-    if st.sent >= 2:                                     # the name steps aside for the stamp
-        k *= max(0.0, 1.0 - ease(st.since(2) / 0.25))
+    if st.sent >= 2:                                     # the name is gone before the stamp lands
+        k = 0.0
     label_tag(c, LX - 60, LY + SQ * 1.32 + 110, "ARLINGTON FARMS", k, size=46)
     cue(st, st.sstart[0] + 0.2, "pop")
     if st.sent >= 2:
-        kk = back_out((st.since(2) - 0.1) / 0.4)
+        kk = back_out((st.since(2) - 0.15) / 0.4)
         stamp(c, W * 0.5, H * 0.725, "5 SIDES!", kk, col=(0.95, 0.25, 0.15), size=100)
         if st.at_sent(2, 0.1):
             st.cues.append((st.t, "slap"))
