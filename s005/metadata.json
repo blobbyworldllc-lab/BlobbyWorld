@@ -1,0 +1,27 @@
+{
+ "id": "s005",
+ "title": "Why does Paris keep repainting the Eiffel Tower?",
+ "description": "The Eiffel Tower in Paris is made of iron, and only its paint keeps the rust out, so it gets a fresh coat about every seven years: 20 times so far, about 60 tonnes of paint each time, mostly by hand. From 1968 to 2019 it was painted in three shades, darkest at the bottom, so it looked like one even colour; in 2019 it went back to the yellow-brown Gustave Eiffel chose.\n\nSources: Eiffel Tower official site, toureiffel.paris (Painting the Eiffel Tower; What colours has the Tower sported over the years; Major work to maintain the Tower) and the City of Paris, paris.fr (Les sept couleurs de la tour Eiffel).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "eiffel tower",
+  "paris",
+  "france",
+  "history",
+  "why",
+  "engineering",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.toureiffel.paris/en/the-monument/painting-eiffel-tower",
+  "https://www.toureiffel.paris/en/news/130-years/what-colors-has-tower-sported-over-years",
+  "https://www.toureiffel.paris/en/news/works/major-work-maintain-tower-future",
+  "https://www.paris.fr/pages/les-sept-couleurs-de-la-tour-eiffel-16827"
+ ],
+ "made_for_kids": false,
+ "privacy": "private",
+ "altered_or_synthetic": true,
+ "place": {
+  "name": "Paris",
+  "spoken": "Paris"
+ }
+}
