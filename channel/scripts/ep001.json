@@ -1118,7 +1118,7 @@
         170,
         255
        ],
-       "on": "closer"
+       "on": "smaller"
       }
      ],
      "note": "Distances compressed"
@@ -1223,7 +1223,7 @@
    "min_seconds": 6
   },
   {
-   "narration": "It's even the right temperature for water, and its star earns fifteen. But it's a gas giant about Saturn's size. Its points add up to forty, but no ground is a deal-breaker, so it's held at thirty-nine.",
+   "narration": "It's even the right temperature for water, and its main star earns fifteen. But it's a gas giant about Saturn's size. Its points add up to forty, but no ground is a deal-breaker, so it's held at thirty-nine.",
    "sources": [
     "s9",
     "s1"
@@ -1322,25 +1322,18 @@
       "w": 0.8
      },
      {
-      "kind": "clip",
-      "svs": 13022,
-      "fallback": {
-       "kind": "anim",
-       "spec": {
-        "type": "transit",
-        "title": "The transit method",
-        "planets": [
-         {
-          "name": "Planet",
-          "ratio": 0.1
-         }
-        ]
-       }
+      "kind": "anim",
+      "spec": {
+       "type": "transit",
+       "title": "The transit method",
+       "planets": [
+        {
+         "name": "A planet",
+         "ratio": 0.1
+        }
+       ]
       },
-      "credit": "Animation · NASA/JPL, NASA SVS",
-      "w": 0.8,
-      "caption_low": true,
-      "fit": 0.84
+      "w": 0.8
      }
     ]
    },
@@ -1821,37 +1814,43 @@
      "items": [
       {
        "name": "b",
+       "nolabel": true,
        "au": 0.0115,
        "planet": "mercury"
       },
       {
        "name": "c",
+       "nolabel": true,
        "au": 0.0158,
        "planet": "mars"
       },
       {
        "name": "d",
+       "nolabel": true,
        "au": 0.0223,
        "planet": "moon"
       },
       {
-       "name": "e",
+       "name": "TRAPPIST-1 e",
        "au": 0.0293,
        "planet": "super_earth",
-       "px": 24
+       "px": 28
       },
       {
        "name": "f",
+       "nolabel": true,
        "au": 0.0385,
        "planet": "mercury"
       },
       {
        "name": "g",
+       "nolabel": true,
        "au": 0.0469,
        "planet": "mars"
       },
       {
        "name": "h",
+       "nolabel": true,
        "au": 0.0619,
        "planet": "moon"
       }
@@ -2459,7 +2458,7 @@
         "tag": "regular cast · Earth Score 100"
        }
       ],
-      "slate": "BREAK"
+      "slate": "BEHIND THE SCENES"
      }
     },
     "music": "breakroom",
@@ -2489,26 +2488,25 @@
          {
           "name": "Kepler-452 b",
           "radius": 1.6,
-          "planet": "k452",
-          "on": "bigger"
+          "planet": "k452"
          }
         ],
         "note": "Imagined look; sizes to scale"
        },
-       "w": 1.0
+       "w": 1.4
       },
       {
        "kind": "anim",
        "spec": {
         "type": "globe",
         "planet": "k452",
-        "heading": "Guess its score",
+        "heading": "Kepler-452 b: guess its score",
         "zoom": [
          1.2,
          1.0
         ]
        },
-       "w": 1.0
+       "w": 0.6
       }
      ]
     },

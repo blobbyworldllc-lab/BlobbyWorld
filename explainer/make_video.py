@@ -78,6 +78,9 @@ def add_brand(script: dict) -> dict:
             script["beat_map"] = {str(int(k) + (int(k) >= 1)): v for k, v in script["beat_map"].items()}
     sh = (script.get("short") or {}).get("scenes")
     if sh and not any(is_brand(sc) for sc in sh):
+        sh.insert(1, {"narration": f"{b['name'].title()}.", "lead_in": 0.9, "min_seconds": 2.8,   # rule 18: Shorts too, kept short
+                      "sources": [], "music": "sting", "beat": "Channel opener, Short (rule 18)",
+                      "visual": {"kind": "anim", "spec": {"type": "brand", "mode": "opener"}}})
         sh.append({"narration": b.get("short_line", "Subscribe for a new world every week."), "sources": [], "music": "lift",
                    "beat": "Short end card (rule 18)", "min_seconds": 2.6,
                    "visual": {"kind": "anim", "spec": {"type": "brand", "mode": "subscribe", "next": script.get("next", "")}}})

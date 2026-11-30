@@ -975,8 +975,8 @@ def render(scenes: list, out: Path, work: Path, seed: int = 0, vertical: bool = 
                         im.paste(band, ((W - band.width) // 2, y - 6), band)
                         im.paste(img, ((W - img.width) // 2, y), img)
                         break
-                if fr.cred:                       # rule 19: one small fixed top corner, clear of captions and cards
-                    im.paste(fr.cred, (W - fr.cred.width - 54, 34 if not vertical else int(H * 0.085)), fr.cred)
+                if fr.cred and not (prev_last is not None and lt < XFADE):   # render QC r15: no note over the outgoing scene
+                    im.paste(fr.cred, (W - fr.cred.width - 54, 34 if not vertical else int(H * 0.1)), fr.cred)
                 ff.stdin.write(im.tobytes())
                 last = im
             prev_last = fr.at(1.0)

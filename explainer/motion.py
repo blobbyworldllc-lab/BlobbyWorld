@@ -617,6 +617,8 @@ class Transit(Anim):
                 tb = tb.crop(tb.getbbox())
                 if self.vertical:                  # render QC: never across the star
                     lx, ly = int(self.cx - tb.width / 2), int(self.cy + self.Rs + 18)
+                elif abs(b) > 1:                   # first-time viewer r15: a planet that misses the star carries its label
+                    lx, ly = int(px + rp + 22), int(py - tb.height / 2)   # beside the dot, clear of the brightness panel
                 else:
                     lx, ly = int(self.cx - self.Rs * 1.3 - tb.width), int(self.cy - tb.height / 2)
                 d.rounded_rectangle([lx - 12, ly - 4, lx + tb.width + 12, ly + tb.height + 4], 12, fill=(8, 10, 22, 200))
@@ -636,7 +638,7 @@ class Transit(Anim):
             ex, ey = pts[-1]
             d.ellipse([ex - 8, ey - 8, ex + 8, ey + 8], fill=WHITE + (255,))
         for (s0, s1, b), p in zip(self.paths, self.planets):
-            if u > s1:
+            if u > (s1 if not p.get("dip_label") else (s0 + s1) / 2):   # first-time viewer r15: "no dip" lands mid-pass
                 seg = (self.samples >= s0) & (self.samples <= s1)
                 dip = 1 - self.flux[seg].min()
                 txt = p.get("dip_label") or (f"dip {dip * 100:.2g}%" if dip >= 0.001 else f"dip {dip * 1e6:.0f} ppm")
@@ -874,8 +876,8 @@ class Orbits(Anim):
             tb = _text(zn["label"], 26, int(self.W * 0.3), fill=col, stroke=0)
             tb.putalpha(tb.getchannel("A").point(lambda v: int(v * a)))
             y = self.cy - r1 * self.tilt - tb.height - 14                         # above the band's far edge
-            if self.spec.get("title"):                                         # render QC: never under the title
-                y = max(y, self.heading_bottom(self.spec["title"], 0.05) + 12)
+            if self.spec.get("title"):                                         # render QC: never under the title or the star line
+                y = max(y, self.heading_bottom(self.spec["title"], 0.05) + 56)
             out.append((tb, self.cx, y))
         return out
 
@@ -920,7 +922,7 @@ class Orbits(Anim):
         toward us and pass behind the star on the far side; the far half of each orbit is dimmer."""
         u = t / self.dur
         z = 1.0 + 0.08 * ease(u)
-        self.tilt = 0.24 + 0.2 * ease(u)                 # camera rises from a low, edge-on angle
+        self.tilt = (0.24 + 0.2 * ease(u)) * (1.0 if not self.vertical else 1.6)   # camera rises; a tall Short has room to look down more
         yaw = 0.35 * ease(u)                             # and swings a little round the star
         im = self.sky.draw(t).convert("RGBA")
         zone_labs = self._zones(im, t, z)
@@ -939,12 +941,12 @@ class Orbits(Anim):
             sc = 1.0 + 0.28 * depth
             trail = [(self.cx + rz * math.cos(ph - k * 0.04), self.cy + rz * self.tilt * math.sin(ph - k * 0.04))
                      for k in range(0, 26)]
-            planets.append((depth, it, g, trail, sc))
+            planets.append((depth, it, g, trail, sc, ph, rz))
         labels = []
         for back in (True, False):                       # far-side planets go behind the star
             if not back:
                 self._draw_stars(im, t)
-            for depth, it, g, trail, sc in sorted(planets, key=lambda q: q[0]):
+            for depth, it, g, trail, sc, ph, rz in sorted(planets, key=lambda q: q[0]):
                 if (depth < 0) != back:
                     continue
                 for k in range(len(trail) - 1):
@@ -952,17 +954,55 @@ class Orbits(Anim):
                 x, y = trail[0]
                 paste_center(im, g.render(t), x, y, sc)
                 if not it.get("nolabel"):                # render QC: a crowded Short labels only the planet it is about
-                    labels.append((it["name"], x, y + g.R * sc + 8))
-        for name, x, y in labels:                        # render QC: labels last, on dark pills, so no line runs through them
-            tb = _text(name, 28 if not self.vertical else 32, int(self.W * 0.25), stroke=0)
-            _pill(im, tb, x, y)
+                    labels.append((it["name"], x, y, g.R * sc, ph, rz))
+        star_lab = _text(self.spec.get("star", "Star") if self.binary else "Star: " + self.spec.get("star", "Star"),
+                         26, int(self.W * 0.4), fill=ACCENT, stroke=0)
+        star_lab = star_lab.crop(star_lab.getbbox() or (0, 0, 1, 1))
+        if self.spec.get("title"):   # render QC r15: a subtitle under the title, clear of every orbit, planet and star path
+            star_xy = (self.cx, self.heading_bottom(self.spec["title"], 0.05) + 10)
+        else:
+            star_xy = (self.cx, self.cy + self._star_lab_dy())
+        # boxes (cx, cy, half-w, half-h) a planet's name must stay off
+        busy = [(star_xy[0], star_xy[1] + star_lab.height / 2, star_lab.width / 2 + 12, star_lab.height / 2 + 4)]
+        busy += [(zx, zy + ztb.height / 2, ztb.width / 2 + 12, ztb.height / 2 + 4) for ztb, zx, zy in zone_labs]
+        R_out = max((r for it, r, w, p0, g in self.items), default=0) * z
+        for name, x, y, R, ph, rad in labels:                 # render QC r15: label pushed out along the orbit's normal,
+            tb = _text(name, 28 if not self.vertical else 32, int(self.W * 0.25), stroke=0)   # off its own line
+            tb = tb.crop(tb.getbbox() or (0, 0, 1, 1))
+            nx, ny = math.cos(ph) * self.tilt, math.sin(ph)
+            nn = math.hypot(nx, ny) or 1.0
+            nx, ny = nx / nn, ny / nn
+            hw, hh = tb.width / 2 + 12, tb.height / 2 + 4
+            dist = R + 10 + abs(nx) * hw + abs(ny) * hh
+            lx, ly = x + nx * dist, y + ny * dist
+            lead = False
+            if R_out - rad > 4 or not (54 + hw <= lx <= self.W - 54 - hw):
+                # render QC r15: an inner planet's name would sit on the rings outside it, so it goes clear of every
+                # ring (above the system for a far-side planet, below for a near-side one) with a thin pointer line
+                up = -1 if math.sin(ph) < 0 else 1
+                lx = min(max(x, 54 + hw), self.W - 54 - hw)
+                q = max(0.0, 1 - ((lx - self.cx) / (R_out + 1)) ** 2) ** 0.5
+                ly = self.cy + up * (R_out * self.tilt * q + 16 + hh)
+                lead = True
+            for _ in range(3):                           # never on the star's name or a zone's name
+                for bx, by, bw, bh in busy:
+                    if abs(lx - bx) < hw + bw + 8 and abs(ly - by) < hh + bh + 6:
+                        side = 1 if lx >= bx else -1
+                        lx = bx + side * (bw + hw + 12)
+                        if not (54 + hw <= lx <= self.W - 54 - hw):
+                            lx = bx - side * (bw + hw + 12)
+                        lead = True
+            if lead:
+                ex, ey = lx, ly + (hh if ly < y else -hh)       # from the pill's near edge to the planet's rim
+                vx, vy = x - ex, y - ey
+                vl = math.hypot(vx, vy) or 1.0
+                if vl > R + 6:
+                    ImageDraw.Draw(im, "RGBA").line([(ex, ey), (x - vx / vl * (R + 4), y - vy / vl * (R + 4))],
+                                                    fill=(235, 240, 255, 200), width=2)
+            _pill(im, tb, lx, ly - tb.height / 2)
         for tb, x, y in zone_labs:                       # first-time viewer: the zone is drawn, and named
             _pill(im, tb, x, y)
-        star_lab = _text(self.spec.get("star", "Star"), 26, int(self.W * 0.25), fill=ACCENT, stroke=0)
-        if self.binary and self.spec.get("title"):   # render QC: a subtitle under the title, clear of both stars' paths and the orbit
-            _pill(im, star_lab, self.cx, self.heading_bottom(self.spec["title"], 0.05) + 10)
-        else:
-            _pill(im, star_lab, self.cx, self.cy + self._star_lab_dy())
+        _pill(im, star_lab, star_xy[0], star_xy[1])
         self.heading(im, self.spec.get("title", ""), t, y=0.05)
         return im.convert("RGB")
 
@@ -1407,7 +1447,7 @@ LEAGUE_NAMES = {"55 Cnc e": "55 Cancri e", "51 Peg b": "51 Pegasi b"}   # the na
 class League(Anim):
     """Every world scored so far, ranked, Earth pinned at the top. items: [{name, score}]."""
     low_caption = True
-    note_default = "Earth Score: our score from NASA Exoplanet Archive data, not NASA's"
+    note_default = "Our score from NASA data, not NASA's"   # render QC r15: short, clear of the league-table heading
 
     def __init__(self, *a):
         super().__init__(*a)
