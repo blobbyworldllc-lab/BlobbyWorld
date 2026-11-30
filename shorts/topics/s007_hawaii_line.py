@@ -598,7 +598,7 @@ def candle(c, st):
         arm="point", mood="neutral")
     label_tag(c, W * 0.66, H * 0.36, "PAPER = SEA FLOOR", pop_in(st, 0.6), size=36)
     k = pop_in(st, 1.1)
-    label_tag(c, W * 0.80, H * 0.53, "CANDLE = HOT SPOT", k, size=36, bg=(0.75, 0.25, 0.08))
+    label_tag(c, W * 0.76, H * 0.53, "CANDLE = HOT SPOT", k, size=36, bg=(0.75, 0.25, 0.08))
     arrow(c, W * 0.80 - 205, H * 0.53, cx + 58, H * 0.53, ease_out((st.t - 1.3) / 0.3), lw=8, head=24)
     for w in (0.6, 1.1):
         if st.at(w):
@@ -738,8 +738,10 @@ def chain(c, st):
         st.cues.append((st.t, "bell1"))
     if st.at(t1 + 0.5):
         st.cues.append((st.t, "bell2"))
-    gus(c, W * 0.78, H * 0.37, 0.75, talk=st.talk, t=st.T, look=-0.7, arm="glass", prop="spyglass",
-        brow=0.7, mood="smile")
+    kg = ease_out((st.t - 1.0) / 0.5)                   # Gus slides in once the islands have moved away
+    if kg > 0:
+        gus(c, W * 0.78 + (1 - kg) * 500, H * 0.37, 0.75, talk=st.talk, t=st.T, look=-0.7, arm="glass",
+            prop="spyglass", brow=0.7, mood="smile")
 
 
 def locator(c, st):

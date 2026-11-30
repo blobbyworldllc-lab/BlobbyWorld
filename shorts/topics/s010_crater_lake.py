@@ -287,7 +287,7 @@ def fill(c, st):
     c.restore()
     # Wizard Island: a cone rising from the bowl floor
     ix = BX - 150
-    top_y = H * 0.452
+    top_y = H * 0.395                                  # 767 ft above a 1,943 ft deep lake, to scale
     cone = [(ix - 260, BBOT + 30), (ix - 120, top_y + 150), (ix - 45, top_y), (ix - 14, top_y + 18),
             (ix + 14, top_y + 18), (ix + 45, top_y), (ix + 130, top_y + 150), (ix + 260, BBOT + 30)]
     c.save()

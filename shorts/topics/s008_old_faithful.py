@@ -517,7 +517,7 @@ def gaps(c, st):
             c.move_to(math.cos(a) * r * (0.80 if big else 0.86), math.sin(a) * r * (0.80 if big else 0.86))
             c.line_to(math.cos(a) * r * 0.94, math.sin(a) * r * 0.94)
             c.stroke()
-        # needle: settles into the band, then swings between 1 and 2 hours
+        # needle: settles into the band, then swings between 1 and 2 hours (drawn under the hour labels)
         sw_ = ease_out((st.t - 0.5) / 0.8)
         h = 0.2 + (1.5 + 0.45 * math.sin((st.t - 0.5) * 2.2) - 0.2) * sw_
         a = ang(h)
