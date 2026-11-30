@@ -35,10 +35,13 @@ jobs:
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON || secrets.YOUTUBE_TOKEN_JSON }}
           ALL_SECRETS: ${{ toJSON(secrets) }}
         run: |
+          fail=0
           for r in channel/uploads/*.json; do
-            python shorts/upload_short.py "$r" ../out ../out
+            python shorts/upload_short.py "$r" ../out ../out || fail=1
           done
+          exit $fail
       - name: Record uploads on shorts-output
+        if: always()
         run: |
           cd ../out
           git rm -q --ignore-unmatch s001/mix.wav
