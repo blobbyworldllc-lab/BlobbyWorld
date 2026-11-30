@@ -446,9 +446,9 @@ def chart(c, st):
     coast(c, H * 0.62 + 4, st.T, seed=7)
     rate = 7.5 / 1.6                         # the stopwatch runs fast: 7.5 s of light-time in 1.6 s on screen
     gap_on = light_on("hatteras", st.t * rate) if st.t < 2.0 else 0.25   # the two flashes being timed
-    top = lighthouse(c, W * 0.89, H * 0.62 + 2, 150, "plain", lamp=gap_on, glow_r=200)
-    beam(c, W * 0.89, top, math.pi, 500, gap_on * 0.8)
-    sea(c, H * 0.62 + 10, st.T, night=True, glints=[(W * 0.89, gap_on)])
+    top = lighthouse(c, W * 0.925, H * 0.62 + 2, 150, "plain", lamp=gap_on, glow_r=200)
+    beam(c, W * 0.925, top, math.pi, 500, gap_on * 0.8)
+    sea(c, H * 0.62 + 10, st.T, night=True, glints=[(W * 0.925, gap_on)])
     c.restore()
     ship_deck(c, st, night=True)
     cx, cy, cw, ch = W * 0.47, H * 0.25, 840, 520
