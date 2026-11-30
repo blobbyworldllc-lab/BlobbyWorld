@@ -168,6 +168,7 @@ class Gemini:
     def model(self) -> str:
         if self._model == "auto":
             self._model = self.pick_model()
+            print(f"gemini model: {self._model}", flush=True)
         return self._model
 
     @model.setter
@@ -231,7 +232,7 @@ class Gemini:
             else:
                 if r.status_code < 300:
                     return r
-                last = f"HTTP {r.status_code}: {r.text[:300]}"
+                last = f"HTTP {r.status_code} ({url.split('/models/')[-1][:60]}): {r.text[:2000]}"
                 if r.status_code not in RETRY_STATUS:
                     raise GeminiError(last)
                 delay = self._retry_delay(r)
