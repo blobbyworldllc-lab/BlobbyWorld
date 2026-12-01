@@ -1151,3 +1151,15 @@ def test_topic_rebuilt_from_fetched_pages_when_writer_claims_fail():
     res = factcheck.check_topic(FakeGem(verdict_override={STONES["answer"]: ""}, extract=ext), copy.deepcopy(STONES),
                                 FakeFetcher())
     assert not res["ok"] and "core answer not on the pages" in res["reason"]
+
+
+def test_schema_too_complex_for_a_model_is_sent_in_the_instructions_instead():
+    from daily.gemini import Gemini
+    s = FakeSession([FakeResp(400, {"error": {"code": 400, "message": "The specified schema produces a constraint "
+                                              "that has too many states for serving."}}), _answer('{"a": 7}')])
+    g = Gemini("KEY", model="gemini-test-flash", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0)
+    assert g.generate_json("hi", SIMPLE, system="be brief") == {"a": 7}
+    second = s.sent[1][3]["json"]
+    assert "responseSchema" not in second["generationConfig"]
+    assert "JSON schema" in second["systemInstruction"]["parts"][0]["text"]
+    assert second["systemInstruction"]["parts"][0]["text"].startswith("be brief")

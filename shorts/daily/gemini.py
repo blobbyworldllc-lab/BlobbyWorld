@@ -417,7 +417,17 @@ class Gemini:
         elif schema is not None:
             body["generationConfig"]["responseMimeType"] = "application/json"
             body["generationConfig"]["responseSchema"] = to_gemini_schema(schema)
-        r = self._request("POST", f"{API}/v1beta/models/{self.model}:generateContent", json=body)
+        try:
+            r = self._request("POST", f"{API}/v1beta/models/{self.model}:generateContent", json=body)
+        except GeminiError as e:
+            if "responseSchema" not in body["generationConfig"] or "too many states" not in str(e):
+                raise
+            # this model can't serve the schema as a constraint: put it in the instructions instead (the answer
+            # is still parsed and validated against the schema by generate_json)
+            del body["generationConfig"]["responseSchema"]
+            note = "Answer with one JSON object only, matching this JSON schema:\n" + json.dumps(schema)
+            body["systemInstruction"] = {"parts": [{"text": ((system + "\n\n") if system else "") + note}]}
+            r = self._request("POST", f"{API}/v1beta/models/{self.model}:generateContent", json=body)
         self.calls += 1
         try:
             data = r.json()
