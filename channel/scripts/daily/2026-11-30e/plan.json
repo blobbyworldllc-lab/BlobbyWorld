@@ -1,0 +1,10 @@
+{
+ "date": "2026-11-30",
+ "day": "2026-11-30e",
+ "status": "failed",
+ "count_wanted": 2,
+ "made": [],
+ "candidates": [],
+ "error": "GeminiError: gave up after 7 tries: network error: ReadTimeout",
+ "backlog": 2
+}
