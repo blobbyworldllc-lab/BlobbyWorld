@@ -12,12 +12,12 @@ on:
     paths: ["channel/daily_trigger.json"]
   workflow_dispatch:
     inputs:
-      count: {description: "most new Shorts to make (the day aims for YouTube's observed upload limit, fewer when a backlog waits)", type: number, default: 20}
+      count: {description: "new Shorts to make (max 10, fewer when a backlog or a lower YouTube limit applies)", type: number, default: 10}
       auto_public: {description: "schedule passing Shorts public", type: boolean, default: true}
       force: {description: "run again even if today's batch already ran", type: boolean, default: false}
   workflow_call:
     inputs:
-      count: {type: number, default: 20}
+      count: {type: number, default: 10}
       auto_public: {type: boolean, default: true}
       force: {type: boolean, default: false}
 
@@ -175,7 +175,7 @@ jobs:
         env:
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON || secrets.YOUTUBE_TOKEN_JSON }}
           ALL_SECRETS: ${{ toJSON(secrets) }}
-        run: python -m daily.run_daily upload --day "$DAY" --out pub --cap 20
+        run: python -m daily.run_daily upload --day "$DAY" --out pub --cap 10
       - name: Schedule public (publishAt) for Shorts that passed every check
         # unreachable when any earlier step failed or auto_public is off; run_daily re-checks every gate itself
         if: success() && needs.plan.outputs.auto_public == 'true'

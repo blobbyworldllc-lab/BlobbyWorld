@@ -1,6 +1,6 @@
-# Daily Gus Asks Why Shorts (fill the daily upload limit, free GitHub Actions)
+# Daily Gus Asks Why Shorts (10 a day, free GitHub Actions)
 
-Owner's ask (Vijay, 30 Nov 2026): 10 Shorts every day, made well; 1 Dec 2026: make enough to fill the channel's daily upload limit. Shorts that pass every check go public on
+Owner's ask (Vijay, 30 Nov 2026): 10 Shorts every day, made well; 1 Dec 2026: keep it at 10, upload until YouTube's limit, leftovers first next day. Shorts that pass every check go public on
 Gus Asks Why without waiting for him; he reviews live videos and asks for changes. **Fail closed:** if any check
 fails, errors or is skipped, the Short is uploaded PRIVATE (or not at all) and listed in the day's report.
 Never on his Oracle VM. Free tools only (Gemini free tier via secret GEMINI_API_KEY, Kokoro TTS, cairo).
@@ -26,7 +26,7 @@ Never on his Oracle VM. Free tools only (Gemini free tier via secret GEMINI_API_
    interest meter per ~10 s window (all ≥ 8), first-time viewer ≥ 9 (incl. "where is this?"), render QC ≥ 8,
    tone ≥ 8. Any missing/errored score = fail.
 7. Upload (existing `upload_short.py`, PRIVATE, AI-generated disclosure on, not made for kids) ONLY the Shorts
-   that passed every check, up to the day's target (daily/cap.json: the observed YouTube limit, starting at 12; set to what went through when YouTube stops us, probed one higher when all went up): first the backlog (old requests in `channel/uploads/` with no
+   that passed every check, up to 10 per run (daily/cap.json logs each day; if YouTube stops us below 10, the next day aims for what went through, then back to 10): first the backlog (old requests in `channel/uploads/` with no
    upload record, e.g. s007 and s010, then `daily/pending.json` on `shorts-output`), then today's; `plan` makes
    fewer new Shorts when a backlog is waiting. Failed Shorts are never uploaded; their mp4, qc and review stay
    on `shorts-output` under `daily/<day>/<id>/`. On YouTube's upload limit (`uploadLimitExceeded`, 403

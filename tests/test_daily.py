@@ -532,13 +532,13 @@ def test_plan_cli_failure_and_backlog(tmp_path, monkeypatch):
     assert rc == 0 and "status=failed" in gho.read_text() and "count=0" in gho.read_text()
     plan = json.loads((tmp_path / "s" / "2026-12-01" / "plan.json").read_text())
     assert plan["status"] == "failed" and "GEMINI_API_KEY" in plan["error"]
-    # a backlog of 12 (the starting target) means no new Shorts (and no Gemini call)
-    for i in range(12):
+    # a backlog of 10 (the daily goal) means no new Shorts (and no Gemini call)
+    for i in range(10):
         (ups / f"s9{i:02d}_gus.json").write_text(json.dumps({"id": f"s9{i:02d}", "channel": "Gus Asks Why"}))
     gho.write_text("")
     run_daily.main(["plan", "--date", "2026-12-02", "--out", str(out), "--uploads-dir", str(ups),
                     "--scripts-root", str(tmp_path / "s"), "--github-output", str(gho)])
-    assert "status=backlog" in gho.read_text() and "backlog=12" in gho.read_text()
+    assert "status=backlog" in gho.read_text() and "backlog=10" in gho.read_text()
 
 
 # ------------------------------------------------------------------ review
@@ -984,21 +984,21 @@ def test_quota_exhausted_falls_back_to_next_model_then_ungrounded():
     assert ("gemini-3.8-flash", True) in seen and ("gemini-3.8-flash", False) in seen
 
 
-def test_daily_target_tracks_youtube_upload_limit(tmp_path):
+def test_daily_target_is_10_or_youtubes_lower_limit(tmp_path):
     from daily import run_daily as rd
     out = tmp_path
-    assert rd.cap_target(out) == 12
-    # YouTube stopped us after 11 went through: tomorrow aims for 11
-    c = rd.record_cap(out, "2026-12-01", {"uploaded": [{}] * 11, "stopped": "YouTube daily upload limit"}, 20)
-    assert c["target"] == 11 and rd.cap_target(out) == 11 and c["history"][-1]["hit_limit"] is True
-    # everything went up with no limit hit: probe one higher
-    rd.record_cap(out, "2026-12-02", {"uploaded": [{}] * 11, "stopped": None}, 20)
-    assert rd.cap_target(out) == 12
-    # fewer passed than the target and no limit: target unchanged
-    rd.record_cap(out, "2026-12-03", {"uploaded": [{}] * 5, "stopped": None}, 20)
-    assert rd.cap_target(out) == 12
+    assert rd.cap_target(out) == 10
+    # YouTube stopped us after 7 went through: tomorrow aims for 7
+    c = rd.record_cap(out, "2026-12-01", {"uploaded": [{}] * 7, "stopped": "YouTube daily upload limit"}, 20)
+    assert c["target"] == 7 and rd.cap_target(out) == 7 and c["history"][-1]["hit_limit"] is True
+    # all 7 went up with no limit hit: back to the goal of 10
+    rd.record_cap(out, "2026-12-02", {"uploaded": [{}] * 7, "stopped": None}, 20)
+    assert rd.cap_target(out) == 10
+    # a limit hit above 10 never raises the target
+    rd.record_cap(out, "2026-12-03", {"uploaded": [{}] * 12, "stopped": "YouTube daily upload limit"}, 20)
+    assert rd.cap_target(out) == 10
     # sign-in failure tells us nothing about the limit
     rd.record_cap(out, "2026-12-04", {"uploaded": [], "stopped": "upload sign-in failed: x"}, 20)
-    assert rd.cap_target(out) == 12
+    assert rd.cap_target(out) == 10
     assert [h["day"] for h in json.loads((out / "daily" / "cap.json").read_text())["history"]] == \
         ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]

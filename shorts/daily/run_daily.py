@@ -43,7 +43,7 @@ sys.path.insert(0, str(ROOT / "shorts"))
 import schedule_publish as sp  # noqa: E402
 
 ET = sp.ET
-CAP = 12          # starting daily target: YouTube cut Gus Asks Why off after 12 uploads on 2026-11-30
+CAP = 10          # Vijay's daily goal (1 Dec 2026: "So 10 should be fine then"); YouTube's limit was ~12
 MAX_CAP = 20      # hard ceiling for one run
 LIMIT_REASONS = {"uploadLimitExceeded", "quotaExceeded", "dailyLimitExceeded"}
 
@@ -390,25 +390,25 @@ def _pend(it: dict, now: dt.datetime, reason: str, attempts: int | None = None) 
             "attempts": it.get("attempts", 0) if attempts is None else attempts}
 
 
-# ------------------------------------------------------------------ daily target = YouTube's upload limit
+# ------------------------------------------------------------------ daily target: 10, lower if YouTube's limit is lower
 
 def cap_target(out: Path) -> int:
     """How many Shorts to aim for today: the channel's observed daily upload limit (daily/cap.json)."""
     c = jload(out / "daily" / "cap.json", {}) or {}
-    return max(1, min(MAX_CAP, int(c.get("target", CAP))))
+    return max(1, min(CAP, int(c.get("target", CAP))))
 
 
 def record_cap(out: Path, day: str, state: dict, cap: int) -> dict:
-    """After an upload run: if YouTube stopped us, the limit is what went through; if every Short went up with
-    room to spare at the target, probe one higher next time. Logged per day so the target tracks the limit."""
+    """After an upload run: if YouTube stopped us below the daily goal, aim for what went through next time;
+    otherwise aim for the goal of 10. Logged per day so a lower limit shows up in the history."""
     c = jload(out / "daily" / "cap.json", {}) or {}
     target = int(c.get("target", CAP))
     n = len(state.get("uploaded", []))
     hit = state.get("stopped") == "YouTube daily upload limit"
     if hit and n > 0:
-        target = n
-    elif not hit and not state.get("stopped") and n >= target:
-        target = min(MAX_CAP, target + 1)
+        target = min(CAP, n)
+    elif not state.get("stopped") and n >= target:
+        target = CAP
     hist = [h for h in c.get("history", []) if h.get("day") != day][-59:]
     hist.append({"day": day, "uploaded": n, "hit_limit": hit, "target_next": target})
     c = {"target": max(1, target), "history": hist}
@@ -635,7 +635,7 @@ def main(argv=None) -> int:
             return 0
         backlog = backlog_size(Path(a.uploads_dir), out)
         target = cap_target(out)
-        print(f"daily target {target} (YouTube's observed upload limit), backlog {backlog}")
+        print(f"daily target {target} (goal 10, lower only if YouTube's upload limit is lower), backlog {backlog}")
         n = min(a.count, max(0, target - backlog))
         sdir = Path(a.scripts_root) / day
         if n == 0:
