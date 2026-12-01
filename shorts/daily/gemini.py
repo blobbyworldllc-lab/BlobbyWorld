@@ -17,6 +17,7 @@ import json
 import os
 import random
 import re
+import threading
 import time
 from pathlib import Path
 
@@ -25,6 +26,8 @@ import requests
 API = "https://generativelanguage.googleapis.com"
 DEFAULT_MODEL = "auto"  # newest stable Flash model the key can use, looked up with models.list
 RETRY_STATUS = {408, 429, 500, 502, 503, 504}
+GH_URL = "https://models.github.ai/inference/chat/completions"
+GH_DEFAULT_MODELS = "openai/gpt-4.1-mini,openai/gpt-4.1,openai/gpt-4o"
 
 
 class GeminiError(RuntimeError):
@@ -153,9 +156,15 @@ def extract_json(text: str):
 class Gemini:
     def __init__(self, api_key: str | None = None, model: str | None = None, *, min_interval: float | None = None,
                  max_retries: int = 3, timeout: float = 150, session: requests.Session | None = None,
-                 sleep=time.sleep, clock=time.monotonic):
+                 sleep=time.sleep, clock=time.monotonic, gh_token: str | None = None):
         self.key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
-        if not self.key:
+        # GitHub Models (free inside GitHub Actions with permissions: models: read) is tried first for
+        # text-only calls when GH_MODELS_TOKEN is set; Gemini stays the fallback and does the video review.
+        self.gh_token = gh_token if gh_token is not None else (
+            os.environ.get("GH_MODELS_TOKEN", "") if api_key is None else "")
+        self.gh_models = [m.strip() for m in os.environ.get("GH_MODELS", GH_DEFAULT_MODELS).split(",") if m.strip()]
+        self._gh_dead: set = set()
+        if not self.key and not self.gh_token:
             raise GeminiError("GEMINI_API_KEY is not set")
         self._model = model or os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
         self._auto = self._model == "auto"
@@ -232,6 +241,25 @@ class Gemini:
             return None
         return None
 
+    def _send(self, method: str, url: str, **kw) -> requests.Response:
+        """One HTTP request with a hard wall-clock limit. requests' own timeout only limits each read, so a
+        server that trickles bytes can hold a call for an hour; this gives up after 1.5x the timeout."""
+        box: dict = {}
+
+        def go():
+            try:
+                box["r"] = self.s.request(method, url, timeout=self.timeout, **kw)
+            except BaseException as e:   # handed back to the caller below
+                box["e"] = e
+        t = threading.Thread(target=go, daemon=True)
+        t.start()
+        t.join(self.timeout * 1.5)
+        if t.is_alive():
+            raise requests.Timeout(f"no complete answer within {self.timeout * 1.5:.0f}s")
+        if "e" in box:
+            raise box["e"]
+        return box["r"]
+
     def _request(self, method: str, url: str, *, paced: bool = True, **kw) -> requests.Response:
         headers = dict(kw.pop("headers", {}) or {})
         headers["x-goog-api-key"] = self.key
@@ -240,7 +268,7 @@ class Gemini:
             if paced:
                 self._pace()
             try:
-                r = self.s.request(method, url, headers=headers, timeout=self.timeout, **kw)
+                r = self._send(method, url, headers=headers, **kw)
             except requests.RequestException as e:
                 last = f"network error: {type(e).__name__}"
                 delay = None
@@ -270,6 +298,13 @@ class Gemini:
         candidate model; for a grounded call whose grounding quota is gone on every model, fall back to an
         ungrounded call (sources are still fetched and checked by factcheck, so this stays fail-closed)."""
         kw = dict(system=system, schema=schema, temperature=temperature, max_output_tokens=max_output_tokens)
+        gh_ok = isinstance(parts, str) or all(set(p) <= {"text", "inline_data"} for p in parts)
+        if self.gh_token and gh_ok:
+            out = self._gh_generate(parts, **kw)
+            if out is not None:
+                return out
+        if not self.key:
+            raise GeminiError("GitHub Models failed and GEMINI_API_KEY is not set")
         auto = self._auto or getattr(self, "_candidates", None)
         dead = self.__dict__.setdefault("_dead", set())        # (model, grounded) pairs out of quota today
         tried, last = [], None
@@ -294,6 +329,71 @@ class Gemini:
                     print(f"gemini {why} on {tried[-1]}; trying the next option", flush=True)
                     dead.add((m, g))
         raise GeminiError(f"no Gemini quota left ({', '.join(tried)}): {last}")
+
+    def _gh_generate(self, parts, *, system=None, schema=None, temperature=0.7, max_output_tokens=None):
+        """Try each GitHub Models model in turn; None when none answered (the caller then uses Gemini).
+        No web search here: the answer counts as ungrounded, and factcheck still fetches and checks sources."""
+        if isinstance(parts, str):
+            content = parts
+        else:
+            content = []
+            for p in parts:
+                if "text" in p:
+                    content.append({"type": "text", "text": p["text"]})
+                else:
+                    d = p["inline_data"]
+                    content.append({"type": "image_url", "image_url": {
+                        "url": f"data:{d['mime_type']};base64,{d['data']}", "detail": "low"}})
+            if all(c["type"] == "text" for c in content):
+                content = "\n\n".join(c["text"] for c in content)
+        sys_text = system or ""
+        if schema is not None:
+            sys_text += ("\n\nAnswer with one JSON object only, no prose, matching this JSON schema:\n"
+                         + json.dumps(schema))
+        msgs = ([{"role": "system", "content": sys_text.strip()}] if sys_text.strip() else []) + \
+               [{"role": "user", "content": content}]
+        headers = {"Authorization": f"Bearer {self.gh_token}", "Content-Type": "application/json",
+                   "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+        for m in [m for m in self.gh_models if m not in self._gh_dead]:
+            if self._deadline is not None and self._clock() > self._deadline:
+                return None
+            body = {"model": m, "messages": msgs, "temperature": temperature}
+            if max_output_tokens:
+                body["max_tokens"] = max_output_tokens
+            if schema is not None:
+                body["response_format"] = {"type": "json_object"}
+            t0 = self._clock()
+            why = ""
+            for attempt in range(2):
+                try:
+                    r = self._send("POST", GH_URL, headers=headers, json=body)
+                except requests.RequestException as e:
+                    why = f"network error {type(e).__name__}"
+                    continue
+                if r.status_code == 200:
+                    try:
+                        c = r.json()["choices"][0]
+                        out = c["message"]["content"] or ""
+                    except (ValueError, KeyError, IndexError, TypeError):
+                        why = "malformed answer"
+                        break
+                    if c.get("finish_reason") not in (None, "stop") or not out.strip():
+                        why = f"answer ended early ({c.get('finish_reason')})"
+                        break
+                    self.calls += 1
+                    print(f"github model {m}: ok in {self._clock() - t0:.0f}s", flush=True)
+                    return {"text": out, "grounding": []}
+                why = f"HTTP {r.status_code}: {r.text[:200]}"
+                if r.status_code in (429,) or r.status_code >= 500:
+                    if r.status_code == 429 and "UserByModelByDay" in r.text:
+                        break                      # daily allowance for this model used up
+                    self._sleep(min(60.0, float(r.headers.get("retry-after", 0) or 10)))
+                    continue
+                break                              # 4xx: too long for this model, unknown model, etc.
+            print(f"github model {m} failed ({why[:160]}); trying the next option", flush=True)
+            if "429" in why or "unknown_model" in why or "401" in why or "403" in why:
+                self._gh_dead.add(m)
+        return None
 
     def _generate_once(self, parts, *, system: str | None = None, schema: dict | None = None, grounded: bool = False,
                        temperature: float = 0.7, max_output_tokens: int | None = None) -> dict:

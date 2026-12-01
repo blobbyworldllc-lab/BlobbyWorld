@@ -181,6 +181,49 @@ def gemini_review(gem, mp4: Path, script: dict, facts: list[dict], duration: flo
         gem.delete_file(f.get("name", ""))
 
 
+FRAME_STEP = 2.0
+
+
+def extract_frames(mp4: Path, duration: float, run=_run, step: float = FRAME_STEP) -> list[tuple[float, str]]:
+    """One small JPEG every `step` seconds, base64. Used when the reviewer looks at frames instead of the mp4."""
+    import base64
+    import tempfile
+    frames = []
+    with tempfile.TemporaryDirectory() as td:
+        t = 0.5
+        while t < duration:
+            out = Path(td) / f"f{len(frames):03d}.jpg"
+            run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1",
+                 "-vf", "scale=540:960", "-q:v", "4", str(out)])
+            if out.exists():
+                frames.append((round(t, 1), base64.b64encode(out.read_bytes()).decode()))
+            t += step
+    return frames
+
+
+def frames_review(gem, mp4: Path, script: dict, facts: list[dict], duration: float, run=_run) -> dict:
+    """Same review from still frames every 2 s plus the scripted narration (GitHub Models can't take video)."""
+    narration = "\n".join(f"- [{s['painter']}] " + " ".join(s.get("lines", [])) for s in script["scenes"])
+    fact_lines = "\n".join(f"- {f['claim']}" for f in facts)
+    place = script.get("place")
+    if place:
+        place_note = f'This Short is about a place: {place["name"]} (narration says "{place["spoken"]}").'
+        where_rule = " (state/country and roughly where)"
+    else:
+        place_note, where_rule = "This Short is not about one place; set knows_where true and where_is_this \"n/a\".", ""
+    frames = extract_frames(mp4, duration, run=run)
+    if len(frames) < duration / FRAME_STEP * 0.8:
+        raise RuntimeError(f"only {len(frames)} frames could be taken from the video")
+    parts = [{"text": f"You get {len(frames)} frames taken every {FRAME_STEP:.0f} s from the video, each "
+                      "labelled with its time. You can't hear the audio: the voice says the scripted narration "
+                      "below, in order, spread over the video, and the captions on screen show it."}]
+    for t, b64 in frames:
+        parts += [{"text": f"t = {t:.1f} s"}, {"inline_data": {"mime_type": "image/jpeg", "data": b64}}]
+    parts.append({"text": PROMPT.format(dur=duration, narration=narration, facts=fact_lines, place_note=place_note,
+                                        where_rule=where_rule)})
+    return gem.generate_json(parts, REVIEW_SCHEMA, system=SYSTEM, temperature=0.2)
+
+
 def _int_score(v) -> int | None:
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         return None
@@ -272,7 +315,7 @@ def review(render_dir: Path, script: dict, facts: list[dict], gem, run=_run) -> 
     render_dir = Path(render_dir)
     sid = script["id"]
     out = {"id": sid, "passed": False, "reviewed_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-           "model": getattr(gem, "model", None), "code_qc": None, "gemini": None, "evaluation": None,
+           "model": None, "code_qc": None, "gemini": None, "evaluation": None,
            "problems": []}
     try:
         mp4 = render_dir / f"{sid}.mp4"
@@ -281,7 +324,12 @@ def review(render_dir: Path, script: dict, facts: list[dict], gem, run=_run) -> 
         if not qc["passed"]:
             out["problems"] = ["code QC: " + p for p in qc["problems"]]
         else:
-            raw = gemini_review(gem, mp4, script, facts, qc["duration_s"])
+            if getattr(gem, "gh_token", ""):
+                raw = frames_review(gem, mp4, script, facts, qc["duration_s"], run=run)
+                out["model"] = "frames every 2 s (GitHub Models, Gemini as fallback)"
+            else:
+                raw = gemini_review(gem, mp4, script, facts, qc["duration_s"])
+                out["model"] = getattr(gem, "model", None)
             out["gemini"] = raw
             ev = evaluate(raw, script, qc["duration_s"])
             out["evaluation"] = ev

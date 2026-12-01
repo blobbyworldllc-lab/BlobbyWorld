@@ -1002,3 +1002,57 @@ def test_daily_target_is_10_or_youtubes_lower_limit(tmp_path):
     assert rd.cap_target(out) == 10
     assert [h["day"] for h in json.loads((out / "daily" / "cap.json").read_text())["history"]] == \
         ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]
+
+
+# ------------------------------------------------------------------ GitHub Models backend
+
+def _gh(text, finish="stop"):
+    return FakeResp(200, {"choices": [{"finish_reason": finish, "message": {"content": text}}]})
+
+
+def test_github_models_answer_first_and_token_in_header_only():
+    s = FakeSession([_gh('{"a": 2}')])
+    g = Gemini("", model="gemini-test-flash", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0,
+               gh_token="GHT")
+    assert g.generate_json("hi", SIMPLE, system="be brief") == {"a": 2}
+    method, url, headers, kw = s.sent[0]
+    assert url == "https://models.github.ai/inference/chat/completions" and "GHT" not in url
+    assert headers["Authorization"] == "Bearer GHT"
+    assert kw["json"]["response_format"] == {"type": "json_object"}
+    assert "JSON schema" in kw["json"]["messages"][0]["content"]
+
+
+def test_github_models_fall_through_to_next_model_then_gemini():
+    s = FakeSession([FakeResp(429, {"error": "UserByModelByDay"}), FakeResp(413, {"error": "tokens_limit_reached"}),
+                     FakeResp(500, {}), FakeResp(500, {}), _answer('{"a": 5}')])
+    g = Gemini("KEY", model="gemini-test-flash", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0,
+               gh_token="GHT")
+    assert g.generate_json("hi", SIMPLE) == {"a": 5}
+    assert [m["json"]["model"] for _, u, _, m in s.sent if "github" in u] == [
+        "openai/gpt-4.1-mini", "openai/gpt-4.1", "openai/gpt-4o", "openai/gpt-4o"]
+    assert "generativelanguage" in s.sent[-1][1]
+    assert "openai/gpt-4.1-mini" in g._gh_dead          # daily allowance used up: not tried again this run
+
+
+def test_github_models_takes_frames_as_images():
+    s = FakeSession([_gh('{"a": 1}')])
+    g = Gemini("", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0, gh_token="GHT")
+    parts = [{"text": "t = 0.5 s"}, {"inline_data": {"mime_type": "image/jpeg", "data": "QUJD"}}, {"text": "go"}]
+    assert g.generate_json(parts, SIMPLE) == {"a": 1}
+    content = s.sent[0][3]["json"]["messages"][-1]["content"]
+    assert content[1] == {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,QUJD", "detail": "low"}}
+
+
+def test_no_answer_within_the_hard_limit_counts_as_a_timeout():
+    import threading
+    gate = threading.Event()
+
+    class Hang:
+        def request(self, *a, **k):
+            gate.wait(5)
+            return _answer('{"a": 1}')
+    g = Gemini("KEY", model="gemini-test-flash", session=Hang(), sleep=lambda x: None, clock=lambda: 0.0,
+               min_interval=0, timeout=0.1, max_retries=1)
+    with pytest.raises(GeminiError, match="gave up"):
+        g.generate("hi")
+    gate.set()
