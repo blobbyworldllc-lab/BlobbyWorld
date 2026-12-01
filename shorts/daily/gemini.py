@@ -359,7 +359,7 @@ class Gemini:
         msgs = ([{"role": "system", "content": sys_text.strip()}] if sys_text.strip() else []) + \
                [{"role": "user", "content": content}]
         headers = {"Authorization": f"Bearer {self.gh_token}", "Content-Type": "application/json",
-                   "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+                   "Accept": "application/json", "X-GitHub-Api-Version": "2022-11-28"}
         for m in [m for m in self.gh_models if m not in self._gh_dead]:
             if self._deadline is not None and self._clock() > self._deadline:
                 return None
@@ -376,6 +376,11 @@ class Gemini:
                 except requests.RequestException as e:
                     why = f"network error {type(e).__name__}"
                     continue
+                if r.status_code == 200 and not r.headers.get("content-type", "application/json").startswith("application/json") \
+                        and r.text.strip():
+                    self.calls += 1          # some gateways answer with the bare text instead of a chat object
+                    print(f"github model {m}: ok in {self._clock() - t0:.0f}s (plain text)", flush=True)
+                    return {"text": r.text.strip(), "grounding": []}
                 if r.status_code == 200:
                     try:
                         c = r.json()["choices"][0]

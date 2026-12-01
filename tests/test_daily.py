@@ -1034,6 +1034,15 @@ def test_github_models_fall_through_to_next_model_then_gemini():
     assert "openai/gpt-4.1-mini" in g._gh_dead          # daily allowance used up: not tried again this run
 
 
+def test_github_models_plain_text_answer_is_taken_and_accept_is_json():
+    r = FakeResp(200, {}, headers={"content-type": "text/plain; charset=utf-8"})
+    r.text = '{"a": 3}\r\n'
+    s = FakeSession([r])
+    g = Gemini("", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0, gh_token="GHT")
+    assert g.generate_json("hi", SIMPLE) == {"a": 3}
+    assert s.sent[0][2]["Accept"] == "application/json"
+
+
 def test_github_models_takes_frames_as_images():
     s = FakeSession([_gh('{"a": 1}')])
     g = Gemini("", session=s, sleep=lambda x: None, clock=lambda: 0.0, min_interval=0, gh_token="GHT")
