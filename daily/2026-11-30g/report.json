@@ -1,0 +1,576 @@
+{
+ "day": "2026-11-30g",
+ "date": "2026-11-30",
+ "status": "planned",
+ "error": null,
+ "counts": {
+  "public": 0,
+  "private": 0,
+  "queued": 0,
+  "failed": 0
+ },
+ "shorts": [],
+ "backlog_uploaded": [],
+ "backlog_queued": [
+  {
+   "id": "s007",
+   "legacy": "s007_gus",
+   "reason": "YouTube daily upload limit"
+  },
+  {
+   "id": "s010",
+   "legacy": "s010_gus",
+   "reason": "YouTube daily upload limit"
+  }
+ ],
+ "upload_stopped": "YouTube daily upload limit",
+ "upload_errors": [],
+ "dropped_topics": [
+  {
+   "subject": "wombats",
+   "question": "Why do wombats poop in cubes?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Dead Sea",
+   "question": "Why is it so easy to float in the Dead Sea?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The Dead Sea is nearly ten times saltier than the ocean, making the water extremely dense, which pushes your body up much harder than normal water.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Dead Sea is one of the saltiest bodies of water in the world.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Dead Sea is nearly ten times saltier than the ocean.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Dead Sea is located at the lowest elevation on land, about 430 meters below sea level.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "High concentration of dissolved minerals makes Dead Sea water denser than fresh water.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Because human body density is lower than the dense Dead Sea water, people float effortlessly.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "Giant's Causeway",
+   "question": "How did the Giant's Causeway get its hexagonal stone columns?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "As ancient lava cooled and contracted, it cracked into regular hexagonal patterns, much like drying mud cracks on a grand scale.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Giant's Causeway features about 40,000 interlocking basalt columns.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The basalt columns were formed around 50 to 60 million years ago during intense volcanic activity.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "As molten lava cools, it shrinks and contracts, creating stress points that fracture the rock.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Cooling lava lakes fracture into regular geometric columns, most commonly six-sided hexagons.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "wood frog",
+   "question": "How do wood frogs survive freezing solid in winter?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The wood frog can survive being frozen solid during cold winter months.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Up to two-thirds of the wood frog's body water freezes solid during winter.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "During freezing, the wood frog's heart stops beating and its breathing completely halts.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Wood frogs produce high levels of glucose that acts as a natural antifreeze inside cells.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "When spring temperatures rise, the frog thaws out and its heart starts beating again automatically.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "woodpeckers",
+   "question": "Why don't woodpeckers get headaches from peck-pecking trees all day?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Woodpeckers have built-in shock absorbers: a spongy skull bone, a specialized hyoid bone that wraps around the brain like a seatbelt, and a tightly fitting brain chamber.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Woodpeckers can peck tree trunks up to 20 times per second.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "A woodpecker's head experiences deceleration forces up to 1,200 times the force of gravity when pecking.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The hyoid bone in a woodpecker's head wraps all the way around the skull to act as a safety belt.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Spongy, porous bone structures in the skull help cushion impact forces before they reach the brain.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The woodpecker brain fits tightly inside the skull, leaving little fluid space for the brain to slosh around.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "fireflies",
+   "question": "How do fireflies glow in the dark?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Fireflies produce light inside specialized light organs located in their abdomen.",
+     "reason": "fetch failed: ConnectTimeout"
+    },
+    {
+     "claim": "The glowing reaction occurs when oxygen combines with calcium, adenosine triphosphate (ATP), and luciferin in the presence of luciferase.",
+     "reason": "fetch failed: ConnectTimeout"
+    },
+    {
+     "claim": "Firefly light is cold light because nearly 100 percent of the energy is emitted as light rather than heat.",
+     "reason": "fetch failed: ConnectTimeout"
+    },
+    {
+     "claim": "Fireflies control the light show by regulating the flow of oxygen into their light organs.",
+     "reason": "fetch failed: ConnectTimeout"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "popcorn",
+   "question": "Why does popcorn pop?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Popcorn kernels contain a small amount of water stored in the center of starch.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "As popcorn heats up, trapped water turns to steam, building pressure inside the kernel.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The hard outer shell of popcorn is called the pericarp.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When the kernel reaches about 180 degrees Celsius, pressure reaches around 135 pounds per square inch.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The sudden rupture causes cooked white starch to expand instantly into a fluffy foam.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "helium voice",
+   "question": "Why does helium make your voice sound high-pitched?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Sound travels at about 344 meters per second in air at room temperature.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Sound travels at about 927 meters per second in helium at room temperature.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Helium is less dense than air, which allows sound waves to travel much faster through it.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Your vocal cords vibrate at the same frequency whether you breathe air or helium.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The faster speed of sound in helium raises the resonant frequencies of your vocal tract, making your voice sound higher pitched.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "uppercase and lowercase",
+   "question": "Why do we call capital and small letters uppercase and lowercase?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "In early printing shops, typesetters stored metal letter pieces in wooden storage cases on racks, putting capital letters in the higher case and smaller letters in the lower case for easy reaching.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Early print shops stored individual metal letter types in wooden cases arranged on racks.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Capital letters were placed in the upper case on the rack because they were used less frequently.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Small letters were kept in the lower case because printers needed to reach them constantly.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Johannes Gutenberg invented moveable metal type in Europe around 1440.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The physical placement of these letter cases created the terms uppercase and lowercase that we use today.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "airplane windows",
+   "question": "Why are airplane windows round instead of square?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Round windows distribute cabin pressure evenly around the edges, whereas sharp square corners focus stress and cause catastrophic structural cracks.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Airplane cabins are pressurized at high altitudes, creating high internal air pressure against the outer air.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Square window openings create localized stress concentrations at their 90-degree sharp corners.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "In 1954, metal fatigue cracking originating at square window corners caused fatal de Havilland Comet plane crashes.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Curved window frames distribute pressure smoothly across the entire circumference without concentrating force.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Airplane window assemblies also include tiny bleed holes in the middle pane to balance air pressure between panes.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "onions making you cry",
+   "question": "Why do onions make you cry when you cut them?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Slicing an onion ruptures cells, releasing lachrymatory factor synthase enzymes.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Enzymes convert amino acid sulfoxides into sulfenic acids, which form syn-propanethial-S-oxide gas.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Syn-propanethial-S-oxide gas reacts with water in your eyes to form sulfuric acid.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Tear glands produce tears to dilute and wash away the irritant acid.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "brain freeze",
+   "question": "What actually causes a brain freeze when you eat ice cream too fast?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Brain freeze is scientifically known as sphenopalatine ganglioneuralgia.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Cold substances touching the roof of the mouth cause blood vessels in the palate to constrict rapidly.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When the palate warms back up, the blood vessels dilate quickly to restore blood flow.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The trigeminal nerve senses the rapid vascular change and sends pain signals that the brain misinterprets as coming from the forehead.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Pressing your tongue firmly against the roof of your mouth helps warm the palate and relieve the pain.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do we get goosebumps when we are cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Goosebumps are caused by tiny muscles called arrector pili pulling hair follicles upright.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Adrenaline triggers the contraction of arrector pili muscles during cold or emotional stress.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "In animals with thick fur, raised hair traps air to retain body heat.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Goosebumps are an evolutionary vestige from human ancestors who had more body hair.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "petrichor",
+   "question": "Why does rain smell so good?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The pleasant smell created after rain falls on dry ground is called petrichor.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Geosmin is a chemical compound produced by certain soil bacteria, responsible for the earthy smell.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Human noses are extremely sensitive to geosmin, able to detect it in tiny concentrations.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "When raindrops land on soil, tiny air bubbles get trapped and burst upward, releasing aerosols into the air.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Plant oils collected during dry spells are also released into the air when rain strikes.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "thunder after lightning",
+   "question": "Why do we hear thunder after we see lightning?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Lightning heats the surrounding air almost instantly up to 50,000 degrees Fahrenheit, causing the air to expand rapidly and implode, creating a shockwave. We see the flash instantly because light travels almost a million times faster than sound.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Lightning can heat the air it passes through to around 50,000 degrees Fahrenheit.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Rapid heating causes air to expand explosively and then contract, generating a sonic shockwave heard as thunder.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Light travels through air at approximately 186,000 miles per second.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Sound travels through air at roughly 1,100 feet per second, or about 1 mile every 5 seconds.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "Venus temperature",
+   "question": "Why is Venus hotter than Mercury if Mercury is closer to the Sun?",
+   "category": "space",
+   "stage": "factcheck",
+   "supported": 2,
+   "dropped_claims": [
+    {
+     "claim": "Venus has a thick atmosphere packed with carbon dioxide that traps heat like a runaway greenhouse, while Mercury has almost no atmosphere to hold heat.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Venus is the second planet from the Sun, while Mercury is the closest.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Surface temperatures on Venus reach about 900 degrees Fahrenheit, hot enough to melt lead.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Venus experiences an extreme greenhouse effect that traps heat continuously.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "ocean tides",
+   "question": "How does the Moon pull ocean tides on both sides of Earth at the same time?",
+   "category": "space",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "The Moon's gravity pulls hardest on the ocean closest to it, forming a high tide bulge, while pulling Earth away from the far ocean, forming a matching bulge on the opposite side.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Tides are caused primarily by the gravitational attraction between the Earth and the Moon.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Moon pulls stronger on the side of Earth closest to it, creating a high tide bulge towards the Moon.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Because gravity decreases with distance, the Moon pulls Earth itself away from the water on the far side, creating a second high tide bulge.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Sun also influences ocean tides, amplifying them during new and full moons into spring tides.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  }
+ ]
+}
