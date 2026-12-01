@@ -1,0 +1,398 @@
+{
+ "date": "2026-11-30",
+ "day": "2026-11-30i",
+ "count_wanted": 2,
+ "model": "gemini-3.8-flash",
+ "candidates": [
+  {
+   "subject": "wombat poop",
+   "question": "Why is wombat poop shaped like perfect cubes?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a secret pocket under their arm?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "glass",
+   "question": "Is glass a slow-moving liquid that slowly drips down over time?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Thor's Well",
+   "question": "Where does all the water go in Oregon's endless sinkhole?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "mirrors",
+   "question": "Why do mirrors flip things horizontally instead of vertically?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have the densest fur of any animal?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Giant's Causeway",
+   "question": "Why are the rocks at the Giant's Causeway shaped like perfect hexagons?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The Giant's Causeway consists of roughly 40,000 interlocking basalt columns.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The columns were formed around 50 to 60 million years ago by cooling volcanic lava.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "As molten lava cools and shrinks, stress builds up until contraction cracks form to relieve tension.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Cooling lava naturally fractures into hexagonal patterns because six-sided shapes release maximum energy with minimal crack perimeter.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Basalt lava cools at a temperature around 800 to 900 degrees Celsius when crack networks develop.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Lake Natron",
+   "question": "Why does Lake Natron turn animals into stone?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Blood Falls",
+   "question": "Why does Blood Falls in Antarctica run bright red?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "How do whole trees turn into solid quartz rock?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 7,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "Grand Canyon",
+   "question": "How did the Colorado River carve the Grand Canyon?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 7,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "petrified dunes of Zion",
+   "question": "How did Zion National Park get giant striped stone waves?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The towering white and pink cliffs of Zion National Park are composed of Navajo Sandstone, which formed from a vast prehistoric desert.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "During the Jurassic period, windblown sand dunes covered an area of over 150,000 square miles in the western United States.",
+     "reason": "page too large"
+    },
+    {
+     "claim": "Groundwater carrying iron oxide and calcium carbonate seeped through the buried sand, cementing the loose grains into solid sandstone rock.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The distinct angled cross-bedding lines visible on the canyon walls show the exact slip-faces of ancient migrating sand dunes.",
+     "reason": "page too large"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters hold hands while they sleep?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 6,
+   "dropped_claims": [
+    {
+     "claim": "To keep from drifting away from each other, sea otters will wrap themselves up in seaweed, forming something that resembles a raft.",
+     "core": false,
+     "reason": "same sentence as another fact"
+    }
+   ],
+   "outcome": "passed"
+  },
+  {
+   "subject": "hair of the dog",
+   "question": "Why do people call a morning-after drink 'the hair of the dog'?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The expression 'hair of the dog' (short for 'hair of the dog that bit you') derives from an ancient folk remedy for a dog bite.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Historically, people believed that placing a hair from the rabid or biting dog onto the wound would help heal it.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Over time, the phrase shifted metaphorically from canine bites to alcohol hangovers, suggesting that consuming more alcohol eases withdrawal symptoms.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Lexicographers have traced English variants of this folk cure superstition back centuries into medieval medical texts.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "popcorn",
+   "question": "How does a tiny kernel of popcorn turn inside out?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 2,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 12.4 grams of carbohydrates.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 0.73 grams of fat.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 2.3 grams of fiber.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 2 grams of protein.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "maple syrup",
+   "question": "Why do maple trees produce sweet sap?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Sugar maple trees store starches in their roots and trunk during the winter months.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Temperature fluctuations with freezing nights below 32 degrees Fahrenheit and warm days above freezing create pressure changes inside the tree.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The sap flows when stem pressure forces the sugary liquid out through a tap hole or wound in the bark.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Raw maple sap typically contains about two percent sugar and must be boiled down to become syrup.",
+     "reason": "fetch failed: ReadTimeout"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "pruney fingers",
+   "question": "Why do your fingers wrinkle in the bath?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do humans get goosebumps when they are cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 5,
+   "dropped_claims": [
+    {
+     "claim": "The provided text does not contain information about why humans get goosebumps when they are cold or scared.",
+     "core": true,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Postganglionic sympathetic neurons primarily release norepinephrine to act on target tissues.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "catatumbo lightning",
+   "question": "Why does Lake Maracaibo have non-stop lightning storms?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 6,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "Martian sunsets",
+   "question": "Why are sunsets on Mars blue instead of red?",
+   "category": "space",
+   "stage": "factcheck",
+   "supported": 6,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Venus cloud rotation",
+   "question": "Why do winds on Venus blow 60 times faster than the planet rotates?",
+   "category": "space",
+   "stage": "factcheck",
+   "supported": 4,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    },
+    {
+     "claim": "Venus has no rings.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "footprints on the Moon",
+   "question": "How long will Neil Armstrong's footprints stay on the Moon?",
+   "category": "space",
+   "stage": "factcheck",
+   "supported": 7,
+   "dropped_claims": [
+    {
+     "claim": "The provided text pages do not contain information stating how long Neil Armstrong's footprints will stay on the Moon.",
+     "core": true,
+     "reason": "quote not found in the page text"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "How do whole trees turn into solid quartz rock?",
+   "category": "nature",
+   "stage": "write+lint",
+   "outcome": "dropped",
+   "reason": "error: GeminiError: HTTP 400 (gemini-3.5-flash-lite:generateContent): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The specified schema produces a constraint that has too many states for serving. Typical causes of thi"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters hold hands while they sleep?",
+   "category": "animals",
+   "stage": "write+lint",
+   "outcome": "dropped",
+   "reason": "error: GeminiError: HTTP 400 (gemini-3.5-flash-lite:generateContent): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The specified schema produces a constraint that has too many states for serving. Typical causes of thi"
+  },
+  {
+   "subject": "Grand Canyon",
+   "question": "How did the Colorado River carve the Grand Canyon?",
+   "category": "nature",
+   "stage": "write+lint",
+   "outcome": "dropped",
+   "reason": "error: GeminiError: HTTP 400 (gemini-3.5-flash-lite:generateContent): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The specified schema produces a constraint that has too many states for serving. Typical causes of thi"
+  },
+  {
+   "subject": "catatumbo lightning",
+   "question": "Why does Lake Maracaibo have non-stop lightning storms?",
+   "category": "weather",
+   "stage": "write+lint",
+   "outcome": "dropped",
+   "reason": "error: GeminiError: HTTP 400 (gemini-3.5-flash-lite:generateContent): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The specified schema produces a constraint that has too many states for serving. Typical causes of thi"
+  }
+ ],
+ "made": [],
+ "status": "planned",
+ "gemini_calls": 29,
+ "backlog": 2
+}
