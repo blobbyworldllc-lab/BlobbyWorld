@@ -229,5 +229,6 @@
  ],
  "status": "planned",
  "gemini_calls": 19,
- "backlog": 2
+ "backlog": 2,
+ "test": true
 }
