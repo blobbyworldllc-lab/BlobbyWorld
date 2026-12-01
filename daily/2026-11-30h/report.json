@@ -1,0 +1,608 @@
+{
+ "day": "2026-11-30h",
+ "date": "2026-11-30",
+ "status": "planned",
+ "error": null,
+ "counts": {
+  "public": 0,
+  "private": 0,
+  "queued": 0,
+  "failed": 0
+ },
+ "shorts": [],
+ "backlog_uploaded": [],
+ "backlog_queued": [
+  {
+   "id": "s007",
+   "legacy": "s007_gus",
+   "reason": "YouTube daily upload limit"
+  },
+  {
+   "id": "s010",
+   "legacy": "s010_gus",
+   "reason": "YouTube daily upload limit"
+  }
+ ],
+ "upload_stopped": "YouTube daily upload limit",
+ "upload_errors": [],
+ "dropped_topics": [
+  {
+   "subject": "Niagara Falls color",
+   "question": "Why is Niagara Falls water green?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "hiccoughs",
+   "question": "What actually causes hiccups?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "words spelled the same",
+   "question": "Why are words like bow and lead spelled the same way but pronounced differently?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Giant's Causeway",
+   "question": "Why are the rocks at Giant's Causeway shaped like giant hexagons?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "As molten volcanic lava cooled and shrank millions of years ago, contraction cracks cracked the basalt rock into regular hexagonal columns.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Giant's Causeway is composed of around 40,000 interlocking basalt columns created by ancient volcanic activity.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The cooling lava contracted and cracked into predominantly hexagonal columns millions of years ago.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Giant's Causeway area lies on the coast of County Antrim in Northern Ireland.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The basalt columns formed during the Paleogene period around 50 to 60 million years ago.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "Dead Sea",
+   "question": "Why is the Dead Sea so easy to float in?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The Dead Sea has no outlet and evaporates rapidly, leaving behind vast concentrations of minerals that make the water nearly ten times saltier than the ocean—and so dense that human bodies float effortlessly.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Dead Sea is a landlocked salt lake bounded by Jordan to the east and Israel and the West Bank to the west.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The surface and shores of the Dead Sea are more than 400 meters below sea level, making it the lowest land elevation on Earth.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Jordan River is the main source of water flowing into the Dead Sea, but there is no outlet stream for water to flow out.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "High temperatures in the surrounding desert cause rapid water evaporation, concentrating dissolved salts and minerals.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The high salt and mineral density of the water gives it natural buoyancy, making sinking virtually impossible.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "sea foam",
+   "question": "Where does ocean sea foam come from?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 2,
+   "dropped_claims": [
+    {
+     "claim": "Sea foam forms when wind and churned waves agitate dissolved organic matter, mostly decayed algae, whipping seawater into a bubble-filled froth.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Algae blooms are a major source of the dissolved organic matter that creates sea foam.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Bubbles form as ocean water is whipped by wind and waves, trapping air beneath surface-active organic compounds.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "fireflies",
+   "question": "How do fireflies light up their tails?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Fireflies combine a chemical called luciferin with oxygen inside special abdomen cells, triggering a chemical reaction that produces cold light with almost no heat.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Fireflies generate light through a chemical process called bioluminescence inside dedicated light organs in their abdomens.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The reaction requires luciferin, the enzyme luciferase, oxygen, and ATP to produce light.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Fireflies control the light show by regulating the flow of oxygen into their light-producing organs.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "chameleons",
+   "question": "How do chameleons change color?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Chameleons do not change color by moving pigment around; instead, they stretch and relax tiny nanocrystals inside specialized skin cells to reflect different wavelengths of light.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Chameleons change color by tuning a lattice of iridophore nanocrystals within their skin.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "When the chameleon skin is relaxed, the nanocrystals are packed closely together and reflect blue light, which combines with yellow pigment to appear green.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "When skin is excited or stretched, the distance between nanocrystals increases, reflecting longer wavelengths such as yellow, orange, and red.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Chameleons primarily use color change for social communication and temperature control rather than camouflage.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "wombat poop",
+   "question": "Why is wombat poop shaped like a cube?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Wombats produce cube-shaped poop because their intestines contract with uneven elasticity, squeezing the digested food into square blocks to keep their droppings from rolling away when marking territory.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Bare-nosed wombats produce around 80 to 100 cubic droppings every night.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Wombats stack their droppings on raised surfaces like rocks and logs to mark their territory.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The cubic shape stops the droppings from rolling off elevated rocks and logs.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Wombat intestine walls have varying thickness and elasticity, with two stiff grooves and two flexible regions.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Rhythmic contractions in the final 8 percent of the intestine shape the feces into distinct flat-sided cubes.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "popcorn",
+   "question": "Why does popcorn pop?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Each popcorn kernel holds a droplet of water trapped inside hard starch; heating turns the water into high-pressure steam that suddenly explodes the kernel inside out.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Popcorn kernels contain a small amount of water surrounded by a hard outer shell called the pericarp.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "As the kernel heats up, the trapped water turns into steam, creating pressure inside the pericarp.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "When the internal pressure becomes high enough, the kernel shell ruptures, inflating the starch into a fluffy white foam.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Popcorn requires an ideal internal moisture content of around 14 percent to pop effectively.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "chopping onions",
+   "question": "Why do onions make us cry when we cut them?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Slicing an onion breaks open its cells, allowing enzymes and sulfur compounds to mix and form a stinging chemical gas that irritates your eyes into making tears.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Chopping an onion ruptures its cells, allowing previously separated enzymes and amino acid sulfoxides to combine.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The chemical reaction in a damaged onion produces syn-propanethial-S-oxide, a volatile sulfur compound.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "When syn-propanethial-S-oxide reaches the eyes, it stimulates sensory nerves in the cornea.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The lacrimal glands generate reflex tears to flush out the irritating chemical.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Chilling onions before cutting reduces the activity of tear-producing enzymes.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "mirrors",
+   "question": "How are mirrors made to reflect light?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Modern mirrors are created by coating glass with a thin metallic layer such as silver or aluminum.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Clear float glass provides a flat, smooth surface to support the reflective metallic coating.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "A protective layer of paint is applied over the metal coating to prevent oxidation and scratches.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Silvering was invented in 1835 by Justus von Liebig, who developed a chemical process for depositing silver onto glass.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Hoover Dam",
+   "question": "How does Hoover Dam stay up without breaking under the weight of water?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Hoover Dam uses a curved arch shape that pushes the massive pressure of the lake water sideways into the solid canyon walls instead of pushing the dam forward.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Hoover Dam is a gravity-arch concrete dam, meaning it is curved upstream to transmit the major part of the water load to the abutments.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The dam's thickness at the base is 660 feet, tapering to 45 feet at the crest.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Lake Mead, created by Hoover Dam, is the largest reservoir in the United States by volume when full.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The curved design directs the immense pressure of the water against the solid rock walls of Black Canyon.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do we get goosebumps when we're cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Goosebumps are caused by tiny muscles pulling hair follicles upright, an ancient biological reflex designed to trap warmth or make animals look larger to predators.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Goosebumps are caused by the contraction of tiny muscles attached to hair follicles, known as arrector pili muscles.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "When arrector pili muscles contract, they pull the hair upright and create a small bump on the skin surface.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "In furry mammals, raised hair traps a layer of air to act as insulation against cold temperatures.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The reflex is triggered by adrenaline released by the sympathetic nervous system during cold temperatures or emotional shock.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "brain freeze",
+   "question": "What actually causes brain freeze when you eat ice cream too fast?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Rapid cooling of the roof of your mouth causes blood vessels to quickly constrict and then dilate, triggering pain signals along the trigeminal nerve that your brain misinterprets as pain in your forehead.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The scientific name for brain freeze is sphenopalatine ganglioneuralgia.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Brain freeze occurs when very cold food or drink touches the roof of your mouth.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The sudden cold temperature causes blood vessels in the palate to rapidly constrict and then widen.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Nerves in the palate sense this rapid temperature and blood vessel shift and send pain signals along the trigeminal nerve.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Pressing your warm tongue against the roof of your mouth helps warm the palate and relieve brain freeze.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "thunder",
+   "question": "Why does lightning cause thunder?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 2,
+   "dropped_claims": [
+    {
+     "claim": "A lightning bolt rapidly heats the surrounding air to temperatures hotter than the surface of the Sun, creating a sudden shockwave of rapidly expanding air that we hear as thunder.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The rapid expansion and collapse of heated air creates a acoustic shock wave known as thunder.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Light travels at roughly 186,000 miles per second, while sound travels through air at about 1,100 feet per second, causing thunder to arrive after lightning.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "hailstones",
+   "question": "How do ice hailstones form in hot summer thunderstorms?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Strong updrafts inside thunderstorm clouds carry liquid raindrops high into freezing atmospheric layers where they freeze into ice layers, cycling up and down until they grow too heavy and fall.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Hail forms in strong thunderstorm clouds with intense upward moving air known as updrafts.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Updrafts lift supercooled water droplets above the freezing level high in the atmosphere.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Hailstones grow by colliding with supercooled water droplets that freeze onto their surface in layers.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Cut-open hailstones reveal concentric onion-like layers of ice representing growth inside the storm cloud.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "the Moon's dark side",
+   "question": "Why do we only see one side of the Moon?",
+   "category": "space",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The Moon spins on its axis at the exact same rate it orbits Earth, keeping the same face pointing toward us all the time.",
+     "core": true,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Moon rotates on its axis at the same rate that it orbits Earth, a state called tidal locking.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Because of tidal locking, Earth observers always see roughly the same hemisphere of the Moon.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "The Moon takes about 27.3 days to complete one full rotation on its axis and one orbit around Earth.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    },
+    {
+     "claim": "Gravitational friction between Earth and the Moon slowed down the Moon's rotation over billions of years.",
+     "core": false,
+     "reason": "not supported by the fetched pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported"
+  },
+  {
+   "subject": "sunset on Mars",
+   "question": "Why are sunsets on Mars blue?",
+   "category": "space",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Fine dust particles in the thin atmosphere of Mars give the daytime sky a rusty reddish color.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "During a Martian sunset, sunlight passes through a longer column of atmospheric dust than during the middle of the day.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Dust particles in the atmosphere scatter red light widely but allow blue light to pass more directly straight through.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "This light scattering creates a distinct bluish glow around the setting sun in the Martian sky.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "NASA rovers such as Curiosity, Spirit, and Opportunity have photographed blue sunsets directly from the Martian surface.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  }
+ ]
+}
