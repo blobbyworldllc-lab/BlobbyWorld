@@ -235,7 +235,7 @@ def check_topic(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) 
     # extra pages Google Search showed the topic writer, when they are about this subject
     subj = tokens(topic.get("subject", ""))
     for u in extra_urls:
-        if len(pages) >= len(urls) + 3 or u in pages:
+        if len(pages) >= len(urls) + 4 or u in pages:
             continue
         try:
             p = fetcher.get(u)

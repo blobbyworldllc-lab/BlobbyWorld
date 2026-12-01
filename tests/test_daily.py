@@ -1068,3 +1068,39 @@ def test_no_answer_within_the_hard_limit_counts_as_a_timeout():
     with pytest.raises(GeminiError, match="gave up"):
         g.generate("hi")
     gate.set()
+
+
+def test_search_keeps_only_authoritative_results_and_falls_back_to_bing():
+    from daily.search import Searcher
+
+    class R:
+        def __init__(self, code, text):
+            self.status_code, self.text = code, text
+
+    class S:
+        headers = {}
+
+        def __init__(self):
+            self.urls = []
+
+        def get(self, url, timeout=None):
+            self.urls.append(url)
+            if "duckduckgo" in url:
+                return R(202, "challenge")
+            return R(200, '<li class="b_algo"><h2><a href="https://www.nasa.gov/why-sky-blue/#top">x</a></h2>'
+                          '<h2 class="t"><a href="https://en.wikipedia.org/wiki/Sky">w</a></h2>'
+                          '<h2><a href="https://spaceplace.nasa.gov/blue-sky/en/">y</a></h2>')
+
+    s = S()
+    srch = Searcher(session=s, log=lambda *_: None)
+    assert srch.find("Why is the sky blue?") == ["https://www.nasa.gov/why-sky-blue/",
+                                                 "https://spaceplace.nasa.gov/blue-sky/en/"]
+    srch.find("Why is grass green?")
+    assert sum("duckduckgo" in u for u in s.urls) == 1          # blocked once: not asked again this run
+
+
+def test_search_parses_duckduckgo_redirect_links():
+    from daily.search import _ddg_links
+    html = ('<a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.noaa.gov%2Ftides'
+            '&amp;rut=abc">Tides</a>')
+    assert _ddg_links(html) == ["https://www.noaa.gov/tides"]

@@ -117,7 +117,7 @@ def sid_for(day: str, n: int) -> str:
 # ------------------------------------------------------------------ plan
 
 def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, done: list[dict] | None = None,
-         log=print) -> dict:
+         log=print, searcher=None) -> dict:
     """Make up to `count` lint-clean scripts. Any Gemini failure on a topic drops that topic."""
     done = load_done() if done is None else done
     scripts_dir.mkdir(parents=True, exist_ok=True)
@@ -133,7 +133,10 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
                                          "outcome": "not needed"})
             continue
         try:
-            res = factcheck.check_topic(gem, t, fetcher, prop["search_urls"])
+            extra = searcher.find(t["question"]) if searcher is not None else []
+            if searcher is not None:
+                log(f"search {t['subject']}: {len(extra)} source pages")
+            res = factcheck.check_topic(gem, t, fetcher, extra + [u for u in prop["search_urls"] if u not in extra])
         except Exception as e:
             res = {"ok": False, "reason": f"error: {type(e).__name__}: {str(e)[:200]}", "facts": [], "dropped": []}
         entry = {"subject": t["subject"], "question": t["question"], "category": t["category"], "stage": "factcheck",
@@ -649,7 +652,8 @@ def main(argv=None) -> int:
             return 0
         try:
             from .gemini import Gemini
-            rec = plan(date, day, n, Gemini(), factcheck.Fetcher(), sdir)
+            from .search import Searcher
+            rec = plan(date, day, n, Gemini(), factcheck.Fetcher(), sdir, searcher=Searcher())
         except Exception as e:                      # fail closed: no scripts; the report says why
             traceback.print_exc()
             rec = {"date": date.isoformat(), "day": day, "status": "failed", "count_wanted": n, "made": [],
