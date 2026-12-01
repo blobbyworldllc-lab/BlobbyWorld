@@ -562,6 +562,9 @@ def g_hook(c, st):
     n = len(st.sstart)
     tq = st.sstart[-1] + 0.25 if n > 1 else st.sstart[0] + 0.8
     EX, EY, ES = 560, 790, 420
+    two = bool(q) and len(wrap2(c, q, 112, 900, min_size=40)[0]) > 1
+    if two:                       # a two-line question needs the room above the subject: smaller, lower subject
+        EY, ES = 840, 350
     with world(c, st, push=0.07, cy=H * 0.36):
         burst(c, EX, EY, st.T, 0.28 * ease((st.t - 0.4) / 0.6))
         p = (st.t - 0.15) / 0.75
@@ -580,10 +583,12 @@ def g_hook(c, st):
             pq = (st.t - tq) / 0.35
             if pq > 0:
                 c.save()
-                c.translate(W / 2, 490)
+                lines, qs = wrap2(c, q, 112, 900, min_size=40)
+                if len(lines) > 1:
+                    qs = min(qs, 70)
+                c.translate(W / 2, 470 if len(lines) > 1 else 490)
                 k = back_out(pq)
                 c.scale(k, k)
-                lines, qs = wrap2(c, q, 112, 900, min_size=40)
                 for j, ln in enumerate(lines):
                     ttext(c, ln, 0, (j - (len(lines) - 1) / 2) * qs * 1.08 + (0 if len(lines) == 1 else 8), qs,
                           900, "question", group="question", vis=pq, fill=YELLOW, sw=qs * 0.18)
@@ -605,8 +610,9 @@ def g_hook(c, st):
     cue_at(st, 0.12, "whoosh")
 
 
-LABEL_SLOTS = {1: [(420, 465, 720)], 2: [(420, 465, 720), (640, 1105, 520)],
-               3: [(295, 465, 450), (785, 465, 450), (640, 1105, 520)]}       # x, y, max pill width
+LABEL_SLOTS = {1: [(420, 465, 720)], 2: [(420, 465, 720), (590, 1105, 460)],
+               3: [(295, 465, 450), (785, 465, 450), (590, 1105, 460)]}       # x, y, max pill width (the bottom
+#                                                         slot keeps its right edge clear of the Shorts buttons)
 
 
 @checked

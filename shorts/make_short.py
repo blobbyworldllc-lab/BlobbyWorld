@@ -391,7 +391,11 @@ def main():
     ap.add_argument("--out", default="out/short")
     ap.add_argument("--stills", default="")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    ap.add_argument("--layout-check", action="store_true",
+                    help="no audio or video: silent timing, draw every 3rd frame, exit 3 with the first layout problem")
     a = ap.parse_args()
+    if a.layout_check:
+        os.environ["SHORTS_TTS"] = "silent"
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     script = json.loads(Path(a.script).read_text())
@@ -406,6 +410,17 @@ def main():
     timeline = [{"painter": s["painter"], "start": round(s["start"], 2), "dur": round(s["dur"], 2),
                  "lines": s["lines"]} for s in scenes]
     (out / "timeline.json").write_text(json.dumps(timeline, indent=1))
+    if a.layout_check:
+        from layout import LayoutError
+        _init(scenes, chunks, env, script)
+        for i in range(0, n_frames, 3):
+            try:
+                render_frame(i)
+            except LayoutError as e:
+                print(f"LAYOUT PROBLEM: {e}", flush=True)
+                sys.exit(3)
+        print("layout check passed", flush=True)
+        return
     if a.stills:
         _init(scenes, chunks, env)
         for tt in a.stills.split(","):

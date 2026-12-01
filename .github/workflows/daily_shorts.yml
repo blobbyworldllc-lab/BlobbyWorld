@@ -53,7 +53,14 @@ jobs:
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install -q requests tzdata
+      - name: Tools (the plan draws each Short once to catch layout problems before the render)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libcairo2-dev pkg-config fontconfig
+          pip install -q requests tzdata pycairo numpy cairosvg pillow
+          [ -f shorts/requirements-render.txt ] && pip install -q -r shorts/requirements-render.txt || true
+          mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/twemoji, key: twemoji-v1}
       - name: Settings for this run
         id: cfg
         run: >
@@ -70,6 +77,7 @@ jobs:
         id: plan
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DAILY_LAYOUT_CHECK: "1"
         run: |
           force=""
           [ "${{ steps.cfg.outputs.force }}" = "true" ] && force="--force"

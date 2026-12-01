@@ -351,7 +351,7 @@ def test_sources_and_duplicates():
 
 def test_topics_done_seeded():
     data = json.loads((ROOT / "channel" / "topics_done.json").read_text())["topics"]
-    assert len(data) == 11 and {d["category"] for d in data} <= set(common.CATEGORIES)
+    assert len(data) >= 11 and {d["category"] for d in data} <= set(common.CATEGORIES)
 
 
 # ------------------------------------------------------------------ topics

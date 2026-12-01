@@ -27,6 +27,8 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import traceback
@@ -114,6 +116,34 @@ def sid_for(day: str, n: int) -> str:
     return f"d{day.replace('-', '')}_{n:02d}"
 
 
+# ------------------------------------------------------------------ layout pre-check
+
+def layout_problems(script: dict) -> list[str]:
+    """Draw the Short (silent timing, every 3rd frame, no audio or video) and return the renderer's first layout
+    problem, so the writer can shorten that text before the render job. Off unless DAILY_LAYOUT_CHECK=1 (the
+    plan job turns it on; it needs cairo and the fonts)."""
+    if os.environ.get("DAILY_LAYOUT_CHECK") != "1":
+        return []
+    with tempfile.TemporaryDirectory() as td:
+        f = Path(td) / "script.json"
+        f.write_text(json.dumps(script))
+        try:
+            r = subprocess.run([sys.executable, "make_short.py", str(f), "--out", td, "--layout-check"],
+                               cwd=ROOT / "shorts", capture_output=True, text=True, timeout=300)
+        except subprocess.TimeoutExpired:
+            return ["layout check took over 5 minutes"]
+    if r.returncode == 0:
+        return []
+    msg = next((ln.split("LAYOUT PROBLEM: ", 1)[1] for ln in r.stdout.splitlines() if "LAYOUT PROBLEM: " in ln), None)
+    if msg:
+        return [f"on-screen layout: {msg[:300]}. Make that on-screen text shorter (fewer, shorter words)."]
+    return [f"the renderer could not draw this script: {(r.stderr or r.stdout).strip().splitlines()[-1:]}"]
+
+
+def lint_and_layout(script, facts, next_facts=None):
+    return lint.lint(script, facts, next_facts) or layout_problems(script)
+
+
 # ------------------------------------------------------------------ plan
 
 def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, done: list[dict] | None = None,
@@ -161,7 +191,7 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
             break
         nt = ordered[i + 1] if i + 1 < len(ordered) else None
         try:
-            script, probs, _ = write.write(gem, t, facts_of[id(t)], sid_for(day, len(written) + 1), nt, lint.lint,
+            script, probs, _ = write.write(gem, t, facts_of[id(t)], sid_for(day, len(written) + 1), nt, lint_and_layout,
                                            facts_of[id(nt)] if nt else None)
         except Exception as e:
             probs, script = [f"error: {type(e).__name__}: {str(e)[:200]}"], None
@@ -187,10 +217,10 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
         nt = final_topics[i + 1] if i + 1 < len(final_topics) else None
         s = write.relink_end(s, nt)
         s["id"] = sid_for(day, i + 1)
-        probs = lint.lint(s, facts, by_topic[id(nt)][0] if nt else None)
+        probs = lint_and_layout(s, facts, by_topic[id(nt)][0] if nt else None)
         if probs and nt:                              # teaser problem: fall back to the generic end card
             s = write.relink_end(s, None)
-            probs = lint.lint(s, facts, None)
+            probs = lint_and_layout(s, facts, None)
         if probs:
             record["candidates"].append({"subject": t["subject"], "question": t["question"], "stage": "final lint",
                                          "outcome": "dropped", "reason": "; ".join(probs[:6])})
