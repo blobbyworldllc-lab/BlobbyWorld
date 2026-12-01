@@ -6,7 +6,12 @@
 name: daily Gus Asks Why Shorts (cron)
 on:
   schedule:
+    # GitHub can delay or drop a scheduled run under load (Dec 1's 11:00 run never started), so later
+    # backup times follow; each one skips when today's batch already ran.
     - cron: "0 11 * * *"
+    - cron: "17 13 * * *"
+    - cron: "43 14 * * *"
+    - cron: "11 16 * * *"
   workflow_dispatch:
     inputs:
       count: {description: "new Shorts to make (max 10)", type: number, default: 10}
