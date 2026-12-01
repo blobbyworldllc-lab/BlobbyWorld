@@ -1,0 +1,115 @@
+{
+ "id": "d20261201_02",
+ "module": "generic",
+ "title": "Why do wombats poop in cubes?",
+ "description": "Wombats are the only known animal that produces cube-shaped dung. They poop in cubes because their intestines have stiffer sections and stretchier grooves that contract at different speeds to shape the feces into cubes.\n\nSources: San Diego Zoo Wildlife Explorers, National Geographic, and Smithsonian Magazine.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "wombat",
+  "animals",
+  "nature",
+  "science",
+  "marsupials",
+  "wildlife",
+  "why",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+  "https://www.nationalgeographic.com/animals/mammals/facts/common-wombat",
+  "https://animals.sandiegozoo.org/animals/wombat"
+ ],
+ "place": null,
+ "theme": "forest",
+ "scenes": [
+  {
+   "painter": "g_hook",
+   "emoji": "💩",
+   "question": "CUBE POOP?",
+   "lines": [
+    "You probably think all animal poop is round or log-shaped.",
+    "So why do wombats poop in cubes?"
+   ],
+   "hi": [
+    "cubes"
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "g_stat",
+   "emoji": "💩",
+   "value": 100,
+   "prefix": "UP TO",
+   "suffix": "CUBES",
+   "label": "DAILY OUTPUT",
+   "lines": [
+    "A bare-nosed wombat can poop up to one hundred cubes in a single day."
+   ],
+   "hi": []
+  },
+  {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "📏",
+     "label": "GUT LENGTH"
+    },
+    {
+     "emoji": "🔄",
+     "label": "SPEEDS"
+    }
+   ],
+   "lines": [
+    "Their intestines are an impressive thirty-three feet long.",
+    "Stiff and elastic parts contract at different speeds to shape the dung."
+   ],
+   "hi": [
+    "contract"
+   ]
+  },
+  {
+   "painter": "g_gag",
+   "emoji": "📦",
+   "stamp": "NOT LEGO",
+   "lines": [
+    "No, they don't use tiny plastic molds.",
+    "I checked."
+   ],
+   "hi": [
+    "checked"
+   ]
+  },
+  {
+   "painter": "g_payoff",
+   "emoji": "✨",
+   "answer": "DIFFERENT INTESTINE SPEEDS",
+   "lines": [
+    "That is how nature makes square scat."
+   ],
+   "hi": [
+    "nature"
+   ]
+  },
+  {
+   "painter": "end",
+   "cap_y": 0.66,
+   "hi": [
+    "follow",
+    "every",
+    "day"
+   ],
+   "lines": [
+    "Follow for a new why every day."
+   ],
+   "next": "A NEW WHY:\nEVERY DAY"
+  }
+ ]
+}

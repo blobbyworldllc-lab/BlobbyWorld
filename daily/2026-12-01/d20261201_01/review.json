@@ -1,0 +1,102 @@
+{
+ "id": "d20261201_01",
+ "passed": false,
+ "reviewed_at": "2026-12-01T05:22:30+00:00",
+ "model": "gemini-3.5-flash-lite",
+ "code_qc": {
+  "duration_s": 47.9,
+  "audio_s": 47.89,
+  "silent_gaps_at": [],
+  "lufs": -15.3,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 9,
+   "wrong_or_unsupported": [
+    "The on-screen graphic at 00:23 says '>15MILES' while the narrator says 'more than twenty miles'"
+   ]
+  },
+  "interest_windows": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.0,
+    "score": 9,
+    "reason": "Strong hook with striking visual and intriguing question about a bleeding waterfall."
+   },
+   {
+    "start_s": 10.0,
+    "end_s": 20.0,
+    "score": 7,
+    "reason": "Good location context with Taylor Glacier and Lake Bonney, maintaining curiosity."
+   },
+   {
+    "start_s": 20.0,
+    "end_s": 30.0,
+    "score": 6,
+    "reason": "A bit of filler with the fruit punch gag, but keeps the upbeat pacing."
+   },
+   {
+    "start_s": 30.0,
+    "end_s": 40.0,
+    "score": 8,
+    "reason": "Fascinating historical explanation of the trapped ocean water and iron oxidation."
+   },
+   {
+    "start_s": 40.0,
+    "end_s": 47.9,
+    "score": 8,
+    "reason": "Clear scientific payoff and a fun teaser for the next video."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 9,
+   "knows_where": true,
+   "where_is_this": "Taylor Glacier in Antarctica",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 9,
+   "issues": [
+    "Minor discrepancy between narration (twenty miles) and on-screen graphic (15 miles at 00:23)"
+   ]
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Fun, engaging smart-friend narration that balances weird science with lighthearted humor."
+  },
+  "must_fix": [
+   "Align the numerical distance in the narration and on-screen text at 00:23"
+  ]
+ },
+ "evaluation": {
+  "passed": false,
+  "problems": [
+   "wrong or unsupported claim: The on-screen graphic at 00:23 says '>15MILES' while the narrator says 'more than twenty miles'",
+   "interest below 8 at 10-20s: 7, 20-30s: 6",
+   "must fix: Align the numerical distance in the narration and on-screen text at 00:23"
+  ],
+  "scores": {
+   "facts": 9,
+   "first_time_viewer": 9,
+   "render_qc": 9,
+   "tone": 10,
+   "interest": [
+    9,
+    7,
+    6,
+    8,
+    8
+   ]
+  }
+ },
+ "problems": [
+  "wrong or unsupported claim: The on-screen graphic at 00:23 says '>15MILES' while the narrator says 'more than twenty miles'",
+  "interest below 8 at 10-20s: 7, 20-30s: 6",
+  "must fix: Align the numerical distance in the narration and on-screen text at 00:23"
+ ]
+}

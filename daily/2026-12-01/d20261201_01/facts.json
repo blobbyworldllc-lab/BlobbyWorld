@@ -1,0 +1,38 @@
+[
+ {
+  "claim": "Antarctica has a waterfall called Blood Falls that flows from Taylor Glacier and is rich with iron, which oxidizes and turns rust-colored when exposed to air.",
+  "quote": "Flowing from Taylor Glacier into Lake Bonney, the brine is rich with iron, which oxidizes and turns rust-colored when exposed to air.",
+  "url": "https://www.smithsonianmag.com/smart-news/why-does-antarcticas-blood-falls-spew-ruby-red-water-microbes-offer-new-clues-about-the-geologic-features-ancient-origins-180989271/",
+  "core": true
+ },
+ {
+  "claim": "Blood Falls is located in one of East Antarctica's dry desert valleys.",
+  "quote": "In one of East Antarctica’s dry desert valleys, a natural feature called Blood Falls occasionally spews shockingly red-orange saltwater.",
+  "url": "https://www.smithsonianmag.com/smart-news/why-does-antarcticas-blood-falls-spew-ruby-red-water-microbes-offer-new-clues-about-the-geologic-features-ancient-origins-180989271/",
+  "core": false
+ },
+ {
+  "claim": "The crimson color of Blood Falls is so striking that it can be seen from Google Maps' satellite images.",
+  "quote": "The crimson is so striking that you can see it from Google Maps’ satellite images.",
+  "url": "https://www.smithsonianmag.com/smart-news/why-does-antarcticas-blood-falls-spew-ruby-red-water-microbes-offer-new-clues-about-the-geologic-features-ancient-origins-180989271/",
+  "core": false
+ },
+ {
+  "claim": "Researchers found a thriving marine-associated microbial community living in the red-stained ice, mud, and sediments at Blood Falls.",
+  "quote": "In a study published on August 3 in the journal Nature Geoscience, researchers found a microbial community in the blood-colored material at the lowest end, or terminus, of Taylor Glacier, full of marine-associated creatures—despite their long distance from the ocean.",
+  "url": "https://www.smithsonianmag.com/smart-news/why-does-antarcticas-blood-falls-spew-ruby-red-water-microbes-offer-new-clues-about-the-geologic-features-ancient-origins-180989271/",
+  "core": false
+ },
+ {
+  "claim": "Finding a thriving marine oasis in a polar desert was extraordinary because it is more than 20 miles away from the ocean.",
+  "quote": "“Finding what is effectively a thriving marine oasis in a polar desert—more than 20 miles from the ocean—was extraordinary,” study co-author Andrew Allen, a marine biologist at the Scripps Institution of Oceanography at the University of California, San Diego, tells Popular Science’s Laura Baisas.",
+  "url": "https://www.smithsonianmag.com/smart-news/why-does-antarcticas-blood-falls-spew-ruby-red-water-microbes-offer-new-clues-about-the-geologic-features-ancient-origins-180989271/",
+  "core": false
+ },
+ {
+  "claim": "Scientists think that millions of years ago when Antarctica was warmer, the ocean may have flooded its eastern region, trapping water beneath the Taylor Glacier around 2.5 million years ago.",
+  "quote": "Past research indicates that millions of years ago, when Antarctica was warmer than it is today, the ocean may have flooded its eastern region. When the waters later retreated, some may have gotten stuck beneath the encroaching Taylor Glacier around 2.5 million years ago, per a statement.",
+  "url": "https://www.smithsonianmag.com/smart-news/why-does-antarcticas-blood-falls-spew-ruby-red-water-microbes-offer-new-clues-about-the-geologic-features-ancient-origins-180989271/",
+  "core": false
+ }
+]

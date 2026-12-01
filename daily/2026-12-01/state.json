@@ -1,0 +1,31 @@
+{
+ "day": "2026-12-01",
+ "uploaded": [],
+ "queued": [
+  {
+   "id": "s007",
+   "legacy": "s007_gus",
+   "reason": "YouTube daily upload limit"
+  },
+  {
+   "id": "s010",
+   "legacy": "s010_gus",
+   "reason": "YouTube daily upload limit"
+  }
+ ],
+ "not_uploaded": [
+  {
+   "id": "d20261201_01",
+   "title": "Why does Antarctica have a waterfall that bleeds red?",
+   "reason": "review: wrong or unsupported claim: The on-screen graphic at 00:23 says '>15MILES' while the narrator says 'more than twenty miles'; interest below 8 at 10-20s: 7, 20-30s: 6; must fix: Align the numerical distance in the narration and on-screen text at 00:23"
+  },
+  {
+   "id": "d20261201_02",
+   "title": "Why do wombats poop in cubes?",
+   "reason": "review: must fix: Fix subtitle glitch at 00:11 where 'UP TO83CUBES' appears momentarily."
+  }
+ ],
+ "errors": [],
+ "stopped": "YouTube daily upload limit",
+ "limit_reason": "uploadLimitExceeded"
+}

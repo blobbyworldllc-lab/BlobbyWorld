@@ -1,0 +1,163 @@
+{
+ "day": "2026-12-01",
+ "date": "2026-12-01",
+ "status": "planned",
+ "error": null,
+ "counts": {
+  "public": 0,
+  "private": 0,
+  "queued": 0,
+  "failed": 2
+ },
+ "shorts": [
+  {
+   "id": "d20261201_01",
+   "title": "Why does Antarctica have a waterfall that bleeds red?",
+   "category": "nature",
+   "scores": "facts 9 · interest 9/7/6/8/8 · viewer 9 · render 9 · tone 10",
+   "review": {
+    "passed": false,
+    "problems": [
+     "wrong or unsupported claim: The on-screen graphic at 00:23 says '>15MILES' while the narrator says 'more than twenty miles'",
+     "interest below 8 at 10-20s: 7, 20-30s: 6",
+     "must fix: Align the numerical distance in the narration and on-screen text at 00:23"
+    ],
+    "scores": {
+     "facts": 9,
+     "first_time_viewer": 9,
+     "render_qc": 9,
+     "tone": 10,
+     "interest": [
+      9,
+      7,
+      6,
+      8,
+      8
+     ]
+    }
+   },
+   "video_id": null,
+   "url": null,
+   "status": "failed",
+   "line": "failed, not uploaded: review: wrong or unsupported claim: The on-screen graphic at 00:23 says '>15MILES' while the narrator says 'more than twenty miles'; interest below 8 at 10-20s: 7, 20-30s: 6; must fix: Align the numerical distance in the narration and on-screen text at 00:23"
+  },
+  {
+   "id": "d20261201_02",
+   "title": "Why do wombats poop in cubes?",
+   "category": "animals",
+   "scores": "facts 10 · interest 9/8/9 · viewer 10 · render 9 · tone 10",
+   "review": {
+    "passed": false,
+    "problems": [
+     "must fix: Fix subtitle glitch at 00:11 where 'UP TO83CUBES' appears momentarily."
+    ],
+    "scores": {
+     "facts": 10,
+     "first_time_viewer": 10,
+     "render_qc": 9,
+     "tone": 10,
+     "interest": [
+      9,
+      8,
+      9
+     ]
+    }
+   },
+   "video_id": null,
+   "url": null,
+   "status": "failed",
+   "line": "failed, not uploaded: review: must fix: Fix subtitle glitch at 00:11 where 'UP TO83CUBES' appears momentarily."
+  }
+ ],
+ "backlog_uploaded": [],
+ "backlog_queued": [
+  {
+   "id": "s007",
+   "legacy": "s007_gus",
+   "reason": "YouTube daily upload limit"
+  },
+  {
+   "id": "s010",
+   "legacy": "s010_gus",
+   "reason": "YouTube daily upload limit"
+  }
+ ],
+ "upload_stopped": "YouTube daily upload limit",
+ "upload_errors": [],
+ "dropped_topics": [
+  {
+   "subject": "popcorn",
+   "question": "Why does popcorn pop?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "popcorn",
+   "question": "Why does popcorn pop?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 2,
+   "dropped_claims": [
+    {
+     "claim": "The provided text does not contain information explaining why popcorn pops.",
+     "core": true,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 62 calories.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 12.4 grams of carbohydrates.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 2.3 grams of fiber.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 2 grams of protein.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "baker's dozen",
+   "question": "Why is a baker's dozen 13 instead of 12?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "A baker's dozen refers to a group of 13 items instead of 12.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "In 1266, King Henry III of England passed the Assize of Bread and Ale to regulate bread price and weight.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Bakers who cheated customers with underweight loaves faced severe punishments such as heavy fines or public humiliation.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Because bread weight could vary due to yeast or baking conditions, bakers added an extra loaf to a batch of 12 to guarantee the required total weight.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The extra 13th loaf was historically called the 'vantage loaf'.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  }
+ ]
+}

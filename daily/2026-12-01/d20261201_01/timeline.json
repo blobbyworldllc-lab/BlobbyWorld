@@ -1,0 +1,78 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 7.44,
+  "lines": [
+   "There is a waterfall in Antarctica that looks like it is bleeding.",
+   "Why does Antarctica have a waterfall that bleeds red?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 7.44,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "locator",
+  "start": 11.44,
+  "dur": 4.21,
+  "lines": [
+   "It flows from Taylor Glacier into Lake Bonney in Antarctica."
+  ]
+ },
+ {
+  "painter": "g_labels",
+  "start": 15.65,
+  "dur": 6.66,
+  "lines": [
+   "In one of East Antarctica's dry desert valleys, a natural feature occasionally spews red saltwater."
+  ]
+ },
+ {
+  "painter": "g_stat",
+  "start": 22.32,
+  "dur": 2.86,
+  "lines": [
+   "It is more than twenty miles away from the ocean."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 25.18,
+  "dur": 4.03,
+  "lines": [
+   "It definitely looks like fruit punch.",
+   "I would not recommend drinking it."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 29.21,
+  "dur": 9.69,
+  "lines": [
+   "Millions of years ago when Antarctica was warmer, the ocean flooded its region.",
+   "Water was trapped beneath the Taylor Glacier around 2.5 million years ago."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 38.9,
+  "dur": 5.7,
+  "lines": [
+   "The brine is rich with iron, which oxidizes and turns rust-colored when exposed to air."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 44.6,
+  "dur": 3.29,
+  "lines": [
+   "Follow. Next up: why wombats poop in cubes."
+  ]
+ }
+]

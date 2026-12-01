@@ -1,0 +1,62 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 6.23,
+  "lines": [
+   "You probably think all animal poop is round or log-shaped.",
+   "So why do wombats poop in cubes?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 6.23,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_stat",
+  "start": 10.23,
+  "dur": 4.27,
+  "lines": [
+   "A bare-nosed wombat can poop up to one hundred cubes in a single day."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 14.51,
+  "dur": 7.54,
+  "lines": [
+   "Their intestines are an impressive thirty-three feet long.",
+   "Stiff and elastic parts contract at different speeds to shape the dung."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 22.04,
+  "dur": 3.57,
+  "lines": [
+   "No, they don't use tiny plastic molds.",
+   "I checked."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 25.61,
+  "dur": 2.17,
+  "lines": [
+   "That is how nature makes square scat."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 27.78,
+  "dur": 2.22,
+  "lines": [
+   "Follow for a new why every day."
+  ]
+ }
+]

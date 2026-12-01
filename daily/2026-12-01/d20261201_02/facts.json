@@ -1,0 +1,44 @@
+[
+ {
+  "claim": "Wombats poop in cubes because their intestines have stiffer sections and stretchier grooves that contract at different speeds to shape the feces into cubes.",
+  "quote": "The rigid and elastic parts contract at different speeds, which creates the cube shape and corners",
+  "url": "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+  "core": true
+ },
+ {
+  "claim": "Wombats are the only known animal that produces cube-shaped dung.",
+  "quote": "Wombats are particularly notable for their poop—they are the only animal known to have cube-shaped dung.",
+  "url": "https://www.nationalgeographic.com/animals/mammals/facts/common-wombat",
+  "core": false
+ },
+ {
+  "claim": "A bare-nosed wombat can poop up to 100 cubes in a single day.",
+  "quote": "Bare-nosed wombats can excrete four to eight scat pieces at a time and may poop up to 100 cubes a day.",
+  "url": "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+  "core": false
+ },
+ {
+  "claim": "The wombat's intestines are an impressive 33 feet long, making them ten times the size of the animal itself.",
+  "quote": "At 33 feet long, the wombat’s intestines are ten times the size of the wombat itself, reports Amy Woodyatt for CNN.",
+  "url": "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+  "core": false
+ },
+ {
+  "claim": "Wombat pouches open toward the rear rather than the head to prevent dirt from getting inside while they dig.",
+  "quote": "Like all marsupial females, the wombat has a pouch—but it opens toward the mother’s rear, rather than toward her head.",
+  "url": "https://animals.sandiegozoo.org/animals/wombat",
+  "core": false
+ },
+ {
+  "claim": "Despite looking a bit slow, wombats can run up to 25 miles per hour over short distances.",
+  "quote": "They may look pudgy and slow, but they have powerful legs and can run up to 25 miles per hour (40 kilometers per hour) when needed!",
+  "url": "https://animals.sandiegozoo.org/animals/wombat",
+  "core": false
+ },
+ {
+  "claim": "Wombats can glow in the dark under UV light because they have biofluorescent fur.",
+  "quote": "Like the platypus, wombats have biofluorescent fur and glow in the dark under UV light—but scientists don’t yet know why.",
+  "url": "https://www.nationalgeographic.com/animals/mammals/facts/common-wombat",
+  "core": false
+ }
+]
