@@ -17,20 +17,16 @@ jobs:
       - name: Free web search for source pages
         run: |
           pip install -q requests
-          cd shorts && timeout 300 python - <<'PY'
-          from daily.search import Searcher
-          from daily.factcheck import Fetcher, FetchError
-          s, f = Searcher(), Fetcher()
-          for q in ["Why do onions make you cry?", "Why does thunder come after lightning?", "Why are flamingos pink?"]:
-              urls = s.find(q)
-              print(q, "->", urls)
-              for u in urls[:2]:
-                  try:
-                      p = f.get(u); print("   fetched", u, len(p.text))
-                  except FetchError as e:
-                      print("   fetch failed", u, e)
-          print("dead engines:", s.dead)
-          import requests, re
-          r = requests.get("https://www.bing.com/search?count=20&q=why+are+flamingos+pink+site%3A.gov", headers={"User-Agent": s.s.headers["User-Agent"]}, timeout=15)
-          print("bing raw", r.status_code, len(r.text), re.findall(r'<h2[^>]*>\s*<a[^>]+href="([^"]{0,120})', r.text)[:4], "captcha" in r.text.lower())
+          cd shorts && timeout 400 python - <<'PY'
+          import time
+          from urllib.parse import quote_plus
+          from daily.search import Searcher, _bing_links, _clean
+          from daily.common import source_allowed
+          s = Searcher()
+          for q in ["why are flamingos pink", "why are flamingos pink site:.gov", "flamingos pink color carotenoids site:.edu",
+                    "why do onions make you cry science", "thunder after lightning why nasa OR noaa OR britannica"]:
+              r = s.s.get("https://www.bing.com/search?count=20&q=" + quote_plus(q), timeout=15)
+              links = [_clean(u) for u in _bing_links(r.text)]
+              print(repr(q), r.status_code, len(links), "allowed:", [u for u in links if source_allowed(u)][:5], "all:", links[:6])
+              time.sleep(2)
           PY
