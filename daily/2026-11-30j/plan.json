@@ -1,0 +1,358 @@
+{
+ "date": "2026-11-30",
+ "day": "2026-11-30j",
+ "count_wanted": 2,
+ "model": "gemini-3.8-flash",
+ "candidates": [
+  {
+   "subject": "wombats",
+   "question": "Why do wombats poop in cubes?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Amazon River",
+   "question": "Why are there no bridges across the Amazon River?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The Amazon River flows for over 4,000 miles through South America.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The Amazon River discharges more water than any other river on Earth.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "There are no bridges spanning the main stem of the Amazon River.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Much of the Amazon basin consists of dense tropical rainforest with low population density.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Boats and ferries serve as the primary mode of transportation along the Amazon River.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "blue glaciers",
+   "question": "Why is deep glacier ice blue?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Glacier ice is formed from accumulated snow that compresses over many years.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "As snow compresses into glacier ice, air bubbles are squeezed out.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Dense glacier ice absorbs longer wavelengths of light, such as red.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Glacier ice reflects shorter wavelengths of light, making it appear blue.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "ocean saltiness",
+   "question": "Why is the ocean salty?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 7,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "autumn leaves",
+   "question": "Why do leaves change color in the fall?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Chlorophyll gives plant leaves their natural green color during the spring and summer growing seasons.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Yellow and orange pigments called carotenoids are present inside leaves throughout the entire summer but masked by green chlorophyll.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Shorter day lengths and cooler temperatures in autumn signal trees to stop manufacturing chlorophyll.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "As chlorophyll breaks down and fades away, the orange carotenoids and yellow xanthophylls become visible.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Red and purple leaf colors come from anthocyanins, which are newly produced in autumn from trapped sugars in cool bright daylight.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "woodpeckers",
+   "question": "Why don't woodpeckers get headaches from pecking trees?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "fireflies",
+   "question": "How do fireflies glow in the dark?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 6,
+   "dropped_claims": [
+    {
+     "claim": "Firefly light is a cool glow that generates nearly 100% light with minimal heat.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    }
+   ],
+   "outcome": "passed"
+  },
+  {
+   "subject": "floating ice",
+   "question": "Why does ice float on top of water?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 6,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "popcorn",
+   "question": "Why does popcorn pop when it gets hot?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 3,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 62 calories.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 12.4 grams of carbohydrates.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 0.73 grams of fat.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 2.3 grams of fiber.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 2 grams of protein.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "airplane windows",
+   "question": "Why are airplane windows rounded instead of square?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Early commercial passenger airplanes in the 1940s and 1950s were built with square windows.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Pressurizing an airplane cabin exerts outward force on the fuselage walls during high-altitude flight.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Square window frames focus stress at their sharp 90-degree corners, weakening the metal over repeated flights.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Curved window frames spread stress smoothly across the perimeter without creating concentrated stress points.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Disasters involving De Havilland Comet airliners in 1954 led directly to modern rounded airplane window designs.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "wrinkled fingers",
+   "question": "Why do our fingers wrinkle in the bath?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do we get goosebumps when we are cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "sneezing in sunlight",
+   "question": "Why do some people sneeze when walking into sunlight?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 7,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "rainbows",
+   "question": "Why are rainbows curved into an arc?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "thunder acoustics",
+   "question": "Why does thunder rumble instead of making just one loud bang?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 6,
+   "dropped_claims": [
+    {
+     "claim": "The lightning channel can be 5 times hotter than the surface of the sun.",
+     "core": false,
+     "reason": "same sentence as another fact"
+    }
+   ],
+   "outcome": "passed"
+  },
+  {
+   "subject": "Moon dust",
+   "question": "Why is Moon dust so dangerous to astronauts?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "twinkling stars",
+   "question": "Why do stars twinkle in the night sky?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "ocean saltiness",
+   "question": "Why is the ocean salty?",
+   "category": "nature",
+   "stage": "write+lint",
+   "outcome": "passed"
+  },
+  {
+   "subject": "fireflies",
+   "question": "How do fireflies glow in the dark?",
+   "category": "animals",
+   "stage": "write+lint",
+   "outcome": "passed"
+  }
+ ],
+ "made": [
+  {
+   "id": "d20261130j_01",
+   "title": "Why is the ocean so salty?",
+   "subject": "ocean saltiness",
+   "question": "Why is the ocean salty?",
+   "category": "nature",
+   "place": null,
+   "lint": "passed",
+   "lint_problems": [],
+   "est_seconds": 41.7,
+   "sources": [
+    "https://oceanservice.noaa.gov/facts/whysalty.html",
+    "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty"
+   ]
+  },
+  {
+   "id": "d20261130j_02",
+   "title": "How do fireflies glow in the dark?",
+   "subject": "fireflies",
+   "question": "How do fireflies glow in the dark?",
+   "category": "animals",
+   "place": null,
+   "lint": "passed",
+   "lint_problems": [],
+   "est_seconds": 40.2,
+   "sources": [
+    "https://www.nps.gov/grsm/learn/nature/fireflies.htm",
+    "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly"
+   ]
+  }
+ ],
+ "status": "planned",
+ "gemini_calls": 27,
+ "backlog": 2
+}

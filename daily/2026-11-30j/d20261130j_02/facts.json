@@ -1,0 +1,38 @@
+[
+ {
+  "claim": "Fireflies produce light through chemical reactions in their lanterns where they mix luciferin with oxygen and the enzyme luciferase.",
+  "quote": "In their lanterns, a part of their abdomens, fireflies mix the chemical luciferin with oxygen and the enzyme luciferase, resulting in a ‘cool’ glow that boasts nearly 100% light.",
+  "url": "https://www.nps.gov/grsm/learn/nature/fireflies.htm",
+  "core": true
+ },
+ {
+  "claim": "Fireflies are beetles that can light up their abdomens.",
+  "quote": "Fireflies, often referred to as lightning bugs, are fascinating beetles with many having the unique ability to light up their abdomens.",
+  "url": "https://www.nps.gov/grsm/learn/nature/fireflies.htm",
+  "core": false
+ },
+ {
+  "claim": "The science behind how fireflies produce light is called bioluminescence.",
+  "quote": "The science behind this phenomenon is known as bioluminescence, a natural process also seen in certain fungi, fish, shrimp, jellyfish, plankton, salamanders, gnats, glowworm beetles, and more.",
+  "url": "https://www.nps.gov/grsm/learn/nature/fireflies.htm",
+  "core": false
+ },
+ {
+  "claim": "Great Smoky Mountains National Park is home to 19 unique species of fireflies.",
+  "quote": "Great Smoky Mountains National Park is home to 19 unique species of fireflies out of over 2,000 species identified worldwide.",
+  "url": "https://www.nps.gov/grsm/learn/nature/fireflies.htm",
+  "core": false
+ },
+ {
+  "claim": "Even firefly eggs glow.",
+  "quote": "• Even firefly eggs glow.",
+  "url": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
+  "core": false
+ },
+ {
+  "claim": "Firefly light can be yellow, green or orange.",
+  "quote": "• Firefly light can be yellow, green or orange.",
+  "url": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
+  "core": false
+ }
+]

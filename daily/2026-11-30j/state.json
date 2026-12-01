@@ -1,0 +1,31 @@
+{
+ "day": "2026-11-30j",
+ "uploaded": [],
+ "queued": [
+  {
+   "id": "s007",
+   "legacy": "s007_gus",
+   "reason": "YouTube daily upload limit"
+  },
+  {
+   "id": "s010",
+   "legacy": "s010_gus",
+   "reason": "YouTube daily upload limit"
+  }
+ ],
+ "not_uploaded": [
+  {
+   "id": "d20261130j_01",
+   "title": "Why is the ocean so salty?",
+   "reason": "render failed or missing; missing d20261130j_01.mp4; missing metadata.json"
+  },
+  {
+   "id": "d20261130j_02",
+   "title": "How do fireflies glow in the dark?",
+   "reason": "render failed or missing; missing d20261130j_02.mp4; missing metadata.json"
+  }
+ ],
+ "errors": [],
+ "stopped": "YouTube daily upload limit",
+ "limit_reason": "uploadLimitExceeded"
+}

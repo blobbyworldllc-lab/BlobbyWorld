@@ -1,0 +1,153 @@
+{
+ "id": "d20261130j_01",
+ "module": "generic",
+ "title": "Why is the ocean so salty?",
+ "description": "Ocean salt primarily comes from rocks on land and openings in the seafloor. Rainwater picks up dissolved carbon dioxide making it slightly acidic, while hydrothermal fluids and submarine volcanism also provide salts to the oceans.\n\nSources: National Oceanic and Atmospheric Administration (Ocean Facts: Why is ocean salty?) and United States Geological Survey (Water Science School: Why is the ocean salty?).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "ocean",
+  "salt",
+  "nature",
+  "science",
+  "water",
+  "why",
+  "shorts"
+ ],
+ "sources": [
+  "https://oceanservice.noaa.gov/facts/whysalty.html",
+  "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty"
+ ],
+ "place": null,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "painter": "g_hook",
+   "emoji": "🌊",
+   "question": "WHY SALTY?",
+   "lines": [
+    "Think about all the water on our planet.",
+    "Do you know why is the ocean salty?"
+   ],
+   "hi": [
+    "water",
+    "ocean",
+    "salty"
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "g_stat",
+   "emoji": "🌍",
+   "value": 70,
+   "prefix": "ABOUT",
+   "suffix": "PERCENT",
+   "label": "EARTH SURFACE",
+   "lines": [
+    "The oceans cover about 70 percent of the Earth's surface."
+   ],
+   "hi": [
+    "oceans",
+    "cover",
+    "percent"
+   ]
+  },
+  {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌧️",
+     "label": "RAIN FALLS"
+    },
+    {
+     "emoji": "⛽",
+     "label": "CO2 ADDED"
+    }
+   ],
+   "lines": [
+    "Rain that falls on the land picks up dissolved carbon dioxide making it slightly acidic."
+   ],
+   "hi": [
+    "rain",
+    "carbon",
+    "dioxide"
+   ]
+  },
+  {
+   "painter": "g_myth",
+   "myth": "JUST PLAIN SALT",
+   "fact": "CHLORIDE AND SODIUM",
+   "emoji": "🧬",
+   "lines": [
+    "Chloride and sodium are the two ions present most often in seawater."
+   ],
+   "hi": [
+    "chloride",
+    "sodium",
+    "seawater"
+   ]
+  },
+  {
+   "painter": "g_labels",
+   "emoji": "🌋",
+   "labels": [
+    "HYDROTHERMAL FLUIDS",
+    "SUBMARINE VOLCANISM"
+   ],
+   "lines": [
+    "Hydrothermal fluids come from vents in the seafloor and submarine volcanism provides salts."
+   ],
+   "hi": [
+    "hydrothermal",
+    "vents",
+    "volcanism"
+   ]
+  },
+  {
+   "painter": "g_gag",
+   "emoji": "🧂",
+   "stamp": "CHECKED THE SHAKER",
+   "lines": [
+    "I checked my kitchen salt shaker just to be safe."
+   ],
+   "hi": [
+    "kitchen",
+    "salt",
+    "shaker"
+   ]
+  },
+  {
+   "painter": "g_payoff",
+   "emoji": "🏞️",
+   "answer": "ROCKS AND SEAFLOOR VENTS",
+   "lines": [
+    "Ocean salt primarily comes from rocks on land and openings in the seafloor."
+   ],
+   "hi": [
+    "rocks",
+    "land",
+    "seafloor"
+   ]
+  },
+  {
+   "painter": "end",
+   "cap_y": 0.66,
+   "hi": [
+    "follow",
+    "glow",
+    "dark"
+   ],
+   "lines": [
+    "Follow. Next up: how fireflies glow in the dark."
+   ],
+   "next": "HOW FIREFLIES\nGLOW IN DARK"
+  }
+ ]
+}

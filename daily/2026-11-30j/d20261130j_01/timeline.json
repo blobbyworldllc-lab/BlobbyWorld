@@ -1,0 +1,76 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 4.73,
+  "lines": [
+   "Think about all the water on our planet.",
+   "Do you know why is the ocean salty?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 4.73,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_stat",
+  "start": 8.73,
+  "dur": 3.58,
+  "lines": [
+   "The oceans cover about 70 percent of the Earth's surface."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 12.31,
+  "dur": 5.94,
+  "lines": [
+   "Rain that falls on the land picks up dissolved carbon dioxide making it slightly acidic."
+  ]
+ },
+ {
+  "painter": "g_myth",
+  "start": 18.25,
+  "dur": 4.58,
+  "lines": [
+   "Chloride and sodium are the two ions present most often in seawater."
+  ]
+ },
+ {
+  "painter": "g_labels",
+  "start": 22.83,
+  "dur": 6.15,
+  "lines": [
+   "Hydrothermal fluids come from vents in the seafloor and submarine volcanism provides salts."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 28.98,
+  "dur": 3.21,
+  "lines": [
+   "I checked my kitchen salt shaker just to be safe."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 32.2,
+  "dur": 4.77,
+  "lines": [
+   "Ocean salt primarily comes from rocks on land and openings in the seafloor."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 36.96,
+  "dur": 3.45,
+  "lines": [
+   "Follow. Next up: how fireflies glow in the dark."
+  ]
+ }
+]

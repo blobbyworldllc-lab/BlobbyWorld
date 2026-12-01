@@ -1,0 +1,42 @@
+[0;93m2026-12-01 05:01:15.537251379 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+narration done: 40.4s, 1213 frames (30s)
+frame 0/1213 (31s)
+frame 150/1213 (41s)
+frame 300/1213 (52s)
+frame 450/1213 (61s)
+frame 600/1213 (71s)
+frame 750/1213 (81s)
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/make_short.py", line 162, in render_frame
+    PAINTERS[sc["painter"]](c, st)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/topics/generic.py", line 550, in painter
+    LY.end()
+    ~~~~~~^^
+  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/layout.py", line 114, in end
+    raise LayoutError(msg)
+layout.LayoutError: layout check failed in scene 4:g_labels at t=3.84s (video 26.67s): label 'SUBMARINE VOLCANISM' is in the Shorts buttons (right 15%, 55-85% height) [385,1075-920,1138]
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/make_short.py", line 444, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/make_short.py", line 421, in main
+    for i, (data, cc) in enumerate(pool.imap(render_frame, range(n_frames), chunksize=6)):
+                         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 423, in <genexpr>
+    return (item for chunk in result for item in chunk)
+                              ^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 873, in next
+    raise value
+layout.LayoutError: layout check failed in scene 4:g_labels at t=3.84s (video 26.67s): label 'SUBMARINE VOLCANISM' is in the Shorts buttons (right 15%, 55-85% height) [385,1075-920,1138]

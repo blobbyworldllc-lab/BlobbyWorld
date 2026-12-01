@@ -1,0 +1,73 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 5.43,
+  "lines": [
+   "You see them blinking in the dark summer woods.",
+   "So how do fireflies glow in the dark?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.43,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_labels",
+  "start": 9.43,
+  "dur": 5.1,
+  "lines": [
+   "First off, fireflies are actually beetles.",
+   "And they love lighting up their abdomens."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 14.53,
+  "dur": 6.09,
+  "lines": [
+   "Inside their lanterns, they mix things up.",
+   "They combine luciferin with oxygen and luciferase."
+  ]
+ },
+ {
+  "painter": "g_stat",
+  "start": 20.61,
+  "dur": 5.04,
+  "lines": [
+   "This chemical reaction creates a cool glow.",
+   "It boasts nearly one hundred percent light."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 25.65,
+  "dur": 5.13,
+  "lines": [
+   "I tried mixing those in my kitchen.",
+   "Now my toaster has a very confused smile."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 30.77,
+  "dur": 5.92,
+  "lines": [
+   "This natural process is called bioluminescence.",
+   "It makes a yellow, green or orange flash."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 36.69,
+  "dur": 2.22,
+  "lines": [
+   "Follow for a new why every day."
+  ]
+ }
+]

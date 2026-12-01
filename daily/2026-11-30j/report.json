@@ -1,0 +1,285 @@
+{
+ "day": "2026-11-30j",
+ "date": "2026-11-30",
+ "status": "planned",
+ "error": null,
+ "counts": {
+  "public": 0,
+  "private": 0,
+  "queued": 0,
+  "failed": 2
+ },
+ "shorts": [
+  {
+   "id": "d20261130j_01",
+   "title": "Why is the ocean so salty?",
+   "category": "nature",
+   "scores": "code QC failed",
+   "review": null,
+   "video_id": null,
+   "url": null,
+   "status": "failed",
+   "line": "failed, not uploaded: render failed or missing; missing d20261130j_01.mp4; missing metadata.json"
+  },
+  {
+   "id": "d20261130j_02",
+   "title": "How do fireflies glow in the dark?",
+   "category": "animals",
+   "scores": "code QC failed",
+   "review": null,
+   "video_id": null,
+   "url": null,
+   "status": "failed",
+   "line": "failed, not uploaded: render failed or missing; missing d20261130j_02.mp4; missing metadata.json"
+  }
+ ],
+ "backlog_uploaded": [],
+ "backlog_queued": [
+  {
+   "id": "s007",
+   "legacy": "s007_gus",
+   "reason": "YouTube daily upload limit"
+  },
+  {
+   "id": "s010",
+   "legacy": "s010_gus",
+   "reason": "YouTube daily upload limit"
+  }
+ ],
+ "upload_stopped": "YouTube daily upload limit",
+ "upload_errors": [],
+ "dropped_topics": [
+  {
+   "subject": "wombats",
+   "question": "Why do wombats poop in cubes?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Amazon River",
+   "question": "Why are there no bridges across the Amazon River?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The Amazon River flows for over 4,000 miles through South America.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The Amazon River discharges more water than any other river on Earth.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "There are no bridges spanning the main stem of the Amazon River.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Much of the Amazon basin consists of dense tropical rainforest with low population density.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Boats and ferries serve as the primary mode of transportation along the Amazon River.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "blue glaciers",
+   "question": "Why is deep glacier ice blue?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Glacier ice is formed from accumulated snow that compresses over many years.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "As snow compresses into glacier ice, air bubbles are squeezed out.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Dense glacier ice absorbs longer wavelengths of light, such as red.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Glacier ice reflects shorter wavelengths of light, making it appear blue.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "autumn leaves",
+   "question": "Why do leaves change color in the fall?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Chlorophyll gives plant leaves their natural green color during the spring and summer growing seasons.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Yellow and orange pigments called carotenoids are present inside leaves throughout the entire summer but masked by green chlorophyll.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Shorter day lengths and cooler temperatures in autumn signal trees to stop manufacturing chlorophyll.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "As chlorophyll breaks down and fades away, the orange carotenoids and yellow xanthophylls become visible.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Red and purple leaf colors come from anthocyanins, which are newly produced in autumn from trapped sugars in cool bright daylight.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "woodpeckers",
+   "question": "Why don't woodpeckers get headaches from pecking trees?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "popcorn",
+   "question": "Why does popcorn pop when it gets hot?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 3,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 62 calories.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 12.4 grams of carbohydrates.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 0.73 grams of fat.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 2.3 grams of fiber.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 2 grams of protein.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "airplane windows",
+   "question": "Why are airplane windows rounded instead of square?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Early commercial passenger airplanes in the 1940s and 1950s were built with square windows.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Pressurizing an airplane cabin exerts outward force on the fuselage walls during high-altitude flight.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Square window frames focus stress at their sharp 90-degree corners, weakening the metal over repeated flights.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Curved window frames spread stress smoothly across the perimeter without creating concentrated stress points.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Disasters involving De Havilland Comet airliners in 1954 led directly to modern rounded airplane window designs.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "wrinkled fingers",
+   "question": "Why do our fingers wrinkle in the bath?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do we get goosebumps when we are cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "rainbows",
+   "question": "Why are rainbows curved into an arc?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  }
+ ]
+}

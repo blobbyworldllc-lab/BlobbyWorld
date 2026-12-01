@@ -1,0 +1,44 @@
+[
+ {
+  "claim": "Ocean salt primarily comes from rocks on land and openings in the seafloor.",
+  "quote": "Ocean salt primarily comes from rocks on land and openings in the seafloor.",
+  "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+  "core": true
+ },
+ {
+  "claim": "The oceans cover about 70 percent of the Earth's surface.",
+  "quote": "The oceans cover about 70 percent of the Earth's surface, and that about 97 percent of all water on and in the Earth is saline—there's a lot of salty water on our planet.",
+  "url": "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+  "core": false
+ },
+ {
+  "claim": "Rainwater picks up dissolved carbon dioxide making it slightly acidic.",
+  "quote": "The rain that falls on the land contains some dissolved carbon dioxide from the surrounding air.",
+  "url": "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+  "core": false
+ },
+ {
+  "claim": "Chloride and sodium are the two ions present most often in seawater.",
+  "quote": "The two ions that are present most often in seawater are chloride and sodium.",
+  "url": "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+  "core": false
+ },
+ {
+  "claim": "Hydrothermal fluids come from vents in the seafloor.",
+  "quote": "Another source of salts in the ocean is hydrothermal fluids, which come from vents in the seafloor.",
+  "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+  "core": false
+ },
+ {
+  "claim": "Salt domes are vast deposits of salt that form over geological timescales.",
+  "quote": "These domes, vast deposits of salt that form over geological timescales, are found underground and undersea around the world.",
+  "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+  "core": false
+ },
+ {
+  "claim": "Submarine volcanism provides salts to the oceans.",
+  "quote": "A final process that provides salts to the oceans is submarine volcanism, the eruption of volcanoes under water.",
+  "url": "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+  "core": false
+ }
+]
