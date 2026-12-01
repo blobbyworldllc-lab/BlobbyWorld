@@ -1104,3 +1104,11 @@ def test_search_parses_duckduckgo_redirect_links():
     html = ('<a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.noaa.gov%2Ftides'
             '&amp;rut=abc">Tides</a>')
     assert _ddg_links(html) == ["https://www.noaa.gov/tides"]
+
+
+def test_search_unwraps_bing_redirect_links():
+    import base64
+    from daily.search import _bing_links
+    enc = base64.urlsafe_b64encode(b"https://www.usgs.gov/thunder").decode().rstrip("=")
+    html = f'<h2><a target="_blank" href="https://www.bing.com/ck/a?!&amp;&amp;p=abc&amp;u=a1{enc}&amp;ntb=1">T</a></h2>'
+    assert _bing_links(html) == ["https://www.usgs.gov/thunder"]

@@ -7,6 +7,7 @@ each claim against the page text, so a bad result can only drop a topic, never l
 
 from __future__ import annotations
 
+import base64
 import re
 from html import unescape
 from urllib.parse import parse_qs, quote_plus, unquote, urlparse
@@ -29,8 +30,23 @@ def _ddg_links(html: str) -> list[str]:
     return out
 
 
+def _bing_target(href: str) -> str:
+    """Bing wraps results as bing.com/ck/a?...&u=a1<base64 url>; unwrap to the real address."""
+    p = urlparse(href)
+    if p.hostname and p.hostname.endswith("bing.com") and p.path.startswith("/ck/"):
+        u = parse_qs(p.query).get("u", [""])[0]
+        if u.startswith("a1"):
+            b = u[2:]
+            try:
+                return base64.urlsafe_b64decode(b + "=" * (-len(b) % 4)).decode("utf-8", "replace")
+            except (ValueError, UnicodeError):
+                return ""
+    return href
+
+
 def _bing_links(html: str) -> list[str]:
-    return [unescape(u) for u in re.findall(r'<h2[^>]*>\s*<a[^>]+href="(https://[^"]+)"', html)]
+    hrefs = re.findall(r'<h2[^>]*>\s*<a[^>]+href="(https://[^"]+)"', html)
+    return [t for t in (_bing_target(unescape(u)) for u in hrefs) if t]
 
 
 def _clean(url: str) -> str:
@@ -61,7 +77,7 @@ class Searcher:
             return []
         links = parse(r.text)
         if not links:
-            self.log(f"search {name}: no results parsed")
+            self.log(f"search {name}: no results parsed ({len(r.text)} bytes)")
         return links
 
     def find(self, question: str, limit: int = 5) -> list[str]:
@@ -70,6 +86,8 @@ class Searcher:
         if len([u for u in links if source_allowed(u)]) < 2:
             links += self._engine("bing", "https://www.bing.com/search?count=20&q=" + quote_plus(q), _bing_links)
         out = []
+        if links and not any(source_allowed(_clean(u)) for u in links):
+            self.log(f"search: {len(links)} results, none on an allowed site, e.g. {links[:3]}")
         for u in links:
             u = _clean(u)
             if source_allowed(u) and u not in out:

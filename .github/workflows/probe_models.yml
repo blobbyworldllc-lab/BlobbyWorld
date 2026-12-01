@@ -30,4 +30,7 @@ jobs:
                   except FetchError as e:
                       print("   fetch failed", u, e)
           print("dead engines:", s.dead)
+          import requests, re
+          r = requests.get("https://www.bing.com/search?count=20&q=why+are+flamingos+pink+site%3A.gov", headers={"User-Agent": s.s.headers["User-Agent"]}, timeout=15)
+          print("bing raw", r.status_code, len(r.text), re.findall(r'<h2[^>]*>\s*<a[^>]+href="([^"]{0,120})', r.text)[:4], "captcha" in r.text.lower())
           PY
