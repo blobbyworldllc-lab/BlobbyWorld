@@ -1,0 +1,233 @@
+{
+ "date": "2026-12-01",
+ "day": "2026-12-01",
+ "count_wanted": 2,
+ "model": "gemini-3.8-flash",
+ "candidates": [
+  {
+   "subject": "popcorn",
+   "question": "Why does popcorn pop?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Blood Falls",
+   "question": "Why does Antarctica have a waterfall that bleeds red?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 6,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "wombat poop",
+   "question": "Why do wombats poop in cubes?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 7,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "wood frogs",
+   "question": "How do wood frogs survive being frozen solid in winter?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 7,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "woodpeckers",
+   "question": "Why don't woodpeckers get headaches?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 7,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "popcorn",
+   "question": "Why does popcorn pop?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 2,
+   "dropped_claims": [
+    {
+     "claim": "The provided text does not contain information explaining why popcorn pops.",
+     "core": true,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 62 calories.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 12.4 grams of carbohydrates.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 2.3 grams of fiber.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Two cups of air-popped popcorn contain 2 grams of protein.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "baker's dozen",
+   "question": "Why is a baker's dozen 13 instead of 12?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "A baker's dozen refers to a group of 13 items instead of 12.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "In 1266, King Henry III of England passed the Assize of Bread and Ale to regulate bread price and weight.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Bakers who cheated customers with underweight loaves faced severe punishments such as heavy fines or public humiliation.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Because bread weight could vary due to yeast or baking conditions, bakers added an extra loaf to a batch of 12 to guarantee the required total weight.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The extra 13th loaf was historically called the 'vantage loaf'.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Roman concrete",
+   "question": "Why did ancient Roman concrete get stronger underwater?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 6,
+   "dropped_claims": [],
+   "outcome": "passed"
+  },
+  {
+   "subject": "leaning tower of Pisa",
+   "question": "Why does the Leaning Tower of Pisa lean without falling over?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "onions making you cry",
+   "question": "Why do onions make you cry?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "brain freeze",
+   "question": "Why do we get brain freeze when eating cold food?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do we get goosebumps when we are cold?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "thunder",
+   "question": "Why is thunder so extremely loud?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "rainbows",
+   "question": "Why are rainbows curved into an arch?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "Venus heat",
+   "question": "Why is Venus hotter than Mercury?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "Saturn's rings",
+   "question": "Why does Saturn have giant rings around it?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "Dead Sea",
+   "question": "Why do people float so easily in the Dead Sea?",
+   "stage": "factcheck",
+   "outcome": "not needed"
+  },
+  {
+   "subject": "Blood Falls",
+   "question": "Why does Antarctica have a waterfall that bleeds red?",
+   "category": "nature",
+   "stage": "write+lint",
+   "outcome": "passed"
+  },
+  {
+   "subject": "wombat poop",
+   "question": "Why do wombats poop in cubes?",
+   "category": "animals",
+   "stage": "write+lint",
+   "outcome": "passed"
+  }
+ ],
+ "made": [
+  {
+   "id": "d20261201_01",
+   "title": "Why does Antarctica have a waterfall that bleeds red?",
+   "subject": "Blood Falls",
+   "question": "Why does Antarctica have a waterfall that bleeds red?",
+   "category": "nature",
+   "place": {
+    "name": "Antarctica",
+    "spoken": "Antarctica"
+   },
+   "lint": "passed",
+   "lint_problems": [],
+   "est_seconds": 49.0,
+   "sources": [
+    "https://www.smithsonianmag.com/smart-news/why-does-antarcticas-blood-falls-spew-ruby-red-water-microbes-offer-new-clues-about-the-geologic-features-ancient-origins-180989271/"
+   ]
+  },
+  {
+   "id": "d20261201_02",
+   "title": "Why do wombats poop in cubes?",
+   "subject": "wombat poop",
+   "question": "Why do wombats poop in cubes?",
+   "category": "animals",
+   "place": null,
+   "lint": "passed",
+   "lint_problems": [],
+   "est_seconds": 32.5,
+   "sources": [
+    "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+    "https://www.nationalgeographic.com/animals/mammals/facts/common-wombat",
+    "https://animals.sandiegozoo.org/animals/wombat"
+   ]
+  }
+ ],
+ "status": "planned",
+ "gemini_calls": 19,
+ "backlog": 2
+}

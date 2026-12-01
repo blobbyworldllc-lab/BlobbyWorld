@@ -1,0 +1,193 @@
+{
+ "id": "d20261201_01",
+ "module": "generic",
+ "title": "Why does Antarctica have a waterfall that bleeds red?",
+ "description": "Antarctica has a waterfall called Blood Falls that flows from Taylor Glacier and is rich with iron, which oxidizes and turns rust-colored when exposed to air. Located in one of East Antarctica's dry desert valleys, this natural feature spews shockingly red-orange saltwater that comes from water trapped beneath the glacier millions of years ago.\n\nSources: Smithsonian Magazine (Why Does Antarctica's Blood Falls Spew Ruby-Red Water? microbes offer new clues about the geologic feature's ancient origins).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "antarctica",
+  "blood falls",
+  "taylor glacier",
+  "science",
+  "nature",
+  "why",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.smithsonianmag.com/smart-news/why-does-antarcticas-blood-falls-spew-ruby-red-water-microbes-offer-new-clues-about-the-geologic-features-ancient-origins-180989271/"
+ ],
+ "place": {
+  "name": "Antarctica",
+  "spoken": "Antarctica"
+ },
+ "theme": "snow",
+ "scenes": [
+  {
+   "painter": "g_hook",
+   "emoji": "🧊",
+   "question": "WHY BLOOD FALLS?",
+   "lines": [
+    "There is a waterfall in Antarctica that looks like it is bleeding.",
+    "Why does Antarctica have a waterfall that bleeds red?"
+   ],
+   "hi": [
+    "waterfall",
+    "antarctica",
+    "bleeds"
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "locator",
+   "locator": true,
+   "cap_y": 0.74,
+   "min_dur": 4.2,
+   "hi": [
+    "taylor",
+    "glacier"
+   ],
+   "lines": [
+    "It flows from Taylor Glacier into Lake Bonney in Antarctica."
+   ],
+   "map": {
+    "views": [
+     [
+      -77.0,
+      162.0,
+      40
+     ],
+     [
+      -77.7,
+      162.2,
+      6.0
+     ]
+    ],
+    "pin": [
+     -77.717,
+     162.267
+    ],
+    "label": "BLOOD FALLS",
+    "sub": "TAYLOR GLACIER, ANTARCTICA",
+    "pin_at": 0.6,
+    "cy": 0.4,
+    "marks": [
+     [
+      "SOUTHERN OCEAN",
+      -65.0,
+      170.0
+     ]
+    ],
+    "us_lines": false,
+    "countries": [
+     "Antarctica"
+    ],
+    "focus": "Antarctica"
+   }
+  },
+  {
+   "painter": "g_labels",
+   "emoji": "🩸",
+   "labels": [
+    "DRY VALLEYS",
+    "RED WATER"
+   ],
+   "lines": [
+    "In one of East Antarctica's dry desert valleys, a natural feature occasionally spews red saltwater."
+   ],
+   "hi": [
+    "desert",
+    "valleys",
+    "saltwater"
+   ]
+  },
+  {
+   "painter": "g_stat",
+   "emoji": "📏",
+   "value": 20,
+   "prefix": ">",
+   "suffix": "MILES",
+   "label": "FROM OCEAN",
+   "lines": [
+    "It is more than twenty miles away from the ocean."
+   ],
+   "hi": [
+    "miles",
+    "away",
+    "ocean"
+   ]
+  },
+  {
+   "painter": "g_gag",
+   "emoji": "🥤",
+   "stamp": "DO NOT DRINK",
+   "lines": [
+    "It definitely looks like fruit punch.",
+    "I would not recommend drinking it."
+   ],
+   "hi": [
+    "fruit",
+    "punch",
+    "drinking"
+   ]
+  },
+  {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌊",
+     "label": "OCEAN FLOODS"
+    },
+    {
+     "emoji": "🧊",
+     "label": "GLACIER SEALS"
+    },
+    {
+     "emoji": "⏳",
+     "label": "TRAPPED WATER"
+    }
+   ],
+   "lines": [
+    "Millions of years ago when Antarctica was warmer, the ocean flooded its region.",
+    "Water was trapped beneath the Taylor Glacier around 2.5 million years ago."
+   ],
+   "hi": [
+    "warmer",
+    "ocean",
+    "trapped"
+   ]
+  },
+  {
+   "painter": "g_payoff",
+   "emoji": "✨",
+   "answer": "IRON OXIDIZES IN AIR",
+   "lines": [
+    "The brine is rich with iron, which oxidizes and turns rust-colored when exposed to air."
+   ],
+   "hi": [
+    "iron",
+    "oxidizes",
+    "rust"
+   ]
+  },
+  {
+   "painter": "end",
+   "cap_y": 0.66,
+   "hi": [
+    "follow",
+    "poop"
+   ],
+   "lines": [
+    "Follow. Next up: why wombats poop in cubes."
+   ],
+   "next": "WOMBATS:\nCUBE POOP?"
+  }
+ ]
+}

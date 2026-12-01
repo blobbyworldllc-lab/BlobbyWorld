@@ -105,6 +105,24 @@
    "id": "d20261130j_02",
    "status": "failed",
    "video_id": null
+  },
+  {
+   "subject": "Blood Falls",
+   "question": "Why does Antarctica have a waterfall that bleeds red?",
+   "category": "nature",
+   "date": "2026-12-01",
+   "id": "d20261201_01",
+   "status": "failed",
+   "video_id": null
+  },
+  {
+   "subject": "wombat poop",
+   "question": "Why do wombats poop in cubes?",
+   "category": "animals",
+   "date": "2026-12-01",
+   "id": "d20261201_02",
+   "status": "failed",
+   "video_id": null
   }
  ]
 }
