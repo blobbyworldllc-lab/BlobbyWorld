@@ -87,6 +87,24 @@
    "date": "2026-11-30",
    "id": "s011",
    "status": "made"
+  },
+  {
+   "subject": "ocean saltiness",
+   "question": "Why is the ocean salty?",
+   "category": "nature",
+   "date": "2026-11-30",
+   "id": "d20261130j_01",
+   "status": "failed",
+   "video_id": null
+  },
+  {
+   "subject": "fireflies",
+   "question": "How do fireflies glow in the dark?",
+   "category": "animals",
+   "date": "2026-11-30",
+   "id": "d20261130j_02",
+   "status": "failed",
+   "video_id": null
   }
  ]
 }

@@ -1,0 +1,138 @@
+{
+ "id": "d20261130j_02",
+ "module": "generic",
+ "title": "How do fireflies glow in the dark?",
+ "description": "Fireflies produce light through chemical reactions in their lanterns where they mix luciferin with oxygen and the enzyme luciferase. The science behind this phenomenon is known as bioluminescence, a natural process that results in a cool glow with nearly 100 percent light efficiency.\n\nSources: National Geographic Kids (Firefly) and National Park Service (Great Smoky Mountains Fireflies).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "fireflies",
+  "bioluminescence",
+  "insects",
+  "nature",
+  "science",
+  "why",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.nps.gov/grsm/learn/nature/fireflies.htm",
+  "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly"
+ ],
+ "place": null,
+ "theme": "forest",
+ "scenes": [
+  {
+   "painter": "g_hook",
+   "emoji": "✨",
+   "question": "HOW DO THEY GLOW?",
+   "lines": [
+    "You see them blinking in the dark summer woods.",
+    "So how do fireflies glow in the dark?"
+   ],
+   "hi": [
+    "dark",
+    "glow"
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "g_labels",
+   "emoji": "🪲",
+   "labels": [
+    "BEETLES",
+    "ABDOMEN"
+   ],
+   "lines": [
+    "First off, fireflies are actually beetles.",
+    "And they love lighting up their abdomens."
+   ],
+   "hi": [
+    "beetles",
+    "abdomens"
+   ]
+  },
+  {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🧪",
+     "label": "LUCIFERIN"
+    },
+    {
+     "emoji": "💨",
+     "label": "OXYGEN"
+    }
+   ],
+   "lines": [
+    "Inside their lanterns, they mix things up.",
+    "They combine luciferin with oxygen and luciferase."
+   ],
+   "hi": [
+    "lanterns",
+    "luciferin"
+   ]
+  },
+  {
+   "painter": "g_stat",
+   "emoji": "💡",
+   "value": 100,
+   "prefix": "NEARLY",
+   "suffix": "%",
+   "label": "LIGHT",
+   "lines": [
+    "This chemical reaction creates a cool glow.",
+    "It boasts nearly one hundred percent light."
+   ],
+   "hi": [
+    "reaction",
+    "glow"
+   ]
+  },
+  {
+   "painter": "g_gag",
+   "emoji": "🍞",
+   "stamp": "NOT FIREFLY",
+   "lines": [
+    "I tried mixing those in my kitchen.",
+    "Now my toaster has a very confused smile."
+   ],
+   "hi": [
+    "kitchen",
+    "toaster"
+   ]
+  },
+  {
+   "painter": "g_payoff",
+   "emoji": "🌟",
+   "answer": "BIOLUMINESCENCE",
+   "lines": [
+    "This natural process is called bioluminescence.",
+    "It makes a yellow, green or orange flash."
+   ],
+   "hi": [
+    "bioluminescence",
+    "flash"
+   ]
+  },
+  {
+   "painter": "end",
+   "cap_y": 0.66,
+   "hi": [
+    "follow",
+    "every",
+    "day"
+   ],
+   "lines": [
+    "Follow for a new why every day."
+   ],
+   "next": "A NEW WHY:\nEVERY DAY"
+  }
+ ]
+}
