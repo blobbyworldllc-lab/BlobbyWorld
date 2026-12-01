@@ -1,0 +1,36 @@
+name: probe free AI models (diagnostic, no secrets printed)
+on:
+  push:
+    branches: [shorts-hunt]
+    paths: ["channel/probe_models.json"]
+permissions:
+  contents: read
+  models: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: GitHub Models catalog and a tiny call
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -m 60 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://models.github.ai/catalog/models | python3 -c "import json,sys; d=json.load(sys.stdin); print(len(d)); [print(m.get('id'), '|', m.get('rate_limit_tier'), '|', ','.join(m.get('supported_input_modalities',[]))) for m in d]" || echo "catalog failed"
+          for m in openai/gpt-4.1-mini openai/gpt-4.1 openai/gpt-4o; do
+            code=$(curl -s -m 120 -o /tmp/o.json -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/json" \
+              https://models.github.ai/inference/chat/completions \
+              -d "{\"model\":\"$m\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the single word OK.\"}]}")
+            echo "$m -> HTTP $code: $(head -c 300 /tmp/o.json)"
+          done
+      - name: Gemini key, tiny ungrounded call per model (status only)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for m in gemini-3.8-flash gemini-3.7-flash gemini-3.5-flash gemini-3.5-flash-lite gemini-3.1-flash-lite; do
+            start=$(date +%s)
+            code=$(curl -s -m 90 -o /tmp/g.json -w '%{http_code}' -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
+              "https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent" \
+              -d '{"contents":[{"parts":[{"text":"Reply with the single word OK."}]}]}')
+            echo "$m -> HTTP $code in $(( $(date +%s) - start ))s: $(python3 -c "import json;d=json.load(open('/tmp/g.json'));print(d.get('error',{}).get('message','')[:200] or d['candidates'][0]['content']['parts'][0]['text'][:40])" 2>/dev/null)"
+          done
