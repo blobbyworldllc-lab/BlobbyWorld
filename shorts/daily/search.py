@@ -1,6 +1,6 @@
 """Free web search for source pages when Gemini's Google Search grounding has no quota.
 
-Asks DuckDuckGo's HTML page, then Bing's, for the topic question limited to authoritative sites, and returns
+Asks Yahoo's results page (DuckDuckGo answers GitHub's runners with a bot check), then Bing's, and returns
 result URLs that pass source_allowed. These are only candidates: factcheck still fetches every page and checks
 each claim against the page text, so a bad result can only drop a topic, never let a wrong fact through.
 """
@@ -33,12 +33,17 @@ def keywords(*texts: str, limit: int = 6) -> str:
     return " ".join(out[:limit])
 
 
-def _ddg_links(html: str) -> list[str]:
+def _yahoo_links(html: str) -> list[str]:
+    """Yahoo wraps results as r.search.yahoo.com/.../RU=<escaped url>/RK=...; unwrap, keep page order."""
     out = []
-    for m in re.finditer(r'class="result__a"[^>]*href="([^"]+)"', html):
-        href = unescape(m.group(1))
-        q = parse_qs(urlparse(href).query).get("uddg")
-        out.append(unquote(q[0]) if q else href)
+    for u in re.findall(r'href="(https?://[^"]+)"', html):
+        u = unescape(u)
+        m = re.search(r"/RU=([^/]+)/RK=", u)
+        if m:
+            u = unquote(m.group(1))
+        elif "yahoo.com" in (urlparse(u).hostname or ""):
+            continue
+        out.append(u)
     return out
 
 
@@ -93,21 +98,26 @@ class Searcher:
         return links
 
     def find(self, question: str, subject: str = "", answer: str = "", limit: int = 5) -> list[str]:
-        queries = []
-        for q in (keywords(subject, answer), keywords(subject, question), (keywords(subject) + " facts").strip()):
+        queries = [question.strip()]
+        for q in (keywords(subject, answer), (keywords(subject) + " facts").strip()):
             if q and q not in queries:
                 queries.append(q)
         out: list[str] = []
-        for q in queries[:3]:
-            links = self._engine("duckduckgo", "https://html.duckduckgo.com/html/?q=" + quote_plus(q), _ddg_links)
-            if len([u for u in links if source_allowed(u)]) < 2:
+        per_host: dict[str, int] = {}
+        for q in queries:
+            links = self._engine("yahoo", "https://search.yahoo.com/search?p=" + quote_plus(q), _yahoo_links)
+            if len([u for u in links if source_allowed(u)]) < 2 and q != question.strip():
                 links += self._engine("bing", "https://www.bing.com/search?count=20&q=" + quote_plus(q), _bing_links)
             for u in links:
                 u = _clean(u)
-                if source_allowed(u) and u not in out and "dictionary" not in u and "thesaurus" not in u:
-                    out.append(u)
+                h = urlparse(u).hostname or ""
+                if (not source_allowed(u) or u in out or "dictionary" in u or "thesaurus" in u
+                        or urlparse(u).path in ("", "/") or per_host.get(h, 0) >= 2):
+                    continue
+                per_host[h] = per_host.get(h, 0) + 1
+                out.append(u)
             if len(out) >= limit:
                 break
         if not out:
-            self.log(f"search: nothing on an allowed site for {queries[:3]}")
+            self.log(f"search: nothing on an allowed site for {queries}")
         return out[:limit]
