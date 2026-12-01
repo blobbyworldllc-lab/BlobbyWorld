@@ -1,0 +1,27 @@
+# Daily cron wrapper for the default branch (main). GitHub runs `schedule` triggers only from the default
+# branch, so this tiny file lives at .github/workflows/daily_shorts_cron.yml on main and calls the real
+# workflow on shorts-hunt, which checks out shorts-hunt itself.
+# 11:00 UTC = 6:00 AM US Eastern in winter (7:00 AM in summer): plan, render and review finish well before the
+# first publish slot at 10:00 AM Eastern.
+name: daily Gus Asks Why Shorts (cron)
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      count: {description: "new Shorts to make (max 10)", type: number, default: 10}
+      auto_public: {description: "schedule passing Shorts public", type: boolean, default: true}
+      force: {description: "run again even if today's batch already ran", type: boolean, default: false}
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  daily:
+    uses: blobbyworldllc-lab/BlobbyWorld/.github/workflows/daily_shorts.yml@shorts-hunt
+    with:
+      count: ${{ inputs.count || 10 }}
+      auto_public: ${{ github.event_name == 'schedule' || inputs.auto_public }}
+      force: ${{ github.event_name != 'schedule' && inputs.force }}
+    secrets: inherit
