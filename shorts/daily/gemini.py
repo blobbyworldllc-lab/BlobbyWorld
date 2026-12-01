@@ -152,7 +152,7 @@ def extract_json(text: str):
 
 class Gemini:
     def __init__(self, api_key: str | None = None, model: str | None = None, *, min_interval: float | None = None,
-                 max_retries: int = 3, timeout: float = 360, session: requests.Session | None = None,
+                 max_retries: int = 3, timeout: float = 150, session: requests.Session | None = None,
                  sleep=time.sleep, clock=time.monotonic):
         self.key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
         if not self.key:
@@ -167,6 +167,8 @@ class Gemini:
         self._sleep, self._clock = sleep, clock
         self._last = None
         self.calls = 0
+        budget = float(os.environ.get("GEMINI_BUDGET_MIN", "0") or 0)      # 0 = no overall time budget
+        self._deadline = (clock() + budget * 60) if budget > 0 else None
 
     # -------------------------------------------------------------- model choice
     @property
@@ -242,7 +244,7 @@ class Gemini:
             except requests.RequestException as e:
                 last = f"network error: {type(e).__name__}"
                 delay = None
-                if isinstance(e, requests.Timeout) and attempt >= 2:
+                if isinstance(e, requests.Timeout) and attempt >= 1:
                     break  # three slow answers in a row: give up rather than burn the run
             else:
                 if r.status_code < 300:
@@ -275,8 +277,13 @@ class Gemini:
             models = [m for m in self.pick_models() if (m, g) not in dead] if auto else [self.model]
             for m in models:
                 self._model = m
+                if self._deadline is not None and self._clock() > self._deadline:
+                    raise GeminiError("time budget for Gemini calls used up for this run")
+                t0 = self._clock()
                 try:
-                    return self._generate_once(parts, grounded=g, **kw)
+                    out = self._generate_once(parts, grounded=g, **kw)
+                    print(f"gemini {m}{' grounded' if g else ''}: ok in {self._clock() - t0:.0f}s", flush=True)
+                    return out
                 except GeminiError as e:
                     busy = str(e).startswith("gave up after")      # overloaded (5xx) or timing out
                     if not (isinstance(e, QuotaError) or busy):

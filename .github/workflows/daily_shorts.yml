@@ -32,6 +32,7 @@ env:
   PYTHONPATH: shorts
   PYTHONUNBUFFERED: "1"
   GEMINI_MODEL: auto
+  GEMINI_BUDGET_MIN: "50"
 
 jobs:
   plan:

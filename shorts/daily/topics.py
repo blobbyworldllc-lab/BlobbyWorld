@@ -155,9 +155,16 @@ def propose(gem, done: list[dict], date: dt.date, n: int = 16, session=None, bat
         prompt = PROMPT.format(date=date.isoformat(), n=k,
                                cats=", ".join(f"{c} ({v})" for c, v in CATEGORIES.items()),
                                min_cats=min(len(CATEGORIES), k), first=first, done=done_lines)
-        obj, grounding = gem.generate_json(prompt, TOPIC_SCHEMA, system=SYSTEM, grounded=True, temperature=0.9,
-                                           with_meta=True)
+        try:
+            obj, grounding = gem.generate_json(prompt, TOPIC_SCHEMA, system=SYSTEM, grounded=True, temperature=0.9,
+                                               with_meta=True)
+        except Exception as e:
+            if not kept_all:
+                raise
+            print(f"topics: stopping after {len(kept_all)} candidates: {str(e)[:160]}", flush=True)
+            break
         calls += 1
+        print(f"topics: batch {calls} gave {len(obj.get('topics', []))}", flush=True)
         kept, rejected = filter_candidates(obj["topics"], seen)
         kept_all += kept
         rejected_all += rejected
