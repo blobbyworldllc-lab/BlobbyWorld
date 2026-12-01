@@ -283,12 +283,18 @@ class Gemini:
                 if r.status_code not in RETRY_STATUS:
                     raise GeminiError(last)
                 delay = self._retry_delay(r)
-                if r.status_code == 429 and delay is None and "RESOURCE_EXHAUSTED" in r.text and attempt >= 1:
+                if r.status_code == 429 and (delay is None or delay > 60) and "RESOURCE_EXHAUSTED" in r.text \
+                        and (attempt >= 1 or (delay or 0) > 60):
                     raise QuotaError(last)
+                if delay is not None and delay > 60:
+                    break  # the server asks for a long wait: treat as busy and move on rather than sleep the run away
             if attempt == self.max_retries:
                 break
             back = min(90.0, 4.0 * 2 ** attempt) * (0.8 + 0.4 * random.random())
-            self._sleep(max(back, delay or 0.0))
+            wait = min(90.0, max(back, delay or 0.0))
+            if self._deadline is not None and self._clock() + wait > self._deadline:
+                break
+            self._sleep(wait)
         raise GeminiError(f"gave up after {self.max_retries + 1} tries: {last}")
 
     # -------------------------------------------------------------- generation
@@ -374,8 +380,8 @@ class Gemini:
                     try:
                         c = r.json()["choices"][0]
                         out = c["message"]["content"] or ""
-                    except (ValueError, KeyError, IndexError, TypeError):
-                        why = "malformed answer"
+                    except (ValueError, KeyError, IndexError, TypeError) as e:
+                        why = f"malformed answer ({type(e).__name__}): {r.text[:300]!r}"
                         break
                     if c.get("finish_reason") not in (None, "stop") or not out.strip():
                         why = f"answer ended early ({c.get('finish_reason')})"
@@ -390,7 +396,7 @@ class Gemini:
                     self._sleep(min(60.0, float(r.headers.get("retry-after", 0) or 10)))
                     continue
                 break                              # 4xx: too long for this model, unknown model, etc.
-            print(f"github model {m} failed ({why[:160]}); trying the next option", flush=True)
+            print(f"github model {m} failed ({why[:400]}); trying the next option", flush=True)
             if "429" in why or "unknown_model" in why or "401" in why or "403" in why:
                 self._gh_dead.add(m)
         return None

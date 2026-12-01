@@ -572,6 +572,8 @@ def report(day: str, out: Path, done_path: Path | None = None, error: str | None
 # ------------------------------------------------------------------ CLI
 
 def main(argv=None) -> int:
+    import faulthandler, sys as _sys
+    faulthandler.dump_traceback_later(900, repeat=True, file=_sys.stderr)  # a stalled run shows where it is stuck
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("config")
