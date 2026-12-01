@@ -133,7 +133,7 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
                                          "outcome": "not needed"})
             continue
         try:
-            extra = searcher.find(t["question"]) if searcher is not None else []
+            extra = searcher.find(t["question"], t.get("subject", ""), t.get("answer", "")) if searcher is not None else []
             if searcher is not None:
                 log(f"search {t['subject']}: {len(extra)} source pages")
             res = factcheck.check_topic(gem, t, fetcher, extra + [u for u in prop["search_urls"] if u not in extra])

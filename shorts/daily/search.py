@@ -14,11 +14,23 @@ from urllib.parse import parse_qs, quote_plus, unquote, urlparse
 
 import requests
 
-from .common import source_allowed
+from .common import _STOP, source_allowed
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36")
-SITES = "(site:.gov OR site:.edu OR site:britannica.com OR site:nationalgeographic.com OR site:si.edu)"
+_QSTOP = {"why", "how", "what", "does", "do", "is", "are", "can", "make", "makes", "get", "the", "a", "an"}
+
+
+def keywords(*texts: str, limit: int = 6) -> str:
+    """Search engines answer a bare 'why ...' question with dictionary pages for 'why'; plain keywords work."""
+    out = []
+    for t in texts:
+        for w in re.findall(r"[A-Za-z0-9'-]+", t or ""):
+            lw = w.lower().strip("'-")
+            if len(lw) < 3 or lw in _QSTOP or lw in _STOP or lw in out:
+                continue
+            out.append(lw)
+    return " ".join(out[:limit])
 
 
 def _ddg_links(html: str) -> list[str]:
@@ -80,16 +92,22 @@ class Searcher:
             self.log(f"search {name}: no results parsed ({len(r.text)} bytes)")
         return links
 
-    def find(self, question: str, limit: int = 5) -> list[str]:
-        q = f"{question} {SITES}"
-        links = self._engine("duckduckgo", "https://html.duckduckgo.com/html/?q=" + quote_plus(q), _ddg_links)
-        if len([u for u in links if source_allowed(u)]) < 2:
-            links += self._engine("bing", "https://www.bing.com/search?count=20&q=" + quote_plus(q), _bing_links)
-        out = []
-        if links and not any(source_allowed(_clean(u)) for u in links):
-            self.log(f"search: {len(links)} results, none on an allowed site, e.g. {links[:3]}")
-        for u in links:
-            u = _clean(u)
-            if source_allowed(u) and u not in out:
-                out.append(u)
+    def find(self, question: str, subject: str = "", answer: str = "", limit: int = 5) -> list[str]:
+        queries = []
+        for q in (keywords(subject, answer), keywords(subject, question), keywords(question)):
+            if q and q not in queries:
+                queries.append(q)
+        out: list[str] = []
+        for q in queries[:2]:
+            links = self._engine("duckduckgo", "https://html.duckduckgo.com/html/?q=" + quote_plus(q), _ddg_links)
+            if len([u for u in links if source_allowed(u)]) < 2:
+                links += self._engine("bing", "https://www.bing.com/search?count=20&q=" + quote_plus(q), _bing_links)
+            for u in links:
+                u = _clean(u)
+                if source_allowed(u) and u not in out and "dictionary" not in u and "thesaurus" not in u:
+                    out.append(u)
+            if len(out) >= limit:
+                break
+        if not out:
+            self.log(f"search: nothing on an allowed site for {queries[:2]}")
         return out[:limit]

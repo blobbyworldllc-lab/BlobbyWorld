@@ -1093,8 +1093,9 @@ def test_search_keeps_only_authoritative_results_and_falls_back_to_bing():
 
     s = S()
     srch = Searcher(session=s, log=lambda *_: None)
-    assert srch.find("Why is the sky blue?") == ["https://www.nasa.gov/why-sky-blue/",
-                                                 "https://spaceplace.nasa.gov/blue-sky/en/"]
+    assert srch.find("Why is the sky blue?", "sky", "sunlight scatters off air molecules") == [
+        "https://www.nasa.gov/why-sky-blue/", "https://spaceplace.nasa.gov/blue-sky/en/"]
+    assert "why" not in s.urls[1].lower() and "scatter" in s.urls[1]
     srch.find("Why is grass green?")
     assert sum("duckduckgo" in u for u in s.urls) == 1          # blocked once: not asked again this run
 
@@ -1112,3 +1113,8 @@ def test_search_unwraps_bing_redirect_links():
     enc = base64.urlsafe_b64encode(b"https://www.usgs.gov/thunder").decode().rstrip("=")
     html = f'<h2><a target="_blank" href="https://www.bing.com/ck/a?!&amp;&amp;p=abc&amp;u=a1{enc}&amp;ntb=1">T</a></h2>'
     assert _bing_links(html) == ["https://www.usgs.gov/thunder"]
+
+
+def test_search_keywords_drop_question_words():
+    from daily.search import keywords
+    assert keywords("Why do onions make you cry?") == "onions cry"
