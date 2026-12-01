@@ -140,19 +140,32 @@ def filter_candidates(raw: list[dict], done: list[dict]) -> tuple[list[dict], li
     return kept, rejected
 
 
-def propose(gem, done: list[dict], date: dt.date, n: int = 16, session=None) -> dict:
-    """Returns {"candidates": [...], "rejected": [...], "search_urls": [...]}; raises GeminiError on failure."""
+def propose(gem, done: list[dict], date: dt.date, n: int = 16, session=None, batch: int = 5) -> dict:
+    """Returns {"candidates": [...], "rejected": [...], "search_urls": [...]}; raises GeminiError on failure.
+    Asks in small batches (a single 16-topic answer was slow enough to time out); each batch sees the topics
+    already proposed so it doesn't repeat them."""
     rot = category_rotation(date)
-    done_lines = "\n".join(f"- {d.get('subject')}: {d.get('question')}" for d in done) or "- (none)"
-    prompt = PROMPT.format(date=date.isoformat(), n=n, cats=", ".join(f"{k} ({v})" for k, v in CATEGORIES.items()),
-                           min_cats=min(len(CATEGORIES), n), first=rot[0], done=done_lines)
-    obj, grounding = gem.generate_json(prompt, TOPIC_SCHEMA, system=SYSTEM, grounded=True, temperature=0.9,
-                                       with_meta=True)
-    kept, rejected = filter_candidates(obj["topics"], done)
+    kept_all, rejected_all, grounding_all = [], [], []
+    calls = 0
+    while len(kept_all) < n and calls < -(-n // batch) + 2:
+        k = min(batch, n - len(kept_all))
+        seen = done + kept_all
+        done_lines = "\n".join(f"- {d.get('subject')}: {d.get('question')}" for d in seen) or "- (none)"
+        first = rot[calls % len(rot)]
+        prompt = PROMPT.format(date=date.isoformat(), n=k,
+                               cats=", ".join(f"{c} ({v})" for c, v in CATEGORIES.items()),
+                               min_cats=min(len(CATEGORIES), k), first=first, done=done_lines)
+        obj, grounding = gem.generate_json(prompt, TOPIC_SCHEMA, system=SYSTEM, grounded=True, temperature=0.9,
+                                           with_meta=True)
+        calls += 1
+        kept, rejected = filter_candidates(obj["topics"], seen)
+        kept_all += kept
+        rejected_all += rejected
+        grounding_all += grounding
     # keep the day's rotation: candidates in rotated category order, stable within a category
     rank = {c: i for i, c in enumerate(rot)}
-    kept.sort(key=lambda t: rank[t["category"]])
-    return {"candidates": kept, "rejected": rejected, "search_urls": resolve_grounding(grounding, session)}
+    kept_all.sort(key=lambda t: rank[t["category"]])
+    return {"candidates": kept_all, "rejected": rejected_all, "search_urls": resolve_grounding(grounding_all, session)}
 
 
 def order(topics: list[dict], last_category: str | None = None) -> list[dict]:

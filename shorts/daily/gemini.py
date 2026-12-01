@@ -152,7 +152,7 @@ def extract_json(text: str):
 
 class Gemini:
     def __init__(self, api_key: str | None = None, model: str | None = None, *, min_interval: float | None = None,
-                 max_retries: int = 6, timeout: float = 180, session: requests.Session | None = None,
+                 max_retries: int = 6, timeout: float = 360, session: requests.Session | None = None,
                  sleep=time.sleep, clock=time.monotonic):
         self.key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
         if not self.key:
@@ -242,6 +242,8 @@ class Gemini:
             except requests.RequestException as e:
                 last = f"network error: {type(e).__name__}"
                 delay = None
+                if isinstance(e, requests.Timeout) and attempt >= 2:
+                    break  # three slow answers in a row: give up rather than burn the run
             else:
                 if r.status_code < 300:
                     return r
@@ -267,10 +269,10 @@ class Gemini:
         ungrounded call (sources are still fetched and checked by factcheck, so this stays fail-closed)."""
         kw = dict(system=system, schema=schema, temperature=temperature, max_output_tokens=max_output_tokens)
         auto = self._auto or getattr(self, "_candidates", None)
-        dead = self.__dict__.setdefault("_dead", set())
+        dead = self.__dict__.setdefault("_dead", set())        # (model, grounded) pairs out of quota today
         tried, last = [], None
         for g in ([True, False] if grounded else [False]):
-            models = [m for m in self.pick_models() if m not in dead] if auto else [self.model]
+            models = [m for m in self.pick_models() if (m, g) not in dead] if auto else [self.model]
             for m in models:
                 self._model = m
                 try:
@@ -280,8 +282,7 @@ class Gemini:
                     tried.append(m + (" grounded" if g else ""))
                     why = "retired" if " 404 " in str(e) else "quota used up"
                     print(f"gemini {why} on {tried[-1]}; trying the next option", flush=True)
-                    if not g:
-                        dead.add(m)
+                    dead.add((m, g))
         raise GeminiError(f"no Gemini quota left ({', '.join(tried)}): {last}")
 
     def _generate_once(self, parts, *, system: str | None = None, schema: dict | None = None, grounded: bool = False,
