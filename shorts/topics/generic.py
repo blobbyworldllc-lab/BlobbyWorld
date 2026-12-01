@@ -541,6 +541,17 @@ def world(c, st, push=0.06, cy=H * 0.5, pan=None):
     c.restore()
 
 
+def stat_text(pre: str, num: str, suf: str) -> str:
+    """'UP TO' + '100' + 'CUBES' -> 'UP TO 100 CUBES'; '>' + '20' + 'MILES' -> '>20 MILES'; '$' '5' -> '$5';
+    '40' '%' -> '40%'. A word gets a space next to the number, a symbol does not."""
+    out = num
+    if pre:
+        out = (pre + " " if pre[-1].isalnum() else pre) + out
+    if suf:
+        out = out + (" " + suf if suf[0].isalnum() else suf)
+    return out
+
+
 def checked(fn):
     """Wrap a painter with the per-frame layout check (raises layout.LayoutError)."""
     def painter(c, st):
@@ -675,12 +686,12 @@ def fmt_value(v, dec):
 
 @checked
 def g_stat(c, st):
-    """{"emoji", "value", "prefix", "suffix", "label"}: a number counts up on a card; the subject reacts."""
+    """{"emoji", "value", "prefix", "suffix", "label"}: a number pops up on a card as a bar fills; the subject reacts."""
     sc = st.sc
     v = sc["value"]
     dec = 0 if float(v).is_integer() else min(2, len(repr(float(v)).split(".")[1]))
     pre, suf, lab = sc.get("prefix", ""), sc.get("suffix", ""), sc.get("label", "")
-    final = f"{pre}{fmt_value(v, dec)}{suf}"
+    final = stat_text(pre, fmt_value(v, dec), suf)
     t0 = st.sstart[0] + 0.3
     tc0, tcd = t0 + 0.25, 1.3
     done = tc0 + tcd
@@ -702,9 +713,9 @@ def g_stat(c, st):
             rrect(c, -w / 2, -h / 2, w, h, 36)
             c.fill()
             u = ease_out((st.t - tc0) / tcd)
-            cur = v * u
-            s = f"{pre}{fmt_value(cur if dec else math.floor(cur + 1e-9), dec)}{suf}" if u < 1 else final
-            text(c, s, 0, -h / 2 + big + 14, big, fill=WHITE, stroke=None, sw=0)
+            # the number is always the true one: a count-up shows wrong numbers mid-way, and a frame
+            # caught mid-count reads as a claim that disagrees with the narration. The bar does the filling.
+            text(c, final, 0, -h / 2 + big + 14, big, fill=WHITE, stroke=None, sw=0)
             if lab:
                 text(c, lab, 0, -h / 2 + big + 82, small, fill=YELLOW, stroke=None, sw=0, weight="ExtraBold")
             bw = w - 120                                        # a bar fills as it counts

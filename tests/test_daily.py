@@ -1156,3 +1156,39 @@ def test_schema_too_complex_for_a_model_is_sent_in_the_instructions_instead():
     assert "responseSchema" not in second["generationConfig"]
     assert "JSON schema" in second["systemInstruction"]["parts"][0]["text"]
     assert second["systemInstruction"]["parts"][0]["text"].startswith("be brief")
+
+
+def test_stat_text_spacing():
+    from topics.generic import stat_text
+    assert stat_text("UP TO", "100", "CUBES") == "UP TO 100 CUBES"
+    assert stat_text(">", "20", "MILES") == ">20 MILES"
+    assert stat_text("$", "5", "") == "$5"
+    assert stat_text("", "40", "%") == "40%"
+    assert stat_text("", "700", " LB") == "700 LB"
+
+
+def test_plan_asks_for_more_topics_when_too_few_pass(tmp_path, monkeypatch):
+    seen = []
+    rounds = [[copy.deepcopy(STONES)], [copy.deepcopy(ONIONS)], []]
+
+    def fake_propose(gem, done, date, n=16, **kw):
+        seen.append([d["question"] for d in done])
+        return {"candidates": rounds[len(seen) - 1], "rejected": [], "search_urls": []}
+
+    monkeypatch.setattr(run_daily.topics, "propose", fake_propose)
+    gem = FakeGem(drafts={STONES["question"]: stones_draft(), ONIONS["question"]: onions_draft()})
+    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=[], log=lambda *a: None)
+    assert len(rec["made"]) == 2 and len(seen) == 3
+    assert STONES["question"] in seen[1] and ONIONS["question"] in seen[2]   # later rounds skip tried topics
+
+
+def test_test_batch_does_not_block_the_real_run(tmp_path):
+    d = dt.date(2026, 12, 1)
+    assert run_daily.day_key(tmp_path, d, False) == "2026-12-01"
+    (tmp_path / "daily" / "2026-12-01").mkdir(parents=True)
+    (tmp_path / "daily" / "2026-12-01" / "plan.json").write_text(json.dumps({"test": True}))
+    assert run_daily.day_key(tmp_path, d, False) == "2026-12-01b"     # the morning run still goes, in a new folder
+    (tmp_path / "daily" / "2026-12-01b").mkdir()
+    (tmp_path / "daily" / "2026-12-01b" / "plan.json").write_text(json.dumps({"status": "planned"}))
+    assert run_daily.day_key(tmp_path, d, False) is None              # a real batch ran: skip
+    assert run_daily.day_key(tmp_path, d, True) == "2026-12-01c"

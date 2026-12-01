@@ -81,6 +81,7 @@ jobs:
         run: |
           force=""
           [ "${{ steps.cfg.outputs.force }}" = "true" ] && force="--force"
+          [ "${{ steps.cfg.outputs.auto_public }}" = "true" ] || force="$force --test"
           python -m daily.run_daily plan --date "${{ steps.cfg.outputs.date }}" --count "${{ steps.cfg.outputs.count }}" \
             --out pub $force --github-output "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4

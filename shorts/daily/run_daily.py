@@ -99,16 +99,25 @@ def backlog_size(uploads_dir: Path, out: Path) -> int:
     return len(legacy_backlog(uploads_dir, out)) + len(pending(out))
 
 
+def _is_test_batch(plan_json: Path) -> bool:
+    try:
+        return bool(json.loads(plan_json.read_text()).get("test"))
+    except (OSError, ValueError):
+        return False
+
+
 def day_key(out: Path, date: dt.date, force: bool) -> str | None:
-    """None when today's batch already ran (and not forced); else the folder key for this batch."""
+    """None when today's batch already ran (and not forced); else the folder key for this batch.
+    A test batch (run with auto_public off) never counts as today's batch, so testing late at night
+    can't stop the next morning's real run."""
     base = date.isoformat()
-    if not (out / "daily" / base / "plan.json").exists():
-        return base
-    if not force:
+    keys = [base] + [base + s for s in "bcdefghij"]
+    taken = [k for k in keys if (out / "daily" / k / "plan.json").exists()]
+    if not force and any(not _is_test_batch(out / "daily" / k / "plan.json") for k in taken):
         return None
-    for suffix in "bcdefghij":
-        if not (out / "daily" / (base + suffix) / "plan.json").exists():
-            return base + suffix
+    for k in keys:
+        if k not in taken:
+            return k
     raise SystemExit("too many batches today")
 
 
@@ -146,17 +155,12 @@ def lint_and_layout(script, facts, next_facts=None):
 
 # ------------------------------------------------------------------ plan
 
-def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, done: list[dict] | None = None,
-         log=print, searcher=None) -> dict:
-    """Make up to `count` lint-clean scripts. Any Gemini failure on a topic drops that topic."""
-    done = load_done() if done is None else done
-    scripts_dir.mkdir(parents=True, exist_ok=True)
-    record = {"date": date.isoformat(), "day": day, "count_wanted": count, "model": getattr(gem, "model", None),
-              "candidates": [], "made": [], "status": "planned"}
-    prop = topics.propose(gem, done, date, n=max(16, count + 6))
+PROPOSE_ROUNDS = 3
+
+
+def _check_round(prop, checked, record, count, gem, fetcher, searcher, log):
     for r in prop["rejected"]:
         record["candidates"].append({**r, "stage": "dedupe", "outcome": "dropped"})
-    checked = []
     for t in prop["candidates"]:
         if len(checked) >= count + 3:
             record["candidates"].append({"subject": t["subject"], "question": t["question"], "stage": "factcheck",
@@ -181,6 +185,33 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
             entry["reason"] = res["reason"]
         record["candidates"].append(entry)
         log(f"factcheck {t['subject']}: {entry['outcome']} {entry.get('reason', '')}")
+
+
+def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, done: list[dict] | None = None,
+         log=print, searcher=None) -> dict:
+    """Make up to `count` lint-clean scripts. Any Gemini failure on a topic drops that topic."""
+    done = load_done() if done is None else done
+    scripts_dir.mkdir(parents=True, exist_ok=True)
+    record = {"date": date.isoformat(), "day": day, "count_wanted": count, "model": getattr(gem, "model", None),
+              "candidates": [], "made": [], "status": "planned"}
+    checked = []
+    tried: list[dict] = []
+    for rnd in range(PROPOSE_ROUNDS):                 # about a third of topics pass fact check: ask again until enough do
+        if len(checked) >= count + 3:
+            break
+        try:
+            prop = topics.propose(gem, done + tried, date, n=max(16, count + 6))
+        except Exception as e:
+            if rnd == 0:
+                raise
+            log(f"topic round {rnd + 1}: {type(e).__name__}: {str(e)[:200]}; going on with {len(checked)} topics")
+            break
+        log(f"topic round {rnd + 1}: {len(prop['candidates'])} new topics, {len(checked)} passed so far")
+        if not prop["candidates"]:
+            break
+        tried += [{"subject": t["subject"], "question": t["question"], "category": t.get("category")}
+                  for t in prop["candidates"]]
+        _check_round(prop, checked, record, count, gem, fetcher, searcher, log)
 
     last_cat = done[-1].get("category") if done else None
     ordered = topics.order([t for t, _ in checked], last_cat)
@@ -622,6 +653,7 @@ def main(argv=None) -> int:
     p.add_argument("--count", type=int, default=MAX_CAP)
     p.add_argument("--cap", type=int, default=MAX_CAP)
     p.add_argument("--force", action="store_true")
+    p.add_argument("--test", action="store_true", help="auto_public is off: this batch doesn't count as today's")
     p.add_argument("--out", default="pub")
     p.add_argument("--uploads-dir", default=str(ROOT / "channel" / "uploads"))
     p.add_argument("--scripts-root", default=str(ROOT / "channel" / "scripts" / "daily"))
@@ -677,7 +709,7 @@ def main(argv=None) -> int:
         sdir = Path(a.scripts_root) / day
         if n == 0:
             rec = {"date": date.isoformat(), "day": day, "status": "backlog only", "backlog": backlog,
-                   "count_wanted": 0, "made": [], "candidates": []}
+                   "count_wanted": 0, "made": [], "candidates": [], **({"test": True} if a.test else {})}
             jdump(sdir / "plan.json", rec)
             print(f"backlog of {backlog} fills this run's {a.cap} uploads; no new Shorts today")
             gh_out(a.github_output, status="backlog", day=day, count="0", ids="[]", backlog=str(backlog))
@@ -693,6 +725,8 @@ def main(argv=None) -> int:
             for f in sdir.glob("d*.json"):
                 f.unlink()
         rec["backlog"] = backlog
+        if a.test:
+            rec["test"] = True
         jdump(sdir / "plan.json", rec)
         if rec["status"] == "failed":
             gh_out(a.github_output, status="failed", day=day, count="0", ids="[]", backlog=str(backlog))
