@@ -160,7 +160,9 @@ class FakeGem:
     """Stands in for daily.gemini.Gemini: answers by schema; any handler may raise."""
     model = "fake"
 
-    def __init__(self, topics_list=None, drafts=None, review_answer=None, fail_on=None, verdict_override=None):
+    def __init__(self, topics_list=None, drafts=None, review_answer=None, fail_on=None, verdict_override=None,
+                 extract=None):
+        self.extract = extract or {"answer": {"claim": "", "page": "", "quote": ""}, "facts": []}
         self.topics_list = topics_list or []
         self.drafts = drafts or {}
         self.review_answer = review_answer
@@ -189,6 +191,8 @@ class FakeGem:
                     q = self.verdict_override.get(claim, QUOTES.get(claim, ""))
                     out.append({"id": cid, "supported": bool(q), "page": "P1" if q else "", "quote": q})
             return {"verdicts": out}
+        if schema is factcheck.EXTRACT_SCHEMA:
+            return copy.deepcopy(self.extract)
         if schema is write.DRAFT_SCHEMA:
             if "write" in self.fail_on:
                 raise GeminiError("blocked")
@@ -1118,3 +1122,32 @@ def test_search_unwraps_bing_redirect_links():
 def test_search_keywords_drop_question_words():
     from daily.search import keywords
     assert keywords("Why do onions make you cry?") == "onions cry"
+
+
+def test_topic_rebuilt_from_fetched_pages_when_writer_claims_fail():
+    q = lambda c, quote: {"claim": c, "page": "P1", "quote": quote}
+    ext = {"answer": q("Wind pushes floating ice panels, and the ice pushes the rocks.",
+                       "When the ice breaks up in the sun, light winds push the floating ice panels, and the ice "
+                       "pushes the rocks across the mud."),
+           "facts": [q("Racetrack Playa is a dry lakebed in Death Valley.",
+                       "Racetrack Playa is a dry lakebed in Death Valley National Park, California."),
+                     q("Some rocks weigh up to 700 pounds.", "Some of the rocks on the playa weigh up to 700 pounds."),
+                     q("Some rocks weigh up to 900 pounds.", "Some of the rocks on the playa weigh up to 700 pounds."),
+                     q("Rain can form a shallow pond.", "In winter, rain can form a shallow pond only a few inches "
+                       "deep, which freezes into thin sheets of ice at night."),
+                     q("Made-up fact.", "This sentence is not on the page at all, anywhere."),
+                     q("Same sentence twice.", "Racetrack Playa is a dry lakebed in Death Valley National Park, California.")]}
+    gem = FakeGem(verdict_override={STONES["answer"]: ""}, extract=ext)
+    res = factcheck.check_topic(gem, copy.deepcopy(STONES), FakeFetcher())
+    assert not res["ok"] and "only 3" in res["reason"]          # 900 (number), made-up and repeat are dropped
+    ext["facts"].append(q("Rocks move across the mud.", "When the ice breaks up in the sun, light winds push the "
+                          "floating ice panels, and the ice pushes the rocks across the mud."))
+    ext["facts"].append(q("Ice forms at night.", "In winter, rain can form a shallow pond only a few inches deep, "
+                          "which freezes into thin sheets of ice at night."))
+    res = factcheck.check_topic(FakeGem(verdict_override={STONES["answer"]: ""}, extract=ext), copy.deepcopy(STONES),
+                                FakeFetcher())
+    assert not res["ok"]                                         # both repeat a sentence already used
+    ext["answer"]["quote"] = "This sentence is not on the page at all, anywhere."
+    res = factcheck.check_topic(FakeGem(verdict_override={STONES["answer"]: ""}, extract=ext), copy.deepcopy(STONES),
+                                FakeFetcher())
+    assert not res["ok"] and "core answer not on the pages" in res["reason"]

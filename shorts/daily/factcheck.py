@@ -217,9 +217,100 @@ def quote_in_page(quote: str, page: Page) -> bool:
     return True
 
 
+EXTRACT_SCHEMA = {
+    "type": "object", "required": ["answer", "facts"],
+    "properties": {"answer": {"type": "object", "required": ["claim", "page", "quote"],
+                              "properties": {"claim": {"type": "string"}, "page": {"type": "string"},
+                                             "quote": {"type": "string"}}},
+                   "facts": {"type": "array", "items": {
+                       "type": "object", "required": ["claim", "page", "quote"],
+                       "properties": {"claim": {"type": "string"}, "page": {"type": "string"},
+                                      "quote": {"type": "string"}}}}},
+}
+
+EXTRACT_SYSTEM = """You write facts for a kids' science Short ONLY from the page texts given, never from your own
+knowledge. Every claim must be plainly stated by one page, and you copy that page's supporting sentence exactly."""
+
+EXTRACT_PROMPT = """Topic question: {question}
+
+PAGES
+{pages}
+
+From these pages only:
+- "answer": the core answer to the question in one or two plain sentences, with the page id ("P1"...) and the
+  single sentence from that page that states it, copied EXACTLY character for character.
+- "facts": 5 to 8 more short, surprising, kid-friendly facts about this subject, each with its page id and its
+  exact supporting sentence. Keep every number exactly as the page writes it. No fact the pages don't state.
+If the pages don't answer the question, give "answer" with an empty quote and no facts.
+Answer with JSON: {{"answer": {{"claim", "page", "quote"}}, "facts": [{{"claim", "page", "quote"}}]}}."""
+
+
+def _checked(text: str, page_id: str, quote: str, pid: dict, pages: dict) -> str | None:
+    """None when the claim holds up (quote really on that page, every number of the claim in the quote)."""
+    if page_id not in pid:
+        return "names no fetched page"
+    if not quote_in_page(quote, pages[pid[page_id]]):
+        return "quote not found in the page text"
+    if not numbers_in(text) <= numbers_in(quote):
+        return "a number in the claim is not in the quote"
+    return None
+
+
+def extract_from_pages(gem, topic: dict, pages: dict[str, Page]) -> dict:
+    """Second chance when the writer's own claims fail: rebuild the answer and facts from the fetched pages,
+    each claim tied to an exact sentence that code finds on the page. Same thresholds, still fail closed."""
+    pid = {f"P{i + 1}": u for i, u in enumerate(pages)}
+    want = [topic["question"], topic.get("answer", ""), topic.get("subject", "")]
+    page_block = "\n\n".join(f"[{k}] {u}\nTITLE: {pages[u].title}\nTEXT:\n{excerpt(pages[u].text, want)}"
+                             for k, u in pid.items())
+    res = gem.generate_json(EXTRACT_PROMPT.format(question=topic["question"], pages=page_block), EXTRACT_SCHEMA,
+                            system=EXTRACT_SYSTEM, temperature=0.0)
+    facts, dropped = [], []
+    a = res.get("answer") or {}
+    why = _checked(a.get("claim", ""), a.get("page", ""), a.get("quote", ""), pid, pages) if a.get("claim") else \
+        "no answer on the pages"
+    if why:
+        dropped.append({"claim": a.get("claim", ""), "core": True, "reason": why})
+    else:
+        facts.append({"claim": a["claim"].strip(), "quote": a["quote"].strip(), "url": pid[a["page"]], "core": True})
+    seen = {norm_text(f["quote"]) for f in facts}
+    for f in res.get("facts") or []:
+        why = _checked(f.get("claim", ""), f.get("page", ""), f.get("quote", ""), pid, pages)
+        if not why and norm_text(f["quote"]) in seen:
+            why = "same sentence as another fact"
+        if why:
+            dropped.append({"claim": f.get("claim", ""), "core": False, "reason": why})
+            continue
+        seen.add(norm_text(f["quote"]))
+        facts.append({"claim": f["claim"].strip(), "quote": f["quote"].strip(), "url": pid[f["page"]], "core": False})
+    n = sum(1 for f in facts if not f["core"])
+    core_ok = any(f["core"] for f in facts)
+    reason = "core answer not on the pages" if not core_ok else \
+        f"only {n} supported facts (need {MIN_FACTS})" if n < MIN_FACTS else None
+    out = {"ok": reason is None, "reason": reason, "facts": facts, "dropped": dropped, "rebuilt_from_pages": True}
+    if core_ok:
+        out["answer"] = next(f["claim"] for f in facts if f["core"])
+    return out
+
+
 def check_topic(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) -> dict:
     """Returns {"ok", "reason", "facts": [supported], "dropped": [...], "pages": [...]}. Never raises for a
-    single bad page; Gemini errors propagate (the caller drops the topic)."""
+    single bad page; Gemini errors propagate (the caller drops the topic). When the writer's own claims fail
+    but authoritative pages were fetched, the answer and facts are rebuilt from those pages (extract_from_pages)
+    and "answer" in the result carries the new core answer."""
+    res = _verify(gem, topic, fetcher, extra_urls)
+    pages = res.pop("_pages", {})
+    if res["ok"] or not pages:
+        return res
+    second = extract_from_pages(gem, topic, pages)
+    second.update(pages=list(pages), page_errors=res.get("page_errors", {}),
+                  first_try={"reason": res["reason"], "dropped": res["dropped"]})
+    if not second["ok"]:
+        second["reason"] = f"{res['reason']}; rebuilt from pages: {second['reason']}"
+    return second
+
+
+def _verify(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) -> dict:
     dropped: list[dict] = []
     pages: dict[str, Page] = {}
     page_err: dict[str, str] = {}
@@ -291,4 +382,4 @@ def check_topic(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) 
     else:
         reason = None
     return {"ok": reason is None, "reason": reason, "facts": facts, "dropped": dropped,
-            "pages": list(pages), "page_errors": page_err}
+            "pages": list(pages), "page_errors": page_err, "_pages": pages}

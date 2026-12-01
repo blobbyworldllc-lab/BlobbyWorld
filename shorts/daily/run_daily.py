@@ -142,6 +142,8 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
         entry = {"subject": t["subject"], "question": t["question"], "category": t["category"], "stage": "factcheck",
                  "supported": len(res["facts"]), "dropped_claims": res.get("dropped", [])}
         if res["ok"]:
+            if res.get("answer"):
+                t["answer"] = res["answer"]          # rebuilt from the source pages
             checked.append((t, res["facts"]))
             entry["outcome"] = "passed"
         else:

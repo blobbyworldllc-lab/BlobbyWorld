@@ -94,11 +94,11 @@ class Searcher:
 
     def find(self, question: str, subject: str = "", answer: str = "", limit: int = 5) -> list[str]:
         queries = []
-        for q in (keywords(subject, answer), keywords(subject, question), keywords(question)):
+        for q in (keywords(subject, answer), keywords(subject, question), (keywords(subject) + " facts").strip()):
             if q and q not in queries:
                 queries.append(q)
         out: list[str] = []
-        for q in queries[:2]:
+        for q in queries[:3]:
             links = self._engine("duckduckgo", "https://html.duckduckgo.com/html/?q=" + quote_plus(q), _ddg_links)
             if len([u for u in links if source_allowed(u)]) < 2:
                 links += self._engine("bing", "https://www.bing.com/search?count=20&q=" + quote_plus(q), _bing_links)
@@ -109,5 +109,5 @@ class Searcher:
             if len(out) >= limit:
                 break
         if not out:
-            self.log(f"search: nothing on an allowed site for {queries[:2]}")
+            self.log(f"search: nothing on an allowed site for {queries[:3]}")
         return out[:limit]
