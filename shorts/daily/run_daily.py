@@ -43,7 +43,8 @@ sys.path.insert(0, str(ROOT / "shorts"))
 import schedule_publish as sp  # noqa: E402
 
 ET = sp.ET
-CAP = 10
+CAP = 12          # starting daily target: YouTube cut Gus Asks Why off after 12 uploads on 2026-11-30
+MAX_CAP = 20      # hard ceiling for one run
 LIMIT_REASONS = {"uploadLimitExceeded", "quotaExceeded", "dailyLimitExceeded"}
 
 
@@ -389,6 +390,32 @@ def _pend(it: dict, now: dt.datetime, reason: str, attempts: int | None = None) 
             "attempts": it.get("attempts", 0) if attempts is None else attempts}
 
 
+# ------------------------------------------------------------------ daily target = YouTube's upload limit
+
+def cap_target(out: Path) -> int:
+    """How many Shorts to aim for today: the channel's observed daily upload limit (daily/cap.json)."""
+    c = jload(out / "daily" / "cap.json", {}) or {}
+    return max(1, min(MAX_CAP, int(c.get("target", CAP))))
+
+
+def record_cap(out: Path, day: str, state: dict, cap: int) -> dict:
+    """After an upload run: if YouTube stopped us, the limit is what went through; if every Short went up with
+    room to spare at the target, probe one higher next time. Logged per day so the target tracks the limit."""
+    c = jload(out / "daily" / "cap.json", {}) or {}
+    target = int(c.get("target", CAP))
+    n = len(state.get("uploaded", []))
+    hit = state.get("stopped") == "YouTube daily upload limit"
+    if hit and n > 0:
+        target = n
+    elif not hit and not state.get("stopped") and n >= target:
+        target = min(MAX_CAP, target + 1)
+    hist = [h for h in c.get("history", []) if h.get("day") != day][-59:]
+    hist.append({"day": day, "uploaded": n, "hit_limit": hit, "target_next": target})
+    c = {"target": max(1, target), "history": hist}
+    jdump(out / "daily" / "cap.json", c)
+    return c
+
+
 # ------------------------------------------------------------------ schedule
 
 def schedule(day: str, out: Path, auto_public: bool = True, connect=None, now: dt.datetime | None = None,
@@ -555,8 +582,8 @@ def main(argv=None) -> int:
     c.add_argument("--github-output")
     p = sub.add_parser("plan")
     p.add_argument("--date")
-    p.add_argument("--count", type=int, default=CAP)
-    p.add_argument("--cap", type=int, default=CAP)
+    p.add_argument("--count", type=int, default=MAX_CAP)
+    p.add_argument("--cap", type=int, default=MAX_CAP)
     p.add_argument("--force", action="store_true")
     p.add_argument("--out", default="pub")
     p.add_argument("--uploads-dir", default=str(ROOT / "channel" / "uploads"))
@@ -574,7 +601,7 @@ def main(argv=None) -> int:
         x = sub.add_parser(name)
         x.add_argument("--day", required=True)
         x.add_argument("--out", default="pub")
-        x.add_argument("--cap", type=int, default=CAP)
+        x.add_argument("--cap", type=int, default=MAX_CAP)
         x.add_argument("--uploads-dir", default=str(ROOT / "channel" / "uploads"))
         x.add_argument("--auto-public", default="true")
         x.add_argument("--done", default=str(ROOT / "channel" / "topics_done.json"))
@@ -583,10 +610,10 @@ def main(argv=None) -> int:
 
     if a.cmd == "config":
         trig = jload(ROOT / "channel" / "daily_trigger.json", {}) if a.event == "push" else {}
-        count = int(trig.get("count", a.count or CAP))
+        count = int(trig.get("count", a.count or MAX_CAP))
         auto = str(trig.get("auto_public", a.auto_public or "true")).lower() == "true"
         force = str(trig.get("force", a.force or "false")).lower() == "true"
-        count = max(0, min(CAP, count))
+        count = max(0, min(MAX_CAP, count))
         gh_out(a.github_output, count=str(count), auto_public=str(auto).lower(), force=str(force).lower(),
                date=today_et().isoformat())
         print(json.dumps({"count": count, "auto_public": auto, "force": force}))
@@ -594,7 +621,7 @@ def main(argv=None) -> int:
 
     out = Path(a.out)
     if a.cmd == "need-paths":
-        pats = ["/uploads/", "/daily/pending.json", f"/daily/{a.day}/"]
+        pats = ["/uploads/", "/daily/pending.json", "/daily/cap.json", f"/daily/{a.day}/"]
         pats += sorted({f"/daily/{p['day']}/" for p in pending(out)})
         pats += [f"/{it['id']}/" for it in legacy_backlog(Path(a.uploads_dir), out)]
         print("\n".join(dict.fromkeys(pats)))
@@ -607,7 +634,9 @@ def main(argv=None) -> int:
             gh_out(a.github_output, status="skipped", day=date.isoformat(), count="0", ids="[]")
             return 0
         backlog = backlog_size(Path(a.uploads_dir), out)
-        n = min(a.count, max(0, a.cap - backlog))
+        target = cap_target(out)
+        print(f"daily target {target} (YouTube's observed upload limit), backlog {backlog}")
+        n = min(a.count, max(0, target - backlog))
         sdir = Path(a.scripts_root) / day
         if n == 0:
             rec = {"date": date.isoformat(), "day": day, "status": "backlog only", "backlog": backlog,
@@ -657,6 +686,7 @@ def main(argv=None) -> int:
     auto = str(a.auto_public).lower() == "true"
     if a.cmd in ("upload", "publish"):
         st = upload(a.day, out, Path(a.uploads_dir), a.cap)
+        print("upload limit log:", json.dumps(record_cap(out, a.day, st, a.cap)["history"][-1]))
         print(json.dumps({k: st[k] for k in ("uploaded", "queued", "stopped")}, indent=1))
     if a.cmd in ("schedule", "publish"):
         st = schedule(a.day, out, auto)

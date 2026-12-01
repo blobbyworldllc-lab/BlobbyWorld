@@ -9,7 +9,7 @@ on:
     - cron: "0 11 * * *"
   workflow_dispatch:
     inputs:
-      count: {description: "new Shorts to make (max 10)", type: number, default: 10}
+      count: {description: "most new Shorts to make (aims for the observed upload limit)", type: number, default: 20}
       auto_public: {description: "schedule passing Shorts public", type: boolean, default: true}
       force: {description: "run again even if today's batch already ran", type: boolean, default: false}
 
@@ -20,7 +20,7 @@ jobs:
   daily:
     uses: blobbyworldllc-lab/BlobbyWorld/.github/workflows/daily_shorts.yml@shorts-hunt
     with:
-      count: ${{ inputs.count || 10 }}
+      count: ${{ inputs.count || 20 }}
       auto_public: ${{ github.event_name == 'schedule' || inputs.auto_public }}
       force: ${{ github.event_name != 'schedule' && inputs.force }}
     secrets: inherit
