@@ -152,7 +152,7 @@ def extract_json(text: str):
 
 class Gemini:
     def __init__(self, api_key: str | None = None, model: str | None = None, *, min_interval: float | None = None,
-                 max_retries: int = 6, timeout: float = 360, session: requests.Session | None = None,
+                 max_retries: int = 3, timeout: float = 360, session: requests.Session | None = None,
                  sleep=time.sleep, clock=time.monotonic):
         self.key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
         if not self.key:
@@ -277,10 +277,13 @@ class Gemini:
                 self._model = m
                 try:
                     return self._generate_once(parts, grounded=g, **kw)
-                except QuotaError as e:
+                except GeminiError as e:
+                    busy = str(e).startswith("gave up after")      # overloaded (5xx) or timing out
+                    if not (isinstance(e, QuotaError) or busy):
+                        raise
                     last = e
                     tried.append(m + (" grounded" if g else ""))
-                    why = "retired" if " 404 " in str(e) else "quota used up"
+                    why = "busy" if busy else "retired" if " 404 " in str(e) else "quota used up"
                     print(f"gemini {why} on {tried[-1]}; trying the next option", flush=True)
                     dead.add((m, g))
         raise GeminiError(f"no Gemini quota left ({', '.join(tried)}): {last}")
