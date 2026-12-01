@@ -18,15 +18,18 @@ jobs:
         run: |
           pip install -q requests
           cd shorts && timeout 400 python - <<'PY'
-          import time
+          import time, re
           from urllib.parse import quote_plus
           from daily.search import Searcher, _bing_links, _clean
           from daily.common import source_allowed
           s = Searcher()
-          for q in ["why are flamingos pink", "why are flamingos pink site:.gov", "flamingos pink color carotenoids site:.edu",
-                    "why do onions make you cry science", "thunder after lightning why nasa OR noaa OR britannica"]:
+          for q in ["goosebumps site:.gov", "goosebumps site:britannica.com", "goosebumps arrector pili site:.edu",
+                    "maple syrup sap site:.gov", "martian sunset blue nasa"]:
               r = s.s.get("https://www.bing.com/search?count=20&q=" + quote_plus(q), timeout=15)
               links = [_clean(u) for u in _bing_links(r.text)]
-              print(repr(q), r.status_code, len(links), "allowed:", [u for u in links if source_allowed(u)][:5], "all:", links[:6])
+              print(repr(q), r.status_code, len(links), "allowed:", [u for u in links if source_allowed(u)][:5])
               time.sleep(2)
+          for term in ["goosebumps", "maple syrup"]:
+              r = s.s.get("https://www.britannica.com/search?query=" + quote_plus(term), timeout=15)
+              print("britannica", term, r.status_code, len(r.text), sorted(set(re.findall(r'href="(/(?:science|topic|animal|plant|place|technology)/[^"#?]+)"', r.text)))[:6])
           PY
