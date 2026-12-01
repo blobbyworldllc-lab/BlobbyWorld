@@ -1,13 +1,12 @@
 # Daily cron wrapper for the default branch (main). GitHub runs `schedule` triggers only from the default
-# branch, so this tiny file lives at .github/workflows/daily_shorts_cron.yml on main and calls the real
-# workflow on shorts-hunt, which checks out shorts-hunt itself.
-# 11:00 UTC = 6:00 AM US Eastern in winter (7:00 AM in summer): plan, render and review finish well before the
-# first publish slot at 10:00 AM Eastern.
+# branch, so this tiny file lives at .github/workflows/daily_shorts_cron.yml on main and starts the real
+# workflow (daily_shorts.yml) on shorts-hunt with a workflow_dispatch call.
+# (A workflow_call to daily_shorts.yml@shorts-hunt failed at startup with no jobs, so it dispatches instead.)
+# 11:00 UTC = 6:00 AM US Eastern in winter. GitHub's schedule runs late or not at all on this repo, so a
+# daily routine also starts the job; the run skips itself when today's batch already ran (run_daily day_key).
 name: daily Gus Asks Why Shorts (cron)
 on:
   schedule:
-    # GitHub can delay or drop a scheduled run under load (Dec 1's 11:00 run never started), so later
-    # backup times follow; each one skips when today's batch already ran.
     - cron: "0 11 * * *"
     - cron: "17 13 * * *"
     - cron: "43 14 * * *"
@@ -19,14 +18,19 @@ on:
       force: {description: "run again even if today's batch already ran", type: boolean, default: false}
 
 permissions:
-  contents: write
-  models: read
+  actions: write
 
 jobs:
-  daily:
-    uses: blobbyworldllc-lab/BlobbyWorld/.github/workflows/daily_shorts.yml@shorts-hunt
-    with:
-      count: ${{ inputs.count || 10 }}
-      auto_public: ${{ github.event_name == 'schedule' || inputs.auto_public }}
-      force: ${{ github.event_name != 'schedule' && inputs.force }}
-    secrets: inherit
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start daily_shorts.yml on shorts-hunt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNT: ${{ inputs.count || 10 }}
+          AUTO_PUBLIC: ${{ github.event_name == 'schedule' || inputs.auto_public }}
+          FORCE: ${{ github.event_name != 'schedule' && inputs.force }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/daily_shorts.yml/dispatches" \
+            -f ref=shorts-hunt -f "inputs[count]=$COUNT" -f "inputs[auto_public]=$AUTO_PUBLIC" -f "inputs[force]=$FORCE"
+          echo "started daily_shorts.yml on shorts-hunt: count=$COUNT auto_public=$AUTO_PUBLIC force=$FORCE"
