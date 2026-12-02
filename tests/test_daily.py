@@ -1227,3 +1227,13 @@ def test_narration_speaks_whole_sentences_across_caption_lines():
              "Why?", "Gus Asks Why"]
     assert make_short.utterances(lines) == [[0], [1, 2], [3], [4]]
     assert make_short.pause_after("Why?") > make_short.pause_after("It rusts.") > make_short.pause_after("and so")
+
+
+def test_learn_lessons_rank_public_shorts_by_watch_time():
+    from daily import learn
+    vids = [{"title": "A", "privacy": "public", "views": 998, "avg_view_pct": 40.0, "length_s": 50},
+            {"title": "B", "privacy": "public", "views": 120, "avg_view_pct": 85.0, "length_s": 30},
+            {"title": "C", "privacy": "private", "views": 0, "length_s": 40}]
+    txt = learn.lessons(vids)
+    assert txt.index("- B:") < txt.index("- A:") and "- C:" not in txt and 'Best so far: "B"' in txt
+    assert learn.lessons([]) == ""

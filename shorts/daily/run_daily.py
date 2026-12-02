@@ -187,6 +187,15 @@ def _check_round(prop, checked, record, count, gem, fetcher, searcher, log):
         log(f"factcheck {t['subject']}: {entry['outcome']} {entry.get('reason', '')}")
 
 
+def lessons_text() -> str:
+    """The self-fixer's lessons (daily/learn.py writes pub/analytics/lessons.txt before planning), if any."""
+    p = Path(os.environ.get("DAILY_LESSONS", "pub/analytics/lessons.txt"))
+    try:
+        return p.read_text().strip()[:3000]
+    except OSError:
+        return ""
+
+
 def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, done: list[dict] | None = None,
          log=print, searcher=None) -> dict:
     """Make up to `count` lint-clean scripts. Any Gemini failure on a topic drops that topic."""
@@ -200,7 +209,7 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
         if len(checked) >= count + 3:
             break
         try:
-            prop = topics.propose(gem, done + tried, date, n=max(16, count + 6))
+            prop = topics.propose(gem, done + tried, date, n=max(16, count + 6), lessons=lessons_text())
         except Exception as e:
             if rnd == 0:
                 raise

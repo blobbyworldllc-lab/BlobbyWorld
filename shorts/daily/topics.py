@@ -140,7 +140,8 @@ def filter_candidates(raw: list[dict], done: list[dict]) -> tuple[list[dict], li
     return kept, rejected
 
 
-def propose(gem, done: list[dict], date: dt.date, n: int = 16, session=None, batch: int = 5) -> dict:
+def propose(gem, done: list[dict], date: dt.date, n: int = 16, session=None, batch: int = 5,
+            lessons: str = "") -> dict:
     """Returns {"candidates": [...], "rejected": [...], "search_urls": [...]}; raises GeminiError on failure.
     Asks in small batches (a single 16-topic answer was slow enough to time out); each batch sees the topics
     already proposed so it doesn't repeat them."""
@@ -155,6 +156,8 @@ def propose(gem, done: list[dict], date: dt.date, n: int = 16, session=None, bat
         prompt = PROMPT.format(date=date.isoformat(), n=k,
                                cats=", ".join(f"{c} ({v})" for c, v in CATEGORIES.items()),
                                min_cats=min(len(CATEGORIES), k), first=first, done=done_lines)
+        if lessons:                       # the self-fixer: what our public Shorts' numbers say works
+            prompt += "\n\n" + lessons
         try:
             obj, grounding = gem.generate_json(prompt, TOPIC_SCHEMA, system=SYSTEM, grounded=True, temperature=0.9,
                                                with_meta=True)

@@ -1,0 +1,39 @@
+name: Gus Asks Why analytics and lessons (manual only)
+# Reads every Gus Asks Why Short's numbers (YouTube Data + Analytics APIs) and writes analytics/report.md,
+# latest.json and lessons.txt (what the next batch's topic picker sees) on shorts-output. Manual only: a push of
+# channel/analytics_request.json or a dispatch. No schedule.
+on:
+  push:
+    branches: [shorts-hunt]
+    paths: ["channel/analytics_request.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q google-api-python-client google-auth google-auth-httplib2 requests tzdata
+      - name: Read the numbers
+        env:
+          PYTHONPATH: shorts
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          python -m daily.learn fetch --out pub | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save on shorts-output
+        run: |
+          git fetch --depth 1 origin shorts-output
+          git worktree add ../rec FETCH_HEAD
+          mkdir -p ../rec/analytics && cp pub/analytics/* ../rec/analytics/
+          cd ../rec
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "analytics snapshot [skip ci]"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:shorts-output && exit 0; sleep $((i*7)); git pull -q --rebase origin shorts-output; done
+          exit 1

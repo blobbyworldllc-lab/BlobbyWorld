@@ -56,7 +56,7 @@ jobs:
       - name: Tools (the plan draws each Short once to catch layout problems before the render)
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q libcairo2-dev pkg-config fontconfig
-          pip install -q requests tzdata pycairo numpy cairosvg pillow
+          pip install -q requests tzdata pycairo numpy cairosvg pillow google-api-python-client google-auth google-auth-httplib2
           [ -f shorts/requirements-render.txt ] && pip install -q -r shorts/requirements-render.txt || true
           mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
       - uses: actions/cache@v4
@@ -76,12 +76,14 @@ jobs:
       - name: Plan (topics, fact check, write, lint)
         id: plan
         env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DAILY_LAYOUT_CHECK: "1"
         run: |
           force=""
           [ "${{ steps.cfg.outputs.force }}" = "true" ] && force="--force"
           [ "${{ steps.cfg.outputs.auto_public }}" = "true" ] || force="$force --test"
+          python -m daily.learn fetch --out pub || echo "::warning::analytics lessons unavailable this run"
           python -m daily.run_daily plan --date "${{ steps.cfg.outputs.date }}" --count "${{ steps.cfg.outputs.count }}" \
             --out pub $force --github-output "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
