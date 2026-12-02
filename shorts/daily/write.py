@@ -149,6 +149,11 @@ Rules:
 - tags: 5-10 lower-case search tags.
 - theme: one of {themes}.
 - Make it distinct: its own hook, its own gag, nothing generic or reused.
+- Binge flow and Gus's running gag: the FIRST story scene opens with Gus confidently blurting one wrong guess
+  that is obviously silly (e.g. "Easy. Pirates." / "Nope."), then the real answer path. Keep exactly one light,
+  kid-safe joke beyond that (the g_gag scene). Jokes never bend a fact.
+- Every scene must pull the viewer into the next one (a small open question or "but here's the weird part").
+- The Short must stand fully on its own: never say "part 1", "part 2", "last time" or "in the next video".
 Answer with JSON only."""
 
 REPAIR = """Your draft below failed these checks. Fix every problem and return the whole corrected draft as JSON

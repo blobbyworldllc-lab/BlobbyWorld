@@ -1303,3 +1303,12 @@ def test_trends_rank_keeps_shorts_and_sorts_by_views_per_hour():
     assert [r["id"] for r in rows] == ["fast", "slow"]
     assert rows[0]["views_per_hour"] == 300
     assert "fast" in trends.hint({"windows": {"day": rows}})
+
+
+def test_binge_links_each_short_to_the_one_published_before_it():
+    from daily import binge
+    pairs = binge.links([{"video_id": "b", "publish_at": "2026-12-07T00:00:00Z"},
+                         {"video_id": "a", "publish_at": "2026-12-06T17:00:00Z"}], first="L")
+    assert pairs == [("a", "L"), ("b", "a")]
+    d = binge.with_link("Answer.\n\nWatch next: Old https://youtube.com/shorts/x", "Why?", "a")
+    assert d == "Answer.\n\nWatch next: Why? https://youtube.com/shorts/a"

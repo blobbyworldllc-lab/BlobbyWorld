@@ -187,6 +187,13 @@ jobs:
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON || secrets.YOUTUBE_TOKEN_JSON }}
           ALL_SECRETS: ${{ toJSON(secrets) }}
         run: python -m daily.run_daily schedule --day "$DAY" --out pub --auto-public true
+      - name: Binge flow (watch-next link in each description, rare-facts playlist)
+        if: success() && needs.plan.outputs.auto_public == 'true'
+        continue-on-error: true
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON || secrets.YOUTUBE_TOKEN_JSON }}
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python -m daily.binge --day "$DAY" --out pub
       - name: Report
         id: report
         if: always()
