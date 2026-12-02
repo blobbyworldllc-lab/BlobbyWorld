@@ -1,0 +1,76 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 4.74,
+  "lines": [
+   "Comets have glowing tails.",
+   "Why do comets always point away from the sun?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 4.74,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_stat",
+  "start": 8.74,
+  "dur": 3.8,
+  "lines": [
+   "They are leftovers from around 4.6 billion years ago."
+  ]
+ },
+ {
+  "painter": "g_labels",
+  "start": 12.54,
+  "dur": 3.54,
+  "lines": [
+   "Known as dirty snowballs, they consist mostly of ice."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 16.08,
+  "dur": 3.85,
+  "lines": [
+   "As a comet nears the Sun, it warms and develops a coma."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 19.93,
+  "dur": 2.56,
+  "lines": [
+   "I offered them my shades, but they melted."
+  ]
+ },
+ {
+  "painter": "g_compare",
+  "start": 22.49,
+  "dur": 3.7,
+  "lines": [
+   "Comets actually have a dust tail and an ion gas tail."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 26.19,
+  "dur": 3.01,
+  "lines": [
+   "Sunlight pressure and solar wind blow them away."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 29.2,
+  "dur": 3.58,
+  "lines": [
+   "Follow. Next up: why mirrors flip things left to right."
+  ]
+ }
+]

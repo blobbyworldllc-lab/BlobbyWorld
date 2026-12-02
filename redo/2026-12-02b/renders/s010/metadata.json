@@ -1,0 +1,27 @@
+{
+ "id": "s010",
+ "title": "Why is Oregon's Crater Lake so blue?",
+ "description": "Crater Lake in Oregon is the deepest lake in the United States, filled only by rain and snow, with hardly anything else in the water. Water soaks up the reds and yellows in sunlight, and the blue gets scattered back up from the deep.\n\nSources: National Park Service (Crater Lake National Park FAQ, Introduction to Crater Lake, and Crater Lake nature pages).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "crater lake",
+  "oregon",
+  "national parks",
+  "science",
+  "why",
+  "volcano",
+  "geography",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.nps.gov/crla/faqs.htm",
+  "https://www.nps.gov/crla/planyourvisit/upload/Introduction-to-Crater-Lake-508.pdf",
+  "https://home.nps.gov/crla/learn/nature/crater-lake.htm"
+ ],
+ "made_for_kids": false,
+ "privacy": "private",
+ "altered_or_synthetic": true,
+ "place": {
+  "name": "Oregon",
+  "spoken": "Oregon"
+ }
+}

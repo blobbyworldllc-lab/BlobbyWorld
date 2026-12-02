@@ -1,0 +1,108 @@
+{
+ "id": "d20261201b_01",
+ "passed": false,
+ "reviewed_at": "2026-12-02T01:36:21+00:00",
+ "model": "gemini-3.6-flash",
+ "code_qc": {
+  "duration_s": 45.9,
+  "audio_s": 45.89,
+  "silent_gaps_at": [],
+  "lufs": -14.5,
+  "true_peak_db": -1.2,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "score": 8,
+    "reason": "Engaging hook with clear question and channel intro."
+   },
+   {
+    "start_s": 10,
+    "end_s": 20,
+    "score": 8,
+    "reason": "Clear geographic location on the map and establishing the 5-6 million year timeline."
+   },
+   {
+    "start_s": 20,
+    "end_s": 30,
+    "score": 8,
+    "reason": "Impressive flood flow rate metric paired with surprising lava dam facts."
+   },
+   {
+    "start_s": 30,
+    "end_s": 40,
+    "score": 8,
+    "reason": "Fun visual gag about dams and nature leading into the main downcutting payoff."
+   },
+   {
+    "start_s": 40,
+    "end_s": 45.9,
+    "score": 8,
+    "reason": "Clear conclusion on downcutting and call-to-action teaser for next video."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "Arizona, USA (Grand Canyon highlighted on map)",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 7,
+   "issues": [
+    "Graphic badge at 00:39 displays raw text string 'DOWN_CUTTING' with an underscore instead of clean text."
+   ]
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Fun, informal, and informative without overcomplicating the science."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 9,
+   "notes": "Natural pacing and clear voice performance throughout."
+  },
+  "must_fix": [
+   "Fix graphic label at 00:39 from 'DOWN_CUTTING' to 'DOWNCUTTING' or 'DOWN CUTTING'."
+  ]
+ },
+ "evaluation": {
+  "passed": false,
+  "problems": [
+   "render_qc 7 < 8",
+   "must fix: Fix graphic label at 00:39 from 'DOWN_CUTTING' to 'DOWNCUTTING' or 'DOWN CUTTING'."
+  ],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 7,
+   "tone": 10,
+   "voice": 9,
+   "interest": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  }
+ },
+ "problems": [
+  "render_qc 7 < 8",
+  "must fix: Fix graphic label at 00:39 from 'DOWN_CUTTING' to 'DOWNCUTTING' or 'DOWN CUTTING'."
+ ]
+}

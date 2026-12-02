@@ -1,0 +1,24 @@
+{
+ "id": "s005",
+ "passed": false,
+ "reviewed_at": "2026-12-02T01:37:11+00:00",
+ "model": null,
+ "code_qc": {
+  "duration_s": 60.17,
+  "audio_s": 60.16,
+  "silent_gaps_at": [],
+  "lufs": -14.7,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [
+   "duration 60.2 s is not under 60 s"
+  ],
+  "passed": false
+ },
+ "gemini": null,
+ "evaluation": null,
+ "problems": [
+  "code QC: duration 60.2 s is not under 60 s"
+ ]
+}

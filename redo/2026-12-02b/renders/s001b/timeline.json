@@ -1,0 +1,114 @@
+[
+ {
+  "painter": "hook",
+  "start": 0.0,
+  "dur": 6.63,
+  "lines": [
+   "Why is every lighthouse on North Carolina's Outer Banks dressed differently?",
+   "Sailors' lives depended on it."
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 6.63,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "locator",
+  "start": 10.63,
+  "dur": 3.75,
+  "lines": [
+   "These skinny islands sit way out in the Atlantic."
+  ]
+ },
+ {
+  "painter": "map",
+  "start": 14.38,
+  "dur": 2.85,
+  "lines": [
+   "Sailors call it the Graveyard of the Atlantic."
+  ]
+ },
+ {
+  "painter": "deck",
+  "start": 17.23,
+  "dur": 5.02,
+  "lines": [
+   "You're the captain. It's pitch black. Every tower looks the same.",
+   "Which one is it?"
+  ]
+ },
+ {
+  "painter": "codes",
+  "start": 22.24,
+  "dur": 10.38,
+  "lines": [
+   "The trick? Each one got its own blink.",
+   "Hatteras: one flash every seven and a half seconds.",
+   "Lookout: one every fifteen.",
+   "Bodie Island? Blink, blink... then dark."
+  ]
+ },
+ {
+  "painter": "chart",
+  "start": 32.62,
+  "dur": 4.77,
+  "lines": [
+   "Time the gap.",
+   "Check your chart.",
+   "That's Hatteras. Now you know where you are."
+  ]
+ },
+ {
+  "painter": "day",
+  "start": 37.39,
+  "dur": 2.92,
+  "lines": [
+   "By day, the lights were off.",
+   "So which one?"
+  ]
+ },
+ {
+  "painter": "paint",
+  "start": 40.32,
+  "dur": 8.72,
+  "lines": [
+   "Paint.",
+   "Hatteras got spirals.",
+   "Lookout got diamonds.",
+   "Bodie Island got stripes.",
+   "And Currituck?",
+   "Plain red brick."
+  ]
+ },
+ {
+  "painter": "gag",
+  "start": 49.04,
+  "dur": 2.82,
+  "lines": [
+   "They just... didn't paint it.",
+   "Bold."
+  ]
+ },
+ {
+  "painter": "wrap",
+  "start": 51.86,
+  "dur": 5.43,
+  "lines": [
+   "Paint for the day, a blink for the night.",
+   "Every lighthouse is basically wearing a name tag."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 57.29,
+  "dur": 2.73,
+  "lines": [
+   "Follow. Next up: port versus starboard."
+  ]
+ }
+]

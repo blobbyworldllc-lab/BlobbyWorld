@@ -1,0 +1,84 @@
+[
+ {
+  "painter": "s010_hook",
+  "start": 0.0,
+  "dur": 4.47,
+  "lines": [
+   "Why is Crater Lake, in Oregon, this blue?",
+   "It's bluer than my crayon!"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 4.47,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "locator",
+  "start": 8.47,
+  "dur": 3.03,
+  "lines": [
+   "It's the deepest lake in the United States."
+  ]
+ },
+ {
+  "painter": "s010_volcano",
+  "start": 11.5,
+  "dur": 8.0,
+  "lines": [
+   "It used to be a volcano, Mount Mazama.",
+   "About seventy-seven hundred years ago it erupted, and its top collapsed into a giant bowl."
+  ]
+ },
+ {
+  "painter": "s010_fill",
+  "start": 19.5,
+  "dur": 10.1,
+  "lines": [
+   "So which river fills it?",
+   "None! Just rain and snow.",
+   "Even that island is a little volcano.",
+   "Its deepest point is nineteen hundred and forty-three feet down."
+  ]
+ },
+ {
+  "painter": "s010_light",
+  "start": 29.61,
+  "dur": 8.02,
+  "lines": [
+   "Here's the blue part. Sunlight carries every color.",
+   "Deep water soaks up the reds and yellows,",
+   "and the blue gets bounced back up to you."
+  ]
+ },
+ {
+  "painter": "s010_clear",
+  "start": 37.63,
+  "dur": 8.48,
+  "lines": [
+   "And there's hardly anything else in the water to muddy it.",
+   "In 1997, a white disk was still visible 142 feet down."
+  ]
+ },
+ {
+  "painter": "s010_wrap",
+  "start": 46.11,
+  "dur": 3.32,
+  "lines": [
+   "Super deep, super clean water.",
+   "That's the blue!"
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 49.43,
+  "dur": 2.85,
+  "lines": [
+   "Follow. Next up: why flamingos are pink."
+  ]
+ }
+]

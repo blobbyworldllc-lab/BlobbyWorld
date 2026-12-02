@@ -1,0 +1,91 @@
+[
+ {
+  "painter": "s007_hook",
+  "start": 0.0,
+  "dur": 5.98,
+  "lines": [
+   "Why are Hawaii's islands lined up like ducklings?",
+   "Nobody put them there. The sea floor did."
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.98,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "s007_locator",
+  "start": 9.98,
+  "dur": 3.19,
+  "lines": [
+   "They sit way out in the middle of the Pacific."
+  ]
+ },
+ {
+  "painter": "s007_plate",
+  "start": 13.17,
+  "dur": 5.89,
+  "lines": [
+   "Deep underneath sits a hot spot, where rock melts.",
+   "Magma pushes up and builds a volcano."
+  ]
+ },
+ {
+  "painter": "s007_plate",
+  "start": 19.07,
+  "dur": 7.07,
+  "lines": [
+   "But the sea floor is moving northwest, a few inches a year.",
+   "So each volcano rides away, and a new one starts."
+  ]
+ },
+ {
+  "painter": "s007_candle",
+  "start": 26.14,
+  "dur": 5.2,
+  "lines": [
+   "It's like holding a candle under a sliding sheet of paper.",
+   "Please don't try this at home."
+  ]
+ },
+ {
+  "painter": "s007_ages",
+  "start": 31.34,
+  "dur": 8.43,
+  "lines": [
+   "So the islands are in age order.",
+   "Kauai, about five million years old.",
+   "The Big Island? The baby. Its volcanoes are still active."
+  ]
+ },
+ {
+  "painter": "s007_plate",
+  "start": 39.77,
+  "dur": 5.34,
+  "lines": [
+   "And a new one is already growing underwater.",
+   "It won't reach the surface for thousands of years."
+  ]
+ },
+ {
+  "painter": "s007_chain",
+  "start": 45.12,
+  "dur": 7.2,
+  "lines": [
+   "And the line keeps going.",
+   "More than 125 volcanoes, over 3,700 miles long."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 52.32,
+  "dur": 3.59,
+  "lines": [
+   "Follow. Next up: how rangers predict Old Faithful."
+  ]
+ }
+]
