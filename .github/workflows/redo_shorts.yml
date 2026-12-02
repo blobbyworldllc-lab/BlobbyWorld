@@ -1,9 +1,12 @@
 name: re-render a batch of Shorts and upload private (manual only)
 # One-off batches (channel/redo_batch.json): re-render each listed Short with the current pipeline, review it
 # (code QC + Gemini: facts, logic, voice, render), upload the ones that pass PRIVATE in list order until
-# YouTube's daily limit, and write redo/<batch>/summary.md on shorts-output. Manual runs only: no schedule.
+# YouTube's daily limit, and write redo/<batch>/summary.md on shorts-output. Manual runs only (a push of the batch file or a dispatch): no schedule.
 # Nothing here makes a video public. stage=upload re-tries the uploads left over by the daily limit.
 on:
+  push:                       # pushing a new channel/redo_batch.json starts one batch (stage all)
+    branches: [shorts-hunt]
+    paths: ["channel/redo_batch.json"]
   workflow_dispatch:
     inputs:
       stage: {description: "all = render, review, upload; upload = only upload what passed earlier", type: choice, options: [all, upload], default: all}
@@ -37,7 +40,7 @@ jobs:
 
   render:
     needs: matrix
-    if: inputs.stage == 'all'
+    if: (inputs.stage || 'all') == 'all'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -93,14 +96,14 @@ jobs:
         with: {python-version: "3.11"}
       - run: pip install -q google-api-python-client google-auth google-auth-httplib2
       - uses: actions/download-artifact@v4
-        if: inputs.stage == 'all'
+        if: (inputs.stage || 'all') == 'all'
         with: {pattern: out-*, path: out, merge-multiple: true}
       - name: shorts-output
         run: |
           git fetch --depth 1 origin shorts-output
           git worktree add ../rec FETCH_HEAD
           b="${{ needs.matrix.outputs.batch }}"
-          if [ "${{ inputs.stage }}" = "upload" ]; then rm -rf out; cp -r "../rec/redo/$b/renders" out; fi
+          if [ "${{ inputs.stage || 'all' }}" = "upload" ]; then rm -rf out; cp -r "../rec/redo/$b/renders" out; fi
           mkdir -p out
       - name: Upload (private) the ones that passed, in list order, until YouTube's limit
         env:
