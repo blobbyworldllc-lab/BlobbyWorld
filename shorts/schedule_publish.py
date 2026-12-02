@@ -17,6 +17,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import sys
+import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -103,10 +104,14 @@ def schedule(yt, channel_ids: set, video_id: str, when: dt.datetime, title: str)
         if k in st:
             body[k] = st[k]
     yt.videos().update(part="status", body={"id": video_id, "status": body}).execute()
-    got = yt.videos().list(part="status", id=video_id).execute().get("items", [{}])[0].get("status", {})
-    pa = got.get("publishAt")
+    for _ in range(4):                      # the read-back can lag the update by a few seconds
+        time.sleep(5)
+        got = yt.videos().list(part="status", id=video_id).execute().get("items", [{}])[0].get("status", {})
+        pa = got.get("publishAt")
+        if pa:
+            break
     if not pa or abs((parse_iso(pa) - when.astimezone(dt.timezone.utc)).total_seconds()) > 60:
-        raise ScheduleError(f"publishAt did not stick (read back {pa!r})")
+        raise ScheduleError(f"publishAt did not stick (read back {pa!r}, status {got})")
     if got.get("privacyStatus") != "private":
         raise ScheduleError(f"unexpected privacy after update: {got.get('privacyStatus')}")
     return {"video_id": video_id, "publish_at": iso(when), "privacy": "private (scheduled)",

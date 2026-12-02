@@ -20,7 +20,7 @@ jobs:
         run: |
           git fetch --depth 1 origin shorts-output
           git worktree add ../rec FETCH_HEAD
-          python shorts/publish_plan.py channel/publish_plan.json ../rec | tee -a "$GITHUB_STEP_SUMMARY"
+          set -o pipefail; python shorts/publish_plan.py channel/publish_plan.json ../rec | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save on shorts-output
         if: always()
         run: |
