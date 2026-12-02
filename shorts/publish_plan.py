@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -27,7 +28,11 @@ def hide(yt, ids: set, video_id: str, title: str) -> str:
                                "containsSyntheticMedia") if k in st}
     keep["privacyStatus"] = "private"
     yt.videos().update(part="status", body={"id": video_id, "status": keep}).execute()
-    got = yt.videos().list(part="status", id=video_id).execute()["items"][0]["status"]["privacyStatus"]
+    for _ in range(4):                      # the read-back can lag the update by a few seconds
+        time.sleep(5)
+        got = yt.videos().list(part="status", id=video_id).execute()["items"][0]["status"]["privacyStatus"]
+        if got == "private":
+            break
     return got
 
 
