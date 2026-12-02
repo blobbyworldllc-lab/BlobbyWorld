@@ -306,6 +306,14 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
                                          "outcome": "dropped", "reason": "; ".join(probs[:6])})
             continue
         made.append((t, facts, s))
+    # ending test (owner, Dec 2 2026): every other Short ends on the payoff with no end card, so it loops straight
+    # back into the hook question; the rest keep the "Follow. Next up" card. Watch time and swipe-away decide.
+    if st.get("loop_test") and st.get("focus"):
+        for k in range(1, len(made), 2):
+            t, facts, s = made[k]
+            trial = dict(s, end_style="loop", scenes=s["scenes"][:-1])
+            if not lint_and_layout(trial, facts, None):
+                made[k] = (t, facts, trial)
     # voice test (owner, Dec 2 2026): a few Shorts of similar strength get the male narrator; views decide the default
     male = st.get("male_voice") if st.get("focus") else None
     if male and made:
@@ -322,7 +330,8 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
                                "category": t["category"], "place": s["place"], "lint": "passed", "lint_problems": [],
                                "est_seconds": lint.estimate_seconds(s), "sources": s["sources"],
                                "interest": t.get("interest"), "interest_total": topics.interest_total(t),
-                               "narrator": s.get("narrator") or "channel voice"})
+                               "narrator": s.get("narrator") or "channel voice",
+                               "ending": "loop" if s.get("end_style") == "loop" else "end card"})
     record["gemini_calls"] = getattr(gem, "calls", None)
     jdump(scripts_dir / "plan.json", record)
     return record

@@ -1312,3 +1312,10 @@ def test_binge_links_each_short_to_the_one_published_before_it():
     assert pairs == [("a", "L"), ("b", "a")]
     d = binge.with_link("Answer.\n\nWatch next: Old https://youtube.com/shorts/x", "Why?", "a")
     assert d == "Answer.\n\nWatch next: Why? https://youtube.com/shorts/a"
+
+
+def test_a_loop_short_may_end_on_the_payoff_but_a_normal_one_needs_the_end_card():
+    s = stones_script()
+    loop = dict(s, end_style="loop", scenes=s["scenes"][:-1])
+    assert lint.lint(loop, facts_for(STONES), None) == []
+    assert any("end card" in p for p in lint.lint(dict(s, scenes=s["scenes"][:-1]), facts_for(STONES), None))

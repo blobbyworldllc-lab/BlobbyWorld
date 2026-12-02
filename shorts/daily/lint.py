@@ -31,6 +31,7 @@ REQUIRED = {
 OPTIONAL = {"g_stat": {"prefix", "suffix"}, "locator": {"locator", "map"}, "end": {"next"}}
 SHORT, LONG = 22, 40
 TOP_KEYS = {"id", "module", "title", "description", "tags", "sources", "place", "theme", "scenes"}
+EXTRA_KEYS = {"narrator", "end_style"}      # set after writing: voice test, and "loop" (ends on the payoff)
 BANNED = ("nobody knows", "no one knows", "scientists are baffled", "scientists can't explain", "proven fact",
           "100% proven", "wikipedia", "smash that", "like and subscribe", "link in bio", "http://", "https://",
           "www.")
@@ -273,7 +274,7 @@ def lint(script: dict, facts: list[dict], next_facts: list[dict] | None = None) 
     probs: list[str] = []
     if not isinstance(script, dict):
         return ["script is not an object"]
-    extra = set(script) - TOP_KEYS
+    extra = set(script) - TOP_KEYS - EXTRA_KEYS
     if extra:
         probs.append(f"unexpected top-level keys {sorted(extra)}")
     for k in TOP_KEYS:
@@ -328,15 +329,19 @@ def lint(script: dict, facts: list[dict], next_facts: list[dict] | None = None) 
         probs.append("scene 1 must be the channel opener, exactly as in the hand-made scripts")
     if sum(1 for s in scenes if s.get("painter") == "opener") != 1:
         probs.append("exactly one channel opener")
+    loop = script.get("end_style") == "loop"
     end = scenes[-1]
-    if end.get("painter") != "end":
+    if loop:
+        if end.get("painter") != "g_payoff":
+            probs.append("a loop Short ends on the payoff, with no end card")
+    elif end.get("painter") != "end":
         probs.append("last scene must be the end card")
     else:
         nxt = end.get("next")
         if not (isinstance(nxt, str) and 1 <= len(nxt.split("\n")) <= 2
                 and all(0 < len(x) <= SHORT for x in nxt.split("\n")) and nxt == nxt.upper()):
             probs.append("end card 'next': 1-2 UPPER CASE lines of at most 22 characters")
-    story = [s for s in scenes[2:-1] if s.get("painter") != "locator"]
+    story = [s for s in (scenes[2:] if loop else scenes[2:-1]) if s.get("painter") != "locator"]
     if any(s.get("painter") == "locator" for s in scenes[4:]):
         probs.append("the locator map must come right after the opener")
     if not 4 <= len(story) <= 9:
