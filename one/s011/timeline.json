@@ -1,0 +1,74 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 5.55,
+  "lines": [
+   "Sit in the bath long enough and your fingers turn into raisins.",
+   "But why does your skin wrinkle in water?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.55,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_myth",
+  "start": 9.55,
+  "dur": 7.34,
+  "lines": [
+   "Easy. Your skin is a sponge and it's full.",
+   "Nope. Wrinkling is an active process, not just skin absorbing water."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 16.89,
+  "dur": 6.07,
+  "lines": [
+   "Your nervous system does it.",
+   "It makes tiny blood vessels under your skin squeeze, so the skin folds up."
+  ]
+ },
+ {
+  "painter": "g_stat",
+  "start": 22.96,
+  "dur": 6.78,
+  "lines": [
+   "But why would your body bother?",
+   "Scientists at Newcastle University soaked people's hands for 30 minutes."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 29.74,
+  "dur": 3.71,
+  "lines": [
+   "Then they handed them wet marbles.",
+   "Best science homework ever."
+  ]
+ },
+ {
+  "painter": "g_compare",
+  "start": 33.45,
+  "dur": 6.63,
+  "lines": [
+   "Wrinkly fingers moved the wet marbles 12 percent faster.",
+   "With dry marbles, the wrinkles made no difference."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 40.08,
+  "dur": 6.8,
+  "lines": [
+   "The wrinkles may work like treads on a tire, letting water run away.",
+   "So those raisin fingers are really grip mode."
+  ]
+ }
+]
