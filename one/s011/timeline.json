@@ -56,18 +56,20 @@
  {
   "painter": "g_compare",
   "start": 33.45,
-  "dur": 6.63,
+  "dur": 8.84,
   "lines": [
-   "Wrinkly fingers moved the wet marbles 12 percent faster.",
-   "With dry marbles, the wrinkles made no difference."
+   "Smooth fingers against wrinkly fingers, both grabbing wet marbles.",
+   "Who wins?",
+   "Wrinkly fingers moved the wet marbles 12 percent faster."
   ]
  },
  {
   "painter": "g_payoff",
-  "start": 40.08,
-  "dur": 6.8,
+  "start": 42.29,
+  "dur": 10.18,
   "lines": [
-   "The wrinkles may work like treads on a tire, letting water run away.",
+   "But with dry marbles, the wrinkles made no difference.",
+   "So the wrinkles may work like treads on a tire, letting water run away.",
    "So those raisin fingers are really grip mode."
   ]
  }
