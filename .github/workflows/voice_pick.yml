@@ -1,0 +1,34 @@
+name: voice pick (manual)
+on:
+  push:
+    branches: [shorts-hunt]
+    paths: [channel/voice_pick_request.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q kokoro-onnx numpy edge-tts requests
+      - name: Listen and score
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+        working-directory: shorts
+        run: python -m daily.voice_pick --out ../pub
+      - name: Save on shorts-output
+        run: |
+          git fetch --depth 1 origin shorts-output
+          git worktree add ../rec FETCH_HEAD
+          mkdir -p ../rec/voice_pick && cp pub/voice_pick/* ../rec/voice_pick/
+          cd ../rec
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "voice pick [skip ci]"
+          for i in 1 2 3; do git push -q origin HEAD:shorts-output && exit 0; sleep 7; git pull -q --rebase origin shorts-output; done

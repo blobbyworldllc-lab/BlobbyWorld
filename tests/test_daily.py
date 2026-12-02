@@ -1259,3 +1259,24 @@ def test_min_duration_padding_never_makes_a_one_second_silence(monkeypatch, tmp_
     out = make_short.narrate({"scenes": [{"lines": ["Here it is."], "min_dur": 4.4}]}, tmp_path)
     sc = out[0][0] if isinstance(out, tuple) else out[0]
     assert sc["dur"] < 1.0 + 0.10 + 0.22 + 0.6 + 0.01
+
+
+def test_two_source_mode_drops_a_fact_only_one_site_states(monkeypatch):
+    from daily import factcheck as fc
+    monkeypatch.setenv("DAILY_TWO_SOURCES", "1")
+    page_a = fc.Page(url="https://www.nps.gov/a", final_url="https://www.nps.gov/a", title="A", text="The lake is 1943 feet deep. It formed long ago.")
+    page_b = fc.Page(url="https://www.britannica.com/b", final_url="https://www.britannica.com/b", title="B", text="Crater Lake is 1943 feet deep.")
+    pid = {"P1": page_a.url, "P2": page_b.url}
+    pages = {page_a.url: page_a, page_b.url: page_b}
+    ok = {"page2": "P2", "quote2": "Crater Lake is 1943 feet deep."}
+    assert fc._second(ok, "The lake is 1943 feet deep.", page_a.url, pid, pages) == (page_b.url, None)
+    same = {"page2": "P1", "quote2": "It formed long ago."}
+    assert fc._second(same, "It formed long ago.", page_a.url, pid, pages)[1] == "second source is the same website"
+    assert fc._second({}, "x", page_a.url, pid, pages)[1] == "only one source states it"
+
+
+def test_interest_total_adds_the_four_meter_scores():
+    from daily import topics
+    assert topics.interest_total({"interest": {"surprise": 9, "curiosity_gap": 8, "visual_payoff": 8,
+                                               "click_pull": 9}}) == 34
+    assert topics.interest_total({}) == 0

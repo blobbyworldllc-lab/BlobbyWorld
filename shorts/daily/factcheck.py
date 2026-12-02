@@ -10,7 +10,9 @@ remain. Any Gemini error drops the topic (fail closed).
 
 from __future__ import annotations
 
+import os
 import re
+from urllib.parse import urlparse
 from dataclasses import dataclass, field
 from html import unescape
 from html.parser import HTMLParser
@@ -162,6 +164,7 @@ VERDICT_SCHEMA = {
         "type": "object", "required": ["id", "supported", "page", "quote"],
         "properties": {"id": {"type": "string"}, "supported": {"type": "boolean"},
                        "page": {"type": "string"}, "quote": {"type": "string"},
+                       "page2": {"type": "string"}, "quote2": {"type": "string"},
                        "note": {"type": "string"}}}}},
 }
 
@@ -181,7 +184,9 @@ CLAIMS
 For every claim id give: "supported" (true/false); "page" (the page id that supports it, e.g. "P1", or "" if
 none); "quote": the single sentence from that page that supports it, copied EXACTLY character for character
 from the page text above (no paraphrase, no ellipsis, no added words), or "" if not supported.
-Answer with JSON: {{"verdicts": [{{"id", "supported", "page", "quote", "note"}}]}}."""
+"page2" and "quote2": a SECOND page from a different website that also states the claim, with its exact
+sentence, or "" if no other page states it.
+Answer with JSON: {{"verdicts": [{{"id", "supported", "page", "quote", "page2", "quote2", "note"}}]}}."""
 
 
 def excerpt(text: str, claims: list[str], budget: int = PAGE_BUDGET) -> str:
@@ -242,7 +247,9 @@ From these pages only:
 - "facts": 5 to 8 more short, surprising, kid-friendly facts about this subject, each with its page id and its
   exact supporting sentence. Keep every number exactly as the page writes it. No fact the pages don't state.
 If the pages don't answer the question, give "answer" with an empty quote and no facts.
-Answer with JSON: {{"answer": {{"claim", "page", "quote"}}, "facts": [{{"claim", "page", "quote"}}]}}."""
+For each fact also give "page2"/"quote2": a second page from a different website stating it, or "".
+Answer with JSON: {{"answer": {{"claim", "page", "quote"}}, "facts": [{{"claim", "page", "quote", "page2",
+"quote2"}}]}}."""
 
 
 def _checked(text: str, page_id: str, quote: str, pid: dict, pages: dict) -> str | None:
@@ -254,6 +261,29 @@ def _checked(text: str, page_id: str, quote: str, pid: dict, pages: dict) -> str
     if not numbers_in(text) <= numbers_in(quote):
         return "a number in the claim is not in the quote"
     return None
+
+
+def two_sources() -> bool:
+    """Owner-requested strict mode for a batch: every non-core fact needs a second page on another website."""
+    return os.environ.get("DAILY_TWO_SOURCES") == "1"
+
+
+def _site(url: str) -> str:
+    host = urlparse(url).netloc.lower().split(":")[0]
+    parts = host.split(".")
+    return ".".join(parts[-3:]) if len(parts) > 2 and parts[-2] in ("co", "gov", "ac", "edu", "org") else \
+        ".".join(parts[-2:])
+
+
+def _second(v: dict, text: str, first_url: str, pid: dict, pages: dict) -> tuple[str | None, str | None]:
+    """(url2, None) when a second page on another site really states the claim, else (None, reason)."""
+    p2, q2 = v.get("page2") or "", v.get("quote2") or ""
+    if p2 not in pid:
+        return None, "only one source states it"
+    if _site(pid[p2]) == _site(first_url):
+        return None, "second source is the same website"
+    why = _checked(text, p2, q2, pid, pages)
+    return (pid[p2], None) if why is None else (None, f"second source: {why}")
 
 
 def extract_from_pages(gem, topic: dict, pages: dict[str, Page]) -> dict:
@@ -281,8 +311,15 @@ def extract_from_pages(gem, topic: dict, pages: dict[str, Page]) -> dict:
         if why:
             dropped.append({"claim": f.get("claim", ""), "core": False, "reason": why})
             continue
+        url2 = None
+        if two_sources():
+            url2, why = _second(f, f["claim"], pid[f["page"]], pid, pages)
+            if why:
+                dropped.append({"claim": f.get("claim", ""), "core": False, "reason": why})
+                continue
         seen.add(norm_text(f["quote"]))
-        facts.append({"claim": f["claim"].strip(), "quote": f["quote"].strip(), "url": pid[f["page"]], "core": False})
+        facts.append({"claim": f["claim"].strip(), "quote": f["quote"].strip(), "url": pid[f["page"]], "core": False,
+                      **({"url2": url2} if url2 else {})})
     n = sum(1 for f in facts if not f["core"])
     core_ok = any(f["core"] for f in facts)
     reason = "core answer not on the pages" if not core_ok else \
@@ -316,8 +353,9 @@ def _verify(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) -> d
     page_err: dict[str, str] = {}
     urls = []
     for f in topic["facts"]:
-        if f["url"] not in urls:
-            urls.append(f["url"])
+        for u in (f["url"], f.get("url2")):
+            if u and u not in urls:
+                urls.append(u)
     for u in urls:
         try:
             pages[u] = fetcher.get(u)
@@ -367,12 +405,16 @@ def _verify(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) -> d
                 reason = "quote not found in the page text"
             elif not numbers_in(text) <= numbers_in(v["quote"]):
                 reason = "a number in the claim is not in the quote"
+        url2 = None
+        if not reason and not core and two_sources():
+            url2, reason = _second(v, text, pid[v["page"]], pid, pages)
         if reason:
             dropped.append({"claim": text, "core": core, "reason": reason})
             continue
         if core:
             core_ok = True
-        facts.append({"claim": text, "quote": v["quote"].strip(), "url": pid[v["page"]], "core": core})
+        facts.append({"claim": text, "quote": v["quote"].strip(), "url": pid[v["page"]], "core": core,
+                      **({"url2": url2} if url2 else {})})
 
     n_facts = sum(1 for f in facts if not f["core"])
     if not core_ok:

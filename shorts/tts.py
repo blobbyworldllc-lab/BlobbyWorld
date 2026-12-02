@@ -21,9 +21,22 @@ MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model
 MODEL_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
 # af_heart is Kokoro's most natural voice (grade A in its own voice list; the US male voices are C+). Speed 1.0:
 # the old 1.12 sounded rushed. (Owner asked for a more natural voice, Dec 2 2026.)
-VOICE = os.environ.get("SHORTS_VOICE", "af_heart")
-SPEED = float(os.environ.get("SHORTS_SPEED", "1.0"))
-EDGE_VOICE = os.environ.get("SHORTS_EDGE_VOICE", "en-US-AndrewNeural")
+# A one-off owner batch can set the narrator in channel/batch_settings.json ("tts", "voice", "edge_voice", "speed");
+# env vars still win. Dec 2 2026: Gus is a man, so new Shorts get the most natural male voice a sample test picks.
+def _settings() -> dict:
+    import json
+    f = Path(__file__).resolve().parents[1] / "channel" / "batch_settings.json"
+    try:
+        return json.loads(f.read_text()) if f.exists() else {}
+    except ValueError:
+        return {}
+
+
+_ST = _settings()
+ENGINE = os.environ.get("SHORTS_TTS", _ST.get("tts", "kokoro"))
+VOICE = os.environ.get("SHORTS_VOICE", _ST.get("voice", "af_heart"))
+SPEED = float(os.environ.get("SHORTS_SPEED", _ST.get("speed", 1.0)))
+EDGE_VOICE = os.environ.get("SHORTS_EDGE_VOICE", _ST.get("edge_voice", "en-US-AndrewNeural"))
 
 _kokoro = None
 
@@ -75,11 +88,14 @@ EDGE_FOR = {"af": "en-US-AvaNeural", "am": "en-US-AndrewNeural", "bf": "en-GB-So
 
 
 def _edge(text: str, voice: str | None = None) -> np.ndarray:
+    return _edge_named(text, EDGE_FOR.get((voice or "")[:2], EDGE_VOICE) if voice else EDGE_VOICE)
+
+
+def _edge_named(text: str, ev: str) -> np.ndarray:
     import tempfile
     import edge_tts
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as f:
         path = f.name
-    ev = EDGE_FOR.get((voice or "")[:2], EDGE_VOICE) if voice else EDGE_VOICE
     asyncio.run(edge_tts.Communicate(text, ev, rate="-3%").save(path))
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
                          capture_output=True, check=True).stdout
@@ -87,10 +103,13 @@ def _edge(text: str, voice: str | None = None) -> np.ndarray:
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
 
-def say(text: str, voice: str | None = None, speed: float | None = None) -> np.ndarray:
-    """One sentence -> mono float32 audio at 24 kHz. voice: a Kokoro voice for a cast member (default narrator)."""
+def say(text: str, voice: str | None = None, speed: float | None = None, engine: str | None = None) -> np.ndarray:
+    """One sentence -> mono float32 audio at 24 kHz. voice: a Kokoro voice for a cast member (default narrator),
+    or with engine="edge" an edge-tts voice name (a per-Short narrator test)."""
     t = speakable(text)
-    engine = os.environ.get("SHORTS_TTS", "kokoro")
+    if engine == "edge" and voice:
+        return _trim(_edge_named(t, voice))
+    engine = engine or os.environ.get("SHORTS_TTS", ENGINE)
     if engine == "silent":                         # only for checking pictures offline
         return np.zeros(int(SR * (0.3 + 0.33 * len(t.split()))), np.float32)
     if engine == "kokoro":

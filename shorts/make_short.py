@@ -76,6 +76,8 @@ def pause_after(text: str) -> float:
 def narrate(script: dict, cache: Path):
     cache.mkdir(parents=True, exist_ok=True)
     scenes, pieces, t = [], [], 0.0
+    nar = script.get("narrator") or {}             # per-Short narrator (voice test); default is the channel voice
+    n_engine, n_voice = nar.get("tts"), nar.get("voice")
     for sc in script["scenes"]:
         lead, tail = sc.get("lead", 0.10), sc.get("tail", 0.22)
         start, cur = t, lead
@@ -83,12 +85,12 @@ def narrate(script: dict, cache: Path):
         last_pause = 0.0
         for grp in utterances(sc["lines"]):
             text = " ".join(sc["lines"][i].strip() for i in grp)
-            key = hashlib.sha1(f"{tts.VOICE}|{tts.SPEED}|{os.environ.get('SHORTS_TTS', 'kokoro')}|{text}".encode()).hexdigest()[:16]
+            key = hashlib.sha1(f"{n_voice or tts.VOICE}|{n_engine}|{tts.EDGE_VOICE}|{tts.SPEED}|{os.environ.get('SHORTS_TTS', tts.ENGINE)}|{text}".encode()).hexdigest()[:16]
             f = cache / f"{key}.npy"
             if f.exists():
                 a = np.load(f)
             else:
-                a = tts.say(text)
+                a = tts.say(text, voice=n_voice, engine=n_engine) if n_voice else tts.say(text)
                 np.save(f, a)
             d = len(a) / SR
             pieces.append((start + cur, a))

@@ -35,7 +35,11 @@ TOPIC_SCHEMA = {
             "facts": {"type": "array", "minItems": 4, "maxItems": 10, "items": {
                 "type": "object", "required": ["claim", "url"],
                 "properties": {"claim": {"type": "string", "minLength": 10, "maxLength": 300},
-                               "url": {"type": "string", "minLength": 12}}}},
+                               "url": {"type": "string", "minLength": 12},
+                               "url2": {"type": "string"}}}},
+            "interest": {"type": "object", "properties": {
+                "surprise": {"type": "integer"}, "curiosity_gap": {"type": "integer"},
+                "visual_payoff": {"type": "integer"}, "click_pull": {"type": "integer"}}},
         }}}},
 }
 
@@ -111,6 +115,11 @@ def _clean(t: dict) -> dict:
     t["facts"] = [f for f in t["facts"] if source_allowed(f["url"].strip())]
     for f in t["facts"]:
         f["url"] = f["url"].strip()
+        u2 = (f.get("url2") or "").strip()
+        if u2 and source_allowed(u2):
+            f["url2"] = u2
+        else:
+            f.pop("url2", None)
     card = t["teaser_card"].replace("\\n", "\n").upper().strip()
     t["teaser_card"] = card
     t["teaser_spoken"] = t["teaser_spoken"].strip().rstrip(".?!")
@@ -140,8 +149,24 @@ def filter_candidates(raw: list[dict], done: list[dict]) -> tuple[list[dict], li
     return kept, rejected
 
 
+INTEREST_NOTE = """
+INTEREST METER (required for this batch): pick RARE, little-known facts that still answer a question people
+already wonder about, the kind that makes a viewer say "wait, what?" in the first 2 seconds. For every topic add
+"interest": {"surprise", "curiosity_gap", "visual_payoff", "click_pull"}, each 1-10, scored honestly:
+surprise = how few people know the answer; curiosity_gap = how hard it is to swipe away after hearing the
+question; visual_payoff = how clearly simple pictures can show the answer; click_pull = how strongly the title
+alone makes someone tap. Only propose topics you'd score 8+ on all four.
+For every claim give TWO independent sources from different websites: "url" and "url2" (both must state the
+claim; an encyclopedia such as Britannica plus an official or .gov/.edu page is ideal)."""
+
+
+def interest_total(t: dict) -> int:
+    i = t.get("interest") or {}
+    return sum(int(i.get(k) or 0) for k in ("surprise", "curiosity_gap", "visual_payoff", "click_pull"))
+
+
 def propose(gem, done: list[dict], date: dt.date, n: int = 16, session=None, batch: int = 5,
-            lessons: str = "") -> dict:
+            lessons: str = "", focus: str = "") -> dict:
     """Returns {"candidates": [...], "rejected": [...], "search_urls": [...]}; raises GeminiError on failure.
     Asks in small batches (a single 16-topic answer was slow enough to time out); each batch sees the topics
     already proposed so it doesn't repeat them."""
@@ -158,6 +183,8 @@ def propose(gem, done: list[dict], date: dt.date, n: int = 16, session=None, bat
                                min_cats=min(len(CATEGORIES), k), first=first, done=done_lines)
         if lessons:                       # the self-fixer: what our public Shorts' numbers say works
             prompt += "\n\n" + lessons
+        if focus:                         # an owner-requested theme for this batch, scored on the interest meter
+            prompt += "\n\nTHEMES FOR THIS BATCH: " + focus + "\n" + INTEREST_NOTE
         try:
             obj, grounding = gem.generate_json(prompt, TOPIC_SCHEMA, system=SYSTEM, grounded=True, temperature=0.9,
                                                with_meta=True)

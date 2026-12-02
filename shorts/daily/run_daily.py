@@ -187,6 +187,19 @@ def _check_round(prop, checked, record, count, gem, fetcher, searcher, log):
         log(f"factcheck {t['subject']}: {entry['outcome']} {entry.get('reason', '')}")
 
 
+SETTINGS_FILE = Path(__file__).resolve().parents[2] / "channel" / "batch_settings.json"
+
+
+def batch_settings() -> dict:
+    """Optional one-off settings for an owner-requested batch (channel/batch_settings.json): "focus" themes with the
+    interest meter, "min_interest" (out of 40), "two_sources" (every fact on two websites), "slots" (exact
+    publish times, ISO UTC, used in order instead of the 10:00-19:30 spread). Absent file = normal daily run."""
+    st = jload(SETTINGS_FILE, {}) or {}
+    if st.get("two_sources"):
+        os.environ["DAILY_TWO_SOURCES"] = "1"
+    return st
+
+
 def lessons_text() -> str:
     """The self-fixer's lessons (daily/learn.py writes pub/analytics/lessons.txt before planning), if any."""
     p = Path(os.environ.get("DAILY_LESSONS", "pub/analytics/lessons.txt"))
@@ -209,7 +222,8 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
         if len(checked) >= count + 3:
             break
         try:
-            prop = topics.propose(gem, done + tried, date, n=max(16, count + 6), lessons=lessons_text())
+            prop = topics.propose(gem, done + tried, date, n=max(16, count + 6), lessons=lessons_text(),
+                                  focus=batch_settings().get("focus", ""))
         except Exception as e:
             if rnd == 0:
                 raise
@@ -222,6 +236,16 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
                   for t in prop["candidates"]]
         _check_round(prop, checked, record, count, gem, fetcher, searcher, log)
 
+    st = batch_settings()
+    if st.get("focus"):                              # interest meter: keep the strongest, best first
+        floor = int(st.get("min_interest", 32))
+        for t, _ in checked:
+            if topics.interest_total(t) < floor:
+                record["candidates"].append({"subject": t["subject"], "question": t["question"], "stage": "interest",
+                                             "outcome": "dropped",
+                                             "reason": f"interest {topics.interest_total(t)}/40 < {floor}"})
+        checked = sorted([c for c in checked if topics.interest_total(c[0]) >= floor],
+                         key=lambda c: -topics.interest_total(c[0]))
     last_cat = done[-1].get("category") if done else None
     ordered = topics.order([t for t, _ in checked], last_cat)
     facts_of = {id(t): f for t, f in checked}
@@ -266,6 +290,13 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
                                          "outcome": "dropped", "reason": "; ".join(probs[:6])})
             continue
         made.append((t, facts, s))
+    # voice test (owner, Dec 2 2026): a few Shorts of similar strength get the male narrator; views decide the default
+    male = st.get("male_voice") if st.get("focus") else None
+    if male and made:
+        ranked = sorted(range(len(made)), key=lambda k: -topics.interest_total(made[k][0]))
+        for k in ranked[1:1 + int(st.get("male_test", 2))]:
+            eng, _, v = male.partition(":")
+            made[k][2]["narrator"] = {"tts": eng, "voice": v}
     # renumber after any final drop so ids stay 01..N
     for i, (t, facts, s) in enumerate(made):
         s["id"] = sid_for(day, i + 1)
@@ -273,7 +304,9 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
         jdump(scripts_dir / f"{s['id']}.facts.json", facts)
         record["made"].append({"id": s["id"], "title": s["title"], "subject": t["subject"], "question": t["question"],
                                "category": t["category"], "place": s["place"], "lint": "passed", "lint_problems": [],
-                               "est_seconds": lint.estimate_seconds(s), "sources": s["sources"]})
+                               "est_seconds": lint.estimate_seconds(s), "sources": s["sources"],
+                               "interest": t.get("interest"), "interest_total": topics.interest_total(t),
+                               "narrator": s.get("narrator") or "channel voice"})
     record["gemini_calls"] = getattr(gem, "calls", None)
     jdump(scripts_dir / "plan.json", record)
     return record
@@ -516,7 +549,10 @@ def schedule(day: str, out: Path, auto_public: bool = True, connect=None, now: d
         else:
             cands.append(u)
     if cands:
-        times = sp.publish_times(date or dt.date.fromisoformat(day[:10]), len(cands), now)
+        slots = [sp.parse_iso(x) for x in batch_settings().get("slots", [])]
+        slots = [x for x in slots if x > now + sp.MIN_LEAD]
+        times = slots[:len(cands)] if len(slots) >= len(cands) else \
+            sp.publish_times(date or dt.date.fromisoformat(day[:10]), len(cands), now)
         try:
             yt, ids = (connect or sp.connect)(CHANNEL)
         except Exception as e:
