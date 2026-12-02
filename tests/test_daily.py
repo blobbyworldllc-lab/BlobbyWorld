@@ -1237,3 +1237,17 @@ def test_learn_lessons_rank_public_shorts_by_watch_time():
     txt = learn.lessons(vids)
     assert txt.index("- B:") < txt.index("- A:") and "- C:" not in txt and 'Best so far: "B"' in txt
     assert learn.lessons([]) == ""
+
+
+def test_crosspost_is_switched_off_by_default(monkeypatch, tmp_path):
+    import importlib, sys as _s
+    _s.path.insert(0, str(Path(__file__).resolve().parents[1] / "shorts"))
+    cp = importlib.import_module("crosspost")
+    monkeypatch.delenv("CROSSPOST_ENABLED", raising=False)
+    monkeypatch.setenv("ALL_SECRETS", json.dumps({"META_PAGE_ID": "1", "META_PAGE_TOKEN": "t"}))
+    called = []
+    monkeypatch.setattr(cp, "facebook_reel", lambda *a: called.append(a))
+    rec = tmp_path / "r.json"
+    rec.write_text(json.dumps({"video_id": "x", "privacy": "public", "title": "t"}))
+    assert cp.main([str(tmp_path / "v.mp4"), str(rec)]) == 0
+    assert not called
