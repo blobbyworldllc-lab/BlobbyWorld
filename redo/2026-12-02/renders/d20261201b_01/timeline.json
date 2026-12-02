@@ -1,0 +1,81 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 5.94,
+  "lines": [
+   "That giant crack in the earth looks like it took forever.",
+   "How did Arizona's Grand Canyon get so deep?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.94,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "locator",
+  "start": 9.94,
+  "dur": 4.2,
+  "lines": [
+   "It is right here in Arizona's Grand Canyon."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 14.14,
+  "dur": 6.46,
+  "lines": [
+   "The secret is a river doing heavy lifting over time.",
+   "It all started 5-6 million years ago."
+  ]
+ },
+ {
+  "painter": "g_stat",
+  "start": 20.6,
+  "dur": 6.94,
+  "lines": [
+   "When floods hit, the Colorado River flows in a massive way.",
+   "It can hit 300,000 cubic feet per second."
+  ]
+ },
+ {
+  "painter": "g_timeline",
+  "start": 27.54,
+  "dur": 7.02,
+  "lines": [
+   "Volcanoes even tried to stop it.",
+   "Lava cascaded over the North Rim and blocked the river at least 13 times."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 34.56,
+  "dur": 4.38,
+  "lines": [
+   "Imagine trying to build a dam that many times.",
+   "Nature is stubborn."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 38.94,
+  "dur": 3.99,
+  "lines": [
+   "So that is how the canyon carved its way down.",
+   "Pure downcutting."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 42.93,
+  "dur": 3.76,
+  "lines": [
+   "Follow. Next up: why sea otters hold hands when they sleep."
+  ]
+ }
+]

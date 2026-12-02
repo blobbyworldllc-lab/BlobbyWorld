@@ -1,0 +1,23 @@
+# Re-render batch 2026-12-02 (Gus Asks Why)
+
+- s001b: Why is every North Carolina lighthouse dressed differently? — held back: code QC: duration 60.5 s is not under 60 s; code QC: silent gap over 1 s at 13.5 s — replaces live AQsK47D1n6U
+- s002: Why do sailors say port and starboard, not left and right? — uploaded private tvnnZuHAZN4 — replaces live RXW5QHDiF6I
+- s003: Why is San Francisco's Golden Gate Bridge orange, not gold? — uploaded private _KRkZ6D0094 — replaces live mXt-C2_-leQ
+- s004: Why is New York's Statue of Liberty green? — uploaded private ips_xtUVNpQ — replaces live ZehsGvz5au0
+- s005: Why does Paris keep repainting the Eiffel Tower? — held back: code QC: duration 63.7 s is not under 60 s; code QC: silent gap over 1 s at 11.2 s — replaces live 1bo0agQRtzA
+- s006: Why does the Pentagon in Virginia have five sides? — uploaded private drbuGht-iFE — replaces live 61S1bPHgzi8
+- s008: How do rangers predict Old Faithful in Yellowstone? — uploaded private Ltx74vUPK8I — replaces live 5UjePdISK8Y
+- s009: How do Death Valley's rocks move by themselves? — uploaded private I5bymdBtnaw — replaces live k_J4oEvKWbk
+- s011: Why are flamingos pink? They aren't born that way — uploaded private iw9KMGOmqo0 — replaces live jQOwnrTcP7g
+- s007: Why are Hawaii's islands in a straight line? — held back: code QC: silent gap over 1 s at 12.3 s
+- s010: Why is Oregon's Crater Lake so blue? — held back: code QC: silent gap over 1 s at 10.6 s
+- d20261201_01: Why does Antarctica have a waterfall that bleeds red? — held back: interest below 8 at 20-30s: 7
+- d20261201_02: Why do wombats poop in cubes? — uploaded private 34DJFvviHSw
+- d20261201b_01: How did Arizona's Grand Canyon get so deep? — held back: code QC: silent gap over 1 s at 12.5 s
+- d20261201b_02: Why do sea otters hold hands while they sleep? — held back: interest below 8 at 20-30s: 7, 40-47s: 7
+- d20261201b_03: Why don't roller coasters fall off the track upside down? — uploaded private JGxT4vQaEFw
+- d20261201b_04: How do maple trees make sweet syrup? — held back: interest below 8 at 20-30s: 7
+- d20261201b_05: What are Saturn's bright rings actually made of? — held back: logic 8 < 9; render_qc 7 < 8; logic flaw: The diagram around 00:26 connects COMETS to MOONS to GRAVITY with sequential arrows, implying comets turn into moons and moons turn into gravity, which is misleading visual logic.; interest below 8 at 20-30s: 7
+- d20261201b_06: How do ancient trees in Petrified Forest turn into solid rock? — uploaded private RYd40FrWInQ
+- d20261201b_07: Why do comets always point away from the sun? — passed, not uploaded yet
+- d20261201b_08: Why do mirrors flip things left to right? — held back: render_qc 7 < 8; must fix: Fix caption overlapping on the static 'FLIPPED?' graphic between 0:04 and 0:08.

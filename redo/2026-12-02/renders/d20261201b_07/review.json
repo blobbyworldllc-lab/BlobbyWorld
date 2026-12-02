@@ -1,0 +1,84 @@
+{
+ "id": "d20261201b_07",
+ "passed": true,
+ "reviewed_at": "2026-12-02T01:23:47+00:00",
+ "model": "gemini-3.6-flash",
+ "code_qc": {
+  "duration_s": 32.8,
+  "audio_s": 32.79,
+  "silent_gaps_at": [],
+  "lufs": -14.4,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "score": 8,
+    "reason": "Engaging visual hook asking why comet tails point away from the sun, followed by channel intro."
+   },
+   {
+    "start_s": 10,
+    "end_s": 20,
+    "score": 8,
+    "reason": "Explains comet composition as ice and dirty snowballs, leading into coma formation with a cute joke."
+   },
+   {
+    "start_s": 20,
+    "end_s": 32.8,
+    "score": 9,
+    "reason": "Differentiates dust and ion tails before revealing the satisfying payoff of solar wind pushing the tails."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "n/a",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Fun, accessible, and friendly tone with a humorous beat that fits naturally."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 10,
+   "notes": "Clear, enthusiastic, and well-paced voice delivery."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": true,
+  "problems": [],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 10,
+   "interest": [
+    8,
+    8,
+    9
+   ]
+  }
+ },
+ "problems": []
+}

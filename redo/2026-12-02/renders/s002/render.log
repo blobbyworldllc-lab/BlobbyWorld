@@ -1,0 +1,38 @@
+narration done: 55.1s, 1655 frames (28s)
+frame 0/1655 (29s)
+frame 150/1655 (36s)
+frame 300/1655 (45s)
+frame 450/1655 (53s)
+frame 600/1655 (61s)
+frame 750/1655 (68s)
+frame 900/1655 (76s)
+frame 1050/1655 (84s)
+frame 1200/1655 (95s)
+frame 1350/1655 (106s)
+frame 1500/1655 (114s)
+frame 1650/1655 (123s)
+{
+ "lufs": -14.4,
+ "true_peak_db": -1.4,
+ "black_segments": 0,
+ "probe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920
+   },
+   {
+    "codec_name": "aac"
+   }
+  ],
+  "format": {
+   "duration": "55.166667"
+  }
+ },
+ "duration_s": 55.15,
+ "under_60s": true,
+ "render_seconds": 137
+}

@@ -1,0 +1,91 @@
+{
+ "id": "d20261201b_03",
+ "passed": true,
+ "reviewed_at": "2026-12-02T01:21:15+00:00",
+ "model": "gemini-3.5-flash-lite",
+ "code_qc": {
+  "duration_s": 38.73,
+  "audio_s": 38.72,
+  "silent_gaps_at": [],
+  "lufs": -14.6,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "score": 9,
+    "reason": "Strong hook with roller coaster visuals and quick transition to the channel intro."
+   },
+   {
+    "start_s": 10,
+    "end_s": 20,
+    "score": 8,
+    "reason": "Fun myth-busting about loops not being circular keeps viewer engaged."
+   },
+   {
+    "start_s": 20,
+    "end_s": 30,
+    "score": 8,
+    "reason": "Amusing historical fact about Satan's temptations and popcorn gag followed by the core scientific answer."
+   },
+   {
+    "start_s": 30,
+    "end_s": 38.7,
+    "score": 9,
+    "reason": "Clear delivery of centripetal force payoff and smooth transition/CTA for the next video."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "n/a",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Fun, informal, perfectly balances quirky history with legitimate science."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 10,
+   "notes": "Natural pacing, conversational, and clean delivery."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": true,
+  "problems": [],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 10,
+   "interest": [
+    9,
+    8,
+    8,
+    9
+   ]
+  }
+ },
+ "problems": []
+}

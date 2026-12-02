@@ -1,0 +1,98 @@
+{
+ "id": "s004",
+ "passed": true,
+ "reviewed_at": "2026-12-02T01:10:25+00:00",
+ "model": "gemini-3.6-flash",
+ "code_qc": {
+  "duration_s": 52.37,
+  "audio_s": 52.35,
+  "silent_gaps_at": [],
+  "lufs": -14.2,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.0,
+    "score": 8,
+    "reason": "Strong initial question and visual visual penny clue grab attention quickly."
+   },
+   {
+    "start_s": 10.0,
+    "end_s": 20.0,
+    "score": 9,
+    "reason": "Clear map visual and concrete penny-stack comparison keep interest high."
+   },
+   {
+    "start_s": 20.0,
+    "end_s": 30.0,
+    "score": 9,
+    "reason": "Historical brown statue visual and aging effect create a fun transformation."
+   },
+   {
+    "start_s": 30.0,
+    "end_s": 40.0,
+    "score": 8,
+    "reason": "Diagram explaining patina protection makes the science easy and clear."
+   },
+   {
+    "start_s": 40.0,
+    "end_s": 52.4,
+    "score": 8,
+    "reason": "Neat Eiffel connection and raincoat wrap-up transition smoothly to the outro."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "New York Harbor on America's East Coast (United States)",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Engaging and lightweight tone, perfectly suited for a fun educational short."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 9,
+   "notes": "Voice pacing and intonation are smooth and conversational."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": true,
+  "problems": [],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 9,
+   "interest": [
+    8,
+    9,
+    9,
+    8,
+    8
+   ]
+  }
+ },
+ "problems": []
+}

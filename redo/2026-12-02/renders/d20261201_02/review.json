@@ -1,0 +1,84 @@
+{
+ "id": "d20261201_02",
+ "passed": true,
+ "reviewed_at": "2026-12-02T01:18:27+00:00",
+ "model": "gemini-3.6-flash",
+ "code_qc": {
+  "duration_s": 30.03,
+  "audio_s": 30.02,
+  "silent_gaps_at": [],
+  "lufs": -14.5,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "score": 8,
+    "reason": "Funny hook about animal poop shapes grabs attention quickly."
+   },
+   {
+    "start_s": 10,
+    "end_s": 20,
+    "score": 9,
+    "reason": "Delivers interesting factual explanation with clear visual diagrams."
+   },
+   {
+    "start_s": 20,
+    "end_s": 30,
+    "score": 8,
+    "reason": "Playful visual gag keeps the ending engaging before the final CTA."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "n/a",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Fun, lighthearted, and informative with a silly joke that fits the channel's cartoon aesthetic."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 10,
+   "notes": "Clear, engaging AI narration with well-timed pauses and upbeat delivery."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": true,
+  "problems": [],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 10,
+   "interest": [
+    8,
+    9,
+    8
+   ]
+  }
+ },
+ "problems": []
+}

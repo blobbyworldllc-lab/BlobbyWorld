@@ -1,0 +1,28 @@
+{
+ "id": "s003",
+ "title": "Why is San Francisco's Golden Gate Bridge orange, not gold?",
+ "description": "San Francisco's Golden Gate Bridge is orange because its steel arrived in a red-lead primer and architect Irving Morrow loved the colour: International Orange blends with the hills and stands out against the sea and sky. The 'Golden Gate' is the strait itself, named two years before gold was found in California.\n\nSources: Golden Gate Bridge Highway and Transportation District (goldengate.org: Color and Art Deco Styling; What's in a Name; Key Dates; Design and Construction Stats; Painting the Bridge).\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "golden gate bridge",
+  "san francisco",
+  "california",
+  "international orange",
+  "history",
+  "why",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.goldengate.org/bridge/history-research/bridge-features/color-art-deco-styling/",
+  "https://www.goldengate.org/bridge/history-research/statistics-data/whats-in-a-name/",
+  "https://www.goldengate.org/bridge/history-research/moments-events/key-dates/",
+  "https://goldengate.org/bridge/history-research/statistics-data/design-construction-stats",
+  "https://www.goldengate.org/bridge/bridge-maintenance/painting-the-bridge/"
+ ],
+ "made_for_kids": false,
+ "privacy": "private",
+ "altered_or_synthetic": true,
+ "place": {
+  "name": "San Francisco",
+  "spoken": "San Francisco"
+ }
+}

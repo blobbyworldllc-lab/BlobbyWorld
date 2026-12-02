@@ -1,0 +1,217 @@
+[
+ {
+  "id": "s001b",
+  "title": "Why is every North Carolina lighthouse dressed differently?",
+  "passed": false,
+  "problems": [
+   "code QC: duration 60.5 s is not under 60 s",
+   "code QC: silent gap over 1 s at 13.5 s"
+  ],
+  "video_id": null,
+  "privacy": null,
+  "replaces": "AQsK47D1n6U"
+ },
+ {
+  "id": "s002",
+  "title": "Why do sailors say port and starboard, not left and right?",
+  "passed": true,
+  "problems": [],
+  "video_id": "tvnnZuHAZN4",
+  "privacy": "private",
+  "replaces": "RXW5QHDiF6I"
+ },
+ {
+  "id": "s003",
+  "title": "Why is San Francisco's Golden Gate Bridge orange, not gold?",
+  "passed": true,
+  "problems": [],
+  "video_id": "_KRkZ6D0094",
+  "privacy": "private",
+  "replaces": "mXt-C2_-leQ"
+ },
+ {
+  "id": "s004",
+  "title": "Why is New York's Statue of Liberty green?",
+  "passed": true,
+  "problems": [],
+  "video_id": "ips_xtUVNpQ",
+  "privacy": "private",
+  "replaces": "ZehsGvz5au0"
+ },
+ {
+  "id": "s005",
+  "title": "Why does Paris keep repainting the Eiffel Tower?",
+  "passed": false,
+  "problems": [
+   "code QC: duration 63.7 s is not under 60 s",
+   "code QC: silent gap over 1 s at 11.2 s"
+  ],
+  "video_id": null,
+  "privacy": null,
+  "replaces": "1bo0agQRtzA"
+ },
+ {
+  "id": "s006",
+  "title": "Why does the Pentagon in Virginia have five sides?",
+  "passed": true,
+  "problems": [],
+  "video_id": "drbuGht-iFE",
+  "privacy": "private",
+  "replaces": "61S1bPHgzi8"
+ },
+ {
+  "id": "s008",
+  "title": "How do rangers predict Old Faithful in Yellowstone?",
+  "passed": true,
+  "problems": [],
+  "video_id": "Ltx74vUPK8I",
+  "privacy": "private",
+  "replaces": "5UjePdISK8Y"
+ },
+ {
+  "id": "s009",
+  "title": "How do Death Valley's rocks move by themselves?",
+  "passed": true,
+  "problems": [],
+  "video_id": "I5bymdBtnaw",
+  "privacy": "private",
+  "replaces": "k_J4oEvKWbk"
+ },
+ {
+  "id": "s011",
+  "title": "Why are flamingos pink? They aren't born that way",
+  "passed": true,
+  "problems": [],
+  "video_id": "iw9KMGOmqo0",
+  "privacy": "private",
+  "replaces": "jQOwnrTcP7g"
+ },
+ {
+  "id": "s007",
+  "title": "Why are Hawaii's islands in a straight line?",
+  "passed": false,
+  "problems": [
+   "code QC: silent gap over 1 s at 12.3 s"
+  ],
+  "video_id": null,
+  "privacy": null,
+  "replaces": null
+ },
+ {
+  "id": "s010",
+  "title": "Why is Oregon's Crater Lake so blue?",
+  "passed": false,
+  "problems": [
+   "code QC: silent gap over 1 s at 10.6 s"
+  ],
+  "video_id": null,
+  "privacy": null,
+  "replaces": null
+ },
+ {
+  "id": "d20261201_01",
+  "title": "Why does Antarctica have a waterfall that bleeds red?",
+  "passed": false,
+  "problems": [
+   "interest below 8 at 20-30s: 7"
+  ],
+  "video_id": null,
+  "privacy": null,
+  "replaces": null
+ },
+ {
+  "id": "d20261201_02",
+  "title": "Why do wombats poop in cubes?",
+  "passed": true,
+  "problems": [],
+  "video_id": "34DJFvviHSw",
+  "privacy": "private",
+  "replaces": null
+ },
+ {
+  "id": "d20261201b_01",
+  "title": "How did Arizona's Grand Canyon get so deep?",
+  "passed": false,
+  "problems": [
+   "code QC: silent gap over 1 s at 12.5 s"
+  ],
+  "video_id": null,
+  "privacy": null,
+  "replaces": null
+ },
+ {
+  "id": "d20261201b_02",
+  "title": "Why do sea otters hold hands while they sleep?",
+  "passed": false,
+  "problems": [
+   "interest below 8 at 20-30s: 7, 40-47s: 7"
+  ],
+  "video_id": null,
+  "privacy": null,
+  "replaces": null
+ },
+ {
+  "id": "d20261201b_03",
+  "title": "Why don't roller coasters fall off the track upside down?",
+  "passed": true,
+  "problems": [],
+  "video_id": "JGxT4vQaEFw",
+  "privacy": "private",
+  "replaces": null
+ },
+ {
+  "id": "d20261201b_04",
+  "title": "How do maple trees make sweet syrup?",
+  "passed": false,
+  "problems": [
+   "interest below 8 at 20-30s: 7"
+  ],
+  "video_id": null,
+  "privacy": null,
+  "replaces": null
+ },
+ {
+  "id": "d20261201b_05",
+  "title": "What are Saturn's bright rings actually made of?",
+  "passed": false,
+  "problems": [
+   "logic 8 < 9",
+   "render_qc 7 < 8",
+   "logic flaw: The diagram around 00:26 connects COMETS to MOONS to GRAVITY with sequential arrows, implying comets turn into moons and moons turn into gravity, which is misleading visual logic.",
+   "interest below 8 at 20-30s: 7"
+  ],
+  "video_id": null,
+  "privacy": null,
+  "replaces": null
+ },
+ {
+  "id": "d20261201b_06",
+  "title": "How do ancient trees in Petrified Forest turn into solid rock?",
+  "passed": true,
+  "problems": [],
+  "video_id": "RYd40FrWInQ",
+  "privacy": "private",
+  "replaces": null
+ },
+ {
+  "id": "d20261201b_07",
+  "title": "Why do comets always point away from the sun?",
+  "passed": true,
+  "problems": [],
+  "video_id": null,
+  "privacy": null,
+  "replaces": null
+ },
+ {
+  "id": "d20261201b_08",
+  "title": "Why do mirrors flip things left to right?",
+  "passed": false,
+  "problems": [
+   "render_qc 7 < 8",
+   "must fix: Fix caption overlapping on the static 'FLIPPED?' graphic between 0:04 and 0:08."
+  ],
+  "video_id": null,
+  "privacy": null,
+  "replaces": null
+ }
+]

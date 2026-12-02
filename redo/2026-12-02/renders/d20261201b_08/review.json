@@ -1,0 +1,101 @@
+{
+ "id": "d20261201b_08",
+ "passed": false,
+ "reviewed_at": "2026-12-02T01:26:43+00:00",
+ "model": "gemini-3.6-flash",
+ "code_qc": {
+  "duration_s": 39.17,
+  "audio_s": 39.15,
+  "silent_gaps_at": [],
+  "lufs": -14.4,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.0,
+    "score": 8,
+    "reason": "Engaging visual hook asking a classic mind-bending physics question about mirrors."
+   },
+   {
+    "start_s": 10.0,
+    "end_s": 20.0,
+    "score": 8,
+    "reason": "Clear transition introducing the myth versus the real front-to-back flipping rule."
+   },
+   {
+    "start_s": 20.0,
+    "end_s": 30.0,
+    "score": 8,
+    "reason": "Demonstrates directional physics with graphics and adds a playful joke about ambulances and staring mirrors."
+   },
+   {
+    "start_s": 30.0,
+    "end_s": 39.2,
+    "score": 8,
+    "reason": "Provides the satisfying answer about head turn perspective and wraps up smoothly."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 9,
+   "knows_where": true,
+   "where_is_this": "n/a",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 7,
+   "issues": [
+    "Dynamic captions overlap with the static 'FLIPPED?' graphic text in the center from 0:04 to 0:08."
+   ]
+  },
+  "tone": {
+   "score": 9,
+   "notes": "Fun, informal, and accessible scientific explanation with a light joke."
+  },
+  "logic": {
+   "score": 9,
+   "flaws": []
+  },
+  "voice": {
+   "score": 9,
+   "notes": "Clear, friendly AI voice with appropriate cadence."
+  },
+  "must_fix": [
+   "Fix caption overlapping on the static 'FLIPPED?' graphic between 0:04 and 0:08."
+  ]
+ },
+ "evaluation": {
+  "passed": false,
+  "problems": [
+   "render_qc 7 < 8",
+   "must fix: Fix caption overlapping on the static 'FLIPPED?' graphic between 0:04 and 0:08."
+  ],
+  "scores": {
+   "facts": 10,
+   "logic": 9,
+   "first_time_viewer": 9,
+   "render_qc": 7,
+   "tone": 9,
+   "voice": 9,
+   "interest": [
+    8,
+    8,
+    8,
+    8
+   ]
+  }
+ },
+ "problems": [
+  "render_qc 7 < 8",
+  "must fix: Fix caption overlapping on the static 'FLIPPED?' graphic between 0:04 and 0:08."
+ ]
+}

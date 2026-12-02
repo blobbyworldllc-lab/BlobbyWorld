@@ -1,0 +1,91 @@
+[
+ {
+  "painter": "s008_hook",
+  "start": 0.0,
+  "dur": 6.17,
+  "lines": [
+   "How do rangers in Yellowstone know when Old Faithful will blow?",
+   "And no, it's not every hour."
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 6.17,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "locator",
+  "start": 10.17,
+  "dur": 4.57,
+  "lines": [
+   "It's in Yellowstone, in Wyoming.",
+   "No place on Earth has more geysers."
+  ]
+ },
+ {
+  "painter": "s008_pipe",
+  "start": 14.75,
+  "dur": 7.03,
+  "lines": [
+   "Underground, water gets hotter than boiling.",
+   "But the weight above keeps it from boiling.",
+   "Near the top, the pipe narrows."
+  ]
+ },
+ {
+  "painter": "s008_pipe",
+  "start": 21.78,
+  "dur": 5.34,
+  "lines": [
+   "Steam forms, pressure builds, and... whoosh!",
+   "Sometimes more than 180 feet high."
+  ]
+ },
+ {
+  "painter": "s008_gaps",
+  "start": 27.12,
+  "dur": 4.65,
+  "lines": [
+   "The real gap? Usually about an hour to two hours.",
+   "So which will it be?"
+  ]
+ },
+ {
+  "painter": "s008_trick",
+  "start": 31.77,
+  "dur": 7.88,
+  "lines": [
+   "Rangers time the eruption itself.",
+   "A short one uses less water and heat, so the next comes sooner.",
+   "A long one? Go get a snack."
+  ]
+ },
+ {
+  "painter": "s008_score",
+  "start": 39.65,
+  "dur": 3.28,
+  "lines": [
+   "Nine times out of ten, they're right within ten minutes."
+  ]
+ },
+ {
+  "painter": "s008_wrap",
+  "start": 42.92,
+  "dur": 6.44,
+  "lines": [
+   "Not hourly, but steady enough that an 1870 expedition named it Old Faithful."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 49.36,
+  "dur": 4.22,
+  "lines": [
+   "Follow. Next up: the rocks that move by themselves in Death Valley."
+  ]
+ }
+]

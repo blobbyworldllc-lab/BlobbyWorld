@@ -1,0 +1,84 @@
+[
+ {
+  "painter": "s009_hook",
+  "start": 0.0,
+  "dur": 5.07,
+  "lines": [
+   "Rocks don't have legs.",
+   "So how did this one in Death Valley slide across the desert?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.07,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "locator",
+  "start": 9.07,
+  "dur": 4.2,
+  "lines": [
+   "It's a dry lakebed called Racetrack Playa, in California."
+  ]
+ },
+ {
+  "painter": "s009_mystery",
+  "start": 13.27,
+  "dur": 6.67,
+  "lines": [
+   "Some of these rocks weigh up to seven hundred pounds.",
+   "How they move has been a mystery since the 1940s."
+  ]
+ },
+ {
+  "painter": "s009_pond",
+  "start": 19.93,
+  "dur": 7.91,
+  "lines": [
+   "Here's the trick. On rare winters, rain makes a pond just a few inches deep.",
+   "At night it freezes into ice thinner than a window pane."
+  ]
+ },
+ {
+  "painter": "s009_push",
+  "start": 27.85,
+  "dur": 8.41,
+  "lines": [
+   "When the sun comes out, it cracks the ice into big floating sheets.",
+   "A gentle breeze pushes them,",
+   "and they bulldoze the rocks across the slick mud."
+  ]
+ },
+ {
+  "painter": "s009_gps",
+  "start": 36.26,
+  "dur": 13.34,
+  "lines": [
+   "How do we know? Scientists brought their own rocks, with GPS inside, and waited.",
+   "And waited...",
+   "Then in December 2013, more than sixty rocks moved at once.",
+   "Seen and recorded for the first time."
+  ]
+ },
+ {
+  "painter": "s009_wrap",
+  "start": 49.6,
+  "dur": 6.02,
+  "lines": [
+   "Not monster winds. Thin ice, a light breeze, and patience.",
+   "Just please don't move the rocks."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 55.62,
+  "dur": 3.02,
+  "lines": [
+   "Follow. Next up: why Crater Lake is so blue."
+  ]
+ }
+]

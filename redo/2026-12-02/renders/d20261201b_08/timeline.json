@@ -1,0 +1,69 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 9.27,
+  "lines": [
+   "Ever look in a mirror and wonder why everything is flipped left to right?",
+   "Well, why do mirrors flip things horizontally from left to right, but never upside down?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 9.27,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_myth",
+  "start": 13.27,
+  "dur": 5.12,
+  "lines": [
+   "It feels like it should be true. But mirrors do not actually flip things from left to right."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 18.38,
+  "dur": 2.99,
+  "lines": [
+   "Instead, they always flip things from front to back."
+  ]
+ },
+ {
+  "painter": "g_labels",
+  "start": 21.37,
+  "dur": 5.0,
+  "lines": [
+   "Your right side stays on the right and your left side stays on the left in the reflection."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 26.37,
+  "dur": 6.71,
+  "lines": [
+   "The word ambulance isn't actually flipped by the mirror at all.",
+   "I tried arguing with mine, but it just stared back."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 33.08,
+  "dur": 3.96,
+  "lines": [
+   "The apparent left-to-right flip comes from turning your head to look at it."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 37.04,
+  "dur": 2.11,
+  "lines": [
+   "Follow for a new why every day."
+  ]
+ }
+]

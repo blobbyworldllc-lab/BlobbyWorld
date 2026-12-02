@@ -1,0 +1,110 @@
+[
+ {
+  "painter": "s005_hook",
+  "start": 0.0,
+  "dur": 5.3,
+  "lines": [
+   "Why does Paris keep repainting the Eiffel Tower?",
+   "And why was it once darker at the bottom?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.3,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "locator",
+  "start": 9.3,
+  "dur": 3.5,
+  "lines": [
+   "Here it is: Paris, France."
+  ]
+ },
+ {
+  "painter": "s005_iron",
+  "start": 12.8,
+  "dur": 4.2,
+  "lines": [
+   "It's made of iron.",
+   "And iron rusts.",
+   "Paint is its armor."
+  ]
+ },
+ {
+  "painter": "s005_quote",
+  "start": 17.01,
+  "dur": 3.64,
+  "lines": [
+   "Eiffel said it: the better the paint job, the longer it lasts."
+  ]
+ },
+ {
+  "painter": "s005_stats",
+  "start": 20.64,
+  "dur": 6.63,
+  "lines": [
+   "About every seven years, a fresh coat.",
+   "Twenty times so far.",
+   "Around sixty tonnes of paint, each time."
+  ]
+ },
+ {
+  "painter": "s005_crew",
+  "start": 27.28,
+  "dur": 4.66,
+  "lines": [
+   "About fifty painters, way up high.",
+   "Mostly by hand. With brushes!"
+  ]
+ },
+ {
+  "painter": "s005_gag",
+  "start": 31.94,
+  "dur": 3.66,
+  "lines": [
+   "Gus with one tiny brush?",
+   "Still on the first leg."
+  ]
+ },
+ {
+  "painter": "s005_shades",
+  "start": 35.6,
+  "dur": 10.68,
+  "lines": [
+   "For about fifty years, it wore three shades of brown.",
+   "Darkest at the bottom, lightest at the top.",
+   "Seen from the ground, against the sky, that made it look like one even color."
+  ]
+ },
+ {
+  "painter": "s005_payoff",
+  "start": 46.29,
+  "dur": 8.81,
+  "lines": [
+   "In 2019, its twentieth repaint began, in Eiffel's own yellow-brown.",
+   "It was ready for the Paris 2024 Olympics."
+  ]
+ },
+ {
+  "painter": "s005_wrap",
+  "start": 55.1,
+  "dur": 5.07,
+  "lines": [
+   "No paint? Rusty tower.",
+   "So every seven years or so, it gets a fresh coat."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 60.16,
+  "dur": 3.55,
+  "lines": [
+   "Follow. Next up: why the Pentagon has five sides."
+  ]
+ }
+]

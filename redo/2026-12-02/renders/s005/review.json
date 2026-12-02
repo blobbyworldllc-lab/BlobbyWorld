@@ -1,0 +1,28 @@
+{
+ "id": "s005",
+ "passed": false,
+ "reviewed_at": "2026-12-02T01:12:55+00:00",
+ "model": null,
+ "code_qc": {
+  "duration_s": 63.73,
+  "audio_s": 63.72,
+  "silent_gaps_at": [
+   11.25
+  ],
+  "lufs": -14.7,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [
+   "duration 63.7 s is not under 60 s",
+   "silent gap over 1 s at 11.2 s"
+  ],
+  "passed": false
+ },
+ "gemini": null,
+ "evaluation": null,
+ "problems": [
+  "code QC: duration 63.7 s is not under 60 s",
+  "code QC: silent gap over 1 s at 11.2 s"
+ ]
+}

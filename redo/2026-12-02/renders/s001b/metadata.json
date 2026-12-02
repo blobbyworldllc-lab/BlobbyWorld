@@ -1,0 +1,29 @@
+{
+ "id": "s001b",
+ "title": "Why is every North Carolina lighthouse dressed differently?",
+ "description": "On North Carolina's Outer Banks, the Graveyard of the Atlantic, every lighthouse got its own blink for the night and its own paint job for the day, so a captain could tell which one they were looking at.\n\nSources: National Park Service (Cape Hatteras National Seashore: aids to navigation FAQ, Cape Hatteras Light Station, Bodie Island Lighthouse; Cape Lookout National Seashore) and the U.S. Coast Guard Light List, Volume II.\n\nAnimated with code. Narration is an AI voice.",
+ "tags": [
+  "lighthouse",
+  "outer banks",
+  "cape hatteras",
+  "history",
+  "why",
+  "how it works",
+  "sailing",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.nps.gov/caha/learn/historyculture/aidtonavigationfaqs.htm",
+  "https://www.nps.gov/caha/planyourvisit/chls.htm",
+  "https://www.nps.gov/places/000/bodie-island-lighthouse.htm",
+  "https://www.nps.gov/calo/",
+  "https://www.navcen.uscg.gov/light-list"
+ ],
+ "made_for_kids": false,
+ "privacy": "private",
+ "altered_or_synthetic": true,
+ "place": {
+  "name": "North Carolina",
+  "spoken": "North Carolina's Outer Banks"
+ }
+}

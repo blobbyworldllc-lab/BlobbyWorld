@@ -1,0 +1,98 @@
+{
+ "id": "s008",
+ "passed": true,
+ "reviewed_at": "2026-12-02T01:14:58+00:00",
+ "model": "gemini-3.6-flash",
+ "code_qc": {
+  "duration_s": 53.6,
+  "audio_s": 53.59,
+  "silent_gaps_at": [],
+  "lufs": -14.4,
+  "true_peak_db": -1.2,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.0,
+    "score": 9,
+    "reason": "Hooks the viewer immediately with a common misconception about Old Faithful's timing."
+   },
+   {
+    "start_s": 10.0,
+    "end_s": 20.0,
+    "score": 8,
+    "reason": "Establishes location and explains the underground mechanics of superheated water."
+   },
+   {
+    "start_s": 20.0,
+    "end_s": 30.0,
+    "score": 9,
+    "reason": "Visually displays the eruption and introduces the core puzzle of varying wait times."
+   },
+   {
+    "start_s": 30.0,
+    "end_s": 40.0,
+    "score": 9,
+    "reason": "Delivers the main answer clearly: eruption duration dictates the next recharge period."
+   },
+   {
+    "start_s": 40.0,
+    "end_s": 53.6,
+    "score": 8,
+    "reason": "Concludes with ranger prediction accuracy stats, historical context, and a strong teaser."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "Yellowstone National Park, Wyoming, USA",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Fun, friendly, and informative tone that explains the physics and ranger method simply."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 10,
+   "notes": "Smooth AI voice delivery with natural pacing and accurate sentence emphasis."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": true,
+  "problems": [],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 10,
+   "interest": [
+    9,
+    8,
+    9,
+    9,
+    8
+   ]
+  }
+ },
+ "problems": []
+}

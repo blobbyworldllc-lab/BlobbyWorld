@@ -1,0 +1,98 @@
+{
+ "id": "d20261201b_06",
+ "passed": true,
+ "reviewed_at": "2026-12-02T01:25:39+00:00",
+ "model": "gemini-3.5-flash-lite",
+ "code_qc": {
+  "duration_s": 55.53,
+  "audio_s": 55.53,
+  "silent_gaps_at": [],
+  "lufs": -14.4,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.0,
+    "score": 9,
+    "reason": "Strong hook with solid stone trees and clear question."
+   },
+   {
+    "start_s": 10.0,
+    "end_s": 19.0,
+    "score": 8,
+    "reason": "Clear locator map showing Arizona and Colorado Plateau."
+   },
+   {
+    "start_s": 19.0,
+    "end_s": 35.0,
+    "score": 8,
+    "reason": "Timeline and mineral absorption steps explained clearly."
+   },
+   {
+    "start_s": 35.0,
+    "end_s": 46.0,
+    "score": 9,
+    "reason": "Fun gag about glass rods and wooden vase."
+   },
+   {
+    "start_s": 46.0,
+    "end_s": 55.5,
+    "score": 9,
+    "reason": "Satisfying payoff about rainbow quartz and smooth outro."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "Arizona's Petrified Forest, surrounded by the Colorado Plateau",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Fun, informal smart-friend tone with a clever vase joke."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 10,
+   "notes": "Natural pacing and clear conversational intonation."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": true,
+  "problems": [],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 10,
+   "interest": [
+    9,
+    8,
+    8,
+    9,
+    9
+   ]
+  }
+ },
+ "problems": []
+}

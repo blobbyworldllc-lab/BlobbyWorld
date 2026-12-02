@@ -1,0 +1,73 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 4.23,
+  "lines": [
+   "Pancakes are begging for it.",
+   "So how do maple trees make sweet syrup?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 4.23,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 8.23,
+  "dur": 8.51,
+  "lines": [
+   "During late fall and winter, maples get to work.",
+   "Living cells called ray parenchyma use enzymes to convert starch into sucrose."
+  ]
+ },
+ {
+  "painter": "g_stat",
+  "start": 16.74,
+  "dur": 7.97,
+  "lines": [
+   "These sugars help protect plant tissues from freezing.",
+   "And pure maple syrup is made entirely from 100 percent maple sap."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 24.7,
+  "dur": 5.19,
+  "lines": [
+   "I tried asking a maple tree for its recipe.",
+   "It just stood there and gave me shade."
+  ]
+ },
+ {
+  "painter": "g_scale",
+  "start": 29.89,
+  "dur": 5.09,
+  "lines": [
+   "You can even use reverse osmosis.",
+   "It removes water for a higher sugar content."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 34.98,
+  "dur": 4.88,
+  "lines": [
+   "Sugar makers collect and boil the xylem sap.",
+   "That is how you get delicious syrup!"
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 39.86,
+  "dur": 3.29,
+  "lines": [
+   "Follow. Next up: what Saturn's rings are made of."
+  ]
+ }
+]

@@ -1,0 +1,85 @@
+[
+ {
+  "painter": "s006_hook",
+  "start": 0.0,
+  "dur": 5.5,
+  "lines": [
+   "Why does the Pentagon in Virginia have five sides?",
+   "Why not a nice, normal square?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.5,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "s006_locator",
+  "start": 9.5,
+  "dur": 4.6,
+  "lines": [
+   "It's in Arlington, Virginia, right next to Washington, D.C."
+  ]
+ },
+ {
+  "painter": "s006_rush",
+  "start": 14.1,
+  "dur": 8.62,
+  "lines": [
+   "July 1941. The military needs one giant office.",
+   "Room for forty thousand workers.",
+   "And the plan is due Monday!"
+  ]
+ },
+ {
+  "painter": "s006_land",
+  "start": 22.71,
+  "dur": 8.17,
+  "lines": [
+   "The land they picked was boxed in by five roads.",
+   "So: a square, with one corner snipped off.",
+   "Five sides. Done in a weekend."
+  ]
+ },
+ {
+  "painter": "s006_move",
+  "start": 30.89,
+  "dur": 11.25,
+  "lines": [
+   "Then, a problem: it would block the view from Arlington Cemetery to Washington.",
+   "So President Roosevelt moved it about three quarters of a mile south.",
+   "And kept the five sides anyway!"
+  ]
+ },
+ {
+  "painter": "s006_stats",
+  "start": 42.13,
+  "dur": 7.88,
+  "lines": [
+   "It went up in just sixteen months.",
+   "Seventeen and a half miles of corridors.",
+   "Yet the farthest walk inside takes about seven minutes."
+  ]
+ },
+ {
+  "painter": "s006_wrap",
+  "start": 50.02,
+  "dur": 4.72,
+  "lines": [
+   "Five roads gave it five sides.",
+   "Move it? Still five sides. Ta-da!"
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 54.74,
+  "dur": 3.62,
+  "lines": [
+   "Follow. Next up: why Hawaii's islands sit in a line."
+  ]
+ }
+]

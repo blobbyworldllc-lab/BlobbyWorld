@@ -1,0 +1,26 @@
+{
+ "id": "d20261201b_01",
+ "passed": false,
+ "reviewed_at": "2026-12-02T01:20:38+00:00",
+ "model": null,
+ "code_qc": {
+  "duration_s": 46.7,
+  "audio_s": 46.7,
+  "silent_gaps_at": [
+   12.48
+  ],
+  "lufs": -14.5,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [
+   "silent gap over 1 s at 12.5 s"
+  ],
+  "passed": false
+ },
+ "gemini": null,
+ "evaluation": null,
+ "problems": [
+  "code QC: silent gap over 1 s at 12.5 s"
+ ]
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 8.89,
+  "lines": [
+   "You can visit Arizona's Petrified Forest and touch actual solid stone trees.",
+   "So how do ancient trees turn completely into solid rock?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 8.89,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "locator",
+  "start": 12.89,
+  "dur": 5.73,
+  "lines": [
+   "It is located in Arizona's Petrified Forest, surrounded by the Colorado Plateau."
+  ]
+ },
+ {
+  "painter": "g_timeline",
+  "start": 18.62,
+  "dur": 7.42,
+  "lines": [
+   "Over 200 million years ago, logs washed into an ancient river system.",
+   "They were buried by massive amounts of sediment."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 26.04,
+  "dur": 8.77,
+  "lines": [
+   "Minerals and silica absorbed into the porous wood over time.",
+   "They crystallized within the cellular structure and replaced the organic material."
+  ]
+ },
+ {
+  "painter": "g_stat",
+  "start": 34.81,
+  "dur": 4.39,
+  "lines": [
+   "Ground water slowly filled the cell spaces with minerals that hardened."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 39.21,
+  "dur": 6.68,
+  "lines": [
+   "They broke like glass rods during the uplifting of the Colorado Plateau.",
+   "Try putting that in your wooden vase."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 45.89,
+  "dur": 5.22,
+  "lines": [
+   "Impurities in the quartz such as iron, carbon, and manganese created a rainbow."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 51.1,
+  "dur": 4.41,
+  "lines": [
+   "Follow. Next up: why a comet's tail always points away from the sun."
+  ]
+ }
+]

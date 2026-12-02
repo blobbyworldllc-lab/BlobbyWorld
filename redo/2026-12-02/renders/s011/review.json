@@ -1,0 +1,98 @@
+{
+ "id": "s011",
+ "passed": true,
+ "reviewed_at": "2026-12-02T01:16:36+00:00",
+ "model": "gemini-3.5-flash",
+ "code_qc": {
+  "duration_s": 56.0,
+  "audio_s": 56.0,
+  "silent_gaps_at": [],
+  "lufs": -14.4,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.0,
+    "score": 9,
+    "reason": "Strong visual hook introducing grey chicks and adult flamingos."
+   },
+   {
+    "start_s": 10.0,
+    "end_s": 20.0,
+    "score": 9,
+    "reason": "Fun visual animation showing upside-down feeding and diet components."
+   },
+   {
+    "start_s": 20.0,
+    "end_s": 30.0,
+    "score": 9,
+    "reason": "Clear analogy with carrots/tomatoes and an engaging Pink-o-meter graphic."
+   },
+   {
+    "start_s": 30.0,
+    "end_s": 40.0,
+    "score": 9,
+    "reason": "Humorous Gus gag followed by a surprising plot twist about crop milk."
+   },
+   {
+    "start_s": 40.0,
+    "end_s": 56.0,
+    "score": 9,
+    "reason": "Interesting facts about mate selection and flamingo cosmetic makeup with a clean CTA."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "n/a",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Engaging, playful, and informative tone throughout."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 10,
+   "notes": "Natural pacing and clear narration timing."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": true,
+  "problems": [],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 10,
+   "interest": [
+    9,
+    9,
+    9,
+    9,
+    9
+   ]
+  }
+ },
+ "problems": []
+}

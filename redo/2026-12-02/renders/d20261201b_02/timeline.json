@@ -1,0 +1,73 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 5.97,
+  "lines": [
+   "You might have seen pictures of sea otters holding hands.",
+   "So why do sea otters hold hands while they sleep?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.97,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_myth",
+  "start": 9.97,
+  "dur": 9.33,
+  "lines": [
+   "It looks sweet, but it is not for romance.",
+   "Sea otters often entangle themselves in kelp or seaweed to keep from moving in the rolling sea while they rest."
+  ]
+ },
+ {
+  "painter": "g_labels",
+  "start": 19.3,
+  "dur": 6.92,
+  "lines": [
+   "When the ocean gets rolling, sleeping otters could easily drift away.",
+   "Wrapping up in forests of kelp keeps them anchored."
+  ]
+ },
+ {
+  "painter": "g_stat",
+  "start": 26.21,
+  "dur": 6.46,
+  "lines": [
+   "Staying active takes energy.",
+   "Sea otters eat 25 percent of their body weight in food every day."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 32.67,
+  "dur": 6.18,
+  "lines": [
+   "They use a loose patch of skin under their armpit to store rock tools.",
+   "I tried this and lost my keys."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 38.86,
+  "dur": 4.38,
+  "lines": [
+   "So they are not really holding hands.",
+   "They are wrapped in kelp so they stay put."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 43.24,
+  "dur": 3.82,
+  "lines": [
+   "Follow. Next up: why roller coasters don't fall off loops."
+  ]
+ }
+]

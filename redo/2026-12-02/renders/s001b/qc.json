@@ -1,0 +1,25 @@
+{
+ "lufs": -14.4,
+ "true_peak_db": -1.4,
+ "black_segments": 0,
+ "probe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920
+   },
+   {
+    "codec_name": "aac"
+   }
+  ],
+  "format": {
+   "duration": "60.466667"
+  }
+ },
+ "duration_s": 60.46,
+ "under_60s": false,
+ "render_seconds": 258
+}

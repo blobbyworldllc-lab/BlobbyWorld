@@ -1,0 +1,84 @@
+[
+ {
+  "painter": "s004_hook",
+  "start": 0.0,
+  "dur": 4.45,
+  "lines": [
+   "Why is New York's Statue of Liberty green?",
+   "Here's a clue: this penny."
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 4.45,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "locator",
+  "start": 8.45,
+  "dur": 4.2,
+  "lines": [
+   "She stands in New York Harbor, on America's east coast."
+  ]
+ },
+ {
+  "painter": "s004_copper",
+  "start": 12.65,
+  "dur": 8.69,
+  "lines": [
+   "Her skin is copper, the metal that makes a penny shine.",
+   "And it's only as thick as two pennies stacked.",
+   "That's 176,000 pounds of copper!"
+  ]
+ },
+ {
+  "painter": "s004_brown",
+  "start": 21.34,
+  "dur": 7.3,
+  "lines": [
+   "In 1886, she was shiny brown, like a brand new penny.",
+   "Fresh. Shiny. Very not green."
+  ]
+ },
+ {
+  "painter": "s004_years",
+  "start": 28.64,
+  "dur": 7.07,
+  "lines": [
+   "Then air and water slowly went to work.",
+   "It took about thirty years to turn her fully green.",
+   "Same metal, same magic."
+  ]
+ },
+ {
+  "painter": "s004_shield",
+  "start": 35.7,
+  "dur": 5.3,
+  "lines": [
+   "And that green isn't damage.",
+   "It's a patina, a coat that protects the copper underneath."
+  ]
+ },
+ {
+  "painter": "s004_wrap",
+  "start": 41.0,
+  "dur": 7.27,
+  "lines": [
+   "A gift from the people of France...",
+   "engineered by Eiffel's company. Yes, that Eiffel.",
+   "And she grew her own raincoat."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 48.27,
+  "dur": 4.07,
+  "lines": [
+   "Follow. Next up: why Paris keeps repainting the Eiffel Tower."
+  ]
+ }
+]

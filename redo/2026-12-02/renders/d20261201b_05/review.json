@@ -1,0 +1,109 @@
+{
+ "id": "d20261201b_05",
+ "passed": false,
+ "reviewed_at": "2026-12-02T01:23:15+00:00",
+ "model": "gemini-3.6-flash",
+ "code_qc": {
+  "duration_s": 41.93,
+  "audio_s": 41.92,
+  "silent_gaps_at": [],
+  "lufs": -14.4,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "score": 8,
+    "reason": "Clear, appealing hook posing a classic question about Saturn's rings."
+   },
+   {
+    "start_s": 10,
+    "end_s": 20,
+    "score": 8,
+    "reason": "Directly answers the composition with ice block visual cues."
+   },
+   {
+    "start_s": 20,
+    "end_s": 30,
+    "score": 7,
+    "reason": "Good comparison of sizes, though origin flow graphic is slightly confusing."
+   },
+   {
+    "start_s": 30,
+    "end_s": 41.9,
+    "score": 8,
+    "reason": "Entertaining bathtub density fact followed by a quick recap and teaser."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 9,
+   "knows_where": true,
+   "where_is_this": "n/a",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 7,
+   "issues": [
+    "Caption error at 00:31 displays 'only planet with than water' missing the words 'a density'."
+   ]
+  },
+  "tone": {
+   "score": 9,
+   "notes": "Fun, friendly tone with a lighthearted visual gag about Saturn floating in a bathtub."
+  },
+  "logic": {
+   "score": 8,
+   "flaws": [
+    "The diagram around 00:26 connects COMETS to MOONS to GRAVITY with sequential arrows, implying comets turn into moons and moons turn into gravity, which is misleading visual logic."
+   ]
+  },
+  "voice": {
+   "score": 9,
+   "notes": "Clear, smooth AI voice delivery with proper pacing and natural intonation."
+  },
+  "must_fix": [
+   "Fix caption typo at 00:31 from 'only planet with than water' to 'only planet with a density less than water'."
+  ]
+ },
+ "evaluation": {
+  "passed": false,
+  "problems": [
+   "logic 8 < 9",
+   "render_qc 7 < 8",
+   "logic flaw: The diagram around 00:26 connects COMETS to MOONS to GRAVITY with sequential arrows, implying comets turn into moons and moons turn into gravity, which is misleading visual logic.",
+   "interest below 8 at 20-30s: 7",
+   "must fix: Fix caption typo at 00:31 from 'only planet with than water' to 'only planet with a density less than water'."
+  ],
+  "scores": {
+   "facts": 10,
+   "logic": 8,
+   "first_time_viewer": 9,
+   "render_qc": 7,
+   "tone": 9,
+   "voice": 9,
+   "interest": [
+    8,
+    8,
+    7,
+    8
+   ]
+  }
+ },
+ "problems": [
+  "logic 8 < 9",
+  "render_qc 7 < 8",
+  "logic flaw: The diagram around 00:26 connects COMETS to MOONS to GRAVITY with sequential arrows, implying comets turn into moons and moons turn into gravity, which is misleading visual logic.",
+  "interest below 8 at 20-30s: 7",
+  "must fix: Fix caption typo at 00:31 from 'only planet with than water' to 'only planet with a density less than water'."
+ ]
+}

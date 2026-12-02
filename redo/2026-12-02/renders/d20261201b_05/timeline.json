@@ -1,0 +1,68 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 7.01,
+  "lines": [
+   "Saturn's rings look like giant solid ribbons from far away.",
+   "So what are Saturn's bright rings actually made of?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 7.01,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_labels",
+  "start": 11.01,
+  "dur": 5.89,
+  "lines": [
+   "They are made of billions of small chunks of ice and rock coated with other materials such as dust."
+  ]
+ },
+ {
+  "painter": "g_scale",
+  "start": 16.9,
+  "dur": 6.52,
+  "lines": [
+   "The ring particles mostly range from tiny, dust-sized icy grains to chunks as big as a house."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 23.43,
+  "dur": 6.36,
+  "lines": [
+   "They are thought to be pieces of comets, asteroids, or shattered moons torn apart by Saturn's gravity."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 29.78,
+  "dur": 5.6,
+  "lines": [
+   "Saturn is the only planet with a density less than water, meaning it could float in a bathtub."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 35.38,
+  "dur": 2.48,
+  "lines": [
+   "So it is just ice, rock, and dust."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 37.86,
+  "dur": 4.05,
+  "lines": [
+   "Follow. Next up: how wood turns completely into solid stone."
+  ]
+ }
+]

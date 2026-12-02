@@ -1,0 +1,63 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 5.23,
+  "lines": [
+   "You go upside down and your stomach drops.",
+   "So why don't roller coasters fall off the track?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.23,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_myth",
+  "start": 9.23,
+  "dur": 5.3,
+  "lines": [
+   "You might think those loops are perfect circles.",
+   "They are actually never perfectly circular."
+  ]
+ },
+ {
+  "painter": "g_labels",
+  "start": 14.53,
+  "dur": 6.89,
+  "lines": [
+   "It is hard to believe with names like Steel Vengeance.",
+   "The first roller coasters in America were built for a reason."
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 21.42,
+  "dur": 6.73,
+  "lines": [
+   "They were initially developed as a distraction from Satan's temptations.",
+   "I mostly just got a popcorn snack."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 28.16,
+  "dur": 6.02,
+  "lines": [
+   "Centripetal force is what keeps riders from falling out of a roller coaster while it is upside down."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 34.18,
+  "dur": 4.53,
+  "lines": [
+   "Follow. Next up: how watery tree sap turns into sweet maple syrup."
+  ]
+ }
+]

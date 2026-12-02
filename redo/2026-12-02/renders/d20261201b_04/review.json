@@ -1,0 +1,95 @@
+{
+ "id": "d20261201b_04",
+ "passed": false,
+ "reviewed_at": "2026-12-02T01:22:50+00:00",
+ "model": "gemini-3.6-flash",
+ "code_qc": {
+  "duration_s": 43.17,
+  "audio_s": 43.16,
+  "silent_gaps_at": [],
+  "lufs": -14.5,
+  "true_peak_db": -1.5,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "score": 8,
+    "reason": "Engaging hook about pancake syrup and clear channel branding intro."
+   },
+   {
+    "start_s": 10,
+    "end_s": 20,
+    "score": 8,
+    "reason": "Clear, accurate science explaining ray parenchyma and freeze protection."
+   },
+   {
+    "start_s": 20,
+    "end_s": 30,
+    "score": 7,
+    "reason": "Transitions from sap purity facts to a light joke about talking to trees."
+   },
+   {
+    "start_s": 30,
+    "end_s": 43.2,
+    "score": 8,
+    "reason": "Explains reverse osmosis and sap boiling to reach a satisfying payoff."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 9,
+   "knows_where": true,
+   "where_is_this": "n/a",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 9,
+   "issues": []
+  },
+  "tone": {
+   "score": 9,
+   "notes": "Fun, informal, and scientific without feeling dry or overly childish."
+  },
+  "logic": {
+   "score": 9,
+   "flaws": []
+  },
+  "voice": {
+   "score": 9,
+   "notes": "Smooth AI voice performance with clear cadence and good pause timing."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": false,
+  "problems": [
+   "interest below 8 at 20-30s: 7"
+  ],
+  "scores": {
+   "facts": 10,
+   "logic": 9,
+   "first_time_viewer": 9,
+   "render_qc": 9,
+   "tone": 9,
+   "voice": 9,
+   "interest": [
+    8,
+    8,
+    7,
+    8
+   ]
+  }
+ },
+ "problems": [
+  "interest below 8 at 20-30s: 7"
+ ]
+}

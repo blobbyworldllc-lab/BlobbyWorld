@@ -1,0 +1,37 @@
+[0;93m2026-12-02 01:18:25.046108829 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+narration done: 46.7s, 1401 frames (23s)
+frame 0/1401 (24s)
+frame 150/1401 (36s)
+frame 300/1401 (46s)
+frame 450/1401 (56s)
+frame 600/1401 (66s)
+frame 750/1401 (76s)
+frame 900/1401 (86s)
+frame 1050/1401 (95s)
+frame 1200/1401 (105s)
+frame 1350/1401 (118s)
+{
+ "lufs": -14.5,
+ "true_peak_db": -1.4,
+ "black_segments": 0,
+ "probe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920
+   },
+   {
+    "codec_name": "aac"
+   }
+  ],
+  "format": {
+   "duration": "46.700000"
+  }
+ },
+ "duration_s": 46.69,
+ "under_60s": true,
+ "render_seconds": 133
+}

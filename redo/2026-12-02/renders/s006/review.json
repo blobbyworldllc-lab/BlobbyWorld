@@ -1,0 +1,105 @@
+{
+ "id": "s006",
+ "passed": true,
+ "reviewed_at": "2026-12-02T01:11:55+00:00",
+ "model": "gemini-3.6-flash",
+ "code_qc": {
+  "duration_s": 58.37,
+  "audio_s": 58.35,
+  "silent_gaps_at": [],
+  "lufs": -14.5,
+  "true_peak_db": -1.3,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "score": 9,
+    "reason": "Engaging hook asking a common curious question with visual side-counting."
+   },
+   {
+    "start_s": 10,
+    "end_s": 20,
+    "score": 8,
+    "reason": "Clear geographical setup and historical urgency established."
+   },
+   {
+    "start_s": 20,
+    "end_s": 30,
+    "score": 9,
+    "reason": "Satisfying reveal of how the original 5-sided shape was formed by roads."
+   },
+   {
+    "start_s": 30,
+    "end_s": 40,
+    "score": 9,
+    "reason": "Interesting plot twist explaining why it stayed 5-sided after moving."
+   },
+   {
+    "start_s": 40,
+    "end_s": 50,
+    "score": 8,
+    "reason": "Fun impressive stats keeping the energy high."
+   },
+   {
+    "start_s": 50,
+    "end_s": 58.4,
+    "score": 8,
+    "reason": "Clean summary recap and smooth transition to next question."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "Arlington, Virginia, United States (right next to Washington, D.C.)",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Fun, lighthearted, and informative tone that makes historic planning easy to digest."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 10,
+   "notes": "Natural pacing and clear voice delivery throughout the video."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": true,
+  "problems": [],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 10,
+   "interest": [
+    9,
+    8,
+    9,
+    9,
+    8,
+    8
+   ]
+  }
+ },
+ "problems": []
+}

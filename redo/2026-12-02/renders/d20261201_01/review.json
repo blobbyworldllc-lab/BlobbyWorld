@@ -1,0 +1,102 @@
+{
+ "id": "d20261201_01",
+ "passed": false,
+ "reviewed_at": "2026-12-02T01:19:37+00:00",
+ "model": "gemini-3.5-flash-lite",
+ "code_qc": {
+  "duration_s": 47.9,
+  "audio_s": 47.89,
+  "silent_gaps_at": [],
+  "lufs": -14.6,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.0,
+    "score": 9,
+    "reason": "Strong hook introducing the mysterious bleeding waterfall in Antarctica with engaging visual cues."
+   },
+   {
+    "start_s": 10.0,
+    "end_s": 20.0,
+    "score": 8,
+    "reason": "Clear locator showing Taylor Glacier and Lake Bonney, maintaining curiosity."
+   },
+   {
+    "start_s": 20.0,
+    "end_s": 30.0,
+    "score": 7,
+    "reason": "Fun fruit punch gag keeps the tone light and informal while delivering location facts."
+   },
+   {
+    "start_s": 30.0,
+    "end_s": 40.0,
+    "score": 8,
+    "reason": "Good historical context explaining how the water was trapped millions of years ago."
+   },
+   {
+    "start_s": 40.0,
+    "end_s": 47.9,
+    "score": 9,
+    "reason": "Satisfying and clear payoff explaining iron oxidation in the air, followed by a neat hook for the next video."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "Taylor Glacier, East Antarctica",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Informal, fun, and smart-friend voice. The fruit punch joke lands well without spreading misinformation."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 10,
+   "notes": "Natural pacing, conversational intonation, and clear delivery."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": false,
+  "problems": [
+   "interest below 8 at 20-30s: 7"
+  ],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 10,
+   "interest": [
+    9,
+    8,
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ "problems": [
+  "interest below 8 at 20-30s: 7"
+ ]
+}

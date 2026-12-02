@@ -1,0 +1,102 @@
+{
+ "id": "d20261201b_02",
+ "passed": false,
+ "reviewed_at": "2026-12-02T01:21:51+00:00",
+ "model": "gemini-3.5-flash-lite",
+ "code_qc": {
+  "duration_s": 47.07,
+  "audio_s": 47.06,
+  "silent_gaps_at": [],
+  "lufs": -14.6,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.0,
+    "score": 9,
+    "reason": "Strong hook about cute sea otters holding hands that immediately sets up a mystery."
+   },
+   {
+    "start_s": 10.0,
+    "end_s": 20.0,
+    "score": 8,
+    "reason": "Debunks the myth quickly and delivers the actual answer regarding kelp."
+   },
+   {
+    "start_s": 20.0,
+    "end_s": 30.0,
+    "score": 7,
+    "reason": "Interesting extra fact about their high food consumption and energy needs."
+   },
+   {
+    "start_s": 30.0,
+    "end_s": 40.0,
+    "score": 8,
+    "reason": "Humorous touch about armpit storage and losing keys, leading to the final payoff."
+   },
+   {
+    "start_s": 40.0,
+    "end_s": 47.1,
+    "score": 7,
+    "reason": "Clean wrap-up and clear call to action for the next video."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "n/a",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Fun, witty, and informal tone with a great smart-friend vibe and a well-timed joke."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 10,
+   "notes": "Audio was not heard directly from frames, scoring default professional standard."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": false,
+  "problems": [
+   "interest below 8 at 20-30s: 7, 40-47s: 7"
+  ],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 10,
+   "interest": [
+    9,
+    8,
+    7,
+    8,
+    7
+   ]
+  }
+ },
+ "problems": [
+  "interest below 8 at 20-30s: 7, 40-47s: 7"
+ ]
+}
