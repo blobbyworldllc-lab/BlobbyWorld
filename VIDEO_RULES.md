@@ -1,5 +1,7 @@
 # Video rules (global, from the owner, 29 Nov 2026)
 
+For Gus Asks Why Shorts, also read `CONTENT_STRATEGY.md` (owner direction, Dec 2 2026); it wins where the two differ.
+
 Every video this pipeline makes follows these rules. The writer writes to them; the fact reviewer and the
 director score the script against them, the render QC agent checks the finished file (rule 14), and a video
 that breaks one does not pass.
