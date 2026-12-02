@@ -1,4 +1,5 @@
-"""Render one Short from a script JSON: narration, animation, captions, music, sound effects, QC.
+"""Render one Short from a script JSON: narration, animation, captions, sound effects, QC. No background music
+(owner's rule, Dec 2 2026: Shorts carry narration and sound effects only).
 
 usage: python shorts/make_short.py channel/scripts/s001_lighthouses.json --out out/s001 [--stills 1.0,5.2]
 Everything is free and runs on a plain CPU (GitHub Actions ubuntu-latest).
@@ -229,36 +230,6 @@ def sfx(name: str, rng) -> np.ndarray:
     return np.zeros(1, np.float32)
 
 
-def music(total: float) -> np.ndarray:
-    """Light, curious bed: soft plucked arpeggios over pad chords (C, Am, F, G), 100 bpm."""
-    n = int(total * SR) + SR
-    out = np.zeros(n, np.float32)
-    beat = 60 / 100
-    chords = [(60, 64, 67), (57, 60, 64), (53, 57, 60), (55, 59, 62)]
-    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-    bar = 4 * beat
-    t, bi = 0.0, 0
-    while t < total + 1:
-        ch = chords[bi % 4]
-        i0, ln = int(t * SR), int(bar * SR)
-        x = np.arange(ln) / SR
-        pad = sum(np.sin(2 * np.pi * hz(m - 12) * x) + 0.3 * np.sin(2 * np.pi * hz(m) * x * 1.003) for m in ch)
-        pad *= 0.022 * np.minimum(1, x / 0.6) * np.minimum(1, (bar - x) / 0.6)
-        seg = out[i0:i0 + ln]
-        seg += pad[:len(seg)].astype(np.float32)
-        arp = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 12, ch[0] + 24, ch[2] + 12, ch[1] + 12, ch[2] + 12]
-        for j, m in enumerate(arp):
-            j0 = i0 + int(j * beat / 2 * SR)
-            pn = int(SR * 0.6)
-            px = np.arange(pn) / SR
-            p = (np.sin(2 * np.pi * hz(m) * px) + 0.25 * np.sin(4 * np.pi * hz(m) * px)) * _env(pn, 0.003, 0.18)
-            s = out[j0:j0 + pn]
-            s += 0.05 * p[:len(s)].astype(np.float32)
-        t += bar
-        bi += 1
-    return out
-
-
 def sea_bed(total: float, rng) -> np.ndarray:
     n = int(total * SR) + SR
     noise = rng.standard_normal(n).astype(np.float32)
@@ -293,7 +264,6 @@ SEA_SCENES = ("hook", "deck", "codes", "chart", "day", "paint", "gag", "wrap")  
 def mix(voice, total, scenes, cues, out: Path) -> Path:
     rng = np.random.default_rng(7)
     n = len(voice)
-    mus = music(total)[:n]
     sea = sea_bed(total, rng)[:n]
     # sea is loud only in outdoor scenes
     seag = np.zeros(n, np.float32)
@@ -301,11 +271,6 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
         g = sc.get("sea", 1.0 if sc["painter"] in SEA_SCENES else 0.0)
         seag[int(sc["start"] * SR):int((sc["start"] + sc["dur"]) * SR)] = g
     seag = np.convolve(seag, np.ones(SR // 4) / (SR // 4), mode="same")
-    # duck the music under the voice
-    hop = 480
-    venv = np.sqrt(np.convolve(voice ** 2, np.ones(hop) / hop, mode="same"))
-    duck = 1 - 0.55 * np.clip(venv / 0.03, 0, 1)
-    duck = np.convolve(duck, np.ones(SR // 10) / (SR // 10), mode="same")
     fx = np.zeros(n, np.float32)
     seen = {}
     for sc in scenes[1:]:
@@ -318,9 +283,7 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
         i = max(0, int(at * SR))
         seg = fx[i:i + len(s)]
         seg += s[:len(seg)].astype(np.float32)
-    fade = np.ones(n, np.float32)
-    fade[-SR:] = np.linspace(1, 0, SR)
-    total_mix = voice * 1.0 + mus * 0.9 * duck * fade + sea * 0.10 * seag + fx
+    total_mix = voice * 1.0 + sea * 0.10 * seag + fx      # no music bed (owner's rule)
     raw = out / "mix_raw.wav"
     write_wav(raw, total_mix / max(1e-6, np.max(np.abs(total_mix))) * 0.9)
     # two-pass loudness normalisation to -14 LUFS, true peak -1.5 dB

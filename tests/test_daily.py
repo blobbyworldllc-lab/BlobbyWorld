@@ -1192,3 +1192,26 @@ def test_test_batch_does_not_block_the_real_run(tmp_path):
     (tmp_path / "daily" / "2026-12-01b" / "plan.json").write_text(json.dumps({"status": "planned"}))
     assert run_daily.day_key(tmp_path, d, False) is None              # a real batch ran: skip
     assert run_daily.day_key(tmp_path, d, True) == "2026-12-01c"
+
+
+def test_shorts_have_no_background_music(tmp_path, monkeypatch):
+    """Owner's rule (Dec 2 2026): no music bed under a Short. With no voice, no sound effects and no outdoor
+    scene, the mix must be pure silence (the old bed played the whole way through)."""
+    import wave
+    import numpy as np
+    import make_short
+
+    assert not hasattr(make_short, "music")
+
+    class Stop(Exception):
+        pass
+
+    def stop(*a, **k):
+        raise Stop
+    monkeypatch.setattr(make_short.subprocess, "run", stop)
+    voice = np.zeros(make_short.SR * 2, np.float32)
+    with pytest.raises(Stop):
+        make_short.mix(voice, 2.0, [{"start": 0.0, "dur": 2.0, "painter": "generic"}], [], tmp_path)
+    with wave.open(str(tmp_path / "mix_raw.wav")) as w:
+        raw = np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    assert raw.size and not raw.any()

@@ -14,8 +14,9 @@ that breaks one does not pass.
    documentary director and videographer) must both pass the screenplay and the finished video.
 6. **Research first.** Before writing, study what the top-viewed videos in the category do (see
    channel/playbook.md) and build the screenplay from what works.
-7. **The screenplay is the key.** Right animation for each line, right timing, a calm background music bed with
-   cues that fit the beats.
+7. **The screenplay is the key.** Right animation for each line, right timing, sound cues that fit the beats.
+   Shorts have no background music at all (owner's rule, Dec 2 2026): narration and sound effects only.
+   Long videos keep a calm music bed.
 8. **Informal and fun.** Casual, like a smart friend talking to "you"; light humor that earns a smirk or a laugh
    here and there. Never sloppy with facts, never forced.
 9. **A unique channel hook.** Something only this channel has, that people want to show family, kids and
