@@ -1289,3 +1289,17 @@ def test_interest_total_adds_the_four_meter_scores():
     assert topics.interest_total({"interest": {"surprise": 9, "curiosity_gap": 8, "visual_payoff": 8,
                                                "click_pull": 9}}) == 34
     assert topics.interest_total({}) == 0
+
+
+def test_trends_rank_keeps_shorts_and_sorts_by_views_per_hour():
+    from daily import trends
+    now = dt.datetime(2026, 12, 2, 12, tzinfo=UTC)
+    item = lambda i, views, hrs, dur: {"id": i, "contentDetails": {"duration": dur},
+                                       "statistics": {"viewCount": str(views)},
+                                       "snippet": {"title": i, "channelTitle": "c",
+                                                   "publishedAt": (now - dt.timedelta(hours=hrs)).isoformat()}}
+    rows = trends.rank([item("slow", 1000, 10, "PT40S"), item("fast", 900, 3, "PT55S"),
+                        item("long", 99999, 1, "PT12M"), item("fast", 900, 3, "PT55S")], now)
+    assert [r["id"] for r in rows] == ["fast", "slow"]
+    assert rows[0]["views_per_hour"] == 300
+    assert "fast" in trends.hint({"windows": {"day": rows}})

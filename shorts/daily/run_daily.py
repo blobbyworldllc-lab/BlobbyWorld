@@ -209,6 +209,22 @@ def lessons_text() -> str:
         return ""
 
 
+def _focus() -> str:
+    f = batch_settings().get("focus", "")
+    t = trends_text() if f else ""
+    return f + ("\n\n" + t if t else "")
+
+
+def trends_text() -> str:
+    """What is trending on YouTube in our lane (daily/trends.py writes it before planning an owner batch), if any."""
+    from daily import trends
+    p = Path(os.environ.get("DAILY_TRENDS", "channel/scripts/daily/trends.json"))
+    try:
+        return trends.hint(json.loads(p.read_text()))
+    except (OSError, ValueError):
+        return ""
+
+
 def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, done: list[dict] | None = None,
          log=print, searcher=None) -> dict:
     """Make up to `count` lint-clean scripts. Any Gemini failure on a topic drops that topic."""
@@ -223,7 +239,7 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
             break
         try:
             prop = topics.propose(gem, done + tried, date, n=max(16, count + 6), lessons=lessons_text(),
-                                  focus=batch_settings().get("focus", ""))
+                                  focus=_focus())
         except Exception as e:
             if rnd == 0:
                 raise

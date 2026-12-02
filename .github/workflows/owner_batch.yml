@@ -72,6 +72,7 @@ jobs:
           [ "${{ steps.cfg.outputs.force }}" = "true" ] && force="--force"
           [ "${{ steps.cfg.outputs.auto_public }}" = "true" ] || force="$force --test"
           python -m daily.learn fetch --out pub || echo "::warning::analytics lessons unavailable this run"
+          python -m daily.trends --out channel/scripts/daily/trends.json || echo "::warning::trend scan unavailable this run"
           python -m daily.run_daily plan --date "${{ steps.cfg.outputs.date }}" --count "${{ steps.cfg.outputs.count }}" \
             --out pub $force --github-output "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -163,6 +164,8 @@ jobs:
           mkdir -p "pub/daily/$DAY"
           [ -d dl ] && cp -r dl/. "pub/daily/$DAY/" || true
           cp "channel/scripts/daily/$DAY/plan.json" "pub/daily/$DAY/plan.json"
+          cp channel/scripts/daily/trends.json channel/scripts/daily/trends.md "pub/daily/$DAY/" 2>/dev/null || true
+          mkdir -p pub/analytics && cp -r pub/analytics "pub/daily/$DAY/analytics" 2>/dev/null || true
       - name: Review each render (code QC + Gemini watching the video)
         if: needs.plan.outputs.status == 'planned' && needs.plan.outputs.count != '0'
         env:
