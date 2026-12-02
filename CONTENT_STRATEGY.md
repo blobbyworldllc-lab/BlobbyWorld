@@ -48,6 +48,26 @@ Most views through content quality. A few winners beat many average Shorts.
     free tools; Claude only steers.
 16. **No work for the owner.** Publish without waiting on him; he reviews live Shorts and asks for changes.
 
+## Numbers (YouTube API, Dec 2 2026 ~21:10Z; percent watched lags 1-3 days)
+
+| Short | Public since | Views | Avg % watched |
+|---|---|---|---|
+| North Carolina lighthouses dressed differently | Nov 30 | 1,343 | 41.7% |
+| Wombats poop in cubes | Dec 2 03:45Z | 1,127 | not yet |
+| Port and starboard | Dec 2 02:45Z | 806 | not yet |
+| Golden Gate orange, not gold | Dec 2 17:00Z | 11 | not yet |
+| Eiffel Tower repainting (old version) | Nov 30 | 3 | not yet |
+
+Pattern: a strange thing people can picture (cube poop, striped lighthouses) or an everyday word or custom,
+answered by a clever practical reason, wins. Famous-landmark trivia does not.
+
+## Trending in our lane (English fact and why Shorts, Dec 2 2026, by views per hour)
+
+Everyday engineering whys (airplane doors that will not open in flight, why sea water does not come in
+through a ship's hole, hydroelectric dams, bicycle gears), body whys (leg shaking, the brain rewiring itself),
+odd history (how Romans "cleaned" clothes, soldiers in animal disguises, how everyday things were invented),
+and weird animals (a bug that vanishes in a blink). Full tables: shorts-output `daily/<day>/trends.md`.
+
 ## Tests and results
 
 | Test | Variants | Measure | Status |

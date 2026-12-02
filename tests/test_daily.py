@@ -1299,7 +1299,8 @@ def test_trends_rank_keeps_shorts_and_sorts_by_views_per_hour():
                                        "snippet": {"title": i, "channelTitle": "c",
                                                    "publishedAt": (now - dt.timedelta(hours=hrs)).isoformat()}}
     rows = trends.rank([item("slow", 1000, 10, "PT40S"), item("fast", 900, 3, "PT55S"),
-                        item("long", 99999, 1, "PT12M"), item("fast", 900, 3, "PT55S")], now)
+                        item("long", 99999, 1, "PT12M"), item("fast", 900, 3, "PT55S"),
+                        item("रोटी का आविष्कार", 5000, 1, "PT30S")], now)
     assert [r["id"] for r in rows] == ["fast", "slow"]
     assert rows[0]["views_per_hour"] == 300
     assert "fast" in trends.hint({"windows": {"day": rows}})

@@ -39,6 +39,9 @@ def rank(items: list[dict], now: dt.datetime) -> list[dict]:
         if not 0 < secs <= MAX_SECONDS:
             continue
         sn, stats = v.get("snippet", {}), v.get("statistics", {})
+        letters = [c for c in sn.get("title", "") if c.isalpha()]
+        if letters and sum(c.isascii() for c in letters) / len(letters) < 0.8:
+            continue                                      # English-language Shorts only (our audience)
         pub = dt.datetime.fromisoformat(sn.get("publishedAt", "").replace("Z", "+00:00"))
         hours = max((now - pub).total_seconds() / 3600, 1.0)
         views = int(stats.get("viewCount", 0) or 0)
