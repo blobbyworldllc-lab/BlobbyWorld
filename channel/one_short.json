@@ -1,2 +1,2 @@
-{"id": "s011", "script": "channel/scripts/s011_wrinkly_fingers.json", "channel": "Gus Asks Why", "stage": "render",
+{"id": "s011", "script": "channel/scripts/s011_wrinkly_fingers.json", "channel": "Gus Asks Why", "stage": "render", "try": 2,
  "public": true, "approved": "Vijay, Dec 2 2026: Try generating one and uploading and making it public."}

@@ -120,10 +120,12 @@
    },
    "verdict": "12% FASTER",
    "lines": [
-    "Wrinkly fingers moved the wet marbles 12 percent faster.",
-    "With dry marbles, the wrinkles made no difference."
+    "Smooth fingers against wrinkly fingers, both grabbing wet marbles.",
+    "Who wins?",
+    "Wrinkly fingers moved the wet marbles 12 percent faster."
    ],
    "hi": [
+    "wins",
     "12",
     "faster"
    ]
@@ -133,10 +135,12 @@
    "emoji": "🛞",
    "answer": "BUILT-IN TIRE TREADS",
    "lines": [
-    "The wrinkles may work like treads on a tire, letting water run away.",
+    "But with dry marbles, the wrinkles made no difference.",
+    "So the wrinkles may work like treads on a tire, letting water run away.",
     "So those raisin fingers are really grip mode."
    ],
    "hi": [
+    "dry",
     "treads",
     "grip"
    ]
