@@ -8,18 +8,6 @@
    "replaces": "AQsK47D1n6U"
   },
   {
-   "id": "s005",
-   "script": "channel/scripts/s005_eiffel.json",
-   "replaces": "1bo0agQRtzA",
-   "facts": [
-    "The Eiffel Tower is made of puddle iron.",
-    "Gustave Eiffel wrote that paint is the essential element in the conservation of metal works, and the more meticulous the paint job, the longer the Tower shall endure.",
-    "About 50 painters work on a painting campaign, and all the painters must use a hand-held paintbrush.",
-    "From 1968 to 2019 it was painted in three shades of brown, darker at the base and lighter going up, to give a visual impression of uniformity (an earlier coat used shades to create a uniform look against the Parisian sky).",
-    "In 2019 the 20th painting campaign began; yellow-brown, the color Gustave Eiffel chose, was the new color, and the tower showed it for the Paris 2024 Olympic Games."
-   ]
-  },
-  {
    "id": "s007",
    "script": "channel/scripts/s007_hawaii_line.json",
    "replaces": null
