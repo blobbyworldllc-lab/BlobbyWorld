@@ -1,0 +1,16 @@
+{
+ "note": "One-off owner batch, Dec 2 2026: rare but checkable facts, interest meter, two sources per fact, publish after the Dec 1-5 queue at 2 a day. Delete after the batch.",
+ "focus": "Our two winners: 'Why is every North Carolina lighthouse dressed differently?' (998+ views: a famous American place with a strange thing you can SEE, answered by a clever practical reason) and 'Why do sailors say port and starboard?' (an everyday word or custom with a surprising origin). Find more like these: rare, little-known stories behind famous US landmarks and everyday things people see but never question, with a visible oddity and a satisfying practical reason.",
+ "min_interest": 34,
+ "two_sources": true,
+ "male_test": 2,
+ "male_voice": "edge:en-US-AndrewNeural",
+ "slots": [
+  "2026-12-06T17:00:00Z",
+  "2026-12-07T00:00:00Z",
+  "2026-12-07T17:00:00Z",
+  "2026-12-08T00:00:00Z",
+  "2026-12-08T17:00:00Z",
+  "2026-12-09T00:00:00Z"
+ ]
+}

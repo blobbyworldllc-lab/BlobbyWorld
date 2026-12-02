@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +25,14 @@ from daily.gemini import Gemini, GeminiError, extract_json, validate  # noqa: E4
 import schedule_publish as sp  # noqa: E402
 
 UTC = dt.timezone.utc
+
+@pytest.fixture(autouse=True)
+def _no_owner_batch_settings(monkeypatch, tmp_path):
+    """channel/batch_settings.json is a one-off owner batch file; tests run as a normal daily run."""
+    from daily import run_daily
+    monkeypatch.setattr(run_daily, "SETTINGS_FILE", tmp_path / "no_settings.json")
+    monkeypatch.delenv("DAILY_TWO_SOURCES", raising=False)
+
 
 # ------------------------------------------------------------------ fixtures
 

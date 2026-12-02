@@ -253,6 +253,14 @@ def place_names(script: dict) -> list[str]:
     return [n for n in names if isinstance(n, str) and len(n.strip()) >= 3]
 
 
+def floor(name: str, script: dict) -> int:
+    """A Short in the owner's male-narrator test (script "narrator") needs voice 7, not 8: the best male voice we
+    can reach scored 7 for naturalness by ear (Dec 2 2026), and the test is how views decide between the two."""
+    if name == "voice" and (script or {}).get("narrator"):
+        return 7
+    return THRESHOLDS[name]
+
+
 def evaluate(raw, script: dict, duration: float) -> dict:
     """Pure pass/fail on a Gemini review answer. Anything missing, unparsed or out of range fails."""
     probs: list[str] = []
@@ -271,8 +279,8 @@ def evaluate(raw, script: dict, duration: float) -> dict:
         scores[name] = sc
         if sc is None:
             probs.append(f"{name}: score missing or not 1-10")
-        elif sc < THRESHOLDS[name]:
-            probs.append(f"{name} {sc} < {THRESHOLDS[name]}")
+        elif sc < floor(name, script):
+            probs.append(f"{name} {sc} < {floor(name, script)}")
     lg = sec("logic")
     if lg and lg.get("flaws"):
         probs.append("logic flaw: " + "; ".join(map(str, lg["flaws"]))[:300])
