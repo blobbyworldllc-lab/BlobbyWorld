@@ -1,0 +1,63 @@
+{
+ "made": [
+  "kokoro:af_heart",
+  "kokoro:am_michael",
+  "kokoro:am_fenrir",
+  "kokoro:am_puck",
+  "kokoro:am_eric",
+  "edge:en-US-AndrewNeural",
+  "edge:en-US-BrianNeural",
+  "edge:en-US-ChristopherNeural"
+ ],
+ "scores": [
+  {
+   "name": "kokoro:af_heart",
+   "natural": 8,
+   "fit": 8,
+   "notes": "Current voice, smooth and engaging."
+  },
+  {
+   "name": "edge:en-US-AndrewNeural",
+   "natural": 7,
+   "fit": 7,
+   "notes": "Good flow, slightly monotone."
+  },
+  {
+   "name": "edge:en-US-ChristopherNeural",
+   "natural": 7,
+   "fit": 7,
+   "notes": "Pleasant, fits the character well."
+  },
+  {
+   "name": "kokoro:am_fenrir",
+   "natural": 6,
+   "fit": 6,
+   "notes": "Punchy but a bit harsh."
+  },
+  {
+   "name": "kokoro:am_eric",
+   "natural": 6,
+   "fit": 6,
+   "notes": "Decent, but lacks warmth."
+  },
+  {
+   "name": "edge:en-US-BrianNeural",
+   "natural": 6,
+   "fit": 5,
+   "notes": "Too commercial-sounding."
+  },
+  {
+   "name": "kokoro:am_puck",
+   "natural": 5,
+   "fit": 5,
+   "notes": "Robotic tone in spots."
+  },
+  {
+   "name": "kokoro:am_michael",
+   "natural": 5,
+   "fit": 4,
+   "notes": "A bit stiff, sounds forced."
+  }
+ ],
+ "pick_male": "edge:en-US-AndrewNeural"
+}
