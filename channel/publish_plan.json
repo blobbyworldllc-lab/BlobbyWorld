@@ -1,0 +1,76 @@
+{
+ "channel": "Gus Asks Why",
+ "plan": "2026-12-02",
+ "items": [
+  {
+   "id": "s002",
+   "video_id": "tvnnZuHAZN4",
+   "title": "Why do sailors say port and starboard, not left and right?",
+   "publish_at": "2026-12-02T02:45:00Z",
+   "replaces": "RXW5QHDiF6I"
+  },
+  {
+   "id": "d20261201_02",
+   "video_id": "34DJFvviHSw",
+   "title": "Why do wombats poop in cubes?",
+   "publish_at": "2026-12-02T03:45:00Z",
+   "replaces": null
+  },
+  {
+   "id": "s003",
+   "video_id": "_KRkZ6D0094",
+   "title": "Why is San Francisco's Golden Gate Bridge orange, not gold?",
+   "publish_at": "2026-12-02T17:00:00Z",
+   "replaces": "mXt-C2_-leQ"
+  },
+  {
+   "id": "d20261201b_03",
+   "video_id": "JGxT4vQaEFw",
+   "title": "Why don't roller coasters fall off the track upside down?",
+   "publish_at": "2026-12-03T00:00:00Z",
+   "replaces": null
+  },
+  {
+   "id": "s004",
+   "video_id": "ips_xtUVNpQ",
+   "title": "Why is New York's Statue of Liberty green?",
+   "publish_at": "2026-12-03T17:00:00Z",
+   "replaces": "ZehsGvz5au0"
+  },
+  {
+   "id": "d20261201b_06",
+   "video_id": "RYd40FrWInQ",
+   "title": "How do ancient trees in Petrified Forest turn into solid rock?",
+   "publish_at": "2026-12-04T00:00:00Z",
+   "replaces": null
+  },
+  {
+   "id": "s008",
+   "video_id": "Ltx74vUPK8I",
+   "title": "How do rangers predict Old Faithful in Yellowstone?",
+   "publish_at": "2026-12-04T17:00:00Z",
+   "replaces": "5UjePdISK8Y"
+  },
+  {
+   "id": "s009",
+   "video_id": "I5bymdBtnaw",
+   "title": "How do Death Valley's rocks move by themselves?",
+   "publish_at": "2026-12-05T00:00:00Z",
+   "replaces": "k_J4oEvKWbk"
+  },
+  {
+   "id": "s011",
+   "video_id": "iw9KMGOmqo0",
+   "title": "Why are flamingos pink? They aren't born that way",
+   "publish_at": "2026-12-05T17:00:00Z",
+   "replaces": "jQOwnrTcP7g"
+  },
+  {
+   "id": "s006",
+   "video_id": "drbuGht-iFE",
+   "title": "Why does the Pentagon in Virginia have five sides?",
+   "publish_at": "2026-12-06T00:00:00Z",
+   "replaces": "61S1bPHgzi8"
+  }
+ ]
+}
