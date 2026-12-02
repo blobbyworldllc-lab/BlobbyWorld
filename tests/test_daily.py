@@ -153,7 +153,8 @@ REVIEW_OK = {"facts": {"score": 10, "wrong_or_unsupported": []},
                                   for a in range(0, 52, 10)],
              "first_time_viewer": {"score": 9, "knows_where": True, "where_is_this": "Death Valley, California, USA",
                                    "confusions": []},
-             "render_qc": {"score": 9, "issues": []}, "tone": {"score": 9, "notes": "fun"}, "must_fix": []}
+             "render_qc": {"score": 9, "issues": []}, "tone": {"score": 9, "notes": "fun"}, "logic": {"score": 9, "flaws": []},
+             "voice": {"score": 9, "notes": "natural"}, "must_fix": []}
 
 
 class FakeGem:
@@ -554,6 +555,9 @@ def test_evaluate_passes_good_review():
 
 @pytest.mark.parametrize("mutate, expect", [
     (lambda r: r["tone"].pop("score"), "tone"),
+    (lambda r: r["logic"].update(score=6), "logic"),
+    (lambda r: r["logic"]["flaws"].append("three shades but no reason given"), "logic flaw"),
+    (lambda r: r.pop("voice"), "voice"),
     (lambda r: r.pop("render_qc"), "render_qc"),
     (lambda r: r["facts"].__setitem__("score", "10"), "facts"),
     (lambda r: r["interest_windows"][2].__setitem__("score", 7), "interest below 8"),
@@ -1215,3 +1219,11 @@ def test_shorts_have_no_background_music(tmp_path, monkeypatch):
     with wave.open(str(tmp_path / "mix_raw.wav")) as w:
         raw = np.frombuffer(w.readframes(w.getnframes()), np.int16)
     assert raw.size and not raw.any()
+
+
+def test_narration_speaks_whole_sentences_across_caption_lines():
+    import make_short
+    lines = ["For about fifty years, it wore three shades of brown.", "Darkest at the bottom,", "lightest at the top.",
+             "Why?", "Gus Asks Why"]
+    assert make_short.utterances(lines) == [[0], [1, 2], [3], [4]]
+    assert make_short.pause_after("Why?") > make_short.pause_after("It rusts.") > make_short.pause_after("and so")

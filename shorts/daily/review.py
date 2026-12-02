@@ -20,7 +20,7 @@ from pathlib import Path
 
 from .common import norm_text
 
-THRESHOLDS = {"facts": 9, "interest": 8, "first_time_viewer": 9, "render_qc": 8, "tone": 8}
+THRESHOLDS = {"facts": 9, "logic": 9, "interest": 8, "first_time_viewer": 9, "render_qc": 8, "tone": 8, "voice": 8}
 LUFS = (-20.0, -12.0)
 TRUE_PEAK_MAX = -1.0
 
@@ -111,7 +111,7 @@ def _score():
 
 REVIEW_SCHEMA = {
     "type": "object",
-    "required": ["facts", "interest_windows", "first_time_viewer", "render_qc", "tone", "must_fix"],
+    "required": ["facts", "logic", "interest_windows", "first_time_viewer", "render_qc", "tone", "voice", "must_fix"],
     "properties": {
         "facts": {"type": "object", "required": ["score", "wrong_or_unsupported"],
                   "properties": {"score": _score(), "wrong_or_unsupported": {"type": "array", "items": {"type": "string"}}}},
@@ -127,6 +127,10 @@ REVIEW_SCHEMA = {
                       "properties": {"score": _score(), "issues": {"type": "array", "items": {"type": "string"}}}},
         "tone": {"type": "object", "required": ["score", "notes"],
                  "properties": {"score": _score(), "notes": {"type": "string"}}},
+        "logic": {"type": "object", "required": ["score", "flaws"],
+                  "properties": {"score": _score(), "flaws": {"type": "array", "items": {"type": "string"}}}},
+        "voice": {"type": "object", "required": ["score", "notes"],
+                  "properties": {"score": _score(), "notes": {"type": "string"}}},
         "must_fix": {"type": "array", "items": {"type": "string"}},
     },
 }
@@ -159,6 +163,12 @@ Score each 1-10:
    anything important under the YouTube Shorts buttons (right edge, lower half) or the title bar (bottom 20%),
    captions not matching the voice, glitches. List issues.
 5. tone: informal, fun smart-friend voice; the joke lands without stating false science; not forced.
+6. logic: does the explanation make sense to a curious viewer? Check every "why" and "so": cause and effect
+   right, each step follows from the one before, the answer actually answers the opening question, nothing
+   that sounds contradictory or leaves a viewer thinking "wait, how does that work?" (e.g. "three shades so it
+   looks like one colour" needs the reason). List every flaw in "flaws"; score 9+ only with no flaws.
+7. voice: how natural the narration sounds: human pacing, natural pauses, conversational intonation, no
+   robotic sentence breaks or rushed delivery. (If you only see frames and hear no audio, score 10 and say so.)
 "must_fix": anything that must be fixed before this can be public (empty if none). Answer with JSON only."""
 
 
@@ -254,8 +264,8 @@ def evaluate(raw, script: dict, duration: float) -> dict:
         v = raw.get(name)
         return v if isinstance(v, dict) else None
 
-    for name, key in (("facts", "facts"), ("first_time_viewer", "first_time_viewer"), ("render_qc", "render_qc"),
-                      ("tone", "tone")):
+    for name, key in (("facts", "facts"), ("logic", "logic"), ("first_time_viewer", "first_time_viewer"),
+                      ("render_qc", "render_qc"), ("tone", "tone"), ("voice", "voice")):
         blk = sec(key)
         sc = _int_score(blk.get("score")) if blk else None
         scores[name] = sc
@@ -263,6 +273,9 @@ def evaluate(raw, script: dict, duration: float) -> dict:
             probs.append(f"{name}: score missing or not 1-10")
         elif sc < THRESHOLDS[name]:
             probs.append(f"{name} {sc} < {THRESHOLDS[name]}")
+    lg = sec("logic")
+    if lg and lg.get("flaws"):
+        probs.append("logic flaw: " + "; ".join(map(str, lg["flaws"]))[:300])
     facts = sec("facts")
     wrong = facts.get("wrong_or_unsupported") if facts else None
     if not isinstance(wrong, list):

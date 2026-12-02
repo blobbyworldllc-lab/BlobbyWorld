@@ -1,0 +1,131 @@
+name: re-render a batch of Shorts and upload private (manual only)
+# One-off batches (channel/redo_batch.json): re-render each listed Short with the current pipeline, review it
+# (code QC + Gemini: facts, logic, voice, render), upload the ones that pass PRIVATE in list order until
+# YouTube's daily limit, and write redo/<batch>/summary.md on shorts-output. Manual runs only: no schedule.
+# Nothing here makes a video public. stage=upload re-tries the uploads left over by the daily limit.
+on:
+  workflow_dispatch:
+    inputs:
+      stage: {description: "all = render, review, upload; upload = only upload what passed earlier", type: choice, options: [all, upload], default: all}
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: redo-shorts
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: shorts
+  PYTHONUNBUFFERED: "1"
+  GEMINI_MODEL: auto
+  GEMINI_BUDGET_MIN: "50"
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.m.outputs.ids }}
+      batch: ${{ steps.m.outputs.batch }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          echo "ids=$(python3 shorts/redo_batch.py matrix channel/redo_batch.json)" >> "$GITHUB_OUTPUT"
+          echo "batch=$(python3 -c 'import json;print(json.load(open("channel/redo_batch.json"))["batch"])')" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: matrix
+    if: inputs.stage == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        id: ${{ fromJSON(needs.matrix.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fontconfig
+          pip install -q pycairo kokoro-onnx numpy edge-tts cairosvg pillow requests tzdata
+          [ -f shorts/requirements-render.txt ] && pip install -q -r shorts/requirements-render.txt || true
+          mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/kokoro, key: kokoro-v1.0}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/twemoji, key: twemoji-v1}
+      - name: Scripts from the stopped Dec 1 daily run
+        if: startsWith(matrix.id, 'd20261201b_')
+        uses: actions/download-artifact@v4
+        with: {name: daily-plan, path: channel/scripts/daily, run-id: "46677037801", github-token: "${{ github.token }}"}
+      - name: Render
+        run: |
+          id="${{ matrix.id }}"; s=$(python3 shorts/redo_batch.py item channel/redo_batch.json "$id")
+          mkdir -p "out/$id"
+          set -o pipefail
+          python shorts/make_short.py "$s" --out "out/$id" 2>&1 | tee "out/$id/render.log"
+          rm -rf "out/$id/tts_cache" "out/$id/mix.wav" out/"$id"/*.png
+          test -s "out/$id/$id.mp4" && test -s "out/$id/metadata.json"
+      - name: Review (code QC + Gemini watching the video)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python shorts/redo_batch.py review channel/redo_batch.json "${{ matrix.id }}" out || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.id }}
+          path: out/
+          retention-days: 30
+
+  finish:
+    needs: [matrix, render]
+    if: always() && needs.matrix.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q google-api-python-client google-auth google-auth-httplib2
+      - uses: actions/download-artifact@v4
+        if: inputs.stage == 'all'
+        with: {pattern: out-*, path: out, merge-multiple: true}
+      - name: shorts-output
+        run: |
+          git fetch --depth 1 origin shorts-output
+          git worktree add ../rec FETCH_HEAD
+          b="${{ needs.matrix.outputs.batch }}"
+          if [ "${{ inputs.stage }}" = "upload" ]; then rm -rf out; cp -r "../rec/redo/$b/renders" out; fi
+          mkdir -p out
+      - name: Upload (private) the ones that passed, in list order, until YouTube's limit
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON || secrets.YOUTUBE_TOKEN_JSON }}
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python shorts/redo_batch.py upload channel/redo_batch.json out ../rec
+      - name: Summary
+        if: always()
+        run: |
+          python shorts/redo_batch.py summary channel/redo_batch.json out ../rec | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save renders, reviews and summary on shorts-output
+        if: always()
+        run: |
+          b="${{ needs.matrix.outputs.batch }}"
+          mkdir -p "../rec/redo/$b/renders"
+          for d in out/*/; do id=$(basename "$d"); mkdir -p "../rec/redo/$b/renders/$id"
+            cp "$d"/*.json "../rec/redo/$b/renders/$id/" 2>/dev/null || true
+            cp "$d/render.log" "../rec/redo/$b/renders/$id/" 2>/dev/null || true
+            [ -f "$d/$id.mp4" ] && cp "$d/$id.mp4" "../rec/redo/$b/renders/$id/" || true
+          done
+          cd ../rec
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "redo batch $b: renders, reviews, uploads, summary [skip ci]"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:shorts-output && exit 0; sleep $((i*7)); git pull -q --rebase origin shorts-output; done
+          exit 1

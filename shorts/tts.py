@@ -19,8 +19,10 @@ import numpy as np
 SR = 24000
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 MODEL_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
-VOICE = os.environ.get("SHORTS_VOICE", "am_michael")   # warm US male; af_heart, bm_george also good
-SPEED = float(os.environ.get("SHORTS_SPEED", "1.12"))
+# af_heart is Kokoro's most natural voice (grade A in its own voice list; the US male voices are C+). Speed 1.0:
+# the old 1.12 sounded rushed. (Owner asked for a more natural voice, Dec 2 2026.)
+VOICE = os.environ.get("SHORTS_VOICE", "af_heart")
+SPEED = float(os.environ.get("SHORTS_SPEED", "1.0"))
 EDGE_VOICE = os.environ.get("SHORTS_EDGE_VOICE", "en-US-AndrewNeural")
 
 _kokoro = None

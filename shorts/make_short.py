@@ -46,25 +46,60 @@ SR = tts.SR
 
 # ------------------------------------------------------------------ narration + timeline
 
+END_PUNCT = (".", "!", "?", "...", "\u2026", ":")
+
+
+def utterances(lines: list[str]) -> list[list[int]]:
+    """Group a scene's caption lines into whole sentences, so each sentence is spoken in one go (one natural
+    rise and fall) instead of line by line with a robotic drop at every caption break."""
+    groups, cur = [], []
+    for i, line in enumerate(lines):
+        cur.append(i)
+        if line.rstrip().rstrip("\"')").endswith(END_PUNCT):
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    return groups
+
+
+def pause_after(text: str) -> float:
+    """A person's pause: longer after a question or a full stop than after a colon or a cut-off line."""
+    t = text.rstrip().rstrip("\"')")
+    if t.endswith("?"):
+        return 0.42
+    if t.endswith(("!", ".", "\u2026")):
+        return 0.30
+    return 0.16
+
+
 def narrate(script: dict, cache: Path):
     cache.mkdir(parents=True, exist_ok=True)
     scenes, pieces, t = [], [], 0.0
     for sc in script["scenes"]:
         lead, tail = sc.get("lead", 0.10), sc.get("tail", 0.22)
-        start, cur, starts, durs = t, lead, [], []
-        for line in sc["lines"]:
-            key = hashlib.sha1(f"{tts.VOICE}|{tts.SPEED}|{os.environ.get('SHORTS_TTS', 'kokoro')}|{line}".encode()).hexdigest()[:16]
+        start, cur = t, lead
+        starts, durs = [0.0] * len(sc["lines"]), [0.0] * len(sc["lines"])
+        last_pause = 0.0
+        for grp in utterances(sc["lines"]):
+            text = " ".join(sc["lines"][i].strip() for i in grp)
+            key = hashlib.sha1(f"{tts.VOICE}|{tts.SPEED}|{os.environ.get('SHORTS_TTS', 'kokoro')}|{text}".encode()).hexdigest()[:16]
             f = cache / f"{key}.npy"
             if f.exists():
                 a = np.load(f)
             else:
-                a = tts.say(line)
+                a = tts.say(text)
                 np.save(f, a)
-            starts.append(cur)
-            durs.append(len(a) / SR)
+            d = len(a) / SR
             pieces.append((start + cur, a))
-            cur += len(a) / SR + (0.30 if line.rstrip().endswith(("?", "...")) or len(line.split()) == 1 else 0.12)
-        dur = max(cur - 0.12 + tail, sc.get("min_dur", 0.0))
+            weights = [len(sc["lines"][i]) + 4 for i in grp]          # time inside a sentence, shared by letters
+            off = cur
+            for i, w in zip(grp, weights):
+                starts[i], durs[i] = off, d * w / sum(weights)
+                off += durs[i]
+            last_pause = pause_after(text)
+            cur += d + last_pause
+        dur = max(cur - last_pause + tail, sc.get("min_dur", 0.0))
         scenes.append({**sc, "start": start, "dur": dur, "sstart": starts, "sdur": durs})
         t += dur
     total = t
