@@ -1,0 +1,992 @@
+{
+ "day": "2026-12-02",
+ "date": "2026-12-02",
+ "status": "planned",
+ "error": null,
+ "counts": {
+  "public": 0,
+  "private": 0,
+  "queued": 0,
+  "failed": 0
+ },
+ "shorts": [],
+ "backlog_uploaded": [],
+ "backlog_queued": [
+  {
+   "id": "s007",
+   "legacy": "s007_gus",
+   "reason": "YouTube daily upload limit"
+  },
+  {
+   "id": "s010",
+   "legacy": "s010_gus",
+   "reason": "YouTube daily upload limit"
+  }
+ ],
+ "upload_stopped": "YouTube daily upload limit",
+ "upload_errors": [],
+ "dropped_topics": [
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters hold hands when they sleep?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "airplane cabin doors",
+   "question": "Why are airplane doors so hard to open during flight?",
+   "reason": "repeat of 'airplane cabin windows'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "petrified palm wood",
+   "question": "Why does Texas have petrified palm wood instead of normal tree logs?",
+   "reason": "repeat of 'petrified wood'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "maple syrup",
+   "question": "Why does maple syrup need to be boiled down so much to be sweet?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "airplane cabin doors",
+   "question": "Why do airplane cabin doors stay shut so tightly when flying high?",
+   "reason": "repeat of 'airplane cabin windows'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Biltmore Estate",
+   "question": "Why does North Carolina's Biltmore House have 365 rooms?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters hold hands while they sleep in the ocean?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "fortune cookies",
+   "question": "Why do Chinese restaurants serve fortune cookies if they are not from China?",
+   "reason": "repeat of 'fortune cookies'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "fortune cookies",
+   "question": "Why do Chinese restaurants serve fortune cookies if they are not from China?",
+   "reason": "repeat of 'fortune cookies'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters hold hands while they sleep?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "revolving door",
+   "question": "Why do tall buildings use revolving doors instead of regular swinging doors?",
+   "reason": "repeat of 'revolving door'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "airplane cabin windows",
+   "question": "Why do airplane windows have a tiny hole in them?",
+   "reason": "repeat of 'airplane cabin windows'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a loose pocket of skin under their arms?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters hold hands while they sleep?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Sea otters form groups called rafts by using kelp to tie themselves to other sea otters.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Sea otters have the thickest fur of any animal.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A sea otter's lung capacity is 2.5 times greater than that of similar-sized land mammals.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Sea otters eat 25 percent of their body weight in food every day.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The sea otter is one of the few mammals that use tools.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Sea otters have no insulating fat and depend on their dense fur for warmth.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "barbershop poles",
+   "question": "Why do barbershop poles have red and white stripes?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Medieval barbers performed minor surgeries, tooth extractions, and bloodletting.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The red stripe on a barbershop pole represents the blood drawn during treatments.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The white stripe represents the clean bandages used to wrap patients.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The brass ball at the top of the pole represents the basin used to catch blood.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "hairdresser",
+   "question": "Why do people say hairdresser instead of hairman or hairwoman?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The noun dresser historically referred to a person who assists with dressing, grooming, and clothing someone.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Hairdressing as a distinct profession evolved from personal grooming and wig maintenance for nobility.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The suffix -er in hairdresser denotes an agent who performs the action of grooming hair.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Early beauty culture manuals referred to salon professionals as hair dressers because they styled and arranged hair.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "airplane cabin windows",
+   "question": "Why do airplane windows have a tiny hole in them?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The tiny hole in an airplane window is called a breather hole.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The hole regulates air pressure between the passenger cabin and the multi-pane window layers.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Cabin pressure puts extreme force on windows during high altitude flight.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The outer pane handles the main pressure cabin load while the inner pane is mostly decorative or protective.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "covered bridges",
+   "question": "Why are old wooden bridges built with roofs and walls?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Timber bridges initially were built without coverings and failed in just a few years because of rot and deterioration.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Builders added roofs and walls to bridges because they were already familiar with building houses, barns, and large community structures.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Some North American covered bridges are still standing after nearly 200 years.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The record length for a multiple span covered bridge was 1,735 meters across the Susquehanna River.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "There are about 900 covered bridges remaining in the United States today.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "revolving door",
+   "question": "Why do tall buildings use revolving doors instead of regular swinging doors?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "manhole covers",
+   "question": "Why are all city manhole covers completely round?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "A circular manhole cover cannot fall down through its circular opening because every diameter is the same length.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "A square or rectangular cover can be tilted and dropped down its diagonal axis, posing a hazard to workers and traffic.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Round covers are much easier for a single worker to roll across the pavement instead of lifting them entirely.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Circular shapes distribute the extreme pressure from heavy traffic evenly around the entire frame without weak stress corners.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "fortune cookies",
+   "question": "Why do Chinese restaurants serve fortune cookies if they are not from China?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Historians trace the origin of fortune cookies to crisp folded cracker snacks baked in Japan.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Japanese immigrants brought the baking technique to California in the early 20th century.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Chinese restaurants in America popularized serving fortune cookies at the end of meals.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Traditional Chinese restaurants in China rarely serve or recognize fortune cookies.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do humans get goosebumps when we are cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Goosebumps are also called piloerections and happen when your sympathetic nervous system is triggered.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The reason for goosebumps responses is the subconscious release of a stress hormone called adrenaline.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Adrenaline is produced in two small beanlike glands that sit atop the kidneys.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "In humans, goosebumps do not appear to have much of a purpose beyond helping us conserve heat.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Goosebumps are tiny elevations of the skin that resemble the skin of poultry after the feathers have been plucked.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "only 3 supported facts (need 4); rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Roswell sign",
+   "question": "Why is the Roswell welcome sign decorated with little green men?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Plymouth Rock",
+   "question": "Why is Plymouth Rock so famous even though it is just a normal boulder?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Plymouth Rock is reputed to be where William Bradford and other Pilgrims first set foot on land in 1620.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The rock went completely unidentified for 121 years.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A 94-year-old named Thomas Faunce reported the rock's significance in 1741 when a wharf was going to be built over it.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "In 1774, Plymouth Rock was split horizontally into two pieces like a bagel.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The upper half of the rock was moved to the town square to help rile up New Englanders who wanted independence from England.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "People slowly chipped away at the half of the rock still on shore because they wanted a stake in history.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A 400-pound portion of the rock was once used as a doorstep at the Sandwich Street Harlow House.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Spook Hill",
+   "question": "Why do cars roll uphill all by themselves at Spook Hill in Florida?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Gravity hills are natural spots where cars in neutral seem to move uphill on a slightly sloping road.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The spooky stretch of road at Spook Hill is typically short, measuring only 50 to 90 meters.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Starting around the year 1950, Spook Hill grew into a significant local tourist attraction.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "One local legend says that a Florida pirate named Captain Sasparilla is buried at the hill and pushes cars away.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Another legend claims that the spirit of a giant alligator inhabits the area.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "only 0 supported facts (need 4); rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Hoover Dam",
+   "question": "Why does the Hoover Dam have concrete that never stops hardening?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    },
+    {
+     "claim": "Concrete consists of four ingredients which are sand, crushed rock aggregate, water, and Portland cement.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Aggregate makes up as much as three quarters of the Dam's mass.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The first concrete was placed into the dam on June 6, 1933.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The dam was built as a series of individual columns rather than a single block of concrete.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Hoover Dam was the first man-made structure to exceed the masonry mass of the Great Pyramid of Giza.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "More than 5 million barrels of Portland cement and 4.5 million cubic yards of aggregate went into the dam.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "How do trees turn completely into solid stone?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Petrified wood is made up of almost solid quartz, making each piece like a giant crystal that can sparkle in the sunlight.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A rainbow of colors in petrified wood is caused by impurities in the quartz such as iron, carbon, and manganese.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Over 200 million years ago, ancient logs washed into a river system and were buried so quickly by massive amounts of sediment that oxygen was cut off.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "As the Colorado Plateau gradually uplifted starting about 60 million years ago, buried petrified trees broke under stress like glass rods because quartz is hard and brittle.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Permineralized fossils are denser and heavier than the original organic material because their pores have been filled by silica or other minerals.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Volcanic ash is a ready source of silica because the silica in its tiny volcanic glass fragments is not locked into a crystalline mineral structure.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "petrified forest lightning",
+   "question": "How do fallen trees turn completely into solid quartz crystal?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Petrified wood found in the park and surrounding region is made up of almost solid quartz.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Each piece of petrified wood is like a giant crystal, often sparkling in the sunlight.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A rainbow of colors in petrified wood is produced by impurities in the quartz, such as iron, carbon, and manganese.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Over 200 million years ago, logs washed into an ancient river system and were buried deep enough by sediment to cut off oxygen.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Large jewel-like crystals of clear quartz, purple amethyst, yellow citrine, and smoky quartz formed in cracks within the logs.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "During the uplifting of the Colorado Plateau starting about 60 million years ago, the buried petrified trees were under so much stress they broke like glass rods.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a secret loose pocket under their arm?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "pennies",
+   "question": "Why does vinegar instantly clean old dirty pennies like magic?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "airplane cabin doors",
+   "question": "Why are airplane doors so hard to open during a flight?",
+   "reason": "repeat of 'airplane cabin windows'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters holding hands",
+   "question": "Why do sea otters hold hands while they sleep in the water?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "emergency exit doors",
+   "question": "Why do public building exit doors always open outward?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "cats",
+   "question": "How do falling cats always manage to land on their feet?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "airplane cabin doors",
+   "question": "Why do airplane cabin doors stay sealed shut at high altitudes?",
+   "reason": "repeat of 'airplane cabin windows'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Hoover Dam spillways",
+   "question": "Why do the giant concrete pipes at Hoover Dam look like silent giant horns?",
+   "reason": "repeat of 'Hoover Dam'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "woodpeckers",
+   "question": "Why don't woodpeckers get a massive concussion from hammering wood all day?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "pennies",
+   "question": "Why do some US pennies have a striped silver edge?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "soap bubbles",
+   "question": "Why do soap bubbles always float in a perfect round sphere shape?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "On the macroscopic scale, soap bubbles are thin and fragile.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Bubbles are not stable in pure water because of surface tension.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Water molecules are strongly attracted to other water molecules because of dipolar electrical forces.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Glycerol makes the solution more viscous and makes the film more stable.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Soap bubbles are a magnificent example of precise mathematics, physics and chemistry at work.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "barber pole",
+   "question": "Why do traditional barber poles feature red and white stripes?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "desk jockey",
+   "question": "Why do people call office workers desk jockeys?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The term desk jockey is an American idiom used to describe someone who works primarily at a desk in an office.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "A jockey is traditionally a professional rider of horses in horse races.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The slang term combines desk and jockey to evoke someone riding their workstation all day.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Office workers often spend long hours sitting at a desk managing paperwork or computers.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "traffic lights",
+   "question": "Why do traffic lights have a tiny hole drilled in every lens?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The provided text does not contain any information about why traffic lights have a tiny hole drilled in every lens.",
+     "core": true,
+     "reason": "names no fetched page"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "lighthouse fresnel lens",
+   "question": "Why do vintage lighthouses use giant beehive-shaped glass lenses?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The Fresnel lens was invented by French physicist Augustin-Jean Fresnel in the early nineteenth century.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The stepped lens design concentrates diverging light rays into a parallel beam that travels much farther.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "A Fresnel lens achieves the optical power of a massive lens while weighing a fraction of the mass.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "First-order Fresnel lenses stand over six feet tall and were used in coastal tower lighthouses.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "slot machines",
+   "question": "Why are old slot machines nicknamed one-armed bandits?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Early mechanical slot machines featured a prominent mechanical lever on the side that players pulled to spin the reels.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The term bandit refers to the house advantage that steadily takes money from players over time.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The combination of the side lever arm and financial loss created the nickname one-armed bandit.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Modern electronic slot machines replaced the physical side handle with buttons or touchscreens.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "clouds",
+   "question": "Why do fluffy white clouds float even though they weigh millions of pounds?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "A typical cumulus cloud can weigh about 1.1 million pounds.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A heavy cloud floats over your head because the air below it is even heavier and has more density.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Every cloud droplet has a tiny speck of dust, dirt, or salt crystal at its core.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The total mass of the air in a typical cloud's cubic kilometer is about 1 billion kilograms, which is 1,000 times heavier than the liquid water inside it.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Upward vertical movements, or updrafts, in the atmosphere help clouds float by offsetting the small fall velocities of their particles.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "four corners monument",
+   "question": "Why is the Four Corners Monument actually in the wrong spot?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The belief that the Four Corners Monument is in the wrong spot comes from people incorrectly thinking it was meant to be at exactly 109 degrees West longitude instead of its actual legal definition.",
+     "core": true,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "Recent media reports incorrectly claimed the Four Corners survey monument was off by 2.5 miles.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "In 1875, a surveyor named Chandler Robbins was hired to survey the boundary between Arizona and New Mexico.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The original boundary was based on the Washington Meridian, which bisected the old Naval Observatory dome.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The United States used the Washington Meridian as its standard until 1912, when it adopted Greenwich.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The actual offset between the intended and actual monument location is only about 1800 feet or less.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Chandler Robbins installed a seven-foot-tall sandstone shaft to mark the spot originally.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The current monument complex was constructed in 1992 and features a visitor plaza around a commemorative survey disk.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Devil's Tower",
+   "question": "Why does Wyoming's Devils Tower look like it was built from giant stone logs?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Devils Tower is made of a rare igneous rock called phonolite porphyry.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The oldest rocks visible in the monument were deposited in a shallow inland sea during the Triassic period, 225 to 195 million years ago.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "The columns at Devils Tower can stretch up to 10 feet in width.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "At the base of the Tower, massive rocks as large as a bus form a 13-acre boulder field.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "When the Tower formed around 50 million years ago, it was one to two miles below the Earth’s surface.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Water can seep into cracks in the rock, freeze, and expand to force the rock apart in a process called frost wedging.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "cave formations",
+   "question": "Why do stalactites and stalagmites always meet in the exact middle of a cave?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  }
+ ]
+}
