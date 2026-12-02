@@ -11,21 +11,12 @@
   "replaces": "AQsK47D1n6U"
  },
  {
-  "id": "s005",
-  "title": "Why does Paris keep repainting the Eiffel Tower?",
-  "passed": false,
-  "problems": [
-   "code QC: duration 60.2 s is not under 60 s"
-  ],
-  "video_id": null,
-  "privacy": null,
-  "replaces": "1bo0agQRtzA"
- },
- {
   "id": "s007",
   "title": "Why are Hawaii's islands in a straight line?",
-  "passed": true,
-  "problems": [],
+  "passed": false,
+  "problems": [
+   "interest below 8 at 50-56s: 7"
+  ],
   "video_id": null,
   "privacy": null,
   "replaces": null
@@ -44,8 +35,8 @@
   "title": "How did Arizona's Grand Canyon get so deep?",
   "passed": false,
   "problems": [
-   "render_qc 7 < 8",
-   "must fix: Fix graphic label at 00:39 from 'DOWN_CUTTING' to 'DOWNCUTTING' or 'DOWN CUTTING'."
+   "interest below 8 at 40-46s: 7",
+   "must fix: Fix graphic text on answer card at 00:39 from 'DOWN_CUTTING' to 'DOWN CUTTING'."
   ],
   "video_id": null,
   "privacy": null,

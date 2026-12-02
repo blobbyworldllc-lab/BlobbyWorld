@@ -1,15 +1,15 @@
-[0;93m2026-12-02 01:33:06.141475631 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-narration done: 45.9s, 1377 frames (40s)
-frame 0/1377 (41s)
-frame 150/1377 (58s)
-frame 300/1377 (73s)
-frame 450/1377 (87s)
-frame 600/1377 (101s)
-frame 750/1377 (115s)
-frame 900/1377 (129s)
-frame 1050/1377 (143s)
-frame 1200/1377 (158s)
-frame 1350/1377 (174s)
+[0;93m2026-12-02 21:05:43.275093625 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+narration done: 45.9s, 1377 frames (39s)
+frame 0/1377 (40s)
+frame 150/1377 (57s)
+frame 300/1377 (72s)
+frame 450/1377 (85s)
+frame 600/1377 (99s)
+frame 750/1377 (113s)
+frame 900/1377 (127s)
+frame 1050/1377 (140s)
+frame 1200/1377 (155s)
+frame 1350/1377 (172s)
 {
  "lufs": -14.5,
  "true_peak_db": -1.2,
@@ -33,5 +33,5 @@ frame 1350/1377 (174s)
  },
  "duration_s": 45.9,
  "under_60s": true,
- "render_seconds": 195
+ "render_seconds": 192
 }

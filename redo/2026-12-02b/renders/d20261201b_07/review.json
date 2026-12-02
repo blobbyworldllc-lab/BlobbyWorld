@@ -1,8 +1,8 @@
 {
  "id": "d20261201b_07",
  "passed": true,
- "reviewed_at": "2026-12-02T01:34:49+00:00",
- "model": "gemini-3.6-flash",
+ "reviewed_at": "2026-12-02T21:07:37+00:00",
+ "model": "gemini-3.5-flash",
  "code_qc": {
   "duration_s": 32.8,
   "audio_s": 32.79,
@@ -21,26 +21,26 @@
   },
   "interest_windows": [
    {
-    "start_s": 0.0,
-    "end_s": 10.0,
-    "score": 9,
-    "reason": "Hooks the viewer with an intriguing question about comet tails and introduces the origin of comets."
-   },
-   {
-    "start_s": 10.0,
-    "end_s": 20.0,
+    "start_s": 0,
+    "end_s": 10,
     "score": 8,
-    "reason": "Explains comet composition and coma formation, accompanied by a quick humor beat."
+    "reason": "Strong hook setting up the core question about comet tails, followed by quick channel intro and background info."
    },
    {
-    "start_s": 20.0,
+    "start_s": 10,
+    "end_s": 20,
+    "score": 8,
+    "reason": "Explains comet composition and warming process near the Sun, punctuated by a funny character joke."
+   },
+   {
+    "start_s": 20,
     "end_s": 32.8,
     "score": 9,
-    "reason": "Differentiates comet tails and delivers a satisfying scientific explanation of solar wind pressure."
+    "reason": "Clear breakdown of dust vs ion tails and direct payoff explaining solar wind and sunlight pressure."
    }
   ],
   "first_time_viewer": {
-   "score": 10,
+   "score": 9,
    "knows_where": true,
    "where_is_this": "n/a",
    "confusions": []
@@ -50,8 +50,8 @@
    "issues": []
   },
   "tone": {
-   "score": 10,
-   "notes": "Engaging, informative, and lighthearted with a cute character joke."
+   "score": 9,
+   "notes": "Lighthearted, fun science presentation with a funny visual gag."
   },
   "logic": {
    "score": 10,
@@ -59,7 +59,7 @@
   },
   "voice": {
    "score": 9,
-   "notes": "Natural pacing and clear voiceover."
+   "notes": "Clear narration with well-timed pauses and smooth pacing throughout."
   },
   "must_fix": []
  },
@@ -69,12 +69,12 @@
   "scores": {
    "facts": 10,
    "logic": 10,
-   "first_time_viewer": 10,
+   "first_time_viewer": 9,
    "render_qc": 10,
-   "tone": 10,
+   "tone": 9,
    "voice": 9,
    "interest": [
-    9,
+    8,
     8,
     9
    ]

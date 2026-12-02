@@ -1,18 +1,18 @@
-[0;93m2026-12-02 01:33:01.403280935 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-narration done: 60.0s, 1801 frames (54s)
-frame 0/1801 (55s)
-frame 150/1801 (67s)
+[0;93m2026-12-02 21:05:37.663020319 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+narration done: 60.0s, 1801 frames (53s)
+frame 0/1801 (54s)
+frame 150/1801 (68s)
 frame 300/1801 (82s)
-frame 450/1801 (96s)
-frame 600/1801 (117s)
-frame 750/1801 (137s)
-frame 900/1801 (149s)
-frame 1050/1801 (161s)
-frame 1200/1801 (174s)
-frame 1350/1801 (187s)
-frame 1500/1801 (201s)
-frame 1650/1801 (214s)
-frame 1800/1801 (226s)
+frame 450/1801 (98s)
+frame 600/1801 (119s)
+frame 750/1801 (139s)
+frame 900/1801 (151s)
+frame 1050/1801 (164s)
+frame 1200/1801 (178s)
+frame 1350/1801 (192s)
+frame 1500/1801 (206s)
+frame 1650/1801 (220s)
+frame 1800/1801 (232s)
 {
  "lufs": -14.3,
  "true_peak_db": -1.4,
@@ -36,5 +36,5 @@ frame 1800/1801 (226s)
  },
  "duration_s": 60.01,
  "under_60s": false,
- "render_seconds": 249
+ "render_seconds": 256
 }

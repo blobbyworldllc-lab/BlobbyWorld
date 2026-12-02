@@ -1,8 +1,8 @@
 {
  "id": "s010",
  "passed": true,
- "reviewed_at": "2026-12-02T01:36:20+00:00",
- "model": "gemini-3.5-flash-lite",
+ "reviewed_at": "2026-12-02T21:08:54+00:00",
+ "model": "gemini-3.6-flash",
  "code_qc": {
   "duration_s": 52.3,
   "audio_s": 52.29,
@@ -21,40 +21,40 @@
   },
   "interest_windows": [
    {
-    "start_s": 0.0,
-    "end_s": 10.0,
+    "start_s": 0,
+    "end_s": 10,
     "score": 9,
-    "reason": "Strong hook with crayon comparison and quick transition into location and depth."
+    "reason": "Strong hook comparing lake color to a blue crayon, followed by channel intro and quick geographic map setup."
    },
    {
-    "start_s": 10.0,
-    "end_s": 20.0,
-    "score": 8,
-    "reason": "Interesting geological history of Mount Mazama eruption and bowl collapse."
-   },
-   {
-    "start_s": 20.0,
-    "end_s": 30.0,
-    "score": 8,
-    "reason": "Engaging trivia about no rivers feeding it and impressive depth stats."
-   },
-   {
-    "start_s": 30.0,
-    "end_s": 40.0,
+    "start_s": 10,
+    "end_s": 20,
     "score": 9,
-    "reason": "Clear, simple physics explanation of light absorption and scattering."
+    "reason": "Visually engaging volcanic eruption animation explaining Mount Mazama's collapse into a caldera."
    },
    {
-    "start_s": 40.0,
+    "start_s": 20,
+    "end_s": 30,
+    "score": 9,
+    "reason": "Clear cross-section showing rainfall accumulation, Wizard Island, and measuring down to 1,943 feet."
+   },
+   {
+    "start_s": 30,
+    "end_s": 40,
+    "score": 9,
+    "reason": "Engaging graphics demonstrating how light spectra interact with deep water, compared with a muddy pond."
+   },
+   {
+    "start_s": 40,
     "end_s": 52.3,
     "score": 9,
-    "reason": "Great clarity demo with the 1997 white disk stat, solid wrap-up, and clean outro."
+    "reason": "Interesting Secchi disk visual experiment illustrating clarity, leading smoothly into the summary and outro."
    }
   ],
   "first_time_viewer": {
    "score": 10,
    "knows_where": true,
-   "where_is_this": "Crater Lake in Oregon, United States",
+   "where_is_this": "Crater Lake, Oregon, United States",
    "confusions": []
   },
   "render_qc": {
@@ -63,7 +63,7 @@
   },
   "tone": {
    "score": 10,
-   "notes": "Fun, friendly, casual tone with great pacing and an effective, relatable crayon joke."
+   "notes": "Fun, enthusiastic, and approachable. The opening crayon joke is lighthearted and invites curiosity."
   },
   "logic": {
    "score": 10,
@@ -71,7 +71,7 @@
   },
   "voice": {
    "score": 10,
-   "notes": "Natural pacing, conversational intonation, and clear articulation."
+   "notes": "Clear, crisp AI voice narration with natural pacing and good emphasis."
   },
   "must_fix": []
  },
@@ -87,8 +87,8 @@
    "voice": 10,
    "interest": [
     9,
-    8,
-    8,
+    9,
+    9,
     9,
     9
    ]
