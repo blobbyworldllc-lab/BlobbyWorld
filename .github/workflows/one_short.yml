@@ -1,0 +1,79 @@
+name: one owner-approved Short (manual only)
+# channel/one_short.json names one script. stage "render": render + code QC + contact sheet, saved on shorts-output
+# one/<id>/. stage "publish": upload that saved render private, then make it public when the request says
+# "public": true (the owner's yes). Runs only on a push of the request file or a dispatch: no schedule.
+on:
+  push:
+    branches: [shorts-hunt]
+    paths: ["channel/one_short.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: one-short
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: shorts
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - id: r
+        run: |
+          python3 -c 'import json;r=json.load(open("channel/one_short.json"));print("id="+r["id"]);print("script="+r["script"]);print("stage="+r["stage"])' >> "$GITHUB_OUTPUT"
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fontconfig
+          pip install -q pycairo kokoro-onnx numpy edge-tts cairosvg pillow requests tzdata google-api-python-client google-auth google-auth-httplib2
+          [ -f shorts/requirements-render.txt ] && pip install -q -r shorts/requirements-render.txt || true
+          mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/kokoro, key: kokoro-v1.0}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/twemoji, key: twemoji-v1}
+      - name: shorts-output
+        run: |
+          git fetch --depth 1 origin shorts-output
+          git worktree add ../rec FETCH_HEAD
+          mkdir -p out
+      - name: Render and code QC
+        if: steps.r.outputs.stage == 'render'
+        run: |
+          id="${{ steps.r.outputs.id }}"; mkdir -p "out/$id"
+          set -o pipefail
+          python shorts/make_short.py "${{ steps.r.outputs.script }}" --out "out/$id" 2>&1 | tee "out/$id/render.log"
+          rm -rf "out/$id/tts_cache" "out/$id/mix.wav" out/"$id"/*.png
+          python shorts/one_short.py qc out "$id"
+      - name: Upload private, then public
+        if: steps.r.outputs.stage == 'publish'
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON || secrets.YOUTUBE_TOKEN_JSON }}
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          id="${{ steps.r.outputs.id }}"
+          cp -r "../rec/one/$id" "out/$id"
+          python shorts/one_short.py publish channel/one_short.json out ../rec
+      - name: Save on shorts-output
+        if: always()
+        run: |
+          id="${{ steps.r.outputs.id }}"
+          if [ "${{ steps.r.outputs.stage }}" = "render" ] && [ -d "out/$id" ]; then
+            mkdir -p "../rec/one/$id"; cp out/"$id"/*.json out/"$id"/*.mp4 out/"$id"/sheet.jpg out/"$id"/render.log "../rec/one/$id/" 2>/dev/null || true
+          fi
+          cd ../rec
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "one Short $id: ${{ steps.r.outputs.stage }} [skip ci]"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:shorts-output && exit 0; sleep $((i*7)); git pull -q --rebase origin shorts-output; done
+          exit 1

@@ -1,0 +1,58 @@
+[
+ {
+  "claim": "Wrinkly fingers after soaking in water give a better grip on wet objects.",
+  "quote": "Wrinkly fingers caused by soaking them in water for a long time, such as in the bath or doing the washing up, have been shown to improve our grip on wet objects or objects under water.",
+  "url": "https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html",
+  "core": true,
+  "url2": "https://www.smithsonianmag.com/legacy_blog/proven-pruney-fingers-give-you-a-better-grip/",
+  "quote2": "Pruney fingers are better at gripping wet objects."
+ },
+ {
+  "claim": "The wrinkling is caused by blood vessels below the skin constricting, controlled by the autonomic nervous system.",
+  "quote": "The distinctive wrinkling is caused by blood vessels constricting below the skin controlled by the autonomic nervous system",
+  "url": "https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html",
+  "core": false,
+  "url2": "https://www.smithsonianmag.com/legacy_blog/proven-pruney-fingers-give-you-a-better-grip/",
+  "quote2": "Other research has shown that the wrinkles form as a result of blood vessels beneath the skin constricting, as directed by the autonomic nervous system."
+ },
+ {
+  "claim": "Wrinkling is an active process, not just skin absorbing water.",
+  "quote": "As it is an active process, this suggests it may have an important function.",
+  "url": "https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html",
+  "core": false,
+  "url2": "https://www.smithsonianmag.com/legacy_blog/proven-pruney-fingers-give-you-a-better-grip/",
+  "quote2": "Because this is an active process—rather than merely a byproduct of the skin absorbing water, as previously assumed"
+ },
+ {
+  "claim": "In the Newcastle University study, people soaked their hands in warm water for 30 minutes and then moved wet marbles.",
+  "quote": "In the study, people picked up marbles of different sizes with normal hands or with wrinkled fingers after having soaked their hands in warm water for 30 minutes.",
+  "url": "https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html",
+  "core": false,
+  "url2": "https://www.smithsonianmag.com/legacy_blog/proven-pruney-fingers-give-you-a-better-grip/",
+  "quote2": "letting twenty volunteers soak their fingers in warm water for 30 minutes to get them good and pruney, then testing exactly how long it took them to move wet glass marbles and fishing weights from one container to another."
+ },
+ {
+  "claim": "People were 12 percent faster moving wet marbles with wrinkled fingers.",
+  "quote": "They were 12% faster with the wet marbles if their fingers were wrinkled.",
+  "url": "https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html",
+  "core": false,
+  "url2": "https://www.smithsonianmag.com/legacy_blog/proven-pruney-fingers-give-you-a-better-grip/",
+  "quote2": "On average, pruney-fingered participants moved wet marbles 12 percent more quickly than when they were tested unwrinkled fingers."
+ },
+ {
+  "claim": "Wrinkled fingers make no difference for moving dry objects.",
+  "quote": "However, wrinkled fingers make no difference for moving dry objects.",
+  "url": "https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html",
+  "core": false,
+  "url2": "https://www.smithsonianmag.com/legacy_blog/proven-pruney-fingers-give-you-a-better-grip/",
+  "quote2": "When the same test was performed with dry marbles, the times were roughly the same."
+ },
+ {
+  "claim": "The wrinkles may work like treads on car tyres, helping water flow away for better grip.",
+  "quote": "it could be working like treads on your car tyres which allow more of the tyre to be in contact with the road and gives you a better grip.",
+  "url": "https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html",
+  "core": false,
+  "url2": "https://www.smithsonianmag.com/legacy_blog/proven-pruney-fingers-give-you-a-better-grip/",
+  "quote2": "the wrinkles that form on our fingers exhibit consistent patterns that allow water to sluice away—indicating that their role is to improve traction, like the tread on a tire."
+ }
+]
