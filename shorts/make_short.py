@@ -99,7 +99,10 @@ def narrate(script: dict, cache: Path):
                 off += durs[i]
             last_pause = pause_after(text)
             cur += d + last_pause
-        dur = max(cur - last_pause + tail, sc.get("min_dur", 0.0))
+        spoken = cur - last_pause + tail
+        # min_dur holds a card or map on screen, but with no music bed any padding is dead air: allow at most
+        # 0.6 s of it, so no silence ever reaches 1 s (code QC fails a gap over 1 s)
+        dur = max(spoken, min(sc.get("min_dur", 0.0), spoken + 0.6))
         scenes.append({**sc, "start": start, "dur": dur, "sstart": starts, "sdur": durs})
         t += dur
     total = t

@@ -1,26 +1,11 @@
 {
- "batch": "2026-12-02",
+ "batch": "2026-12-02b",
  "channel": "Gus Asks Why",
  "items": [
   {
    "id": "s001b",
    "script": "channel/scripts/s001b_lighthouses_nc.json",
    "replaces": "AQsK47D1n6U"
-  },
-  {
-   "id": "s002",
-   "script": "channel/scripts/s002_port_starboard.json",
-   "replaces": "RXW5QHDiF6I"
-  },
-  {
-   "id": "s003",
-   "script": "channel/scripts/s003_golden_gate.json",
-   "replaces": "mXt-C2_-leQ"
-  },
-  {
-   "id": "s004",
-   "script": "channel/scripts/s004_liberty_green.json",
-   "replaces": "ZehsGvz5au0"
   },
   {
    "id": "s005",
@@ -35,26 +20,6 @@
    ]
   },
   {
-   "id": "s006",
-   "script": "channel/scripts/s006_pentagon.json",
-   "replaces": "61S1bPHgzi8"
-  },
-  {
-   "id": "s008",
-   "script": "channel/scripts/s008_old_faithful.json",
-   "replaces": "5UjePdISK8Y"
-  },
-  {
-   "id": "s009",
-   "script": "channel/scripts/s009_racetrack.json",
-   "replaces": "k_J4oEvKWbk"
-  },
-  {
-   "id": "s011",
-   "script": "channel/scripts/s011_flamingos.json",
-   "replaces": "jQOwnrTcP7g"
-  },
-  {
    "id": "s007",
    "script": "channel/scripts/s007_hawaii_line.json",
    "replaces": null
@@ -65,48 +30,8 @@
    "replaces": null
   },
   {
-   "id": "d20261201_01",
-   "script": "channel/scripts/daily/2026-12-01/d20261201_01.json",
-   "replaces": null
-  },
-  {
-   "id": "d20261201_02",
-   "script": "channel/scripts/daily/2026-12-01/d20261201_02.json",
-   "replaces": null
-  },
-  {
    "id": "d20261201b_01",
    "script": "channel/scripts/daily/2026-12-01b/d20261201b_01.json",
-   "replaces": null,
-   "from_run": "46677037801"
-  },
-  {
-   "id": "d20261201b_02",
-   "script": "channel/scripts/daily/2026-12-01b/d20261201b_02.json",
-   "replaces": null,
-   "from_run": "46677037801"
-  },
-  {
-   "id": "d20261201b_03",
-   "script": "channel/scripts/daily/2026-12-01b/d20261201b_03.json",
-   "replaces": null,
-   "from_run": "46677037801"
-  },
-  {
-   "id": "d20261201b_04",
-   "script": "channel/scripts/daily/2026-12-01b/d20261201b_04.json",
-   "replaces": null,
-   "from_run": "46677037801"
-  },
-  {
-   "id": "d20261201b_05",
-   "script": "channel/scripts/daily/2026-12-01b/d20261201b_05.json",
-   "replaces": null,
-   "from_run": "46677037801"
-  },
-  {
-   "id": "d20261201b_06",
-   "script": "channel/scripts/daily/2026-12-01b/d20261201b_06.json",
    "replaces": null,
    "from_run": "46677037801"
   },
@@ -115,13 +40,7 @@
    "script": "channel/scripts/daily/2026-12-01b/d20261201b_07.json",
    "replaces": null,
    "from_run": "46677037801"
-  },
-  {
-   "id": "d20261201b_08",
-   "script": "channel/scripts/daily/2026-12-01b/d20261201b_08.json",
-   "replaces": null,
-   "from_run": "46677037801"
   }
  ],
- "try": 1
+ "try": 2
 }

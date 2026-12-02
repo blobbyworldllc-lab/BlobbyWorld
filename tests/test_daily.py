@@ -1251,3 +1251,11 @@ def test_crosspost_is_switched_off_by_default(monkeypatch, tmp_path):
     rec.write_text(json.dumps({"video_id": "x", "privacy": "public", "title": "t"}))
     assert cp.main([str(tmp_path / "v.mp4"), str(rec)]) == 0
     assert not called
+
+
+def test_min_duration_padding_never_makes_a_one_second_silence(monkeypatch, tmp_path):
+    import make_short, numpy as np
+    monkeypatch.setattr(make_short.tts, "say", lambda text: np.zeros(int(make_short.SR * 1.0), dtype=np.float32))
+    out = make_short.narrate({"scenes": [{"lines": ["Here it is."], "min_dur": 4.4}]}, tmp_path)
+    sc = out[0][0] if isinstance(out, tuple) else out[0]
+    assert sc["dur"] < 1.0 + 0.10 + 0.22 + 0.6 + 0.01
