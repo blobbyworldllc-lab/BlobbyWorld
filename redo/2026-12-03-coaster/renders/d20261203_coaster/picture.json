@@ -7,8 +7,8 @@
    "painter": "g_loop",
    "at_s": 5.89,
    "shows": "a roller coaster train upside down at the top of a loop",
-   "match": 0.2924,
-   "margin": 0.1393,
+   "match": 0.2927,
+   "margin": 0.1422,
    "share": 1.0,
    "closest_wrong": "a cartoon face emoji",
    "ok": true
@@ -19,7 +19,7 @@
    "at_s": 15.93,
    "shows": "a diagram of roller coaster wheels gripping a rail from above, the side and below",
    "match": 0.3216,
-   "margin": 0.1719,
+   "margin": 0.1721,
    "share": 1.0,
    "closest_wrong": "an abstract symbol icon",
    "ok": true
@@ -29,8 +29,8 @@
    "painter": "g_loop",
    "at_s": 28.31,
    "shows": "an upside-down roller coaster car with riders pressed into their seats",
-   "match": 0.2761,
-   "margin": 0.1275,
+   "match": 0.2755,
+   "margin": 0.1265,
    "share": 1.0,
    "closest_wrong": "a cartoon face emoji",
    "ok": true
@@ -40,8 +40,8 @@
    "painter": "g_loop",
    "at_s": 39.51,
    "shows": "a circular roller coaster loop next to a tall oval roller coaster loop",
-   "match": 0.3418,
-   "margin": 0.1518,
+   "match": 0.3387,
+   "margin": 0.1488,
    "share": 1.0,
    "closest_wrong": "circular arrows icon",
    "ok": true
@@ -49,10 +49,10 @@
   {
    "scene": 5,
    "painter": "g_payoff",
-   "at_s": 41.44,
-   "shows": "a roller coaster with the answer on a card",
-   "match": 0.2631,
-   "margin": 0.1095,
+   "at_s": 46.2,
+   "shows": "a roller coaster train going round a loop with the answer on a card",
+   "match": 0.2854,
+   "margin": 0.14,
    "share": 1.0,
    "closest_wrong": "circular arrows icon",
    "ok": true

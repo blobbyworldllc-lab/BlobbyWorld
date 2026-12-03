@@ -1,3 +1,3 @@
 # Re-render batch 2026-12-03-coaster (Gus Asks Why)
 
-- d20261203_coaster: Why don't roller coasters fall off the track upside down? — held back: not rendered or not reviewed — replaces live JGxT4vQaEFw
+- d20261203_coaster: Why don't roller coasters fall off the track upside down? — uploaded private g22f5GCd0OU — replaces live JGxT4vQaEFw

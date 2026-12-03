@@ -1,13 +1,13 @@
 {
  "id": "d20261203_coaster",
- "passed": false,
- "reviewed_at": "2026-12-03T02:04:50+00:00",
+ "passed": true,
+ "reviewed_at": "2026-12-03T02:37:52+00:00",
  "model": "gemini-3.5-flash",
  "code_qc": {
-  "duration_s": 48.8,
-  "audio_s": 48.79,
+  "duration_s": 52.5,
+  "audio_s": 52.48,
   "silent_gaps_at": [],
-  "lufs": -14.5,
+  "lufs": -14.4,
   "true_peak_db": -1.4,
   "black_segments": 0,
   "frozen_segments": 0,
@@ -24,31 +24,31 @@
     "start_s": 0,
     "end_s": 10,
     "score": 8,
-    "reason": "Engaging hook with dynamic visual loop animation and clear question."
+    "reason": "Engaging visual hook asking why roller coasters don't fall off loops upside down."
    },
    {
     "start_s": 10,
-    "end_s": 22,
+    "end_s": 20,
     "score": 9,
-    "reason": "Clear visual breakdown of up-stop wheel mechanics on the track."
+    "reason": "Clear mechanical diagram revealing road, side, and up-stop wheels."
    },
    {
-    "start_s": 22,
+    "start_s": 20,
     "end_s": 30,
     "score": 8,
-    "reason": "Relatable question with fun upside-down character visual."
+    "reason": "Explains how high speed keeps riders pressed into their seats upside down."
    },
    {
     "start_s": 30,
     "end_s": 40,
-    "score": 8,
-    "reason": "Interesting comparison between early circular loops and modern oval loops."
+    "score": 9,
+    "reason": "Interesting historical physics detail comparing harsh circle loops to modern oval loops."
    },
    {
     "start_s": 40,
-    "end_s": 48.8,
-    "score": 7,
-    "reason": "Clear visual payoff summary card and standard outro."
+    "end_s": 52.5,
+    "score": 8,
+    "reason": "Clear summary payoff and quick call to action."
    }
   ],
   "first_time_viewer": {
@@ -63,42 +63,38 @@
   },
   "tone": {
    "score": 10,
-   "notes": "Engaging, informative, and accessible tone."
+   "notes": "Fun, educational, and accessible tone that makes physics easy to understand."
   },
   "logic": {
    "score": 10,
    "flaws": []
   },
   "voice": {
-   "score": 9,
-   "notes": "Clear, natural pacing and clear pronunciation throughout."
+   "score": 10,
+   "notes": "Natural narration with good pauses and smooth delivery."
   },
   "must_fix": []
  },
  "evaluation": {
-  "passed": false,
-  "problems": [
-   "interest below 8 at 40-49s: 7"
-  ],
+  "passed": true,
+  "problems": [],
   "scores": {
    "facts": 10,
    "logic": 10,
    "first_time_viewer": 10,
    "render_qc": 10,
    "tone": 10,
-   "voice": 9,
+   "voice": 10,
    "interest": [
     8,
     9,
     8,
-    8,
-    7
+    9,
+    8
    ]
   }
  },
- "problems": [
-  "interest below 8 at 40-49s: 7"
- ],
+ "problems": [],
  "picture_check": {
   "passed": true,
   "problems": [],
@@ -108,8 +104,8 @@
     "painter": "g_loop",
     "at_s": 5.89,
     "shows": "a roller coaster train upside down at the top of a loop",
-    "match": 0.2924,
-    "margin": 0.1393,
+    "match": 0.2927,
+    "margin": 0.1422,
     "share": 1.0,
     "closest_wrong": "a cartoon face emoji",
     "ok": true
@@ -120,7 +116,7 @@
     "at_s": 15.93,
     "shows": "a diagram of roller coaster wheels gripping a rail from above, the side and below",
     "match": 0.3216,
-    "margin": 0.1719,
+    "margin": 0.1721,
     "share": 1.0,
     "closest_wrong": "an abstract symbol icon",
     "ok": true
@@ -130,8 +126,8 @@
     "painter": "g_loop",
     "at_s": 28.31,
     "shows": "an upside-down roller coaster car with riders pressed into their seats",
-    "match": 0.2761,
-    "margin": 0.1275,
+    "match": 0.2755,
+    "margin": 0.1265,
     "share": 1.0,
     "closest_wrong": "a cartoon face emoji",
     "ok": true
@@ -141,8 +137,8 @@
     "painter": "g_loop",
     "at_s": 39.51,
     "shows": "a circular roller coaster loop next to a tall oval roller coaster loop",
-    "match": 0.3418,
-    "margin": 0.1518,
+    "match": 0.3387,
+    "margin": 0.1488,
     "share": 1.0,
     "closest_wrong": "circular arrows icon",
     "ok": true
@@ -150,10 +146,10 @@
    {
     "scene": 5,
     "painter": "g_payoff",
-    "at_s": 41.44,
-    "shows": "a roller coaster with the answer on a card",
-    "match": 0.2631,
-    "margin": 0.1095,
+    "at_s": 46.2,
+    "shows": "a roller coaster train going round a loop with the answer on a card",
+    "match": 0.2854,
+    "margin": 0.14,
     "share": 1.0,
     "closest_wrong": "circular arrows icon",
     "ok": true

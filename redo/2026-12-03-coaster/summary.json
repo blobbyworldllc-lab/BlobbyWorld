@@ -2,12 +2,10 @@
  {
   "id": "d20261203_coaster",
   "title": "Why don't roller coasters fall off the track upside down?",
-  "passed": false,
-  "problems": [
-   "not rendered or not reviewed"
-  ],
-  "video_id": null,
-  "privacy": null,
+  "passed": true,
+  "problems": [],
+  "video_id": "g22f5GCd0OU",
+  "privacy": "private",
   "replaces": "JGxT4vQaEFw"
  }
 ]

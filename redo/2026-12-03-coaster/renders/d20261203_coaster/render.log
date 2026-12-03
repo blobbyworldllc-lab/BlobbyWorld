@@ -1,43 +1,38 @@
-[0;93m2026-12-03 02:25:12.089932080 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-03 02:34:08.909706286 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 narration done: 52.5s, 1575 frames (45s)
-frame 0/1575 (46s)
-frame 150/1575 (58s)
-frame 300/1575 (72s)
-frame 450/1575 (85s)
-frame 600/1575 (98s)
-frame 750/1575 (111s)
-frame 900/1575 (125s)
-frame 1050/1575 (139s)
-frame 1200/1575 (153s)
-frame 1350/1575 (172s)
-multiprocessing.pool.RemoteTraceback: 
-"""
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/pool.py", line 125, in worker
-    result = (True, func(*args, **kwds))
-                    ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/pool.py", line 48, in mapstar
-    return list(map(*args))
-           ^^^^^^^^^^^^^^^^
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/make_short.py", line 203, in render_frame
-    PAINTERS[sc["painter"]](c, st)
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/topics/generic.py", line 561, in painter
-    LY.end()
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/layout.py", line 114, in end
-    raise LayoutError(msg)
-layout.LayoutError: layout check failed in scene 4:g_payoff at t=6.27s (video 46.73s): payoff emoji is in the caption band y 176-330 [430,328-713,709]
-"""
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/make_short.py", line 462, in <module>
-    main()
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/make_short.py", line 439, in main
-    for i, (data, cc) in enumerate(pool.imap(render_frame, range(n_frames), chunksize=6)):
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/pool.py", line 423, in <genexpr>
-    return (item for chunk in result for item in chunk)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/pool.py", line 873, in next
-    raise value
-layout.LayoutError: layout check failed in scene 4:g_payoff at t=6.27s (video 46.73s): payoff emoji is in the caption band y 176-330 [430,328-713,709]
+frame 0/1575 (45s)
+frame 150/1575 (59s)
+frame 300/1575 (73s)
+frame 450/1575 (86s)
+frame 600/1575 (99s)
+frame 750/1575 (112s)
+frame 900/1575 (127s)
+frame 1050/1575 (141s)
+frame 1200/1575 (155s)
+frame 1350/1575 (173s)
+frame 1500/1575 (194s)
+{
+ "lufs": -14.4,
+ "true_peak_db": -1.4,
+ "black_segments": 0,
+ "probe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920
+   },
+   {
+    "codec_name": "aac"
+   }
+  ],
+  "format": {
+   "duration": "52.500000"
+  }
+ },
+ "duration_s": 52.49,
+ "under_60s": true,
+ "render_seconds": 223
+}
