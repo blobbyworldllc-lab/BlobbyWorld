@@ -1,0 +1,426 @@
+{
+ "date": "2026-12-03",
+ "day": "2026-12-03c",
+ "count_wanted": 6,
+ "model": "gemini-3.8-flash",
+ "candidates": [
+  {
+   "subject": "London Tower Bridge",
+   "question": "Why is London's Tower Bridge painted blue and white?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Spite House",
+   "question": "Why is there an ultra-skinny house in Alexandria built entirely out of pure spite?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sourdough bread",
+   "question": "How do sourdough starters survive without dying in the fridge?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a special loose pouch under their arm?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "superglue",
+   "question": "Why doesn't superglue stick inside the bottle?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Superglue is composed of cyanoacrylate monomers that remain liquid until exposed to water molecules.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Water vapor present on almost all everyday surfaces acts as a catalyst for cyanoacrylate polymerization.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Inside an unopened tube, moisture is completely excluded, keeping the liquid monomers stable.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When superglue touches surface moisture, it rapidly forms long polymer chains that lock two objects together in seconds.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "supersaturated sodium acetate",
+   "question": "How do instant hand warmers instantly turn liquid into solid hot ice?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Instant hand warmers contain a supersaturated solution of sodium acetate and water.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Clicking the internal metal disc introduces microscopic nucleation sites that trigger rapid crystallization and exothermic heat release.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Instant hand warmers contain a supersaturated solution of sodium acetate and water.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Clicking the internal metal disc introduces microscopic nucleation sites that trigger rapid crystallization and exothermic heat release.",
+     "reason": "fetch failed: ConnectionError"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "superball toys",
+   "question": "Why do Zectron superballs bounce so crazy high?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The provided text does not contain information about Zectron superballs bouncing high.",
+     "core": true,
+     "reason": "names no fetched page"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "saved by the bell",
+   "question": "Why do people say saved by the bell?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": " me expression saved by the bell originated as late 19th-century boxing slang.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "In boxing, if a fighter is down when the bell sounds to end the round, they are granted time to rest and avoid immediate defeat.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The myth linking the phrase to safety bells placed in 19th-century coffins has no historical backing as the phrase's source.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The idiom transitioned into general English during the early 20th century to mean rescued from difficulty by a timely intervention.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "baker's dozen",
+   "question": "Why does a baker's dozen mean 13 instead of 12?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "barbecue origin",
+   "question": "Why is the word barbecue derived from a Caribbean wooden cooking frame?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "airplane bleed holes",
+   "question": "Why do airplane windows have a tiny hole at the bottom?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The provided pages do not contain information explaining why airplane windows have a tiny hole at the bottom.",
+     "core": true,
+     "reason": "quote not found in the page text"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "hydroelectric dam overflow",
+   "question": "Why do some dams have giant circular holes in the water?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "airplane cabin doors",
+   "question": "Why do airplane doors stay sealed shut so tightly at high altitudes?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do humans get goosebumps when we are cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Goosebumps are caused by tiny muscles called arrector pili pulling hair follicles upright.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "In furry animals, this reaction traps air to provide extra insulation against the cold.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "When animals are frightened, fluffing their fur makes them appear larger to frighten predators.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Humans inherited this involuntary reflex even though we no longer have thick coats of hair.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "mammatus clouds",
+   "question": "Why do some storm clouds look like upside-down bubbles?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Bodie ghost town",
+   "question": "Why was an entire California ghost town left completely full of personal belongings?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Bodie is a genuine California gold-mining ghost town where visitors can walk down deserted streets.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "In 1875, a mine cave-in revealed a rich vein of ore.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The town is named after W.S. Body who discovered small amounts of gold in hills north of Mono Lake.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Mining officially ceased in Bodie in 1942.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "By 1879, the town had grown to over 250 buildings and 10,000 residents.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "flying snakes",
+   "question": "How do flying snakes launch themselves off trees and glide through the air?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Flying snakes flatten their bodies from a circular cross-section into a concave airfoil shape when airborne.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "By undulating their bodies in the air, flying snakes can glide distances of 100 feet or more between trees.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Flying snakes flatten their bodies from a circular cross-section into a concave airfoil shape when airborne.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "By undulating their bodies in the air, flying snakes can glide distances of 100 feet or more between trees.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "How do fallen trees turn completely into solid stone over millions of years?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Over 200 million years ago, the logs washed into an ancient river system and were buried deep by massive amounts of sediment and debris that cut off oxygen.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Petrified wood found in the park and the surrounding region is made up of almost solid quartz.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Impurities in the quartz like iron, carbon, and manganese produce a rainbow of colors.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Large jewel-like crystals of clear quartz, purple amethyst, yellow citrine, and smoky quartz formed in cracks left by crushing or decay.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Starting about 60 million years ago during the gradual uplifting of the Colorado Plateau, the buried petrified trees broke like glass rods.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Most of the petrified trees have been given the scientific name Araucarioxylon arizonicum.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "sea otters holding hands",
+   "question": "Why do sea otters hold hands while they sleep?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    },
+    {
+     "claim": "Unlike other marine mammals, the sea otter does not have a thick layer of blubber.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "To stay warm in chilly ocean waters, they have the world's densest fur.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A single sea otter eats about a quarter of their body weight each day.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "An otter's coat has pockets of loose skin under each forearm used to stash prey during a dive.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "There is only one fully aquatic otter species, which is the sea otter.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The southern sea otter is the smallest marine mammal in North America.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "silkworm silk",
+   "question": "How do silkworms turn liquid inside their bodies into strong silk thread?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  }
+ ],
+ "made": [],
+ "status": "planned",
+ "gemini_calls": 29,
+ "backlog": 0
+}
