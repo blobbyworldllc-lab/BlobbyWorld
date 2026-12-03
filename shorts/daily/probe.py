@@ -11,7 +11,7 @@ import requests
 from .common import source_allowed
 from .search import UA, Searcher, _bing_links, _yahoo_links
 
-SUBJECTS = ["golf ball dimples", "goosebumps", "petrified wood"]
+SUBJECTS = ["golf ball dimples", "goosebumps", "sea otters holding hands"]
 SITE_SEARCH = {
     "loc": "https://www.loc.gov/search/?fo=json&q=",
     "medlineplus": "https://wsearch.nlm.nih.gov/ws/query?db=healthTopics&term=",
@@ -37,8 +37,9 @@ def main():
                       f"{sum(source_allowed(u) for u in links)} allowed: {[u for u in links if source_allowed(u)][:3]}")
             except Exception as e:
                 print(f"{subj} | {name}: {type(e).__name__}")
-        refs = Searcher(log=print).wiki_refs(subj)
-        print(f"{subj} | wikipedia refs: {len(refs)} allowed: {refs[:4]}")
+        srch = Searcher(log=print)
+        print(f"{subj} | find: {srch.find('Why ' + subj + '?', subj, '')}")
+        print(f"{subj} | for_claim: {srch.for_claim(subj + ' facts', subj)}")
         for name, url in SITE_SEARCH.items():
             try:
                 r = s.get(url + quote_plus(subj), timeout=15)

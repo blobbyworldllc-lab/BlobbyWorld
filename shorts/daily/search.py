@@ -66,6 +66,11 @@ def _bing_links(html: str) -> list[str]:
     return [t for t in (_bing_target(unescape(u)) for u in hrefs) if t]
 
 
+# Dec 3 probe: Yahoo and Bing answer GitHub's runners, but their top 10 for "golf ball dimples" or
+# "goosebumps" holds no allowed site at all (shops, blogs, Wikipedia). Asking for trusted domains fixes that.
+TRUSTED = "(site:.gov OR site:.edu OR site:si.edu OR site:britannica.com OR site:nationalgeographic.com)"
+
+
 def _clean(url: str) -> str:
     p = urlparse(url)
     return p._replace(fragment="").geturl()
@@ -132,8 +137,9 @@ class Searcher:
 
     def find(self, question: str, subject: str = "", answer: str = "", limit: int = 5) -> list[str]:
         queries = [question.strip()]
-        for q in (keywords(subject, answer), (keywords(subject) + " facts").strip()):
-            if q and q not in queries:
+        for q in (f"{keywords(subject, answer)} {TRUSTED}", f"{keywords(question)} {TRUSTED}",
+                  keywords(subject, answer), (keywords(subject) + " facts").strip()):
+            if q.strip() and q not in queries:
                 queries.append(q)
         out: list[str] = []
         per_host: dict[str, int] = {}
@@ -164,7 +170,7 @@ class Searcher:
     def for_claim(self, claim: str, subject: str = "", limit: int = 4) -> list[str]:
         """Pages that may state one fact, for a second source (two-source batches). Same allow list; the
         fact check still has to find the exact sentence on the page."""
-        q = keywords(subject, claim, limit=8)
+        q = f"{keywords(subject, claim, limit=8)} {TRUSTED}"
         out: list[str] = []
         for name, url, parse in (("yahoo", "https://search.yahoo.com/search?p=", _yahoo_links),
                                  ("bing", "https://www.bing.com/search?count=20&q=", _bing_links)):
