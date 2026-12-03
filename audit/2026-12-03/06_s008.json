@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "s008_hook",
+   "at_s": 5.63,
+   "shows": "How do rangers in Yellowstone know when Old Faithful will blow? And no, it's not every hour.",
+   "match": 0.2584,
+   "margin": 0.0643,
+   "share": 0.998,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "s008_pipe",
+   "at_s": 19.33,
+   "shows": "Underground, water gets hotter than boiling. But the weight above keeps it from boiling. Near the top, the pipe narrows.",
+   "match": 0.3845,
+   "margin": 0.2849,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "s008_pipe",
+   "at_s": 22.65,
+   "shows": "Steam forms, pressure builds, and... whoosh! Sometimes more than 180 feet high.",
+   "match": 0.3204,
+   "margin": 0.1961,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "s008_gaps",
+   "at_s": 30.23,
+   "shows": "The real gap? Usually about an hour to two hours. So which will it be?",
+   "match": 0.3137,
+   "margin": 0.1623,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "s008_trick",
+   "at_s": 38.86,
+   "shows": "Rangers time the eruption itself. A short one uses less water and heat, so the next comes sooner. A long one? Go get a snack.",
+   "match": 0.2525,
+   "margin": 0.1513,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "s008_score",
+   "at_s": 40.34,
+   "shows": "Nine times out of ten, they're right within ten minutes.",
+   "match": 0.3757,
+   "margin": 0.2468,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 8,
+   "painter": "s008_wrap",
+   "at_s": 49.0,
+   "shows": "Not hourly, but steady enough that an 1870 expedition named it Old Faithful.",
+   "match": 0.3642,
+   "margin": 0.2354,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "Old Faithful"
+}

@@ -1,0 +1,109 @@
+{
+ "passed": false,
+ "problems": [
+  "scene 9 (gag) at 49.4s doesn't show what is said (\"They just... didn't paint it. Bold.\"); looks more like 'a cartoon boy in a sailor uniform standing alone'"
+ ],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "hook",
+   "at_s": 4.37,
+   "shows": "Why is every lighthouse on North Carolina's Outer Banks dressed differently? Sailors' lives depended on it.",
+   "match": 0.3451,
+   "margin": 0.1472,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "map",
+   "at_s": 16.73,
+   "shows": "Sailors call it the Graveyard of the Atlantic.",
+   "match": 0.229,
+   "margin": 0.1494,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "deck",
+   "at_s": 19.93,
+   "shows": "You're the captain. It's pitch black. Every tower looks the same. Which one is it?",
+   "match": 0.3044,
+   "margin": 0.1237,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "codes",
+   "at_s": 24.78,
+   "shows": "The trick? Each one got its own blink. Hatteras: one flash every seven and a half seconds. Lookout: one every fifteen. Bodie Island? Blink, blink... then dark.",
+   "match": 0.4347,
+   "margin": 0.2916,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "chart",
+   "at_s": 33.58,
+   "shows": "Time the gap. Check your chart. That's Hatteras. Now you know where you are.",
+   "match": 0.3493,
+   "margin": 0.1858,
+   "share": 1.0,
+   "closest_wrong": "a purple devil face emoji",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "day",
+   "at_s": 40.09,
+   "shows": "By day, the lights were off. So which one?",
+   "match": 0.2665,
+   "margin": 0.0218,
+   "share": 0.898,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 8,
+   "painter": "paint",
+   "at_s": 46.03,
+   "shows": "Paint. Hatteras got spirals. Lookout got diamonds. Bodie Island got stripes. And Currituck? Plain red brick.",
+   "match": 0.3588,
+   "margin": 0.2304,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 9,
+   "painter": "gag",
+   "at_s": 49.39,
+   "shows": "They just... didn't paint it. Bold.",
+   "match": 0.1599,
+   "margin": -0.0565,
+   "share": 0.003,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": false
+  },
+  {
+   "scene": 10,
+   "painter": "wrap",
+   "at_s": 53.89,
+   "shows": "Paint for the day, a blink for the night. Every lighthouse is basically wearing a name tag.",
+   "match": 0.3311,
+   "margin": 0.1872,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "lighthouses"
+}

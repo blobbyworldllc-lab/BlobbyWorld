@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "s011_hook",
+   "at_s": 3.87,
+   "shows": "Why are flamingos so pink? Weird part: they aren't born that way.",
+   "match": 0.3179,
+   "margin": 0.156,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "s011_chick",
+   "at_s": 13.26,
+   "shows": "Flamingo chicks hatch grey and fluffy, with straight bills. So where does the pink come from?",
+   "match": 0.282,
+   "margin": 0.1155,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "s011_eat",
+   "at_s": 23.22,
+   "shows": "Lunch. Eaten upside down. They strain algae and tiny brine shrimp out of the water. Both are full of carotenoids, the same pigments that make carrots orange and tomatoes red.",
+   "match": 0.2533,
+   "margin": 0.0922,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "s011_turn",
+   "at_s": 29.47,
+   "shows": "Their bodies turn those pigments into pink feathers. Going fully pink takes a couple of years or more.",
+   "match": 0.2689,
+   "margin": 0.11,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "s011_gag",
+   "at_s": 35.33,
+   "shows": "So if Gus eats a mountain of carrots and stands on one leg... Nope. Still not a flamingo.",
+   "match": 0.2379,
+   "margin": 0.0443,
+   "share": 0.983,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "s011_parents",
+   "at_s": 43.07,
+   "shows": "Plot twist: parents feed their chicks crop milk, and fade until they're nearly white. The pink comes back once the chicks feed themselves.",
+   "match": 0.2409,
+   "margin": 0.0812,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "s011_wrap",
+   "at_s": 45.54,
+   "shows": "And brighter birds tend to have better luck finding a mate. Some even rub pigment onto their feathers, like makeup. Flamingos really are what they eat.",
+   "match": 0.2863,
+   "margin": 0.1465,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "flamingos"
+}

@@ -1,0 +1,65 @@
+{
+ "passed": false,
+ "problems": [
+  "scene 3 (g_labels) at 20.7s doesn't show what is said ('It is hard to believe with names like Steel Vengeance. The f'); looks more like 'a purple devil face emoji'"
+ ],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "g_hook",
+   "at_s": 4.71,
+   "shows": "You go upside down and your stomach drops. So why don't roller coasters fall off the track?",
+   "match": 0.3011,
+   "margin": 0.1668,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "g_myth",
+   "at_s": 14.0,
+   "shows": "You might think those loops are perfect circles. They are actually never perfectly circular.",
+   "match": 0.4274,
+   "margin": 0.2428,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "g_labels",
+   "at_s": 20.73,
+   "shows": "It is hard to believe with names like Steel Vengeance. The first roller coasters in America were built for a reason.",
+   "match": 0.2007,
+   "margin": -0.146,
+   "share": 0.0,
+   "closest_wrong": "a purple devil face emoji",
+   "ok": false
+  },
+  {
+   "scene": 4,
+   "painter": "g_gag",
+   "at_s": 27.48,
+   "shows": "They were initially developed as a distraction from Satan's temptations. I mostly just got a popcorn snack.",
+   "match": 0.3219,
+   "margin": 0.1096,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "g_payoff",
+   "at_s": 29.36,
+   "shows": "Centripetal force is what keeps riders from falling out of a roller coaster while it is upside down.",
+   "match": 0.3564,
+   "margin": 0.1772,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "roller coaster (old, public)"
+}

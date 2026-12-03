@@ -1,0 +1,76 @@
+{
+ "passed": false,
+ "problems": [
+  "scene 6 (g_gag) at 37.7s doesn't show what is said ('Imagine trying to build a dam that many times. Nature is stu'); looks more like 'a cartoon face emoji'"
+ ],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "g_hook",
+   "at_s": 5.35,
+   "shows": "That giant crack in the earth looks like it took forever. How did Arizona's Grand Canyon get so deep?",
+   "match": 0.1652,
+   "margin": 0.0197,
+   "share": 0.755,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "g_chain",
+   "at_s": 19.16,
+   "shows": "The secret is a river doing heavy lifting over time. It all started 5-6 million years ago.",
+   "match": 0.3169,
+   "margin": 0.1382,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "g_stat",
+   "at_s": 24.44,
+   "shows": "When floods hit, the Colorado River flows in a massive way. It can hit 300,000 cubic feet per second.",
+   "match": 0.3171,
+   "margin": 0.1792,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "g_timeline",
+   "at_s": 29.79,
+   "shows": "Volcanoes even tried to stop it. Lava cascaded over the North Rim and blocked the river at least 13 times.",
+   "match": 0.2787,
+   "margin": 0.1172,
+   "share": 1.0,
+   "closest_wrong": "a purple devil face emoji",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "g_gag",
+   "at_s": 37.71,
+   "shows": "Imagine trying to build a dam that many times. Nature is stubborn.",
+   "match": 0.1039,
+   "margin": -0.0534,
+   "share": 0.004,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": false
+  },
+  {
+   "scene": 7,
+   "painter": "g_payoff",
+   "at_s": 41.74,
+   "shows": "So that is how the canyon carved its way down. Pure downcutting.",
+   "match": 0.2097,
+   "margin": 0.0346,
+   "share": 0.963,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "Dec 1 batch #1"
+}

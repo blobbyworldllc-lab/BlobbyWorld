@@ -1,0 +1,74 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "s009_hook",
+   "at_s": 2.27,
+   "shows": "Rocks don't have legs. So how did this one in Death Valley slide across the desert?",
+   "match": 0.2323,
+   "margin": 0.0289,
+   "share": 0.898,
+   "closest_wrong": "an empty blue sky over a city skyline",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "s009_mystery",
+   "at_s": 19.8,
+   "shows": "Some of these rocks weigh up to seven hundred pounds. How they move has been a mystery since the 1940s.",
+   "match": 0.2559,
+   "margin": 0.1151,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "s009_pond",
+   "at_s": 27.74,
+   "shows": "Here's the trick. On rare winters, rain makes a pond just a few inches deep. At night it freezes into ice thinner than a window pane.",
+   "match": 0.3053,
+   "margin": 0.13,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "s009_push",
+   "at_s": 36.15,
+   "shows": "When the sun comes out, it cracks the ice into big floating sheets. A gentle breeze pushes them, and they bulldoze the rocks across the slick mud.",
+   "match": 0.3439,
+   "margin": 0.1966,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "s009_gps",
+   "at_s": 48.84,
+   "shows": "How do we know? Scientists brought their own rocks, with GPS inside, and waited. And waited... Then in December 2013, more than sixty rocks moved at once. Seen and recorded for the first time.",
+   "match": 0.3465,
+   "margin": 0.249,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "s009_wrap",
+   "at_s": 51.32,
+   "shows": "Not monster winds. Thin ice, a light breeze, and patience. Just please don't move the rocks.",
+   "match": 0.3364,
+   "margin": 0.2047,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "Death Valley rocks"
+}

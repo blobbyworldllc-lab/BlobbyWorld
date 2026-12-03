@@ -1,0 +1,65 @@
+{
+ "passed": false,
+ "problems": [
+  "scene 5 (g_payoff) at 26.7s doesn't show what is said ('That is how nature makes square scat.'); looks more like 'an abstract symbol icon'"
+ ],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "g_hook",
+   "at_s": 5.51,
+   "shows": "You probably think all animal poop is round or log-shaped. So why do wombats poop in cubes?",
+   "match": 0.3195,
+   "margin": 0.1389,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "g_stat",
+   "at_s": 12.0,
+   "shows": "A bare-nosed wombat can poop up to one hundred cubes in a single day.",
+   "match": 0.2899,
+   "margin": 0.1156,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "g_chain",
+   "at_s": 19.59,
+   "shows": "Their intestines are an impressive thirty-three feet long. Stiff and elastic parts contract at different speeds to shape the dung.",
+   "match": 0.2091,
+   "margin": 0.0265,
+   "share": 0.878,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "g_gag",
+   "at_s": 25.37,
+   "shows": "No, they don't use tiny plastic molds. I checked.",
+   "match": 0.2107,
+   "margin": 0.0237,
+   "share": 0.842,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "g_payoff",
+   "at_s": 26.67,
+   "shows": "That is how nature makes square scat.",
+   "match": 0.1236,
+   "margin": -0.0191,
+   "share": 0.112,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": false
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "wombat cubes"
+}

@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "g_hook",
+   "at_s": 4.99,
+   "shows": "Sit in the bath long enough and your fingers turn into raisins. But why does your skin wrinkle in water?",
+   "match": 0.2228,
+   "margin": 0.0684,
+   "share": 0.999,
+   "closest_wrong": "a yellow smiley face emoji",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "g_myth",
+   "at_s": 11.02,
+   "shows": "Easy. Your skin is a sponge and it's full. Nope. Wrinkling is an active process, not just skin absorbing water.",
+   "match": 0.3142,
+   "margin": 0.1774,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "g_chain",
+   "at_s": 20.94,
+   "shows": "Your nervous system does it. It makes tiny blood vessels under your skin squeeze, so the skin folds up.",
+   "match": 0.294,
+   "margin": 0.1495,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "g_stat",
+   "at_s": 27.48,
+   "shows": "But why would your body bother? Scientists at Newcastle University soaked people's hands for 30 minutes.",
+   "match": 0.2213,
+   "margin": 0.0955,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "g_gag",
+   "at_s": 33.08,
+   "shows": "Then they handed them wet marbles. Best science homework ever.",
+   "match": 0.2077,
+   "margin": 0.0496,
+   "share": 0.985,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "g_compare",
+   "at_s": 39.34,
+   "shows": "Smooth fingers against wrinkly fingers, both grabbing wet marbles. Who wins? Wrinkly fingers moved the wet marbles 12 percent faster.",
+   "match": 0.3527,
+   "margin": 0.1896,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "g_payoff",
+   "at_s": 44.33,
+   "shows": "But with dry marbles, the wrinkles made no difference. So the wrinkles may work like treads on a tire, letting water run away. So those raisin fingers are really grip mode.",
+   "match": 0.2533,
+   "margin": 0.1063,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "wrinkly fingers (queued for 3 AM)"
+}

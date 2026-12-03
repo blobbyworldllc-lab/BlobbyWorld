@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "g_hook",
+   "at_s": 3.16,
+   "shows": "Comets have glowing tails. Why do comets always point away from the sun?",
+   "match": 0.39,
+   "margin": 0.2242,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "g_stat",
+   "at_s": 12.16,
+   "shows": "They are leftovers from around 4.6 billion years ago.",
+   "match": 0.249,
+   "margin": 0.0879,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "g_labels",
+   "at_s": 13.25,
+   "shows": "Known as dirty snowballs, they consist mostly of ice.",
+   "match": 0.24,
+   "margin": 0.0718,
+   "share": 0.999,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "g_chain",
+   "at_s": 19.54,
+   "shows": "As a comet nears the Sun, it warms and develops a coma.",
+   "match": 0.3895,
+   "margin": 0.2162,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "g_gag",
+   "at_s": 21.64,
+   "shows": "I offered them my shades, but they melted.",
+   "match": 0.232,
+   "margin": 0.0361,
+   "share": 0.973,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "g_compare",
+   "at_s": 23.23,
+   "shows": "Comets actually have a dust tail and an ion gas tail.",
+   "match": 0.3219,
+   "margin": 0.1417,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "g_payoff",
+   "at_s": 27.49,
+   "shows": "Sunlight pressure and solar wind blow them away.",
+   "match": 0.3866,
+   "margin": 0.2609,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "Dec 1 batch #7"
+}

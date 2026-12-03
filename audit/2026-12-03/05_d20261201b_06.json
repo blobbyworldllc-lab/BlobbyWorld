@@ -1,0 +1,74 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "g_hook",
+   "at_s": 8.0,
+   "shows": "You can visit Arizona's Petrified Forest and touch actual solid stone trees. So how do ancient trees turn completely into solid rock?",
+   "match": 0.2317,
+   "margin": 0.1216,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "g_timeline",
+   "at_s": 21.84,
+   "shows": "Over 200 million years ago, logs washed into an ancient river system. They were buried by massive amounts of sediment.",
+   "match": 0.2631,
+   "margin": 0.0759,
+   "share": 0.999,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "g_chain",
+   "at_s": 31.89,
+   "shows": "Minerals and silica absorbed into the porous wood over time. They crystallized within the cellular structure and replaced the organic material.",
+   "match": 0.2981,
+   "margin": 0.1295,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "g_stat",
+   "at_s": 37.74,
+   "shows": "Ground water slowly filled the cell spaces with minerals that hardened.",
+   "match": 0.2298,
+   "margin": 0.0592,
+   "share": 0.997,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "g_gag",
+   "at_s": 45.22,
+   "shows": "They broke like glass rods during the uplifting of the Colorado Plateau. Try putting that in your wooden vase.",
+   "match": 0.2223,
+   "margin": 0.0127,
+   "share": 0.743,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "g_payoff",
+   "at_s": 46.93,
+   "shows": "Impurities in the quartz such as iron, carbon, and manganese created a rainbow.",
+   "match": 0.2718,
+   "margin": 0.1124,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "Petrified Forest"
+}

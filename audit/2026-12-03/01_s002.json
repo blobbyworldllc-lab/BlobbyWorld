@@ -1,0 +1,74 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "s002_hook",
+   "at_s": 4.79,
+   "shows": "Why do sailors say port and starboard instead of left and right? Blame a giant oar.",
+   "match": 0.3641,
+   "margin": 0.1467,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "s002_turn",
+   "at_s": 15.05,
+   "shows": "Here's the problem with left. Turn around, and it's on the other side. Port and starboard never change. Face the front: port is left, starboard is right.",
+   "match": 0.395,
+   "margin": 0.2423,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "s002_oar",
+   "at_s": 26.17,
+   "shows": "Long ago, boats steered with a big oar. Most sailors were right-handed, so the oar went on the right. The steering side. In Old English, that became starboard.",
+   "match": 0.292,
+   "margin": 0.1619,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "s002_dock",
+   "at_s": 30.69,
+   "shows": "Then boats got bigger, and so did the oar. Good luck docking with that. So they tied up on the other side, the loading side. Larboard.",
+   "match": 0.2779,
+   "margin": 0.135,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "s002_gag",
+   "at_s": 42.49,
+   "shows": "Now shout that in a storm. Larboard! Starboard! Yeah. Way too close. So larboard became port, the side that faced the port.",
+   "match": 0.3586,
+   "margin": 0.145,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "s002_lights",
+   "at_s": 47.59,
+   "shows": "Today, ships at night show a red light on port and a green light on starboard. Your left moves. Port never does.",
+   "match": 0.4029,
+   "margin": 0.2521,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "port and starboard"
+}

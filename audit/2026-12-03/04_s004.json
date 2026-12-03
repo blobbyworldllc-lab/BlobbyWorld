@@ -1,0 +1,76 @@
+{
+ "passed": false,
+ "problems": [
+  "scene 5 (s004_years) at 34.8s doesn't show what is said ('Then air and water slowly went to work. It took about thirty'); looks more like 'a cartoon boy in a sailor uniform standing alone'"
+ ],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "s004_hook",
+   "at_s": 3.85,
+   "shows": "Why is New York's Statue of Liberty green? Here's a clue: this penny.",
+   "match": 0.3697,
+   "margin": 0.1788,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "s004_copper",
+   "at_s": 14.26,
+   "shows": "Her skin is copper, the metal that makes a penny shine. And it's only as thick as two pennies stacked. That's 176,000 pounds of copper!",
+   "match": 0.3308,
+   "margin": 0.1829,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "s004_brown",
+   "at_s": 27.84,
+   "shows": "In 1886, she was shiny brown, like a brand new penny. Fresh. Shiny. Very not green.",
+   "match": 0.2516,
+   "margin": 0.0731,
+   "share": 0.999,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "s004_years",
+   "at_s": 34.82,
+   "shows": "Then air and water slowly went to work. It took about thirty years to turn her fully green. Same metal, same magic.",
+   "match": 0.208,
+   "margin": -0.0321,
+   "share": 0.039,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": false
+  },
+  {
+   "scene": 6,
+   "painter": "s004_shield",
+   "at_s": 36.58,
+   "shows": "And that green isn't damage. It's a patina, a coat that protects the copper underneath.",
+   "match": 0.3311,
+   "margin": 0.2165,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "s004_wrap",
+   "at_s": 47.28,
+   "shows": "A gift from the people of France... engineered by Eiffel's company. Yes, that Eiffel. And she grew her own raincoat.",
+   "match": 0.4076,
+   "margin": 0.2688,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "Statue of Liberty"
+}

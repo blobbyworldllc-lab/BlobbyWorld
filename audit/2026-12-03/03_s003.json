@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "s003_hook",
+   "at_s": 3.31,
+   "shows": "Why is San Francisco's Golden Gate Bridge orange? Shouldn't it be gold?",
+   "match": 0.333,
+   "margin": 0.1259,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "s003_strait",
+   "at_s": 24.19,
+   "shows": "The Golden Gate isn't the bridge. It's the water. Explorer John Fremont named this strait in 1846... two years before gold was found in California.",
+   "match": 0.346,
+   "margin": 0.1902,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "s003_gag",
+   "at_s": 26.86,
+   "shows": "So no, there's no gold in the bridge. I checked.",
+   "match": 0.331,
+   "margin": 0.1102,
+   "share": 1.0,
+   "closest_wrong": "a cartoon boy in a sailor uniform standing alone",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "s003_primer",
+   "at_s": 33.42,
+   "shows": "The orange started as primer, the rust-fighting first coat on the steel. Architect Irving Morrow saw it and loved it.",
+   "match": 0.2561,
+   "margin": 0.1438,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "s003_tests",
+   "at_s": 38.77,
+   "shows": "Other colors? Black? Ugly. Silver? It made the towers look tiny.",
+   "match": 0.3798,
+   "margin": 0.2571,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "s003_why",
+   "at_s": 43.96,
+   "shows": "So he went with International Orange. It blends with the hills and pops against the sea and sky.",
+   "match": 0.2452,
+   "margin": 0.1259,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 8,
+   "painter": "s003_paint",
+   "at_s": 52.85,
+   "shows": "And it never stops. Salty air is rough on steel, so 28 painters keep touching it up. Golden name. Orange bridge.",
+   "match": 0.3529,
+   "margin": 0.2226,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "Golden Gate"
+}

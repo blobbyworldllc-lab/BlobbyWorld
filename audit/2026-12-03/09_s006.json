@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "s006_hook",
+   "at_s": 3.77,
+   "shows": "Why does the Pentagon in Virginia have five sides? Why not a nice, normal square?",
+   "match": 0.339,
+   "margin": 0.2049,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "s006_locator",
+   "at_s": 13.79,
+   "shows": "It's in Arlington, Virginia, right next to Washington, D.C.",
+   "match": 0.3404,
+   "margin": 0.2101,
+   "share": 1.0,
+   "closest_wrong": "a yellow smiley face emoji",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "s006_rush",
+   "at_s": 17.95,
+   "shows": "July 1941. The military needs one giant office. Room for forty thousand workers. And the plan is due Monday!",
+   "match": 0.3632,
+   "margin": 0.2397,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "s006_land",
+   "at_s": 26.1,
+   "shows": "The land they picked was boxed in by five roads. So: a square, with one corner snipped off. Five sides. Done in a weekend.",
+   "match": 0.379,
+   "margin": 0.1824,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "s006_move",
+   "at_s": 37.77,
+   "shows": "Then, a problem: it would block the view from Arlington Cemetery to Washington. So President Roosevelt moved it about three quarters of a mile south. And kept the five sides anyway!",
+   "match": 0.3834,
+   "margin": 0.2572,
+   "share": 1.0,
+   "closest_wrong": "an empty blue sky over a city skyline",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "s006_stats",
+   "at_s": 46.79,
+   "shows": "It went up in just sixteen months. Seventeen and a half miles of corridors. Yet the farthest walk inside takes about seven minutes.",
+   "match": 0.3408,
+   "margin": 0.1624,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "s006_wrap",
+   "at_s": 53.48,
+   "shows": "Five roads gave it five sides. Move it? Still five sides. Ta-da!",
+   "match": 0.2736,
+   "margin": 0.122,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k",
+ "label": "Pentagon"
+}
