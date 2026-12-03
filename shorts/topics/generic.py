@@ -1145,6 +1145,26 @@ def g_gag(c, st):
             star(c, gx + 150 * math.cos(a), gy2 - 40 + 40 * math.sin(a), 20, YELLOW, alpha=0.95, rot=st.T * 4)
 
 
+def _payoff_loop(c, st, ex, ey, k):
+    """A small loop with a 3-car train going round, in the payoff emoji's place (used by coaster payoffs)."""
+    a, b, sc_ = 215, 300, 0.55 * k
+    LY.add(c, "payoff emoji", "emoji", ex - (a + 30) * 0.55, ey - (b + 30) * 0.55, ex + (a + 30) * 0.55,
+           ey + (b + 30) * 0.55)
+    if sc_ <= 0.01:
+        return
+    c.save()
+    c.translate(ex, ey)
+    c.scale(sc_, sc_)
+    _track(c, [(-a - 140, b), (0, b)])
+    _track(c, _loop_pts(0, 0, a, b))
+    _track(c, [(0, b), (a + 140, b)])
+    u = frac(st.t / st.sc.get("lap", 2.6) + 0.35)
+    for j in range(3):
+        x, y, ang, _ = _loop_lap(frac(u - j * 0.035), 0, 0, a, b, -a - 160, a + 160)
+        _car(c, x, y, ang, 0.95, st.T + j)
+    c.restore()
+
+
 @checked
 def g_payoff(c, st):
     """{"emoji", "answer"}: the answer in one short line on a card; Gus gives a thumbs up; confetti."""
@@ -1158,7 +1178,10 @@ def g_payoff(c, st):
         pe = (st.t - 0.1) / 0.5
         if pe > 0:
             rot = -0.8 * (1 - back_out(pe)) + 0.06 * math.sin(st.T * 1.7)
-            emo(c, sc["emoji"], EX, EY + 9 * math.sin(st.T * 2.1), ES, p=pe, rot=rot, name="payoff emoji")
+            if sc.get("loop"):                                       # drawn coaster still looping behind the answer
+                _payoff_loop(c, st, EX, EY + 9 * math.sin(st.T * 2.1), min(1.0, back_out(pe)))
+            else:
+                emo(c, sc["emoji"], EX, EY + 9 * math.sin(st.T * 2.1), ES, p=pe, rot=rot, name="payoff emoji")
         cue_at(st, 0.1, "pop")
         p = (st.t - ta) / 0.4
         lines, size = wrap2(c, sc["answer"], 70, CW_MAX - 110)
