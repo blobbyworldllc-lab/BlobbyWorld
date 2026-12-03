@@ -1,34 +1,12 @@
 {
- "batch": "2026-12-02b",
+ "batch": "2026-12-03-coaster",
  "channel": "Gus Asks Why",
  "items": [
   {
-   "id": "s001b",
-   "script": "channel/scripts/s001b_lighthouses_nc.json",
-   "replaces": "AQsK47D1n6U"
-  },
-  {
-   "id": "s007",
-   "script": "channel/scripts/s007_hawaii_line.json",
-   "replaces": null
-  },
-  {
-   "id": "s010",
-   "script": "channel/scripts/s010_crater_lake.json",
-   "replaces": null
-  },
-  {
-   "id": "d20261201b_01",
-   "script": "channel/scripts/daily/2026-12-01b/d20261201b_01.json",
-   "replaces": null,
-   "from_run": "46677037801"
-  },
-  {
-   "id": "d20261201b_07",
-   "script": "channel/scripts/daily/2026-12-01b/d20261201b_07.json",
-   "replaces": null,
-   "from_run": "46677037801"
+   "id": "d20261203_coaster",
+   "script": "channel/scripts/daily/2026-12-03/d20261203_coaster.json",
+   "replaces": "JGxT4vQaEFw"
   }
  ],
- "try": 2
+ "try": 1
 }

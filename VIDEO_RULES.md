@@ -84,3 +84,12 @@ that breaks one does not pass.
     first-time-viewer agent answers "where is this?" from the video alone, never the title or description;
     if it can't, or isn't sure, the video fails and is fixed before it goes to the owner.
 
+22. **Every picture shows what is said (owner, 2 Dec 2026).** The roller coaster Short talked about loops and
+    riders upside down while the screen showed a face. Never again: (a) every story scene's script carries a
+    `shows` line, what the picture must show, in words that match the scene's own lines; (b) no scene's only
+    art may be a face emoji or an abstract symbol (arrows, marks), and no two story scenes reuse the same main
+    picture; when no emoji shows the subject, draw it (as `g_loop` draws the coaster). (c) After every render,
+    the picture check (`shorts/daily/picture_check.py`) takes frames from each scene and scores them with a
+    free image-text model (OpenCLIP, on the GitHub runner, no API) against what is said and against "wrong
+    picture" texts (a face, a symbol, an empty sky, Gus alone). A scene that doesn't clearly win fails the
+    Short; review.py runs it before Gemini and fails closed, so a failed or unrun check blocks upload.
