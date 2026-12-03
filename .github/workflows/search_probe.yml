@@ -1,0 +1,22 @@
+name: search probe (one-off, read only)
+# Push channel/search_probe.json to check which free search sites answer GitHub's runners. No schedule.
+on:
+  push:
+    branches: [shorts-hunt]
+    paths: ["channel/search_probe.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: shorts
+  PYTHONUNBUFFERED: "1"
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - run: python -m daily.probe
