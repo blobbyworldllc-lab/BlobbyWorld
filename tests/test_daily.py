@@ -117,7 +117,7 @@ def stones_draft():
              "lines": ["Here's the trick. Rare winter rain makes a pond just a few inches deep.",
                        "It freezes into thin ice, and a light breeze pushes it."], "hi": ["pond", "ice"]},
             {"painter": "g_gag", "emoji": "🦶", "stamp": "NO LEGS",
-             "lines": ["So no, the rocks are not sneaking out at night.", "I asked."], "hi": ["sneaking"]},
+             "lines": ["So no, the rocks are not sneaking out at night.", "No legs. I asked."], "hi": ["sneaking"]},
             {"painter": "g_compare", "left": {"emoji": "🌪️", "label": "MONSTER WINDS"},
              "right": {"emoji": "🧊", "label": "THIN ICE"}, "verdict": "ICE WINS",
              "lines": ["In December 2013, scientists finally watched more than 60 rocks move at once.",
@@ -135,19 +135,19 @@ def onions_draft():
                             "your eyes, so they make tears to wash it away.",
         "source_names": "U.S. Department of Agriculture (onions)",
         "tags": ["onions", "cooking", "science"],
-        "hook": {"emoji": "🧅", "question": "WHY THE TEARS?", "hi": ["cry"],
+        "hook": {"emoji": "🧅", "question": "WHY DO YOU CRY?", "hi": ["cry"],
                  "lines": ["You're not sad. It's just an onion.", "So why does cutting one make you cry?"]},
         "locator": None,
         "scenes": [
             {"painter": "g_chain", "steps": [{"emoji": "🔪", "label": "CUT"}, {"emoji": "💨", "label": "GAS"},
                                              {"emoji": "😢", "label": "TEARS"}],
              "lines": ["Cutting an onion breaks its cells and releases enzymes that make a gas.",
-                       "That gas drifts up to your eyes."], "hi": ["gas", "enzymes"]},
+                       "That gas drifts up to your eyes, and tears wash it out."], "hi": ["gas", "enzymes"]},
             {"painter": "g_labels", "emoji": "👁️", "labels": ["IRRITATED", "TEARS ON"],
              "lines": ["It irritates your eyes, so they make tears to wash it away.",
                        "Your eyes are basically doing the dishes."], "hi": ["tears"]},
             {"painter": "g_gag", "emoji": "🥽", "stamp": "SAFETY FIRST",
-             "lines": ["Yes, you could wear swim goggles in the kitchen.", "Nobody will judge. Much."], "hi": ["goggles"]},
+             "lines": ["Yes, you could wear swim goggles in the kitchen.", "Safety first. Nobody will judge. Much."], "hi": ["goggles"]},
             {"painter": "g_stat", "emoji": "❄️", "value": 30, "suffix": " MIN", "label": "CHILL IT FIRST",
              "lines": ["Chilling the onion for 30 minutes slows the reaction down.",
                        "And a sharp knife crushes fewer cells than a dull one."], "hi": ["30", "sharp"]},
@@ -632,6 +632,7 @@ def test_review_gemini_error_is_a_recorded_fail(tmp_path, monkeypatch):
     monkeypatch.setattr(review, "picture_check", lambda d, s: {"passed": True, "problems": []})
     s = stones_script()
     (tmp_path / f"{s['id']}.mp4").write_bytes(b"x")
+    (tmp_path / "sync.json").write_text(json.dumps({"passed": True, "problems": []}))
     res = review.review(tmp_path, s, facts_for(STONES), FakeGem(fail_on={"review"}), run=_fake_run())
     assert res["passed"] is False and "review error" in res["problems"][0]
     assert json.loads((tmp_path / "review.json").read_text())["passed"] is False
@@ -1328,6 +1329,7 @@ def test_picture_check_failure_blocks_before_gemini(tmp_path, monkeypatch):
                         lambda d, s: {"passed": False, "problems": ["scene 3 (g_labels) doesn't show what is said"]})
     s = stones_script()
     (tmp_path / f"{s['id']}.mp4").write_bytes(b"x")
+    (tmp_path / "sync.json").write_text(json.dumps({"passed": True, "problems": []}))
     res = review.review(tmp_path, s, facts_for(STONES), FakeGem(review_answer=REVIEW_OK), run=_fake_run())
     assert res["passed"] is False and res["problems"][0].startswith("picture check:") and res["gemini"] is None
 
@@ -1351,3 +1353,53 @@ def test_picture_script_checks_face_symbol_and_words():
     assert any("scene 1" in p and "symbol" in p for p in probs)
     assert not any("scene 2" in p for p in probs)
     assert any("scene 3" in p and "shares no word" in p for p in probs)
+
+
+# ------------------------------------------------------------------ rule 23: pictures land with their words
+
+def test_sync_matching_and_timing():
+    import sync
+    words = sync.word_times(["Scientists soaked hands for 30 minutes."], [1.0], [3.0])
+    assert sync.spoken_at("30 MIN", words)[1] == "30"
+    assert sync.spoken_at("12% FASTER", words) is None              # a number must be said as that number
+    assert sync.spoken_at("SOAK", words)[1] == "soaked"
+    assert sync.spoken_at("CUT", sync.word_times(["Cutting it."], [0], [1]))[1] == "cutting"
+    assert sync.spoken_at("NERVES", sync.word_times(["Your nervous system."], [0], [1]))[1] == "nervous"
+    t30 = sync.spoken_at("30", words)[0]
+    assert 1.0 < t30 < 4.0
+    ok = sync.check([{"scene": 2, "text": "30 MIN", "shown_at": t30 - 0.1, "word_at": t30}])
+    early = sync.check([{"scene": 2, "text": "30 MIN", "shown_at": t30 - 1.5, "word_at": t30, "word": "30"}])
+    unsaid = sync.check([{"scene": 2, "text": "NERVES", "shown_at": 0.3, "word_at": None}])
+    assert ok["passed"] and not early["passed"] and not unsaid["passed"]
+
+
+def test_lint_rejects_text_never_said_in_its_scene():
+    s = stones_script()
+    bad = json.loads(json.dumps(s))
+    for sc in bad["scenes"]:
+        if sc["painter"] == "g_gag":
+            sc["stamp"] = "DANCE PARTY"
+    assert any("rule 23" in p and "DANCE PARTY" in p for p in lint.lint(bad, facts_for(STONES), None))
+
+
+def test_cue_waits_for_the_word():
+    from types import SimpleNamespace
+    from topics import generic
+    sc = {"painter": "g_stat", "lines": ["But why bother?", "They soaked hands for 30 minutes."], "_k": 3}
+    st = SimpleNamespace(sc=sc, sstart=[0.1, 1.5], t=0.0)
+    sc["sdur"] = [1.2, 2.5]
+    generic.SYNC_LOG.clear()
+    t = generic.cue(st, "30", 0.4)                                   # planned at 0.4 s, the number comes later
+    rec = generic.SYNC_LOG[-1]
+    assert t > 2.0 and rec["word"] == "30" and rec["shown_at"] >= rec["word_at"] - 0.16
+
+
+def test_review_blocks_a_render_without_a_passing_sync_record(tmp_path, monkeypatch):
+    monkeypatch.setattr(review, "picture_check", lambda d, s: {"passed": True, "problems": []})
+    s = stones_script()
+    (tmp_path / f"{s['id']}.mp4").write_bytes(b"x")
+    res = review.review(tmp_path, s, facts_for(STONES), FakeGem(review_answer=REVIEW_OK), run=_fake_run())
+    assert res["passed"] is False and any("sync.json" in p for p in res["problems"])
+    (tmp_path / "sync.json").write_text(json.dumps({"passed": False, "problems": ['scene 4: "30 MIN" shows 1.5 s before "30" is said']}))
+    res = review.review(tmp_path, s, facts_for(STONES), FakeGem(review_answer=REVIEW_OK), run=_fake_run())
+    assert res["passed"] is False and any("rule 23" in p for p in res["problems"]) and res["gemini"] is None

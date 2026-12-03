@@ -17,10 +17,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 
 def qc(out: str, sid: str) -> int:
-    from daily.review import code_qc
+    from daily.review import code_qc, sync_check
     d = Path(out) / sid
     mp4 = d / f"{sid}.mp4"
     r = code_qc(mp4)
+    sy = sync_check(d)                     # rule 23: no on-screen text before its word
+    if not sy["passed"]:
+        r["passed"] = False
+        r["problems"] = r.get("problems", []) + ["rule 23: " + p for p in sy["problems"]]
     (d / "qc.json").write_text(json.dumps(r, indent=1))
     print(json.dumps(r, indent=1))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-vf", "fps=1/3,scale=270:480,tile=6x4",

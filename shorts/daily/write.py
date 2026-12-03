@@ -138,6 +138,9 @@ Rules:
   {{emoji,label}}, cause -> effect}}; g_myth {{myth, fact, emoji}}; g_timeline {{events: 2-4 {{year, emoji,
   label}}}}; g_scale {{small {{emoji,label}}, big {{emoji,label}}, note}}; g_gag {{emoji, stamp}};
   g_payoff {{emoji, answer}}.
+- Every on-screen text (hook question, labels, value, verdict, steps, myth, fact, years, stamp, answer) must
+  use a word or the number that its OWN scene's lines say out loud: it appears on screen only when that word is
+  spoken, so say it early in the scene. A text whose word is never said in its scene fails the check.
 - Every on-screen text is UPPER CASE: labels, verdict, stamp at most 22 characters; myth, fact, note, answer at
   most 40. Every emoji is exactly ONE standard emoji character.
 - Each scene has 1-3 spoken lines (each under 110 characters), and "hi": 1-4 key words that appear in those lines.

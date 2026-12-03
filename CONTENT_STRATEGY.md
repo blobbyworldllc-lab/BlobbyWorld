@@ -47,6 +47,9 @@ Most views through content quality. A few winners beat many average Shorts.
 15. **Keep Claude credit use low.** The heavy work (research, writing, review) runs on GitHub with Gemini and
     free tools; Claude only steers.
 16. **No work for the owner.** Publish without waiting on him; he reviews live Shorts and asks for changes.
+17. **Pictures land with their words (owner, Dec 3).** On-screen text and its picture appear when the narration
+    says that word, never before; every text must be said in its own scene. Checked automatically before
+    upload (VIDEO_RULES.md rule 23).
 
 ## Numbers (YouTube API, Dec 2 2026 ~21:10Z; percent watched lags 1-3 days)
 

@@ -66,6 +66,27 @@ def beats(st, n, delay=0.3):
     return out
 
 
+SYNC_LOG: list = []          # filled by make_short's dry pass; sync.check() reads it (rule 23)
+
+
+def cue(st, text, t_default):
+    """When an on-screen text may appear: its planned time, but never more than sync.WORD_LEAD before the
+    narration says it (rule 23, owner Dec 3 2026: pictures land with their words, never ahead of them)."""
+    import sync
+    sc = st.sc
+    words = sc.get("_words")
+    if words is None:
+        words = sync.word_times(sc.get("lines", []), st.sstart, sc.get("sdur") or [1.5] * len(st.sstart))
+        sc["_words"] = words
+    hit = sync.spoken_at(text, words)
+    t = t_default if hit is None else max(t_default, hit[0] - sync.WORD_LEAD)
+    if sc.get("_k") is not None and sync.keys(text):
+        SYNC_LOG.append({"scene": sc["_k"], "painter": sc.get("painter"), "text": str(text),
+                         "shown_at": round(t, 2), "word_at": None if hit is None else round(hit[0], 2),
+                         "word": None if hit is None else hit[1]})
+    return t
+
+
 def sent_end(st, i):
     sd = st.sc.get("sdur") or [1.5] * len(st.sstart)
     return st.sstart[i] + sd[i]
@@ -572,6 +593,7 @@ def g_hook(c, st):
     ch, q = sc["emoji"], sc.get("question", "")
     n = len(st.sstart)
     tq = st.sstart[-1] + 0.25 if n > 1 else st.sstart[0] + 0.8
+    tq = cue(st, q, tq) if q else tq
     EX, EY, ES = 560, 790, 420
     two = bool(q) and len(wrap2(c, q, 112, 900, min_size=40)[0]) > 1
     if two:                       # a two-line question needs the room above the subject: smaller, lower subject
@@ -634,6 +656,7 @@ def g_labels(c, st):
     slots = LABEL_SLOTS[len(labels)]
     EX, EY, ES = 560, 785, 370
     times = beats(st, len(labels), 0.4)
+    times = [cue(st, lb.get("label", lb) if isinstance(lb, dict) else lb, t) for lb, t in zip(labels, times)]
     with world(c, st, push=0.06):
         for r_ in range(3):                                     # soft rings pulse out from the subject
             u = frac(st.T * 0.45 + r_ / 3)
@@ -692,7 +715,7 @@ def g_stat(c, st):
     dec = 0 if float(v).is_integer() else min(2, len(repr(float(v)).split(".")[1]))
     pre, suf, lab = sc.get("prefix", ""), sc.get("suffix", ""), sc.get("label", "")
     final = stat_text(pre, fmt_value(v, dec), suf)
-    t0 = st.sstart[0] + 0.3
+    t0 = cue(st, str(v), st.sstart[0] + 0.3)
     tc0, tcd = t0 + 0.25, 1.3
     done = tc0 + tcd
     CX, CY = 540, 545
@@ -733,7 +756,7 @@ def g_stat(c, st):
         hop = 50 * math.sin(math.pi * clamp((st.t - done) / 0.4))
         for j in range(1, len(st.sstart)):
             hop += 35 * math.sin(math.pi * clamp((st.t - st.sstart[j]) / 0.4))
-        pe = (st.t - 0.1) / 0.4
+        pe = (st.t - max(0.1, t0 - 0.2)) / 0.4                   # the picture comes with its number
         emo(c, sc["emoji"], 650, 930 + 8 * math.sin(st.T * 2.2) - hop, 290, p=pe,
             rot=0.07 * math.sin(st.T * 1.5), name="stat emoji")
     G(c, st, arm="point", look=0.8, brow=0.9 if st.t > done else 0.2)
@@ -746,9 +769,12 @@ def g_compare(c, st):
     sides = [sc["left"], sc["right"]]
     n = len(st.sstart)
     times = beats(st, 2, 0.3)
+    times = [cue(st, sides[0]["label"], times[0]), cue(st, sides[1]["label"], times[1])]
+    times[1] = max(times[1], times[0] + 0.3)
     verdict = sc.get("verdict", "")
     tv = st.sstart[-1] + 0.4 if n >= 3 else max(times[1] + 1.4, st.sstart[-1] + 0.5 * (sent_end(st, n - 1) -
                                                                                           st.sstart[-1]))
+    tv = cue(st, verdict, max(tv, times[1] + 0.5)) if verdict else tv
     PY, PW, PH = 690, 400, 500
     with world(c, st, push=0.05):
         for i, side in enumerate(sides):
@@ -813,7 +839,7 @@ def g_chain(c, st):
     n = len(steps)
     slots = CHAIN_SLOTS[n]
     R = BADGE_R[n]
-    times = beats(st, n, 0.25)
+    times = [cue(st, s_["label"], t) for s_, t in zip(steps, beats(st, n, 0.25))]
     for i in range(1, n):
         times[i] = max(times[i], times[i - 1] + 0.9)
     times = [times[0]] + [t + 0.35 for t in times[1:]]                 # arrow first, then the step
@@ -892,10 +918,11 @@ def g_myth(c, st):
     """{"myth", "fact", "emoji"}: the myth card gets stamped NOPE, then the fact card slides in."""
     sc = st.sc
     n = len(st.sstart)
-    t_myth = st.sstart[0] + 0.2
+    t_myth = cue(st, sc["myth"], st.sstart[0] + 0.2)
     ts = st.sstart[0] + max(1.0, 0.8 * (sent_end(st, 0) - st.sstart[0])) if n > 1 else \
         st.sstart[0] + 0.5 * (sent_end(st, 0) - st.sstart[0])
     tf = max(st.sstart[1] + 0.2, ts + 0.6) if n > 1 else ts + 0.9
+    tf = cue(st, sc["fact"], tf)
     CW, CH = 940, 230
 
     def card(cy, msg, icon, tag, tag_col, p, name, dim=0.0, strike=0.0, slide=False):
@@ -982,7 +1009,7 @@ def g_timeline(c, st):
     ysz = min(fit_size(c, str(e["year"]), ysz, 480) for e in ev)
     lsz = min(fit_size(c, e["label"], lsz, 480, "ExtraBold") for e in ev)
     LX, TOP = 165, 395
-    times = beats(st, n, 0.3)
+    times = [cue(st, str(e["year"]), t) for e, t in zip(ev, beats(st, n, 0.3))]
     for i in range(1, n):
         times[i] = max(times[i], times[i - 1] + 0.7)
     with world(c, st, push=0.05, cy=H * 0.42):
@@ -1032,8 +1059,10 @@ def g_scale(c, st):
     sm, bg_ = sc["small"], sc["big"]
     n = len(st.sstart)
     tz = st.sstart[1] + 0.15 if n >= 2 else st.sstart[0] + 0.45 * (sent_end(st, 0) - st.sstart[0])
+    tz = cue(st, bg_["label"], tz)
     ZD = 1.4
     tnote = st.sstart[2] + 0.3 if n >= 3 else tz + ZD + 0.9
+    tnote = cue(st, sc["note"], max(tnote, tz + ZD)) if sc.get("note") else tnote
     SMALL, SS = (285, 892), 80
     BIG, BS = (640, 690), 500
     A0, Z0 = (560, 700), 300 / SS
@@ -1092,6 +1121,7 @@ def g_gag(c, st):
     t0, fall = 0.3, 0.45
     tl = t0 + fall
     ts = st.sstart[-1] + 0.3 if n >= 2 else st.sstart[0] + 0.55 * (sent_end(st, 0) - st.sstart[0])
+    ts = cue(st, sc["stamp"], ts) if sc.get("stamp") else ts
     gx, gy, gsz = 540, 1085, 1.1
     head_top = gy - 150 * gsz
     ES = 210
@@ -1171,20 +1201,21 @@ def _payoff_loop(c, st, ex, ey, k):
 def g_payoff(c, st):
     """{"emoji", "answer"}: the answer in one short line on a card; Gus gives a thumbs up; confetti."""
     sc = st.sc
-    ta = st.sstart[0] + 0.35
+    ta = cue(st, sc.get("answer", ""), st.sstart[0] + 0.35) if sc.get("answer") else st.sstart[0] + 0.35
+    te = ta - 0.25                                    # the answer's picture pops just ahead of its card
     EX, EY, ES = 560, 575, 320
     CW_MAX = 960
     with world(c, st, push=0.06):
         burst(c, EX, EY, st.T, 0.30 * ease(st.t / 0.6), col=(1, 0.97, 0.8))
         confetti(c, st.t, ta + 0.2)
-        pe = (st.t - 0.1) / 0.5
+        pe = (st.t - te) / 0.5
         if pe > 0:
             rot = -0.8 * (1 - back_out(pe)) + 0.06 * math.sin(st.T * 1.7)
             if sc.get("loop"):                                       # drawn coaster still looping behind the answer
                 _payoff_loop(c, st, EX, EY + 9 * math.sin(st.T * 2.1), min(1.0, back_out(pe)))
             else:
                 emo(c, sc["emoji"], EX, EY + 9 * math.sin(st.T * 2.1), ES, p=pe, rot=rot, name="payoff emoji")
-        cue_at(st, 0.1, "pop")
+        cue_at(st, te, "pop")
         p = (st.t - ta) / 0.4
         lines, size = wrap2(c, sc["answer"], 70, CW_MAX - 110)
         lh = size * 1.12

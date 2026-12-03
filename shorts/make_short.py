@@ -368,6 +368,27 @@ def qc(video: Path, out: Path, total: float) -> dict:
 
 # ------------------------------------------------------------------ main
 
+def sync_pass(scenes, chunks, env, script, n_frames) -> dict:
+    """Rule 23: draw one frame of every scene in this process so each painter records when its on-screen texts
+    appear and when the narration says them (topics.generic.cue). sync.check() turns that into pass/fail;
+    review and one_short refuse to upload a Short whose sync.json did not pass."""
+    import sync
+    for k, sc in enumerate(scenes):
+        sc["_k"] = k
+    try:
+        gen = importlib.import_module("topics.generic")
+    except Exception:
+        return {"passed": True, "problems": [], "checked": 0, "note": "no generic painters"}
+    gen.SYNC_LOG.clear()
+    _init(scenes, chunks, env, script)
+    for sc in scenes:
+        if sc["painter"] in sync.TIMED_PAINTERS:
+            render_frame(min(n_frames - 1, int(sc["start"] * FPS) + 1))
+    rep = sync.check(gen.SYNC_LOG)
+    rep["records"] = list(gen.SYNC_LOG)
+    return rep
+
+
 def location_gate(script: dict) -> None:
     """VIDEO_RULES.md rule 21: a Short about a place names it in the first seconds of the story and shows it
     on a locator map. Scripts declare it: "place": {"name": "North Carolina", "spoken": "Outer Banks of North
@@ -410,6 +431,9 @@ def main():
     env = talk_envelope(voice, n_frames)
     chunks = caption_chunks(scenes)
     print(f"narration done: {total:.1f}s, {n_frames} frames ({time.time() - t0:.0f}s)", flush=True)
+    sync_report = sync_pass(scenes, chunks, env, script, n_frames)
+    (out / "sync.json").write_text(json.dumps(sync_report, indent=1))
+    print(f"rule 23 sync: {'passed' if sync_report['passed'] else 'FAILED'} {sync_report['problems'][:3]}", flush=True)
     timeline = [{"painter": s["painter"], "start": round(s["start"], 2), "dur": round(s["dur"], 2),
                  "lines": s["lines"]} for s in scenes]
     (out / "timeline.json").write_text(json.dumps(timeline, indent=1))

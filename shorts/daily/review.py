@@ -330,6 +330,16 @@ def evaluate(raw, script: dict, duration: float) -> dict:
     return {"passed": not probs, "problems": probs, "scores": scores}
 
 
+def sync_check(render_dir: Path) -> dict:
+    """Rule 23: the render's own record (sync.json) of when each on-screen text appears against when it is
+    said. Missing record fails closed."""
+    p = Path(render_dir) / "sync.json"
+    if not p.exists():
+        return {"passed": False, "problems": ["no sync.json: rendered before rule 23, render again"]}
+    r = json.loads(p.read_text())
+    return {"passed": bool(r.get("passed")), "problems": list(r.get("problems", []))}
+
+
 def picture_check(render_dir: Path, script: dict) -> dict:
     """Every scene must show what is said (daily/picture_check.py, free local model). Fails closed."""
     try:
@@ -353,6 +363,10 @@ def review(render_dir: Path, script: dict, facts: list[dict], gem, run=_run) -> 
     try:
         mp4 = render_dir / f"{sid}.mp4"
         qc = code_qc(mp4, run=run)
+        sy = sync_check(render_dir)
+        out["sync"] = sy
+        if not sy["passed"]:
+            qc = dict(qc, passed=False, problems=list(qc.get("problems", [])) + ["rule 23: " + p for p in sy["problems"]])
         out["code_qc"] = qc
         if not qc["passed"]:
             out["problems"] = ["code QC: " + p for p in qc["problems"]]

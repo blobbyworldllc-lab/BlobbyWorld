@@ -93,3 +93,13 @@ that breaks one does not pass.
     free image-text model (OpenCLIP, on the GitHub runner, no API) against what is said and against "wrong
     picture" texts (a face, a symbol, an empty sky, Gus alone). A scene that doesn't clearly win fails the
     Short; review.py runs it before Gemini and fails closed, so a failed or unrun check blocks upload.
+
+23. **Pictures land with their words, never ahead of them (owner, 3 Dec 2026).** In the wrinkly fingers
+    Short, "30 MIN", the tire and "YOUR NERVES DO IT" appeared before the narration said them. Now: (a) every
+    on-screen text (hook question, labels, stat number, compare sides and verdict, chain steps, myth and fact,
+    timeline years, scale labels, gag stamp, payoff answer) must use a word, or the number, that its own
+    scene says out loud; lint (`shorts/sync.py`) rejects a script that breaks this, so the writer rewrites it.
+    (b) The painters time each text from the voice track: it appears when its word is spoken (at most 0.15 s
+    ahead, for the pop-in), and a scene's main picture comes with its text. (c) Every render writes
+    `sync.json` (each text: when shown, when said); review.py and one_short.py refuse to upload a Short whose
+    record is missing or shows any text early or never said.

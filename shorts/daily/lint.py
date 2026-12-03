@@ -419,4 +419,9 @@ def lint(script: dict, facts: list[dict], next_facts: list[dict] | None = None) 
     for b in BANNED:
         if b in blob:
             probs.append(f"banned phrase: '{b}'")
+    try:                                   # rule 23: every on-screen text is said in its own scene
+        import sync
+        probs += sync.script_problems(script)
+    except Exception as e:                 # pragma: no cover - fail closed
+        probs.append(f"rule 23 check could not run: {e}")
     return probs
