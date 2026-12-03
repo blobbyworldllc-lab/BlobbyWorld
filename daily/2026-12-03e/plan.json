@@ -1,0 +1,1239 @@
+{
+ "date": "2026-12-03",
+ "day": "2026-12-03e",
+ "count_wanted": 6,
+ "model": "gemini-3.8-flash",
+ "candidates": [
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a special loose pouch under their arm?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "barbecue",
+   "question": "Why do we call outdoor cooking a barbecue instead of a cookout?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "surgical bone scalpel",
+   "question": "How can a surgical bone scalpel cut through bone without cutting skin?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "teflon",
+   "question": "Why doesn't Teflon stick to its own frying pan?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Teflon was accidentally discovered on April 6, 1938, when chemists found a metal cylinder coated with a slippery white powder.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The technical name for Teflon is polytetrafluoroethylene, or PTFE.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A 2015 study found that Teflon-related chemicals were present in 97 percent of Americans' blood.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "During a 1938 demonstration, Thomas Midgley inhaled Freon and blew out a candle to prove it was safe.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "The Manhattan Project used Teflon to protect pipes from corrosive gases during uranium refinement.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "glass",
+   "question": "Why do medieval church windows look thicker at the bottom?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Glass is an amorphous solid, meaning its molecular structure is rigid like a solid, contrary to the myth that it flows like a liquid over time.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Ancient window panes appear thicker at the bottom simply because historical manufacturing techniques produced uneven sheets of glass.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When glassblowers spun molten glass into circular sheets, gravity and centrifugal force caused the outer edges to be thicker than the center.",
+     "reason": "HTTP 429"
+    },
+    {
+     "claim": "Installers of medieval stained glass naturally placed the heavier, thicker edge of the pane at the bottom for structural stability.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Roman laundry",
+   "question": "Why did ancient Romans use human urine to wash their clothes?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "hair of the dog",
+   "question": "Why do people call a morning-after drink hair of the dog?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The expression hair of the dog originates from an ancient folk remedy of placing the hair of the dog that bit you onto a wound.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Medieval medical texts recommended binding the hair of a biting dog to the injury to cure rabies or infection.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The metaphorical use for drinking alcohol to cure a hangover developed centuries later from the literal medical practice.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Historical dictionaries trace the phrase back to at least the sixteenth century in English literature.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "airplane door",
+   "question": "Why are airplane doors so hard to open while flying?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Commercial aircraft doors are designed as plugs that open inward before swinging out.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "During flight, cabin pressure is higher than outside pressure, pushing the plug door tightly against its frame.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "This pressure differential creates thousands of pounds of force holding the exit door sealed shut.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The mechanical locking mechanisms cannot overcome the immense outward air pressure until the cabin is depressurized.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Hoover Dam",
+   "question": "Why does the Hoover Dam have giant concrete pillars leaning against its face?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    },
+    {
+     "claim": "Hoover Dam is 726.4 feet from foundation rock to the roadway on the crest of the dam.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Hoover Dam weighs more than 6,600,000 tons.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The maximum water pressure at the base of the dam is 45,000 pounds per square foot.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "There are 4,360,000 cubic yards of concrete in the dam, powerplant and appurtenant works.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The dam was built in vertical columns of blocks that varied in size from about 60 feet square at the upstream face of the dam to about 25 feet square at the downstream face.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Chemical heat caused by setting concrete in the dam was dissipated by embedding more than 582 miles of 1-inch steel pipe in the concrete and circulating ice water through it.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "acoustic levitation",
+   "question": "How can sound waves trap objects and make them float in midair?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Acoustic levitation uses high-intensity sound waves to lift and suspend matter in a fluid medium against gravity.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Standing waves create alternating nodes of high and low acoustic pressure that trap objects in place.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Scientists use acoustic levitation to process high-purity materials inside containerless laboratories.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Ultrasound frequencies above human hearing are typically used to achieve stable acoustic levitation.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do humans get goosebumps when we are cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Researchers discovered a new role for goosebumps: the muscle and nerve cells involved in this response to cold trigger new hair growth by activating stem cells.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "For animals with thick fur, the goosebump response helps keep them warm, but it doesn't do so for people.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Previous research identified a trio of cell types that work together to create goosebumps: arrector pili muscles, sympathetic nerves, and the hair follicles.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Without the muscle cells, connections between the nerves and stem cells were lost.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Mice exposed to the cold started to produce new hairs from their stem cells in less than two weeks.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Thor's Well",
+   "question": "Why does Oregon's Thor's Well look like a bottomless drain?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Mystery Spot",
+   "question": "Why do balls appear to roll uphill at California's Mystery Spot?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "boomerangs",
+   "question": "How does a returning boomerang actually fly back to the thrower?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "A returning boomerang consists of two or more symmetrical wings shaped with an asymmetrical airfoil profile.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When thrown spinning vertically, the forward-moving blade generates more lift than the backward-moving blade.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "This difference in lift force creates a torque effect known as gyroscopic precession.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Gyroscopic precession forces the spinning wing to tilt sideways continuously, curving its path into a circle.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Blood Moon",
+   "question": "Why does the Moon turn red during a total lunar eclipse?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "The Moon's orbit around Earth is tilted relative to Earth's orbit around the Sun.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The tilt of the Moon's orbit is the reason why we have occasional eclipses instead of eclipses every month.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "During a solar eclipse, the Moon blocks the Sun from view.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The Moon travels through Earth’s penumbra, or the faint outer part of its shadow, during a penumbral eclipse.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The Sun is vastly larger than the Moon, and its diameter is about 400 times the Moon’s.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Rainbow Eucalyptus",
+   "question": "Why does the rainbow eucalyptus tree have bright neon bark?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "saguaro cactus pleats",
+   "question": "Why do giant saguaro cacti have deep accordion-like pleats down their trunks?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Saguaro cacti sometimes grow so tall that they can reach a height of 50 feet.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A large adult saguaro can weigh 2 or more tons.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The average life span of a saguaro cactus is likely 150 to 175 years.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "An individual saguaro flower opens at night and closes the following afternoon.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Each fruit from a saguaro contains about 2,000 to 3,500 tiny black seeds.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Early desert peoples used strong woody saguaro ribs to construct the framework for the walls of their homes.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "sea otters holding hands",
+   "question": "Why do sea otters hold hands while they sleep?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "hair of the dog",
+   "question": "Why do people call a morning-after hangover drink hair of the dog?",
+   "reason": "repeat of 'hair of the dog'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Winchester Mystery House",
+   "question": "Why did the builder of the Winchester Mystery House keep building nonstop for 38 years?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters sleeping pouches",
+   "question": "Why do sea otters have a loose flap of skin under their arms?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Golden Spike Tower",
+   "question": "Why does North Platte's Golden Spike Tower overlook a massive railroad bowl?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Spotted Lake",
+   "question": "Why does Spotted Lake in Washington look like it is covered in giant polka dots?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otter pocket",
+   "question": "Why do sea otters have a loose pocket of skin under their front leg?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "superball physics",
+   "question": "Why does a Zote foam superball bounce higher than the height from which it was dropped?",
+   "reason": "repeat of 'superball bouncing physics'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sourdough bread",
+   "question": "Why do sourdough bread loaves always have a slashed score cut across the top?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Bubblegum Alley",
+   "question": "Why do visitors stick chewed bubblegum to the walls in California's Bubblegum Alley?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "bristlecone pine resin",
+   "question": "Why do bristlecone pine trees ooze thick, sticky resin all over their trunks?",
+   "reason": "repeat of 'bristlecone pine trees'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters pocket",
+   "question": "Why do sea otters have a loose flap of skin under their arms that acts like a pocket?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "fingernail white half moons",
+   "question": "Why do your fingernails have white half moons at the bottom?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "microwave turntable glass plate",
+   "question": "Why do microwave ovens have a spinning glass plate inside?",
+   "reason": "repeat of 'glass'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Archerfish",
+   "question": "How can the archerfish shoot down bugs with a high-pressure squirt of water?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "superball bouncing physics",
+   "question": "Why does a bouncy ball made of Zote foam bounce higher than it was dropped?",
+   "reason": "repeat of 'superball bouncing physics'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "road rumble strips",
+   "question": "Why do highways have grooved rumble strips cut into the shoulders?",
+   "reason": "repeat of 'road rumble strips'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sand dunes",
+   "question": "Why do some sand dunes in the desert actually boom and sing like a musical instrument?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Singing sand dunes emit a loud, musical sound resembling a low-pitched drone or foghorn when sand grains slide down their slopes.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The booming sound is produced when grains of a very specific size and roundness are sheared down the slipface in dry weather.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Acoustic resonance within the moving layer of sand creates the characteristic deep musical frequency.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Only a small number of sand dunes around the world possess the precise physical characteristics needed to produce this booming phenomenon.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "superball bouncing physics",
+   "question": "Why does a bouncy ball made of Zote foam bounce higher than it was dropped?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "lighthouse fresnel lens",
+   "question": "Why do classic lighthouse lenses look like giant beehives made of stacked glass rings?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Fresnel lenses are built from concentric glass rings that give them a distinctive stepped, beehive-like appearance.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The stepped profile allows the lens to capture scattered light from a central lamp and bend it into a parallel, concentrated beam.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Invented by Augustin-Jean Fresnel in the nineteenth century, these lenses dramatically increased the range of lighthouse beacons.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "A first-order Fresnel lens can project a visible warning beam up to twenty miles out to sea.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "road rumble strips",
+   "question": "Why do highways have grooved rumble strips on the shoulders?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Rumble strips are safety features milled into highway shoulders and centerlines to alert distracted or drowsy drivers.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When a vehicle's tires roll over the grooves, it produces tactile vibration and audible rumbling inside the car.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Milled rumble strips are mechanically cut into asphalt or concrete pavement, creating a sharp drop-off that maximizes vibration.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Studies show shoulder rumble strips reduce roadway departure crashes significantly.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "maple syrup grades",
+   "question": "Why are dark maple syrups actually harvested later in the season than light ones?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The provided pages do not contain information explaining why dark maple syrups are harvested later in the season than light ones.",
+     "core": true,
+     "reason": "names no fetched page"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "green flash",
+   "question": "Why does the sun flash bright green right as it sets below the ocean?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Badlands National Park",
+   "question": "Why is South Dakota's Badlands National Park full of pointy colorful stripes?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "bristlecone pine trees",
+   "question": "Why do the oldest living trees on Earth grow in harsh, rocky mountain peaks?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Great Basin Bristlecone Pines are the oldest non-clonal species on the planet.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "In some years, bristlecone pines do not even add a ring of growth.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The slow growth of the trees creates an incredibly dense wood that resists insects, fungi, rot, and erosion.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "New bristlecone pinecones start out with a deep purple color.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A famous tree named Prometheus was cut down and counted to reveal 4,862 growth rings.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Petrified Forest colorful logs",
+   "question": "Why are the ancient logs in Arizona's Petrified Forest made of solid gemstone?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Petrified wood in the park is made of almost solid quartz.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Impurities such as iron, carbon, and manganese create a rainbow of colors in the quartz.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "More than 200 million years ago, ancient logs washed into a river system and were quickly buried by sediment and debris.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Large jewel-like crystals of clear quartz, purple amethyst, yellow citrine, and smoky quartz formed in the cracks of the logs.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Most of the petrified trees are scientifically named Araucarioxylon arizonicum.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The quartz inside the petrified wood is hard and brittle and fractures easily under stress.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The uplifting of the Colorado Plateau starting about 60 million years ago caused the buried petrified trees to break like glass rods.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "cat tongues",
+   "question": "Why do cats have rough sandpaper tongues?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Thor's Well",
+   "question": "Why does Oregon's Thor's Well look like a bottomless drain swallowing the ocean?",
+   "reason": "repeat of 'Thor's Well'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "Why are the ancient logs in Arizona's Petrified Forest made of solid gemstone?",
+   "reason": "repeat of 'Petrified Forest colorful logs'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "glass bottle magnifier",
+   "question": "How can a discarded glass bottle start a wildfire in the woods?",
+   "reason": "repeat of 'glass'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otter skin",
+   "question": "Why do sea otters have the densest fur of any animal on Earth instead of blubber?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otter",
+   "question": "Why do sea otters have the densest fur of any animal?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do humans get goosebumps when we are cold or scared?",
+   "reason": "repeat of 'goosebumps'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "hot water freezing",
+   "question": "Why does hot water sometimes freeze faster than cold water?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "barbecue word origin",
+   "question": "Why do we call outdoor cooking barbecue instead of grill?",
+   "reason": "repeat of 'barbecue'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea smoke",
+   "question": "Why does frigid ocean water suddenly look like it is boiling with steam?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Thor's Well",
+   "question": "Why does Oregon's coastal sinkhole look like the ocean is draining into a bottomless pit?",
+   "reason": "repeat of 'Thor's Well'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "superglue",
+   "question": "Why doesn't superglue stick to the inside of its own tube?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Superglue cures instantly when it reacts with tiny amounts of moisture present on surfaces.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Manufacturing tubes are sealed tightly and kept free of moisture.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Without water molecules to initiate the polymerization reaction, the liquid adhesive remains stable.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Cyanoacrylate is the chemical family name for fast-acting superglues.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "barbecue",
+   "question": "Why do we call outdoor cooking barbecue instead of grill?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "haircut",
+   "question": "Why do we call trimming the hair on our head a haircut instead of a headcut?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The noun hair historically referred primarily to the growth on the human head in Old English.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Compound words like haircut emerged in English to specify trimming the hair specifically from the scalp.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "In historical dictionaries, hair was defined strictly as the filament growing from the head of human beings.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Etymological records show that specific body hair types had distinct Germanic terms in early English.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "shrapnel word origin",
+   "question": "Why do we call metal bomb fragments shrapnel?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The word shrapnel is derived from British Army officer Henry Shrapnel, who invented a spherical case-shot artillery shell in 1784.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "General Shrapnel's artillery design consisted of a hollow cannonball filled with gunpowder and lead bullets designed to burst mid-air.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Over time, the English language expanded the term shrapnel to describe any flying fragments of metal from exploding bombs or artillery shells.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Henry Shrapnel was promoted to lieutenant general in recognition of his military invention that transformed artillery warfare.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Sanibel Island lighthouse",
+   "question": "Why is the Sanibel Island Lighthouse built on giant stilts instead of a solid base?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The Sanibel Island Light is designed as an iron skeletal tower with open legs to withstand heavy winds and storm surges.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Built in 1884, the pyramidal skeleton structure allows hurricane winds and water to flow through the framework.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The tower stands 98 feet tall and was constructed using prefabricated iron components shipped to Florida.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Open framework skeletal lighthouses were widely adopted in the 19th century to protect coastal structures from severe tropical storms.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "manhole cover",
+   "question": "Why are manhole covers always round?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "A round manhole cover cannot fall through its circular opening because every diameter is the same.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Square or rectangular covers can fall through their diagonal openings if turned sideways.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Round covers are easier for workers to roll along the ground to move them.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Circular frames distribute traffic stress evenly in all directions.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "sourdough bread",
+   "question": "Why does sourdough bread taste sour?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "cat righting reflex",
+   "question": "How do falling cats always manage to twist around and land on their feet?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Cats possess an acute vestibular apparatus in the inner ear that detects gravity and spatial orientation.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The feline righting reflex allows cats to twist their flexible spine and rotate their body halves separately.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "By tucking in their front legs and extending their back legs, cats conserve angular momentum to complete the turn.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Studies show kittens begin developing this innate aerial righting reflex when they are only a few weeks old.",
+     "reason": "HTTP 203"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "Why do petrified wood logs turn into solid stone?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Petrified wood found in the park is made of almost solid quartz.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A rainbow of colors in the wood is created by impurities in the quartz.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "More than 200 million years ago, the logs were washed into an ancient river system.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Large jewel-like crystals of clear quartz, purple amethyst, yellow citrine, and smoky quartz formed in the cracks of the logs.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Most of the petrified trees have been given the scientific name Araucarioxylon arizonicum.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "During the uplifting of the Colorado Plateau, the buried petrified trees broke like glass rods.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Devil's Golf Course",
+   "question": "Why is Death Valley's Devil's Golf Course covered in sharp salt spikes?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The Devil's Golf Course is a large salt pan located in Death Valley National Park.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The jagged spires are formed from crystallized salt minerals left behind by an ancient evaporating lake.",
+     "reason": "page too large"
+    },
+    {
+     "claim": "Rain dissolves the salt surface and wind sculpts the jagged, sharp ridges over time.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The name originates from a guidebook description stating that only the devil could play golf on such rough terrain.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "archerfish",
+   "question": "How do archerfish shoot down flying insects with water?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "striped skunk",
+   "question": "Why do skunks spray such a uniquely smelly liquid?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "A skunk's spray is an oily liquid produced by glands under its large tail.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "To use its scent bomb, a skunk turns around and blasts its foe with a foul mist that can travel up to ten feet.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Baby skunks, called kits, can spray when they are just eight days old.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "If threatened, skunks may stamp their front feet, lift their tail, and growl before spraying.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Some species of skunk even spring into a handstand before spraying.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The smelly spray, called musk, can hit a target 12 feet away.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "wood frog",
+   "question": "How can Alaskan wood frogs survive completely frozen solid all winter?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "pistol shrimp",
+   "question": "How can a tiny snapping shrimp create a flash hotter than the Sun using its claw?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The snapping shrimp closes its specialized claw at extreme speeds to create a cavitation bubble.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When the bubble collapses, it generates temperatures reaching up to 8,000 Kelvin inside the tiny cavity.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The collapsing bubble also emits a brief flash of light known as sonoluminescence.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The shockwave produced by the snap stuns or kills small prey nearby.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  }
+ ],
+ "made": [],
+ "status": "planned",
+ "gemini_calls": 66,
+ "backlog": 0
+}

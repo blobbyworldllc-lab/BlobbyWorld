@@ -1,0 +1,74 @@
+# Gus Asks Why: daily Shorts, 2026-12-03 (batch e)
+
+0 made · 0 scheduled public · 0 uploaded private · 0 queued · 0 failed (not uploaded)
+
+
+Topics dropped before rendering:
+- Why do sea otters have a special loose pouch under their arm? (dedupe): repeat of 'sea otters holding hands'
+- Why do we call outdoor cooking a barbecue instead of a cookout? (dedupe): fewer than 4 facts with authoritative sources
+- How can a surgical bone scalpel cut through bone without cutting skin? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why doesn't Teflon stick to its own frying pan? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why do medieval church windows look thicker at the bottom? (factcheck): no source page could be fetched
+- Why did ancient Romans use human urine to wash their clothes? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do people call a morning-after drink hair of the dog? (factcheck): no source page could be fetched
+- Why are airplane doors so hard to open while flying? (factcheck): no source page could be fetched
+- Why does the Hoover Dam have giant concrete pillars leaning against its face? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- How can sound waves trap objects and make them float in midair? (factcheck): no source page could be fetched
+- Why do humans get goosebumps when we are cold or scared? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why does Oregon's Thor's Well look like a bottomless drain? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do balls appear to roll uphill at California's Mystery Spot? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- How does a returning boomerang actually fly back to the thrower? (factcheck): no source page could be fetched
+- Why does the Moon turn red during a total lunar eclipse? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why does the rainbow eucalyptus tree have bright neon bark? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do giant saguaro cacti have deep accordion-like pleats down their trunks? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why do sea otters hold hands while they sleep? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do people call a morning-after hangover drink hair of the dog? (dedupe): repeat of 'hair of the dog'
+- Why did the builder of the Winchester Mystery House keep building nonstop for 38 years? (dedupe): fewer than 4 facts with authoritative sources
+- Why do sea otters have a loose flap of skin under their arms? (dedupe): fewer than 4 facts with authoritative sources
+- Why does North Platte's Golden Spike Tower overlook a massive railroad bowl? (dedupe): fewer than 4 facts with authoritative sources
+- Why does Spotted Lake in Washington look like it is covered in giant polka dots? (dedupe): fewer than 4 facts with authoritative sources
+- Why do sea otters have a loose pocket of skin under their front leg? (dedupe): repeat of 'sea otters holding hands'
+- Why does a Zote foam superball bounce higher than the height from which it was dropped? (dedupe): repeat of 'superball bouncing physics'
+- Why do sourdough bread loaves always have a slashed score cut across the top? (dedupe): fewer than 4 facts with authoritative sources
+- Why do visitors stick chewed bubblegum to the walls in California's Bubblegum Alley? (dedupe): fewer than 4 facts with authoritative sources
+- Why do bristlecone pine trees ooze thick, sticky resin all over their trunks? (dedupe): repeat of 'bristlecone pine trees'
+- Why do sea otters have a loose flap of skin under their arms that acts like a pocket? (dedupe): repeat of 'sea otters holding hands'
+- Why do your fingernails have white half moons at the bottom? (dedupe): fewer than 4 facts with authoritative sources
+- Why do microwave ovens have a spinning glass plate inside? (dedupe): repeat of 'glass'
+- How can the archerfish shoot down bugs with a high-pressure squirt of water? (dedupe): fewer than 4 facts with authoritative sources
+- Why does a bouncy ball made of Zote foam bounce higher than it was dropped? (dedupe): repeat of 'superball bouncing physics'
+- Why do highways have grooved rumble strips cut into the shoulders? (dedupe): repeat of 'road rumble strips'
+- Why do some sand dunes in the desert actually boom and sing like a musical instrument? (factcheck): no source page could be fetched
+- Why does a bouncy ball made of Zote foam bounce higher than it was dropped? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do classic lighthouse lenses look like giant beehives made of stacked glass rings? (factcheck): no source page could be fetched
+- Why do highways have grooved rumble strips on the shoulders? (factcheck): no source page could be fetched
+- Why are dark maple syrups actually harvested later in the season than light ones? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why does the sun flash bright green right as it sets below the ocean? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why is South Dakota's Badlands National Park full of pointy colorful stripes? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do the oldest living trees on Earth grow in harsh, rocky mountain peaks? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why are the ancient logs in Arizona's Petrified Forest made of solid gemstone? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why do cats have rough sandpaper tongues? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why does Oregon's Thor's Well look like a bottomless drain swallowing the ocean? (dedupe): repeat of 'Thor's Well'
+- Why are the ancient logs in Arizona's Petrified Forest made of solid gemstone? (dedupe): repeat of 'Petrified Forest colorful logs'
+- How can a discarded glass bottle start a wildfire in the woods? (dedupe): repeat of 'glass'
+- Why do sea otters have the densest fur of any animal on Earth instead of blubber? (dedupe): repeat of 'sea otters holding hands'
+- Why do sea otters have the densest fur of any animal? (dedupe): repeat of 'sea otters holding hands'
+- Why do humans get goosebumps when we are cold or scared? (dedupe): repeat of 'goosebumps'
+- Why does hot water sometimes freeze faster than cold water? (dedupe): fewer than 4 facts with authoritative sources
+- Why do we call outdoor cooking barbecue instead of grill? (dedupe): repeat of 'barbecue'
+- Why does frigid ocean water suddenly look like it is boiling with steam? (dedupe): fewer than 4 facts with authoritative sources
+- Why does Oregon's coastal sinkhole look like the ocean is draining into a bottomless pit? (dedupe): repeat of 'Thor's Well'
+- Why doesn't superglue stick to the inside of its own tube? (factcheck): no source page could be fetched
+- Why do we call outdoor cooking barbecue instead of grill? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do we call trimming the hair on our head a haircut instead of a headcut? (factcheck): no source page could be fetched
+- Why do we call metal bomb fragments shrapnel? (factcheck): no source page could be fetched
+- Why is the Sanibel Island Lighthouse built on giant stilts instead of a solid base? (factcheck): no source page could be fetched
+- Why are manhole covers always round? (factcheck): no source page could be fetched
+- Why does sourdough bread taste sour? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- How do falling cats always manage to twist around and land on their feet? (factcheck): no source page could be fetched
+- Why do petrified wood logs turn into solid stone? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why is Death Valley's Devil's Golf Course covered in sharp salt spikes? (factcheck): no source page could be fetched
+- How do archerfish shoot down flying insects with water? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do skunks spray such a uniquely smelly liquid? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- How can Alaskan wood frogs survive completely frozen solid all winter? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- How can a tiny snapping shrimp create a flash hotter than the Sun using its claw? (factcheck): no source page could be fetched
