@@ -1147,10 +1147,11 @@ def g_gag(c, st):
 
 def _payoff_loop(c, st, ex, ey, k):
     """A small loop with a 3-car train going round, in the payoff emoji's place (used by coaster payoffs)."""
-    a, b, sc_ = 215, 300, 0.55 * k
+    a, b, f = 215, 300, 0.47
+    sc_ = f * k
     ey -= 30                                                     # keep clear of a two-line answer card
-    LY.add(c, "payoff emoji", "emoji", ex - (a + 30) * 0.55, ey - (b + 30) * 0.55, ex + (a + 30) * 0.55,
-           ey + (b + 30) * 0.55)
+    LY.add(c, "payoff emoji", "emoji", ex - (a + 30) * f, ey - (b + 30) * f, ex + (a + 30) * f,
+           ey + (b + 30) * f)
     if sc_ <= 0.01:
         return
     c.save()
