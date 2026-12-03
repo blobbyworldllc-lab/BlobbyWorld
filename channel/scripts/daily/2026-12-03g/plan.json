@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-03",
+ "day": "2026-12-03g",
+ "count_wanted": 6,
+ "model": "gemini-3.8-flash",
+ "candidates": [
+  {
+   "subject": "mirrors",
+   "question": "Why do mirrors reverse images left to right, but not up and down?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "hair of the dog",
+   "question": "Why do people say 'hair of the dog' when they are hungover?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a special pocket under their arm?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "glassblowing",
+   "question": "Why doesn't molten glass stick to a metal blowpipe?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "manhole covers",
+   "question": "Why are manhole covers round instead of square?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [],
+   "outcome": "dropped",
+   "reason": "error: GeminiError: no Gemini quota left (): None"
+  },
+  {
+   "subject": "maple syrup",
+   "question": "Why do maple trees produce sweet syrup in the spring?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Sugar maple trees store starch in their roots during the winter months.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Freezing nights and warm spring days create internal stem pressures that cause sap to flow outward when tapped.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Raw maple sap is about ninety-seven percent water and two percent sugar before boiling.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "It takes approximately forty gallons of raw tree sap to boil down into one single gallon of finished maple syrup.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Four Corners",
+   "question": "Why is the Four Corners monument actually in the wrong spot?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [],
+   "outcome": "dropped",
+   "reason": "error: GeminiError: no Gemini quota left (): None"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "How does wood turn completely into solid quartz stone?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [],
+   "outcome": "dropped",
+   "reason": "error: GeminiError: no Gemini quota left (): None"
+  },
+  {
+   "subject": "fairy circles",
+   "question": "Why do giant mysterious bare dirt circles form in the desert?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [],
+   "outcome": "dropped",
+   "reason": "error: GeminiError: no Gemini quota left (): None"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters hold hands while they sleep?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [],
+   "outcome": "dropped",
+   "reason": "error: GeminiError: no Gemini quota left (): None"
+  }
+ ],
+ "made": [],
+ "status": "planned",
+ "gemini_calls": 2,
+ "backlog": 0
+}
