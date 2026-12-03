@@ -58,9 +58,12 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q libcairo2-dev pkg-config fontconfig
           pip install -q requests tzdata pycairo numpy cairosvg pillow google-api-python-client google-auth google-auth-httplib2
           [ -f shorts/requirements-render.txt ] && pip install -q -r shorts/requirements-render.txt || true
+          pip install -q -r shorts/requirements-picture.txt   # picture check: every scene must show what is said
           mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
       - uses: actions/cache@v4
         with: {path: ~/.cache/twemoji, key: twemoji-v1}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: clip-vit-b-32-laion2b}
       - name: Settings for this run
         id: cfg
         run: >
@@ -111,11 +114,14 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fontconfig
           pip install -q pycairo kokoro-onnx numpy edge-tts cairosvg pillow
           [ -f shorts/requirements-render.txt ] && pip install -q -r shorts/requirements-render.txt || true
+          pip install -q -r shorts/requirements-picture.txt   # picture check: every scene must show what is said
           mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
       - uses: actions/cache@v4
         with: {path: ~/.cache/kokoro, key: kokoro-v1.0}
       - uses: actions/cache@v4
         with: {path: ~/.cache/twemoji, key: twemoji-v1}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: clip-vit-b-32-laion2b}
       - uses: actions/download-artifact@v4
         with: {name: daily-plan, path: channel/scripts/daily}
       - name: Render

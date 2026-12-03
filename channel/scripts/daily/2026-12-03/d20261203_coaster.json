@@ -1,0 +1,42 @@
+{
+ "id": "d20261203_coaster",
+ "module": "generic",
+ "title": "Why don't roller coasters fall off the track upside down?",
+ "description": "Two things keep you safe upside down. Up-stop wheels under the rail lock the train onto the track, and the train's speed around the loop presses riders into their seats. Today's loops are tall ovals, never perfect circles.\n\nSources: Smithsonian Magazine (14 Fun Facts About Roller Coasters); Encyclopaedia Britannica (Roller coaster).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+ "tags": ["roller coasters", "physics", "science", "engineering", "up-stop wheels", "loop", "why", "shorts"],
+ "sources": [
+  "https://www.smithsonianmag.com/innovation/14-fun-facts-about-roller-coasters-180972920/",
+  "https://www.britannica.com/topic/roller-coaster"
+ ],
+ "place": null,
+ "theme": "city",
+ "scenes": [
+  {"painter": "g_loop", "mode": "ride", "hold_top": true, "labels": ["WHY DON'T WE FALL?"],
+   "shows": "a roller coaster train upside down at the top of a loop",
+   "hi": ["upside", "down", "fall"],
+   "lines": ["You're at the top of a roller coaster loop, hanging upside down.",
+             "So why doesn't the whole train just fall off the track?"]},
+  {"painter": "opener", "nocap": true, "min_dur": 4.0, "lead": 0.35, "lines": ["Gus Asks Why.", "Tiny questions, true answers."]},
+  {"painter": "g_loop", "mode": "wheels", "labels": ["ROAD WHEEL", "SIDE WHEEL", "UP-STOP WHEEL"],
+   "shows": "a diagram of roller coaster wheels gripping a rail from above, the side and below",
+   "hi": ["wheels", "underneath", "lock"],
+   "lines": ["Look at the wheels. Some roll on top of the rail, and some press on its side.",
+             "And one more set hides underneath the rail: up-stop wheels.",
+             "They lock the car onto the track, so it can't lift off, even upside down."]},
+  {"painter": "g_loop", "mode": "seat", "labels": ["FAST!", "PRESSED INTO SEAT"],
+   "shows": "an upside-down roller coaster car with riders pressed into their seats",
+   "hi": ["fast", "pressed", "seats"],
+   "lines": ["And you don't drop out of your seat either.",
+             "The train whips around the curve so fast that riders get pressed into their seats, even upside down."]},
+  {"painter": "g_loop", "mode": "compare", "labels": ["OLD: CIRCLE", "NOW: TALL OVAL"],
+   "shows": "a circular roller coaster loop next to a tall oval roller coaster loop",
+   "hi": ["circles", "oval", "never"],
+   "lines": ["The very first loops were perfect circles, and the forces on riders were harsh.",
+             "So designers stretched them into ovals. Today's loops are never perfect circles."]},
+  {"painter": "g_payoff", "emoji": "🎢", "answer": "WHEELS LOCK IT, SPEED PINS YOU",
+   "shows": "a roller coaster with the answer on a card",
+   "hi": ["wheels", "speed"],
+   "lines": ["So: special wheels lock the train onto the track, and speed pins you in your seat."]},
+  {"painter": "end", "cap_y": 0.66, "hi": ["follow"], "lines": ["Follow Gus for more tiny questions with true answers."], "next": "MORE WHY\nQUESTIONS"}
+ ]
+}

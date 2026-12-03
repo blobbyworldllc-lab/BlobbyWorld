@@ -330,6 +330,18 @@ def evaluate(raw, script: dict, duration: float) -> dict:
     return {"passed": not probs, "problems": probs, "scores": scores}
 
 
+def picture_check(render_dir: Path, script: dict) -> dict:
+    """Every scene must show what is said (daily/picture_check.py, free local model). Fails closed."""
+    try:
+        from . import picture_check as PC
+        tl = json.loads((render_dir / "timeline.json").read_text())
+        res = PC.check(render_dir / f"{script['id']}.mp4", tl, script)
+    except Exception as e:
+        res = {"passed": False, "problems": [f"could not run: {type(e).__name__}: {str(e)[:300]}"]}
+    (render_dir / "picture.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    return res
+
+
 def review(render_dir: Path, script: dict, facts: list[dict], gem, run=_run) -> dict:
     """Full review of out/<id>/<id>.mp4; writes review.json there and returns it. Never raises: any error is a
     recorded fail."""
@@ -344,7 +356,13 @@ def review(render_dir: Path, script: dict, facts: list[dict], gem, run=_run) -> 
         out["code_qc"] = qc
         if not qc["passed"]:
             out["problems"] = ["code QC: " + p for p in qc["problems"]]
+            pic = None
         else:
+            pic = picture_check(render_dir, script)
+            out["picture_check"] = pic
+            if not pic["passed"]:
+                out["problems"] = ["picture check: " + p for p in pic["problems"]]
+        if qc["passed"] and pic and pic["passed"]:
             if getattr(gem, "gh_token", ""):
                 raw = frames_review(gem, mp4, script, facts, qc["duration_s"], run=run)
                 out["model"] = "frames every 2 s (GitHub Models, Gemini as fallback)"

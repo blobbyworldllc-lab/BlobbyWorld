@@ -1,0 +1,44 @@
+[
+ {
+  "claim": "Roller coaster cars have weight-bearing road wheels and side-friction wheels that keep cars on the track.",
+  "quote": "it has weight-bearing road wheels underneath the cars to guide it; side-friction wheels off to the side that employ friction to keep cars on the track",
+  "url": "https://www.smithsonianmag.com/innovation/14-fun-facts-about-roller-coasters-180972920/",
+  "core": true
+ },
+ {
+  "claim": "Underfriction, or up-stop, wheels keep speedy coasters from lifting off their tracks.",
+  "quote": "underfriction, or up-stop, wheels that keep speedy coasters from lifting off their tracks.",
+  "url": "https://www.smithsonianmag.com/innovation/14-fun-facts-about-roller-coasters-180972920/",
+  "core": true
+ },
+ {
+  "claim": "Upstop wheels kept coaster cars locked on their tracks, which let coasters turn upside down safely.",
+  "quote": "His underfriction wheels, or upstop wheels (1919), kept coaster cars locked on their tracks",
+  "url": "https://www.britannica.com/topic/roller-coaster",
+  "core": true
+ },
+ {
+  "claim": "In a vertical loop, riders are pressed into their seats by g-forces.",
+  "quote": "riders simply held on to seat handles during inversions while being pressed into their seats by the g-forces of the vertical loop.",
+  "url": "https://www.britannica.com/topic/roller-coaster",
+  "core": true
+ },
+ {
+  "claim": "Centripetal force keeps you from falling out of a roller coaster while it is upside down: velocity pushes you forward while you are pulled toward the curve's centre.",
+  "quote": "Centripetal force is what holds keeps you from falling out of roller coaster while it's upside down.",
+  "url": "https://www.smithsonianmag.com/innovation/14-fun-facts-about-roller-coasters-180972920/",
+  "core": true
+ },
+ {
+  "claim": "Early loops were circular and had high g-forces; designers moved to softer oval-shaped loops.",
+  "quote": "In an attempt to reduce the high g-forces of the vertical loop, Edward Prescott built the 1901 Loop-the-Loop at Coney Island with a softer, oval-shaped design.",
+  "url": "https://www.britannica.com/topic/roller-coaster",
+  "core": true
+ },
+ {
+  "claim": "Roller coaster loops are never circular.",
+  "quote": "Roller coaster loops are never circular.",
+  "url": "https://www.smithsonianmag.com/innovation/14-fun-facts-about-roller-coasters-180972920/",
+  "core": true
+ }
+]

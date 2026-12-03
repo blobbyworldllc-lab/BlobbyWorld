@@ -1192,8 +1192,285 @@ def g_payoff(c, st):
             group="gus")
 
 
+# =================================================================== drawn subjects (when no single emoji shows the line)
+# g_loop draws the real thing with code: a roller coaster (or any looping ride/orbit-style track) as a moving
+# diagram. Modes: "ride" (a train going round a loop, upside down at the top), "seat" (close-up of an upside-down
+# car with riders pressed into their seats), "wheels" (rail cross-section: road, side and up-stop wheels),
+# "compare" (an old circular loop beside a tall oval one). "labels": up to 2 short pills popping in on the beats.
+
+STEEL, STEEL_D = (0.62, 0.66, 0.72), (0.30, 0.33, 0.38)
+CAR_RED, SKIN, HAIR = (0.86, 0.20, 0.18), (0.96, 0.78, 0.62), (0.25, 0.16, 0.10)
+
+
+def _oval(cx, cy, a, b, phi):
+    """Point and heading on a vertical oval; phi = 0 at the bottom, increasing up the right side."""
+    x, y = cx + a * math.sin(phi), cy + b * math.cos(phi)
+    return x, y, math.atan2(-b * math.sin(phi), a * math.cos(phi))
+
+
+def _track(c, pts, lw=16):
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    for col, w in ((INK, lw + 10), (STEEL_D, lw), (STEEL, lw * 0.45)):
+        c.set_source_rgb(*col)
+        c.set_line_width(w)
+        c.move_to(*pts[0])
+        for q in pts[1:]:
+            c.line_to(*q)
+        c.stroke()
+
+
+def _rider(c, x, y, r, t, k, arms=True):
+    """A rider's head (and raised arms) in the car's local frame; local up is toward the loop's centre."""
+    if arms:
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for sx in (-1, 1):
+            for col, w in ((INK, r * 0.55), (SKIN, r * 0.32)):
+                c.set_source_rgb(*col)
+                c.set_line_width(w)
+                c.move_to(x + sx * r * 0.6, y + r * 0.6)
+                c.line_to(x + sx * r * (1.3 + 0.15 * math.sin(t * 9 + k)), y - r * 1.7)
+                c.stroke()
+    circle(c, x, y, r, SKIN, stroke=INK, lw=r * 0.18)
+    c.set_source_rgb(*HAIR)
+    c.arc(x, y - r * 0.2, r * 0.92, math.pi * 1.05, math.pi * 1.95)
+    c.close_path()
+    c.fill()
+    for sx in (-0.35, 0.35):                                      # wide eyes
+        circle(c, x + sx * r, y + r * 0.1, r * 0.17, WHITE, stroke=INK, lw=r * 0.08)
+        circle(c, x + sx * r, y + r * 0.12, r * 0.07, INK)
+    c.set_source_rgb(*INK)
+    c.arc(x, y + r * 0.45, r * 0.22, 0, 2 * math.pi)              # "whoa" mouth
+    c.fill()
+
+
+def _car(c, x, y, ang, s, t, riders=True):
+    """A coaster car riding on the track at (x, y) with heading ang; body and riders on the inside (local -y)."""
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    c.scale(s, s)
+    if riders:
+        for k, rx in enumerate((-26, 26)):
+            _rider(c, rx, -66, 17, t, k)
+    c.set_source_rgb(*CAR_RED)
+    rrect(c, -62, -54, 124, 44, 14)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.set_line_width(5)
+    c.stroke()
+    c.set_source_rgba(1, 1, 1, 0.35)
+    rrect(c, -50, -48, 100, 9, 4)
+    c.fill()
+    for wx in (-38, 38):
+        circle(c, wx, -6, 11, STEEL_D, stroke=INK, lw=4)
+    c.restore()
+
+
+def _loop_lap(u, cx, cy, a, b, x_in, x_out):
+    """Position on one lap: in along the bottom, round the loop (slower over the top), out to the right."""
+    if u < 0.2:
+        x = lerp(x_in, cx, u / 0.2)
+        return x, cy + b, 0.0, False
+    if u < 0.8:
+        v = (u - 0.2) / 0.6
+        phi = 2 * math.pi * v + 0.45 * math.sin(2 * math.pi * v)
+        x, y, ang = _oval(cx, cy, a, b, phi)
+        return x, y, ang, abs(phi - math.pi) < 0.5
+    return lerp(cx, x_out, (u - 0.8) / 0.2), cy + b, 0.0, False
+
+
+def _loop_pts(cx, cy, a, b, n=90):
+    return [_oval(cx, cy, a, b, 2 * math.pi * i / n)[:2] for i in range(n + 1)]
+
+
+def _supports(c, cx, cy, a, b, ground):
+    c.set_source_rgba(*STEEL_D, 0.85)
+    c.set_line_width(8)
+    for x in (cx - a * 0.55, cx, cx + a * 0.55):
+        c.move_to(x, cy + b * (0.85 if x != cx else 1.0))
+        c.line_to(x, ground)
+        c.stroke()
+
+
+def _labels(c, st, slots):
+    labs = st.sc.get("labels") or []
+    ts = beats(st, max(1, len(labs)), delay=0.45)
+    for k, (lab, (x, y, mw)) in enumerate(zip(labs, slots)):
+        bg = YELLOW if k == len(labs) - 1 and len(labs) > 1 else INK
+        pop_pill(c, x, y, lab, (st.t - ts[k]) / 0.35, f"label {lab}", size=50, max_w=mw, bg=bg,
+                 fg=INK if bg == YELLOW else WHITE)
+        cue_at(st, ts[k], "pop")
+
+
+def _loop_ride(c, st):
+    cx, cy, a, b = 600, 790, 215, 300
+    lap = st.sc.get("lap", 3.2)
+    with world(c, st, push=0.05, cy=H * 0.42):
+        LY.add(c, "coaster loop", "emoji", cx - a - 30, cy - b - 30, cx + a + 30, cy + b + 30)
+        _supports(c, cx, cy, a, b, 1240)
+        _track(c, [(-40, cy + b), (cx, cy + b)])
+        _track(c, _loop_pts(cx, cy, a, b))
+        _track(c, [(cx, cy + b), (1140, cy + b)])
+        if st.sc.get("hold_top"):                                    # reach the top mid first line and crawl there
+            sd = st.sc.get("sdur") or [2.0]
+            x_ = (st.t - (st.sstart[0] + 0.5 * sd[0])) / lap
+            u = frac(0.5 + x_ - 0.9 * math.sin(2 * math.pi * x_) / (2 * math.pi))
+        else:
+            u = frac(st.t / lap + 0.35)
+        for k in range(3):                                           # a 3-car train
+            x, y, ang, _ = _loop_lap(frac(u - k * 0.035), cx, cy, a, b, -120, 1220)
+            _car(c, x, y, ang, 0.95, st.T + k)
+        _labels(c, st, [(cx, 410, 760), (cx, 1185, 560)])
+    G(c, st, look=0.6, brow=1.0, mood="neutral", arm="up")
+
+
+def _loop_seat(c, st):
+    sway = 0.05 * math.sin(st.T * 2.2)
+    with world(c, st, push=0.04, cy=H * 0.40):
+        for i in range(7):                                           # speed streaks
+            y = 470 + i * 95
+            x = 1080 - frac(st.T * 1.6 + i * 0.37) * 1300
+            c.set_source_rgba(1, 1, 1, 0.45)
+            c.set_line_width(6)
+            c.move_to(x, y)
+            c.line_to(x + 160, y)
+            c.stroke()
+        _track(c, [(80 + 520 * (1 - math.cos(k / 30 * math.pi)) * 0.0 + k * 31, 520 + 0.0016 * (k * 31 - 470) ** 2)
+                    for k in range(31)], lw=22)
+        LY.add(c, "upside-down car", "emoji", 330, 520, 870, 1000)
+        c.save()
+        c.translate(600, 560)
+        c.rotate(sway)
+        _car(c, 0, -8, math.pi, 2.6, st.T)                           # upside down: riders hang toward the centre
+        c.restore()
+        ta = st.sstart[min(1, len(st.sstart) - 1)] + 0.3
+        k = clamp((st.t - ta) / 0.5)
+        for x in (532, 668):                                         # pressed up into the seat
+            arrow(c, x, 1000, x, 820, k=k, col=YELLOW, lw=16, head=42)
+        cue_at(st, ta, "whoosh")
+        _labels(c, st, [(600, 415, 700), (600, 1095, 620)])
+    G(c, st, look=0.5, brow=0.8, mood="smile", arm="point")
+
+
+def _loop_wheels(c, st):
+    rx, ry, rr = 520, 790, 58
+    ts = beats(st, 3, delay=0.35)
+    lift = 0.0
+    tl = ts[2] + 0.9
+    if st.t > tl:
+        lift = -22 * abs(math.sin((st.t - tl) * 5)) * math.exp(-(st.t - tl) * 1.2)
+    with world(c, st, push=0.04, cy=H * 0.42):
+        LY.add(c, "wheel diagram", "emoji", 365, 470, 680, 960)
+        c.save()
+        c.translate(0, lift)
+        c.set_source_rgb(*CAR_RED)                                   # car body above, bracket round the rail
+        rrect(c, rx - 140, 480, 280, 90, 18)
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(6)
+        c.stroke()
+        c.set_source_rgb(*STEEL_D)
+        c.set_line_width(26)
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.move_to(rx, 570)
+        c.line_to(rx, 640)
+        c.move_to(rx, 640)
+        c.line_to(rx - 130, 640)
+        c.line_to(rx - 130, 935)
+        c.line_to(rx, 935)
+        c.stroke()
+        wheels = [((rx, ry - rr - 46, 46), ts[0]), ((rx - rr - 40, ry, 40), ts[1]), ((rx, ry + rr + 46, 46), ts[2])]
+        for (x, y, r), tw in wheels:
+            p = clamp((st.t - tw) / 0.35)
+            if p > 0:
+                rr_ = r * back_out(p)
+                circle(c, x, y, rr_, (0.20, 0.22, 0.25), stroke=INK, lw=6)
+                circle(c, x, y, rr_ * 0.38, STEEL, stroke=INK, lw=4)
+                c.set_source_rgb(*INK)
+                c.set_line_width(5)
+                a_ = st.T * 6
+                c.move_to(x, y)
+                c.line_to(x + rr_ * 0.8 * math.cos(a_), y + rr_ * 0.8 * math.sin(a_))
+                c.stroke()
+            cue_at(st, tw, "pop")
+        c.restore()
+        circle(c, rx, ry, rr, STEEL, stroke=INK, lw=8)               # the rail (a steel tube, end on)
+        circle(c, rx - 14, ry - 14, rr * 0.35, (0.85, 0.88, 0.92))
+        if st.t > tl:                                                # up-stop wheel stops the lift: a flash ring
+            g = clamp(1 - (st.t - tl) / 1.2)
+            c.set_source_rgba(1, 0.85, 0.2, 0.8 * g)
+            c.set_line_width(10)
+            c.arc(rx, ry + rr + 46, 60 + 50 * (1 - g), 0, 2 * math.pi)
+            c.stroke()
+        labs = st.sc.get("labels") or ["ROAD WHEEL", "SIDE WHEEL", "UP-STOP WHEEL"]
+        slots = [(880, 640, 360), (330, 1060, 380), (880, 940, 360)]
+        for k, (lab, (x, y, mw)) in enumerate(zip(labs, slots)):
+            last = k == 2
+            pop_pill(c, x, y, lab, (st.t - ts[k] - 0.15) / 0.35, f"label {lab}", size=46, max_w=mw,
+                     bg=YELLOW if last else INK, fg=INK if last else WHITE)
+    G(c, st, look=0.5, brow=0.6, mood="smile", arm="point")
+
+
+def _loop_compare(c, st):
+    lap = 2.6
+    ts = beats(st, 2, delay=0.3)
+    with world(c, st, push=0.04, cy=H * 0.42):
+        L = (290, 790, 165, 165)
+        R = (790, 770, 120, 215)
+        for k, (cx, cy, a, b) in enumerate((L, R)):
+            p = clamp((st.t - (0.1 if k == 0 else ts[1])) / 0.4)
+            if p <= 0:
+                continue
+            LY.add(c, f"loop {k}", "emoji", cx - a - 25, cy - b - 25, cx + a + 25, cy + b + 25, vis=p)
+            c.save()
+            c.translate(cx, cy + b)
+            c.scale(back_out(p), back_out(p))
+            c.translate(-cx, -cy - b)
+            _supports(c, cx, cy, a, b, 1100)
+            _track(c, _loop_pts(cx, cy, a, b), lw=13)
+            v = frac(st.t / lap + 0.3 * k)
+            phi = 2 * math.pi * v
+            x, y, ang = _oval(cx, cy, a, b, phi)
+            _car(c, x, y, ang, 0.6, st.T, riders=True)
+            c.restore()
+        bad = clamp((st.t - ts[0] - 0.8) / 0.3)
+        if bad > 0:                                                  # a red X under the circle, a check under the oval
+            c.set_source_rgb(*RED)
+            c.set_line_width(18)
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            for s_ in (1, -1):
+                c.move_to(290 - 40 * bad, 1035 - 40 * bad * s_)
+                c.line_to(290 + 40 * bad, 1035 + 40 * bad * s_)
+            c.stroke()
+        good = clamp((st.t - ts[1] - 0.8) / 0.3)
+        if good > 0:
+            c.set_source_rgb(*GREEN)
+            c.set_line_width(18)
+            c.move_to(750, 1040)
+            c.line_to(750 + 25 * min(1, good * 2), 1040 + 25 * min(1, good * 2))
+            if good > 0.5:
+                c.line_to(775 + 60 * (good - 0.5) * 2, 1065 - 70 * (good - 0.5) * 2)
+            c.stroke()
+        labs = (st.sc.get("labels") or ["OLD: CIRCLE", "NOW: OVAL"])[:2]
+        for k, (lab, x) in enumerate(zip(labs, (290, 790))):
+            pop_pill(c, x, 450 if k == 0 else 420, lab, (st.t - ts[k] - 0.2) / 0.35, f"label {lab}", size=44,
+                     max_w=440, bg=RED if k == 0 else GREEN)
+    G(c, st, look=0.6, brow=0.7, mood="smile", arm="down")
+
+
+LOOP_MODES = {"ride": _loop_ride, "seat": _loop_seat, "wheels": _loop_wheels, "compare": _loop_compare}
+
+
+@checked
+def g_loop(c, st):
+    """{"mode": ride|seat|wheels|compare, "labels": [..]}: a drawn, moving roller coaster diagram."""
+    LOOP_MODES[st.sc.get("mode", "ride")](c, st)
+
+
 PAINTERS = {"g_hook": g_hook, "g_labels": g_labels, "g_stat": g_stat, "g_compare": g_compare, "g_chain": g_chain,
-            "g_myth": g_myth, "g_timeline": g_timeline, "g_scale": g_scale, "g_gag": g_gag, "g_payoff": g_payoff}
+            "g_myth": g_myth, "g_timeline": g_timeline, "g_scale": g_scale, "g_gag": g_gag, "g_payoff": g_payoff,
+            "g_loop": g_loop}
 
 
 # =================================================================== script preparation (called by make_short)
@@ -1202,7 +1479,7 @@ REQUIRED = {
     "g_hook": ("emoji", "question"), "g_labels": ("emoji", "labels"), "g_stat": ("emoji", "value"),
     "g_compare": ("left", "right"), "g_chain": ("steps",), "g_myth": ("myth", "fact", "emoji"),
     "g_timeline": ("events",), "g_scale": ("small", "big"), "g_gag": ("emoji", "stamp"),
-    "g_payoff": ("emoji", "answer"),
+    "g_payoff": ("emoji", "answer"), "g_loop": ("mode",),
 }
 COUNTS = {"g_labels": ("labels", 1, 3), "g_chain": ("steps", 2, 4), "g_timeline": ("events", 2, 4)}
 

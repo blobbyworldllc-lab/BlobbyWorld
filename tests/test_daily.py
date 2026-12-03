@@ -628,7 +628,8 @@ def test_code_qc_real_ffmpeg(tmp_path):
     assert r["lufs"] is not None and r["true_peak_db"] is not None
 
 
-def test_review_gemini_error_is_a_recorded_fail(tmp_path):
+def test_review_gemini_error_is_a_recorded_fail(tmp_path, monkeypatch):
+    monkeypatch.setattr(review, "picture_check", lambda d, s: {"passed": True, "problems": []})
     s = stones_script()
     (tmp_path / f"{s['id']}.mp4").write_bytes(b"x")
     res = review.review(tmp_path, s, facts_for(STONES), FakeGem(fail_on={"review"}), run=_fake_run())
@@ -1320,3 +1321,33 @@ def test_a_loop_short_may_end_on_the_payoff_but_a_normal_one_needs_the_end_card(
     loop = dict(s, end_style="loop", scenes=s["scenes"][:-1])
     assert lint.lint(loop, facts_for(STONES), None) == []
     assert any("end card" in p for p in lint.lint(dict(s, scenes=s["scenes"][:-1]), facts_for(STONES), None))
+
+
+def test_picture_check_failure_blocks_before_gemini(tmp_path, monkeypatch):
+    monkeypatch.setattr(review, "picture_check",
+                        lambda d, s: {"passed": False, "problems": ["scene 3 (g_labels) doesn't show what is said"]})
+    s = stones_script()
+    (tmp_path / f"{s['id']}.mp4").write_bytes(b"x")
+    res = review.review(tmp_path, s, facts_for(STONES), FakeGem(review_answer=REVIEW_OK), run=_fake_run())
+    assert res["passed"] is False and res["problems"][0].startswith("picture check:") and res["gemini"] is None
+
+
+def test_picture_check_runs_fail_closed_without_model(tmp_path):
+    s = stones_script()
+    res = review.picture_check(tmp_path, s)                      # no timeline/model here: must fail, never pass
+    assert res["passed"] is False and res["problems"]
+
+
+def test_picture_script_checks_face_symbol_and_words():
+    from daily import picture_check as PC
+    sc = {"title": "Why don't roller coasters fall off the track?", "scenes": [
+        {"painter": "g_labels", "emoji": "\U0001F608", "labels": ["X"], "lines": ["The first coasters were built."]},
+        {"painter": "g_payoff", "emoji": "\U0001F504", "answer": "X", "lines": ["Centripetal force."]},
+        {"painter": "g_loop", "mode": "seat", "shows": "riders pressed into seats", "lines": ["You get pressed in."]},
+        {"painter": "g_loop", "mode": "seat", "shows": "a banana boat", "lines": ["Speed pins you."]},
+    ]}
+    probs = PC.script_problems(sc)
+    assert any("scene 0" in p and "face" in p for p in probs)
+    assert any("scene 1" in p and "symbol" in p for p in probs)
+    assert not any("scene 2" in p for p in probs)
+    assert any("scene 3" in p and "shares no word" in p for p in probs)

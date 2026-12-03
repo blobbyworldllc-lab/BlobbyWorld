@@ -1,0 +1,20 @@
+{
+ "audit": "2026-12-03",
+ "why": "Owner, Dec 3 2026: the roller coaster Short showed a face, not a coaster. Check every public or queued Short.",
+ "items": [
+  {"id": "d20261201b_03", "label": "roller coaster (old, public)", "mp4": "redo/2026-12-02/renders/d20261201b_03"},
+  {"id": "s002", "label": "port and starboard", "mp4": "s002", "script": "channel/scripts/s002_port_starboard.json"},
+  {"id": "d20261201_02", "label": "wombat cubes", "mp4": "redo/2026-12-02/renders/d20261201_02", "script": "channel/scripts/daily/2026-12-01/d20261201_02.json"},
+  {"id": "s003", "label": "Golden Gate", "mp4": "s003", "script": "channel/scripts/s003_golden_gate.json"},
+  {"id": "s004", "label": "Statue of Liberty", "mp4": "s004", "script": "channel/scripts/s004_liberty_green.json"},
+  {"id": "d20261201b_06", "label": "Petrified Forest", "mp4": "redo/2026-12-02/renders/d20261201b_06"},
+  {"id": "s008", "label": "Old Faithful", "mp4": "s008", "script": "channel/scripts/s008_old_faithful.json"},
+  {"id": "s009", "label": "Death Valley rocks", "mp4": "s009", "script": "channel/scripts/s009_racetrack.json"},
+  {"id": "s011", "label": "flamingos", "mp4": "s011", "script": "channel/scripts/s011_flamingos.json"},
+  {"id": "s006", "label": "Pentagon", "mp4": "s006", "script": "channel/scripts/s006_pentagon.json"},
+  {"id": "s001b", "label": "lighthouses", "mp4": "s001b", "script": "channel/scripts/s001b_lighthouses_nc.json"},
+  {"id": "s011", "label": "wrinkly fingers (queued for 3 AM)", "mp4": "one/s011"},
+  {"id": "d20261201b_01", "label": "Dec 1 batch #1", "mp4": "redo/2026-12-02b/renders/d20261201b_01"},
+  {"id": "d20261201b_07", "label": "Dec 1 batch #7", "mp4": "redo/2026-12-02b/renders/d20261201b_07"}
+ ]
+}

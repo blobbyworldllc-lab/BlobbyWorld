@@ -1,0 +1,5 @@
+# Picture check (shorts/daily/picture_check.py): free local image-text model, CPU only, on the GitHub runner.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+open_clip_torch
+pillow

@@ -53,6 +53,13 @@ jobs:
           python shorts/make_short.py "${{ steps.r.outputs.script }}" --out "out/$id" 2>&1 | tee "out/$id/render.log"
           rm -rf "out/$id/tts_cache" "out/$id/mix.wav" out/"$id"/*.png
           python shorts/one_short.py qc out "$id"
+      - name: Picture check (every scene must show what is said; render fails if not)
+        if: steps.r.outputs.stage == 'render'
+        run: |
+          id="${{ steps.r.outputs.id }}"
+          pip install -q -r shorts/requirements-picture.txt
+          python -m daily.picture_check "out/$id/$id.mp4" "out/$id/timeline.json" "${{ steps.r.outputs.script }}" > "out/$id/picture.json"; rc=$?
+          cat "out/$id/picture.json"; exit $rc
       - name: Upload private, then public
         if: steps.r.outputs.stage == 'publish'
         env:
