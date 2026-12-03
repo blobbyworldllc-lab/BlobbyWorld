@@ -1403,3 +1403,28 @@ def test_review_blocks_a_render_without_a_passing_sync_record(tmp_path, monkeypa
     (tmp_path / "sync.json").write_text(json.dumps({"passed": False, "problems": ['scene 4: "30 MIN" shows 1.5 s before "30" is said']}))
     res = review.review(tmp_path, s, facts_for(STONES), FakeGem(review_answer=REVIEW_OK), run=_fake_run())
     assert res["passed"] is False and any("rule 23" in p for p in res["problems"]) and res["gemini"] is None
+
+
+def test_two_source_mode_searches_each_single_source_fact_for_a_second_site(monkeypatch):
+    """Dec 3: every topic was dropped because only 1 or 2 pages were fetched; now each fact that only one
+    website stated gets its own search, and the claims are checked again against the new pages too."""
+    monkeypatch.setenv("DAILY_TWO_SOURCES", "1")
+    asked, fetched = [], []
+
+    class Fetch(FakeFetcher):
+        def get(self, url):
+            fetched.append(url)
+            return super().get(url)
+
+    def finder(claim, subject):
+        asked.append(claim)
+        return ["https://www.example.edu/extra"]
+
+    res = factcheck.check_topic(FakeGem(), copy.deepcopy(STONES), Fetch(), finder=finder)
+    assert asked, "no second-source search ran"
+    assert "https://www.example.edu/extra" in fetched
+    assert not res["ok"]                       # the fake pages state nothing twice: still fails closed
+    monkeypatch.delenv("DAILY_TWO_SOURCES")
+    asked.clear()
+    factcheck.check_topic(FakeGem(), copy.deepcopy(STONES), FakeFetcher(), finder=finder)
+    assert not asked                           # only in two-source batches

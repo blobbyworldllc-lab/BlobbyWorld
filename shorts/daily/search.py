@@ -89,8 +89,8 @@ class Searcher:
             return []
         if r.status_code != 200:
             self.log(f"search {name}: HTTP {r.status_code}")
-            if r.status_code in (202, 403, 429):
-                self.dead.add(name)
+            if r.status_code in (202, 403, 429) or r.status_code >= 500:
+                self.dead.add(name)          # Yahoo answered every query with HTTP 500 on Dec 2 and 3
             return []
         links = parse(r.text)
         if not links:
@@ -106,7 +106,7 @@ class Searcher:
         per_host: dict[str, int] = {}
         for q in queries:
             links = self._engine("yahoo", "https://search.yahoo.com/search?p=" + quote_plus(q), _yahoo_links)
-            if len([u for u in links if source_allowed(u)]) < 2 and q != question.strip():
+            if len([u for u in links if source_allowed(u)]) < 2 and (q != question.strip() or "yahoo" in self.dead):
                 links += self._engine("bing", "https://www.bing.com/search?count=20&q=" + quote_plus(q), _bing_links)
             for u in links:
                 u = _clean(u)
@@ -120,4 +120,20 @@ class Searcher:
                 break
         if not out:
             self.log(f"search: nothing on an allowed site for {queries}")
+        return out[:limit]
+
+    def for_claim(self, claim: str, subject: str = "", limit: int = 4) -> list[str]:
+        """Pages that may state one fact, for a second source (two-source batches). Same allow list; the
+        fact check still has to find the exact sentence on the page."""
+        q = keywords(subject, claim, limit=8)
+        out: list[str] = []
+        for name, url, parse in (("yahoo", "https://search.yahoo.com/search?p=", _yahoo_links),
+                                 ("bing", "https://www.bing.com/search?count=20&q=", _bing_links)):
+            for u in self._engine(name, url + quote_plus(q), parse):
+                u = _clean(u)
+                if source_allowed(u) and u not in out and urlparse(u).path not in ("", "/") \
+                        and "dictionary" not in u and "thesaurus" not in u:
+                    out.append(u)
+            if len(out) >= limit:
+                break
         return out[:limit]

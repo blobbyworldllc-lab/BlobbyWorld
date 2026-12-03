@@ -330,13 +330,38 @@ def extract_from_pages(gem, topic: dict, pages: dict[str, Page]) -> dict:
     return out
 
 
-def check_topic(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) -> dict:
+SECOND_SOURCE_SEARCHES = 6     # facts per topic that get their own search for a second website
+
+
+def _more_sources(res: dict, topic: dict, finder, have: set) -> list[str]:
+    """Pages from a search on each fact that only one website stated (two-source batches)."""
+    single = [d["claim"] for d in res.get("dropped", []) if d.get("reason") == "only one source states it"]
+    more: list[str] = []
+    for claim in single[:SECOND_SOURCE_SEARCHES]:
+        try:
+            found = finder(claim, topic.get("subject", ""))
+        except Exception:
+            continue
+        more += [u for u in found if u not in have and u not in more]
+    return more
+
+
+def check_topic(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = (), finder=None) -> dict:
     """Returns {"ok", "reason", "facts": [supported], "dropped": [...], "pages": [...]}. Never raises for a
     single bad page; Gemini errors propagate (the caller drops the topic). When the writer's own claims fail
     but authoritative pages were fetched, the answer and facts are rebuilt from those pages (extract_from_pages)
     and "answer" in the result carries the new core answer."""
     res = _verify(gem, topic, fetcher, extra_urls)
     pages = res.pop("_pages", {})
+    if not res["ok"] and pages and finder is not None and two_sources():
+        # Dec 3: the two-source rule dropped every topic because only 1 or 2 pages were fetched per topic.
+        # Search each single-source fact on its own, then check the claims again against all the pages.
+        more = _more_sources(res, topic, finder, set(pages))
+        if more:
+            res2 = _verify(gem, topic, fetcher, list(pages) + more, extra_cap=len(more) + 4)
+            pages2 = res2.pop("_pages", {})
+            if res2["ok"] or len(res2["facts"]) >= len(res["facts"]):
+                res, pages = res2, pages2 or pages
     if res["ok"] or not pages:
         return res
     second = extract_from_pages(gem, topic, pages)
@@ -347,7 +372,7 @@ def check_topic(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) 
     return second
 
 
-def _verify(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) -> dict:
+def _verify(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = (), extra_cap: int = 4) -> dict:
     dropped: list[dict] = []
     pages: dict[str, Page] = {}
     page_err: dict[str, str] = {}
@@ -364,7 +389,7 @@ def _verify(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = ()) -> d
     # extra pages Google Search showed the topic writer, when they are about this subject
     subj = tokens(topic.get("subject", ""))
     for u in extra_urls:
-        if len(pages) >= len(urls) + 4 or u in pages:
+        if len(pages) >= len(urls) + extra_cap or u in pages:
             continue
         try:
             p = fetcher.get(u)

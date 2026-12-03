@@ -170,7 +170,8 @@ def _check_round(prop, checked, record, count, gem, fetcher, searcher, log):
             extra = searcher.find(t["question"], t.get("subject", ""), t.get("answer", "")) if searcher is not None else []
             if searcher is not None:
                 log(f"search {t['subject']}: {len(extra)} source pages")
-            res = factcheck.check_topic(gem, t, fetcher, extra + [u for u in prop["search_urls"] if u not in extra])
+            res = factcheck.check_topic(gem, t, fetcher, extra + [u for u in prop["search_urls"] if u not in extra],
+                                        finder=searcher.for_claim if searcher is not None else None)
         except Exception as e:
             res = {"ok": False, "reason": f"error: {type(e).__name__}: {str(e)[:200]}", "facts": [], "dropped": []}
         entry = {"subject": t["subject"], "question": t["question"], "category": t["category"], "stage": "factcheck",
