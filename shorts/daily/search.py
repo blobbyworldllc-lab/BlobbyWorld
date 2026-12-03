@@ -84,6 +84,7 @@ class Searcher:
         self.log = log
         self.dead: set[str] = set()       # an engine that blocked us is not asked again this run
         self._wiki: dict[str, list[str]] = {}
+        self.fails: dict[str, int] = {}
 
     def _engine(self, name: str, url: str, parse) -> list[str]:
         if name in self.dead:
@@ -95,9 +96,12 @@ class Searcher:
             return []
         if r.status_code != 200:
             self.log(f"search {name}: HTTP {r.status_code}")
-            if r.status_code in (202, 403, 429) or r.status_code >= 500:
-                self.dead.add(name)          # Yahoo answered every query with HTTP 500 on Dec 2 and 3
+            self.fails[name] = self.fails.get(name, 0) + 1
+            # Yahoo answers GitHub's runners with HTTP 500 now and then: give up only after 3 in a row
+            if r.status_code in (202, 403, 429) or (r.status_code >= 500 and self.fails[name] >= 3):
+                self.dead.add(name)
             return []
+        self.fails[name] = 0
         links = parse(r.text)
         if not links:
             self.log(f"search {name}: no results parsed ({len(r.text)} bytes)")
