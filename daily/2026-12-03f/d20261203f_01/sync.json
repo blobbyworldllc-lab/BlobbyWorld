@@ -1,0 +1,103 @@
+{
+ "passed": true,
+ "problems": [],
+ "checked": 12,
+ "records": [
+  {
+   "scene": 0,
+   "painter": "g_hook",
+   "text": "WHY PRUNEY?",
+   "shown_at": 4.42,
+   "word_at": 4.57,
+   "word": "pruney"
+  },
+  {
+   "scene": 2,
+   "painter": "g_myth",
+   "text": "SPONGE ABSORPTION",
+   "shown_at": 1.86,
+   "word_at": 2.01,
+   "word": "sponge"
+  },
+  {
+   "scene": 2,
+   "painter": "g_myth",
+   "text": "NOT PASSIVE WATER ABSORPTION",
+   "shown_at": 4.18,
+   "word_at": 3.28,
+   "word": "water"
+  },
+  {
+   "scene": 3,
+   "painter": "g_chain",
+   "text": "NERVOUS SYSTEM",
+   "shown_at": 2.4,
+   "word_at": 2.55,
+   "word": "nervous"
+  },
+  {
+   "scene": 3,
+   "painter": "g_chain",
+   "text": "BLOOD VESSELS",
+   "shown_at": 3.95,
+   "word_at": 3.97,
+   "word": "blood"
+  },
+  {
+   "scene": 4,
+   "painter": "g_labels",
+   "text": "NERVE DAMAGE",
+   "shown_at": 0.58,
+   "word_at": 0.73,
+   "word": "nerve"
+  },
+  {
+   "scene": 4,
+   "painter": "g_labels",
+   "text": "NO WRINKLES",
+   "shown_at": 4.4,
+   "word_at": 3.18,
+   "word": "wrinkles"
+  },
+  {
+   "scene": 5,
+   "painter": "g_gag",
+   "text": "NOT A RAISIN",
+   "shown_at": 4.56,
+   "word_at": 2.53,
+   "word": "raisin"
+  },
+  {
+   "scene": 6,
+   "painter": "g_compare",
+   "text": "TIRE TREADS",
+   "shown_at": 1.3,
+   "word_at": 1.45,
+   "word": "tire"
+  },
+  {
+   "scene": 6,
+   "painter": "g_compare",
+   "text": "GRIP OBJECTS",
+   "shown_at": 4.34,
+   "word_at": 4.49,
+   "word": "grip"
+  },
+  {
+   "scene": 6,
+   "painter": "g_compare",
+   "text": "BETTER GRIP",
+   "shown_at": 5.74,
+   "word_at": 4.49,
+   "word": "grip"
+  },
+  {
+   "scene": 7,
+   "painter": "g_payoff",
+   "text": "BETTER GRIP IN WET CONDITIONS",
+   "shown_at": 3.32,
+   "word_at": 3.47,
+   "word": "better"
+  }
+ ]
+}

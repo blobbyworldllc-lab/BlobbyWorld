@@ -1,0 +1,155 @@
+{
+ "id": "d20261203f_01",
+ "module": "generic",
+ "title": "Why do our fingers get pruney wrinkles in water?",
+ "description": "Pruney skin in water is caused by your blood vessels shrinking and your skin forming wrinkles to help you grip objects better. This active, adaptive process is controlled by your sympathetic nervous system rather than passive water absorption, and the grooves work like tire treads to channel water away.\n\nSources: Cleveland Clinic, Binghamton University, and Scientific American.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "science",
+  "skin",
+  "fingers",
+  "water",
+  "body",
+  "biology",
+  "why",
+  "shorts"
+ ],
+ "sources": [
+  "https://health.clevelandclinic.org/why-water-makes-your-skin-look-like-a-prune-and-not-a-plum",
+  "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/",
+  "https://www.binghamton.edu/news/story/5547/do-your-fingers-wrinkle-the-same-way-every-time-youre-in-the-water-too-long-new-research-says-yes/"
+ ],
+ "place": null,
+ "theme": "lab",
+ "scenes": [
+  {
+   "painter": "g_hook",
+   "emoji": "💧",
+   "question": "WHY PRUNEY?",
+   "lines": [
+    "You spend some time in the tub.",
+    "And suddenly your fingers look like raisins. WHY PRUNEY?"
+   ],
+   "hi": [
+    "tub",
+    "fingers"
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "g_myth",
+   "myth": "SPONGE ABSORPTION",
+   "fact": "NOT PASSIVE WATER ABSORPTION",
+   "emoji": "🧽",
+   "lines": [
+    "Easy. Your skin just acts like a sponge and drinks the water.",
+    "Nope. It is not passive water absorption at all."
+   ],
+   "hi": [
+    "sponge",
+    "passive"
+   ]
+  },
+  {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🧠",
+     "label": "NERVOUS SYSTEM"
+    },
+    {
+     "emoji": "🩸",
+     "label": "BLOOD VESSELS"
+    }
+   ],
+   "lines": [
+    "It is actually controlled by your sympathetic nervous system.",
+    "Your blood vessels shrink down on purpose."
+   ],
+   "hi": [
+    "shrink"
+   ]
+  },
+  {
+   "painter": "g_labels",
+   "emoji": "⚡",
+   "labels": [
+    "NERVE DAMAGE",
+    "NO WRINKLES"
+   ],
+   "lines": [
+    "People with nerve damage in their fingers do not get these wrinkles.",
+    "So why does your body bother doing this?"
+   ],
+   "hi": [
+    "wrinkles"
+   ]
+  },
+  {
+   "painter": "g_gag",
+   "emoji": "🍇",
+   "stamp": "NOT A RAISIN",
+   "lines": [
+    "It is definitely not so you can win at raisin impersonations.",
+    "I tried it. Nobody was impressed."
+   ],
+   "hi": [
+    "raisin",
+    "impersonations"
+   ]
+  },
+  {
+   "painter": "g_compare",
+   "left": {
+    "emoji": "🚗",
+    "label": "TIRE TREADS"
+   },
+   "right": {
+    "emoji": "🖐️",
+    "label": "GRIP OBJECTS"
+   },
+   "verdict": "BETTER GRIP",
+   "lines": [
+    "The grooves act just like tire treads.",
+    "They channel water away so you can grip wet objects faster."
+   ],
+   "hi": [
+    "grip"
+   ]
+  },
+  {
+   "painter": "g_payoff",
+   "emoji": "🐟",
+   "answer": "BETTER GRIP IN WET CONDITIONS",
+   "lines": [
+    "It is a normal and harmless survival trick.",
+    "Giving you a better grip in wet conditions."
+   ],
+   "hi": [
+    "survival",
+    "grip"
+   ]
+  },
+  {
+   "painter": "end",
+   "cap_y": 0.66,
+   "hi": [
+    "follow",
+    "every",
+    "day"
+   ],
+   "lines": [
+    "Follow for a new why every day."
+   ],
+   "next": "A NEW WHY:\nEVERY DAY"
+  }
+ ]
+}

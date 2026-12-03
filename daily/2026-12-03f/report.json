@@ -1,0 +1,1683 @@
+{
+ "day": "2026-12-03f",
+ "date": "2026-12-03",
+ "status": "planned",
+ "error": null,
+ "counts": {
+  "public": 0,
+  "private": 0,
+  "queued": 0,
+  "failed": 1
+ },
+ "shorts": [
+  {
+   "id": "d20261203f_01",
+   "title": "Why do our fingers get pruney wrinkles in water?",
+   "category": "science",
+   "scores": "code QC passed",
+   "review": null,
+   "video_id": null,
+   "url": null,
+   "status": "failed",
+   "line": "failed, not uploaded: review: picture check: could not run: ModuleNotFoundError: No module named 'open_clip'"
+  }
+ ],
+ "backlog_uploaded": [],
+ "backlog_queued": [],
+ "upload_stopped": null,
+ "upload_errors": [],
+ "dropped_topics": [
+  {
+   "subject": "airplane window bleed hole",
+   "question": "Why do airplane windows have a tiny hole at the bottom?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "popcorn",
+   "question": "Why does popcorn pop when you heat it?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 2,
+   "dropped_claims": [
+    {
+     "claim": "Some Native American folklore said that spirits lived inside each kernel of popcorn and grew angry when heated.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nal.usda.gov/exhibits/speccoll/exhibits/show/popcorn/how-does-popcorn-pop-",
+      "quote": "The folklore of some Native American tribes told of spirits who lived inside each kernel of popcorn."
+     }
+    },
+    {
+     "claim": "Popcorn needs to have an internal moisture of about 13 to 14.5 percent of its total weight to pop properly.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://ag.purdue.edu/news/2020/02/whats-under-the-shell-of-this-popular-snack.html",
+      "quote": "“Popcorn must have moisture inside the kernel of about 13 to 14.5 percent of its total weight,” explained Hamaker."
+     }
+    },
+    {
+     "claim": "About 18 billion quarts of popcorn are consumed each year in the United States.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://sites.psu.edu/siowfa15/2015/09/18/the-science-of-popcorn/",
+      "quote": "About 18 billion quarts of popcorn are consumed each year in the United States, which means about 56 quarts per person!"
+     }
+    },
+    {
+     "claim": "When the temperature reaches 212 degrees, the water inside the kernel turns into steam and the starch becomes hot and sticky.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://sites.psu.edu/siowfa15/2015/09/18/the-science-of-popcorn/",
+      "quote": "As it reaches 212 degrees the water turns into steam and the starch becomes hot and sticky."
+     }
+    },
+    {
+     "claim": "Popcorn kernels pop when the pressure reaches 135 pounds per square inch.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://sites.psu.edu/siowfa15/2015/09/18/the-science-of-popcorn/",
+      "quote": "The popcorn will only pop when the pressure reaches 135 pounds per square inch."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 1 supported facts (need 4)"
+  },
+  {
+   "subject": "baker's dozen",
+   "question": "Why is a baker's dozen thirteen instead of twelve?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "piggy bank",
+   "question": "Why is a piggy bank shaped like a pig?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "cliché original meaning",
+   "question": "Why do we call overused phrases clichés?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The word cliché was borrowed directly into English from the French language.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Cliché was originally a French printing term for a stereotyping plate created for mass printing.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The word cliché was created to imitate the sound of molten metal being poured onto a printing matrix.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Because stereotype printing plates endlessly produced identical phrases, the word cliché came to mean an overused idea.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "manhole covers",
+   "question": "Why are manhole covers round instead of square?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "A circular manhole cover can be rolled into place with minimal effort.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://thepoint.umb.edu/article/why-is-a-manhole-cover-round-the-engineering-logic-behind-a-simple-shape",
+      "quote": "The round cover, by contrast, could be rolled into place with minimal effort."
+     }
+    },
+    {
+     "claim": "A circular cover fits into a circular shaft from any angle without needing precise orientation.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://thepoint.umb.edu/article/why-is-a-manhole-cover-round-the-engineering-logic-behind-a-simple-shape",
+      "quote": "A circular cover can be lowered into a circular shaft from any angle without needing precise orientation—a feature that square or rectangular covers lack."
+     }
+    },
+    {
+     "claim": "Rainwater does not pool in the corners of a round cover, which helps reduce corrosion.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://thepoint.umb.edu/article/why-is-a-manhole-cover-round-the-engineering-logic-behind-a-simple-shape",
+      "quote": "Rainwater doesn’t pool in corners, reducing corrosion."
+     }
+    },
+    {
+     "claim": "A square manhole cover has a maximum diameter of the square root of 2 and a minimum diameter of 1.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://people.sc.fsu.edu/~jburkardt/fun/puzzles/manhole_puzzle.html",
+      "quote": "The square of side 1 has maximum diameter sqrt(2) and minimum diameter 1."
+     }
+    },
+    {
+     "claim": "The circle is not the only shape with a constant diameter.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://people.sc.fsu.edu/~jburkardt/fun/puzzles/manhole_solution.html",
+      "quote": "Surprisingly, the circle is not the only shape with constant diameter."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "airplane windows",
+   "question": "Why are airplane windows rounded instead of square?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Engineers discovered why square windows are dangerous after conducting experiments in water tanks.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://howthingsfly.si.edu/ask-an-explainer/why-are-pressurized-windows-rounded-corners",
+      "quote": "They conducted experiments in water tanks to simulate compression and decompression on a plane, and discovered that the airplanes came apart in midair because sharp corners, like those on the window, are ideal locations for stress concentrations."
+     }
+    },
+    {
+     "claim": "The De Havilland Comet was the first jet airliner in the world.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.designreview.byu.edu/collections/the-reason-for-round-windows-the-de-havilland-comet",
+      "quote": "In the early 1950s, one of the most conspicuous airliners was the De Havilland Comet, the first jet airliner in the world [1]."
+     }
+    },
+    {
+     "claim": "The disintegration of two Comet jetliners midair in 1954 resulted in the deaths of 56 passengers.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.designreview.byu.edu/collections/the-reason-for-round-windows-the-de-havilland-comet",
+      "quote": "Regrettably, 1954 saw the disintegration of two Comets midair, resulting in the deaths of 56 passengers between the disasters."
+     }
+    },
+    {
+     "claim": "Up to 70% of fatigue stress was focused in the four corners of the Comet's rectangular windows.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.designreview.byu.edu/collections/the-reason-for-round-windows-the-de-havilland-comet",
+      "quote": "Analysis determined that up to 70% of the fatigue stress was focused in the four window corners, leading to cracks and, in the two instances mentioned above, catastrophic failure [4]."
+     }
+    },
+    {
+     "claim": "Queen Elizabeth was among the maiden year travelers on the De Havilland Comet.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.designreview.byu.edu/collections/the-reason-for-round-windows-the-de-havilland-comet",
+      "quote": "Designed and produced in the United Kingdom, one of the maiden year travelers included Queen Elizabeth [3]."
+     }
+    },
+    {
+     "claim": "There was once an aircraft that featured triangular windows.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.designreview.byu.edu/collections/the-reason-for-round-windows-the-de-havilland-comet",
+      "quote": "Because of the lessons from the Comet, modern airliner windows all have rounded corners (There once was a craft with triangular windows, though [6])."
+     }
+    },
+    {
+     "claim": "Rectangular airplane windows were originally chosen simply because they were analogous to home windows.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.designreview.byu.edu/collections/the-reason-for-round-windows-the-de-havilland-comet",
+      "quote": "Although rectangular windows were first used because they were simpler and more analogous to home windows, safety has dictated change [5]."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "only 0 supported facts (need 4); rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "marshmallows",
+   "question": "Why are marshmallows called marshmallows?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Marshmallows have been enjoyed around the world for over 4,000 years.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://history.delaware.gov/2023/11/15/a-snack-by-any-other-name-a-brief-history-of-marshmallows/",
+      "quote": "Marshmallow has been enjoyed around the world for over 4,000 years, with the earliest known recipe coming from Egypt, around 2000 B.C.E., and was not used as a tasty snack, but as medicine instead."
+     }
+    },
+    {
+     "claim": "The earliest known marshmallow recipe came from Egypt around 2000 B.C.E.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://history.delaware.gov/2023/11/15/a-snack-by-any-other-name-a-brief-history-of-marshmallows/",
+      "quote": "Marshmallow has been enjoyed around the world for over 4,000 years, with the earliest known recipe coming from Egypt, around 2000 B.C.E., and was not used as a tasty snack, but as medicine instead."
+     }
+    },
+    {
+     "claim": "Originally, marshmallows were used as medicine rather than as a tasty snack.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://history.delaware.gov/2023/11/15/a-snack-by-any-other-name-a-brief-history-of-marshmallows/",
+      "quote": "Marshmallow has been enjoyed around the world for over 4,000 years, with the earliest known recipe coming from Egypt, around 2000 B.C.E., and was not used as a tasty snack, but as medicine instead."
+     }
+    },
+    {
+     "claim": "In the 1800s, marshmallow lozenges became gelatin-based, which eliminated the use of the original plant.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://history.delaware.gov/2023/11/15/a-snack-by-any-other-name-a-brief-history-of-marshmallows/",
+      "quote": "During the 1800s, marshmallow lozenges (as they were known at the time) became gelatin-based, ultimately eliminating the use of the plant that its name is derived from."
+     }
+    },
+    {
+     "claim": "Marshmallows gained popularity as a candy in the 1920s when a Girl Scout publication released snack ideas featuring them.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://history.delaware.gov/2023/11/15/a-snack-by-any-other-name-a-brief-history-of-marshmallows/",
+      "quote": "Marshmallow gained popularity as a candy in the 1920s when a Girl Scout publication released several snack ideas with this new-fangled confection."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "onions making you cry",
+   "question": "Why do onions make you cry when you cut them?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Cutting onions ejects pungent aerosols up to two-thirds of a meter into the air.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry",
+      "quote": "A new discovery about how cutting onions ejects pungent aerosols up to two-thirds of a meter into the air has led to practical advice for reducing the spray: Cut onions slowly with a sharpened blade."
+     }
+    },
+    {
+     "claim": "Pressing a knife against an onion pressurizes the cells within its layers.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry",
+      "quote": "The cutting-edge research used high-speed cameras and a simple computer model to reveal how pressing a knife against an onion pressurizes the cells within its layers."
+     }
+    },
+    {
+     "claim": "Onion mists can eject from the skin at speeds of up to 40 meters per second.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry",
+      "quote": "Onion mists can eject from the skin at speeds of up to 40 meters per second, while human coughing can propel droplets at speeds of only up to 20 meters per second to spread diseases, Jung said."
+     }
+    },
+    {
+     "claim": "Professional chefs slice at a rate of only 1 meter per second.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry",
+      "quote": "That was a surprise since professional chefs – who were filmed and the speed of their cuts measured – slice at a rate of only 1 meter per second."
+     }
+    },
+    {
+     "claim": "Human coughing can propel droplets at speeds of only up to 20 meters per second.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry",
+      "quote": "Onion mists can eject from the skin at speeds of up to 40 meters per second, while human coughing can propel droplets at speeds of only up to 20 meters per second to spread diseases, Jung said."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do we get goosebumps when we are cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Goosebumps are tiny elevations of the skin that resemble the skin of poultry after the feathers have been plucked.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.scientificamerican.com/article/why-do-humans-get-goosebu/",
+      "quote": "Goosebumps are tiny elevations of the skin that resemble the skin of poultry after the feathers have been plucked."
+     }
+    },
+    {
+     "claim": "Charles Darwin mused about goosebumps in his writings on evolution.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://hscrb.harvard.edu/news/the-real-reason-behind-goosebumps/",
+      "quote": "If you’ve ever wondered why we get goosebumps, you’re in good company — so did Charles Darwin, who mused about them in his writings on evolution."
+     }
+    },
+    {
+     "claim": "In animals with a thick hair coat, the rising of hair expands the layer of air that serves as insulation to retain heat.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.scientificamerican.com/article/why-do-humans-get-goosebu/",
+      "quote": "In animals with a thick hair coat this rising of hair expands the layer of air that serves as insulation."
+     }
+    },
+    {
+     "claim": "The muscle cells form a bridge between the nerve and the stem cells in the hair follicle.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are",
+      "quote": "Based on these results, the researchers proposed that the muscle cells form a bridge between the nerve and the stem cells in the hair follicle."
+     }
+    },
+    {
+     "claim": "When the cold lasts, it becomes a mechanism for stem cells to know it is time to regenerate a new hair coat.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are",
+      "quote": "“It’s a two-layer response: goosebumps are a quick way to provide some sort of relief in the short term. But when the cold lasts, this becomes a nice mechanism for the stem cells to know it’s maybe time to regenerate new hair coat,” says Dr. Yulia Shwartz, a postdoctoral researcher in the Hsu lab who is first author of the study."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Bodie Ghost Town",
+   "question": "Why was a gold rush town in California preserved in frozen time?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Bodie is a genuine California gold-mining ghost town where visitors can walk down deserted streets that once had about 2,000 structures.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "By 1879, the town had grown to over 250 buildings and 10,000 residents.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/places/bodie-historic-district.htm",
+      "quote": "By 1879, the town had grown to over 250 buildings and 10,000 residents, encompassing houses, a school, a Wells Fargo bank, four volunteer fire companies, hotels, a jail, cemeteries, stores, churches, newspapers, a mortuary, and other structures that supported the large community."
+     }
+    },
+    {
+     "claim": "The city was so tough and violent in the 1880s that it even spawned the popular expression \"a bad man from Bodie.\"",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/places/bodie-historic-district.htm",
+      "quote": "By the 1880's, the city had developed a tough reputation, even spawning a popular expression \"a bad man from Bodie,\" which meant someone who was unusually unpleasant."
+     }
+    },
+    {
+     "claim": "Bodie was so infamous with children that one of them wrote in their diary, \"Goodbye God, I'm going to Bodie.\"",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/places/bodie-historic-district.htm",
+      "quote": "It was even infamous with children, one of whom wrote in their diary, \"Goodbye God, I'm going to Bodie.\""
+     }
+    },
+    {
+     "claim": "Many Chinese immigrants came to Bodie as contract laborers in 1878 and formed a community on the outskirts of town called Chinatown.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/places/bodie-historic-district.htm",
+      "quote": "Many Chinese immigrants came to Bodie from Southern China as contract laborers in 1878."
+     }
+    },
+    {
+     "claim": "Mining officially ceased in Bodie in 1942, which was the final nail in the coffin for the township.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.parks.ca.gov/?page_id=509",
+      "quote": "Mining officially ceased in Bodie in 1942, the final nail in the coffin for Bodie's township."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "fly geyser",
+   "question": "Why is Nevada's Fly Geyser glowing with rainbow colors?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Mono Lake tufa towers",
+   "question": "Why does California's Mono Lake have giant white towers growing out of the water?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Mono Lake is an ancient body of water that is over one million years old.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.parks.ca.gov/?page_id=514",
+      "quote": "It is an ancient lake, over 1 million years old -- one of the oldest lakes in North America."
+     }
+    },
+    {
+     "claim": "The lake water is about two and a half times as salty as the ocean.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.parks.ca.gov/?page_id=514",
+      "quote": "Freshwater evaporating from the lake each year has left the salts and minerals behind so that the lake is now about 2 1/2 times as salty as the ocean and very alkaline."
+     }
+    },
+    {
+     "claim": "Swimming in Mono Lake is very easy because the high concentration of salt and minerals makes you float.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.fs.usda.gov/visit/destination/south-tufa-inyo-national-forest",
+      "quote": "The high concentration of dissolved salts and minerals makes it easy to float on top of the water."
+     }
+    },
+    {
+     "claim": "The water in Mono Lake feels slippery, just like soapy water.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.fs.usda.gov/visit/destination/south-tufa-inyo-national-forest",
+      "quote": "The water is slippery, and behaves much like soapy water."
+     }
+    },
+    {
+     "claim": "Hundreds of thousands of migratory birds use South Tufa as a stopping point on their journeys.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.fs.usda.gov/r05/inyo/recreation/south-tufa",
+      "quote": "South Tufa is a stopover for hundreds of thousands of migratory birds, including California gulls, Eared Grebes, and Phalaropes."
+     }
+    },
+    {
+     "claim": "The most recent volcanic eruption in the Mono Lake area happened about 300 years ago.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.usgs.gov/volcanoes/long-valley-caldera/science/long-valley-caldera-field-guide-mono-lake",
+      "quote": "In the middle of Mono Lake are two islands, Negit and Paoha, where the most recent volcanic eruption in the area occurred about 300 years ago."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "tumbleweeds",
+   "question": "Why do tumbleweeds detach and roll across the ground?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Russian thistle is commonly known as tumbleweed.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://cisr.ucr.edu/invasive-species/russian-thistle",
+      "quote": "Russian Thistle, Salsola australis\nThe Situation: Russian thistle, commonly known as tumbleweed, is a profusely branched annual herb."
+     }
+    },
+    {
+     "claim": "Russian thistle was originally introduced into the United States as a contaminant of flax seed in South Dakota in 1873.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://cisr.ucr.edu/invasive-species/russian-thistle",
+      "quote": "Distribution: Russian thistle is a summer annual native to southeastern Russia and western Siberia and was originally introduced into the United States as a contaminant of flax seed in South Dakota in 1873."
+     }
+    },
+    {
+     "claim": "Within 20 years, Russian thistle had spread to 16 western states and several Canadian provinces.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://cisr.ucr.edu/invasive-species/russian-thistle",
+      "quote": "Within 20 years, it had spread to 16 western states and several Canadian provinces."
+     }
+    },
+    {
+     "claim": "Russian thistle is now widespread throughout western North America, including virtually all arid and semi-arid regions of California.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://cisr.ucr.edu/invasive-species/russian-thistle",
+      "quote": "It is now widespread throughout western North America, including virtually all arid and semi-arid regions of California and Russian thistle infests around 100 million acres of land."
+     }
+    },
+    {
+     "claim": "Russian thistle infests around 100 million acres of land.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://cisr.ucr.edu/invasive-species/russian-thistle",
+      "quote": "It is now widespread throughout western North America, including virtually all arid and semi-arid regions of California and Russian thistle infests around 100 million acres of land."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "woodpeckers",
+   "question": "Why don't woodpeckers get headaches from hammering trees?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Woodpeckers have tiny brains that weigh only 0.07 ounce.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nationalgeographic.com/animals/article/woodpeckers-brains-injuries-birds",
+      "quote": "For one, woodpeckers have tiny brains—just 0.07 ounce."
+     }
+    },
+    {
+     "claim": "The outside of a woodpecker skull is made of dense bone while the inside is porous bone.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nationalgeographic.com/animals/article/woodpeckers-brains-injuries-birds",
+      "quote": "The outside of a woodpecker's skull is made of dense bone, while the inside is porous bone, Gibson says."
+     }
+    },
+    {
+     "claim": "Woodpeckers have a special bone called the hyoid bone that wraps all the way around the skull to act like a seatbelt.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://askabiologist.asu.edu/plosable/woodpeckers",
+      "quote": "It's called the hyoid bone, and it wraps all the way around a woodpecker's skull."
+     }
+    },
+    {
+     "claim": "A woodpecker's upper beak is longer than its lower beak, like an overbite.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://askabiologist.asu.edu/plosable/woodpeckers",
+      "quote": "A woodpecker’s upper beak is longer than its lower beak, kind of like an overbite."
+     }
+    },
+    {
+     "claim": "There are more than 300 species of woodpeckers worldwide.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nationalgeographic.com/animals/article/woodpeckers-brains-injuries-birds",
+      "quote": "There are more than 300 species of woodpeckers worldwide, and they peck wood for a variety of reasons: to excavate nest cavities, dig for insects or sap, or create holes to store food."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters hold hands while sleeping?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 3,
+   "dropped_claims": [
+    {
+     "claim": "Sea otters form groups called rafts by using kelp to tie themselves to other sea otters of the same sex while resting and eating.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/olym/learn/nature/sea-otter.htm",
+      "quote": "Sea otters form “rafts” of 10-100 individuals by using kelp to tie themselves to other sea otters of the same sex while they rest and eat."
+     }
+    },
+    {
+     "claim": "To stay warm in chilly ocean waters, sea otters have the world's densest fur.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.montereybayaquarium.org/animals/animals-a-to-z/sea-otter",
+      "quote": "To stay warm in chilly ocean waters, they have the world's densest fur—at its thickest, this two-layer fur is made up of more than a million hairs per square inch."
+     }
+    },
+    {
+     "claim": "Sea otters are the only otters to give birth in the water.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nationalgeographic.com/animals/mammals/facts/sea-otter",
+      "quote": "Sea otters are the only otters to give birth in the water."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 2 supported facts (need 4)"
+  },
+  {
+   "subject": "sea otter pouch",
+   "question": "Why do sea otters have a secret loose pocket under their armpits?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "blood falls",
+   "question": "Why does Antarctica have a glacier that bleeds red water?",
+   "reason": "repeat of 'Blood Falls'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have loose folds of skin under their arms?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Thor's Well",
+   "question": "Why does Oregon's Thor's Well look like a bottomless drain swallowing the ocean?",
+   "reason": "repeat of 'Thor's Well'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a loose flap of skin under each arm like a secret pocket?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters holding hands",
+   "question": "Why do sea otters hold hands while they sleep?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "green flash",
+   "question": "Why do people see a quick green flash of light during sunset?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "surgical bone scalpel",
+   "question": "How can a surgical tool cut hard bone but leave human skin completely unharmed?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "The prototype bone-surgery system uses three different lasers: a tissue sensor, a bone cutter, and an optical system.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://spectrum.ieee.org/osteotomy-laser-surgery",
+      "quote": "Currently being tested on butchered pigs, the system uses three different lasers—a tissue sensor, a bone cutter, and an optical system."
+     }
+    },
+    {
+     "claim": "The tissue sensor uses laser-induced breakdown spectroscopy to create a map of where soft and hard tissues are located.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://spectrum.ieee.org/osteotomy-laser-surgery",
+      "quote": "The tissue sensor uses laser‐induced breakdown spectroscopy (LIBS) to create a map of where the soft and hard tissues are."
+     }
+    },
+    {
+     "claim": "The bone cutter is an erbium-doped yttrium aluminum garnet laser that removes tissue through micro-explosions caused by heating and pressure buildup.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://spectrum.ieee.org/osteotomy-laser-surgery",
+      "quote": "This comprises an erbium-doped yttrium aluminum garnet (Er:YAG) laser, which works using a mechanism called photothermal ablation."
+     }
+    },
+    {
+     "claim": "A third laser uses optical coherence tomography to monitor the depth of the cut and ensure it stays within defined parameters.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://spectrum.ieee.org/osteotomy-laser-surgery",
+      "quote": "The third laser monitors the depth of the cut, and makes sure it stays within defined parameters."
+     }
+    },
+    {
+     "claim": "If either the laser or the patient moves and soft tissue is detected in the target region, the laser stops.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://spectrum.ieee.org/osteotomy-laser-surgery",
+      "quote": "If either the laser or the patient moves for some reason, the laser detects that there is soft tissue in the target region and stops."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "ice cream headache",
+   "question": "Why does eating cold food too fast give you a sharp stabbing brain freeze?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "A brain freeze, scientifically called sphenopalatine ganglioneuralgia, is triggered when cold food rapidly chills blood vessels and nerves in the roof of the mouth.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The sudden temperature change causes nearby blood vessels to rapidly constrict and then dilate, sending a reflex signal along the trigeminal nerve.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Because the trigeminal nerve supplies sensation to both the mouth and the forehead, your brain misinterprets the mouth chill as a sharp headache right behind your eyes.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Pressing your tongue against the roof of your mouth warms the area back up quickly and stops a brain freeze by restoring normal blood flow.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "barbershop pole",
+   "question": "Why are barbershop poles painted with red, white, and blue stripes?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Barbershop poles feature red, white, and blue stripes because historically barbers performed medical procedures like bloodletting, with red representing blood, white representing bandages, and blue added later, partly tied to the 1876 Centennial celebrations.",
+     "core": true,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "Barber poles trace their roots back to Europe, where most were originally red and white.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://exhibits.lib.usu.edu/exhibits/show/mainstreetbarbers/polescards",
+      "quote": "Barber poles have their roots in Europe where most were red and white."
+     }
+    },
+    {
+     "claim": "In the United States, some people view the red, white, and blue colors as part of the country's patriotic heritage.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://exhibits.lib.usu.edu/exhibits/show/mainstreetbarbers/polescards",
+      "quote": "In the United States, some look to the red, white, and blue as part of our patriotic heritage as a country."
+     }
+    },
+    {
+     "claim": "Historically, barbers did more than just cut hair, also performing surgical procedures, bloodletting, and tooth extractions.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://exhibits.lib.usu.edu/exhibits/show/mainstreetbarbers/polescards",
+      "quote": "It was routine for barber/medical practitioners to shave, cut hair, and perform surgical procedures, bloodletting, and tooth extractions as well"
+     }
+    },
+    {
+     "claim": "Barbers and surgeons used to be one and the same person.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://engines.egr.uh.edu/episode/1635",
+      "quote": "Barbers and surgeons used to be one and the same."
+     }
+    },
+    {
+     "claim": "King Henry VIII proclaimed that barbers must limit themselves to minor procedures like bloodletting and tooth pulling, while surgeons must stop cutting hair and shaving people.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://engines.egr.uh.edu/episode/1635",
+      "quote": "Henry finally proclaimed that barbers must limit themselves to such minor procedures as bloodletting and tooth pulling, and that surgeons would quit cutting hair and shaving people."
+     }
+    },
+    {
+     "claim": "Ancient Roman barbers once performed a form of plastic surgery by removing brand marks from freed slaves.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://engines.egr.uh.edu/episode/1635",
+      "quote": "Some Roman barbers did a form of plastic surgery in which they removed the brand marks from freed slaves."
+     }
+    },
+    {
+     "claim": "The addition of blue to the barber pole in the United States was apparently tied to the Centennial celebrations of 1876.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://exhibits.lib.usu.edu/exhibits/show/mainstreetbarbers/polescards",
+      "quote": "The addition of the blue apparently was tied to the Centennial celebrations of 1876."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "barbed wire fences",
+   "question": "Why do barbed wire fences have sharp points spaced evenly apart?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Before barbed wire was invented, single-strand wire fences were constantly broken by the weight of cattle pressing against them.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.archives.gov/education/lessons/barbed-wire",
+      "quote": "Wire fences used before the invention of the barb consisted of only one strand of wire, which was constantly broken by the weight of cattle pressing against it."
+     }
+    },
+    {
+     "claim": "Michael Kelly invented the first double-strand wire design in America to form a cable for barbs.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.archives.gov/education/lessons/barbed-wire",
+      "quote": "Michael Kelly made a significant improvement to wire fencing with an invention that \"twisted two wires together to form a cable for barbs—the first of its kind in America,\" according to Henry D. and Frances T. McCallum, the authors of The Wire That Fenced the West."
+     }
+    },
+    {
+     "claim": "Joseph Glidden received a patent for his barbed wire design in 1874.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nationalgeographic.com/history/article/the-twisted-history-of-barbed-wire",
+      "quote": "Since the innovative first patent was registered by Joseph Glidden in 1874, barbed wire transformed cattle ranching across the west."
+     }
+    },
+    {
+     "claim": "Nomadic Native Americans called barbed wire \"the Devil's rope.\"",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.archives.gov/education/lessons/barbed-wire",
+      "quote": "Further squeezed from lands they had always used, they began calling barbed wire \"the Devil's rope.\""
+     }
+    },
+    {
+     "claim": "Lyman P. Judson named the projecting metal points \"barbs\" in 1871.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nationalgeographic.com/history/article/the-twisted-history-of-barbed-wire",
+      "quote": "It wasn’t until 1871 that Lyman P. Judson named his projecting metal points \"barbs.\""
+     }
+    },
+    {
+     "claim": "During World War I, barbed wire was used as a military weapon and formed a formidable barrier along the front.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.archives.gov/education/lessons/barbed-wire",
+      "quote": "During World War I, barbed wire was used as a military weapon."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "acoustic levitator",
+   "question": "How can sound waves hold objects completely floating in mid-air?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "road reflectors",
+   "question": "Why do highway lanes have tiny glass beads inside road reflectors?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Road markers and paint contain microscopic glass beads that reflect light back to its source.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Retroreflection ensures headlights shining on pavement bounce straight back toward the driver.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Without glass beads embedded in paint, road lines would be nearly invisible at night.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The glass spheres refract entering light rays and reflect them through optical retroreflection.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "blue cheese mold",
+   "question": "Why is blue cheese filled with fuzzy green mold, and is it safe to eat?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "fortune cookies",
+   "question": "How did fortune cookies actually start, and why are they folded that way?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Japanese immigrant confectioners in California, specifically Makoto Hagiwara in San Francisco, were among the first to popularize fortune cookies in the United States.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The precursor to the modern fortune cookie was a cracker baked in Kyoto, Japan, in the 19th century that contained a small fortune or prayer slip tucked inside its fold.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Fortune cookies must be folded by hand or machine immediately after baking while they are still hot and pliable before hardening into their rigid shape.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Early versions of fortune cookies were traditionally made with miso and sesame rather than the sweet vanilla or butter batter popular today.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "maple syrup grades",
+   "question": "Why does darker maple syrup taste stronger than light syrup?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Maple syrup harvested later in the season is darker and has a stronger caramel flavor.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Warmer spring temperatures cause microbial activity that changes the chemical composition of sap.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Early season maple syrup is lighter in color and has a more delicate taste.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "All pure maple syrup is made exclusively by boiling down sap tapped from sugar maple trees.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "ear wax",
+   "question": "Why do our ears produce sticky earwax?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 2,
+   "dropped_claims": [
+    {
+     "claim": "Our outer ears produce earwax to help trap dirt and keep the eardrum moist.",
+     "core": true,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "The visible part of your outer ear is also called the auricle or pinna.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://my.clevelandclinic.org/health/body/24048-ear",
+      "quote": "Also called the auricle or pinna, your outer ear consists of ridged cartilage and skin."
+     }
+    },
+    {
+     "claim": "The snail-shaped structure in your inner ear that helps you hear is called the cochlea.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://my.clevelandclinic.org/health/body/24048-ear",
+      "quote": "This snail-shaped structure contains two fluid-filled chambers lined with tiny hairs."
+     }
+    },
+    {
+     "claim": "Your Eustachian tubes open when you yawn, sneeze, or swallow to equalize air pressure in your ears.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://my.clevelandclinic.org/health/body/24048-ear",
+      "quote": "When you yawn, sneeze or swallow, your eustachian tubes open to equalize the pressure inside your ears."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Thor's Well",
+   "question": "Why does Oregon's Thor's Well look like a bottomless drain swallowing the ocean?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "How do whole trees turn completely into solid stone without rotting?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Petrified wood found in the park and the surrounding region is made up of almost solid quartz.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "Petrified wood found in the park and the surrounding region is made up of almost solid quartz."
+     }
+    },
+    {
+     "claim": "The rainbow of colors in petrified wood is produced by impurities in the quartz, such as iron, carbon, and manganese.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "The rainbow of colors is produced by impurities in the quartz, such as iron, carbon, and manganese."
+     }
+    },
+    {
+     "claim": "Minerals including silica dissolved from volcanic ash absorbed into the porous wood over hundreds and thousands of years and crystallized within the cellular structure.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "Minerals, including silica dissolved from volcanic ash, absorbed into the porous wood over hundreds and thousands of years crystallized within the cellular structure, replacing the organic material as it broke down over time."
+     }
+    },
+    {
+     "claim": "Large jewel-like crystals of clear quartz, purple amethyst, yellow citrine, and smoky quartz formed in cracks left by crushing or decay.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "Sometimes crushing or decay left cracks in the logs."
+     }
+    },
+    {
+     "claim": "Most of the petrified trees have been given the scientific name Araucarioxylon arizonicum.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "Most of the petrified trees have been given the scientific name Araucarioxylon arizonicum."
+     }
+    },
+    {
+     "claim": "During the uplifting of the Colorado Plateau starting about 60 million years ago, the buried trees broke like glass rods because the quartz is hard and brittle.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "During the gradual uplifting of the Colorado Plateau, starting about 60 million years ago, the still buried petrified trees were under so much stress they broke like glass rods."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "petrified forest",
+   "question": "Why did Arizona's Petrified Forest turn solid crystal?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "The petrified wood found in the park and surrounding region is made up of almost solid quartz.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "Petrified wood found in the park and the surrounding region is made up of almost solid quartz."
+     }
+    },
+    {
+     "claim": "Each piece of petrified wood is like a giant crystal, often sparkling in the sunlight.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "Each piece is like a giant crystal, often sparkling in the sunlight as if covered by glitter."
+     }
+    },
+    {
+     "claim": "Impurities in the quartz like iron, carbon, and manganese produce a rainbow of colors.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "The rainbow of colors is produced by impurities in the quartz, such as iron, carbon, and manganese."
+     }
+    },
+    {
+     "claim": "Over 200 million years ago, the logs washed into an ancient river system and were buried quickly.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "Over 200 million years ago, the logs washed into an ancient river system and were buried quick enough and deep enough by massive amounts of sediment and debris also carried in the water, that oxygen was cut off and decay slowed to a process that would now take centuries."
+     }
+    },
+    {
+     "claim": "Large jewel-like crystals of clear quartz, purple amethyst, yellow citrine, and smoky quartz formed in the cracks of the logs.",
+     "core": false,
+     "reason": "only one source states it",
+     "single": {
+      "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm",
+      "quote": "Sometimes crushing or decay left cracks in the logs. Here large jewel-like crystals of clear quartz, purple amethyst, yellow citrine, and smoky quartz formed."
+     }
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "sea cucumber defense",
+   "question": "How do sea cucumbers escape predators by melting their own bodies?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a secret loose pouch under their armpits?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "fortune cookies",
+   "question": "Why are crunchy fortune cookies folded into that weird folded letter shape?",
+   "reason": "repeat of 'fortune cookies'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Morse code SOS",
+   "question": "Why is the distress signal SOS?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "road reflectors",
+   "question": "Why do highway lanes have tiny glass beads inside road reflectors?",
+   "reason": "repeat of 'road reflectors'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a secret loose pouch under their armpits?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "acoustic levitation",
+   "question": "How can sound waves make small objects float completely in mid-air?",
+   "reason": "repeat of 'acoustic levitator'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "ice cream headaches",
+   "question": "Why does eating cold food too fast give you a sharp stabbing brain freeze?",
+   "reason": "repeat of 'ice cream headache'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sailing stones",
+   "question": "How do floating ice panels move heavy rocks across Racetrack Playa?",
+   "reason": "repeat of 'Death Valley sailing stones'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a secret skin pocket under their arms?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "road reflectors",
+   "question": "Why do highway lanes have tiny glass beads hidden inside road reflectors?",
+   "reason": "repeat of 'road reflectors'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "barbershop pole",
+   "question": "Why are barbershop poles painted with swirling red and white stripes?",
+   "reason": "repeat of 'barbershop pole'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do our arms get goosebumps when we are cold or scared?",
+   "reason": "repeat of 'goosebumps'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a loose flap of skin under each arm like a pocket?",
+   "reason": "repeat of 'sea otters'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Thor's Well Oregon",
+   "question": "Why does Oregon's Thor's Well look like a bottomless drain swallowing the ocean?",
+   "reason": "repeat of 'Thor's Well'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "glass frog",
+   "question": "How can glass frogs make their entire bodies completely see-through?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "superball",
+   "question": "Why do superballs bounce so crazy high compared to regular rubber balls?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Superballs are made from a high-energy synthetic polymer elastomer called Zectron.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The material exhibits exceptionally low hysteresis, meaning very little kinetic energy is lost as heat upon impact.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Invented in 1964 by chemist Norman Stingley, millions of superballs were sold worldwide.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When thrown downward with force, a superball can easily bounce higher than the thrower.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "superhydrophobic lotus effect",
+   "question": "Why does water instantly bounce off lotus leaves without leaving a single drop behind?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "bridge expansion joints",
+   "question": "Why do big highway bridges have metal teeth that fit together like giant zippers?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "singing sand dunes",
+   "question": "Why do certain desert sand dunes make loud musical humming and booming sounds?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Certain desert sand dunes produce booming, whistling, or humming sounds when the sand is disturbed.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The sound requires well-sorted, highly rounded quartz sand grains of a specific size range.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Friction between cascading sand grains causes the dune to vibrate like a giant acoustic loudspeaker.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Avalanching sand can generate acoustic frequencies ranging from 70 to 105 hertz depending on grain speed.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "peanut butter",
+   "question": "Why does peanut butter stick to the roof of your mouth?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Peanut butter contains very little water and high amounts of proteins and carbohydrates that act like a sponge for saliva.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The rapid absorption of moisture from saliva thickens the peanut butter paste, increasing its viscosity and making it stick to the palate.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Mouth movements fail to clear it because the suction force created by the dried paste exceeds the tongue's pushing force.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Adding fat or oil breaks the suction by preventing the rapid absorption of water from saliva.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "ball lightning",
+   "question": "How can floating balls of glowing lightning pass right through closed windows?",
+   "category": "weather",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Spook Hill",
+   "question": "Why does Florida's Spook Hill make cars roll uphill by themselves?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Spook Hill in Florida is a famous gravity hill where cars appear to roll uphill.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The phenomenon is an optical illusion created by the layout of the surrounding terrain.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Obscured horizons and sloping trees prevent the human eye from finding a true level reference line.",
+     "reason": "page too large"
+    },
+    {
+     "claim": "Surveys prove that the road actually slopes downward in the direction vehicles appear to roll.",
+     "reason": "page too large"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Devil's Tower",
+   "question": "Why does Wyoming's Devil's Tower look like a giant bundle of massive stone pencils?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Bioluminescent Bay",
+   "question": "Why does the water in Puerto Rico's Mosquito Bay glow bright neon blue at night?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "moss balls",
+   "question": "Why do some lakes grow giant living velvet balls of green moss that move on their own?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Marimo are rare spherical forms of green algae that grow into velvety balls in specific cold water lakes.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Water currents constantly roll the algae balls along lake bottoms so all sides receive adequate sunlight for photosynthesis.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Marimo are rare spherical forms of green algae that grow into velvety balls in specific cold water lakes.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Water currents constantly roll the algae balls along lake bottoms so all sides receive adequate sunlight for photosynthesis.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "fairy circles",
+   "question": "Why do mysterious circular barren patches dot the grasslands of Namibia?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Fairy circles are barren circular patches of soil surrounded by rings of perennial grasses.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Sand termites create these zones by eating roots and clearing vegetation to store underground moisture.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "These patterns help the arid ecosystem survive by maximizing water retention across dry soils.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Fairy circles typically range from two to twelve meters in diameter.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "otter pockets",
+   "question": "Why do sea otters have pockets under their arms?",
+   "category": "animals",
+   "stage": "write+lint",
+   "outcome": "dropped",
+   "reason": "scene 4 on-screen text: the number 1 is not in any supported fact; scene 4 on-screen text: the number 1 is not in any supported fact; scene 5 (g_stat): on-screen \"1\" is never said in that scene; say it in the narration (rule 23: pictures land with their words)"
+  }
+ ]
+}

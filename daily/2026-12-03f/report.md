@@ -1,0 +1,71 @@
+# Gus Asks Why: daily Shorts, 2026-12-03 (batch f)
+
+1 made · 0 scheduled public · 0 uploaded private · 0 queued · 1 failed (not uploaded)
+
+1. **Why do our fingers get pruney wrinkles in water?** — failed, not uploaded: review: picture check: could not run: ModuleNotFoundError: No module named 'open_clip' — code QC passed
+
+Topics dropped before rendering:
+- Why do airplane windows have a tiny hole at the bottom? (dedupe): fewer than 4 facts with authoritative sources
+- Why does popcorn pop when you heat it? (factcheck): core answer not supported; rebuilt from pages: only 1 supported facts (need 4)
+- Why is a baker's dozen thirteen instead of twelve? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why is a piggy bank shaped like a pig? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do we call overused phrases clichés? (factcheck): no source page could be fetched
+- Why are manhole covers round instead of square? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why are airplane windows rounded instead of square? (factcheck): only 0 supported facts (need 4); rebuilt from pages: only 0 supported facts (need 4)
+- Why are marshmallows called marshmallows? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why do onions make you cry when you cut them? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why do we get goosebumps when we are cold or scared? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why was a gold rush town in California preserved in frozen time? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why is Nevada's Fly Geyser glowing with rainbow colors? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why does California's Mono Lake have giant white towers growing out of the water? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why do tumbleweeds detach and roll across the ground? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why don't woodpeckers get headaches from hammering trees? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why do sea otters hold hands while sleeping? (factcheck): core answer not supported; rebuilt from pages: only 2 supported facts (need 4)
+- Why do sea otters have a secret loose pocket under their armpits? (dedupe): repeat of 'sea otters'
+- Why does Antarctica have a glacier that bleeds red water? (dedupe): repeat of 'Blood Falls'
+- Why do sea otters have loose folds of skin under their arms? (dedupe): repeat of 'sea otters'
+- Why does Oregon's Thor's Well look like a bottomless drain swallowing the ocean? (dedupe): repeat of 'Thor's Well'
+- Why do sea otters have a loose flap of skin under each arm like a secret pocket? (dedupe): repeat of 'sea otters'
+- Why do sea otters hold hands while they sleep? (dedupe): repeat of 'sea otters'
+- Why do people see a quick green flash of light during sunset? (dedupe): fewer than 4 facts with authoritative sources
+- How can a surgical tool cut hard bone but leave human skin completely unharmed? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why does eating cold food too fast give you a sharp stabbing brain freeze? (factcheck): no source page could be fetched
+- Why are barbershop poles painted with red, white, and blue stripes? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do barbed wire fences have sharp points spaced evenly apart? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- How can sound waves hold objects completely floating in mid-air? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do highway lanes have tiny glass beads inside road reflectors? (factcheck): no source page could be fetched
+- Why is blue cheese filled with fuzzy green mold, and is it safe to eat? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- How did fortune cookies actually start, and why are they folded that way? (factcheck): no source page could be fetched
+- Why does darker maple syrup taste stronger than light syrup? (factcheck): no source page could be fetched
+- Why do our ears produce sticky earwax? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why does Oregon's Thor's Well look like a bottomless drain swallowing the ocean? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- How do whole trees turn completely into solid stone without rotting? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- Why did Arizona's Petrified Forest turn solid crystal? (factcheck): core answer not supported; rebuilt from pages: only 0 supported facts (need 4)
+- How do sea cucumbers escape predators by melting their own bodies? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do sea otters have a secret loose pouch under their armpits? (dedupe): repeat of 'sea otters'
+- Why are crunchy fortune cookies folded into that weird folded letter shape? (dedupe): repeat of 'fortune cookies'
+- Why is the distress signal SOS? (dedupe): fewer than 4 facts with authoritative sources
+- Why do highway lanes have tiny glass beads inside road reflectors? (dedupe): repeat of 'road reflectors'
+- Why do sea otters have a secret loose pouch under their armpits? (dedupe): repeat of 'sea otters'
+- How can sound waves make small objects float completely in mid-air? (dedupe): repeat of 'acoustic levitator'
+- Why does eating cold food too fast give you a sharp stabbing brain freeze? (dedupe): repeat of 'ice cream headache'
+- How do floating ice panels move heavy rocks across Racetrack Playa? (dedupe): repeat of 'Death Valley sailing stones'
+- Why do sea otters have a secret skin pocket under their arms? (dedupe): repeat of 'sea otters'
+- Why do highway lanes have tiny glass beads hidden inside road reflectors? (dedupe): repeat of 'road reflectors'
+- Why are barbershop poles painted with swirling red and white stripes? (dedupe): repeat of 'barbershop pole'
+- Why do our arms get goosebumps when we are cold or scared? (dedupe): repeat of 'goosebumps'
+- Why do sea otters have a loose flap of skin under each arm like a pocket? (dedupe): repeat of 'sea otters'
+- Why does Oregon's Thor's Well look like a bottomless drain swallowing the ocean? (dedupe): repeat of 'Thor's Well'
+- How can glass frogs make their entire bodies completely see-through? (dedupe): fewer than 4 facts with authoritative sources
+- Why do superballs bounce so crazy high compared to regular rubber balls? (factcheck): no source page could be fetched
+- Why does water instantly bounce off lotus leaves without leaving a single drop behind? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do big highway bridges have metal teeth that fit together like giant zippers? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do certain desert sand dunes make loud musical humming and booming sounds? (factcheck): no source page could be fetched
+- Why does peanut butter stick to the roof of your mouth? (factcheck): no source page could be fetched
+- How can floating balls of glowing lightning pass right through closed windows? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why does Florida's Spook Hill make cars roll uphill by themselves? (factcheck): no source page could be fetched
+- Why does Wyoming's Devil's Tower look like a giant bundle of massive stone pencils? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why does the water in Puerto Rico's Mosquito Bay glow bright neon blue at night? (factcheck): core answer not supported; rebuilt from pages: core answer not on the pages
+- Why do some lakes grow giant living velvet balls of green moss that move on their own? (factcheck): no source page could be fetched
+- Why do mysterious circular barren patches dot the grasslands of Namibia? (factcheck): no source page could be fetched
+- Why do sea otters have pockets under their arms? (write+lint): scene 4 on-screen text: the number 1 is not in any supported fact; scene 4 on-screen text: the number 1 is not in any supported fact; scene 5 (g_stat): on-screen "1" is never said in that scene; say it in the narration (rule 23: pictur

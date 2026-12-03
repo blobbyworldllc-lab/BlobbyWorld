@@ -1,0 +1,82 @@
+[
+ {
+  "painter": "g_hook",
+  "start": 0.0,
+  "dur": 5.23,
+  "lines": [
+   "You spend some time in the tub.",
+   "And suddenly your fingers look like raisins. WHY PRUNEY?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.23,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_myth",
+  "start": 9.23,
+  "dur": 6.91,
+  "lines": [
+   "Easy. Your skin just acts like a sponge and drinks the water.",
+   "Nope. It is not passive water absorption at all."
+  ]
+ },
+ {
+  "painter": "g_chain",
+  "start": 16.14,
+  "dur": 6.23,
+  "lines": [
+   "It is actually controlled by your sympathetic nervous system.",
+   "Your blood vessels shrink down on purpose."
+  ]
+ },
+ {
+  "painter": "g_labels",
+  "start": 22.38,
+  "dur": 6.29,
+  "lines": [
+   "People with nerve damage in their fingers do not get these wrinkles.",
+   "So why does your body bother doing this?"
+  ]
+ },
+ {
+  "painter": "g_gag",
+  "start": 28.67,
+  "dur": 6.52,
+  "lines": [
+   "It is definitely not so you can win at raisin impersonations.",
+   "I tried it. Nobody was impressed."
+  ]
+ },
+ {
+  "painter": "g_compare",
+  "start": 35.19,
+  "dur": 6.19,
+  "lines": [
+   "The grooves act just like tire treads.",
+   "They channel water away so you can grip wet objects faster."
+  ]
+ },
+ {
+  "painter": "g_payoff",
+  "start": 41.38,
+  "dur": 5.19,
+  "lines": [
+   "It is a normal and harmless survival trick.",
+   "Giving you a better grip in wet conditions."
+  ]
+ },
+ {
+  "painter": "end",
+  "start": 46.57,
+  "dur": 2.16,
+  "lines": [
+   "Follow for a new why every day."
+  ]
+ }
+]

@@ -1,0 +1,32 @@
+{
+ "id": "d20261203f_01",
+ "passed": false,
+ "reviewed_at": "2026-12-03T14:27:33+00:00",
+ "model": null,
+ "code_qc": {
+  "duration_s": 48.73,
+  "audio_s": 48.73,
+  "silent_gaps_at": [],
+  "lufs": -14.3,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": null,
+ "evaluation": null,
+ "problems": [
+  "picture check: could not run: ModuleNotFoundError: No module named 'open_clip'"
+ ],
+ "sync": {
+  "passed": true,
+  "problems": []
+ },
+ "picture_check": {
+  "passed": false,
+  "problems": [
+   "could not run: ModuleNotFoundError: No module named 'open_clip'"
+  ]
+ }
+}
