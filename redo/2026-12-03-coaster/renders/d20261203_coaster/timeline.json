@@ -48,14 +48,15 @@
  {
   "painter": "g_payoff",
   "start": 40.46,
-  "dur": 4.9,
+  "dur": 8.61,
   "lines": [
-   "So: special wheels lock the train onto the track, and speed pins you in your seat."
+   "So: special wheels lock the train onto the track, and speed pins you in your seat.",
+   "Next time you're hanging upside down, thank the wheels you can't see."
   ]
  },
  {
   "painter": "end",
-  "start": 45.36,
+  "start": 49.07,
   "dur": 3.41,
   "lines": [
    "Follow Gus for more tiny questions with true answers."
