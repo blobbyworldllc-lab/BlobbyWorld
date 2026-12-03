@@ -1428,3 +1428,27 @@ def test_two_source_mode_searches_each_single_source_fact_for_a_second_site(monk
     asked.clear()
     factcheck.check_topic(FakeGem(), copy.deepcopy(STONES), FakeFetcher(), finder=finder)
     assert not asked                           # only in two-source batches
+
+
+def test_wikipedia_refs_give_cited_authoritative_pages_never_wikipedia_itself():
+    from daily import search
+
+    class Resp:
+        status_code = 200
+
+        def json(self):
+            return {"query": {"pages": [{"index": 1, "extlinks": [
+                {"url": "https://en.wikipedia.org/wiki/Golf_ball"}, {"url": "http://www.nasa.gov/golf-ball-dimples"},
+                {"url": "https://www.someblog.com/x"}, {"url": "https://www.britannica.com/sports/golf"}]}]}}
+
+    class Sess:
+        headers = {}
+
+        def get(self, url, **kw):
+            return Resp()
+
+    s = search.Searcher(session=Sess(), log=lambda *_: None)
+    refs = s.wiki_refs("golf ball")
+    assert "https://www.nasa.gov/golf-ball-dimples" in refs and "https://www.britannica.com/sports/golf" in refs
+    assert not any("wikipedia" in u or "someblog" in u for u in refs)
+    assert s._rank(refs, "golf ball dimples")[0] == "https://www.nasa.gov/golf-ball-dimples"

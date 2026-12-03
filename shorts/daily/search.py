@@ -10,7 +10,7 @@ from __future__ import annotations
 import base64
 import re
 from html import unescape
-from urllib.parse import parse_qs, quote_plus, unquote, urlparse
+from urllib.parse import parse_qs, quote_plus, unquote, urlencode, urlparse
 
 import requests
 
@@ -78,6 +78,7 @@ class Searcher:
         self.timeout = timeout
         self.log = log
         self.dead: set[str] = set()       # an engine that blocked us is not asked again this run
+        self._wiki: dict[str, list[str]] = {}
 
     def _engine(self, name: str, url: str, parse) -> list[str]:
         if name in self.dead:
@@ -96,6 +97,38 @@ class Searcher:
         if not links:
             self.log(f"search {name}: no results parsed ({len(r.text)} bytes)")
         return links
+
+    def wiki_refs(self, subject: str) -> list[str]:
+        """The cited sources of Wikipedia's top articles on a subject, through its public API (no scraping,
+        works from GitHub's runners when Yahoo and Bing don't). Wikipedia itself is never a source: only the
+        cited pages that pass source_allowed are returned, and the fact check still reads each one."""
+        if not subject:
+            return []
+        if subject in self._wiki:
+            return self._wiki[subject]
+        out: list[str] = []
+        try:
+            r = self.s.get("https://en.wikipedia.org/w/api.php?" + urlencode({
+                "action": "query", "format": "json", "formatversion": "2", "generator": "search",
+                "gsrsearch": subject, "gsrlimit": "2", "prop": "extlinks", "ellimit": "500"}), timeout=self.timeout)
+            pages = ((r.json().get("query") or {}).get("pages") or []) if r.status_code == 200 else []
+        except Exception as e:                 # never let the extra source list break a search
+            self.log(f"search wikipedia refs: {type(e).__name__}")
+            pages = []
+        for pg in sorted(pages, key=lambda x: x.get("index", 9)):
+            for el in pg.get("extlinks") or []:
+                u = _clean((el.get("url") or el.get("*") or "").replace("http://", "https://", 1))
+                if source_allowed(u) and u not in out and urlparse(u).path not in ("", "/"):
+                    out.append(u)
+        self._wiki[subject] = out
+        return out
+
+    @staticmethod
+    def _rank(urls: list[str], text: str) -> list[str]:
+        """Cited pages whose address shares words with the claim first (a Wikipedia article cites many)."""
+        want = set(keywords(text, limit=12).split())
+        score = lambda u: len(want & set(re.findall(r"[a-z0-9]+", urlparse(u).path.lower())))
+        return sorted(urls, key=lambda u: -score(u))
 
     def find(self, question: str, subject: str = "", answer: str = "", limit: int = 5) -> list[str]:
         queries = [question.strip()]
@@ -118,6 +151,12 @@ class Searcher:
                 out.append(u)
             if len(out) >= limit:
                 break
+        if len(out) < limit:
+            for u in self._rank(self.wiki_refs(subject), " ".join((question, subject, answer))):
+                if u not in out:
+                    out.append(u)
+                if len(out) >= limit:
+                    break
         if not out:
             self.log(f"search: nothing on an allowed site for {queries}")
         return out[:limit]
@@ -136,4 +175,9 @@ class Searcher:
                     out.append(u)
             if len(out) >= limit:
                 break
-        return out[:limit]
+        for u in self._rank(self.wiki_refs(subject), claim):
+            if len(out) >= limit + 2:
+                break
+            if u not in out:
+                out.append(u)
+        return out[:limit + 2]
