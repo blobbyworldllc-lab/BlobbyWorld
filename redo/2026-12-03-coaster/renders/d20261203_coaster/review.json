@@ -1,0 +1,164 @@
+{
+ "id": "d20261203_coaster",
+ "passed": false,
+ "reviewed_at": "2026-12-03T02:04:50+00:00",
+ "model": "gemini-3.5-flash",
+ "code_qc": {
+  "duration_s": 48.8,
+  "audio_s": 48.79,
+  "silent_gaps_at": [],
+  "lufs": -14.5,
+  "true_peak_db": -1.4,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "problems": [],
+  "passed": true
+ },
+ "gemini": {
+  "facts": {
+   "score": 10,
+   "wrong_or_unsupported": []
+  },
+  "interest_windows": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "score": 8,
+    "reason": "Engaging hook with dynamic visual loop animation and clear question."
+   },
+   {
+    "start_s": 10,
+    "end_s": 22,
+    "score": 9,
+    "reason": "Clear visual breakdown of up-stop wheel mechanics on the track."
+   },
+   {
+    "start_s": 22,
+    "end_s": 30,
+    "score": 8,
+    "reason": "Relatable question with fun upside-down character visual."
+   },
+   {
+    "start_s": 30,
+    "end_s": 40,
+    "score": 8,
+    "reason": "Interesting comparison between early circular loops and modern oval loops."
+   },
+   {
+    "start_s": 40,
+    "end_s": 48.8,
+    "score": 7,
+    "reason": "Clear visual payoff summary card and standard outro."
+   }
+  ],
+  "first_time_viewer": {
+   "score": 10,
+   "knows_where": true,
+   "where_is_this": "n/a",
+   "confusions": []
+  },
+  "render_qc": {
+   "score": 10,
+   "issues": []
+  },
+  "tone": {
+   "score": 10,
+   "notes": "Engaging, informative, and accessible tone."
+  },
+  "logic": {
+   "score": 10,
+   "flaws": []
+  },
+  "voice": {
+   "score": 9,
+   "notes": "Clear, natural pacing and clear pronunciation throughout."
+  },
+  "must_fix": []
+ },
+ "evaluation": {
+  "passed": false,
+  "problems": [
+   "interest below 8 at 40-49s: 7"
+  ],
+  "scores": {
+   "facts": 10,
+   "logic": 10,
+   "first_time_viewer": 10,
+   "render_qc": 10,
+   "tone": 10,
+   "voice": 9,
+   "interest": [
+    8,
+    9,
+    8,
+    8,
+    7
+   ]
+  }
+ },
+ "problems": [
+  "interest below 8 at 40-49s: 7"
+ ],
+ "picture_check": {
+  "passed": true,
+  "problems": [],
+  "scenes": [
+   {
+    "scene": 0,
+    "painter": "g_loop",
+    "at_s": 5.89,
+    "shows": "a roller coaster train upside down at the top of a loop",
+    "match": 0.2924,
+    "margin": 0.1393,
+    "share": 1.0,
+    "closest_wrong": "a cartoon face emoji",
+    "ok": true
+   },
+   {
+    "scene": 2,
+    "painter": "g_loop",
+    "at_s": 15.93,
+    "shows": "a diagram of roller coaster wheels gripping a rail from above, the side and below",
+    "match": 0.3216,
+    "margin": 0.1719,
+    "share": 1.0,
+    "closest_wrong": "an abstract symbol icon",
+    "ok": true
+   },
+   {
+    "scene": 3,
+    "painter": "g_loop",
+    "at_s": 28.31,
+    "shows": "an upside-down roller coaster car with riders pressed into their seats",
+    "match": 0.2761,
+    "margin": 0.1275,
+    "share": 1.0,
+    "closest_wrong": "a cartoon face emoji",
+    "ok": true
+   },
+   {
+    "scene": 4,
+    "painter": "g_loop",
+    "at_s": 39.51,
+    "shows": "a circular roller coaster loop next to a tall oval roller coaster loop",
+    "match": 0.3418,
+    "margin": 0.1518,
+    "share": 1.0,
+    "closest_wrong": "circular arrows icon",
+    "ok": true
+   },
+   {
+    "scene": 5,
+    "painter": "g_payoff",
+    "at_s": 41.44,
+    "shows": "a roller coaster with the answer on a card",
+    "match": 0.2631,
+    "margin": 0.1095,
+    "share": 1.0,
+    "closest_wrong": "circular arrows icon",
+    "ok": true
+   }
+  ],
+  "model": "ViT-B-32/laion2b_s34b_b79k"
+ }
+}

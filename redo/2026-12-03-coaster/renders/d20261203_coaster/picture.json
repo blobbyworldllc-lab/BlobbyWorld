@@ -1,0 +1,62 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "g_loop",
+   "at_s": 5.89,
+   "shows": "a roller coaster train upside down at the top of a loop",
+   "match": 0.2924,
+   "margin": 0.1393,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "g_loop",
+   "at_s": 15.93,
+   "shows": "a diagram of roller coaster wheels gripping a rail from above, the side and below",
+   "match": 0.3216,
+   "margin": 0.1719,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "g_loop",
+   "at_s": 28.31,
+   "shows": "an upside-down roller coaster car with riders pressed into their seats",
+   "match": 0.2761,
+   "margin": 0.1275,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "g_loop",
+   "at_s": 39.51,
+   "shows": "a circular roller coaster loop next to a tall oval roller coaster loop",
+   "match": 0.3418,
+   "margin": 0.1518,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "g_payoff",
+   "at_s": 41.44,
+   "shows": "a roller coaster with the answer on a card",
+   "match": 0.2631,
+   "margin": 0.1095,
+   "share": 1.0,
+   "closest_wrong": "circular arrows icon",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k"
+}
