@@ -1,0 +1,18 @@
+{
+ "day": "2026-12-03d",
+ "date": "2026-12-03",
+ "status": "failed",
+ "error": "GeminiError: answer failed the schema: $.topics[1].teaser_spoken: longer than 70",
+ "counts": {
+  "public": 0,
+  "private": 0,
+  "queued": 0,
+  "failed": 0
+ },
+ "shorts": [],
+ "backlog_uploaded": [],
+ "backlog_queued": [],
+ "upload_stopped": null,
+ "upload_errors": [],
+ "dropped_topics": []
+}

@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-03",
+ "day": "2026-12-03d",
+ "status": "failed",
+ "count_wanted": 6,
+ "made": [],
+ "candidates": [],
+ "error": "GeminiError: answer failed the schema: $.topics[1].teaser_spoken: longer than 70",
+ "backlog": 0
+}
