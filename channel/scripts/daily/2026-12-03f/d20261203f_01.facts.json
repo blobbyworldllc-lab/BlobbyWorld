@@ -1,0 +1,43 @@
+[
+ {
+  "claim": "Pruney skin in water is caused by your blood vessels shrinking and your skin forming wrinkles to help you grip objects better.",
+  "quote": "And it’s believed that pruney skin is caused by your blood vessels shrinking and your skin forming wrinkles to help you grip objects better in wet conditions — allowing you to grab the slippery, wriggling fish our bodies needed for survival back in the day.",
+  "url": "https://health.clevelandclinic.org/why-water-makes-your-skin-look-like-a-prune-and-not-a-plum",
+  "core": true
+ },
+ {
+  "claim": "Pruney fingers are controlled by your nervous system rather than just being passive water absorption.",
+  "quote": "“That ‘pruning’ is more than just passive absorption of water into the protein-rich outer layer of your skin. It’s an active, adaptive process controlled by your sympathetic nervous system.”",
+  "url": "https://health.clevelandclinic.org/why-water-makes-your-skin-look-like-a-prune-and-not-a-plum",
+  "core": false,
+  "url2": "https://sites.dartmouth.edu/dujs/2013/02/26/why-do-our-fingers-get-pruney/"
+ },
+ {
+  "claim": "Wrinkled fingers help people pick up wet objects faster.",
+  "quote": "The subjects were faster at picking up wet marbles with wrinkled fingers than with dry ones, but wrinkles made no difference for moving dry objects.",
+  "url": "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/",
+  "core": false,
+  "url2": "https://sites.dartmouth.edu/dujs/2013/02/26/why-do-our-fingers-get-pruney/"
+ },
+ {
+  "claim": "People with nerve damage in their fingers do not get pruney wrinkles in water.",
+  "quote": "“We’ve heard that wrinkles don’t form in people who have median nerve damage in their fingers,” German said. “One of my students told us, ‘I’ve got median nerve damage in my fingers.’ So we tested him — no wrinkles!”",
+  "url": "https://www.binghamton.edu/news/story/5547/do-your-fingers-wrinkle-the-same-way-every-time-youre-in-the-water-too-long-new-research-says-yes/",
+  "core": false,
+  "url2": "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/"
+ },
+ {
+  "claim": "The grooves in pruney skin work like tire treads to channel water away.",
+  "quote": "“The grooves appearing in your skin act like tire treads,” explains Dr. Vij.",
+  "url": "https://health.clevelandclinic.org/why-water-makes-your-skin-look-like-a-prune-and-not-a-plum",
+  "core": false,
+  "url2": "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/"
+ },
+ {
+  "claim": "Developing pruning skin while in water is a completely normal and harmless occurrence.",
+  "quote": "Yes, developing pruning skin while in water is harmless and happens to everyone.",
+  "url": "https://health.clevelandclinic.org/why-water-makes-your-skin-look-like-a-prune-and-not-a-plum",
+  "core": false,
+  "url2": "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/"
+ }
+]
