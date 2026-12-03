@@ -1,0 +1,40 @@
+{
+ "day": "2026-12-03",
+ "uploaded": [
+  {
+   "id": "s007",
+   "kind": "legacy",
+   "day": null,
+   "title": "Why are Hawaii's islands in a straight line?",
+   "video_id": "_YASP-My8ao",
+   "from_pending": false,
+   "legacy": "s007_gus"
+  },
+  {
+   "id": "s010",
+   "kind": "legacy",
+   "day": null,
+   "title": "Why is Oregon's Crater Lake so blue?",
+   "video_id": "j_UJSI4tmBQ",
+   "from_pending": false,
+   "legacy": "s010_gus"
+  }
+ ],
+ "queued": [],
+ "not_uploaded": [],
+ "errors": [],
+ "stopped": null,
+ "scheduled": [],
+ "kept_private": [
+  {
+   "id": "s007",
+   "video_id": "_YASP-My8ao",
+   "reason": "earlier upload request; private as requested"
+  },
+  {
+   "id": "s010",
+   "video_id": "j_UJSI4tmBQ",
+   "reason": "earlier upload request; private as requested"
+  }
+ ]
+}

@@ -1,0 +1,1405 @@
+{
+ "day": "2026-12-03",
+ "date": "2026-12-03",
+ "status": "planned",
+ "error": null,
+ "counts": {
+  "public": 0,
+  "private": 0,
+  "queued": 0,
+  "failed": 0
+ },
+ "shorts": [],
+ "backlog_uploaded": [
+  {
+   "id": "s007",
+   "kind": "legacy",
+   "day": null,
+   "title": "Why are Hawaii's islands in a straight line?",
+   "video_id": "_YASP-My8ao",
+   "from_pending": false,
+   "legacy": "s007_gus",
+   "url": "https://youtube.com/shorts/_YASP-My8ao",
+   "line": "uploaded private: earlier upload request; private as requested"
+  },
+  {
+   "id": "s010",
+   "kind": "legacy",
+   "day": null,
+   "title": "Why is Oregon's Crater Lake so blue?",
+   "video_id": "j_UJSI4tmBQ",
+   "from_pending": false,
+   "legacy": "s010_gus",
+   "url": "https://youtube.com/shorts/j_UJSI4tmBQ",
+   "line": "uploaded private: earlier upload request; private as requested"
+  }
+ ],
+ "backlog_queued": [],
+ "upload_stopped": null,
+ "upload_errors": [],
+ "dropped_topics": [
+  {
+   "subject": "super glue",
+   "question": "Why does super glue stick to your fingers almost instantly?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "baker's dozen",
+   "question": "Why does a baker's dozen mean 13 instead of 12?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "A baker's dozen traditionally consists of 13 items rather than 12.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "In 1266, England passed the Assize of Bread and Ale to regulate bread prices and standard weights.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Bakers who cheated customers by selling short-weight bread faced heavy fines or public punishment in pillories.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Because bread loses weight during baking as moisture evaporates, bakers could accidentally break the law.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "To prevent accidental shorting, bakers added an extra 13th piece of bread called a vantage loaf to batches of 12.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "sideburns",
+   "question": "Why are sideburns called sideburns?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Facial hair running down the sides of the face was originally called 'burnsides' in the 1800s.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The term came directly from Civil War General Ambrose Burnside, who wore thick side whiskers connecting to his mustache while shaving his chin.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Over time, popular slang flipped the syllables from 'burnsides' to 'sideburns' to match the word 'side'.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Ambrose Burnside served as a major general for the Union Army during the American Civil War.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Burnside also served as governor of Rhode Island and a United States senator after the war.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "cast saw",
+   "question": "How can an orthopedic cast saw cut through hard plaster without cutting skin?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "cat's eye road markers",
+   "question": "How do retroreflective road studs clean themselves automatically on highways?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Percy Shaw invented the retroreflective road marker known as the cat's eye in 1934.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "A traditional cat's eye consists of glass retroreflectors embedded inside a flexible rubber dome housed in a cast-iron base.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When vehicle tires drive over the raised rubber dome, the entire dome is depressed below the road surface.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Depressing the dome forces a flexible rubber wiper blade across the glass reflectors, wiping away water and mud.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Rainwater trapped inside the base reservoir cleans the rubber wiper blade every time it operates.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "golf ball dimples",
+   "question": "Why do golf balls have dimples on them?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "A smooth golf ball hit by a professional golfer would travel only about half as far as a golf ball with dimples does.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Most golf balls have between 300 and 500 dimples, which have an average depth of about 0.010 inch.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A depth change of 0.001 inch in a dimple can produce a radical change to the ball's trajectory and the overall distance it can fly.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "While dimples have traditionally been spherical, other shapes like hexagons can also be used to optimize aerodynamic performance.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Ball spin contributes about one half of a golf ball's lift, while the other half is provided by the dimples.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The impact between a golf club and a golf ball typically lasts only 1/2000 of a second.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "pineapple sting",
+   "question": "Why does eating pineapple make your tongue sting?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "popcorn",
+   "question": "Why does popcorn pop?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "According to the folklore of some Native American tribes, spirits lived inside popcorn kernels and grew angry when heated, shaking the kernels until they burst into the air as a puff of steam.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Popcorn needs to maintain a certain level of moisture because a kernel contains a small amount of water stored inside a circle of soft starch.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The soft starch containing the water inside a popcorn kernel is surrounded by the kernel's hard outer surface.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "When the outer layer of the popcorn kernel gives way, it causes the popcorn to explode.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "When the popcorn explodes, the soft starch inside becomes inflated and bursts, which turns the kernel inside out.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "brain freeze",
+   "question": "Why does eating ice cream too fast give you brain freeze?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do humans get goosebumps when they are cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Goosebumps are also called piloerections.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Tiny muscles contract at the base of every hair follicle to cause goosebumps.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Goosebumps can happen anywhere on the body where there is hair, such as the neck, arms, or legs.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "When humans are cold, goosebumps help close pores and trap remaining body heat underneath the skin.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Intense feelings of fear, shock, anger, or excitement can cause goosebumps to pop up automatically.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Frisson, or psychogenic shivers, can cause goosebumps in reaction to things like music, movies, or an empowering speech.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Bonneville Salt Flats",
+   "question": "Why are Utah's Bonneville Salt Flats so blindingly white and dead flat?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Ancient Lake Bonneville covered more than a third of Utah thousands of years ago.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "People can drive on the salt flats when they are dry.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The salt flats have been used for land speed racing since 1914.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "NASA scientists visited the salt flats to test camera systems meant for Venus.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The Donner-Reed Party crossed the salt flats in 1846.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Glass Beach",
+   "question": "Why is California's Glass Beach covered in smooth colorful glass?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Lake Natron",
+   "question": "Why does Tanzania's Lake Natron turn animals into stone-like statues?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The provided text does not contain information about why Tanzania's Lake Natron turns animals into stone-like statues.",
+     "core": true,
+     "reason": "quote not found in the page text"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "woodpecker brains",
+   "question": "How do woodpeckers peck wood without getting concussions?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Woodpeckers' heads act like bike shocks for their brains, keeping the brain comfortable and avoiding concussions.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A special bone called the hyoid bone wraps all the way around a woodpecker's skull to act like a seat-belt.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A woodpecker's upper beak is longer than its lower beak, kind of like an overbite.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The lower beak bone takes on the majority of strain to absorb impact while pecking.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Woodpeckers can ram their bills into trees and utility poles at rapid speeds of up to 25 times per second.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "sea otters holding hands",
+   "question": "Why do sea otters hold hands while sleeping?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    },
+    {
+     "claim": "The southern sea otter is the smallest marine mammal in North America.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Unlike other marine mammals, sea otters do not have a thick layer of blubber.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Sea otters have the world's densest fur.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A single sea otter eats about a quarter of its body weight each day.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "An otter's coat has loose skin pockets under each forearm to store prey.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A sea otter can dive down to 600 feet to look for food.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "wood frogs",
+   "question": "How can wood frogs freeze solid in winter and survive?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Wood frogs hibernate by nestling into leafy litter on the forest floor, where snow provides some insulation.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "During hibernation, a wood frog has no muscle movement, no heartbeat, and no breathing.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Ice quickly fills the frog's abdominal cavity, encasing its internal organs, and its eyes turn white because the lens freezes.",
+     "core": false,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "In the spring, wood frogs thaw from the inside outward, starting with the heart beating, then the brain activating, and finally the legs moving.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Wood frogs can freeze solid for up to eight months each year.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Hibernating wood frogs can tolerate blood sugar levels 100 times higher than normal.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "only 1 supported facts (need 4); rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "silkworm cocoons",
+   "question": "How do silkworms spin a single continuous thread that is miles long?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The provided text does not contain information explaining how silkworms spin a single continuous thread that is miles long.",
+     "core": true,
+     "reason": "names no fetched page"
+    },
+    {
+     "claim": "Native silk produced by the Bombyx mori silkworm consists mainly of two proteins, native silk fibroin and sericin.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "NSF feedstocks can be obtained directly from the gland of the silkworm where it is stored in a spatially distinct location from sericin.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Under bulk conditions, the soluble form of NSF is stable for only a few hours at room temperature.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Spherical micrococoons exhibit smooth surfaces, while elongated structures contain aligned nano-scale wrinkles.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The average Young's modulus of the shell was measured to be 4.6 GPa in air and 3.8 GPa in liquid.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "hot water freezing faster",
+   "question": "Why does hot water freeze faster than cold water?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "The counterintuitive phenomenon where hot water sometimes freezes faster than cold water is called the Mpemba effect.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The earliest reference to the phenomenon where warm water freezes quickly dates back to Aristotle in 300 B.C.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "In 1963, a Tanzanian high school student named Erasto Mpemba noticed that warm milk used for ice cream froze quicker than cool milk.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "As initially warmer water cools, it may lose significant amounts of water to evaporation, reducing its mass and helping it freeze faster.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Hot water holds less dissolved gas than cold water, and large amounts of gas escape upon boiling.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The density of water reaches a maximum at four degrees Celsius, making the situation even more complex below that temperature.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "hobo sign language",
+   "question": "What do those strange chalk drawings left on fences actually mean?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "During the Great Depression, people traveling across the United States in search of work used a system of secret symbols known as hobo signs to communicate with each other.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "These symbols were chalked or carved onto fences, walls, and gateposts to convey messages such as whether a house was safe, whether food was available, or if the homeowner was hostile.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "A drawing of a cat indicated that a kind woman lived inside the house.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Crossed bones or similar warning marks signaled that the local police were aggressive or hostile toward travelers.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "hydroelectric dams",
+   "question": "How do massive hydroelectric dams hold back millions of tons of water without bursting?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Massive gravity dams hold back water using their immense weight to pull down and offer resistance against the water pressure, while arch dams use their curved shape and canyon walls to push back and squeeze the concrete.",
+     "core": true,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Dams fall into two main functional categories: diversion dams and storage dams.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Gravity dams are designed so that their weight pushes the structure down to counter the force of the water pressing on their side.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Arch dams are built in narrow canyons because the solid canyon walls help carry the weight of the water and make the dam rigid.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "At Hoover Dam, workers called high scalers were lowered over the rim to chip away loose rock so the dam would rest tightly against the canyon walls.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Only 3 percent of the 80,000 dams in the United States currently generate power.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "barbed wire",
+   "question": "Why did inventors use twisted metal barbs to fence in the American West?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Barbed wire was invented in the American West because traditional wooden fencing materials like timber and stone were extremely scarce across the open plains.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Inventors twisted two strands of wire together and clamped sharp metal barbs between them to prevent cattle from pushing through or trampling fences.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The widespread adoption of barbed wire marked the end of the traditional open range cattle drives in the western United States.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Early patents included designs affectionately nicknamed 'The Winner', 'Brute', and 'Thorn', reflecting the aggressive nature of the new fencing.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "human fingerprints",
+   "question": "Why do humans have fingerprints, and why do they never change?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Each person has unique fingerprints that have long been used to identify individuals.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Fingerprint ridges are found on the pads of the fingers, toes, palms of the hands, and soles of the feet.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The ridges that form fingerprints begin to develop during the third month of fetal development.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Fingerprint ridges are fully formed by the sixth month of fetal development.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Even identical twins, who share the exact same DNA, have different fingerprints.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A rare condition called adermatoglyphia causes a person to be born without fingerprints.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Adermatoglyphia is caused by mutations in a specific gene called SMARCAD1.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "Antelope Canyon",
+   "question": "Why are Arizona's slot canyons carved into such smooth, swirling waves?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Slot canyons are narrow, deep channels carved into Navajo sandstone by flash flooding.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Rushing water carrying suspended sand grains acts like liquid sandpaper against canyon walls.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Flash floods occur rapidly during desert monsoons, funneling vast amounts of water into tiny cracks.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The swirling water currents create smooth, wave-like flutes and arches in the soft sandstone.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "How do whole trees turn completely into solid rock?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Petrified wood found in the park is made up of almost solid quartz.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Over 200 million years ago, the logs washed into an ancient river system.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A rainbow of colors in the wood is produced by impurities like iron, carbon, and manganese.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Large jewel-like crystals of clear quartz, purple amethyst, yellow citrine, and smoky quartz formed in the cracks of logs.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Most of the petrified trees have been given the scientific name Araucarioxylon arizonicum.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The petrified trees broke like glass rods due to stress during the gradual uplifting of the Colorado Plateau.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "cat righting reflex",
+   "question": "How do cats always manage to land on their feet when they fall?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Cats possess an acute vestibular apparatus in the inner ear that detects gravity and acceleration.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "A cat uses its flexible backbone and non-functioning collarbones to rotate the front and rear halves of its body independently.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The righting reflex allows felines to orient themselves correctly before hitting the ground from a fall.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Physics principles like conservation of angular momentum enable cats to twist mid-air without an initial push.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "hagfish slime",
+   "question": "How do hagfish instantly defeat hungry sharks with slime?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Hagfish quickly eject jets of slime into a predator's mouth, which clogs its gills and causes it to choke and release the hagfish.",
+     "core": true,
+     "reason": "quote not found in the page text"
+    },
+    {
+     "claim": "Hagfish slime is remarkably dilute, consisting of 99.996% water trapped between protein threads and mucins.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Hagfish avoid suffocating in their own slime by tying their bodies into a sliding knot to shear off the slime.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "When a predator uses suction feeding to try and swallow a hagfish, the stretching flow increases the slime's viscosity and clogs its gills.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Hagfish thread skeins can spontaneously unravel because they contain a water-soluble glue.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The family of fishes that includes hagfish has successfully survived for at least 300 million years.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "glass frog transparency",
+   "question": "How do glass frogs hide their organs inside their transparent bodies?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otter pouch",
+   "question": "Where do sea otters keep their favorite rocks?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "catseye reflectors",
+   "question": "How do highway cat's eye reflectors clean themselves automatically?",
+   "reason": "repeat of 'cat's eye road markers'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "hair of the dog",
+   "question": "Why do people say 'hair of the dog' when they want a morning drink after a party?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters",
+   "question": "Why do sea otters have a loose pocket of skin under their arms?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "hagfish slime glands",
+   "question": "How do hagfish instantly produce buckets of thick slime to defeat sharks?",
+   "reason": "repeat of 'hagfish slime'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otter pockets",
+   "question": "Why do sea otters have a secret loose pouch of skin under their armpits?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do your teeth sometimes chatter when you are freezing cold?",
+   "reason": "repeat of 'goosebumps'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "How do whole trees turn completely into solid rock?",
+   "reason": "repeat of 'petrified wood'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "boiling water sound",
+   "question": "Why does a kettle stop making noise right before water boils?",
+   "reason": "repeat of 'boiling water sound'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "frost flowers",
+   "question": "How do delicate ice ribbons called frost flowers magically bloom on frozen lakes?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otters skin",
+   "question": "How do sea otters stay warm in freezing ocean water without having any blubber?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sneezing sunlight",
+   "question": "Why do some people sneeze the moment they step out into bright sunlight?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "ACHOO stands for Autosomal dominant Compelling Helio-Ophthalmic Outburst.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Roughly 18 percent to 35 percent of people have ACHOO syndrome.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "If one biological parent has ACHOO syndrome, you have a 50 percent chance of inheriting it.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Solar sneezing is more common in white people, especially women.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "You can't sneeze when you are in deep REM sleep because your muscles are inactive.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "boiling water sound",
+   "question": "Why does a kettle stop making noise right before the water starts boiling?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The noise of heating water is caused by microscopic steam bubbles collapsing violently as they enter cooler regions of liquid.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "When the bulk water temperature reaches the boiling point, bubbles no longer collapse inside the liquid, causing the rattling sound to stop abruptly.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Steam bubbles generated at the bottom of a pot grow larger and rise freely to the surface once the entire volume reaches boiling temperature.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Acoustic emissions from boiling water change pitch and volume depending on the temperature gradient within the container.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "mirrors reflection",
+   "question": "Why do mirrors flip images left-to-right but never top-to-bottom?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Mirrors only reverse the direction perpendicular to their surface, which is in-out.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "If you lay a mirror flat on the ground, its reflection can reverse up and down.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "When you stand a mirror up so you look into its edge, it can reverse left and right.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "When you look into a mirror, the image of an arrow pointing from your feet to your head points in the same direction.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Mirrors reflect light rays such that the angle of reflection equals the angle of incidence.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Turning your head makes words painted on things seem backwards.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "only 1 supported facts (need 4); rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "barbecue origin",
+   "question": "Why is the word barbecue derived from a wooden framework?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The provided text does not explain why the word barbecue is derived from a wooden framework, so there is no answer available.",
+     "core": true,
+     "reason": "names no fetched page"
+    },
+    {
+     "claim": "The culinary tradition of cooking meat low and slow over indirect flame is the true definition of barbecue.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The area of the United States known as the barbecue belt houses four distinct barbecue traditions which are Carolina, Texas, Memphis and Kansas City.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Christopher Columbus encountered indigenous tribes on the island he named Hispaniola who cooked meat over an indirect flame created with green wood.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Spanish explorers referred to this new style of cooking meat over an indirect flame as barbacoa.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "During the pre-Civil War years, Southerners ate an average of five pounds of pork for every one pound of cattle.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A Memphis-born man named Henry Perry settled in Kansas City in the early 1900s and opened a barbecue restaurant.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "clue etymology",
+   "question": "Why is a piece of evidence called a clue when it sounds like a ball of yarn?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The word clue was originally spelled clew and referred to a ball of yarn, thread, or cord.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "In Greek mythology, Theseus used a clew or ball of thread provided by Ariadne to navigate the labyrinth and find his way back out.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Over centuries, the spelling shifted from clew to clue as the meaning broadened from a physical thread guiding a person out of a maze to any piece of evidence guiding an investigator through a mystery.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The nautical term clew also refers to the lower corner of a square sail where control lines are attached.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "barbecue spelling BBQ",
+   "question": "Why do people abbreviate barbecue as BBQ when there is no Q in the word?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The letter combination BBQ phonetically sounds out the syllables bar-bee-cue when spoken aloud.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Shorthand abbreviations using letters and numbers became popular in advertising and print during the 20th century.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The root word originates from the Taino word barbacoa, referring to a raised wooden framework.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Alternative spellings like bar-b-q have also been widely used on restaurant signs across America.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "manhole covers",
+   "question": "Why are all city manhole covers perfectly round?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "A round manhole cover can be rolled into place with minimal effort.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Rainwater does not pool in corners on round manhole covers, which helps reduce corrosion.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The round shape ensures even weight distribution to prevent sagging or warping over time.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Only a circle can maintain its shape when rotated to fit into a round shaft.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Studies suggest that round covers reduce maintenance by up to 30% compared to square designs.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "acoustic levitation",
+   "question": "How can sound waves lift and hold heavy objects in midair?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Sound can make things float.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Standing waves can be formed by two speakers spaced a certain distance apart emitting sound waves toward each other at the same loudness and frequency.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The sound used for acoustic levitation can be louder than a jet engine.",
+     "core": false,
+     "reason": "same sentence as another fact"
+    },
+    {
+     "claim": "The sound used in acoustic levitation is not audible because the speakers operate at a frequency far above what humans can hear.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "With enough speakers, sound can move objects around in full 3D.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The technology of using sound to move objects around in full 3D is sometimes called acoustic tweezers.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "maple syrup grades",
+   "question": "Why did maple syrup change its grading names from fancy light amber to dark robust?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Devil's Tower",
+   "question": "Why does Wyoming's Devil's Tower look like a giant bundle of giant stone logs?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Devils Tower is formed of igneous rock that cooled slowly beneath the surface into long hexagonal columns.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "As the molten rock cooled and contracted, it fractured into the distinct vertical columns seen today.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Devils Tower is formed of igneous rock that cooled slowly beneath the surface into long hexagonal columns.",
+     "reason": "unsupported content type application/pdf"
+    },
+    {
+     "claim": "As the molten rock cooled and contracted, it fractured into the distinct vertical columns seen today.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Plymouth Rock",
+   "question": "Why is Plymouth Rock cracked right down the middle?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Plymouth Rock was split in two during an attempt to haul it from the wharf to Pilgrim Hall in 1774.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Townspeople attempted to move the heavy granite boulder to rally patriotic sentiment at the start of the American Revolution.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "When the rock split during the move, the top portion was hauled away to a town square while the bottom half remained at the wharf.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The two separate pieces were finally reunited in 1880 under a granite portico at the waterfront.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Four Corners Monument",
+   "question": "Why is the Four Corners Monument actually off by over two miles from the true border?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Some people believed there was a 2.5-mile error because they incorrectly thought the marker was meant to be at exactly 109 degrees West longitude, whereas the law specified 32 degrees west of Washington, DC, which equals 109 degrees 03 minutes West.",
+     "core": true,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "In 1875, a surveyor named Chandler Robbins was hired to survey the boundary between Arizona and New Mexico and set up the Four Corners monument.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "An Act of Congress in 1863 stated that the boundary should be measured west of the Washington Meridian instead of the Greenwich Meridian.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The United States used the Washington Meridian as its standard longitude reference until 1912.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Chandler Robbins wrote a letter to a newspaper editor in 1875 to explain the difference between the Greenwich and Washington longitude measurements.",
+     "core": false,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "The actual offset between where the monument is and where it was intended to be is only about 1800 feet or less.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The physical monument that marks Four Corners has been rebuilt multiple times since Robbins first installed a seven-foot-tall sandstone shaft.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "petrified dunes",
+   "question": "Why do the rocks in Zion National Park look like giant frozen sand waves?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Zion National Park was once a relatively flat basin near sea level 270 million years ago.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Mineral-laden waters filtered through compacted sediments, and cementing agents transformed the deposits into stone.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Zion’s elevation rose from near sea level to as high as 10,000 feet above sea level.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Zion National Park contains narrow, sheer cliffs incised by the Virgin River that rise 610 m above the canyon floor.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The Navajo Sandstone is a remnant of the largest sand dune desert known to have ever existed on the planet.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Cross-beds dip downward in the direction the winds were blowing.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "only 0 supported facts (need 4); rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "baleen plates",
+   "question": "How do giant whales eat tiny krill without swallowing mouthfuls of ocean water?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  }
+ ]
+}
