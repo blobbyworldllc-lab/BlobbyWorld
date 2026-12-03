@@ -1,0 +1,1018 @@
+{
+ "day": "2026-12-03b",
+ "date": "2026-12-03",
+ "status": "planned",
+ "error": null,
+ "counts": {
+  "public": 0,
+  "private": 0,
+  "queued": 0,
+  "failed": 0
+ },
+ "shorts": [],
+ "backlog_uploaded": [],
+ "backlog_queued": [],
+ "upload_stopped": null,
+ "upload_errors": [],
+ "dropped_topics": [
+  {
+   "subject": "glass frog transparency",
+   "question": "How do glass frogs make their bodies completely transparent?",
+   "reason": "teaser card too long",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Bubblegum Alley",
+   "question": "Why is California's Bubblegum Alley covered in chewed gum?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "bone cutting surgical saw",
+   "question": "How can a surgical saw cut through bone without cutting human skin?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "copper patina",
+   "question": "Why does copper turn bright green over time?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "When copper is exposed to air and water, it undergoes a chemical oxidation process that changes its color.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The green coating that forms on copper is known as a patina.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The patina layer consists of copper carbonate and copper sulfate created by reactions with atmospheric gases.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Unlike iron rust which flakes off and destroys the metal, copper patina forms a tight seal that protects the metal underneath.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "boomerang aerodynamics",
+   "question": "Why do traditional returning boomerangs fly in a circle and come back to you?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "A boomerang consists of two wings shaped like asymmetrical airplane airfoils that generate lift when thrown.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When thrown with spin, the advancing wing moves faster through the air than the retreating wing, creating unequal lift.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "This lift imbalance combined with the spinning rotation creates gyroscopic precession.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Gyroscopic precession forces the spinning object to tilt sideways, curving its path into a circular loop.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Gerrymander",
+   "question": "Why is weirdly shaped voting district map called a gerrymander?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The word gerrymander comes from Governor Elbridge Gerry, who signed a Massachusetts bill in 1812 to redraw voting districts into unnatural shapes, one of which was compared to a salamander.",
+     "core": true,
+     "reason": "a number in the claim is not in the quote"
+    },
+    {
+     "claim": "The term gerrymander was first used in the Boston Gazette on March 26, 1812.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "An artist named Elkanah Tisdale drew a cartoon of the strange district shaped like a monster with claws and a snake-like head.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A dinner guest at the time remarked that the redrawn district looked like a salamander, and a poet named Richard Alsop suggested calling it a Gerry-mander.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Elbridge Gerry was a Founding Father and a signer of the Declaration of Independence.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The controversial redistricting successfully helped the Democratic-Republicans win a bigger state Senate majority in the April 1812 election.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "sabot shoes",
+   "question": "Why does the word sabotage come from wooden shoes?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The word sabotage is derived from sabot, which is a traditional wooden shoe worn by European workers.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "During the Industrial Revolution, disgruntled workers threw their wooden shoes into factory machinery.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Jamming the wooden footwear into the gears caused the machines to break down, disrupting factory operations.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The act of damaging equipment in protest gave rise to the modern verb to sabotage.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "hydroelectric dam",
+   "question": "How do giant hydroelectric dams generate electricity from calm river water?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Hydroelectric power plants and coal-fired power plants produce electricity in a similar way by using a power source to turn a propeller-like piece called a turbine.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Near the bottom of the dam wall is the water intake, and gravity causes the water to fall through a tube called a penstock inside the dam.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The operation of a generator is based on the discovery by Faraday that moving a magnet past a conductor causes electricity to flow.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Pumped storage is a method that keeps water in reserve for peak power demands by pumping water that has already flowed through the turbines back up to a storage pool above the power plant.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The Three Gorges Dam on the Yangtze River in China is the world's biggest hydroelectric facility.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "acoustic levitation",
+   "question": "How can sound waves lift heavy objects into midair?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Acoustic levitation uses high-intensity sound waves to create radiation pressure that suspends small objects in midair.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Standing waves create nodes where the upward and downward pressures balance out, trapping items in place.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Ultrasound waves, which are above the limit of human hearing, are typically used for acoustic levitation experiments.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Acoustic levitation allows researchers to handle high-purity materials without touching container walls.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "maple syrup grades",
+   "question": "Why does dark maple syrup taste stronger than light maple syrup?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Maple syrup color and flavor grades depend entirely on the time of year the sap is harvested from the trees.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Early season sap yields a golden, delicate syrup because temperatures are freezing and bacterial activity is low.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "As spring progresses, warmer weather brings out microorganisms in the sap that break down sucrose into invert sugars.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Boiling late-season sap caramelizes these altered sugars faster, resulting in a dark color and robust maple taste.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "sourdough bread holes",
+   "question": "Why does sourdough bread have those giant random holes inside?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "brain neuroplasticity",
+   "question": "How does your brain physically rewire itself when you learn something new?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The provided text pages do not state how the brain physically rewires itself when you learn something new.",
+     "core": true,
+     "reason": "names no fetched page"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "goosebumps",
+   "question": "Why do humans get goosebumps when we are cold or scared?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Goosebumps are caused by tiny muscles called arrector pili pulling hair follicles upright.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The scientific name for the reflex is piloerection.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "In animals with thick fur, fluffing hair traps a layer of air to insulate against the cold.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The reflex also makes animals look larger when threatened by predators.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Devil's Postpile",
+   "question": "Why do the volcanic rocks at California's Devil's Postpile look like giant stone pipes?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "For nearly 500 million years, what is now Eastern California was a shallow sea.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "About 140 million years ago, the land began to crumple and mountains began to rise east of the subduction zone.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "An estimated 80,000 to 100,000 years ago a lava vent began spewing hot basaltic lava into the Reds Meadow Valley.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The lava filled the valley behind a natural dam, creating a lava lake 400 feet deep in some areas.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The last major glacial period ended about 15,000 years ago.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "silkworm cocoon",
+   "question": "How do silkworms spin a continuous strand of silk that is nearly a mile long?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Silkworms produce liquid silk proteins from two large glands and extrude them through spinnerets.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The liquid hardens into a solid fiber instantly when exposed to the air.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "A single silkworm wraps itself in a continuous thread that can measure between 300 and 900 meters long.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The cocoon is constructed using a rhythmic figure-eight motion over several days.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "blood rain",
+   "question": "Why does red rain actually fall from the sky?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "sea otters holding hands",
+   "question": "Why do sea otters hold hands while they sleep?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Sea otters spend most of their lives in the water and often sleep floating on their backs at the ocean surface.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "To keep from drifting apart from each other or out to sea in wind and currents, otters hold paws.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Otters also wrap themselves in giant kelp forests to anchor themselves securely in place while resting.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Groups of resting sea otters tied together by paws or kelp are called rafts.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "mudskipper",
+   "question": "How can mudskipper fish walk and breathe on land?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Mudskippers are amphibious fish that spend the majority of their active time out of water.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "They store water in large gill chambers to keep their gills wet and absorb oxygen while on land.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Mudskippers also absorb oxygen through their moist skin and the lining of their mouth and throat.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Their strong, muscular pectoral fins act like crutches to help them walk, skip, and climb roots.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "silkworm cocoon",
+   "question": "How do tiny silkworms spin a continuous single thread nearly a mile long?",
+   "reason": "repeat of 'silkworm cocoon'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sabotage",
+   "question": "Why does the word sabotage come from wooden shoes?",
+   "reason": "repeat of 'sabot shoes'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "hair of the dog",
+   "question": "Why do people say 'hair of the dog' when they want a morning drink after a party?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "chinchilla dust bath",
+   "question": "Why do chinchillas take baths in volcanic dust instead of water?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "Leaning Tower of Pisa",
+   "question": "Why hasn't Italy's Leaning Tower of Pisa fallen over after tilting for centuries?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "bulletproof water",
+   "question": "Can water really stop a high-speed bullet?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The provided text does not contain information about whether water can stop a high-speed bullet.",
+     "core": true,
+     "reason": "names no fetched page"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "magnetic levitation",
+   "question": "How can powerful magnets allow a train to float completely above the tracks?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Maglev train systems rely on magnetic levitation to lift the vehicle above the guideway, eliminating wheel-rail friction entirely.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Electromagnets on the train and under the track push against each other with opposing magnetic poles to achieve suspension.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Guideway propulsion coils pull and push the levitated train forward using synchronized magnetic travelling waves.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Without physical contact between the train and the track, maglev vehicles can safely reach speeds exceeding 300 miles per hour.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "glass blowing sand",
+   "question": "How can ordinary beach sand be melted into crystal clear glass bottles?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "summer butter color",
+   "question": "Why is butter naturally yellow in the summer and pale white in the winter?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Fresh green pasture grass consumed by dairy cows in the summer is rich in plant pigments called carotenoids, notably beta-carotene.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Beta-carotene dissolves into the butterfat produced by cows, giving summer butter a distinct yellow hue without any added colorings.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "During winter months, when cows eat stored hay and dry feed lacking fresh beta-carotene, their milk fat loses its yellow tint and becomes much paler.",
+     "reason": "fetch failed: ConnectTimeout"
+    },
+    {
+     "claim": "Historically, dairy farmers used natural plant extracts like marigold petals to artificially yellow winter butter so it matched the prized summer color.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "eternal flame",
+   "question": "How can a natural fire burn continuously inside a rock waterfall for thousands of years?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "dry ice sublimation",
+   "question": "Why does dry ice turn straight into gas without ever melting into a puddle?",
+   "reason": "fewer than 4 facts with authoritative sources",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otter pouch",
+   "question": "Why do sea otters have a loose pouch of skin under their arms?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "petrified palm wood",
+   "question": "Why does Texas have petrified palm trees instead of regular wood?",
+   "reason": "repeat of 'petrified wood'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "sea otter",
+   "question": "Why do sea otters keep a favorite rock tucked in their armpit pouch?",
+   "reason": "repeat of 'sea otters holding hands'",
+   "stage": "dedupe",
+   "outcome": "dropped"
+  },
+  {
+   "subject": "hot water freezing",
+   "question": "Why does hot water sometimes freeze faster than cold water?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "superball bounce physics",
+   "question": "Why does a high-bounce Super Ball rebound almost all the way back to your hand?",
+   "category": "science",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Invented in the 1960s, the Super Ball is molded from Zectron, a resilient synthetic polymer compound featuring polybutadiene rubber.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "When a Super Ball strikes a hard surface, its elastic material compresses and stores the impact energy with extremely low internal friction losses.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "A Super Ball can rebound up to 90 percent of its original drop height due to its high coefficient of restitution.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The extreme elasticity of Zectron allows the toy to bounce erratically and reach heights far greater than ordinary rubber balls.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Morse code SOS",
+   "question": "Why is SOS the universal distress signal in Morse code?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The distress signal SOS was first adopted by the German government as a radio regulation in 1905.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The sequence in Morse code is three dits, three dahs, and three dits, represented as dot-dot-dot-dash-dash-dash-dot-dot-dot.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "SOS does not stand for Save Our Ship or Save Our Souls; it was selected solely because the rhythm is distinctive and hard to mistake.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The international community officially adopted SOS at the 1906 Berlin Radio Convention.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "pharaohant",
+   "question": "Why are tiny yellow household bugs called Pharaoh ants?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The Pharaoh ant was named by Carl Linnaeus in 1758 because he mistakenly believed the species originated in Egypt and was connected to the biblical plagues.",
+     "reason": "page too large"
+    },
+    {
+     "claim": "Monomorium pharaonis is a tiny yellow or red-brown household pest species found worldwide in heated buildings.",
+     "reason": "page too large"
+    },
+    {
+     "claim": "Carl Linnaeus formally described the species as Formica pharaonis in the tenth edition of Systema Naturae.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Pharaoh ants are now established globally as a nuisance pest in hospitals, homes, and food-handling establishments.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "barbecue word origin",
+   "question": "Why is the word barbecue derived from a Caribbean word for a wooden sleeping frame?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The word barbecue comes from the Taino word barbacoa, which originally referred to a wooden framework raised on posts.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Early Spanish explorers adopted barbacoa into their language to describe the wooden structures indigenous peoples used for curing and smoking meat over a fire.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Over centuries of trade and exploration, the term shifted from describing a cooking structure to describing the actual meat cooked over an open flame.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "English colonial texts from the 17th century are among the first to record the word in print as barbicado.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "sandwich",
+   "question": "Why is a slice of meat between two pieces of bread called a sandwich?",
+   "category": "words",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The sandwich is named after John Montagu, the 4th Earl of Sandwich, an 18th-century English aristocrat.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "According to popular 18th-century accounts, he requested meat placed between bread slices to eat during card games.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "This allowed him to eat with one hand without leaving the gaming table or getting grease on his cards.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The term appeared in print in travel journals during the 1760s before spreading worldwide.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "skyscraper tuned mass damper",
+   "question": "Why is there a giant swinging ball hidden near the top of skyscrapers?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "Hoover Dam cooling pipes",
+   "question": "Why are there massive cooling pipes buried inside the Hoover Dam?",
+   "category": "engineering",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "More than 582 miles of steel pipe were embedded in the concrete.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The dam contains enough concrete to pave a strip 16 feet wide and 8 inches thick from San Francisco to New York City.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The heat produced by the curing concrete would have been enough to bake 500,000 loaves of bread per day for three years.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Hoover Dam was the first man-made structure to exceed the masonry mass of the Great Pyramid of Giza.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A total of 21,000 men worked on the dam.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The first concrete for the dam was placed on June 6, 1933.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  },
+  {
+   "subject": "fortune cookies",
+   "question": "Why do fortune cookies fold into that weird shape instead of just being flat cookies?",
+   "category": "food",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "fingerprint sweat pores",
+   "question": "Why do our fingers leave wet fingerprints when we touch things?",
+   "category": "body",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The ridges on human fingertips contain sweat pores that secrete sweat, which contributes to leaving latent fingerprints on surfaces.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "There are about 750 sweat glands located within each square inch of fingerprint ridge skin.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Fingers do not have sebaceous oil glands, but sweat mixes with natural skin oils transferred from other parts of the body.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Latent fingerprint residue is composed mostly of water along with amino acids, salts, and fatty skin oils.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Plymouth Rock",
+   "question": "Why is Plymouth Rock cracked right down the middle?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "In 1774, residents attempted to relocate Plymouth Rock to Liberty Pole Square, causing the boulder to split into two pieces.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The top half of Plymouth Rock was moved to a town square while the bottom half remained at the waterfront wharf.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The two separated halves of Plymouth Rock were finally reunited in 1880 under a granite canopy at Pilgrim Memorial State Park.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "A visible white cement crack line still runs horizontally across the stone where the pieces were joined back together.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Roswell UFO crash site",
+   "question": "Why is the New Mexico desert near Roswell famous for UFO stories?",
+   "category": "places",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "In July 1947, the Roswell Army Air Field issued a press release stating they recovered a flying disc.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The recovered debris was actually part of Project Mogul, a top-secret acoustic nuclear test detection balloon train.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "The military retracted the flying disc claim within twenty-four hours, stating it was a weather balloon.",
+     "reason": "HTTP 403"
+    },
+    {
+     "claim": "Public interest revived decades later in the 1970s and 1990s when UFO researchers published books questioning the original military explanation.",
+     "reason": "HTTP 403"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "petrified wood",
+   "question": "Why do fallen trees turn into solid stone instead of rotting away?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "Petrified wood forms when fallen trees are rapidly buried by sediment in an oxygen-poor environment.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "Groundwater flowing through the sediment carries dissolved silica, which replaces the organic wood tissue.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "This mineral replacement happens at a microscopic level, preserving cell walls and growth rings in stone.",
+     "reason": "HTTP 404"
+    },
+    {
+     "claim": "The resulting petrified wood is composed primarily of quartz and other forms of silica.",
+     "reason": "HTTP 404"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "no source page could be fetched"
+  },
+  {
+   "subject": "Devil's Tower columnar basalt",
+   "question": "Why does Wyoming's Devil's Tower look like a giant bundle of giant stone pencils?",
+   "category": "nature",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "",
+     "core": true,
+     "reason": "no answer on the pages"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "sea cucumber",
+   "question": "Why do sea cucumbers vomit up their own internal organs?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 0,
+   "dropped_claims": [
+    {
+     "claim": "The provided text does not contain information about why sea cucumbers vomit up their internal organs.",
+     "core": true,
+     "reason": "names no fetched page"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: core answer not on the pages"
+  },
+  {
+   "subject": "sea otter skin pockets",
+   "question": "Why do sea otters have loose folds of skin under their arms that act like pockets?",
+   "category": "animals",
+   "stage": "factcheck",
+   "supported": 1,
+   "dropped_claims": [
+    {
+     "claim": "Unlike other marine mammals, sea otters do not have a thick layer of blubber.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "To stay warm in chilly ocean waters, sea otters have the world's densest fur.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "A single sea otter eats about a quarter of their body weight each day.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "Sea otters form rafts of 10 to 100 individuals by using kelp to tie themselves to other sea otters.",
+     "core": false,
+     "reason": "only one source states it"
+    },
+    {
+     "claim": "The southern sea otter is the smallest marine mammal in North America.",
+     "core": false,
+     "reason": "only one source states it"
+    }
+   ],
+   "outcome": "dropped",
+   "reason": "core answer not supported; rebuilt from pages: only 0 supported facts (need 4)"
+  }
+ ]
+}
