@@ -449,8 +449,11 @@ class Gemini:
         return {"text": text, "grounding": grounding}
 
     def generate_json(self, parts, schema: dict, *, system: str | None = None, grounded: bool = False,
-                      temperature: float = 0.7, json_retries: int = 1, with_meta: bool = False):
-        """Generate, parse and validate. One fresh re-ask on malformed/off-schema JSON, then GeminiError."""
+                      temperature: float = 0.7, json_retries: int = 1, with_meta: bool = False,
+                      drop_bad: str | None = None):
+        """Generate, parse and validate. One fresh re-ask on malformed/off-schema JSON, then GeminiError.
+        drop_bad="topics": items of that list that break the schema are dropped instead of failing the whole
+        answer (Dec 3: one over-long teaser on the lite model threw away a batch of 16 topics)."""
         problems: list[str] = []
         for _ in range(json_retries + 1):
             out = self.generate(parts, system=system, schema=schema, grounded=grounded, temperature=temperature)
@@ -460,6 +463,11 @@ class Gemini:
                 problems = [str(e)]
                 continue
             problems = validate(obj, schema)
+            if problems and drop_bad and isinstance(obj, dict) and isinstance(obj.get(drop_bad), list):
+                bad = {int(m) for m in re.findall(r"\$\." + re.escape(drop_bad) + r"\[(\d+)\]", "; ".join(problems))}
+                if bad and all(pr.startswith(f"$.{drop_bad}[") for pr in problems):
+                    obj[drop_bad] = [x for i, x in enumerate(obj[drop_bad]) if i not in bad]
+                    problems = validate(obj, schema)
             if not problems:
                 return (obj, out["grounding"]) if with_meta else obj
         raise GeminiError("answer failed the schema: " + "; ".join(problems[:8]))

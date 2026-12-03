@@ -182,7 +182,7 @@ class FakeGem:
         self.prompts = []
 
     def generate_json(self, parts, schema, system=None, grounded=False, temperature=0.7, json_retries=1,
-                      with_meta=False):
+                      with_meta=False, drop_bad=None):
         self.calls += 1
         text = parts if isinstance(parts, str) else " ".join(p.get("text", "") for p in parts)
         self.prompts.append(text)
@@ -1452,3 +1452,15 @@ def test_wikipedia_refs_give_cited_authoritative_pages_never_wikipedia_itself():
     assert "https://www.nasa.gov/golf-ball-dimples" in refs and "https://www.britannica.com/sports/golf" in refs
     assert not any("wikipedia" in u or "someblog" in u for u in refs)
     assert s._rank(refs, "golf ball dimples")[0] == "https://www.nasa.gov/golf-ball-dimples"
+
+
+def test_generate_json_drops_only_the_list_items_that_break_the_schema():
+    from daily import gemini as g
+    gem = g.Gemini.__new__(g.Gemini)
+    schema = {"type": "object", "required": ["topics"], "properties": {"topics": {"type": "array", "items": {
+        "type": "object", "required": ["t"], "properties": {"t": {"type": "string", "maxLength": 5}}}}}}
+    gem.generate = lambda *a, **k: {"text": '{"topics": [{"t": "ok"}, {"t": "far too long"}, {"t": "fine"}]}',
+                                    "grounding": []}
+    assert gem.generate_json("x", schema, drop_bad="topics") == {"topics": [{"t": "ok"}, {"t": "fine"}]}
+    with pytest.raises(g.GeminiError):
+        gem.generate_json("x", schema)

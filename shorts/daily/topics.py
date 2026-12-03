@@ -187,7 +187,7 @@ def propose(gem, done: list[dict], date: dt.date, n: int = 16, session=None, bat
             prompt += "\n\nTHEMES FOR THIS BATCH: " + focus + "\n" + INTEREST_NOTE
         try:
             obj, grounding = gem.generate_json(prompt, TOPIC_SCHEMA, system=SYSTEM, grounded=True, temperature=0.9,
-                                               with_meta=True)
+                                               with_meta=True, drop_bad="topics")
         except Exception as e:
             if not kept_all:
                 raise
