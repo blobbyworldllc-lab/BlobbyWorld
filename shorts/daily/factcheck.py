@@ -315,7 +315,8 @@ def extract_from_pages(gem, topic: dict, pages: dict[str, Page]) -> dict:
         if two_sources():
             url2, why = _second(f, f["claim"], pid[f["page"]], pid, pages)
             if why:
-                dropped.append({"claim": f.get("claim", ""), "core": False, "reason": why})
+                dropped.append({"claim": f.get("claim", ""), "core": False, "reason": why,
+                                "single": {"url": pid[f["page"]], "quote": f["quote"].strip()}})
                 continue
         seen.add(norm_text(f["quote"]))
         facts.append({"claim": f["claim"].strip(), "quote": f["quote"].strip(), "url": pid[f["page"]], "core": False,
@@ -328,6 +329,71 @@ def extract_from_pages(gem, topic: dict, pages: dict[str, Page]) -> dict:
     if core_ok:
         out["answer"] = next(f["claim"] for f in facts if f["core"])
     return out
+
+
+SECOND_SCHEMA = {
+    "type": "object", "required": ["matches"],
+    "properties": {"matches": {"type": "array", "items": {
+        "type": "object", "required": ["id", "page", "quote"],
+        "properties": {"id": {"type": "string"}, "page": {"type": "string"}, "quote": {"type": "string"}}}}},
+}
+
+SECOND_PROMPT = """Each claim below is already confirmed by one website. For each claim, find a page from a
+DIFFERENT website (the site is shown next to each page id) that states the same fact, and copy that page's
+supporting sentence EXACTLY, character for character. Skip a claim when no other website states it; never use a
+page from the claim's own site; never use your own knowledge.
+
+PAGES
+{pages}
+
+CLAIMS
+{claims}
+
+Answer with JSON: {{"matches": [{{"id", "page", "quote"}}]}} (only claims you found a second website for)."""
+
+
+def second_pass(gem, res: dict, pages: dict) -> dict:
+    """Two-source batches: one focused call that looks for the second website of every fact one site confirmed
+    (Dec 3: the first pass rarely filled its page2/quote2 fields, so 107 confirmed facts were dropped). Code
+    still checks the quote is on that page, on another site, with every number of the claim."""
+    single = [d for d in res.get("dropped", []) if d.get("single")]
+    if not single or not pages:
+        return res
+    pid = {f"P{i + 1}": u for i, u in enumerate(pages)}
+    page_block = "\n\n".join(f"[{k}] site: {_site(u)}\n{u}\nTEXT:\n{excerpt(pages[u].text, [d['claim'] for d in single])}"
+                             for k, u in pid.items())
+    claim_block = "\n".join(f"[S{i}] (site: {_site(d['single']['url'])}) {d['claim']}" for i, d in enumerate(single))
+    try:
+        out = gem.generate_json(SECOND_PROMPT.format(pages=page_block, claims=claim_block), SECOND_SCHEMA,
+                                temperature=0.0)
+    except Exception:
+        return res
+    promoted = set()
+    for m in out.get("matches") or []:
+        try:
+            i = int(str(m.get("id", "")).lstrip("S"))
+        except ValueError:
+            continue
+        if i in promoted or not 0 <= i < len(single):
+            continue
+        d = single[i]
+        url2, why = _second({"page2": m.get("page", ""), "quote2": m.get("quote", "")}, d["claim"],
+                            d["single"]["url"], pid, pages)
+        if why:
+            continue
+        promoted.add(i)
+        res["facts"].append({"claim": d["claim"].strip(), "quote": d["single"]["quote"], "url": d["single"]["url"],
+                             "core": False, "url2": url2})
+    if promoted:
+        keep = [d for d in single if single.index(d) not in promoted]
+        res["dropped"] = [d for d in res["dropped"] if not d.get("single")] + keep
+        n = sum(1 for f in res["facts"] if not f["core"])
+        if any(f["core"] for f in res["facts"]):
+            res["ok"] = n >= MIN_FACTS
+            res["reason"] = None if res["ok"] else f"only {n} supported facts (need {MIN_FACTS})"
+            if res["ok"] and res.get("rebuilt_from_pages"):
+                res["answer"] = next(f["claim"] for f in res["facts"] if f["core"])
+    return res
 
 
 SECOND_SOURCE_SEARCHES = 6     # facts per topic that get their own search for a second website
@@ -362,9 +428,13 @@ def check_topic(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = (), 
             pages2 = res2.pop("_pages", {})
             if res2["ok"] or len(res2["facts"]) >= len(res["facts"]):
                 res, pages = res2, pages2 or pages
+    if not res["ok"] and pages and two_sources():
+        res = second_pass(gem, res, pages)
     if res["ok"] or not pages:
         return res
     second = extract_from_pages(gem, topic, pages)
+    if not second["ok"] and two_sources():
+        second = second_pass(gem, second, pages)
     second.update(pages=list(pages), page_errors=res.get("page_errors", {}),
                   first_try={"reason": res["reason"], "dropped": res["dropped"]})
     if not second["ok"]:
@@ -433,6 +503,10 @@ def _verify(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = (), extr
         url2 = None
         if not reason and not core and two_sources():
             url2, reason = _second(v, text, pid[v["page"]], pid, pages)
+            if reason:
+                dropped.append({"claim": text, "core": core, "reason": reason,
+                                "single": {"url": pid[v["page"]], "quote": v["quote"].strip()}})
+                continue
         if reason:
             dropped.append({"claim": text, "core": core, "reason": reason})
             continue

@@ -1464,3 +1464,29 @@ def test_generate_json_drops_only_the_list_items_that_break_the_schema():
     assert gem.generate_json("x", schema, drop_bad="topics") == {"topics": [{"t": "ok"}, {"t": "fine"}]}
     with pytest.raises(g.GeminiError):
         gem.generate_json("x", schema)
+
+
+def test_second_pass_finds_the_second_website_for_a_fact_one_site_confirmed(monkeypatch):
+    from daily import factcheck as fc
+    monkeypatch.setenv("DAILY_TWO_SOURCES", "1")
+    a = fc.Page(url="https://www.nps.gov/a", final_url="https://www.nps.gov/a", title="A",
+                text="Tiny muscles at the base of each hair pull the hair upright when you are cold.")
+    b = fc.Page(url="https://www.nih.gov/b", final_url="https://www.nih.gov/b", title="B",
+                text="When it is cold, tiny muscles at the base of each hair pull the hair upright.")
+    pages = {a.url: a, b.url: b}
+    claim = "Tiny muscles pull each hair upright when you are cold."
+    res = {"ok": False, "reason": "only 0 supported facts (need 4)",
+           "facts": [{"claim": "core", "quote": "q", "url": a.url, "core": True}],
+           "dropped": [{"claim": claim, "core": False, "reason": "only one source states it",
+                        "single": {"url": a.url, "quote": a.text}}]}
+
+    class G:
+        def generate_json(self, prompt, schema, **kw):
+            assert schema is fc.SECOND_SCHEMA and "site: nih.gov" in prompt
+            return {"matches": [{"id": "S0", "page": "P2", "quote": b.text},
+                                {"id": "S0", "page": "P1", "quote": a.text}]}
+
+    out = fc.second_pass(G(), res, pages)
+    added = [f for f in out["facts"] if not f["core"]]
+    assert added == [{"claim": claim, "quote": a.text, "url": a.url, "core": False, "url2": b.url}]
+    assert out["dropped"] == [] and out["reason"] == "only 1 supported facts (need 4)"
