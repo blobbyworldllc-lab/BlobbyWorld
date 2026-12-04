@@ -1490,3 +1490,26 @@ def test_second_pass_finds_the_second_website_for_a_fact_one_site_confirmed(monk
     added = [f for f in out["facts"] if not f["core"]]
     assert added == [{"claim": claim, "quote": a.text, "url": a.url, "core": False, "url2": b.url}]
     assert out["dropped"] == [] and out["reason"] == "only 1 supported facts (need 4)"
+
+
+def test_plan_stops_after_eight_failed_fact_checks_to_save_the_gemini_allowance(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_propose(gem, done, date, n=16, **kw):
+        calls.append(1)
+        return {"candidates": [dict(copy.deepcopy(STONES), subject=f"s{len(calls)}-{i}", question=f"Why {len(calls)}-{i}?")
+                               for i in range(6)], "rejected": [], "search_urls": []}
+
+    checks = []
+
+    def fake_check(gem, t, fetcher, extra_urls=(), finder=None):
+        checks.append(t["subject"])
+        return {"ok": False, "reason": "no source page could be fetched", "facts": [], "dropped": []}
+
+    monkeypatch.setattr(run_daily.topics, "propose", fake_propose)
+    monkeypatch.setattr(run_daily.factcheck, "check_topic", fake_check)
+    rec = run_daily.plan(dt.date(2026, 12, 4), "2026-12-04", 6, FakeGem(), FakeFetcher(), tmp_path, done=[], log=lambda *a: None)
+    assert len(checks) == run_daily.STOP_AFTER_FAILS == 8      # 6 in round 1, 2 in round 2, then stop
+    assert len(calls) == 2                                      # no third round of topic ideas
+    assert rec["made"] == [] and rec["status_note"].startswith("stopped early")
+    assert sum(c.get("outcome") == "not checked" for c in rec["candidates"]) == 4

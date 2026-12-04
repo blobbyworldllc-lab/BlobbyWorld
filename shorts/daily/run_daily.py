@@ -156,6 +156,12 @@ def lint_and_layout(script, facts, next_facts=None):
 # ------------------------------------------------------------------ plan
 
 PROPOSE_ROUNDS = 3
+STOP_AFTER_FAILS = 8      # this many fact checks in a row with none passing means search or sources are broken
+                          # today: stop instead of spending the day's Gemini allowance on topics that can't pass
+
+
+def _stopped(checked, record) -> bool:
+    return not checked and record.get("checks_without_pass", 0) >= STOP_AFTER_FAILS
 
 
 def _check_round(prop, checked, record, count, gem, fetcher, searcher, log):
@@ -165,6 +171,10 @@ def _check_round(prop, checked, record, count, gem, fetcher, searcher, log):
         if len(checked) >= count + 3:
             record["candidates"].append({"subject": t["subject"], "question": t["question"], "stage": "factcheck",
                                          "outcome": "not needed"})
+            continue
+        if _stopped(checked, record):
+            record["candidates"].append({"subject": t["subject"], "question": t["question"], "stage": "factcheck",
+                                         "outcome": "not checked", "reason": "stopped: sources failing today"})
             continue
         try:
             extra = searcher.find(t["question"], t.get("subject", ""), t.get("answer", "")) if searcher is not None else []
@@ -184,6 +194,8 @@ def _check_round(prop, checked, record, count, gem, fetcher, searcher, log):
         else:
             entry["outcome"] = "dropped"
             entry["reason"] = res["reason"]
+            if not checked:
+                record["checks_without_pass"] = record.get("checks_without_pass", 0) + 1
         record["candidates"].append(entry)
         log(f"factcheck {t['subject']}: {entry['outcome']} {entry.get('reason', '')}")
 
@@ -237,6 +249,11 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
     tried: list[dict] = []
     for rnd in range(PROPOSE_ROUNDS):                 # about a third of topics pass fact check: ask again until enough do
         if len(checked) >= count + 3:
+            break
+        if _stopped(checked, record):
+            log(f"stopping: {STOP_AFTER_FAILS} fact checks in a row failed, so sources are broken today; "
+                "not spending more of the Gemini allowance")
+            record["status_note"] = "stopped early: fact-check sources failing"
             break
         try:
             prop = topics.propose(gem, done + tried, date, n=max(16, count + 6), lessons=lessons_text(),
