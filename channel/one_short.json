@@ -2,7 +2,7 @@
  "id": "s012",
  "script": "channel/scripts/s012_toad_beetle.json",
  "channel": "Gus Asks Why",
- "stage": "render",
+ "stage": "publish",
  "try": 2,
  "public": false,
  "note": "Animal-story format test (owner yes to build 2 private tests, Dec 5 2026). Public waits for the owner's yes."
