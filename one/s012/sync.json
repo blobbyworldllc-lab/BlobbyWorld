@@ -1,0 +1,103 @@
+{
+ "passed": true,
+ "problems": [],
+ "checked": 12,
+ "records": [
+  {
+   "scene": 0,
+   "painter": "g_stage",
+   "text": "TOAD",
+   "shown_at": 0.0,
+   "word_at": 0.1,
+   "word": "toads"
+  },
+  {
+   "scene": 0,
+   "painter": "g_stage",
+   "text": "WHY DO TOADS THROW IT UP?",
+   "shown_at": 2.93,
+   "word_at": 0.1,
+   "word": "toads"
+  },
+  {
+   "scene": 2,
+   "painter": "g_stage",
+   "text": "TOO SPICY?",
+   "shown_at": 1.75,
+   "word_at": 1.85,
+   "word": "spicy"
+  },
+  {
+   "scene": 2,
+   "painter": "g_stage",
+   "text": "NOPE",
+   "shown_at": 2.49,
+   "word_at": 2.59,
+   "word": "nope"
+  },
+  {
+   "scene": 3,
+   "painter": "g_stage",
+   "text": "BOMBARDIER BEETLE",
+   "shown_at": 0.5,
+   "word_at": 0.6,
+   "word": "bombardier"
+  },
+  {
+   "scene": 3,
+   "painter": "g_stage",
+   "text": "BOILING HOT",
+   "shown_at": 4.32,
+   "word_at": 4.42,
+   "word": "boiling"
+  },
+  {
+   "scene": 5,
+   "painter": "g_stage",
+   "text": "POP!",
+   "shown_at": 3.71,
+   "word_at": 3.81,
+   "word": "pop"
+  },
+  {
+   "scene": 6,
+   "painter": "g_stage",
+   "text": "107 MINUTES",
+   "shown_at": 5.27,
+   "word_at": 5.37,
+   "word": "107"
+  },
+  {
+   "scene": 7,
+   "painter": "g_stage",
+   "text": "43%",
+   "shown_at": 3.37,
+   "word_at": 3.47,
+   "word": "43"
+  },
+  {
+   "scene": 8,
+   "painter": "g_stage",
+   "text": "ALIVE AND WELL",
+   "shown_at": 1.17,
+   "word_at": 1.27,
+   "word": "alive"
+  },
+  {
+   "scene": 8,
+   "painter": "g_stage",
+   "text": "NO SPRAY? DIGESTED",
+   "shown_at": 3.18,
+   "word_at": 3.28,
+   "word": "spray"
+  },
+  {
+   "scene": 9,
+   "painter": "g_stage",
+   "text": "A TICKET BACK OUT",
+   "shown_at": 2.37,
+   "word_at": 2.47,
+   "word": "ticket"
+  }
+ ]
+}

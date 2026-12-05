@@ -1,0 +1,73 @@
+{
+ "passed": true,
+ "problems": [],
+ "facts": [
+  {
+   "claim": "When attacked, the bombardier beetle shoots a jet of boiling-hot chemicals from its rear end.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals",
+    "https://www.aip.org/inside-science/brief-the-bug-that-can-survive-a-toads-stomach"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Toads swallow the beetle.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.aip.org/inside-science/brief-the-bug-that-can-survive-a-toads-stomach",
+    "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+    "https://www.popsci.com/beetle-chemical-butt-toad/"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Scientists could hear the beetle explode inside the toad.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+    "https://www.popsci.com/beetle-chemical-butt-toad/"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "One beetle was stuck inside a toad for 107 minutes before it was thrown up.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+    "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "43 percent of the beetles that could spray were thrown back up.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals",
+    "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+    "https://www.popsci.com/beetle-chemical-butt-toad/"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "The thrown-up beetles came out alive.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals",
+    "https://www.popsci.com/beetle-chemical-butt-toad/",
+    "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Beetles that had no spray left were almost all digested.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals",
+    "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/"
+   ],
+   "notes": []
+  }
+ ],
+ "checked": 7
+}

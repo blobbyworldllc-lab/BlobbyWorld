@@ -1,0 +1,96 @@
+[
+ {
+  "painter": "g_stage",
+  "start": 0.0,
+  "dur": 4.23,
+  "lines": [
+   "Toads eat beetles all the time.",
+   "So why do toads throw up this one?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 4.23,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 8.23,
+  "dur": 4.78,
+  "lines": [
+   "Easy. The beetle tastes too spicy.",
+   "Nope. Spicy is not even close."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 13.01,
+  "dur": 9.1,
+  "lines": [
+   "This is a bombardier beetle.",
+   "When something attacks it, it blasts a jet of boiling-hot chemicals from its rear end.",
+   "Basically, a tiny butt cannon."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 22.12,
+  "dur": 4.69,
+  "lines": [
+   "But the toad doesn't care.",
+   "It swallows the beetle anyway.",
+   "Big mistake."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 26.8,
+  "dur": 6.87,
+  "lines": [
+   "So the beetle fires from inside the toad.",
+   "Scientists could hear it pop inside the toad's belly.",
+   "Worst hiccups ever."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 33.67,
+  "dur": 8.17,
+  "lines": [
+   "But the toad doesn't spit it out right away.",
+   "In one study, a beetle was stuck in there for 107 minutes.",
+   "That's one long stomachache."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 41.85,
+  "dur": 6.62,
+  "lines": [
+   "So in the end, the toad throws it back up.",
+   "That happened 43 percent of the time with beetles that could spray."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 48.46,
+  "dur": 6.18,
+  "lines": [
+   "And the beetle comes out alive and well.",
+   "Beetles with no spray left? Almost all of them got digested."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 54.64,
+  "dur": 5.81,
+  "lines": [
+   "So that spray is more than a weapon. It's a ticket back out.",
+   "And that's why toads throw up this beetle."
+  ]
+ }
+]
