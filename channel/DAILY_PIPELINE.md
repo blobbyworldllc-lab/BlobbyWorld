@@ -1,6 +1,6 @@
 # Daily Gus Asks Why Shorts (10 a day, free GitHub Actions)
 
-Owner's ask (Vijay, 30 Nov 2026): 10 Shorts every day, made well; 1 Dec 2026: keep it at 10, upload until YouTube's limit, leftovers first next day. Shorts that pass every check go public on
+Update 5 Dec 2026: goal cut to 3 a day (shorts/daily/run_daily.py CAP, enforced by tests/test_daily.py): 10/day hit upload and Gemini limits and risks repetitive-content demonetization. Earlier: owner's ask (Vijay, 30 Nov 2026): 10 Shorts every day, made well; 1 Dec 2026: keep it at 10, upload until YouTube's limit, leftovers first next day. Shorts that pass every check go public on
 Gus Asks Why without waiting for him; he reviews live videos and asks for changes. **Fail closed:** if any check
 fails, errors or is skipped, the Short is uploaded PRIVATE (or not at all) and listed in the day's report.
 Never on his Oracle VM. Free tools only (Gemini free tier via secret GEMINI_API_KEY, Kokoro TTS, cairo).

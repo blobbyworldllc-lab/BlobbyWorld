@@ -1003,22 +1003,26 @@ def test_quota_exhausted_falls_back_to_next_model_then_ungrounded():
     assert ("gemini-3.8-flash", True) in seen and ("gemini-3.8-flash", False) in seen
 
 
-def test_daily_target_is_10_or_youtubes_lower_limit(tmp_path):
+def test_daily_target_is_cap_or_youtubes_lower_limit(tmp_path):
     from daily import run_daily as rd
     out = tmp_path
-    assert rd.cap_target(out) == 10
-    # YouTube stopped us after 7 went through: tomorrow aims for 7
-    c = rd.record_cap(out, "2026-12-01", {"uploaded": [{}] * 7, "stopped": "YouTube daily upload limit"}, 20)
-    assert c["target"] == 7 and rd.cap_target(out) == 7 and c["history"][-1]["hit_limit"] is True
-    # all 7 went up with no limit hit: back to the goal of 10
-    rd.record_cap(out, "2026-12-02", {"uploaded": [{}] * 7, "stopped": None}, 20)
-    assert rd.cap_target(out) == 10
-    # a limit hit above 10 never raises the target
+    assert rd.CAP <= 3, "quality over volume: mass output risks YouTube's repetitive-content demonetization"
+    assert rd.cap_target(out) == rd.CAP
+    # YouTube stopped us after 1 went through: tomorrow aims for 1
+    c = rd.record_cap(out, "2026-12-01", {"uploaded": [{}] * 1, "stopped": "YouTube daily upload limit"}, 20)
+    assert c["target"] == 1 and rd.cap_target(out) == 1 and c["history"][-1]["hit_limit"] is True
+    # it went up with no limit hit: back to the goal
+    rd.record_cap(out, "2026-12-02", {"uploaded": [{}] * 1, "stopped": None}, 20)
+    assert rd.cap_target(out) == rd.CAP
+    # a limit hit above the goal never raises the target
     rd.record_cap(out, "2026-12-03", {"uploaded": [{}] * 12, "stopped": "YouTube daily upload limit"}, 20)
-    assert rd.cap_target(out) == 10
+    assert rd.cap_target(out) == rd.CAP
+    # an old cap.json holding 10 still yields CAP
+    (out / "daily" / "cap.json").write_text(json.dumps({"target": 10, "history": json.loads((out / "daily" / "cap.json").read_text())["history"]}))
+    assert rd.cap_target(out) == rd.CAP
     # sign-in failure tells us nothing about the limit
     rd.record_cap(out, "2026-12-04", {"uploaded": [], "stopped": "upload sign-in failed: x"}, 20)
-    assert rd.cap_target(out) == 10
+    assert rd.cap_target(out) == rd.CAP
     assert [h["day"] for h in json.loads((out / "daily" / "cap.json").read_text())["history"]] == \
         ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]
 

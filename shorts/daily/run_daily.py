@@ -45,7 +45,8 @@ sys.path.insert(0, str(ROOT / "shorts"))
 import schedule_publish as sp  # noqa: E402
 
 ET = sp.ET
-CAP = 10          # Vijay's daily goal (1 Dec 2026: "So 10 should be fine then"); YouTube's limit was ~12
+CAP = 3           # 5 Dec 2026: cut from 10. 10/day hit YouTube's upload limit and Gemini quota (0 uploads most days)
+                  # and mass output risks YouTube's "generic or repetitive content" demonetization. Fewer, better.
 MAX_CAP = 20      # hard ceiling for one run
 LIMIT_REASONS = {"uploadLimitExceeded", "quotaExceeded", "dailyLimitExceeded"}
 
@@ -541,7 +542,7 @@ def _pend(it: dict, now: dt.datetime, reason: str, attempts: int | None = None) 
             "attempts": it.get("attempts", 0) if attempts is None else attempts}
 
 
-# ------------------------------------------------------------------ daily target: 10, lower if YouTube's limit is lower
+# ------------------------------------------------------------------ daily target: CAP, lower if YouTube's limit is lower
 
 def cap_target(out: Path) -> int:
     """How many Shorts to aim for today: the channel's observed daily upload limit (daily/cap.json)."""
@@ -551,7 +552,7 @@ def cap_target(out: Path) -> int:
 
 def record_cap(out: Path, day: str, state: dict, cap: int) -> dict:
     """After an upload run: if YouTube stopped us below the daily goal, aim for what went through next time;
-    otherwise aim for the goal of 10. Logged per day so a lower limit shows up in the history."""
+    otherwise aim for the goal of CAP. Logged per day so a lower limit shows up in the history."""
     c = jload(out / "daily" / "cap.json", {}) or {}
     target = int(c.get("target", CAP))
     n = len(state.get("uploaded", []))
@@ -792,7 +793,7 @@ def main(argv=None) -> int:
             return 0
         backlog = backlog_size(Path(a.uploads_dir), out)
         target = cap_target(out)
-        print(f"daily target {target} (goal 10, lower only if YouTube's upload limit is lower), backlog {backlog}")
+        print(f"daily target {target} (goal {CAP}, lower only if YouTube's upload limit is lower), backlog {backlog}")
         n = min(a.count, max(0, target - backlog))
         sdir = Path(a.scripts_root) / day
         if n == 0:

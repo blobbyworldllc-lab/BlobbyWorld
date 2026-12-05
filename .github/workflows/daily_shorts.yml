@@ -1,5 +1,5 @@
 name: daily Gus Asks Why Shorts (plan, render, review, upload, schedule public)
-# Ten Shorts a day on free runners (never the owner's VM). Fail closed: only a Short whose lint, render, code QC
+# Three Shorts a day (cut from 10 on 5 Dec 2026) on free runners (never the owner's VM). Fail closed: only a Short whose lint, render, code QC
 # and Gemini review ALL passed is uploaded (private) and given a publishAt time; everything else is kept on
 # shorts-output under daily/<day>/ and listed in daily/<day>/report.md. Design: channel/DAILY_PIPELINE.md.
 #
@@ -12,12 +12,12 @@ on:
     paths: ["channel/daily_trigger.json"]
   workflow_dispatch:
     inputs:
-      count: {description: "new Shorts to make (max 10, fewer when a backlog or a lower YouTube limit applies)", type: number, default: 10}
+      count: {description: "new Shorts to make (goal 3, fewer when a backlog or a lower YouTube limit applies)", type: number, default: 3}
       auto_public: {description: "schedule passing Shorts public", type: boolean, default: true}
       force: {description: "run again even if today's batch already ran", type: boolean, default: false}
   workflow_call:
     inputs:
-      count: {type: number, default: 10}
+      count: {type: number, default: 3}
       auto_public: {type: boolean, default: true}
       force: {type: boolean, default: false}
 
