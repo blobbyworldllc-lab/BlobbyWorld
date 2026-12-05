@@ -71,6 +71,28 @@ through a ship's hole, hydroelectric dams, bicycle gears), body whys (leg shakin
 odd history (how Romans "cleaned" clothes, soldiers in animal disguises, how everyday things were invented),
 and weird animals (a bug that vanishes in a blink). Full tables: shorts-output `daily/<day>/trends.md`.
 
+## Animal-story format (owner said yes Dec 5 2026; 2 private tests first)
+
+Why: the recent Shorts got few views. A prairie-dog chase story got 65k views on a 655-subscriber channel by
+telling one small drama in one picture that keeps changing. Owner asked about cat and dog facts; we picked
+animal stories instead (predator vs prey, weird animal tricks, animal engineering). Cats and dogs only when
+the fact is a real surprise.
+
+- Topic: one animal does something surprising to survive or win. Title is a chase question that names both
+  animals' roles ("Why do toads throw up this beetle?").
+- One growing scene (`g_stage` in shorts/topics/stage.py): the same stage all the way through; each beat adds
+  or changes something (an animal enters, strikes, jumps, gets swallowed, a note pops) on the word that says it.
+- Beats: "But ... / So ..." turns about every 8 seconds; Gus's wrong first guess, then "Nope".
+- Name tags are said out loud when they appear; every number on screen is said with its digits.
+- Last line answers the title in its own words so the end loops back into the hook. 70 to 110 seconds.
+- Standing rules stay: no background music, woman's voice (Kokoro af_heart), channel opener after the hook,
+  picture check and word-timing check block upload, no Part 1/2/3, nothing public without the owner's yes.
+- Fact check without Gemini (its free allowance ran out): facts are researched before the script and kept in
+  `channel/scripts/<id>.facts.json` with exact quotes; `shorts/daily/verify_facts.py` fetches every page on
+  the runner and needs two different websites per fact, plus every spoken number in a checked fact. The
+  render stops if any fact fails. Extra accepted sources are in `channel/source_allowlist.json`.
+- Picture check: two `g_stage` scenes may look alike (same stage on purpose); each must add a beat.
+
 ## Tests and results
 
 | Test | Variants | Measure | Status |
@@ -78,6 +100,7 @@ and weird animals (a bug that vanishes in a blink). Full tables: shorts-output `
 | Voice | woman af_heart vs man AndrewNeural (2 per batch) | views, avg view %, swipe-away | running from the Dec 2 batch (first publish Dec 6) |
 | Ending | end card "Follow. Next up" vs loop (ends on the payoff, cuts back into the hook) | avg view %, rewatches, swipe-away | running from the Dec 2 batch |
 | Running gag | Shorts with Gus's wrong first guess vs older Shorts without | avg view duration | running from the Dec 2 batch |
+| Animal-story format | s012 toad vs bombardier beetle, s013 rattlesnake vs kangaroo rat, vs the place/why style (lighthouse 1,343 and wombat 1,127 views best so far) | views in 48 h, avg % viewed, swipe-away | built Dec 5, private until the owner says go |
 
 Why the ending test: an end card can invite a swipe before the Short ends, and a tease for another question
 can miss when the feed serves something else next. A clean loop can lift percent viewed and rewatches. The
@@ -90,3 +113,5 @@ duration and average percent viewed.
 - Dec 1: background music removed from all Shorts; 10 re-renders scheduled 2 a day through Dec 5 ET.
 - Dec 2: owner direction above. Batch workflow `.github/workflows/owner_batch.yml` (one-off, push of
   `channel/owner_batch_request.json`, no schedule).
+- Dec 5: owner said views were low and asked about cat and dog facts. Switched to animal stories (above);
+  79 old render files deleted from GitHub storage; two private test Shorts built.

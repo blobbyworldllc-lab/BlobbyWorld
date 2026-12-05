@@ -1,0 +1,330 @@
+{
+ "id": "s012",
+ "module": "generic",
+ "format": "animal_story",
+ "title": "Why do toads throw up this beetle?",
+ "description": "Toads swallow bombardier beetles whole. But this beetle fights back from the inside: it blasts a jet of boiling-hot chemicals, and in one study 43 percent of the beetles that could spray got thrown back up, all of them alive and well. One beetle was stuck inside for 107 minutes before it got out. Beetles with no spray left were digested.\n\nSources: National Geographic (See the amazing way a beetle survives being eaten), Smithsonian Magazine (How exploding beetles can survive being eaten alive) and Inside Science, American Institute of Physics (The bug that can survive a toad's stomach), reporting the Kobe University study in Biology Letters.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "bombardier beetle",
+  "toad",
+  "animal facts",
+  "predator vs prey",
+  "weird animals",
+  "nature",
+  "science",
+  "why",
+  "shorts"
+ ],
+ "sources": [
+  "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals",
+  "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+  "https://www.aip.org/inside-science/brief-the-bug-that-can-survive-a-toads-stomach"
+ ],
+ "place": null,
+ "theme": "forest",
+ "end_style": "loop",
+ "scenes": [
+  {
+   "painter": "g_stage",
+   "lines": [
+    "Toads eat beetles all the time.",
+    "So why do toads throw up this one?"
+   ],
+   "beats": [
+    {
+     "say": "Toads",
+     "do": "enter",
+     "id": "toad",
+     "emoji": "🐸",
+     "x": 720,
+     "y": 800,
+     "size": 380,
+     "from": "right"
+    },
+    {
+     "say": "Toads",
+     "do": "tag",
+     "id": "toad",
+     "text": "TOAD"
+    },
+    {
+     "say": "beetles",
+     "do": "enter",
+     "id": "beetle",
+     "emoji": "🪲",
+     "x": 290,
+     "y": 880,
+     "size": 170,
+     "from": "left"
+    },
+    {
+     "say": "throw",
+     "do": "note",
+     "style": "question",
+     "text": "WHY DO TOADS THROW IT UP?",
+     "x": 540,
+     "y": 470
+    }
+   ],
+   "shows": "a cartoon toad and a beetle in a forest",
+   "hi": [
+    "throw"
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "Easy. The beetle tastes too spicy.",
+    "Nope. Spicy is not even close."
+   ],
+   "beats": [
+    {
+     "say": "spicy",
+     "do": "note",
+     "text": "TOO SPICY?",
+     "x": 540,
+     "y": 520
+    },
+    {
+     "say": "Nope",
+     "do": "stamp",
+     "text": "NOPE",
+     "on": "TOO SPICY?"
+    }
+   ],
+   "shows": "a toad, a beetle and a sign that says too spicy",
+   "hi": [
+    "nope"
+   ],
+   "gus_arm": "shrug"
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "This is a bombardier beetle.",
+    "When something attacks it, it blasts a jet of boiling-hot chemicals from its rear end.",
+    "Basically, a tiny butt cannon."
+   ],
+   "beats": [
+    {
+     "say": "bombardier",
+     "do": "tag",
+     "id": "beetle",
+     "text": "BOMBARDIER BEETLE"
+    },
+    {
+     "say": "blasts",
+     "do": "spray",
+     "id": "beetle",
+     "x": 600,
+     "y": 830
+    },
+    {
+     "say": "boiling",
+     "do": "note",
+     "text": "BOILING HOT",
+     "x": 300,
+     "y": 460,
+     "keep": true
+    },
+    {
+     "say": "cannon",
+     "do": "spray",
+     "id": "beetle",
+     "x": 600,
+     "y": 830
+    }
+   ],
+   "shows": "a bombardier beetle spraying hot chemicals at a toad",
+   "hi": [
+    "bombardier",
+    "boiling"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "But the toad doesn't care.",
+    "It swallows the beetle anyway.",
+    "Big mistake."
+   ],
+   "beats": [
+    {
+     "say": "swallows",
+     "do": "swallow",
+     "id": "beetle",
+     "by": "toad",
+     "mouth": [
+      0.0,
+      0.15
+     ],
+     "belly": [
+      0.0,
+      0.05,
+      0.24
+     ]
+    }
+   ],
+   "shows": "a toad swallowing a beetle",
+   "hi": [
+    "swallows"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "So the beetle fires from inside the toad.",
+    "Scientists could hear it pop inside the toad's belly.",
+    "Worst hiccups ever."
+   ],
+   "beats": [
+    {
+     "say": "fires",
+     "do": "blast",
+     "id": "beetle"
+    },
+    {
+     "say": "pop",
+     "do": "blast",
+     "id": "beetle"
+    },
+    {
+     "say": "pop",
+     "do": "note",
+     "style": "pop",
+     "text": "POP!",
+     "x": 840,
+     "y": 520
+    }
+   ],
+   "shows": "a toad with an explosion inside its belly",
+   "hi": [
+    "fires",
+    "pop"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "But the toad doesn't spit it out right away.",
+    "In one study, a beetle was stuck in there for 107 minutes.",
+    "That's one long stomachache."
+   ],
+   "beats": [
+    {
+     "say": "107",
+     "do": "note",
+     "text": "107 MINUTES",
+     "x": 300,
+     "y": 640
+    },
+    {
+     "say": "stomachache",
+     "do": "blast",
+     "id": "beetle"
+    }
+   ],
+   "shows": "a beetle stuck inside a toad's belly for 107 minutes",
+   "hi": [
+    "107"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "So in the end, the toad throws it back up.",
+    "That happened 43 percent of the time with beetles that could spray."
+   ],
+   "beats": [
+    {
+     "say": "throws",
+     "do": "spit",
+     "id": "beetle",
+     "x": 290,
+     "y": 900,
+     "hop": 180
+    },
+    {
+     "say": "43",
+     "do": "note",
+     "text": "43%",
+     "x": 300,
+     "y": 640
+    }
+   ],
+   "shows": "a toad throwing up a beetle",
+   "hi": [
+    "throws",
+    "43"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "And the beetle comes out alive and well.",
+    "Beetles with no spray left? Almost all of them got digested."
+   ],
+   "beats": [
+    {
+     "say": "alive",
+     "do": "note",
+     "text": "ALIVE AND WELL",
+     "x": 290,
+     "y": 640
+    },
+    {
+     "say": "spray",
+     "do": "note",
+     "text": "NO SPRAY? DIGESTED",
+     "x": 745,
+     "y": 578
+    }
+   ],
+   "shows": "a beetle that came out of a toad alive",
+   "hi": [
+    "alive",
+    "digested"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "So that spray is more than a weapon. It's a ticket back out.",
+    "And that's why toads throw up this beetle."
+   ],
+   "beats": [
+    {
+     "say": "spray",
+     "do": "spray",
+     "id": "beetle",
+     "x": 600,
+     "y": 830
+    },
+    {
+     "say": "ticket",
+     "do": "note",
+     "style": "answer",
+     "text": "A TICKET BACK OUT",
+     "x": 640,
+     "y": 1250,
+     "max_w": 480
+    }
+   ],
+   "shows": "a beetle and a toad with a sign: a ticket back out",
+   "hi": [
+    "ticket"
+   ],
+   "gus_arm": "up"
+  }
+ ]
+}

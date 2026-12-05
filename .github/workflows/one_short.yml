@@ -45,6 +45,14 @@ jobs:
           git fetch --depth 1 origin shorts-output
           git worktree add ../rec FETCH_HEAD
           mkdir -p out
+      - name: Fact check (two websites per fact, no AI; render stops if a fact fails)
+        if: steps.r.outputs.stage == 'render'
+        run: |
+          id="${{ steps.r.outputs.id }}"; mkdir -p "out/$id"
+          s="${{ steps.r.outputs.script }}"; f="${s%.json}.facts.json"
+          if [ ! -f "$f" ]; then echo "no fact file $f: hand-written Shorts need one"; exit 1; fi
+          python -m daily.verify_facts "$s" "$f" > "out/$id/facts.json"; rc=$?
+          cat "out/$id/facts.json"; exit $rc
       - name: Render and code QC
         if: steps.r.outputs.stage == 'render'
         run: |

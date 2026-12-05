@@ -13,7 +13,9 @@ For each story scene (everything except the brand opener, locator map and end ca
      least MARGIN and its share (softmax) is at least MIN_SHARE.
 Code checks on the script (no model): a scene whose only art is a face emoji fails ("shows a face, not the
 subject"); an abstract symbol emoji (arrows, marks, signs) fails; `shows` must share a content word with the
-scene's own lines or the title; two story scenes with the same main emoji, or near-identical frames, fail.
+scene's own lines or the title; two story scenes with the same main emoji, or near-identical frames, fail
+(except two g_stage scenes: the animal-story format keeps one growing scene on purpose, and every g_stage
+scene must add at least one new beat or the render refuses it).
 
   python -m daily.picture_check OUT_DIR/ID/ID.mp4 OUT_DIR/ID/timeline.json [SCRIPT.json] > picture.json
 Exit code 0 = passed, 1 = failed.
@@ -76,6 +78,9 @@ def scene_emojis(sc: dict) -> list:
         for it in sc.get(k) or []:
             if it.get("emoji"):
                 out.append(it["emoji"])
+    for ev in sc.get("beats") or []:            # g_stage: the animals that enter in this scene
+        if ev.get("do") == "enter" and ev.get("emoji"):
+            out.append(ev["emoji"])
     return out
 
 
@@ -188,12 +193,14 @@ def check(mp4: Path, timeline: list, script: dict | None = None, model: Model | 
                "margin": round(float(margin[k]), 4), "share": round(float(share[k]), 3), "closest_wrong": worst,
                "ok": ok}
         out["scenes"].append(row)
-        bests.append((i, feats[k]))
+        bests.append((i, feats[k], p))
         if not ok:
             out["problems"].append(f"scene {i} ({p}) at {ims[k][0]:.1f}s doesn't show what is said "
                                    f"({target[:60]!r}); looks more like {worst!r}")
     for a in range(len(bests)):
         for b in range(a + 1, len(bests)):
+            if bests[a][2] == bests[b][2] == "g_stage":
+                continue        # one growing scene by design: render refuses a g_stage scene with no new beat
             s = float(bests[a][1] @ bests[b][1])
             if s > SAME_FRAME:
                 out["problems"].append(f"scenes {bests[a][0]} and {bests[b][0]} show the same picture ({s:.3f})")

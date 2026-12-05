@@ -1,2 +1,9 @@
-{"id": "s011", "script": "channel/scripts/s011_wrinkly_fingers.json", "channel": "Gus Asks Why", "stage": "publish", "try": 4,
- "public": true, "approved": "Vijay, Dec 2 2026: Try generating one and uploading and making it public."}
+{
+ "id": "s012",
+ "script": "channel/scripts/s012_toad_beetle.json",
+ "channel": "Gus Asks Why",
+ "stage": "render",
+ "try": 1,
+ "public": false,
+ "note": "Animal-story format test (owner yes to build 2 private tests, Dec 5 2026). Public waits for the owner's yes."
+}

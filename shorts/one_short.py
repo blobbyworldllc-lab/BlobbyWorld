@@ -40,6 +40,11 @@ def publish(req_path: str, out: str, rec: str) -> int:
     if not json.loads((Path(out) / sid / "qc.json").read_text()).get("passed"):
         print(f"{sid}: code QC did not pass, not uploading")
         return 1
+    for check in ("picture.json", "facts.json"):          # rule 22 picture check; two-source fact check
+        f = Path(out) / sid / check
+        if not f.exists() or not json.loads(f.read_text()).get("passed"):
+            print(f"{sid}: {check} missing or not passed, not uploading")
+            return 1
     with tempfile.TemporaryDirectory() as td:
         up = Path(td) / f"{sid}_one.json"
         up.write_text(json.dumps({"id": sid, "channel": channel}))

@@ -1,0 +1,374 @@
+{
+ "id": "s013",
+ "module": "generic",
+ "format": "animal_story",
+ "title": "Why do rattlesnakes miss this tiny rat?",
+ "description": "A rattlesnake can strike in less than a tenth of a second, but the desert kangaroo rat can start its jump just 38 milliseconds after the strike begins. It leaps more than six body lengths into the air, twists in midair, steers with its long tail, and kicks the snake away. In one study, snakes struck 32 times, bit a rat 15 times, and got a meal only 7 times.\n\nSources: University of California, Riverside (High-speed videos capture how kangaroo rat escapes rattlesnake attack), National Geographic (Kangaroo rats escape rattlesnakes by kicking), Science News, Mongabay and KQED Science.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "kangaroo rat",
+  "rattlesnake",
+  "animal facts",
+  "predator vs prey",
+  "desert animals",
+  "nature",
+  "science",
+  "why",
+  "shorts"
+ ],
+ "sources": [
+  "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack",
+  "https://www.nationalgeographic.com/animals/article/kangaroo-rats-escape-rattlesnakes-kicking",
+  "https://www.sciencenews.org/article/watch-desert-kangaroo-rat-drop-kick-rattlesnake"
+ ],
+ "place": null,
+ "theme": "desert",
+ "end_style": "loop",
+ "scenes": [
+  {
+   "painter": "g_stage",
+   "lines": [
+    "A rattlesnake strikes in less than a tenth of a second.",
+    "So why does it miss this tiny rat so often?"
+   ],
+   "beats": [
+    {
+     "say": "rattlesnake",
+     "do": "enter",
+     "id": "snake",
+     "emoji": "🐍",
+     "x": 680,
+     "y": 820,
+     "size": 360,
+     "from": "right"
+    },
+    {
+     "say": "rattlesnake",
+     "do": "tag",
+     "id": "snake",
+     "text": "RATTLESNAKE"
+    },
+    {
+     "say": "rat",
+     "do": "enter",
+     "id": "rat",
+     "emoji": "🐀",
+     "x": 270,
+     "y": 900,
+     "size": 210,
+     "from": "left"
+    },
+    {
+     "say": "miss",
+     "do": "note",
+     "style": "question",
+     "text": "WHY DOES IT MISS?",
+     "x": 540,
+     "y": 470
+    }
+   ],
+   "shows": "a cartoon rattlesnake and a small rat in the desert",
+   "hi": [
+    "miss"
+   ]
+  },
+  {
+   "painter": "opener",
+   "nocap": true,
+   "min_dur": 4.0,
+   "lead": 0.35,
+   "lines": [
+    "Gus Asks Why.",
+    "Tiny questions, true answers."
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "Easy. The rat wears tiny armor.",
+    "Nope. No armor. Just legs."
+   ],
+   "beats": [
+    {
+     "say": "armor",
+     "do": "note",
+     "text": "TINY ARMOR?",
+     "x": 540,
+     "y": 520
+    },
+    {
+     "say": "Nope",
+     "do": "stamp",
+     "text": "NOPE",
+     "on": "TINY ARMOR?"
+    }
+   ],
+   "shows": "a rat, a snake and a sign that says tiny armor",
+   "hi": [
+    "nope"
+   ],
+   "gus_arm": "shrug"
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "Meet the kangaroo rat.",
+    "It has huge back legs, like a mini kangaroo.",
+    "It's built for one thing: jumping."
+   ],
+   "beats": [
+    {
+     "say": "kangaroo",
+     "do": "tag",
+     "id": "rat",
+     "text": "KANGAROO RAT"
+    },
+    {
+     "say": "huge",
+     "do": "note",
+     "text": "HUGE BACK LEGS",
+     "x": 620,
+     "y": 500
+    },
+    {
+     "say": "legs",
+     "do": "move",
+     "id": "rat",
+     "x": 270,
+     "y": 900,
+     "hop": 90
+    }
+   ],
+   "shows": "a kangaroo rat with big back legs next to a rattlesnake",
+   "hi": [
+    "kangaroo",
+    "legs"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "The snake lunges.",
+    "But the rat can start its jump just 38 milliseconds later.",
+    "Talk about quick feet."
+   ],
+   "beats": [
+    {
+     "say": "lunges",
+     "do": "lunge",
+     "id": "snake",
+     "to": "rat",
+     "reach": 0.5
+    },
+    {
+     "say": "jump",
+     "do": "move",
+     "id": "rat",
+     "x": 270,
+     "y": 900,
+     "hop": 140,
+     "dur": 0.7
+    },
+    {
+     "say": "38",
+     "do": "note",
+     "text": "38 MILLISECONDS",
+     "x": 640,
+     "y": 470
+    }
+   ],
+   "shows": "a rattlesnake lunging at a kangaroo rat",
+   "hi": [
+    "lunges",
+    "38"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "So it rockets straight up.",
+    "More than 6 body lengths into the air."
+   ],
+   "beats": [
+    {
+     "say": "rockets",
+     "do": "move",
+     "id": "rat",
+     "x": 280,
+     "y": 560,
+     "dur": 0.6
+    },
+    {
+     "say": "rockets",
+     "do": "lunge",
+     "id": "snake",
+     "to": "rat",
+     "reach": 0.45
+    },
+    {
+     "say": "6",
+     "do": "note",
+     "text": "OVER 6 BODY LENGTHS",
+     "x": 640,
+     "y": 1180
+    }
+   ],
+   "shows": "a rat rocketing straight up, many body lengths above a snake",
+   "hi": [
+    "rockets",
+    "6"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "But what if the snake gets too close?",
+    "The rat twists in midair, steering with its long tail.",
+    "Like a furry little stunt pilot."
+   ],
+   "beats": [
+    {
+     "say": "close",
+     "do": "move",
+     "id": "snake",
+     "x": 660,
+     "y": 790,
+     "dur": 0.8
+    },
+    {
+     "say": "twists",
+     "do": "move",
+     "id": "rat",
+     "x": 290,
+     "y": 560,
+     "spin": 1,
+     "dur": 0.9
+    },
+    {
+     "say": "tail",
+     "do": "note",
+     "text": "LONG TAIL",
+     "x": 640,
+     "y": 1180
+    }
+   ],
+   "shows": "a kangaroo rat twisting in midair above a snake",
+   "hi": [
+    "twists",
+    "tail"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "So it kicks the snake away.",
+    "One scientist called it ninja style."
+   ],
+   "beats": [
+    {
+     "say": "kicks",
+     "do": "kick",
+     "id": "rat",
+     "to": "snake",
+     "x": 690,
+     "y": 830
+    },
+    {
+     "say": "scientist",
+     "do": "move",
+     "id": "rat",
+     "x": 270,
+     "y": 900,
+     "dur": 0.7
+    },
+    {
+     "say": "ninja",
+     "do": "note",
+     "text": "NINJA STYLE",
+     "x": 640,
+     "y": 1180
+    }
+   ],
+   "shows": "a kangaroo rat kicking a rattlesnake",
+   "hi": [
+    "kicks",
+    "ninja"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "In one study, snakes struck 32 times.",
+    "They bit a rat 15 times, and only got a meal 7 times.",
+    "So most of the time, dinner gets away."
+   ],
+   "beats": [
+    {
+     "say": "struck",
+     "do": "lunge",
+     "id": "snake",
+     "to": "rat",
+     "reach": 0.45
+    },
+    {
+     "say": "32",
+     "do": "note",
+     "text": "32 STRIKES",
+     "x": 280,
+     "y": 435
+    },
+    {
+     "say": "15",
+     "do": "note",
+     "text": "15 BITES",
+     "x": 280,
+     "y": 565
+    },
+    {
+     "say": "7",
+     "do": "note",
+     "text": "ONLY 7 MEALS",
+     "x": 280,
+     "y": 695
+    }
+   ],
+   "shows": "a rattlesnake and a kangaroo rat with notes: 32 strikes, 15 bites, only 7 meals",
+   "hi": [
+    "32",
+    "15",
+    "7"
+   ]
+  },
+  {
+   "painter": "g_stage",
+   "lines": [
+    "So the snake is fast, but this rat jumps first.",
+    "And that's why rattlesnakes miss this tiny rat."
+   ],
+   "beats": [
+    {
+     "say": "jumps",
+     "do": "move",
+     "id": "rat",
+     "x": 270,
+     "y": 900,
+     "hop": 260,
+     "dur": 0.9
+    },
+    {
+     "say": "first",
+     "do": "note",
+     "style": "answer",
+     "text": "IT JUMPS FIRST",
+     "x": 640,
+     "y": 1250,
+     "max_w": 480
+    }
+   ],
+   "shows": "a kangaroo rat jumping away from a rattlesnake",
+   "hi": [
+    "first"
+   ],
+   "gus_arm": "up"
+  }
+ ]
+}

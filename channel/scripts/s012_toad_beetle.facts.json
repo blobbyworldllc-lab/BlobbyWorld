@@ -1,0 +1,72 @@
+[
+ {
+  "claim": "When attacked, the bombardier beetle shoots a jet of boiling-hot chemicals from its rear end.",
+  "core": true,
+  "url": "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals",
+  "quote": "When threatened, the beetle shoots a hot jet of boiling chemicals from its rear end, and that's not all.",
+  "url2": "https://www.aip.org/inside-science/brief-the-bug-that-can-survive-a-toads-stomach",
+  "quote2": "Upon being swallowed, the beetle unleashes a blast of poison as hot as boiling water."
+ },
+ {
+  "claim": "Toads swallow the beetle.",
+  "url": "https://www.aip.org/inside-science/brief-the-bug-that-can-survive-a-toads-stomach",
+  "quote": "The toad always swallowed the beetle.",
+  "url2": "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+  "quote2": "An explosion was audible inside several toads just after they swallowed the beetles.",
+  "more": [
+   {
+    "url": "https://www.popsci.com/beetle-chemical-butt-toad/",
+    "quote": "The toad easily swallowed the beetle, but it vomited 44 minutes later,"
+   }
+  ]
+ },
+ {
+  "claim": "Scientists could hear the beetle explode inside the toad.",
+  "url": "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+  "quote": "An explosion was audible inside several toads just after they swallowed the beetles.",
+  "url2": "https://www.popsci.com/beetle-chemical-butt-toad/",
+  "quote2": "The researchers even heard the popping sounds of the beetles’ explosions inside the toads’ bellies before puking commenced."
+ },
+ {
+  "claim": "One beetle was stuck inside a toad for 107 minutes before it was thrown up.",
+  "url": "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+  "quote": "One heroic little beetle was trapped inside for 107 minutes before it was coughed up.",
+  "url2": "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals",
+  "quote2": "But of the beetles that could spray, 43 percent were vomited up between 12 and 107 minutes after being consumed."
+ },
+ {
+  "claim": "43 percent of the beetles that could spray were thrown back up.",
+  "core": true,
+  "url": "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals",
+  "quote": "But of the beetles that could spray, 43 percent were vomited up between 12 and 107 minutes after being consumed.",
+  "url2": "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+  "quote2": "The researchers found that about 43 percent of toads threw up the beetles.",
+  "more": [
+   {
+    "url": "https://www.popsci.com/beetle-chemical-butt-toad/",
+    "quote": "43 percent vomited after eating the armed beetles"
+   }
+  ]
+ },
+ {
+  "claim": "The thrown-up beetles came out alive.",
+  "core": true,
+  "url": "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals",
+  "quote": "The regurgitated beetles were all alive and well after being ejected.",
+  "url2": "https://www.popsci.com/beetle-chemical-butt-toad/",
+  "quote2": "all of the vomited bombardier beetles survived",
+  "more": [
+   {
+    "url": "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+    "quote": "All were alive and just one of the 16 beetles thrown up survived at least two weeks."
+   }
+  ]
+ },
+ {
+  "claim": "Beetles that had no spray left were almost all digested.",
+  "url": "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals",
+  "quote": "All of the beetles deprived of their chemical weapons were eaten and fully digested.",
+  "url2": "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+  "quote2": "Nearly all of those beetles perished after being eaten."
+ }
+]

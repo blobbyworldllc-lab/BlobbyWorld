@@ -1,0 +1,78 @@
+[
+ {
+  "claim": "Rattlesnakes can strike in less than 100 milliseconds, a tenth of a second.",
+  "url": "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack",
+  "quote": "launched from absolute stillness to reach the kangaroo rats in less than 100 milliseconds",
+  "url2": "https://news.mongabay.com/2019/04/those-kicks-were-fast-as-lightning-kangaroo-rats-evade-deadly-snake-strikes/",
+  "quote2": "to reach the kangaroo rats in less than 100 milliseconds"
+ },
+ {
+  "claim": "A kangaroo rat can start its jump 38 milliseconds after a snake starts its strike.",
+  "core": true,
+  "url": "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack",
+  "quote": "Their data indicate that some kangaroo rats initiated jumps within just 38 milliseconds of a snake starting its strike.",
+  "url2": "https://www.sciencenews.org/article/watch-desert-kangaroo-rat-drop-kick-rattlesnake",
+  "quote2": "One kangaroo rat reacted just 38 milliseconds after a snake started lunging.",
+  "more": [
+   {
+    "url": "https://news.mongabay.com/2019/04/those-kicks-were-fast-as-lightning-kangaroo-rats-evade-deadly-snake-strikes/",
+    "quote": "and some jumps initiated within 38 milliseconds of a snake starting its strike."
+   }
+  ]
+ },
+ {
+  "claim": "Kangaroo rats leap more than 6 body lengths into the air.",
+  "url": "https://news.mongabay.com/2019/04/those-kicks-were-fast-as-lightning-kangaroo-rats-evade-deadly-snake-strikes/",
+  "quote": "These near-vertical jumps of more than six body lengths into the air",
+  "url2": "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack",
+  "quote2": "rocketed 7-8 body lengths into the air"
+ },
+ {
+  "claim": "Kangaroo rats have powerful, enlarged hind legs.",
+  "url": "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack",
+  "quote": "They also have enlarged hindlimb muscles and thick tendons, allowing for the rapid vertical leaps and high accelerations.",
+  "url2": "https://www.nationalgeographic.com/animals/article/kangaroo-rats-escape-rattlesnakes-kicking",
+  "quote2": "leaping out of harm’s way with their powerful hind legs"
+ },
+ {
+  "claim": "Kangaroo rats twist in midair and use their long tails to reorient.",
+  "url": "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack",
+  "quote": "use their long tails to reorient their bodies while jumping",
+  "url2": "https://www.sciencenews.org/article/watch-desert-kangaroo-rat-drop-kick-rattlesnake",
+  "quote2": "When snakes lunged at the rodents, the rats twisted and contorted their bodies in midair to dodge fangs.",
+  "more": [
+   {
+    "url": "https://www.sciencenews.org/article/watch-desert-kangaroo-rat-drop-kick-rattlesnake",
+    "quote": "After successfully dodging a rattlesnake's fangs, the rodents used their tails to reorient, land on their feet and retreat."
+   }
+  ]
+ },
+ {
+  "claim": "Kangaroo rats kick the snakes away, which a researcher described as ninja-style.",
+  "core": true,
+  "url": "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack",
+  "quote": "using their massive haunches and feet to kick the snakes away, ninja-style",
+  "url2": "https://news.mongabay.com/2019/04/those-kicks-were-fast-as-lightning-kangaroo-rats-evade-deadly-snake-strikes/",
+  "quote2": "by reorienting themselves in mid-air and using their massive haunches and feet to kick the snakes away, ninja-style.",
+  "more": [
+   {
+    "url": "https://www.nationalgeographic.com/animals/article/kangaroo-rats-escape-rattlesnakes-kicking",
+    "quote": "kangaroo rats can karate-kick the serpent away before it can inject any venom"
+   }
+  ]
+ },
+ {
+  "claim": "In one study, snakes struck 32 times, bit a rat 15 times, and got a meal only 7 times.",
+  "core": true,
+  "url": "https://www.kqed.org/science/1957226",
+  "quote": "Of the 32 strikes the team recorded, the rats were bitten 15 times, and of those, they were eaten by the snake seven times.",
+  "url2": "https://www.nationalgeographic.com/animals/article/kangaroo-rats-escape-rattlesnakes-kicking",
+  "quote2": "After many nights spent in the desert, Clark and colleagues videotaped 32 strikes from 13 snakes.",
+  "more": [
+   {
+    "url": "https://www.nationalgeographic.com/animals/article/kangaroo-rats-escape-rattlesnakes-kicking",
+    "quote": "just seven strikes resulted in their deploying venom and getting a meal"
+   }
+  ]
+ }
+]

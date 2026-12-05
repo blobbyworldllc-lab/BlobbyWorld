@@ -27,7 +27,7 @@ STOP = {"a", "an", "the", "and", "or", "of", "to", "in", "on", "at", "by", "for"
         "why", "what", "how", "who", "this", "that", "than", "then", "vs", "min", "percent", "per", "into",
         "can", "has", "have", "they", "their", "our", "we", "my", "me", "out", "all", "too", "just"}
 TIMED_PAINTERS = {"g_hook", "g_labels", "g_stat", "g_compare", "g_chain", "g_myth", "g_timeline", "g_scale",
-                  "g_gag", "g_payoff"}
+                  "g_gag", "g_payoff", "g_stage"}
 
 
 def tokens(text: str) -> list[str]:
@@ -101,6 +101,8 @@ def visual_texts(sc: dict) -> list[str]:
         return [sc["stamp"]] if sc.get("stamp") else []
     if p == "g_payoff":
         return [sc["answer"]] if sc.get("answer") else []
+    if p == "g_stage":
+        return [ev["text"] for ev in sc.get("beats", []) if ev.get("do") in ("tag", "note", "stamp") and ev.get("text")]
     return []
 
 

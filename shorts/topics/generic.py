@@ -1551,6 +1551,9 @@ def _emojis(sc) -> list:
     for k in ("steps", "events"):
         for it in sc.get(k) or []:
             out.append(it["emoji"])
+    for ev in sc.get("beats") or []:
+        if ev.get("do") == "enter":
+            out.append(ev["emoji"])
     return out
 
 
@@ -1585,4 +1588,13 @@ def prepare(script: dict) -> None:
             sc.setdefault("sea", 0.55)
         story_i += 1
         need.update(_emojis(sc))
+    _stage.link(script)
     EM.prefetch(sorted(need))
+
+
+# =================================================================== the one growing scene (animal-story format)
+
+from topics import stage as _stage  # noqa: E402  (stage.py imports helpers from this module)
+
+PAINTERS.update(_stage.PAINTERS)
+REQUIRED.update(_stage.REQUIRED)

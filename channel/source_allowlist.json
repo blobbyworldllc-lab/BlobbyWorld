@@ -1,0 +1,4 @@
+{
+  "note": "Extra sources the fact checker accepts on top of shorts/daily/common.py. Added Dec 5 2026 for the animal-story test Shorts: established science publishers and public media that report the studies (two independent sites per fact).",
+  "domains": ["aip.org", "popsci.com", "mongabay.com", "sciencenews.org", "kqed.org"]
+}
