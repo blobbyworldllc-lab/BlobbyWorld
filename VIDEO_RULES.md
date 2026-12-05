@@ -93,6 +93,8 @@ that breaks one does not pass.
     free image-text model (OpenCLIP, on the GitHub runner, no API) against what is said and against "wrong
     picture" texts (a face, a symbol, an empty sky, Gus alone). A scene that doesn't clearly win fails the
     Short; review.py runs it before Gemini and fails closed, so a failed or unrun check blocks upload.
+    Exception (owner's animal-story format, Dec 5 2026): `g_stage` scenes keep one growing stage on purpose, so
+    they may share their animals; each must add a new beat (render refuses one that doesn't).
 
 23. **Pictures land with their words, never ahead of them (owner, 3 Dec 2026).** In the wrinkly fingers
     Short, "30 MIN", the tire and "YOUR NERVES DO IT" appeared before the narration said them. Now: (a) every

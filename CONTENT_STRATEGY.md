@@ -84,7 +84,8 @@ the fact is a real surprise.
   or changes something (an animal enters, strikes, jumps, gets swallowed, a note pops) on the word that says it.
 - Beats: "But ... / So ..." turns about every 8 seconds; Gus's wrong first guess, then "Nope".
 - Name tags are said out loud when they appear; every number on screen is said with its digits.
-- Last line answers the title in its own words so the end loops back into the hook. 70 to 110 seconds.
+- Last line answers the title in its own words so the end loops back into the hook. Planned 70 to 110 s;
+  the two tests came out at 60 s and 57 s (the voice reads faster than the estimate). QC allows up to 110 s.
 - Standing rules stay: no background music, woman's voice (Kokoro af_heart), channel opener after the hook,
   picture check and word-timing check block upload, no Part 1/2/3, nothing public without the owner's yes.
 - Fact check without Gemini (its free allowance ran out): facts are researched before the script and kept in
@@ -100,7 +101,7 @@ the fact is a real surprise.
 | Voice | woman af_heart vs man AndrewNeural (2 per batch) | views, avg view %, swipe-away | running from the Dec 2 batch (first publish Dec 6) |
 | Ending | end card "Follow. Next up" vs loop (ends on the payoff, cuts back into the hook) | avg view %, rewatches, swipe-away | running from the Dec 2 batch |
 | Running gag | Shorts with Gus's wrong first guess vs older Shorts without | avg view duration | running from the Dec 2 batch |
-| Animal-story format | s012 toad vs bombardier beetle, s013 rattlesnake vs kangaroo rat, vs the place/why style (lighthouse 1,343 and wombat 1,127 views best so far) | views in 48 h, avg % viewed, swipe-away | built Dec 5, private until the owner says go |
+| Animal-story format | s012 toad vs bombardier beetle, s013 rattlesnake vs kangaroo rat, vs the place/why style (lighthouse 1,343 and wombat 1,127 views best so far) | views in 48 h, avg % viewed, swipe-away | uploaded private Dec 5: s012 QyPVo5PbCjU, s013 8qkCqbiPXk4; public waits for the owner |
 
 Why the ending test: an end card can invite a swipe before the Short ends, and a tease for another question
 can miss when the feed serves something else next. A clean loop can lift percent viewed and rewatches. The
