@@ -6,10 +6,13 @@ Every video this pipeline makes follows these rules. The writer writes to them; 
 director score the script against them, the render QC agent checks the finished file (rule 14), and a video
 that breaks one does not pass.
 
-1. **No work for the owner.** No creative or review work is handed to him; at most an occasional approve.
+1. **No work for the owner.** No creative or review work is handed to him, and no approvals (owner, 5 Dec 2026:
+   "I'm not going to be interrupting every day"). Shorts that pass every gate go public automatically; the
+   gates are the quality bar: copyright-safe, YouTube-allowed, rival-editor debate (shorts/daily/debate.py),
+   fact check, picture check, Gemini video review.
 2. **Faceless.** A natural AI voice explains; no presenter, no face.
 3. **Free tools first, high quality.** Free and open tools and public-domain or CC BY footage; nothing paid
-   without the owner's yes. Quality is not traded away for free.
+   without the owner's yes (money only). Quality is not traded away for free.
 4. **Clean, modern 2026 motion.** Realistic Earth, sky and space; motion in every shot. No static images held
    on screen and no plain graphs: charts grow in, planets spin, cameras move, real footage plays.
 5. **Multi-agent debate and review.** Agents debate the plan; a fact reviewer and a director (a top 2026 space

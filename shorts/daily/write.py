@@ -316,3 +316,24 @@ def write(gem, topic: dict, facts: list[dict], sid: str, next_topic: dict | None
         script = assemble(draft, topic, facts, sid, next_topic)
         problems = lint_fn(script, facts, next_facts)
     return script, problems, draft
+
+
+EDITOR_NOTES = """A rival story editor rated your draft below the bar. Rewrite it to fix every note, make the hook
+stop the scroll in 2 seconds and every beat pull into the next. Use only the supported facts. Return the whole
+draft as JSON (same structure).
+
+EDITOR'S NOTES:
+{notes}
+
+DRAFT:
+{draft}"""
+
+
+def revise(gem, topic: dict, facts: list[dict], draft: dict, notes: list[str], sid: str, next_topic: dict | None,
+           lint_fn, next_facts: list[dict] | None = None) -> tuple[dict, list[str], dict]:
+    """One rewrite on the editor's notes (daily/debate.py), then lint. Returns (script, problems, draft)."""
+    new = gem.generate_json(build_prompt(topic, facts) + "\n\n" + EDITOR_NOTES.format(
+        notes="\n".join(f"- {n}" for n in notes), draft=json.dumps(draft, ensure_ascii=False)),
+        DRAFT_SCHEMA, system=SYSTEM, temperature=0.6)
+    script = assemble(new, topic, facts, sid, next_topic)
+    return script, lint_fn(script, facts, next_facts), new

@@ -24,9 +24,18 @@ from daily import common, factcheck, lint, review, run_daily, topics, write  # n
 from daily.gemini import Gemini, GeminiError, extract_json, validate  # noqa: E402
 import schedule_publish as sp  # noqa: E402
 
+
+class PassEditor:
+    """Rival editor stub (daily/debate.py) that passes every script."""
+    def generate_json(self, *a, **k):
+        return {"scores": {c: 10 for c in ("hook", "curiosity", "clarity", "payoff", "accuracy", "originality")},
+                "must_fix": [], "verdict": "ship"}
+
+
 UTC = dt.timezone.utc
 
 @pytest.fixture(autouse=True)
+
 def _no_owner_batch_settings(monkeypatch, tmp_path):
     """channel/batch_settings.json is a one-off owner batch file; tests run as a normal daily run."""
     from daily import run_daily
@@ -509,7 +518,7 @@ def test_plan_end_to_end(tmp_path):
     gem = FakeGem(topics_list=[copy.deepcopy(STONES), copy.deepcopy(ONIONS)],
                   drafts={STONES["question"]: stones_draft(), ONIONS["question"]: onions_draft()})
     done = [{"subject": "flamingos color", "question": "Why are flamingos pink?", "category": "animals"}]
-    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=done, log=lambda *a: None)
+    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=done, log=lambda *a: None, editor=PassEditor())
     assert [m["id"] for m in rec["made"]] == ["d20261201_01", "d20261201_02"]
     s1 = json.loads((tmp_path / "d20261201_01.json").read_text())
     s2 = json.loads((tmp_path / "d20261201_02.json").read_text())
@@ -523,7 +532,7 @@ def test_plan_lint_problem_drops_topic(tmp_path):
     bad["scenes"][3]["lines"][0] = "Chilling the onion for 45 minutes slows the reaction down."
     gem = FakeGem(topics_list=[copy.deepcopy(STONES), copy.deepcopy(ONIONS)],
                   drafts={STONES["question"]: stones_draft(), ONIONS["question"]: bad})
-    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=[], log=lambda *a: None)
+    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=[], log=lambda *a: None, editor=PassEditor())
     assert [m["title"] for m in rec["made"]] == [stones_draft()["title"]]
     assert any(c["stage"] == "write+lint" and c["outcome"] == "dropped" and "45" in c["reason"] for c in rec["candidates"])
 
@@ -531,9 +540,9 @@ def test_plan_lint_problem_drops_topic(tmp_path):
 def test_plan_gemini_error_means_no_scripts(tmp_path, monkeypatch):
     gem = FakeGem(fail_on={"topics"})
     with pytest.raises(GeminiError):
-        run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=[], log=lambda *a: None)
+        run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=[], log=lambda *a: None, editor=PassEditor())
     gem = FakeGem(topics_list=[copy.deepcopy(STONES)], fail_on={"write"}, drafts={})
-    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path / "b", done=[], log=lambda *a: None)
+    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path / "b", done=[], log=lambda *a: None, editor=PassEditor())
     assert rec["made"] == []
 
 
@@ -1196,7 +1205,7 @@ def test_plan_asks_for_more_topics_when_too_few_pass(tmp_path, monkeypatch):
 
     monkeypatch.setattr(run_daily.topics, "propose", fake_propose)
     gem = FakeGem(drafts={STONES["question"]: stones_draft(), ONIONS["question"]: onions_draft()})
-    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=[], log=lambda *a: None)
+    rec = run_daily.plan(dt.date(2026, 12, 1), "2026-12-01", 10, gem, FakeFetcher(), tmp_path, done=[], log=lambda *a: None, editor=PassEditor())
     assert len(rec["made"]) == 2 and len(seen) == 3
     assert STONES["question"] in seen[1] and ONIONS["question"] in seen[2]   # later rounds skip tried topics
 
@@ -1512,7 +1521,7 @@ def test_plan_stops_after_eight_failed_fact_checks_to_save_the_gemini_allowance(
 
     monkeypatch.setattr(run_daily.topics, "propose", fake_propose)
     monkeypatch.setattr(run_daily.factcheck, "check_topic", fake_check)
-    rec = run_daily.plan(dt.date(2026, 12, 4), "2026-12-04", 6, FakeGem(), FakeFetcher(), tmp_path, done=[], log=lambda *a: None)
+    rec = run_daily.plan(dt.date(2026, 12, 4), "2026-12-04", 6, FakeGem(), FakeFetcher(), tmp_path, done=[], log=lambda *a: None, editor=PassEditor())
     assert len(checks) == run_daily.STOP_AFTER_FAILS == 8      # 6 in round 1, 2 in round 2, then stop
     assert len(calls) == 2                                      # no third round of topic ideas
     assert rec["made"] == [] and rec["status_note"].startswith("stopped early")

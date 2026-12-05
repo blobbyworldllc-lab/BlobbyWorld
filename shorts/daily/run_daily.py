@@ -38,7 +38,7 @@ if __package__ in (None, ""):                       # python shorts/daily/run_da
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     __package__ = "daily"
 
-from . import factcheck, goal, lint, review, topics, write  # noqa: E402
+from . import debate, factcheck, goal, lint, review, topics, write  # noqa: E402
 from .common import CHANNEL, ROOT, load_done, save_done  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "shorts"))
@@ -248,8 +248,11 @@ def trends_text() -> str:
         return ""
 
 
+_DEFAULT = object()
+
+
 def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, done: list[dict] | None = None,
-         log=print, searcher=None) -> dict:
+         log=print, searcher=None, editor=_DEFAULT) -> dict:
     """Make up to `count` lint-clean scripts. Any Gemini failure on a topic drops that topic."""
     done = load_done() if done is None else done
     scripts_dir.mkdir(parents=True, exist_ok=True)
@@ -262,6 +265,7 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
     dead = goal.dead_categories(gvids, done, date)
     goal_hint = goal.focus_hint(gvids, done, date)
     record["goal"] = {"winner_categories": win_cats, "dead_categories": dead}
+    editor = debate.editor_client() if editor is _DEFAULT else editor
     for rnd in range(PROPOSE_ROUNDS):                 # about a third of topics pass fact check: ask again until enough do
         if len(checked) >= count + 3:
             break
@@ -309,12 +313,25 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
         if len(written) >= count:
             break
         nt = ordered[i + 1] if i + 1 < len(ordered) else None
+        sid = sid_for(day, len(written) + 1)
+        nf = facts_of[id(nt)] if nt else None
+        drec = None
         try:
-            script, probs, _ = write.write(gem, t, facts_of[id(t)], sid_for(day, len(written) + 1), nt, lint_and_layout,
-                                           facts_of[id(nt)] if nt else None)
+            script, probs, draft = write.write(gem, t, facts_of[id(t)], sid, nt, lint_and_layout, nf)
+            if not probs:                            # writers' room: the rival editor must pass it (daily/debate.py)
+                if editor is None:
+                    probs = ["editor unavailable (GH_MODELS_TOKEN not set): nothing ships unreviewed"]
+                else:
+                    script, drec = debate.run(editor, gem, t, facts_of[id(t)], script, draft,
+                                              lambda notes, t=t, d=draft, sid=sid, nt=nt, nf=nf: write.revise(
+                                                  gem, t, facts_of[id(t)], d, notes, sid, nt, lint_and_layout, nf))
+                    if script is None:
+                        probs = [drec.get("dropped", "editor rejected")]
         except Exception as e:
             probs, script = [f"error: {type(e).__name__}: {str(e)[:200]}"], None
         entry = {"subject": t["subject"], "question": t["question"], "category": t["category"], "stage": "write+lint"}
+        if drec:
+            entry.update(stage="editor", editor=drec)
         if probs:
             entry.update(outcome="dropped", reason="; ".join(probs[:6]))
         else:

@@ -1,3 +1,6 @@
+> **5 Dec 2026, owner:** fully automatic. No approvals. Daily workflow, 3 Shorts a day, goal engine
+> (shorts/daily/goal.py) and rival-editor debate (shorts/daily/debate.py). Copyright-safe and YouTube-allowed only.
+
 # Gus Asks Why: content strategy (from the owner, Dec 2 2026)
 
 Read this before planning, writing or publishing any Gus Asks Why Short. It sits beside `VIDEO_RULES.md`
@@ -87,7 +90,8 @@ the fact is a real surprise.
 - Last line answers the title in its own words so the end loops back into the hook. Planned 70 to 110 s;
   the two tests came out at 60 s and 57 s (the voice reads faster than the estimate). QC allows up to 110 s.
 - Standing rules stay: no background music, woman's voice (Kokoro af_heart), channel opener after the hook,
-  picture check and word-timing check block upload, no Part 1/2/3, nothing public without the owner's yes.
+  picture check and word-timing check block upload, no Part 1/2/3. Since 5 Dec 2026 (owner): no approvals; Shorts
+  that pass every gate go public on their own via the daily workflow.
 - Fact check without Gemini (its free allowance ran out): facts are researched before the script and kept in
   `channel/scripts/<id>.facts.json` with exact quotes; `shorts/daily/verify_facts.py` fetches every page on
   the runner and needs two different websites per fact, plus every spoken number in a checked fact. The

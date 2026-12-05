@@ -81,6 +81,7 @@ jobs:
         env:
           ALL_SECRETS: ${{ toJSON(secrets) }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_MODELS_TOKEN: ${{ github.token }}   # ChatGPT (GitHub Models): writer first, rival editor (daily/debate.py)
           DAILY_LAYOUT_CHECK: "1"
         run: |
           force=""
@@ -197,6 +198,7 @@ jobs:
         if: needs.plan.outputs.status == 'planned' && needs.plan.outputs.count != '0'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_MODELS_TOKEN: ${{ github.token }}   # ChatGPT (GitHub Models): writer first, rival editor (daily/debate.py)
         run: |
           for id in $(python -c 'import json,sys;print(" ".join(json.loads(sys.argv[1])))' '${{ needs.plan.outputs.ids }}'); do
             python -m daily.run_daily review "$id" --day "$DAY" --out pub || echo "::warning::review crashed for $id (it stays unpublished)"
