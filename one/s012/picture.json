@@ -1,0 +1,106 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "g_stage",
+   "at_s": 0.85,
+   "shows": "a cartoon toad and a beetle in a forest",
+   "match": 0.3447,
+   "margin": 0.1827,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "g_stage",
+   "at_s": 10.3,
+   "shows": "a toad, a beetle and a sign that says too spicy",
+   "match": 0.3901,
+   "margin": 0.2274,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "g_stage",
+   "at_s": 16.95,
+   "shows": "a bombardier beetle spraying hot chemicals at a toad",
+   "match": 0.3231,
+   "margin": 0.1896,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "g_stage",
+   "at_s": 23.06,
+   "shows": "a toad swallowing a beetle",
+   "match": 0.2972,
+   "margin": 0.1413,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "g_stage",
+   "at_s": 31.38,
+   "shows": "a toad with an explosion inside its belly",
+   "match": 0.2797,
+   "margin": 0.1207,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "g_stage",
+   "at_s": 41.02,
+   "shows": "a beetle stuck inside a toad's belly for 107 minutes",
+   "match": 0.2803,
+   "margin": 0.113,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "g_stage",
+   "at_s": 46.25,
+   "shows": "a toad throwing up a beetle",
+   "match": 0.3075,
+   "margin": 0.146,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 8,
+   "painter": "g_stage",
+   "at_s": 49.7,
+   "shows": "a beetle that came out of a toad alive",
+   "match": 0.2607,
+   "margin": 0.1049,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 9,
+   "painter": "g_stage",
+   "at_s": 57.16,
+   "shows": "a beetle and a toad with a sign: a ticket back out",
+   "match": 0.2771,
+   "margin": 0.1174,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k"
+}

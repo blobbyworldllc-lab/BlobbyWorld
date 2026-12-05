@@ -1,22 +1,21 @@
-[0;93m2026-12-05 18:24:53.084085619 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-narration done: 60.4s, 1814 frames (54s)
+narration done: 60.4s, 1814 frames (31s)
 rule 23 sync: passed []
-frame 0/1814 (55s)
-frame 150/1814 (68s)
-frame 300/1814 (82s)
-frame 450/1814 (96s)
-frame 600/1814 (110s)
-frame 750/1814 (125s)
-frame 900/1814 (139s)
-frame 1050/1814 (153s)
-frame 1200/1814 (167s)
-frame 1350/1814 (181s)
-frame 1500/1814 (197s)
-frame 1650/1814 (211s)
-frame 1800/1814 (225s)
+frame 0/1814 (32s)
+frame 150/1814 (40s)
+frame 300/1814 (50s)
+frame 450/1814 (60s)
+frame 600/1814 (70s)
+frame 750/1814 (79s)
+frame 900/1814 (89s)
+frame 1050/1814 (99s)
+frame 1200/1814 (109s)
+frame 1350/1814 (119s)
+frame 1500/1814 (128s)
+frame 1650/1814 (139s)
+frame 1800/1814 (149s)
 {
- "lufs": -14.5,
- "true_peak_db": -0.7,
+ "lufs": -14.6,
+ "true_peak_db": -1.3,
  "black_segments": 0,
  "probe": {
   "programs": [],
@@ -35,7 +34,7 @@ frame 1800/1814 (225s)
    "duration": "60.466016"
   }
  },
- "duration_s": 60.45,
+ "duration_s": 60.44,
  "under_60s": false,
- "render_seconds": 250
+ "render_seconds": 165
 }
