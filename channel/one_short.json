@@ -1,6 +1,6 @@
 {
- "id": "s012",
- "script": "channel/scripts/s012_toad_beetle.json",
+ "id": "s013",
+ "script": "channel/scripts/s013_kangaroo_rat.json",
  "channel": "Gus Asks Why",
  "stage": "render",
  "try": 1,
