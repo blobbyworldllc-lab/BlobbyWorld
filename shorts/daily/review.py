@@ -31,7 +31,7 @@ def _run(cmd: list[str]) -> subprocess.CompletedProcess:
 
 # ------------------------------------------------------------------ code QC
 
-def code_qc(mp4: Path, run=_run) -> dict:
+def code_qc(mp4: Path, run=_run, max_s: float = 60.0) -> dict:
     """Measure the file itself. Returns {"passed", "problems", ...measurements}."""
     probs: list[str] = []
     r: dict = {}
@@ -48,8 +48,8 @@ def code_qc(mp4: Path, run=_run) -> dict:
     v = next((s for s in streams if s.get("codec_type") == "video"), None)
     a = next((s for s in streams if s.get("codec_type") == "audio"), None)
     r["duration_s"] = round(dur, 2)
-    if not dur < 60.0:
-        probs.append(f"duration {dur:.1f} s is not under 60 s")
+    if not dur < max_s:
+        probs.append(f"duration {dur:.1f} s is not under {max_s:.0f} s")
     if dur < 20.0:
         probs.append(f"duration {dur:.1f} s is too short")
     if not v or (v.get("width"), v.get("height")) != (1080, 1920):

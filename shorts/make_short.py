@@ -335,7 +335,7 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
                     f"loudnorm=I=-13.5:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
                     f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
-                    "linear=true", "-ar", "48000", str(final)], check=True)
+                    "linear=true,alimiter=limit=0.79:level=false", "-ar", "48000", str(final)], check=True)
     return final
 
 

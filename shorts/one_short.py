@@ -20,7 +20,13 @@ def qc(out: str, sid: str) -> int:
     from daily.review import code_qc, sync_check
     d = Path(out) / sid
     mp4 = d / f"{sid}.mp4"
-    r = code_qc(mp4)
+    # animal-story format (owner's test, Dec 5 2026) runs 60 to 110 s; YouTube takes Shorts up to 3 minutes
+    try:
+        req = json.loads(Path("channel/one_short.json").read_text())
+        fmt = json.loads(Path(req["script"]).read_text()).get("format") if req.get("id") == sid else None
+    except Exception:
+        fmt = None
+    r = code_qc(mp4, max_s=110.0 if fmt == "animal_story" else 60.0)
     sy = sync_check(d)                     # rule 23: no on-screen text before its word
     if not sy["passed"]:
         r["passed"] = False
