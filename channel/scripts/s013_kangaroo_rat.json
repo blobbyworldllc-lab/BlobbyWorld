@@ -3,7 +3,7 @@
  "module": "generic",
  "format": "animal_story",
  "title": "Why do rattlesnakes miss this tiny rat?",
- "description": "A rattlesnake can strike in less than a tenth of a second, but the desert kangaroo rat can start its jump just 38 milliseconds after the strike begins. It leaps more than six body lengths into the air, twists in midair, steers with its long tail, and kicks the snake away. In one study, snakes struck 32 times, bit a rat 15 times, and got a meal only 7 times.\n\nSources: University of California, Riverside (High-speed videos capture how kangaroo rat escapes rattlesnake attack), National Geographic (Kangaroo rats escape rattlesnakes by kicking), Science News, Mongabay and KQED Science.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
+ "description": "A rattlesnake strikes in a split second, but the desert kangaroo rat can start its jump just 38 milliseconds after the strike begins. It rockets straight up, twists in midair, steers with its long tail, and kicks the snake away. In one study, snakes struck 32 times, bit a rat 15 times, and got a meal only 7 times.\n\nSources: University of California, Riverside (High-speed videos capture how kangaroo rat escapes rattlesnake attack), National Geographic (Kangaroo rats escape rattlesnakes by kicking), Science News and KQED Science.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
  "tags": [
   "kangaroo rat",
   "rattlesnake",
@@ -27,7 +27,7 @@
   {
    "painter": "g_stage",
    "lines": [
-    "A rattlesnake strikes in less than a tenth of a second.",
+    "A rattlesnake strikes in a split second.",
     "So why does it miss this tiny rat so often?"
    ],
    "beats": [
@@ -186,7 +186,7 @@
    "painter": "g_stage",
    "lines": [
     "So it rockets straight up.",
-    "More than 6 body lengths into the air."
+    "Huge back legs, remember?"
    ],
    "beats": [
     {
@@ -205,17 +205,17 @@
      "reach": 0.45
     },
     {
-     "say": "6",
+     "say": "straight",
      "do": "note",
-     "text": "OVER 6 BODY LENGTHS",
+     "text": "STRAIGHT UP!",
      "x": 640,
-     "y": 1180
+     "y": 1180,
+     "style": "pop"
     }
    ],
-   "shows": "a rat rocketing straight up, many body lengths above a snake",
+   "shows": "a rat rocketing straight up above a snake",
    "hi": [
-    "rockets",
-    "6"
+    "rockets"
    ]
   },
   {
