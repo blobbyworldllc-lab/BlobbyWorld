@@ -1,0 +1,24 @@
+name: Gus Asks Why tests (every push and PR on shorts-hunt)
+# Locks the rules in code: goal engine (tests/test_goal.py), daily cap (tests/test_daily.py) and the rest.
+on:
+  push:
+    branches: [shorts-hunt]
+    paths: ["shorts/**", "tests/**", ".github/workflows/tests_shorts.yml"]
+  pull_request:
+    branches: [shorts-hunt]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fontconfig
+          pip install -q pytest requests tzdata numpy pillow pycairo cairosvg edge-tts google-api-python-client google-auth google-auth-httplib2
+          [ -f shorts/requirements-render.txt ] && pip install -q -r shorts/requirements-render.txt || true
+          mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
+      - run: python -m pytest -q tests
+        env: {PYTHONPATH: shorts}

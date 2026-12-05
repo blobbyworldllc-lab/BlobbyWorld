@@ -74,7 +74,7 @@ jobs:
           git fetch -q --depth 1 --filter=blob:none origin shorts-output
           git worktree add -q --no-checkout pub FETCH_HEAD
           cd pub
-          git sparse-checkout set --no-cone '/uploads/' '/daily/pending.json' '/daily/cap.json' '/daily/*/plan.json'
+          git sparse-checkout set --no-cone '/uploads/' '/daily/pending.json' '/daily/cap.json' '/daily/*/plan.json' '/analytics/goal.json'
           git checkout -q
       - name: Plan (topics, fact check, write, lint)
         id: plan
@@ -89,6 +89,13 @@ jobs:
           python -m daily.learn fetch --out pub || echo "::warning::analytics lessons unavailable this run"
           python -m daily.run_daily plan --date "${{ steps.cfg.outputs.date }}" --count "${{ steps.cfg.outputs.count }}" \
             --out pub $force --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4      # goal progress (daily/goal.py) is saved on shorts-output by publish
+        if: always()
+        with:
+          name: daily-analytics
+          path: pub/analytics/
+          if-no-files-found: ignore
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         if: steps.plan.outputs.status != 'skipped'
         with:
@@ -167,6 +174,9 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: {pattern: out-*, path: dl, merge-multiple: true}
+      - uses: actions/download-artifact@v4      # today's goal snapshot (goal.json history, goal.md, lessons)
+        continue-on-error: true
+        with: {name: daily-analytics, path: analytics-today}
       - name: Check out what this run needs from shorts-output (today, backlog renders, upload records)
         run: |
           git fetch -q --depth 1 --filter=blob:none origin shorts-output
@@ -179,7 +189,9 @@ jobs:
           cat paths.txt
           (cd pub && git sparse-checkout set --no-cone $(cat ../paths.txt) && git checkout -q)
           mkdir -p "pub/daily/$DAY"
+          mkdir -p pub/analytics
           [ -d dl ] && cp -r dl/. "pub/daily/$DAY/" || true
+          [ -d analytics-today ] && cp -r analytics-today/. pub/analytics/ || true
           cp "channel/scripts/daily/$DAY/plan.json" "pub/daily/$DAY/plan.json"
       - name: Review each render (code QC + Gemini watching the video)
         if: needs.plan.outputs.status == 'planned' && needs.plan.outputs.count != '0'

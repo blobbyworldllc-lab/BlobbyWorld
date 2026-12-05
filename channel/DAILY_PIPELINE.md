@@ -69,3 +69,17 @@ credited in the description: "Emoji graphics: Twemoji, CC BY 4.0").
   entering the Shorts UI zones (right 15% at 55-85% height, bottom 20%) or the caption band raises
   LayoutError naming the scene and time. Shorten the text rather than working around it.
 - The description must end with the credit line "Emoji graphics: Twemoji, CC BY 4.0."
+
+
+## Goal engine (code: shorts/daily/goal.py, tests: tests/test_goal.py)
+Target: YouTube Partner Program ad revenue for Shorts — 1,000 subscribers + 10M public Shorts views in 90 days.
+Every daily run, in code, not by a person:
+1. `daily.learn fetch` pulls views (90-day per-day analytics) and subscribers, writes `analytics/goal.json`
+   (daily history) and `analytics/goal.md`; the publish job saves them on shorts-output.
+2. Milestone ladder M1 50 subs / 25k views → M2 200 / 250k → M3 500 / 3M → M4 1,000 / 10M; each report shows
+   the next rung, views per day needed and views per day now (✅ on pace / ❌ behind).
+3. Double down: a public Short 2+ days old with ≥100 views and ≥5x the channel median is a winner; the topic
+   researcher must make half its proposals close cousins of winners, and at least 2 of the day's 3 Shorts come
+   from a winner's category (`goal.steer`).
+4. Stop losers: a category with 4+ mature public Shorts all under 50 views is dropped before fact checking.
+5. 3 Shorts a day (run_daily.CAP), never mass output.

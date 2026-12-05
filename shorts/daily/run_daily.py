@@ -38,7 +38,7 @@ if __package__ in (None, ""):                       # python shorts/daily/run_da
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     __package__ = "daily"
 
-from . import factcheck, lint, review, topics, write  # noqa: E402
+from . import factcheck, goal, lint, review, topics, write  # noqa: E402
 from .common import CHANNEL, ROOT, load_done, save_done  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "shorts"))
@@ -223,6 +223,15 @@ def lessons_text() -> str:
         return ""
 
 
+def goal_videos() -> list[dict]:
+    """Videos from the analytics snapshot learn.py wrote before planning (next to lessons.txt)."""
+    p = Path(os.environ.get("DAILY_LESSONS", "pub/analytics/lessons.txt")).parent / "latest.json"
+    try:
+        return json.loads(p.read_text()).get("videos", [])
+    except (OSError, ValueError):
+        return []
+
+
 def _focus() -> str:
     f = batch_settings().get("focus", "")
     t = trends_text() if f else ""
@@ -248,6 +257,11 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
               "candidates": [], "made": [], "status": "planned"}
     checked = []
     tried: list[dict] = []
+    gvids = goal_videos()                             # the goal engine (daily/goal.py) steers every plan
+    win_cats = goal.winner_categories(gvids, done, date)
+    dead = goal.dead_categories(gvids, done, date)
+    goal_hint = goal.focus_hint(gvids, done, date)
+    record["goal"] = {"winner_categories": win_cats, "dead_categories": dead}
     for rnd in range(PROPOSE_ROUNDS):                 # about a third of topics pass fact check: ask again until enough do
         if len(checked) >= count + 3:
             break
@@ -258,12 +272,18 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
             break
         try:
             prop = topics.propose(gem, done + tried, date, n=max(16, count + 6), lessons=lessons_text(),
-                                  focus=_focus())
+                                  focus="\n\n".join(x for x in (_focus(), goal_hint) if x))
         except Exception as e:
             if rnd == 0:
                 raise
             log(f"topic round {rnd + 1}: {type(e).__name__}: {str(e)[:200]}; going on with {len(checked)} topics")
             break
+        stopped_cat = [t for t in prop["candidates"] if t.get("category") in dead]
+        for t in stopped_cat:                         # don't spend a fact check on a stopped category
+            record["candidates"].append({"subject": t["subject"], "question": t["question"], "stage": "goal",
+                                         "outcome": "dropped", "reason": f"category '{t['category']}' stopped: "
+                                         "its recent Shorts all stayed under the view floor"})
+        prop["candidates"] = [t for t in prop["candidates"] if t not in stopped_cat]
         log(f"topic round {rnd + 1}: {len(prop['candidates'])} new topics, {len(checked)} passed so far")
         if not prop["candidates"]:
             break
@@ -282,7 +302,7 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
         checked = sorted([c for c in checked if topics.interest_total(c[0]) >= floor],
                          key=lambda c: -topics.interest_total(c[0]))
     last_cat = done[-1].get("category") if done else None
-    ordered = topics.order([t for t, _ in checked], last_cat)
+    ordered = goal.steer(topics.order([t for t, _ in checked], last_cat), win_cats, dead, prev_category=last_cat)
     facts_of = {id(t): f for t, f in checked}
     written = []                                     # (topic, facts, script)
     for i, t in enumerate(ordered):
@@ -709,6 +729,9 @@ def report(day: str, out: Path, done_path: Path | None = None, error: str | None
         md += ["", "Topics dropped before rendering:"]
         for c in rep["dropped_topics"]:
             md.append(f"- {c.get('question') or c.get('subject')} ({c.get('stage')}): {c.get('reason', '')}"[:300])
+    gmd = out / "analytics" / "goal.md"          # goal progress on every daily report (daily/goal.py)
+    if gmd.exists():
+        md += ["", gmd.read_text().rstrip()]
     jdump(day_dir / "report.json", rep)
     (day_dir / "report.md").write_text("\n".join(md) + "\n")
 
@@ -779,7 +802,7 @@ def main(argv=None) -> int:
 
     out = Path(a.out)
     if a.cmd == "need-paths":
-        pats = ["/uploads/", "/daily/pending.json", "/daily/cap.json", f"/daily/{a.day}/"]
+        pats = ["/uploads/", "/daily/pending.json", "/daily/cap.json", "/analytics/", f"/daily/{a.day}/"]
         pats += sorted({f"/daily/{p['day']}/" for p in pending(out)})
         pats += [f"/{it['id']}/" for it in legacy_backlog(Path(a.uploads_dir), out)]
         print("\n".join(dict.fromkeys(pats)))

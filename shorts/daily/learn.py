@@ -58,8 +58,28 @@ def videos(yt) -> list[dict]:
     return out
 
 
+def subscribers(yt) -> int | None:
+    """Channel subscriber count (None when the channel hides it)."""
+    st = yt.channels().list(part="statistics", mine=True).execute()["items"][0]["statistics"]
+    return None if st.get("hiddenSubscriberCount") else int(st.get("subscriberCount", 0))
+
+
+def write_goal(d: Path, vids: list[dict], subs: int | None, today: dt.date) -> dict:
+    """goal.json (with history) and goal.md next to the lessons; see daily/goal.py."""
+    from daily import goal
+    from daily.common import load_done
+    try:
+        prev = json.loads((d / "goal.json").read_text())
+    except (OSError, ValueError):
+        prev = None
+    snap = goal.snapshot(vids, subs, load_done(), today, prev)
+    (d / "goal.json").write_text(json.dumps(snap, indent=1))
+    (d / "goal.md").write_text(goal.markdown(snap))
+    return snap
+
+
 def analytics(ya, vids: list[dict], today: dt.date) -> None:
-    start = (today - dt.timedelta(days=60)).isoformat()
+    start = (today - dt.timedelta(days=90)).isoformat()   # YPP counts 90 days
     end = today.isoformat()
     by_id = {v["video_id"]: v for v in vids}
     r = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end, metrics=METRICS, dimensions="video",
@@ -118,6 +138,11 @@ def main(argv=None) -> int:
     yt, ya = connect()
     vids = videos(yt)
     analytics(ya, vids, dt.date.today())
+    try:
+        subs = subscribers(yt)
+    except Exception as e:                   # the goal still reports views; subscribers show as "?"
+        print(f"subscriber count unavailable: {type(e).__name__}: {str(e)[:120]}")
+        subs = None
     d = Path(a.out) / "analytics"
     d.mkdir(parents=True, exist_ok=True)
     (d / "latest.json").write_text(json.dumps({"at": dt.datetime.utcnow().isoformat(timespec="seconds"),
@@ -125,6 +150,8 @@ def main(argv=None) -> int:
     (d / "lessons.txt").write_text(lessons(vids))
     (d / "report.md").write_text(report(vids))
     print(report(vids))
+    from daily import goal
+    print(goal.markdown(write_goal(d, vids, subs, dt.date.today())))
     print(lessons(vids))
     return 0
 
