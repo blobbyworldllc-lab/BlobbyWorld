@@ -1,0 +1,119 @@
+{
+ "passed": true,
+ "problems": [],
+ "checked": 14,
+ "records": [
+  {
+   "scene": 0,
+   "painter": "g_stage",
+   "text": "RATTLESNAKE",
+   "shown_at": 0.1,
+   "word_at": 0.2,
+   "word": "rattlesnake"
+  },
+  {
+   "scene": 0,
+   "painter": "g_stage",
+   "text": "WHY DOES IT MISS?",
+   "shown_at": 3.23,
+   "word_at": 3.33,
+   "word": "miss"
+  },
+  {
+   "scene": 2,
+   "painter": "g_stage",
+   "text": "TINY ARMOR?",
+   "shown_at": 1.53,
+   "word_at": 1.33,
+   "word": "tiny"
+  },
+  {
+   "scene": 2,
+   "painter": "g_stage",
+   "text": "NOPE",
+   "shown_at": 2.26,
+   "word_at": 2.36,
+   "word": "nope"
+  },
+  {
+   "scene": 3,
+   "painter": "g_stage",
+   "text": "KANGAROO RAT",
+   "shown_at": 0.53,
+   "word_at": 0.63,
+   "word": "kangaroo"
+  },
+  {
+   "scene": 3,
+   "painter": "g_stage",
+   "text": "HUGE BACK LEGS",
+   "shown_at": 2.05,
+   "word_at": 2.15,
+   "word": "huge"
+  },
+  {
+   "scene": 4,
+   "painter": "g_stage",
+   "text": "38 MILLISECONDS",
+   "shown_at": 3.61,
+   "word_at": 3.71,
+   "word": "38"
+  },
+  {
+   "scene": 5,
+   "painter": "g_stage",
+   "text": "STRAIGHT UP!",
+   "shown_at": 0.64,
+   "word_at": 0.74,
+   "word": "straight"
+  },
+  {
+   "scene": 6,
+   "painter": "g_stage",
+   "text": "LONG TAIL",
+   "shown_at": 4.77,
+   "word_at": 4.61,
+   "word": "long"
+  },
+  {
+   "scene": 7,
+   "painter": "g_stage",
+   "text": "NINJA STYLE",
+   "shown_at": 2.92,
+   "word_at": 3.02,
+   "word": "ninja"
+  },
+  {
+   "scene": 8,
+   "painter": "g_stage",
+   "text": "32 STRIKES",
+   "shown_at": 1.92,
+   "word_at": 2.02,
+   "word": "32"
+  },
+  {
+   "scene": 8,
+   "painter": "g_stage",
+   "text": "15 BITES",
+   "shown_at": 3.91,
+   "word_at": 4.01,
+   "word": "15"
+  },
+  {
+   "scene": 8,
+   "painter": "g_stage",
+   "text": "ONLY 7 MEALS",
+   "shown_at": 5.93,
+   "word_at": 6.03,
+   "word": "7"
+  },
+  {
+   "scene": 9,
+   "painter": "g_stage",
+   "text": "IT JUMPS FIRST",
+   "shown_at": 2.29,
+   "word_at": 2.05,
+   "word": "jumps"
+  }
+ ]
+}

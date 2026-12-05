@@ -1,20 +1,16 @@
 {
- "passed": false,
- "problems": [
-  "fact 1 ('Rattlesnakes can strike in less than 100 milliseconds, a tenth of a se'): fewer than 2 websites confirm it",
-  "fact 3 ('Kangaroo rats leap more than 6 body lengths into the air.'): fewer than 2 websites confirm it",
-  "scene 6: narration says [6.0] but no checked fact has that number ('More than 6 body lengths into the air.')"
- ],
+ "passed": true,
+ "problems": [],
  "facts": [
   {
-   "claim": "Rattlesnakes can strike in less than 100 milliseconds, a tenth of a second.",
-   "ok": false,
+   "claim": "A rattlesnake strikes in a split second.",
+   "ok": true,
    "confirmed_by": [
-    "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack"
+    "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack",
+    "https://www.nationalgeographic.com/animals/article/kangaroo-rats-escape-rattlesnakes-kicking",
+    "https://www.nationalgeographic.com/animals/article/kangaroo-rats-escape-rattlesnakes-kicking"
    ],
-   "notes": [
-    "https://news.mongabay.com/2019/04/those-kicks-were-fast-as-lightning-kangaroo-rats-evade-deadly-snake-strikes/: HTTP 403"
-   ]
+   "notes": []
   },
   {
    "claim": "A kangaroo rat can start its jump 38 milliseconds after a snake starts its strike.",
@@ -23,19 +19,7 @@
     "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack",
     "https://www.sciencenews.org/article/watch-desert-kangaroo-rat-drop-kick-rattlesnake"
    ],
-   "notes": [
-    "https://news.mongabay.com/2019/04/those-kicks-were-fast-as-lightning-kangaroo-rats-evade-deadly-snake-strikes/: HTTP 403"
-   ]
-  },
-  {
-   "claim": "Kangaroo rats leap more than 6 body lengths into the air.",
-   "ok": false,
-   "confirmed_by": [
-    "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack"
-   ],
-   "notes": [
-    "https://news.mongabay.com/2019/04/those-kicks-were-fast-as-lightning-kangaroo-rats-evade-deadly-snake-strikes/: HTTP 403"
-   ]
+   "notes": []
   },
   {
    "claim": "Kangaroo rats have powerful, enlarged hind legs.",
@@ -63,9 +47,7 @@
     "https://eeob.ucr.edu/news/2019/03/27/high-speed-videos-capture-how-kangaroo-rat-escapes-rattlesnake-attack",
     "https://www.nationalgeographic.com/animals/article/kangaroo-rats-escape-rattlesnakes-kicking"
    ],
-   "notes": [
-    "https://news.mongabay.com/2019/04/those-kicks-were-fast-as-lightning-kangaroo-rats-evade-deadly-snake-strikes/: HTTP 403"
-   ]
+   "notes": []
   },
   {
    "claim": "In one study, snakes struck 32 times, bit a rat 15 times, and got a meal only 7 times.",
@@ -78,5 +60,5 @@
    "notes": []
   }
  ],
- "checked": 7
+ "checked": 6
 }

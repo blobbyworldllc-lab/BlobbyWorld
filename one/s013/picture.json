@@ -1,0 +1,106 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "g_stage",
+   "at_s": 1.02,
+   "shows": "a cartoon rattlesnake and a small rat in the desert",
+   "match": 0.3648,
+   "margin": 0.2191,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "g_stage",
+   "at_s": 11.07,
+   "shows": "a rat, a snake and a sign that says tiny armor",
+   "match": 0.4418,
+   "margin": 0.3069,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "g_stage",
+   "at_s": 19.8,
+   "shows": "a kangaroo rat with big back legs next to a rattlesnake",
+   "match": 0.3303,
+   "margin": 0.1981,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "g_stage",
+   "at_s": 21.85,
+   "shows": "a rattlesnake lunging at a kangaroo rat",
+   "match": 0.3123,
+   "margin": 0.1796,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "g_stage",
+   "at_s": 27.93,
+   "shows": "a rat rocketing straight up above a snake",
+   "match": 0.3643,
+   "margin": 0.2321,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "g_stage",
+   "at_s": 32.08,
+   "shows": "a kangaroo rat twisting in midair above a snake",
+   "match": 0.2998,
+   "margin": 0.159,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "g_stage",
+   "at_s": 40.64,
+   "shows": "a kangaroo rat kicking a rattlesnake",
+   "match": 0.328,
+   "margin": 0.1881,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 8,
+   "painter": "g_stage",
+   "at_s": 50.25,
+   "shows": "a rattlesnake and a kangaroo rat with notes: 32 strikes, 15 bites, only 7 meals",
+   "match": 0.4156,
+   "margin": 0.3051,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 9,
+   "painter": "g_stage",
+   "at_s": 52.31,
+   "shows": "a kangaroo rat jumping away from a rattlesnake",
+   "match": 0.304,
+   "margin": 0.162,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k"
+}

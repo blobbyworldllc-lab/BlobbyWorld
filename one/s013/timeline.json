@@ -1,0 +1,96 @@
+[
+ {
+  "painter": "g_stage",
+  "start": 0.0,
+  "dur": 5.12,
+  "lines": [
+   "A rattlesnake strikes in a split second.",
+   "So why does it miss this tiny rat so often?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 5.12,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 9.12,
+  "dur": 4.51,
+  "lines": [
+   "Easy. The rat wears tiny armor.",
+   "Nope. No armor. Just legs."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 13.63,
+  "dur": 6.86,
+  "lines": [
+   "Meet the kangaroo rat.",
+   "It has huge back legs, like a mini kangaroo.",
+   "It's built for one thing: jumping."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 20.5,
+  "dur": 6.76,
+  "lines": [
+   "The snake lunges.",
+   "But the rat can start its jump just 38 milliseconds later.",
+   "Talk about quick feet."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 27.26,
+  "dur": 3.34,
+  "lines": [
+   "So it rockets straight up.",
+   "Huge back legs, remember?"
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 30.6,
+  "dur": 7.42,
+  "lines": [
+   "But what if the snake gets too close?",
+   "The rat twists in midair, steering with its long tail.",
+   "Like a furry little stunt pilot."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 38.02,
+  "dur": 3.93,
+  "lines": [
+   "So it kicks the snake away.",
+   "One scientist called it ninja style."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 41.96,
+  "dur": 9.21,
+  "lines": [
+   "In one study, snakes struck 32 times.",
+   "They bit a rat 15 times, and only got a meal 7 times.",
+   "So most of the time, dinner gets away."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 51.17,
+  "dur": 5.68,
+  "lines": [
+   "So the snake is fast, but this rat jumps first.",
+   "And that's why rattlesnakes miss this tiny rat."
+  ]
+ }
+]
