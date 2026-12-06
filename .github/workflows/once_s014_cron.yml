@@ -1,0 +1,32 @@
+# One-time starter for the owner's starfish eyes Short (s014), Dec 7 2026 only. GitHub runs `schedule` triggers
+# only from the default branch, so this file on main starts once_s014.yml on shorts-hunt, which renders s014
+# and uploads it PRIVATE (never public). Several times in case GitHub's schedule runs late or skips one; each
+# later start stops by itself once s014 is uploaded. Safe to delete after Dec 7 2026.
+name: starfish Short s014 (one-time starter, Dec 7 2026)
+on:
+  schedule:
+    - cron: "5 13 7 12 *"
+    - cron: "35 14 7 12 *"
+    - cron: "20 16 7 12 *"
+    - cron: "50 18 7 12 *"
+    - cron: "15 21 7 12 *"
+    - cron: "40 23 7 12 *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start once_s014.yml on shorts-hunt (Dec 7 2026 only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(TZ=America/New_York date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$today" != "2026-12-07" ]; then
+            echo "not Dec 7 2026 ($today); nothing to do"; exit 0
+          fi
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/once_s014.yml/dispatches" -f ref=shorts-hunt
+          echo "started once_s014.yml on shorts-hunt"
