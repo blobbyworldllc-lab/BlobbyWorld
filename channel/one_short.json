@@ -1,10 +1,9 @@
 {
- "id": "s013",
- "script": "channel/scripts/s013_kangaroo_rat.json",
+ "id": "s014",
+ "script": "channel/scripts/s014_starfish_eyes.json",
  "channel": "Gus Asks Why",
- "stage": "publish",
- "try": 2,
- "public": true,
- "approved": "Owner on Dec 6 2026, asked 'Should I make both public?': Yes",
- "note": "Animal-story format test; making public on the owner's yes."
+ "stage": "render",
+ "try": 1,
+ "public": false,
+ "note": "Starfish eyes Short (owner's topic, Dec 6 2026). Test render only, no upload; the real render and private upload run on Dec 7."
 }

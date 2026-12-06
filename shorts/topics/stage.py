@@ -20,6 +20,11 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
   spray    {"id", "x", "y"}                       a jet of hot droplets and steam from an actor toward (x, y)
   note     {"text", "x", "y", "size", "max_w", "style": "note"|"question"|"answer"|"pop", "keep": bool}
   stamp    {"text", "on": note text}              a red rubber stamp slams onto a note (the "Nope" beat)
+  eyes     {"id"}                                 a drawn animal's eyes light up with pulsing rings (this scene only)
+  eyesoff  {"id"}                                 a drawn animal's eyes go dark and stay dark
+  wander   {"id", "x", "y", "dur"}                zigzags lost toward (x, y), turning this way and that
+Drawn animals (no emoji exists): "emoji": "draw:starfish" (orange) or "draw:starfish_blue", a flat five-armed
+sea star with a red eye at each arm tip, drawn with code (added Dec 6 2026 for the starfish eyes Short).
 Notes and tags are on-screen text, so each one waits for its own word (generic.cue, VIDEO_RULES rule 23).
 "keep": false (default for question/stamp/notes on the gag) means the note is gone in later scenes.
 Optional per scene: "focus": [x, y, zoom] eases the camera toward a point (zoom <= 1.15) so each beat's frame
@@ -40,7 +45,8 @@ from topics.generic import (G, RED, WHITE, back_out, burst, checked, clamp, cue,
 
 LAND = 0.10                    # a non-text beat starts this long before its word's estimated start
 DUR = {"enter": 0.45, "tag": 0.35, "untag": 0.3, "move": 0.9, "lunge": 0.55, "kick": 0.7, "swallow": 0.9,
-       "blast": 1.2, "spit": 0.9, "spray": 1.6, "note": 0.4, "stamp": 0.3}
+       "blast": 1.2, "spit": 0.9, "spray": 1.6, "note": 0.4, "stamp": 0.3, "eyes": 2.4, "eyesoff": 0.6,
+       "wander": 2.6}
 TEXT_EVENTS = ("tag", "note", "stamp")
 STEAM = (1.0, 1.0, 1.0)
 HOT = [(1.0, 0.85, 0.25), (1.0, 0.55, 0.15), (0.95, 0.30, 0.12)]
@@ -92,6 +98,8 @@ class Actor:
         self.moving = False          # mid-flight: drawn but not layout-checked (it passes over things)
         self.shake = 0.0
         self.dx = self.dy = 0.0      # transient offsets (lunges)
+        self.eyes = 1.0              # drawn animals: 1 = eyes lit, 0 = eyes gone (eyesoff)
+        self.glow = -1.0             # drawn animals: progress of an "eyes" glow in this scene (-1 = none)
 
 
 def build(st, t_now):
@@ -102,11 +110,11 @@ def build(st, t_now):
         kind = ev["do"]
         if prior and kind in ("note", "stamp") and not ev.get("keep", False):
             continue
-        if prior and kind in ("blast", "spray", "lunge"):
+        if prior and kind in ("blast", "spray", "lunge", "eyes"):
             continue                                     # transient effects stay in their own scene
         if kind in TEXT_EVENTS and not prior:
             t_ev = cue(st, _text_of(ev), max(t_ev, 0.0))
-        u = (t_now - t_ev) / DUR[kind] if not prior else 9.0
+        u = (t_now - t_ev) / ev.get("dur", DUR[kind]) if not prior else 9.0
         if u <= 0:
             continue
         p = clamp(u)
@@ -225,6 +233,22 @@ def build(st, t_now):
                 fx.append(("cue", t_ev, "whoosh"))
         elif kind == "spray":
             fx.append(("spray", a.x, a.y - a.size * 0.1, ev["x"], ev["y"], (t_now - t_ev)))
+            if not prior:
+                fx.append(("cue", t_ev, "whoosh"))
+        elif kind == "eyes":
+            a.glow = p if p < 1 else -1.0
+            if not prior:
+                fx.append(("cue", t_ev, "pop"))
+        elif kind == "eyesoff":
+            a.eyes = 1.0 - p
+            if not prior:
+                fx.append(("cue", t_ev, "pop"))
+        elif kind == "wander":
+            x0, y0 = a.x, a.y
+            a.x = lerp(x0, ev["x"], p) + 70 * math.sin(p * math.pi * 5) * (1 - p * 0.3)
+            a.y = lerp(y0, ev["y"], p) + 45 * math.sin(p * math.pi * 3.3)
+            a.rot = 0.5 * math.sin(p * math.pi * 4)
+            a.moving = p < 1
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
     return actors, notes, fx
@@ -389,7 +413,11 @@ def _actor(c, st, a, actors):
     r = a.size * 0.45
     LY.add(c, f"{a.id} {a.emoji}", "emoji", x - r, y - r, x + r, y + r, vis=vis, group=group)
     size = a.size * (back_out(a.p) if a.p < 1 else 1.0)
-    EM.draw(c, a.emoji, x, y, size, rot=a.rot + 0.04 * math.sin(st.T * 1.7 + len(a.id)), alpha=a.alpha)
+    rot = a.rot + 0.04 * math.sin(st.T * 1.7 + len(a.id))
+    if a.emoji.startswith("draw:"):
+        DRAWN[a.emoji[5:]](c, x, y, size, rot, a, st.T)
+    else:
+        EM.draw(c, a.emoji, x, y, size, rot=rot, alpha=a.alpha)
     if a.belly and a.belly[3] > 0:
         bdx, bdy, br, bk = a.belly
         _belly(c, x + bdx * a.base, y + bdy * a.base, br * a.base, bk, st.T)
@@ -398,6 +426,91 @@ def _actor(c, st, a, actors):
                 ox, oy = x + bdx * a.base, y + bdy * a.base
                 EM.draw(c, o.emoji, ox + o.shake, oy + 4 * math.sin(st.T * 3), o.size,
                         rot=0.2 * math.sin(st.T * 2.5))
+
+
+STAR_COLORS = {"starfish": ((1.0, 0.56, 0.24), (0.80, 0.32, 0.10)),
+               "starfish_blue": ((0.30, 0.55, 0.95), (0.13, 0.28, 0.66))}
+EYE_RED = (0.88, 0.08, 0.12)
+
+
+def star_tips(x, y, size, rot):
+    """Where a drawn starfish's five arm-tip eyes are."""
+    R = size * 0.42
+    return [(x + R * math.cos(rot - math.pi / 2 + k * 2 * math.pi / 5),
+             y + R * math.sin(rot - math.pi / 2 + k * 2 * math.pi / 5)) for k in range(5)]
+
+
+def _starfish(c, x, y, size, rot, a, T, kind="starfish"):
+    """A flat five-armed sea star seen from above: rounded arms, bumpy skin, a red eye at each arm tip."""
+    body, rim = STAR_COLORS.get(kind, STAR_COLORS["starfish"])
+    R, r = size * 0.41, size * 0.155
+    pts = []
+    for k in range(10):
+        ang = rot - math.pi / 2 + k * math.pi / 5
+        rad = R if k % 2 == 0 else r
+        pts.append((x + rad * math.cos(ang), y + rad * math.sin(ang)))
+    c.save()
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    # soft shadow
+    c.save()
+    c.translate(10, 14)
+    c.move_to(*pts[0])
+    for px, py in pts[1:]:
+        c.line_to(px, py)
+    c.close_path()
+    c.set_source_rgba(0, 0, 0, 0.18 * a.alpha)
+    c.set_line_width(size * 0.11)
+    c.stroke_preserve()
+    c.fill()
+    c.restore()
+    for col, lw in ((rim, size * 0.13), (body, size * 0.085)):
+        c.move_to(*pts[0])
+        for px, py in pts[1:]:
+            c.line_to(px, py)
+        c.close_path()
+        c.set_source_rgba(*col, a.alpha)
+        c.set_line_width(lw)
+        c.stroke_preserve()
+        c.fill()
+    # bumpy skin: rows of dots down each arm, and a ring in the middle
+    for k in range(5):
+        ang = rot - math.pi / 2 + k * 2 * math.pi / 5
+        for j in range(1, 5):
+            d = R * (0.18 + 0.17 * j)
+            rad = size * (0.028 - 0.003 * j)
+            c.arc(x + d * math.cos(ang), y + d * math.sin(ang), rad, 0, 2 * math.pi)
+            c.set_source_rgba(1, 1, 1, 0.45 * a.alpha)
+            c.fill()
+    c.arc(x, y, size * 0.05, 0, 2 * math.pi)
+    c.set_source_rgba(*rim, 0.8 * a.alpha)
+    c.fill()
+    # the eyes
+    for k, (ex, ey) in enumerate(star_tips(x, y, size, rot)):
+        er = size * 0.034
+        if a.eyes < 1:                                   # the spot where the eye was
+            c.arc(ex, ey, er, 0, 2 * math.pi)
+            c.set_source_rgba(*rim, 0.9 * a.alpha)
+            c.fill()
+        if a.eyes > 0:
+            c.arc(ex, ey, er * (0.4 + 0.6 * a.eyes), 0, 2 * math.pi)
+            c.set_source_rgba(*EYE_RED, a.eyes * a.alpha)
+            c.fill()
+            c.arc(ex - er * 0.3, ey - er * 0.3, er * 0.28, 0, 2 * math.pi)
+            c.set_source_rgba(1, 1, 1, 0.9 * a.eyes * a.alpha)
+            c.fill()
+        if a.glow >= 0 and a.eyes > 0:                   # "eyes" beat: pulsing rings round every eye
+            g = a.glow
+            for ring in range(2):
+                ph = (g * 3 + ring * 0.5) % 1.0
+                c.arc(ex, ey, er * (1.4 + 3.2 * ph), 0, 2 * math.pi)
+                c.set_source_rgba(1.0, 0.85, 0.2, 0.9 * (1 - ph) * min(1.0, (1 - g) * 4))
+                c.set_line_width(6)
+                c.stroke()
+    c.restore()
+
+
+DRAWN = {"starfish": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish"),
+         "starfish_blue": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish_blue")}
 
 
 def _tag(c, st, a):
@@ -488,7 +601,8 @@ REQUIRED = {"g_stage": ("beats",)}
 EVENT_KEYS = {"enter": ("id", "emoji", "x", "y"), "tag": ("id", "text"), "untag": ("id",),
               "move": ("id", "x", "y"), "lunge": ("id", "to"), "kick": ("id", "to", "x", "y"),
               "swallow": ("id", "by"), "blast": ("id",), "spit": ("id", "x", "y"), "spray": ("id", "x", "y"),
-              "note": ("text", "x", "y"), "stamp": ("text", "on")}
+              "note": ("text", "x", "y"), "stamp": ("text", "on"), "eyes": ("id",), "eyesoff": ("id",),
+              "wander": ("id", "x", "y")}
 
 
 def emojis(sc) -> list:
@@ -516,8 +630,10 @@ def link(script: dict) -> None:
                 raise ValueError(f"g_stage: scene {idx} beat {j}: '{ev['say']}' is never said in that scene")
             if kind == "enter":
                 ids.add(ev["id"])
-            elif kind in ("tag", "untag", "move", "lunge", "kick", "swallow", "blast", "spit", "spray") \
-                    and ev["id"] not in ids:
+                if ev["emoji"].startswith("draw:") and ev["emoji"][5:] not in DRAWN:
+                    raise ValueError(f"g_stage: scene {idx} beat {j}: no drawn animal {ev['emoji']!r}")
+            elif kind in ("tag", "untag", "move", "lunge", "kick", "swallow", "blast", "spit", "spray", "eyes",
+                          "eyesoff", "wander") and ev["id"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['id']!r} yet")
         sc["_prior"] = list(prior)
         prior += sc["beats"]

@@ -1552,7 +1552,7 @@ def _emojis(sc) -> list:
         for it in sc.get(k) or []:
             out.append(it["emoji"])
     for ev in sc.get("beats") or []:
-        if ev.get("do") == "enter":
+        if ev.get("do") == "enter" and not ev["emoji"].startswith("draw:"):   # draw: animals are drawn with code
             out.append(ev["emoji"])
     return out
 
