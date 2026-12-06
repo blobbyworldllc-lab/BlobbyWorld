@@ -1,0 +1,115 @@
+{
+ "passed": true,
+ "problems": [],
+ "facts": [
+  {
+   "claim": "Starfish have no brain.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.smithsonianmag.com/smart-news/a-starfish-body-is-just-one-giant-head-study-finds-180983192/",
+    "https://www.scientificamerican.com/article/starfish-are-heads-just-heads/"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Most starfish have an eye at the tip of each arm.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see",
+    "https://www.nationalgeographic.com/science/article/starfish-spot-the-way-home-with-eyes-on-their-arms",
+    "https://www.scientificamerican.com/article/starfish-can-see-in-the-dark-among-other-amazing-abilities/"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Each eye is made of up to 200 tiny light sensors.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.nationalgeographic.com/science/article/starfish-spot-the-way-home-with-eyes-on-their-arms",
+    "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3896028/"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Starfish eyes are like an insect's compound eye but have no lenses.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.nationalgeographic.com/science/article/starfish-spot-the-way-home-with-eyes-on-their-arms",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3896028/",
+    "https://www.nationalgeographic.com/science/article/starfish-spot-the-way-home-with-eyes-on-their-arms"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "The starfish is colour-blind and sees only light and dark.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.nationalgeographic.com/science/article/starfish-spot-the-way-home-with-eyes-on-their-arms",
+    "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Its eyes can't see fine detail.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.nationalgeographic.com/science/article/starfish-spot-the-way-home-with-eyes-on-their-arms",
+    "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "It can only spot large shapes like its coral reef, which looks dark.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see",
+    "https://www.nationalgeographic.com/science/article/starfish-spot-the-way-home-with-eyes-on-their-arms",
+    "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Scientists took the eyes off some starfish to test their vision.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see",
+    "https://www.nationalgeographic.com/science/article/starfish-spot-the-way-home-with-eyes-on-their-arms",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3896028/"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Starfish can grow back whole arms.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see",
+    "https://www.scientificamerican.com/article/starfish-can-see-in-the-dark-among-other-amazing-abilities/",
+    "https://oceanservice.noaa.gov/facts/starfish.html"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "They were placed about a meter from the reef; starfish with eyes walked straight back, and eyeless ones just wandered.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see",
+    "https://www.nationalgeographic.com/science/article/starfish-spot-the-way-home-with-eyes-on-their-arms",
+    "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3896028/"
+   ],
+   "notes": []
+  },
+  {
+   "claim": "Scientists found a starfish's whole body is basically a head.",
+   "ok": true,
+   "confirmed_by": [
+    "https://www.smithsonianmag.com/smart-news/a-starfish-body-is-just-one-giant-head-study-finds-180983192/",
+    "https://www.southampton.ac.uk/news/2023/11/starfish-body-head.page",
+    "https://www.popsci.com/science/starfish-head-body/"
+   ],
+   "notes": []
+  }
+ ],
+ "checked": 11
+}
