@@ -412,13 +412,20 @@ def _more_sources(res: dict, topic: dict, finder, have: set) -> list[str]:
     return more
 
 
-def check_topic(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = (), finder=None) -> dict:
+def check_topic(gem, topic: dict, fetcher: Fetcher, extra_urls: list[str] = (), finder=None,
+                rescue: bool = True) -> dict:
     """Returns {"ok", "reason", "facts": [supported], "dropped": [...], "pages": [...]}. Never raises for a
     single bad page; Gemini errors propagate (the caller drops the topic). When the writer's own claims fail
     but authoritative pages were fetched, the answer and facts are rebuilt from those pages (extract_from_pages)
     and "answer" in the result carries the new core answer."""
     res = _verify(gem, topic, fetcher, extra_urls)
     pages = res.pop("_pages", {})
+    if not res["ok"] and not rescue:
+        # Speed (5 Dec 2026): the rescue chain below costs up to 4 more model calls per failing topic and the
+        # day's rescue budget is spent; the topic is dropped (never loosened: a rescue only re-checks harder).
+        res["reason"] += " (no rescue: today's rescue budget is spent)"
+        return res
+    res["rescued"] = True
     if not res["ok"] and pages and finder is not None and two_sources():
         # Dec 3: the two-source rule dropped every topic because only 1 or 2 pages were fetched per topic.
         # Search each single-source fact on its own, then check the claims again against all the pages.

@@ -1515,7 +1515,7 @@ def test_plan_stops_after_eight_failed_fact_checks_to_save_the_gemini_allowance(
 
     checks = []
 
-    def fake_check(gem, t, fetcher, extra_urls=(), finder=None):
+    def fake_check(gem, t, fetcher, extra_urls=(), finder=None, rescue=True):
         checks.append(t["subject"])
         return {"ok": False, "reason": "no source page could be fetched", "facts": [], "dropped": []}
 
@@ -1542,3 +1542,19 @@ def test_no_retired_github_models_route_in_workflows():
     import glob, pathlib
     for f in glob.glob(".github/workflows/*.yml"):
         assert "GH_MODELS_TOKEN" not in pathlib.Path(f).read_text(), f
+
+
+def test_factcheck_rescue_budget_skips_expensive_rebuild(monkeypatch):
+    """Speed: past the day's rescue budget a failing topic is dropped after one check (gates never loosened)."""
+    from daily import factcheck, run_daily
+    calls = []
+    monkeypatch.setattr(factcheck, "_verify", lambda *a, **k: (calls.append(1), {
+        "ok": False, "reason": "core answer not supported", "facts": [], "dropped": [], "_pages": {"u": "p"}})[1])
+    monkeypatch.setattr(factcheck, "extract_from_pages", lambda *a, **k: calls.append("rebuild") or
+                        {"ok": False, "reason": "x", "facts": [], "dropped": []})
+    res = factcheck.check_topic(None, {"question": "q"}, None, rescue=False)
+    assert not res["ok"] and calls == [1] and "rescue budget" in res["reason"]
+    calls.clear()
+    factcheck.check_topic(None, {"question": "q"}, None, rescue=True)
+    assert "rebuild" in calls
+    assert 1 <= run_daily.RESCUE_MAX <= 8

@@ -157,6 +157,7 @@ def lint_and_layout(script, facts, next_facts=None):
 # ------------------------------------------------------------------ plan
 
 PROPOSE_ROUNDS = 3
+RESCUE_MAX = 6     # per plan: failing topics that get the expensive rebuild-from-pages rescue (see factcheck.check_topic)
 STOP_AFTER_FAILS = 8      # this many fact checks in a row with none passing means search or sources are broken
                           # today: stop instead of spending the day's Gemini allowance on topics that can't pass
 
@@ -182,7 +183,10 @@ def _check_round(prop, checked, record, count, gem, fetcher, searcher, log):
             if searcher is not None:
                 log(f"search {t['subject']}: {len(extra)} source pages")
             res = factcheck.check_topic(gem, t, fetcher, extra + [u for u in prop["search_urls"] if u not in extra],
-                                        finder=searcher.for_claim if searcher is not None else None)
+                                        finder=searcher.for_claim if searcher is not None else None,
+                                        rescue=record.get("rescues", 0) < RESCUE_MAX)
+            if res.pop("rescued", False) and res.get("first_try") is not None:
+                record["rescues"] = record.get("rescues", 0) + 1
         except Exception as e:
             res = {"ok": False, "reason": f"error: {type(e).__name__}: {str(e)[:200]}", "facts": [], "dropped": []}
         entry = {"subject": t["subject"], "question": t["question"], "category": t["category"], "stage": "factcheck",
