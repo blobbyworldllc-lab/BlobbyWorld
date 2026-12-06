@@ -1,7 +1,9 @@
-name: starfish Short s014 (one-time, Dec 7 2026, render and upload PRIVATE)
+name: starfish Short s014 (one-time, Dec 7 2026, render, then upload public if every check passed)
 # Owner's ask, Dec 6 2026: "Starfish eyes ... generate it tomorrow." Started on Dec 7 by once_s014_cron.yml on main
 # (GitHub only runs schedules from the default branch). Renders s014 with one_short.yml (fact check, code QC,
-# picture check), then uploads it PRIVATE. Never makes it public: that waits for the owner's yes.
+# picture check). Only if that render passed does it run the upload, which uploads private and then makes the
+# video public, on the owner's yes of Dec 6 ("Yes, make it public"). one_short.py publish re-checks qc.json,
+# picture.json and facts.json and uploads nothing if any did not pass, so a failed check leaves no video at all.
 # Safe to start more than once: it stops if s014 is already uploaded, and skips the render if today's passed.
 on:
   workflow_dispatch:
@@ -25,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: shorts-hunt}
-      - name: Render (today) and upload private
+      - name: Render (today), then upload and make public if every check passed
         run: |
           set -u
           git config user.name "github-actions[bot]"
@@ -35,9 +37,11 @@ jobs:
           run_stage() {   # $1 = render | publish
             python3 - "$1" <<'PY'
           import json, sys
+          pub = sys.argv[1] == "publish"      # public only at the upload step, which one_short.py runs only
           json.dump({"id": "s014", "script": "channel/scripts/s014_starfish_eyes.json", "channel": "Gus Asks Why",
-                     "stage": sys.argv[1], "try": 1, "public": False,
-                     "note": "Starfish eyes Short, owner's topic. Dec 7 run: " + sys.argv[1] + ", private only."},
+                     "stage": sys.argv[1], "try": 1, "public": pub,   # when facts, code QC and picture check passed
+                     "approved": "Owner, Dec 6 2026 5:16 PM ET: \"Yes, make it public\"" if pub else "",
+                     "note": "Starfish eyes Short, owner's topic. Dec 7 run: " + sys.argv[1] + "."},
                     open("channel/one_short.json", "w"), indent=1)
           PY
             git add channel/one_short.json
@@ -68,4 +72,4 @@ jobs:
               for i in 1 2 3 4 5; do git push -q origin HEAD:shorts-output && break; sleep $((i*7)); git pull -q --rebase origin shorts-output; done)
           fi
           run_stage publish
-          out_has uploads/s014_one.json && echo "s014 uploaded PRIVATE" || { echo "::error::no upload record for s014"; exit 1; }
+          out_has uploads/s014_one.json && echo "s014 uploaded (public if publish step reported it)" || { echo "::error::no upload record for s014"; exit 1; }
