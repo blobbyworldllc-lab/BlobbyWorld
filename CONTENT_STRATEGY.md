@@ -105,7 +105,7 @@ the fact is a real surprise.
 | Voice | woman af_heart vs man AndrewNeural (2 per batch) | views, avg view %, swipe-away | running from the Dec 2 batch (first publish Dec 6) |
 | Ending | end card "Follow. Next up" vs loop (ends on the payoff, cuts back into the hook) | avg view %, rewatches, swipe-away | running from the Dec 2 batch |
 | Running gag | Shorts with Gus's wrong first guess vs older Shorts without | avg view duration | running from the Dec 2 batch |
-| Animal-story format | s012 toad vs bombardier beetle, s013 rattlesnake vs kangaroo rat, vs the place/why style (lighthouse 1,343 and wombat 1,127 views best so far) | views in 48 h, avg % viewed, swipe-away | uploaded private Dec 5: s012 QyPVo5PbCjU, s013 8qkCqbiPXk4; public waits for the owner |
+| Animal-story format | s012 toad vs bombardier beetle, s013 rattlesnake vs kangaroo rat, vs the place/why style (lighthouse 1,343 and wombat 1,127 views best so far) | views in 48 h, avg % viewed, swipe-away | uploaded private Dec 5: s012 QyPVo5PbCjU, s013 8qkCqbiPXk4; public Dec 6 about 8:30 AM ET on the owner's yes; read 48-hour numbers Dec 8 |
 
 Why the ending test: an end card can invite a swipe before the Short ends, and a tease for another question
 can miss when the feed serves something else next. A clean loop can lift percent viewed and rewatches. The
