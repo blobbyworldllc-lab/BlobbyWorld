@@ -1,0 +1,39 @@
+name: topic probe (read only, manual)
+# Push channel/topic_probe.json to check how Shorts on a topic perform on YouTube before writing one. No schedule.
+on:
+  push:
+    branches: [shorts-hunt]
+    paths: ["channel/topic_probe.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: topic-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q google-api-python-client google-auth google-auth-httplib2 requests tzdata
+      - name: Probe
+        env:
+          PYTHONPATH: shorts
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python -m daily.topic_probe channel/topic_probe.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save on shorts-output
+        run: |
+          git fetch --depth 1 origin shorts-output
+          git worktree add ../rec FETCH_HEAD
+          mkdir -p ../rec/topic_probe && cp topic_probe/* ../rec/topic_probe/
+          cd ../rec
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "topic probe [skip ci]"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:shorts-output && exit 0; sleep $((i*7)); git pull -q --rebase origin shorts-output; done
+          exit 1
