@@ -1,0 +1,106 @@
+{
+ "passed": true,
+ "problems": [],
+ "scenes": [
+  {
+   "scene": 0,
+   "painter": "g_stage",
+   "at_s": 3.52,
+   "shows": "a cartoon starfish with no brain and its coral reef home",
+   "match": 0.3783,
+   "margin": 0.2537,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  },
+  {
+   "scene": 2,
+   "painter": "g_stage",
+   "at_s": 9.82,
+   "shows": "a starfish, a coral reef and a sign that says tiny GPS",
+   "match": 0.4087,
+   "margin": 0.2654,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 3,
+   "painter": "g_stage",
+   "at_s": 14.1,
+   "shows": "a starfish with glowing eyes on the tip of each arm",
+   "match": 0.2944,
+   "margin": 0.1295,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 4,
+   "painter": "g_stage",
+   "at_s": 20.67,
+   "shows": "a starfish eye made of 200 tiny light sensors",
+   "match": 0.3357,
+   "margin": 0.1901,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 5,
+   "painter": "g_stage",
+   "at_s": 28.18,
+   "shows": "a starfish with awful eyesight: no colors, blurry",
+   "match": 0.2675,
+   "margin": 0.1312,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 6,
+   "painter": "g_stage",
+   "at_s": 33.42,
+   "shows": "a coral reef, a big dark shape the starfish spots",
+   "match": 0.3383,
+   "margin": 0.2083,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 7,
+   "painter": "g_stage",
+   "at_s": 38.43,
+   "shows": "two starfish, one with no eyes, near a coral reef",
+   "match": 0.3104,
+   "margin": 0.1892,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 8,
+   "painter": "g_stage",
+   "at_s": 45.87,
+   "shows": "a starfish walking straight home to the reef while one with no eyes wanders, lost",
+   "match": 0.3147,
+   "margin": 0.1871,
+   "share": 1.0,
+   "closest_wrong": "an abstract symbol icon",
+   "ok": true
+  },
+  {
+   "scene": 9,
+   "painter": "g_stage",
+   "at_s": 57.37,
+   "shows": "a starfish whose whole body is a head, with eyes on its arms",
+   "match": 0.2615,
+   "margin": 0.1354,
+   "share": 1.0,
+   "closest_wrong": "a cartoon face emoji",
+   "ok": true
+  }
+ ],
+ "model": "ViT-B-32/laion2b_s34b_b79k"
+}

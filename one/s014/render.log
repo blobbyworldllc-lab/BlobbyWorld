@@ -1,17 +1,40 @@
-[0;93m2026-12-06 21:09:12.109572115 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-narration done: 58.4s, 1751 frames (22s)
-Traceback (most recent call last):
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/make_short.py", line 486, in <module>
-    main()
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/make_short.py", line 434, in main
-    sync_report = sync_pass(scenes, chunks, env, script, n_frames)
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/make_short.py", line 386, in sync_pass
-    render_frame(min(n_frames - 1, int(sc["start"] * FPS) + 1))
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/make_short.py", line 203, in render_frame
-    PAINTERS[sc["painter"]](c, st)
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/topics/generic.py", line 582, in painter
-    LY.end()
-  File "/home/runner/work/BlobbyWorld/BlobbyWorld/shorts/layout.py", line 114, in end
-    raise LayoutError(msg)
-layout.LayoutError: layout check failed in scene 8:g_stage at t=0.03s (video 48.50s): star draw:starfish [481,778-722,1018] overlaps reef 🪸 [659,627-955,922]; star draw:starfish [481,778-722,1018] overlaps tag 'CORAL REEF = HOME' [606,956-1008,1013]
+[0;93m2026-12-06 21:14:30.115180972 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+narration done: 58.4s, 1751 frames (43s)
+rule 23 sync: passed []
+frame 0/1751 (44s)
+frame 150/1751 (53s)
+frame 300/1751 (64s)
+frame 450/1751 (76s)
+frame 600/1751 (88s)
+frame 750/1751 (100s)
+frame 900/1751 (112s)
+frame 1050/1751 (124s)
+frame 1200/1751 (135s)
+frame 1350/1751 (147s)
+frame 1500/1751 (158s)
+frame 1650/1751 (170s)
+{
+ "lufs": -14.7,
+ "true_peak_db": -2.0,
+ "black_segments": 0,
+ "probe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920
+   },
+   {
+    "codec_name": "aac"
+   }
+  ],
+  "format": {
+   "duration": "58.366667"
+  }
+ },
+ "duration_s": 58.36,
+ "under_60s": true,
+ "render_seconds": 197
+}

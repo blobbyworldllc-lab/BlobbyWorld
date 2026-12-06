@@ -1,0 +1,95 @@
+[
+ {
+  "painter": "g_stage",
+  "start": 0.0,
+  "dur": 3.91,
+  "lines": [
+   "This starfish has no brain.",
+   "So how does it find its way home?"
+  ]
+ },
+ {
+  "painter": "opener",
+  "start": 3.91,
+  "dur": 4.0,
+  "lines": [
+   "Gus Asks Why.",
+   "Tiny questions, true answers."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 7.91,
+  "dur": 4.4,
+  "lines": [
+   "Easy. It has a tiny GPS.",
+   "Nope. It's way weirder than that."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 12.31,
+  "dur": 4.13,
+  "lines": [
+   "It looks for home.",
+   "Most starfish have an eye at the tip of each arm."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 16.44,
+  "dur": 6.35,
+  "lines": [
+   "Each eye is made of up to 200 tiny light sensors.",
+   "Kind of like a bug's eye, but with no lenses."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 22.79,
+  "dur": 5.99,
+  "lines": [
+   "But its eyesight is awful.",
+   "No colors. No fine details. Just blurry light and dark."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 28.78,
+  "dur": 5.16,
+  "lines": [
+   "So what's it good for?",
+   "Spotting a big, dark shape: the coral reef it lives on."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 33.94,
+  "dur": 6.74,
+  "lines": [
+   "Scientists tested it.",
+   "They took the eyes off some starfish.",
+   "Don't worry. Starfish can grow back whole arms."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 40.68,
+  "dur": 7.79,
+  "lines": [
+   "Then they set them about a meter from the reef.",
+   "The ones with eyes walked straight home.",
+   "The ones without eyes? They just wandered around, lost."
+  ]
+ },
+ {
+  "painter": "g_stage",
+  "start": 48.47,
+  "dur": 9.89,
+  "lines": [
+   "So it finds home with eyes on its arms.",
+   "And scientists now think a starfish's whole body is basically a giant head.",
+   "So technically, its eyes are on its head."
+  ]
+ }
+]

@@ -1,0 +1,127 @@
+{
+ "passed": true,
+ "problems": [],
+ "checked": 15,
+ "records": [
+  {
+   "scene": 0,
+   "painter": "g_stage",
+   "text": "NO BRAIN",
+   "shown_at": 1.22,
+   "word_at": 1.32,
+   "word": "brain"
+  },
+  {
+   "scene": 0,
+   "painter": "g_stage",
+   "text": "HOW DOES IT FIND HOME?",
+   "shown_at": 2.66,
+   "word_at": 2.76,
+   "word": "find"
+  },
+  {
+   "scene": 2,
+   "painter": "g_stage",
+   "text": "TINY GPS?",
+   "shown_at": 1.61,
+   "word_at": 1.31,
+   "word": "tiny"
+  },
+  {
+   "scene": 2,
+   "painter": "g_stage",
+   "text": "NOPE",
+   "shown_at": 2.31,
+   "word_at": 2.41,
+   "word": "nope"
+  },
+  {
+   "scene": 3,
+   "painter": "g_stage",
+   "text": "AN EYE ON EACH ARM",
+   "shown_at": 2.96,
+   "word_at": 2.51,
+   "word": "eye"
+  },
+  {
+   "scene": 4,
+   "painter": "g_stage",
+   "text": "UP TO 200 LIGHT SENSORS",
+   "shown_at": 1.67,
+   "word_at": 1.77,
+   "word": "200"
+  },
+  {
+   "scene": 4,
+   "painter": "g_stage",
+   "text": "NO LENSES",
+   "shown_at": 5.59,
+   "word_at": 5.69,
+   "word": "lenses"
+  },
+  {
+   "scene": 5,
+   "painter": "g_stage",
+   "text": "NO COLORS",
+   "shown_at": 2.0,
+   "word_at": 2.1,
+   "word": "colors"
+  },
+  {
+   "scene": 5,
+   "painter": "g_stage",
+   "text": "BLURRY",
+   "shown_at": 4.07,
+   "word_at": 4.17,
+   "word": "blurry"
+  },
+  {
+   "scene": 6,
+   "painter": "g_stage",
+   "text": "BIG DARK SHAPE",
+   "shown_at": 2.51,
+   "word_at": 2.32,
+   "word": "big"
+  },
+  {
+   "scene": 6,
+   "painter": "g_stage",
+   "text": "CORAL REEF = HOME",
+   "shown_at": 3.45,
+   "word_at": 3.55,
+   "word": "coral"
+  },
+  {
+   "scene": 7,
+   "painter": "g_stage",
+   "text": "NO EYES",
+   "shown_at": 2.72,
+   "word_at": 2.38,
+   "word": "eyes"
+  },
+  {
+   "scene": 7,
+   "painter": "g_stage",
+   "text": "ARMS GROW BACK",
+   "shown_at": 5.19,
+   "word_at": 5.29,
+   "word": "grow"
+  },
+  {
+   "scene": 8,
+   "painter": "g_stage",
+   "text": "LOST",
+   "shown_at": 7.16,
+   "word_at": 7.26,
+   "word": "lost"
+  },
+  {
+   "scene": 9,
+   "painter": "g_stage",
+   "text": "ITS WHOLE BODY IS A HEAD",
+   "shown_at": 6.64,
+   "word_at": 4.82,
+   "word": "whole"
+  }
+ ]
+}

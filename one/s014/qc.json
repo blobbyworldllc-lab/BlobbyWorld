@@ -1,0 +1,11 @@
+{
+ "duration_s": 58.37,
+ "audio_s": 58.35,
+ "silent_gaps_at": [],
+ "lufs": -14.7,
+ "true_peak_db": -2.0,
+ "black_segments": 0,
+ "frozen_segments": 0,
+ "problems": [],
+ "passed": true
+}
