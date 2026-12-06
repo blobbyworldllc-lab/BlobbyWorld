@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   go:
+    if: github.event_name != 'push'      # the push trigger only registers this workflow with GitHub; it does no work
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
