@@ -292,6 +292,14 @@
    ],
    "beats": [
     {
+     "say": "meter",
+     "do": "move",
+     "id": "star",
+     "x": 190,
+     "y": 900,
+     "dur": 1.0
+    },
+    {
      "say": "straight",
      "do": "move",
      "id": "star",
