@@ -25,7 +25,7 @@
   "https://www.southampton.ac.uk/news/2023/11/starfish-body-head.page"
  ],
  "place": null,
- "theme": "ocean",
+ "theme": "reef",
  "end_style": "loop",
  "scenes": [
   {
@@ -57,9 +57,9 @@
      "do": "enter",
      "id": "reef",
      "emoji": "🪸",
-     "x": 800,
+     "x": 740,
      "y": 780,
-     "size": 320,
+     "size": 290,
      "from": "pop"
     },
     {
@@ -68,7 +68,7 @@
      "style": "question",
      "text": "HOW DOES IT FIND HOME?",
      "x": 560,
-     "y": 450
+     "y": 485
     }
    ],
    "shows": "a cartoon starfish with no brain and its coral reef home",
@@ -164,7 +164,7 @@
      "say": "lenses",
      "do": "note",
      "text": "NO LENSES",
-     "x": 760,
+     "x": 520,
      "y": 1180
     }
    ],
@@ -295,8 +295,8 @@
      "say": "straight",
      "do": "move",
      "id": "star",
-     "x": 600,
-     "y": 900,
+     "x": 415,
+     "y": 840,
      "dur": 1.6
     },
     {
@@ -338,9 +338,9 @@
      "do": "note",
      "style": "answer",
      "text": "ITS WHOLE BODY IS A HEAD",
-     "x": 640,
-     "y": 1250,
-     "max_w": 480
+     "x": 560,
+     "y": 520,
+     "max_w": 600
     }
    ],
    "shows": "a starfish whose whole body is a head, with eyes on its arms",

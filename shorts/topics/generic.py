@@ -25,7 +25,7 @@ RED = (0.86, 0.17, 0.15)
 GREEN = (0.20, 0.66, 0.34)
 GX, GY, GS = W * 0.19, H * 0.685, 0.8          # Gus's spot in most scenes
 SAFE_R = W * 0.85 - 12                          # right edge for anything below 55% height (Shorts buttons)
-THEMES = ("sky", "ocean", "desert", "forest", "night", "lab", "city", "snow")
+THEMES = ("sky", "ocean", "desert", "forest", "night", "lab", "city", "snow", "reef")
 
 
 # =================================================================== small helpers
@@ -252,6 +252,8 @@ def G(c, st, x=GX, y=GY, s=GS, slide=False, **kw):
     kw.setdefault("t", st.T)
     kw.setdefault("mood", "smile")
     gus(c, x, y, s, **kw)
+    if st.sc.get("_theme") == "reef":
+        dive_helmet(c, x, y, s, kw.get("t", st.T))
     LY.add(c, "Gus", "gus", x - 112 * s, y - 150 * s, x + 112 * s, y + 276 * s, vis=vis, group="gus")
     return y
 
@@ -547,8 +549,98 @@ def bg_snow(c, st):
     drift_particles(c, T, 70, 8, -20, H, 110, 40, flake)
 
 
+def bg_reef(c, st):
+    """Under the sea: sunlit water, light rays, a sandy floor with sea grass, and bubbles rising (sea-floor animals)."""
+    T = st.T
+    sky(c, (0.36, 0.74, 0.88), (0.06, 0.34, 0.52))
+    c.save()                                                    # slow light rays from the surface
+    for j in range(5):
+        x0 = W * (0.08 + 0.22 * j) + 40 * math.sin(T * 0.3 + j)
+        g = cairo.LinearGradient(0, 0, 0, H * 0.8)
+        g.add_color_stop_rgba(0, 1, 1, 1, 0.20)
+        g.add_color_stop_rgba(1, 1, 1, 1, 0.0)
+        c.set_source(g)
+        c.move_to(x0 - 30, 0)
+        c.line_to(x0 + 50, 0)
+        c.line_to(x0 + 170, H * 0.8)
+        c.line_to(x0 + 60, H * 0.8)
+        c.close_path()
+        c.fill()
+    c.restore()
+    c.set_line_width(3)                                         # surface ripple at the very top
+    c.set_source_rgba(1, 1, 1, 0.35)
+    c.move_to(0, 18)
+    for x in range(0, W + 30, 30):
+        c.line_to(x, 18 + 6 * math.sin(x / 70 + T * 1.6))
+    c.stroke()
+    fy = H * 0.80                                               # sandy floor
+    c.move_to(-20, fy)
+    for x in range(-20, W + 40, 40):
+        c.line_to(x, fy + 14 * math.sin(x / 160 + 0.7))
+    c.line_to(W + 20, H)
+    c.line_to(-20, H)
+    c.close_path()
+    g = cairo.LinearGradient(0, fy, 0, H)
+    g.add_color_stop_rgb(0, 0.93, 0.83, 0.60)
+    g.add_color_stop_rgb(1, 0.76, 0.62, 0.40)
+    c.set_source(g)
+    c.fill()
+    c.set_source_rgba(0.55, 0.42, 0.25, 0.35)                   # pebbles
+    for i in range(14):
+        a = frac(math.sin(i * 41.3) * 9134.7)
+        b = frac(math.sin(i * 17.9) * 5521.3)
+        c.save()
+        c.translate(a * W, fy + 40 + b * (H - fy - 60))
+        c.scale(1, 0.5)
+        c.arc(0, 0, 8 + 10 * b, 0, 2 * math.pi)
+        c.restore()
+        c.fill()
+    c.set_line_width(12)                                        # sea grass swaying at the edges
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i, bx in enumerate((W * 0.04, W * 0.09, W * 0.90, W * 0.955)):
+        c.set_source_rgb(*((0.20, 0.55, 0.35) if i % 2 else (0.26, 0.63, 0.40)))
+        h = 200 + 60 * (i % 2)
+        c.move_to(bx, fy + 20)
+        sw = 26 * math.sin(T * 1.2 + i)
+        c.curve_to(bx + sw, fy - h * 0.35, bx - sw, fy - h * 0.7, bx + sw * 1.4, fy - h)
+        c.stroke()
+
+    def bubble(c, x, y, a, b, i):
+        r = 5 + 9 * a
+        c.set_source_rgba(1, 1, 1, 0.45)
+        c.set_line_width(2.5)
+        c.arc(x, y, r, 0, 2 * math.pi)
+        c.stroke()
+        c.arc(x - r * 0.35, y - r * 0.35, r * 0.25, 0, 2 * math.pi)
+        c.fill()
+    drift_particles(c, T, 16, 5, -40, fy, -45, 20, bubble)
+
+
+def dive_helmet(c, x, y, s, t):
+    """A clear bubble helmet over Gus's head (centre x, y), so he can stand on the sea floor."""
+    y = y + math.sin(t * 2.2) * 3 * s
+    r = 150 * s
+    cy = y - 14 * s
+    c.save()
+    c.set_source_rgba(0.85, 0.95, 1.0, 0.16)
+    c.arc(x, cy, r, 0, 2 * math.pi)
+    c.fill_preserve()
+    c.set_source_rgba(1, 1, 1, 0.75)
+    c.set_line_width(6 * s)
+    c.stroke()
+    c.set_source_rgba(1, 1, 1, 0.55)
+    c.set_line_width(10 * s)
+    c.arc(x, cy, r * 0.78, math.pi * 1.12, math.pi * 1.42)
+    c.stroke()
+    c.set_source_rgb(0.55, 0.60, 0.66)                          # the collar ring
+    rrect(c, x - 92 * s, cy + r * 0.80, 184 * s, 26 * s, 12 * s)
+    c.fill()
+    c.restore()
+
+
 BACKDROPS = {"sky": bg_sky, "ocean": bg_ocean, "desert": bg_desert, "forest": bg_forest, "night": bg_night,
-             "lab": bg_lab, "city": bg_city, "snow": bg_snow}
+             "lab": bg_lab, "city": bg_city, "snow": bg_snow,
+             "reef": bg_reef}
 
 
 @contextmanager

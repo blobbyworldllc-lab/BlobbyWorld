@@ -1,0 +1,70 @@
+name: starfish Short s014 (one-time, Dec 7 2026, render and upload PRIVATE)
+# Owner's ask, Dec 6 2026: "Starfish eyes ... generate it tomorrow." Started on Dec 7 by once_s014_cron.yml on main
+# (GitHub only runs schedules from the default branch). Renders s014 with one_short.yml (fact check, code QC,
+# picture check), then uploads it PRIVATE. Never makes it public: that waits for the owner's yes.
+# Safe to start more than once: it stops if s014 is already uploaded, and skips the render if today's passed.
+on:
+  workflow_dispatch:
+  push:
+    branches: [shorts-hunt]
+    paths: ["channel/once_s014.json"]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: once-s014
+  cancel-in-progress: false
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: shorts-hunt}
+      - name: Render (today) and upload private
+        run: |
+          set -u
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          out_has() { git fetch -q --depth 1 origin shorts-output && git cat-file -e "FETCH_HEAD:$1" 2>/dev/null; }
+          if out_has uploads/s014_one.json; then echo "s014 is already uploaded; nothing to do"; exit 0; fi
+          run_stage() {   # $1 = render | publish
+            python3 - "$1" <<'PY'
+          import json, sys
+          json.dump({"id": "s014", "script": "channel/scripts/s014_starfish_eyes.json", "channel": "Gus Asks Why",
+                     "stage": sys.argv[1], "try": 1, "public": False,
+                     "note": "Starfish eyes Short, owner's topic. Dec 7 run: " + sys.argv[1] + ", private only."},
+                    open("channel/one_short.json", "w"), indent=1)
+          PY
+            git add channel/one_short.json
+            git diff --cached --quiet || git commit -q -m "s014 starfish eyes: $1 (Dec 7 one-time run) [skip ci]"
+            for i in 1 2 3 4 5; do git push -q origin HEAD:shorts-hunt && break; sleep $((i*5)); git pull -q --rebase origin shorts-hunt; done
+            since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            gh workflow run one_short.yml -R "$R" --ref shorts-hunt
+            id=""
+            for i in $(seq 1 30); do
+              sleep 10
+              id=$(gh run list -R "$R" -w one_short.yml -e workflow_dispatch -L 5 --json databaseId,createdAt \
+                   --jq "[.[] | select(.createdAt >= \"$since\")][0].databaseId // empty")
+              [ -n "$id" ] && break
+            done
+            [ -n "$id" ] || { echo "::error::one_short.yml did not start"; return 1; }
+            echo "one_short $1 run: https://github.com/$R/actions/runs/$id"
+            gh run watch "$id" -R "$R" --exit-status --interval 30
+          }
+          stamp=once/s014_rendered_$(TZ=America/New_York date +%F).txt
+          if out_has "$stamp"; then
+            echo "today's render already passed; going straight to the private upload"
+          else
+            run_stage render
+            git fetch -q --depth 1 origin shorts-output
+            git worktree add -f ../rec FETCH_HEAD
+            mkdir -p ../rec/once && date -u > "../rec/$stamp"
+            (cd ../rec && git add -A && git commit -q -m "s014 rendered [skip ci]" && \
+              for i in 1 2 3 4 5; do git push -q origin HEAD:shorts-output && break; sleep $((i*7)); git pull -q --rebase origin shorts-output; done)
+          fi
+          run_stage publish
+          out_has uploads/s014_one.json && echo "s014 uploaded PRIVATE" || { echo "::error::no upload record for s014"; exit 1; }
