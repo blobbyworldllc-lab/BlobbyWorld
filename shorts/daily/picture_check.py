@@ -92,9 +92,23 @@ def _stem(w: str) -> str:
     return re.sub(r"(ing|es|s|ed)$", "", w)
 
 
+ACTION_DOS = {"blast", "spray", "spit", "swallow", "hop", "enter"}
+
+
 def script_problems(script: dict) -> list:
     """Code checks on the script alone (no model)."""
     probs, mains = [], {}
+    # Repeat rule (6 Dec 2026, toad video looped the same blast): an action beat is a change to the picture.
+    # The same action on the same animal at the same spot (or with no spot) in two places is a repeat.
+    seen_actions = {}
+    for i, sc in enumerate(script.get("scenes", [])):
+        for ev in sc.get("beats") or []:
+            if ev.get("do") in ACTION_DOS:
+                key = (ev.get("do"), ev.get("id") or ev.get("by"), ev.get("x"), ev.get("y"))
+                if key in seen_actions:
+                    probs.append(f"scene {i} repeats the action {key[0]!r} on {key[1]!r} "
+                                 f"(already in scene {seen_actions[key]}): show it differently")
+                seen_actions.setdefault(key, i)
     title = script.get("title", "")
     for i, sc in enumerate(script.get("scenes", [])):
         p = sc.get("painter", "")
