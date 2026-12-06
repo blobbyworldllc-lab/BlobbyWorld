@@ -1,0 +1,31 @@
+URL: https://www.smithsonianmag.com/smart-news/a-starfish-body-is-just-one-giant-head-study-finds-180983192/
+TITLE: A Starfish 'Body' Is Just One Giant Head, Study Finds
+
+Skip to main content
+Researchers examined how key genes behave across the sea star body by staining genetic material with fluorescent labels.
+Laurent Formery
+Sea stars are among the world’s most bizarre marine creatures. They have no blood and no brains. They eat by vomiting their stomach out of their mouth and engulfing prey within it. They move around on thousands of tiny tube feet. And many have the extraordinary ability to regenerate lost body parts—some can even form an entirely new sea star from a single “arm” and part of the central disk.
+The anatomy of these enigmatic animals has puzzled researchers for years. With no discernable head, scientists had suggested sea stars don’t have one. Now, new research published last week in the journal Nature indicates the opposite is true—that sea stars are all head and no tail.
+“It’s as if the sea star is completely missing a trunk and is best described as just a head crawling along the seafloor,” lead researcher Laurent Formery, a biologist from Stanford University and the University of California, Berkeley, says in a statement from Chan Zuckerberg Biohub, which funded the study. “It’s not at all what scientists have assumed about these animals.”
+Sea stars, also known as starfish, are part of a group of animals called echinoderms, which includes sea urchins and sand dollars. These creatures are often characterized by a classic five-fold symmetry—meaning you could split them up into five identical sections. Humans and most other animals, on the other hand, have bilateral symmetry—meaning we can be separated down the middle into two equal parts. Yet, oddly, sea stars start their lives as larvae with bilateral symmetry, before changing into their radial adult form.
+“This has been a zoological mystery for centuries,” senior author Christopher Lowe, a marine and developmental biologist at Stanford University, says in a statement. “How can you go from a bilateral body plan to a pentaradial plan, and how can you compare any part of the starfish to our own body plan?”
+How would a starfish wear trousers? Science has an answer
+Watch on
+To answer these questions, scientists could look at a starfish’s DNA and take note of where genes that code for its head or trunk are expressed in the body. But traditional methods used to detect gene expression in other animals don’t work well in the tissue of young sea stars, per the statement. These traditional methods involve chopping genetic material into small pieces. But now, using new technology, the team was able to pull data from intact, gene-sized DNA strands and create a 3D map to pinpoint which genes are active at precise locations in a sea star.
+The team compared the genetic expression of the sea star species Patiria miniata to a closely related species of acorn worm. They found that genetic expression corresponding to head development in acorn worms and other vertebrates was located all around the sea stars, especially at the center and in the middle of each “arm.” But genes associated with the trunk—or torso—in other animals were largely missing.
+Because the ancestors of sea stars do have trunks, this suggests that somewhere along their evolutionary journey, sea stars lost these genes—though when that happened is still a mystery.
+“It’s an elegant and compelling study, with important implications for the evolutionary history of sea stars and other echinoderms,” Imran Rahman, a paleontologist at the Natural History Museum in London who was not involved in the research, tells Dino Grandoni of the Washington Post. “Ultimately, this could enable us to uncover the sequence of evolutionary changes that gave rise to the head-like body plan.”
+Next, the research team plans to look back in the fossil record to pinpoint exactly when sea stars lost their torsos, writes Scientific American’s Lori Youmshajekian. They also plan to see whether the “all head” pattern holds up for sea urchins and sea cucumbers, too.
+You Might Also Like
+‘Immortal Jellyfish’ Could Spur Discoveries About Human Aging
+September 6, 2022
+Comb Jellies May Be the World's Oldest Animal Group
+May 18, 2023
+These 'Weird' Sea Spiders Don't Have Abdomens—and Instead Store Organs in Their Legs. With DNA, Scientists Are Learning Why
+July 11, 2025
+Scientists Identify Gene Pattern That Makes Some Animals Monogamous
+January 8, 2019
+This Worm Hasn't Had Sex in 18 Million Years
+October 18, 2017
+Margaret Osborne is a freelance journalist based in the southwestern U.S. Her work has appeared in the Sag Harbor Express and has aired on WSHU Public Radio.
+Get the latest stories in your inbox every weekday.
