@@ -1526,3 +1526,19 @@ def test_plan_stops_after_eight_failed_fact_checks_to_save_the_gemini_allowance(
     assert len(calls) == 2                                      # no third round of topic ideas
     assert rec["made"] == [] and rec["status_note"].startswith("stopped early")
     assert sum(c.get("outcome") == "not checked" for c in rec["candidates"]) == 4
+
+
+def test_workflow_keeps_artifact_storage_free():
+    """Artifact storage filling up blocked the 5 Dec 2026 run: short retention + cleanup step, enforced."""
+    import glob, pathlib
+    for f in glob.glob(".github/workflows/*.yml"):
+        assert "retention-days: 30" not in pathlib.Path(f).read_text(), f
+    wf = pathlib.Path(".github/workflows/daily_shorts.yml").read_text()
+    assert "Free artifact storage" in wf and "actions: write" in wf
+
+
+def test_no_retired_github_models_route_in_workflows():
+    """GitHub Models was retired on 30 Jul 2026; the rival editor uses OPENAI_API_KEY or Gemini."""
+    import glob, pathlib
+    for f in glob.glob(".github/workflows/*.yml"):
+        assert "GH_MODELS_TOKEN" not in pathlib.Path(f).read_text(), f

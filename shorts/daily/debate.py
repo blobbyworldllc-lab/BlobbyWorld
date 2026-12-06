@@ -1,4 +1,4 @@
-"""Writers' room debate: a rival editor (ChatGPT via GitHub Models) rates every script before it is rendered.
+"""Writers' room debate: a rival editor (ChatGPT with OPENAI_API_KEY, else Gemini as adversarial editor) rates every script before it is rendered.
 
 The writer drafts; the editor scores it; scripts below the bar get the editor's notes and one rewrite; the
 rewrite is linted and scored again; a script still below the bar is dropped (fail closed: nothing weak is
@@ -15,7 +15,6 @@ import os
 CRITERIA = ("hook", "curiosity", "clarity", "payoff", "accuracy", "originality")
 MIN_SCORE = 8
 MIN_AVG = 8.5
-EDITOR_MODELS = "openai/gpt-4.1,openai/gpt-4o"      # a different model from the writer's first choice
 
 SCHEMA = {
     "type": "object", "required": ["scores", "must_fix", "verdict"],
@@ -52,16 +51,35 @@ SCRIPT (JSON):
 {script}"""
 
 
+class OpenAIEditor:
+    """ChatGPT through the OpenAI API (secret OPENAI_API_KEY)."""
+    URL = "https://api.openai.com/v1/chat/completions"
+
+    def __init__(self, key: str, model: str | None = None):
+        self.key, self.model = key, model or os.environ.get("DEBATE_OPENAI_MODEL", "gpt-4.1")
+
+    def generate_json(self, prompt, schema, system=None, temperature=0.2, **_):
+        import requests
+        sys_text = (system or "") + "\n\nAnswer with one JSON object only, matching this JSON schema:\n" + json.dumps(schema)
+        r = requests.post(self.URL, timeout=120, headers={"Authorization": f"Bearer {self.key}"},
+                          json={"model": self.model, "temperature": temperature,
+                                "response_format": {"type": "json_object"},
+                                "messages": [{"role": "system", "content": sys_text},
+                                             {"role": "user", "content": prompt}]})
+        r.raise_for_status()
+        return json.loads(r.json()["choices"][0]["message"]["content"])
+
+
 def editor_client():
-    """ChatGPT through GitHub Models (free in Actions with permissions: models: read)."""
-    from daily.gemini import Gemini
-    tok = os.environ.get("GH_MODELS_TOKEN", "")
-    if not tok:
-        return None
-    os.environ.setdefault("DEBATE_GH_MODELS", EDITOR_MODELS)
-    g = Gemini(api_key="", gh_token=tok)
-    g.gh_models = [m.strip() for m in os.environ["DEBATE_GH_MODELS"].split(",") if m.strip()]
-    return g
+    """The rival editor: ChatGPT when OPENAI_API_KEY is set; otherwise Gemini in a separate, adversarial editor
+    role (GitHub Models, the old free ChatGPT route, was retired by GitHub on 30 Jul 2026). None = no model at all
+    (the plan then ships nothing)."""
+    if os.environ.get("OPENAI_API_KEY"):
+        return OpenAIEditor(os.environ["OPENAI_API_KEY"])
+    if os.environ.get("GEMINI_API_KEY"):
+        from daily.gemini import Gemini
+        return Gemini()
+    return None
 
 
 def rate(editor, topic: dict, facts: list[dict], script: dict) -> dict:

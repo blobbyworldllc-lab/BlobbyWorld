@@ -86,7 +86,7 @@ jobs:
         with:
           name: out-${{ matrix.id }}
           path: out/
-          retention-days: 30
+          retention-days: 2   # outputs live on shorts-output; artifacts only hand files between jobs
 
   finish:
     needs: [matrix, render]

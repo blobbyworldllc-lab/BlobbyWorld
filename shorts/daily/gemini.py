@@ -397,7 +397,7 @@ class Gemini:
                     continue
                 break                              # 4xx: too long for this model, unknown model, etc.
             print(f"github model {m} failed ({why[:400]}); trying the next option", flush=True)
-            if "429" in why or "unknown_model" in why or "401" in why or "403" in why:
+            if "429" in why or "unknown_model" in why or "401" in why or "403" in why or "malformed" in why:
                 self._gh_dead.add(m)
         return None
 

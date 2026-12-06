@@ -320,7 +320,7 @@ def plan(date: dt.date, day: str, count: int, gem, fetcher, scripts_dir: Path, d
             script, probs, draft = write.write(gem, t, facts_of[id(t)], sid, nt, lint_and_layout, nf)
             if not probs:                            # writers' room: the rival editor must pass it (daily/debate.py)
                 if editor is None:
-                    probs = ["editor unavailable (GH_MODELS_TOKEN not set): nothing ships unreviewed"]
+                    probs = ["editor unavailable (no OPENAI_API_KEY or GEMINI_API_KEY): nothing ships unreviewed"]
                 else:
                     script, drec = debate.run(editor, gem, t, facts_of[id(t)], script, draft,
                                               lambda notes, t=t, d=draft, sid=sid, nt=nt, nf=nf: write.revise(

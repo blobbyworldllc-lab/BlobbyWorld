@@ -54,8 +54,11 @@ def test_rewrite_failing_lint_is_dropped():
 
 
 def test_plan_fails_closed_without_an_editor(monkeypatch):
-    monkeypatch.delenv("GH_MODELS_TOKEN", raising=False)
+    for k in ("OPENAI_API_KEY", "GEMINI_API_KEY", "GH_MODELS_TOKEN"):
+        monkeypatch.delenv(k, raising=False)
     assert debate.editor_client() is None
+    monkeypatch.setenv("OPENAI_API_KEY", "x")
+    assert isinstance(debate.editor_client(), debate.OpenAIEditor)
     import inspect
     from daily import run_daily
     assert "nothing ships unreviewed" in inspect.getsource(run_daily.plan)

@@ -23,7 +23,7 @@ on:
 
 permissions:
   contents: write
-  models: read
+  actions: write      # delete old artifacts so storage never fills (it blocked the 5 Dec run)
 
 concurrency:
   group: gus-daily-shorts
@@ -47,6 +47,15 @@ jobs:
       ids: ${{ steps.plan.outputs.ids }}
       auto_public: ${{ steps.cfg.outputs.auto_public }}
     steps:
+      - name: Free artifact storage (delete this repo's artifacts older than 1 day)
+        continue-on-error: true
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cutoff=$(date -u -d '1 day ago' +%s)
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            -q '.artifacts[] | "\(.id) \(.created_at)"' | while read id at; do
+            [ "$(date -u -d "$at" +%s)" -lt "$cutoff" ] && gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" && echo "deleted $id"
+          done || true
       - uses: actions/checkout@v4
         with: {ref: shorts-hunt}
       - id: sha
@@ -81,7 +90,7 @@ jobs:
         env:
           ALL_SECRETS: ${{ toJSON(secrets) }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GH_MODELS_TOKEN: ${{ github.token }}   # ChatGPT (GitHub Models): writer first, rival editor (daily/debate.py)
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}   # rival editor (daily/debate.py); Gemini editor when unset
           DAILY_LAYOUT_CHECK: "1"
         run: |
           force=""
@@ -96,13 +105,13 @@ jobs:
           name: daily-analytics
           path: pub/analytics/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 2   # outputs live on shorts-output; artifacts only hand files between jobs
       - uses: actions/upload-artifact@v4
         if: steps.plan.outputs.status != 'skipped'
         with:
           name: daily-plan
           path: channel/scripts/daily/
-          retention-days: 30
+          retention-days: 2   # outputs live on shorts-output; artifacts only hand files between jobs
 
   render:
     needs: plan
@@ -148,7 +157,7 @@ jobs:
         with:
           name: out-${{ matrix.id }}
           path: out/
-          retention-days: 30
+          retention-days: 2   # outputs live on shorts-output; artifacts only hand files between jobs
 
   publish:
     needs: [plan, render]
@@ -198,7 +207,7 @@ jobs:
         if: needs.plan.outputs.status == 'planned' && needs.plan.outputs.count != '0'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GH_MODELS_TOKEN: ${{ github.token }}   # ChatGPT (GitHub Models): writer first, rival editor (daily/debate.py)
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}   # rival editor (daily/debate.py); Gemini editor when unset
         run: |
           for id in $(python -c 'import json,sys;print(" ".join(json.loads(sys.argv[1])))' '${{ needs.plan.outputs.ids }}'); do
             python -m daily.run_daily review "$id" --day "$DAY" --out pub || echo "::warning::review crashed for $id (it stays unpublished)"

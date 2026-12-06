@@ -36,7 +36,7 @@ jobs:
         with:
           name: short
           path: out/
-          retention-days: 30
+          retention-days: 2   # outputs live on shorts-output; artifacts only hand files between jobs
       - name: Copy onto branch shorts-output
         run: |
           git fetch -q origin shorts-output && git worktree add -q pub origin/shorts-output || { git worktree add -q --detach pub && (cd pub && git checkout -q --orphan shorts-output && git rm -rqf . || true); }
