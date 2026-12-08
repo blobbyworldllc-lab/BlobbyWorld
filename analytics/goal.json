@@ -1,0 +1,36 @@
+{
+ "goal": {
+  "name": "YPP ad revenue (Shorts)",
+  "subs": 1000,
+  "views_90d": 10000000
+ },
+ "today": {
+  "date": "2026-12-08",
+  "subs": 24,
+  "views_90d": 14675,
+  "views_7d": 8817,
+  "public_shorts": 23
+ },
+ "history": [
+  {
+   "date": "2026-12-08",
+   "subs": 24,
+   "views_90d": 14675,
+   "views_7d": 8817,
+   "public_shorts": 23
+  }
+ ],
+ "winners": [],
+ "winner_categories": [],
+ "dead_categories": [],
+ "next": {
+  "name": "M1 first traction",
+  "subs": 50,
+  "views_90d": 25000,
+  "views_short": 10325,
+  "subs_short": 26,
+  "pace_needed_per_day": 278,
+  "pace_now_per_day": 1260
+ },
+ "on_track": true
+}

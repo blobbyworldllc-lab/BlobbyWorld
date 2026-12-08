@@ -1,47 +1,585 @@
 {
- "at": "2026-12-02T01:09:47",
+ "at": "2026-12-08T09:18:25",
  "videos": [
   {
-   "video_id": "jQOwnrTcP7g",
-   "title": "Why are flamingos pink? They aren't born that way",
-   "published": "2026-11-30T23:47:04Z",
+   "video_id": "CIHr7Er-eUk",
+   "title": "Why does Australia's Uluru change colors?",
+   "published": "2026-12-08T03:12:07Z",
    "privacy": "public",
-   "length_s": 56,
-   "views": 3,
-   "likes": 0,
+   "length_s": 42,
+   "views": 87,
+   "likes": 2,
    "comments": 0,
    "traffic": {},
    "by_day": {}
   },
   {
-   "video_id": "k_J4oEvKWbk",
-   "title": "How do Death Valley's rocks move by themselves?",
-   "published": "2026-11-30T23:46:58Z",
+   "video_id": "4-Lt4SVq48w",
+   "title": "How does a starfish with no brain find its way home?",
+   "published": "2026-12-08T03:05:15Z",
    "privacy": "public",
-   "length_s": 60,
-   "views": 4,
+   "length_s": 59,
+   "views": 58,
    "likes": 1,
    "comments": 0,
    "traffic": {},
    "by_day": {}
   },
   {
-   "video_id": "5UjePdISK8Y",
-   "title": "How do rangers predict Old Faithful in Yellowstone?",
-   "published": "2026-11-30T23:46:51Z",
+   "video_id": "WJBFZuCysoM",
+   "title": "Why do astronauts grow taller in space?",
+   "published": "2026-12-08T02:42:27Z",
    "privacy": "public",
-   "length_s": 54,
-   "views": 4,
-   "likes": 0,
+   "length_s": 38,
+   "views": 26,
+   "likes": 2,
    "comments": 0,
    "traffic": {},
    "by_day": {}
   },
   {
+   "video_id": "Ygl1bC7zkww",
+   "title": "Why do golf balls have dimples instead of being smooth?",
+   "published": "2026-12-08T02:12:03Z",
+   "privacy": "public",
+   "length_s": 34,
+   "views": 10,
+   "likes": 1,
+   "comments": 0,
+   "traffic": {},
+   "by_day": {}
+  },
+  {
+   "video_id": "YOP4DsEJkh4",
+   "title": "Why do stars twinkle at night, but planets don't?",
+   "published": "2026-12-08T01:42:12Z",
+   "privacy": "public",
+   "length_s": 34,
+   "views": 222,
+   "likes": 3,
+   "comments": 0,
+   "traffic": {},
+   "by_day": {}
+  },
+  {
+   "video_id": "10usT8Nat1Y",
+   "title": "How do chameleons actually change color?",
+   "published": "2026-12-07T00:30:36Z",
+   "privacy": "public",
+   "length_s": 42,
+   "views": 143,
+   "likes": 3,
+   "comments": 0,
+   "traffic": {},
+   "by_day": {}
+  },
+  {
+   "video_id": "eD6ajtjBAuw",
+   "title": "Why is space pitch black when the sun is right there?",
+   "published": "2026-12-06T20:23:20Z",
+   "privacy": "public",
+   "length_s": 30,
+   "views": 191,
+   "likes": 3,
+   "comments": 0,
+   "traffic": {},
+   "by_day": {}
+  },
+  {
+   "video_id": "8qkCqbiPXk4",
+   "title": "Why do rattlesnakes miss this tiny rat?",
+   "published": "2026-12-06T13:30:12Z",
+   "privacy": "public",
+   "length_s": 57,
+   "views": 946,
+   "likes": 6,
+   "comments": 1,
+   "traffic": {},
+   "by_day": {}
+  },
+  {
+   "video_id": "QyPVo5PbCjU",
+   "title": "Why do toads throw up this beetle?",
+   "published": "2026-12-06T13:27:30Z",
+   "privacy": "public",
+   "length_s": 61,
+   "views": 1028,
+   "likes": 6,
+   "comments": 0,
+   "traffic": {},
+   "by_day": {}
+  },
+  {
+   "video_id": "xFPOeJ-kFv4",
+   "title": "Why is lightning always shaped like a jagged zig-zag?",
+   "published": "2026-12-06T00:30:14Z",
+   "privacy": "public",
+   "length_s": 39,
+   "views": 1143,
+   "likes": 16,
+   "comments": 0,
+   "avg_view_s": 18,
+   "avg_view_pct": 46.99,
+   "shares": 0,
+   "subs": 3,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "SUBSCRIBER": 2,
+    "YT_CHANNEL": 2,
+    "YT_SEARCH": 27,
+    "YT_OTHER_PAGE": 4,
+    "SHORTS": 838
+   },
+   "by_day": {
+    "2026-12-05": 873
+   }
+  },
+  {
+   "video_id": "HmQAB7VfxYE",
+   "title": "Why do onions make your eyes water when you cut them?",
+   "published": "2026-12-05T22:35:20Z",
+   "privacy": "public",
+   "length_s": 40,
+   "views": 23,
+   "likes": 2,
+   "comments": 0,
+   "avg_view_s": 16,
+   "avg_view_pct": 41.76,
+   "shares": 0,
+   "subs": 0,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 4,
+    "YT_SEARCH": 1,
+    "YT_OTHER_PAGE": 0,
+    "NOTIFICATION": 1,
+    "SHORTS": 14
+   },
+   "by_day": {
+    "2026-12-05": 20
+   }
+  },
+  {
+   "video_id": "xheBrI1Drj0",
+   "title": "How do microwave ovens heat food without getting hot?",
+   "published": "2026-12-05T22:05:22Z",
+   "privacy": "public",
+   "length_s": 39,
+   "views": 1007,
+   "likes": 10,
+   "comments": 0,
+   "avg_view_s": 14,
+   "avg_view_pct": 36.9,
+   "shares": 0,
+   "subs": 1,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 6,
+    "YT_SEARCH": 15,
+    "YT_OTHER_PAGE": 4,
+    "SHORTS": 939
+   },
+   "by_day": {
+    "2026-12-05": 964
+   }
+  },
+  {
+   "video_id": "Wg6L4_L9MXI",
+   "title": "Why do we yawn when we see someone else yawn?",
+   "published": "2026-12-05T21:35:28Z",
+   "privacy": "public",
+   "length_s": 35,
+   "views": 940,
+   "likes": 6,
+   "comments": 0,
+   "avg_view_s": 15,
+   "avg_view_pct": 45.54,
+   "shares": 1,
+   "subs": 0,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 3,
+    "YT_SEARCH": 10,
+    "YT_OTHER_PAGE": 5,
+    "SHORTS": 875
+   },
+   "by_day": {
+    "2026-12-05": 893
+   }
+  },
+  {
+   "video_id": "6c5nTxKnHjc",
+   "title": "Why do airplane wings curl up at the tips?",
+   "published": "2026-12-05T21:05:17Z",
+   "privacy": "public",
+   "length_s": 50,
+   "views": 1005,
+   "likes": 13,
+   "comments": 1,
+   "avg_view_s": 15,
+   "avg_view_pct": 30.91,
+   "shares": 0,
+   "subs": 1,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 2,
+    "YT_SEARCH": 14,
+    "YT_OTHER_PAGE": 3,
+    "SHORTS": 965
+   },
+   "by_day": {
+    "2026-12-05": 984
+   }
+  },
+  {
+   "video_id": "rFFnROJUYeY",
+   "title": "Why is Oregon's Crater Lake so blue?",
+   "published": "2026-12-05T20:44:11Z",
+   "privacy": "private",
+   "length_s": 54,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "video_id": "aw0Vxp6WEQ4",
+   "title": "Why are Hawaii's islands in a straight line?",
+   "published": "2026-12-05T20:44:09Z",
+   "privacy": "private",
+   "length_s": 58,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "video_id": "iw9KMGOmqo0",
+   "title": "Why are flamingos pink? They aren't born that way",
+   "published": "2026-12-05T17:00:35Z",
+   "privacy": "public",
+   "length_s": 57,
+   "views": 103,
+   "likes": 0,
+   "comments": 0,
+   "avg_view_s": 33,
+   "avg_view_pct": 58.71999999999999,
+   "shares": 0,
+   "subs": 1,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 3,
+    "YT_SEARCH": 0,
+    "YT_OTHER_PAGE": 1,
+    "SHORTS": 102
+   },
+   "by_day": {
+    "2026-12-05": 106
+   }
+  },
+  {
+   "video_id": "I5bymdBtnaw",
+   "title": "How do Death Valley's rocks move by themselves?",
+   "published": "2026-12-05T00:00:23Z",
+   "privacy": "public",
+   "length_s": 59,
+   "views": 1089,
+   "likes": 35,
+   "comments": 0,
+   "avg_view_s": 28,
+   "avg_view_pct": 49.15,
+   "shares": 0,
+   "subs": 1,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "SUBSCRIBER": 1,
+    "YT_CHANNEL": 5,
+    "YT_SEARCH": 24,
+    "YT_OTHER_PAGE": 4,
+    "SHORTS": 1052,
+    "SOUND_PAGE": 1
+   },
+   "by_day": {
+    "2026-12-04": 1078,
+    "2026-12-05": 11
+   }
+  },
+  {
+   "video_id": "Ltx74vUPK8I",
+   "title": "How do rangers predict Old Faithful in Yellowstone?",
+   "published": "2026-12-04T17:00:39Z",
+   "privacy": "public",
+   "length_s": 54,
+   "views": 346,
+   "likes": 14,
+   "comments": 0,
+   "avg_view_s": 29,
+   "avg_view_pct": 54.44,
+   "shares": 1,
+   "subs": 0,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "SUBSCRIBER": 2,
+    "YT_CHANNEL": 5,
+    "YT_SEARCH": 13,
+    "YT_OTHER_PAGE": 7,
+    "SHORTS": 247
+   },
+   "by_day": {
+    "2026-12-04": 101,
+    "2026-12-05": 173
+   }
+  },
+  {
+   "video_id": "RYd40FrWInQ",
+   "title": "How do ancient trees in Petrified Forest turn into solid rock?",
+   "published": "2026-12-04T00:00:16Z",
+   "privacy": "public",
+   "length_s": 56,
+   "views": 202,
+   "likes": 2,
+   "comments": 0,
+   "avg_view_s": 23,
+   "avg_view_pct": 42.31,
+   "shares": 0,
+   "subs": 0,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "SUBSCRIBER": 2,
+    "YT_CHANNEL": 4,
+    "YT_SEARCH": 10,
+    "YT_OTHER_PAGE": 5,
+    "SHORTS": 181
+   },
+   "by_day": {
+    "2026-12-03": 108,
+    "2026-12-04": 60,
+    "2026-12-05": 34
+   }
+  },
+  {
+   "video_id": "j_UJSI4tmBQ",
+   "title": "Why is Oregon's Crater Lake so blue?",
+   "published": "2026-12-03T12:39:08Z",
+   "privacy": "private",
+   "length_s": 54,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "video_id": "_YASP-My8ao",
+   "title": "Why are Hawaii's islands in a straight line?",
+   "published": "2026-12-03T12:39:06Z",
+   "privacy": "private",
+   "length_s": 58,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "video_id": "iSSsoSIFuog",
+   "title": "Why do your fingers wrinkle in water?",
+   "published": "2026-12-03T08:09:02Z",
+   "privacy": "public",
+   "length_s": 53,
+   "views": 1256,
+   "likes": 14,
+   "comments": 0,
+   "avg_view_s": 36,
+   "avg_view_pct": 68.24,
+   "shares": 0,
+   "subs": 2,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 3,
+    "YT_SEARCH": 41,
+    "YT_OTHER_PAGE": 4,
+    "EXT_URL": 1,
+    "SHORTS": 1206
+   },
+   "by_day": {
+    "2026-12-03": 1145,
+    "2026-12-04": 112,
+    "2026-12-05": 1
+   }
+  },
+  {
+   "video_id": "g22f5GCd0OU",
+   "title": "Why don't roller coasters fall off the track upside down?",
+   "published": "2026-12-03T03:22:24Z",
+   "privacy": "public",
+   "length_s": 53,
+   "views": 1193,
+   "likes": 11,
+   "comments": 0,
+   "avg_view_s": 19,
+   "avg_view_pct": 36.45,
+   "shares": 0,
+   "subs": 2,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 3,
+    "YT_SEARCH": 17,
+    "YT_OTHER_PAGE": 3,
+    "SHORTS": 1169
+   },
+   "by_day": {
+    "2026-12-02": 154,
+    "2026-12-03": 1035,
+    "2026-12-04": 2,
+    "2026-12-05": 1
+   }
+  },
+  {
+   "video_id": "JGxT4vQaEFw",
+   "title": "Why don't roller coasters fall off the track upside down?",
+   "published": "2026-12-03T00:00:14Z",
+   "privacy": "private",
+   "length_s": 39,
+   "views": 389,
+   "likes": 3,
+   "comments": 0,
+   "avg_view_s": 15,
+   "avg_view_pct": 38.48,
+   "shares": 0,
+   "subs": 2
+  },
+  {
+   "video_id": "_KRkZ6D0094",
+   "title": "Why is San Francisco's Golden Gate Bridge orange, not gold?",
+   "published": "2026-12-02T17:00:18Z",
+   "privacy": "private",
+   "length_s": 58,
+   "views": 20,
+   "likes": 2,
+   "comments": 0,
+   "avg_view_s": 41,
+   "avg_view_pct": 72.24,
+   "shares": 0,
+   "subs": 0
+  },
+  {
+   "video_id": "34DJFvviHSw",
+   "title": "Why do wombats poop in cubes?",
+   "published": "2026-12-02T03:45:08Z",
+   "privacy": "public",
+   "length_s": 31,
+   "views": 1370,
+   "likes": 14,
+   "comments": 0,
+   "avg_view_s": 12,
+   "avg_view_pct": 40.14,
+   "shares": 0,
+   "subs": 0,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 6,
+    "YT_SEARCH": 26,
+    "YT_OTHER_PAGE": 6,
+    "SHORTS": 1330,
+    "SOUND_PAGE": 1
+   },
+   "by_day": {
+    "2026-12-01": 1115,
+    "2026-12-02": 248,
+    "2026-12-03": 4,
+    "2026-12-04": 2
+   }
+  },
+  {
+   "video_id": "tvnnZuHAZN4",
+   "title": "Why do sailors say port and starboard, not left and right?",
+   "published": "2026-12-02T02:45:18Z",
+   "privacy": "public",
+   "length_s": 56,
+   "views": 1392,
+   "likes": 49,
+   "comments": 0,
+   "avg_view_s": 29,
+   "avg_view_pct": 51.99,
+   "shares": 0,
+   "subs": 2,
+   "traffic": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 3,
+    "YT_SEARCH": 25,
+    "YT_OTHER_PAGE": 13,
+    "SHORTS": 1346
+   },
+   "by_day": {
+    "2026-12-01": 696,
+    "2026-12-02": 470,
+    "2026-12-03": 218,
+    "2026-12-04": 3,
+    "2026-12-05": 2
+   }
+  },
+  {
+   "video_id": "drbuGht-iFE",
+   "title": "Why does the Pentagon in Virginia have five sides?",
+   "published": "2026-12-02T01:29:23Z",
+   "privacy": "private",
+   "length_s": 59,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "video_id": "ips_xtUVNpQ",
+   "title": "Why is New York's Statue of Liberty green?",
+   "published": "2026-12-02T01:29:21Z",
+   "privacy": "private",
+   "length_s": 53,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "video_id": "jQOwnrTcP7g",
+   "title": "Why are flamingos pink? They aren't born that way",
+   "published": "2026-11-30T23:47:04Z",
+   "privacy": "private",
+   "length_s": 56,
+   "views": 3,
+   "likes": 0,
+   "comments": 0,
+   "avg_view_s": 31,
+   "avg_view_pct": 55.78999999999999,
+   "shares": 0,
+   "subs": 0
+  },
+  {
+   "video_id": "k_J4oEvKWbk",
+   "title": "How do Death Valley's rocks move by themselves?",
+   "published": "2026-11-30T23:46:58Z",
+   "privacy": "private",
+   "length_s": 60,
+   "views": 4,
+   "likes": 1,
+   "comments": 0,
+   "avg_view_s": 36,
+   "avg_view_pct": 61.03999999999999,
+   "shares": 0,
+   "subs": 0
+  },
+  {
+   "video_id": "5UjePdISK8Y",
+   "title": "How do rangers predict Old Faithful in Yellowstone?",
+   "published": "2026-11-30T23:46:51Z",
+   "privacy": "private",
+   "length_s": 54,
+   "views": 4,
+   "likes": 0,
+   "comments": 0,
+   "avg_view_s": 11,
+   "avg_view_pct": 21.42,
+   "shares": 0,
+   "subs": 0
+  },
+  {
    "video_id": "61S1bPHgzi8",
    "title": "Why does the Pentagon in Virginia have five sides?",
    "published": "2026-11-30T23:46:44Z",
-   "privacy": "public",
+   "privacy": "private",
    "length_s": 58,
    "views": 0,
    "likes": 0,
@@ -51,47 +589,57 @@
    "video_id": "1bo0agQRtzA",
    "title": "Why does Paris keep repainting the Eiffel Tower?",
    "published": "2026-11-30T23:46:37Z",
-   "privacy": "public",
+   "privacy": "private",
    "length_s": 59,
-   "views": 0,
+   "views": 4,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_view_s": 32,
+   "avg_view_pct": 54.89000000000001,
+   "shares": 0,
+   "subs": 0
   },
   {
    "video_id": "ZehsGvz5au0",
    "title": "Why is New York's Statue of Liberty green?",
    "published": "2026-11-30T23:46:31Z",
-   "privacy": "public",
+   "privacy": "private",
    "length_s": 53,
    "views": 4,
    "likes": 1,
    "comments": 0,
-   "traffic": {},
-   "by_day": {}
+   "avg_view_s": 101,
+   "avg_view_pct": 191.89,
+   "shares": 0,
+   "subs": 0
   },
   {
    "video_id": "mXt-C2_-leQ",
    "title": "Why is San Francisco's Golden Gate Bridge orange, not gold?",
    "published": "2026-11-30T23:46:23Z",
-   "privacy": "public",
+   "privacy": "private",
    "length_s": 58,
    "views": 5,
    "likes": 1,
    "comments": 0,
-   "traffic": {},
-   "by_day": {}
+   "avg_view_s": 58,
+   "avg_view_pct": 100.51999999999998,
+   "shares": 0,
+   "subs": 0
   },
   {
    "video_id": "RXW5QHDiF6I",
    "title": "Why do sailors say port and starboard, not left and right?",
    "published": "2026-11-30T23:46:17Z",
-   "privacy": "public",
+   "privacy": "private",
    "length_s": 54,
-   "views": 35,
+   "views": 110,
    "likes": 4,
    "comments": 0,
-   "traffic": {},
-   "by_day": {}
+   "avg_view_s": 27,
+   "avg_view_pct": 51.4,
+   "shares": 0,
+   "subs": 0
   },
   {
    "video_id": "AQsK47D1n6U",
@@ -99,11 +647,27 @@
    "published": "2026-11-30T23:46:10Z",
    "privacy": "public",
    "length_s": 60,
-   "views": 998,
-   "likes": 42,
+   "views": 1352,
+   "likes": 56,
    "comments": 0,
-   "traffic": {},
-   "by_day": {}
+   "avg_view_s": 25,
+   "avg_view_pct": 42.97,
+   "shares": 0,
+   "subs": 1,
+   "traffic": {
+    "NO_LINK_OTHER": 1,
+    "YT_CHANNEL": 11,
+    "YT_SEARCH": 13,
+    "YT_OTHER_PAGE": 8,
+    "EXT_URL": 1,
+    "SHORTS": 1317
+   },
+   "by_day": {
+    "2026-11-30": 987,
+    "2026-12-01": 349,
+    "2026-12-02": 12,
+    "2026-12-04": 3
+   }
   },
   {
    "video_id": "Igcyn31cVC8",
@@ -113,7 +677,11 @@
    "length_s": 60,
    "views": 3,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_view_s": 34,
+   "avg_view_pct": 57.830000000000005,
+   "shares": 0,
+   "subs": 0
   }
  ]
 }
