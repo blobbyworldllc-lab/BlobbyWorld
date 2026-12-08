@@ -5,5 +5,6 @@
  "stage": "render",
  "try": 1,
  "public": false,
- "note": "Starfish eyes Short (owner's topic, Dec 6 2026). Test render only, no upload; the real render and private upload run on Dec 7."
+ "approved": "",
+ "note": "Starfish eyes Short, owner's topic. Dec 7 run: render."
 }
