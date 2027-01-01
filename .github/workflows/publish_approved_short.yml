@@ -1,0 +1,48 @@
+name: Publish Approved Short (QA 10/10)
+on:
+  workflow_dispatch:
+    inputs:
+      media_url:
+        description: "Direct HTTPS URL of QA-passed MP4"
+        required: true
+      slug:
+        description: "Topic slug"
+        required: true
+      privacy:
+        description: "Privacy status"
+        default: "public"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          pip install requests google-api-python-client google-auth google-auth-oauthlib google-genai
+      - name: Download QA-passed MP4
+        env:
+          MEDIA_URL: ${{ github.event.inputs.media_url }}
+        run: curl -fsSL -o /tmp/short.mp4 "$MEDIA_URL"
+      - name: Run fail-closed QA + Upload YouTube + Buffer Crosspost
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          BUFFER_BLOBBY_TOKEN: ${{ secrets.BUFFER_BLOBBY_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MEDIA_URL: ${{ github.event.inputs.media_url }}
+          SLUG: ${{ github.event.inputs.slug }}
+          PRIVACY: ${{ github.event.inputs.privacy }}
+        run: |
+          printf '%s' "$YOUTUBE_TOKEN_JSON" > blobby_pipeline/token.json
+          python blobby_pipeline/publish_daily_short.py --video /tmp/short.mp4 --slug "$SLUG" --media-url "$MEDIA_URL" --privacy "$PRIVACY"
+          rm -f blobby_pipeline/token.json
+      - name: Commit posted history
+        run: |
+          git config user.name "blobby-bot"
+          git config user.email "blobbyworldllc@gmail.com"
+          git add blobby_pipeline/posted_history.json
+          git diff --cached --quiet || (git commit -m "Publish QA-passed Short: ${{ github.event.inputs.slug }}" && git push)
