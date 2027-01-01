@@ -82,6 +82,7 @@ def build_paper_plan(topic: dict) -> dict:
             "Jelly Blobs: small round pastel pink, yellow, blue smiling blobs",
         ],
         "continuity_protocol": "1 shot at a time -> ffprobe -> rules/frames.py -> match end frame within continuous shots; across WS/MS/CU cuts lock props & state (toothbrush colors, foam level, wardrobe) -> qa_video.py (>= 9/10) -> approve next shot.",
+        "action_on_beat_rule": "ZERO IDLING: Every shot prompt MUST follow [0-2s] big launch verb -> [2-5s] literal lyric-matched gag with squash-and-stretch -> [5-8s] payoff reaction. Trim clips to 2.5-4s punchy beat cuts so characters never stand still smiling.",
         "scenes": [
             {"id": 1, "time": "0:00-0:10", "section": "Intro Hook", "shot": "MS (eye-level, steady)", "action": "Mom & Viv wave toothbrushes mid-action; blobs bounce by sunny sink."},
             {"id": 2, "time": "0:10-0:35", "section": "Verse 1", "shot": "MS -> CU cut", "action": "Viv squeezes a pea-sized sparkly toothpaste dab; Mom cues left/right brushing."},
