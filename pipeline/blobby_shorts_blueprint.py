@@ -48,8 +48,8 @@ BRUSH_TEETH_V3_BLUEPRINT = {
                 "Original 3D cartoon animation, vertical 9:16, steady camera, bright sunny pastel-blue bathroom. "
                 "Mom (golden-tan South Asian, low ponytail, emerald green t-shirt, blue toothbrush) and "
                 "7yo boy Viv (messy dark hair, emerald green t-shirt, yellow toothbrush). "
-                "[0-2s] Viv hops joyfully into frame waving his yellow toothbrush while a pink jelly blob bounces "
-                "off the sink popping a sparkling mint bubble. "
+                "[0-2s] Viv hops joyfully into frame holding his yellow toothbrush while a pink jelly blob mistakes "
+                "the toothbrush for a slide, zooming down the bristles into a sparkling mint foam puddle at 0.5s! "
                 "[2-5s] Mom squeezes a tiny pea-sized sparkling white toothpaste dab onto Viv's yellow toothbrush. "
                 "[5-8s] Pastel pink, yellow, and blue jelly blobs lean forward wide-eyed and hop in excitement. "
                 "Continuous lively motion, no text, no watermarks."
@@ -114,8 +114,12 @@ def validate_code_gates(bp: dict) -> list[str]:
 
 
 def ask_claude(prompt: str) -> str:
+    import shutil
+    exe = shutil.which("claude") or shutil.which("claude.cmd")
+    if not exe:
+        return "UNAVAILABLE: claude CLI not found on PATH"
     try:
-        p = subprocess.run(["claude", "-p", "-"], input=prompt, capture_output=True, text=True, timeout=60)
+        p = subprocess.run([exe, "-p", "-"], input=prompt, capture_output=True, text=True, timeout=60)
         return p.stdout.strip() if p.returncode == 0 else f"ERROR: {p.stderr[:200]}"
     except Exception as exc:
         return f"UNAVAILABLE: {exc}"
