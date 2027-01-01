@@ -10,3 +10,4 @@ See [CLAUDE.md](CLAUDE.md) (and [AGENTS.md](AGENTS.md)) for the single source of
 - **Budget:** Follow `BUDGET_AND_CREDIT_PLAN.md` (`\.00` free-tier defaults; never call paid endpoints without explicit `--allow-paid`).
 - **Context Size:** Keep this file concise (`< 12 KB`) — never append historical logs here.
 - **Singing Voice Canon (HARD RULE):** Lead singing voice MUST always be a warm, cheerful **woman (Mom)** — NEVER a man or anyone else. Optional **7-year-old boy (Viv)** backing/duet lines are allowed, mostly Mom singing.
+- **Zero-Idle Action-on-the-Beat Rule:** NEVER let characters stand still smiling/idling. Every shot MUST follow `[0-2s] big launch verb -> [2-5s] literal lyric-matched gag with squash-and-stretch -> [5-8s] payoff reaction` and trim idling tails into **2.5s-4s** beat-synced cuts.
