@@ -9,3 +9,4 @@ See [CLAUDE.md](CLAUDE.md) (and [AGENTS.md](AGENTS.md)) for the single source of
 - **Analytics:** `analytics.yml` and `benchmark.yml` are active; real retention/APV snapshots live in `pipeline/analytics/` and lessons in `pipeline/channel_learnings.json`.
 - **Budget:** Follow `BUDGET_AND_CREDIT_PLAN.md` (`\.00` free-tier defaults; never call paid endpoints without explicit `--allow-paid`).
 - **Context Size:** Keep this file concise (`< 12 KB`) — never append historical logs here.
+- **Singing Voice Canon (HARD RULE):** Lead singing voice MUST always be a warm, cheerful **woman (Mom)** — NEVER a man or anyone else. Optional **7-year-old boy (Viv)** backing/duet lines are allowed, mostly Mom singing.
