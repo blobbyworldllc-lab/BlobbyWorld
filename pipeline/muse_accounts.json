@@ -1,0 +1,55 @@
+{
+  "switch_at_percent": 90.0,
+  "login_method": "email_otp_from_gmail",
+  "selection_rule": "always_pick_lowest_percent_used_with_weekly_reset",
+  "accounts": [
+    {
+      "name": "05vijayjio",
+      "email": "05vijayjio@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-05vijayjio",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Verified 2027-01-01: Free plan, 9% used / 91% remaining, resets 2027-01-07."
+    },
+    {
+      "name": "blobbyworldllc",
+      "email": "blobbyworldllc@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-blobbyworldllc",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Primary Blobby World channel account. Also holds Google Flow (50 credits/day) and Buffer (Instagram + Pinterest)."
+    },
+    {
+      "name": "movovijay05",
+      "email": "movovijay05@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-movovijay05",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Backup Muse weekly rotation account (OTP via Gmail)."
+    },
+    {
+      "name": "jithrang",
+      "email": "jithrang@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-jithrang",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Backup Muse weekly rotation account (OTP via Gmail)."
+    },
+    {
+      "name": "gusaskswhy",
+      "email": "gusaskswhy@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-gusaskswhy",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Backup Muse weekly rotation account (OTP via Gmail)."
+    },
+    {
+      "name": "unseenledgerhq",
+      "email": "unseenledgerhq@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-unseenledgerhq",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Backup Muse weekly rotation account (OTP via Gmail)."
+    }
+  ]
+}
