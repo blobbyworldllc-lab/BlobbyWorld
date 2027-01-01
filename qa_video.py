@@ -27,6 +27,7 @@ Score each dimension from 1 to 10 (integer):
 3. typography_score: Are all captions/pill-boxes typo-free, legible, and unclipped?
 4. animation_score: Is motion smooth with zero flickering, frozen frames, or glitches?
 5. audio_score: Is the voiceover/sound clear with no clipping or awkward overlap?
+6. kid_safety_score: Is EVERY frame 100% wholesome and appropriate for young kids (ages 2-6)? Score <= 4 if ANY gross scene (spitting/drool/slime/boogers/poop), scary face, violence, or inappropriate/non-kid-safe visual appears.
 
 Return ONLY valid JSON:
 {
@@ -35,7 +36,8 @@ Return ONLY valid JSON:
   "typography_score": <1-10>,
   "animation_score": <1-10>,
   "audio_score": <1-10>,
-  "pass": <true if ALL 5 scores >= 9 else false>,
+  "kid_safety_score": <1-10>,
+  "pass": <true if ALL 6 scores >= 9 else false>,
   "critique": "<specific timestamped fixes if any score < 9, else 'OK'>"
 }"""
 
@@ -83,6 +85,7 @@ def main() -> int:
         result.get("typography_score", 0),
         result.get("animation_score", 0),
         result.get("audio_score", 0),
+        result.get("kid_safety_score", 0),
     ]
     passed = bool(result.get("pass")) and all(s >= MIN_SCORE for s in scores)
     return 0 if passed else 1
