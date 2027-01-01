@@ -1,0 +1,31 @@
+name: Delete One Video (Cleanup)
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "YouTube video ID to delete"
+        required: true
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth google-auth-oauthlib
+      - name: Delete video from YouTube
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          VIDEO_ID: ${{ github.event.inputs.video_id }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from google.oauth2.credentials import Credentials
+          from googleapiclient.discovery import build
+          info = json.loads(os.environ["YOUTUBE_TOKEN_JSON"])
+          creds = Credentials.from_authorized_user_info(info, ["https://www.googleapis.com/auth/youtube"])
+          yt = build("youtube", "v3", credentials=creds)
+          vid = os.environ["VIDEO_ID"].strip()
+          yt.videos().delete(id=vid).execute()
+          print(f"DELETED YouTube video: {vid}")
+          PY
