@@ -7,7 +7,8 @@ See [CLAUDE.md](CLAUDE.md) (and [AGENTS.md](AGENTS.md)) for the single source of
 - **Strict 1-to-1 Isolation:** This repo is strictly for **Blobby World** (`blobbyworldllc@gmail.com` / `@BLOBBYWORLDOFFICIAL`). **Gus Asks Why** lives exclusively in `gusaskswhy-max/gusaskswhy-yt-shorts` — never re-enable Gus crons here.
 - **Buffer Secret:** `BUFFER_BLOBBY_TOKEN` (Blobby World's own Buffer account under `blobbyworldllc@gmail.com`).
 - **Analytics:** `analytics.yml` and `benchmark.yml` are active; real retention/APV snapshots live in `pipeline/analytics/` and lessons in `pipeline/channel_learnings.json`.
-- **Budget:** Follow `BUDGET_AND_CREDIT_PLAN.md` (`\.00` free-tier defaults; never call paid endpoints without explicit `--allow-paid`).
+- **Budget:** Follow `BUDGET_AND_CREDIT_PLAN.md` (`$0.00` free-tier defaults; never call paid endpoints without explicit `--allow-paid`).
 - **Context Size:** Keep this file concise (`< 12 KB`) — never append historical logs here.
 - **Singing Voice Canon (HARD RULE):** Lead singing voice MUST always be a warm, cheerful **woman (Mom)** — NEVER a man or anyone else. Optional **7-year-old boy (Viv)** backing/duet lines are allowed, mostly Mom singing.
 - **Zero-Idle Action-on-the-Beat Rule:** NEVER let characters stand still smiling/idling. Every shot MUST follow `[0-2s] big launch verb -> [2-5s] literal lyric-matched gag with squash-and-stretch -> [5-8s] payoff reaction` and trim idling tails into **2.5s-4s** beat-synced cuts.
+- **Shorts-Only Default:** Produce **vertical 9:16 YouTube Shorts** only (no full-length video unless explicitly requested). Keep **no duplicates** on @BLOBBYWORLDOFFICIAL — always delete older versions when replacing a Short.
