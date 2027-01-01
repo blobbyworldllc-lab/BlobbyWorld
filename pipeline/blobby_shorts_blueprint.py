@@ -56,8 +56,9 @@ BRUSH_TEETH_V3_BLUEPRINT = {
                 "7yo boy Viv (messy dark hair, emerald green t-shirt, yellow toothbrush). "
                 "[0-2s] A bright rainbow bubble pops right on the lens revealing Viv hopping happily into frame "
                 "holding his yellow toothbrush while a pink jelly blob slides playfully down the bristles into sparkling bubble water. "
-                "[2-5s] Mom puts a tiny pea-sized sparkly white toothpaste dab on BOTH Viv's yellow toothbrush and her blue toothbrush. "
-                "[5-8s] Pastel pink, yellow, and blue jelly blobs lean forward wide-eyed and hop in excitement. "
+                "[2-5s] A cute pastel Zoom-Bot mini bubble drone zips in hovering with a sparkly tray, and Mom puts a tiny pea-sized "
+                "sparkly white toothpaste dab on BOTH Viv's yellow toothbrush and her blue toothbrush. "
+                "[5-8s] Pastel pink, yellow, and blue jelly blobs leap forward wide-eyed cheering at the hovering drone. "
                 "Wholesome, joyful, clean, kid-safe, continuous lively motion, no text, no watermarks."
             ),
         },
@@ -68,9 +69,9 @@ BRUSH_TEETH_V3_BLUEPRINT = {
             "prompt": (
                 "Original 3D cartoon animation, vertical 9:16, steady medium close-up, bright sunny pastel-blue bathroom. "
                 "7yo South Asian boy Viv (emerald green t-shirt, yellow toothbrush) and Mom (emerald green t-shirt, blue toothbrush). "
-                "[0-2s] Viv brushes his TOP teeth in gentle small circles making sparkling pastel bubbles float upward like a mini fountain. "
-                "[2-5s] Viv brushes his BOTTOM teeth in gentle small circles making pink and blue jelly blobs squish flat and bounce up like trampolines. "
-                "[5-8s] Viv and Mom brush LEFT and RIGHT in sync while all 3 pastel jelly blobs lean sideways like windshield wipers. "
+                "[0-2s] Viv brushes his TOP teeth in gentle small circles making sparkling pastel bubbles and glowing rainbow music notes float upward like a mini fountain. "
+                "[2-5s] Viv brushes his BOTTOM teeth in gentle small circles making pink and blue jelly blobs squish flat and bounce up on glowing toy xylophone keys like trampolines. "
+                "[5-8s] Viv and Mom brush LEFT and RIGHT in sync while all 3 pastel jelly blobs lean sideways like windshield wipers beneath fluttering pastel sparkles. "
                 "Wholesome, joyful, clean, squash and stretch, zero idle standing, no text, no watermarks."
             ),
         },
@@ -81,10 +82,10 @@ BRUSH_TEETH_V3_BLUEPRINT = {
             "prompt": (
                 "Original 3D cartoon animation, vertical 9:16, steady medium shot, bright sunny pastel-blue bathroom. "
                 "Mom (emerald green t-shirt, blue toothbrush) and 7yo boy Viv (emerald green t-shirt, yellow toothbrush) with clean minty smiles. "
-                "[0-2s] Mom and Viv spin joyfully waving toothbrushes as giant shimmering rainbow soap bubbles rise around them. "
-                "[2-5s] One cute yellow jelly blob floats gently inside a rainbow bubble, giggles, and softly lands back on the sink. "
-                "[5-8s] Both strike a silly cheerful 1-second FREEZE pose with hands up, then neatly tap their toothbrushes clean "
-                "with sparkling water twinkle sparkles (wholesome, clean, kid-safe). "
+                "[0-2s] Mom and Viv spin joyfully waving toothbrushes as a mini pastel toy rainbow train puffs giant shimmering soap bubbles that build a sparkling foam castle on the counter. "
+                "[2-5s] One cute yellow jelly blob floats gently inside a rainbow bubble wearing a tiny sparkling crown, giggles, and softly lands back beside the mini foam castle. "
+                "[5-8s] Both strike a silly cheerful 1-second FREEZE pose with hands up; the yellow blob playfully slides a tiny rinse cup away with a cheerful nope head-wobble that Viv copies "
+                "(wholesome, clean, kid-safe). "
                 "High-energy cartoon acting, no text, no watermarks."
             ),
         },
@@ -148,10 +149,22 @@ def ask_gemini(prompt: str) -> str:
 
 
 def ask_chatgpt(prompt: str) -> str:
+    tok = os.environ.get("BRIDGE_SERVER_TOKEN", "").strip()
+    if not tok:
+        tok_file = Path.home() / ".chatgpt_bridge_server_token"
+        if tok_file.exists():
+            tok = tok_file.read_text(encoding="utf-8").strip()
+    if not tok:
+        return "UNAVAILABLE: missing ~/.chatgpt_bridge_server_token"
     try:
         payload = json.dumps({"prompt": prompt, "session": "main"}).encode("utf-8")
-        req = urllib.request.Request(CHATGPT_BRIDGE, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-        with urllib.request.urlopen(req, timeout=30) as r:
+        req = urllib.request.Request(
+            CHATGPT_BRIDGE,
+            data=payload,
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {tok}"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=45) as r:
             d = json.loads(r.read().decode("utf-8"))
             return str(d.get("response") or d.get("text") or d)[:1000]
     except Exception as exc:
