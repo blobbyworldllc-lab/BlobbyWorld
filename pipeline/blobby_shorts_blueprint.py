@@ -31,13 +31,19 @@ MIN_PAPER_SCORE = 9.0
 
 CONTINUITY_TERMS = ("emerald green", "yellow toothbrush", "blue toothbrush", "jelly blob", "no text")
 BEAT_MARKERS = ("[0-2s]", "[2-5s]", "[5-8s]")
+# HARD KID-SAFETY & ZERO-GROSS GATE (fails closed if any term appears in any prompt)
+BANNED_GROSS_TERMS = (
+    "spit", "drool", "vomit", "booger", "snot", "poop", "pee", "toilet bowl", "slime",
+    "gross", "disgusting", "burp", "fart", "blood", "wound", "scary", "creepy", "monster",
+    "choke", "swallow", "kill", "hurt", "weapon", "violence", "yucky", "smelly", "stinky",
+)
 
 # Canonical 28s Brush Your Teeth v3 blueprint (paired to flash_that_smile.mp3 0:15-0:43)
 BRUSH_TEETH_V3_BLUEPRINT = {
     "slug": "brush-your-teeth-song",
     "version": "v3",
-    "title": "Brush Your Teeth Song for Kids! 2-Minute Dance | Blobby World #Shorts",
-    "format": "9:16 vertical Short, 28.0s, seamless loop",
+    "title": "Brush Your Teeth Song for Kids! Dance & Smile | Blobby World #Shorts",
+    "format": "9:16 vertical Short, 28.0s, seamless bubble-pop loop",
     "audio": "flash_that_smile.mp3 [0:15-0:43] (Mom female lead, playful child backing, ZERO male vocal)",
     "clips": [
         {
@@ -48,11 +54,11 @@ BRUSH_TEETH_V3_BLUEPRINT = {
                 "Original 3D cartoon animation, vertical 9:16, steady camera, bright sunny pastel-blue bathroom. "
                 "Mom (golden-tan South Asian, low ponytail, emerald green t-shirt, blue toothbrush) and "
                 "7yo boy Viv (messy dark hair, emerald green t-shirt, yellow toothbrush). "
-                "[0-2s] Viv hops joyfully into frame holding his yellow toothbrush while a pink jelly blob mistakes "
-                "the toothbrush for a slide, zooming down the bristles into a sparkling mint foam puddle at 0.5s! "
-                "[2-5s] Mom squeezes a tiny pea-sized sparkling white toothpaste dab onto Viv's yellow toothbrush. "
+                "[0-2s] A bright rainbow bubble pops right on the lens revealing Viv hopping happily into frame "
+                "holding his yellow toothbrush while a pink jelly blob slides playfully down the bristles into sparkling bubble water. "
+                "[2-5s] Mom puts a tiny pea-sized sparkly white toothpaste dab on BOTH Viv's yellow toothbrush and her blue toothbrush. "
                 "[5-8s] Pastel pink, yellow, and blue jelly blobs lean forward wide-eyed and hop in excitement. "
-                "Continuous lively motion, no text, no watermarks."
+                "Wholesome, joyful, clean, kid-safe, continuous lively motion, no text, no watermarks."
             ),
         },
         {
@@ -62,10 +68,10 @@ BRUSH_TEETH_V3_BLUEPRINT = {
             "prompt": (
                 "Original 3D cartoon animation, vertical 9:16, steady medium close-up, bright sunny pastel-blue bathroom. "
                 "7yo South Asian boy Viv (emerald green t-shirt, yellow toothbrush) and Mom (emerald green t-shirt, blue toothbrush). "
-                "[0-2s] Viv scrubs his TOP teeth rapidly making sparkling foam bubbles shoot upward like a mini fountain. "
-                "[2-5s] Viv scrubs his BOTTOM teeth making pink and blue jelly blobs squish flat and bounce up like trampolines. "
-                "[5-8s] Viv and Mom scrub LEFT and RIGHT in sync while all 3 pastel jelly blobs lean sideways like windshield wipers. "
-                "Squash and stretch, zero idle standing, no text, no watermarks."
+                "[0-2s] Viv brushes his TOP teeth in gentle small circles making sparkling pastel bubbles float upward like a mini fountain. "
+                "[2-5s] Viv brushes his BOTTOM teeth in gentle small circles making pink and blue jelly blobs squish flat and bounce up like trampolines. "
+                "[5-8s] Viv and Mom brush LEFT and RIGHT in sync while all 3 pastel jelly blobs lean sideways like windshield wipers. "
+                "Wholesome, joyful, clean, squash and stretch, zero idle standing, no text, no watermarks."
             ),
         },
         {
@@ -74,24 +80,25 @@ BRUSH_TEETH_V3_BLUEPRINT = {
             "camera": "MS steady hold",
             "prompt": (
                 "Original 3D cartoon animation, vertical 9:16, steady medium shot, bright sunny pastel-blue bathroom. "
-                "Mom (emerald green t-shirt, blue toothbrush) and 7yo boy Viv (emerald green t-shirt, yellow toothbrush) with foamy smiles. "
-                "[0-2s] Mom and Viv spin joyfully waving toothbrushes as giant rainbow soap bubbles rise around them. "
-                "[2-5s] One yellow jelly blob floats gently up inside a rainbow bubble, giggles, and softly lands back on the sink. "
-                "[5-8s] Both strike a silly 1-second FREEZE pose with puffed cheeks, then Viv neatly leans forward to spit gently "
-                "into the sink (no water cup rinse). High-energy cartoon acting, no text, no watermarks."
+                "Mom (emerald green t-shirt, blue toothbrush) and 7yo boy Viv (emerald green t-shirt, yellow toothbrush) with clean minty smiles. "
+                "[0-2s] Mom and Viv spin joyfully waving toothbrushes as giant shimmering rainbow soap bubbles rise around them. "
+                "[2-5s] One cute yellow jelly blob floats gently inside a rainbow bubble, giggles, and softly lands back on the sink. "
+                "[5-8s] Both strike a silly cheerful 1-second FREEZE pose with hands up, then neatly tap their toothbrushes clean "
+                "with sparkling water twinkle sparkles (wholesome, zero messy or gross close-ups). "
+                "High-energy cartoon acting, no text, no watermarks."
             ),
         },
         {
             "id": "Clip D",
-            "shots": "Shot 7 (0:24.0-0:28.0 trim)",
+            "shots": "Shot 7 (0:24.0-0:28.0 seamless 4s loop)",
             "camera": "CU -> MS pull-back",
             "prompt": (
                 "Original 3D cartoon animation, vertical 9:16, steady close-up pulling slightly back, bright sunny pastel-blue bathroom. "
                 "7yo South Asian boy Viv (emerald green t-shirt, yellow toothbrush) and Mom (emerald green t-shirt, blue toothbrush). "
-                "[0-2s] Viv pops up beaming a super clean sparkling grin with a bright cartoon star glint on his tooth. "
-                "[2-5s] Viv leaps into a celebratory high-five with laughing Mom while pink, yellow, and blue jelly blobs cheer "
-                "and throw tiny pastel star confetti. "
-                "[5-8s] Joyful waving toward camera with sparkling bubbles filling the frame for a seamless loop. No text, no watermarks."
+                "[0-2s] Viv beams a super clean sparkling grin with a bright cartoon star glint on his tooth and leaps into a happy high-five with Mom. "
+                "[2-5s] Pastel pink, yellow, and blue jelly blobs cheer throwing tiny star confetti as a giant rainbow bubble floats toward the camera "
+                "and pops cleanly across the lens at 4.0s to loop seamlessly back into Clip A. "
+                "[5-8s] Extra sparkling bubbles gently float upward in the sunny bathroom. Wholesome, joyful, no text, no watermarks."
             ),
         },
     ],
@@ -108,8 +115,9 @@ def validate_code_gates(bp: dict) -> list[str]:
         for t in CONTINUITY_TERMS:
             if t not in p:
                 errs.append(f"{c['id']}: missing continuity lock '{t}'")
-    if "female" not in bp.get("audio", "").lower() or "never" in bp.get("audio", "").lower():
-        pass
+        for g in BANNED_GROSS_TERMS:
+            if re.search(rf"\b{re.escape(g)}\b", p):
+                errs.append(f"{c['id']}: KID-SAFETY BLOCK — contains banned gross/inappropriate term '{g}'")
     return errs
 
 
