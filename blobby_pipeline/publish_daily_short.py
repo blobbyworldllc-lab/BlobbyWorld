@@ -183,7 +183,19 @@ def main():
     if not ok:
         print(f"QA FAILED: {msg}", file=sys.stderr)
         sys.exit(1)
-    print(f"QA PASSED: {msg}")
+    print(f"TECH QA PASSED: {msg}")
+    qa_script = SCRIPT_DIR.parent / "qa_video.py"
+    if not qa_script.exists():
+        print("BLOCKED: missing mandatory qa_video.py gate", file=sys.stderr)
+        sys.exit(1)
+    qa_env = {**os.environ}
+    if not qa_env.get("GEMINI_API_KEYS") and qa_env.get("GEMINI_API_KEY"):
+        qa_env["GEMINI_API_KEYS"] = qa_env["GEMINI_API_KEY"]
+    qa_run = subprocess.run([sys.executable, str(qa_script), str(vp)], env=qa_env, capture_output=True, text=True)
+    print(qa_run.stdout)
+    if qa_run.returncode != 0:
+        print(f"BLOCKED BY 9/10 MULTIMODAL QA GATE: {qa_run.stderr}", file=sys.stderr)
+        sys.exit(1)
 
     yt_res = upload_youtube(vp, topic, privacy=args.privacy)
     print(f"YOUTUBE UPLOADED: {yt_res['url']}")
