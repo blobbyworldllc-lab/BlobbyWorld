@@ -84,7 +84,7 @@ BRUSH_TEETH_V3_BLUEPRINT = {
                 "[0-2s] Mom and Viv spin joyfully waving toothbrushes as giant shimmering rainbow soap bubbles rise around them. "
                 "[2-5s] One cute yellow jelly blob floats gently inside a rainbow bubble, giggles, and softly lands back on the sink. "
                 "[5-8s] Both strike a silly cheerful 1-second FREEZE pose with hands up, then neatly tap their toothbrushes clean "
-                "with sparkling water twinkle sparkles (wholesome, zero messy or gross close-ups). "
+                "with sparkling water twinkle sparkles (wholesome, clean, kid-safe). "
                 "High-energy cartoon acting, no text, no watermarks."
             ),
         },
