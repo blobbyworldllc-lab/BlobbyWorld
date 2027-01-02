@@ -56,14 +56,15 @@ def parse_windows(spec: str, total_dur: float) -> list[tuple[float, float]]:
 
 def slice_clip(master: Path, start: float, end: float, out_path: Path) -> None:
     dur = max(1.0, end - start)
-    fade_out_start = max(0.0, dur - 1.2)
+    fade_out_start = max(0.0, dur - 1.5)
     # Center-third crop from 16:9 -> 9:16, upscale cleanly to 1080x1920
+    # Smooth 0.5s audio ramp-in (zero blaring/abrupt start) + 1.5s soft fade-out at phrase end
     cmd = [
         "ffmpeg", "-y",
         "-ss", f"{start:.2f}", "-t", f"{dur:.2f}",
         "-i", str(master),
         "-vf", "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920:flags=lanczos,fps=30,format=yuv420p",
-        "-af", f"afade=t=in:st=0:d=0.35,afade=t=out:st={fade_out_start:.2f}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11",
+        "-af", f"afade=t=in:st=0:d=0.5,afade=t=out:st={fade_out_start:.2f}:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11",
         "-c:v", "libx264", "-preset", "fast", "-crf", "20",
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
         str(out_path),
