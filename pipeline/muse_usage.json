@@ -1,5 +1,5 @@
 {
-    "current":  "05vijayjio",
+    "current":  "jithrang",
     "accounts":  {
                      "05vijayjio":  {
                                         "remaining":  "10% remaining (switch point reached)",
@@ -10,10 +10,14 @@
                                         "period_days":  7,
                                         "percent_used":  90
                                     },
-                     "main":  {
-                                  "takes":  17,
-                                  "period_start":  "2026-10-26T03:17:21+00:00",
-                                  "last_used":  "2026-10-26T10:16:23+00:00"
-                              }
+                     "jithrang":  {
+                                      "remaining":  "57% remaining",
+                                      "resets_at":  "2027-01-09",
+                                      "plan":  "Free",
+                                      "checked_at":  "2027-01-02T01:13:03+00:00",
+                                      "email":  "jithrang@gmail.com",
+                                      "period_days":  7,
+                                      "percent_used":  43
+                                  }
                  }
 }
