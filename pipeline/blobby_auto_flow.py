@@ -122,30 +122,49 @@ def pick_next_topic() -> dict | None:
 
 
 def pick_least_used_muse_account() -> dict:
-    """Return the enabled free Muse account with the lowest known weekly % used."""
+    """Return the first enabled Muse account in STRICT priority order that has NOT hit its
+    weekly limit. Exhausted accounts (>= switch_at_percent) are SKIPPED until today >= resets_at,
+    at which point they are automatically brought back into rotation at 0% used."""
+    from datetime import date
     reg = load_json(MUSE_ACCOUNTS_JSON, {"switch_at_percent": 90.0, "accounts": []})
     usage = load_json(MUSE_USAGE_JSON, {"current": None, "accounts": {}})
     switch_at = float(reg.get("switch_at_percent", 90.0))
+    today = date.today().isoformat()
 
-    candidates = []
+    usage_dirty = False
     for acct in reg.get("accounts", []):
         if not acct.get("enabled", True):
             continue
-        u = usage.get("accounts", {}).get(acct["name"], {})
+        name = acct["name"]
+        u = usage.get("accounts", {}).get(name, {})
+        resets_at = (u.get("resets_at") or "")[:10]
         pct = u.get("percent_used")
-        known_pct = float(pct) if pct is not None else 50.0
-        candidates.append({
-            "name": acct["name"],
+
+        # Auto-bring account back into rotation once its reset date has arrived
+        if resets_at and today >= resets_at and pct is not None and float(pct) > 0:
+            u["percent_used"] = 0.0
+            u["remaining"] = "100% remaining (auto-reset)"
+            usage.setdefault("accounts", {})[name] = u
+            pct = 0.0
+            usage_dirty = True
+
+        # Skip exhausted account until resets_at
+        if pct is not None and float(pct) >= switch_at and (not resets_at or today < resets_at):
+            continue
+
+        if usage_dirty:
+            save_json(MUSE_USAGE_JSON, usage)
+        return {
+            "name": name,
             "email": acct.get("email", ""),
             "bridge_dir": acct.get("bridge_dir", ""),
-            "percent_used": pct,
+            "percent_used": pct if pct is not None else 0.0,
             "resets_at": u.get("resets_at"),
-            "sort_key": (known_pct >= switch_at, known_pct, acct["name"]),
-        })
-    if not candidates:
-        raise RuntimeError("No enabled Muse accounts found in pipeline/muse_accounts.json")
-    candidates.sort(key=lambda c: c["sort_key"])
-    return candidates[0]
+            "notes": acct.get("notes", ""),
+        }
+    if usage_dirty:
+        save_json(MUSE_USAGE_JSON, usage)
+    raise RuntimeError(f"All Muse accounts are >= {switch_at}% used and waiting for weekly reset.")
 
 
 def approved_buffer_clips() -> list[Path]:
