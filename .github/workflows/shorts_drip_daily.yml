@@ -75,7 +75,7 @@ jobs:
                       svc = (ch.get("service") or "").lower()
                       if svc == "instagram":
                           mut = "mutation($input: CreatePostInput!){ createPost(input:$input){ ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }"
-                          inp = {"channelId": ch["id"], "text": f"{item['title']} — Full 4K video: {item['full_episode_url']} #BlobbyWorld #KidsSongs", "mode": "shareNow", "schedulingType": "automatic", "assets": {"videos": [{"url": item["media_url"]}]}, "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True}}}
+                          inp = {"channelId": ch["id"], "text": f"{item['title']} — Full 4K video: {item['full_episode_url']} #BlobbyWorld #KidsSongs", "mode": "shareNow", "schedulingType": "automatic", "assets": {"video": {"url": item["media_url"]}}, "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True}}}
                           r = requests.post("https://api.buffer.com", headers=hdr, json={"query": mut, "variables": {"input": inp}}, timeout=30)
                           buf_res.append({"service": svc, "channel": ch.get("name"), "http": r.status_code, "resp": r.json()})
               print(f"BUFFER RESULT: {json.dumps(buf_res)}")
