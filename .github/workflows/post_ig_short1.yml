@@ -1,0 +1,31 @@
+name: Post Short 1 to Buffer Instagram Reel
+on:
+  workflow_dispatch:
+jobs:
+  post-ig:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Post Short 1 to Instagram Reel via Buffer
+        env:
+          BUFFER_BLOBBY_TOKEN: ${{ secrets.BUFFER_BLOBBY_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, requests
+          tok = os.environ["BUFFER_BLOBBY_TOKEN"].strip()
+          hdr = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+          media_url = "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_1_chorus.mp4"
+          text = "Brush Your Teeth Song for Kids! Top, Bottom & Sugar Stars — Full 4K video: https://www.youtube.com/watch?v=5Xw_M0oyYLA #BlobbyWorld #KidsSongs #BrushYourTeethSong"
+          orgs = (requests.post("https://api.buffer.com", headers=hdr, json={"query": "{ account { organizations { id } } }"}, timeout=30).json().get("data") or {}).get("account", {}).get("organizations", [])
+          for org in orgs:
+              chs = (requests.post("https://api.buffer.com", headers=hdr, json={"query": "query($orgId: OrganizationId!){ channels(input:{organizationId:$orgId}){ id service name } }", "variables": {"orgId": org["id"]}}, timeout=30).json().get("data") or {}).get("channels", [])
+              for ch in chs:
+                  if (ch.get("service") or "").lower() == "instagram":
+                      mut = "mutation($input: CreatePostInput!){ createPost(input:$input){ ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }"
+                      inp = {"channelId": ch["id"], "text": text, "mode": "shareNow", "schedulingType": "automatic", "assets": {"video": {"url": media_url}}, "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True}}}
+                      r = requests.post("https://api.buffer.com", headers=hdr, json={"query": mut, "variables": {"input": inp}}, timeout=30)
+                      print(f"BUFFER IG REEL RESULT ({r.status_code}): {r.text}")
+          PY
