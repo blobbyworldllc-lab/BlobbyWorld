@@ -1,39 +1,63 @@
 {
   "switch_at_percent": 90.0,
   "login_method": "email_otp_from_gmail",
-  "selection_rule": "always_pick_lowest_percent_used_with_weekly_reset",
+  "selection_rule": "strict_priority_order_only_listed_accounts",
   "accounts": [
-    {
-      "name": "05vijayjio",
-      "email": "05vijayjio@gmail.com",
-      "bridge_dir": "~/workspace/video-bridge-05vijayjio",
-      "enabled": true,
-      "period_days": 7,
-      "notes": "Verified 2027-01-01: Free plan, 9% used / 91% remaining, resets 2027-01-07."
-    },
-    {
-      "name": "blobbyworldllc",
-      "email": "blobbyworldllc@gmail.com",
-      "bridge_dir": "~/workspace/video-bridge-blobbyworldllc",
-      "enabled": true,
-      "period_days": 7,
-      "notes": "Primary Blobby World channel account. Also holds Google Flow (50 credits/day) and Buffer (Instagram + Pinterest)."
-    },
-    {
-      "name": "movovijay05",
-      "email": "movovijay05@gmail.com",
-      "bridge_dir": "~/workspace/video-bridge-movovijay05",
-      "enabled": true,
-      "period_days": 7,
-      "notes": "Backup Muse weekly rotation account (OTP via Gmail)."
-    },
     {
       "name": "jithrang",
       "email": "jithrang@gmail.com",
       "bridge_dir": "~/workspace/video-bridge-jithrang",
       "enabled": true,
       "period_days": 7,
-      "notes": "Backup Muse weekly rotation account (OTP via Gmail)."
+      "notes": "Priority 1"
+    },
+    {
+      "name": "vijayhari.rangaraj",
+      "email": "vijayhari.rangaraj@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-vijayhari-rangaraj",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Priority 2"
+    },
+    {
+      "name": "anusha.mathursubramaniam",
+      "email": "Anusha.mathursubramaniam@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-anusha-mathursubramaniam",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Priority 3"
+    },
+    {
+      "name": "movovijay0502",
+      "email": "movovijay0502@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-movovijay0502",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Priority 4"
+    },
+    {
+      "name": "movovijay0586",
+      "email": "movovijay0586@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-movovijay0586",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Priority 5"
+    },
+    {
+      "name": "eudora1487",
+      "email": "eudora1487@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-eudora1487",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Priority 6"
+    },
+    {
+      "name": "eudoraan77",
+      "email": "eudoraan77@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-eudoraan77",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Priority 7"
     },
     {
       "name": "gusaskswhy",
@@ -41,7 +65,7 @@
       "bridge_dir": "~/workspace/video-bridge-gusaskswhy",
       "enabled": true,
       "period_days": 7,
-      "notes": "Backup Muse weekly rotation account (OTP via Gmail)."
+      "notes": "Priority 8"
     },
     {
       "name": "unseenledgerhq",
@@ -49,7 +73,15 @@
       "bridge_dir": "~/workspace/video-bridge-unseenledgerhq",
       "enabled": true,
       "period_days": 7,
-      "notes": "Backup Muse weekly rotation account (OTP via Gmail)."
+      "notes": "Priority 9"
+    },
+    {
+      "name": "movovijay05",
+      "email": "movovijay05@gmail.com",
+      "bridge_dir": "~/workspace/video-bridge-movovijay05",
+      "enabled": true,
+      "period_days": 7,
+      "notes": "Priority 10"
     }
   ]
 }
