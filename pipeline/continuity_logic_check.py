@@ -36,7 +36,7 @@ PHASE_ORDER = {
     "FINALE": 10,
 }
 
-NIGHT_LYRIC_RE = re.compile(r"\b(see you in the morning|goodnight|good night|bedtime|sweet dreams|time for bed|sleep tight)\b", re.I)
+NIGHT_LYRIC_RE = re.compile(r"\b(see you (?:again )?in the morning|goodnight|good night|bedtime|sweet dreams|time for bed|sleep tight)\b", re.I)
 MORNING_LYRIC_RE = re.compile(r"\b(good morning|wake up|rise and shine|morning sun)\b", re.I)
 DAY_VISUAL_RE = re.compile(r"\b(sunny window|bright sun|midday sun|golden morning sunbeam|sun shining)\b", re.I)
 NIGHT_VISUAL_RE = re.compile(r"\b(night sky|moon|twinkling stars|dark window|starry)\b", re.I)
