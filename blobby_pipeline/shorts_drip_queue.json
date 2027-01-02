@@ -1,46 +1,83 @@
 {
-    "queue":  [
+  "queue": [
+    {
+      "posted": true,
+      "slug": "ep007_v3_short_1_chorus",
+      "tags": [
+        "brush your teeth song",
+        "kids songs",
+        "toddler routine",
+        "blobby world",
+        "shorts"
+      ],
+      "media_url": "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_1_chorus.mp4",
+      "full_episode_url": "https://www.youtube.com/watch?v=5Xw_M0oyYLA",
+      "title": "Brush Your Teeth Song for Kids! Top, Bottom & Sugar Stars | Blobby World #Shorts",
+      "youtube_url": "https://www.youtube.com/shorts/iIQWH-kI4FU",
+      "posted_at": "2027-01-02T05:42:06.167286+00:00",
+      "buffer": [
+        {
+          "service": "instagram",
+          "channel": "blobbyworldofficial",
+          "http": 200,
+          "resp": {
+            "errors": [
+              {
+                "message": "Variable \"$input\" got invalid value { videos: [{ url: \"https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_1_chorus.mp4\" }] } at \"input.assets\"; Expected value of type \"AssetInput\" not to include unknown field \"videos\". Did you mean \"video\"? Found: { videos: [{ url: \"https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_1_chorus.mp4\" }] }.",
+                "locations": [
                   {
-                      "posted":  false,
-                      "slug":  "ep007_v3_short_1_chorus",
-                      "tags":  [
-                                   "brush your teeth song",
-                                   "kids songs",
-                                   "toddler routine",
-                                   "blobby world",
-                                   "shorts"
-                               ],
-                      "media_url":  "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_1_chorus.mp4",
-                      "full_episode_url":  "https://www.youtube.com/watch?v=5Xw_M0oyYLA",
-                      "title":  "Brush Your Teeth Song for Kids! Top, Bottom \u0026 Sugar Stars | Blobby World #Shorts"
-                  },
-                  {
-                      "posted":  false,
-                      "slug":  "ep007_v3_short_2_train",
-                      "tags":  [
-                                   "brush your teeth song",
-                                   "kids dance song",
-                                   "preschool song",
-                                   "blobby world",
-                                   "shorts"
-                               ],
-                      "media_url":  "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_2_train.mp4",
-                      "full_episode_url":  "https://www.youtube.com/watch?v=5Xw_M0oyYLA",
-                      "title":  "Brush Your Teeth Dance! Rainbow Bubble Train \u0026 Timer | Blobby World #Shorts"
-                  },
-                  {
-                      "posted":  false,
-                      "slug":  "ep007_v3_short_3_finale",
-                      "tags":  [
-                                   "brush your teeth song",
-                                   "healthy habits for kids",
-                                   "toddler routine",
-                                   "blobby world",
-                                   "shorts"
-                               ],
-                      "media_url":  "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_3_finale.mp4",
-                      "full_episode_url":  "https://www.youtube.com/watch?v=5Xw_M0oyYLA",
-                      "title":  "Sparkling Clean Smile! Mirror Check \u0026 Put Away Brush | Blobby World #Shorts"
+                    "line": 1,
+                    "column": 10
                   }
-              ]
+                ],
+                "extensions": {
+                  "code": "INTERNAL_SERVER_ERROR"
+                }
+              },
+              {
+                "message": "Variable \"$input\" got invalid value { videos: [{ url: \"https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_1_chorus.mp4\" }] } at \"input.assets\"; Within OneOf Input Object type \"AssetInput\", exactly one field must be specified, and the value for that field must be non-null.",
+                "locations": [
+                  {
+                    "line": 1,
+                    "column": 10
+                  }
+                ],
+                "extensions": {
+                  "code": "INTERNAL_SERVER_ERROR"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "posted": false,
+      "slug": "ep007_v3_short_2_train",
+      "tags": [
+        "brush your teeth song",
+        "kids dance song",
+        "preschool song",
+        "blobby world",
+        "shorts"
+      ],
+      "media_url": "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_2_train.mp4",
+      "full_episode_url": "https://www.youtube.com/watch?v=5Xw_M0oyYLA",
+      "title": "Brush Your Teeth Dance! Rainbow Bubble Train & Timer | Blobby World #Shorts"
+    },
+    {
+      "posted": false,
+      "slug": "ep007_v3_short_3_finale",
+      "tags": [
+        "brush your teeth song",
+        "healthy habits for kids",
+        "toddler routine",
+        "blobby world",
+        "shorts"
+      ],
+      "media_url": "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_3_finale.mp4",
+      "full_episode_url": "https://www.youtube.com/watch?v=5Xw_M0oyYLA",
+      "title": "Sparkling Clean Smile! Mirror Check & Put Away Brush | Blobby World #Shorts"
+    }
+  ]
 }
