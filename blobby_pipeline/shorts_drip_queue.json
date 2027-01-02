@@ -52,7 +52,7 @@
       ]
     },
     {
-      "posted": false,
+      "posted": true,
       "slug": "ep007_v3_short_2_train",
       "tags": [
         "brush your teeth song",
@@ -63,7 +63,26 @@
       ],
       "media_url": "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_2_train.mp4",
       "full_episode_url": "https://www.youtube.com/watch?v=5Xw_M0oyYLA",
-      "title": "Brush Your Teeth Dance! Rainbow Bubble Train & Timer | Blobby World #Shorts"
+      "title": "Brush Your Teeth Dance! Rainbow Bubble Train & Timer | Blobby World #Shorts",
+      "youtube_url": "https://www.youtube.com/shorts/JaY6xwSZId4",
+      "posted_at": "2027-01-02T19:15:08.964499+00:00",
+      "buffer": [
+        {
+          "service": "instagram",
+          "channel": "blobbyworldofficial",
+          "http": 200,
+          "resp": {
+            "data": {
+              "createPost": {
+                "post": {
+                  "id": "6b394cb24ded4d9c91b2a2d9",
+                  "status": "sending"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     {
       "posted": false,
