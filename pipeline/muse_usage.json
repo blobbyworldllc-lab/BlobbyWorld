@@ -2,13 +2,13 @@
     "current":  "05vijayjio",
     "accounts":  {
                      "05vijayjio":  {
-                                        "remaining":  "17% remaining",
+                                        "remaining":  "10% remaining (switch point reached)",
                                         "resets_at":  "2027-01-07",
                                         "plan":  "Free",
-                                        "checked_at":  "2027-01-02T00:03:12+00:00",
+                                        "checked_at":  "2027-01-02T00:26:09+00:00",
                                         "email":  "05vijayjio@gmail.com",
                                         "period_days":  7,
-                                        "percent_used":  83
+                                        "percent_used":  90
                                     },
                      "main":  {
                                   "takes":  17,
