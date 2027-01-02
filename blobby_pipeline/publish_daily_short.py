@@ -149,7 +149,7 @@ def buffer_crosspost(token: str, media_url: str, topic: dict) -> list[dict]:
             "text": text,
             "mode": "shareNow",
             "schedulingType": "automatic",
-            "assets": {"videos": [{"url": media_url}]},
+            "assets": {"video": {"url": media_url}},
         }
         if meta:
             inp["metadata"] = meta
