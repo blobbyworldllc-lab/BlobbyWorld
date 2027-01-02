@@ -1,0 +1,46 @@
+{
+    "queue":  [
+                  {
+                      "posted":  false,
+                      "slug":  "ep007_v3_short_1_chorus",
+                      "tags":  [
+                                   "brush your teeth song",
+                                   "kids songs",
+                                   "toddler routine",
+                                   "blobby world",
+                                   "shorts"
+                               ],
+                      "media_url":  "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_1_chorus.mp4",
+                      "full_episode_url":  "https://www.youtube.com/watch?v=5Xw_M0oyYLA",
+                      "title":  "Brush Your Teeth Song for Kids! Top, Bottom \u0026 Sugar Stars | Blobby World #Shorts"
+                  },
+                  {
+                      "posted":  false,
+                      "slug":  "ep007_v3_short_2_train",
+                      "tags":  [
+                                   "brush your teeth song",
+                                   "kids dance song",
+                                   "preschool song",
+                                   "blobby world",
+                                   "shorts"
+                               ],
+                      "media_url":  "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_2_train.mp4",
+                      "full_episode_url":  "https://www.youtube.com/watch?v=5Xw_M0oyYLA",
+                      "title":  "Brush Your Teeth Dance! Rainbow Bubble Train \u0026 Timer | Blobby World #Shorts"
+                  },
+                  {
+                      "posted":  false,
+                      "slug":  "ep007_v3_short_3_finale",
+                      "tags":  [
+                                   "brush your teeth song",
+                                   "healthy habits for kids",
+                                   "toddler routine",
+                                   "blobby world",
+                                   "shorts"
+                               ],
+                      "media_url":  "https://github.com/blobbyworldllc-lab/BlobbyWorld/releases/download/ep007-v3-drip-shorts/ep007_v3_short_3_finale.mp4",
+                      "full_episode_url":  "https://www.youtube.com/watch?v=5Xw_M0oyYLA",
+                      "title":  "Sparkling Clean Smile! Mirror Check \u0026 Put Away Brush | Blobby World #Shorts"
+                  }
+              ]
+}
