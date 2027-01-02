@@ -1,0 +1,94 @@
+name: Daily Sliced Shorts Drip (1/day -> YouTube + Buffer)
+
+on:
+  schedule:
+    # 14:00 UTC = 9:00 AM US Eastern — strictly 1 Short/day (no burst dilution)
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  drip:
+    name: Post Next Pre-Approved Short
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests google-api-python-client google-auth google-auth-oauthlib
+      - name: Post next unposted Short to YouTube + Buffer Instagram Reel
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          BUFFER_BLOBBY_TOKEN: ${{ secrets.BUFFER_BLOBBY_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import requests
+          from google.oauth2.credentials import Credentials
+          from googleapiclient.discovery import build
+          from googleapiclient.http import MediaFileUpload
+
+          q_path = Path("blobby_pipeline/shorts_drip_queue.json")
+          data = json.loads(q_path.read_text(encoding="utf-8"))
+          item = next((x for x in data.get("queue", []) if not x.get("posted")), None)
+          if not item:
+              print("Drip queue empty — nothing to post today.")
+              raise SystemExit(0)
+
+          mp4 = Path("/tmp/drip_short.mp4")
+          subprocess.run(["curl", "-fsSL", "-o", str(mp4), item["media_url"]], check=True)
+
+          creds = Credentials.from_authorized_user_info(
+              json.loads(os.environ["YOUTUBE_TOKEN_JSON"]),
+              ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"]
+          )
+          yt = build("youtube", "v3", credentials=creds)
+          desc = (
+              f"Watch the full 4K Brush Your Teeth song here: {item['full_episode_url']}\n\n"
+              f"Sing along with Mom, Viv, and the jelly blobs on Blobby World!\n\n"
+              f"#BrushYourTeethSong #KidsSongs #BlobbyWorld #Shorts"
+          )
+          body = {
+              "snippet": {"title": item["title"][:100], "description": desc, "tags": item["tags"], "categoryId": "27"},
+              "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": True},
+          }
+          resp = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(mp4), chunksize=-1, resumable=True)).execute()
+          vid = resp["id"]
+          yt_url = f"https://www.youtube.com/shorts/{vid}"
+          print(f"YOUTUBE SHORT POSTED: {yt_url}")
+
+          # Cross-post to Buffer (2-step GraphQL org -> channels)
+          buf_res = []
+          tok = os.environ.get("BUFFER_BLOBBY_TOKEN", "").strip()
+          if tok:
+              hdr = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+              orgs = (requests.post("https://api.buffer.com", headers=hdr, json={"query": "{ account { organizations { id } } }"}, timeout=30).json().get("data") or {}).get("account", {}).get("organizations", [])
+              for org in orgs:
+                  chs = (requests.post("https://api.buffer.com", headers=hdr, json={"query": "query($orgId: OrganizationId!){ channels(input:{organizationId:$orgId}){ id service name } }", "variables": {"orgId": org["id"]}}, timeout=30).json().get("data") or {}).get("channels", [])
+                  for ch in chs:
+                      svc = (ch.get("service") or "").lower()
+                      if svc == "instagram":
+                          mut = "mutation($input: CreatePostInput!){ createPost(input:$input){ ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }"
+                          inp = {"channelId": ch["id"], "text": f"{item['title']} — Full 4K video: {item['full_episode_url']} #BlobbyWorld #KidsSongs", "mode": "shareNow", "schedulingType": "automatic", "assets": {"videos": [{"url": item["media_url"]}]}, "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True}}}
+                          r = requests.post("https://api.buffer.com", headers=hdr, json={"query": mut, "variables": {"input": inp}}, timeout=30)
+                          buf_res.append({"service": svc, "channel": ch.get("name"), "http": r.status_code, "resp": r.json()})
+              print(f"BUFFER RESULT: {json.dumps(buf_res)}")
+
+          item["posted"] = True
+          item["youtube_url"] = yt_url
+          item["posted_at"] = datetime.now(timezone.utc).isoformat()
+          item["buffer"] = buf_res
+          q_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Commit updated queue
+        run: |
+          git config user.name "blobby-bot"
+          git config user.email "blobbyworldllc@gmail.com"
+          git add blobby_pipeline/shorts_drip_queue.json
+          git diff --cached --quiet || (git commit -m "Mark daily drip Short posted" && git push)
